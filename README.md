@@ -18,13 +18,17 @@ at full strength for every forward time and for the scattering data.
 A [second series](#predict-without-time-steps-or-quadrature) gives the
 same unit launch using just arithmetic, `√2` and one logarithm at the
 requested time in each finite approximation. A [checked power-log formula](#certify-a-power-log-formula)
-encloses the base at `t=1,048,575` to 44 bits without time steps. For a single
-query the sequential solver was faster in all our comparisons.
+encloses the base at `t=1,048,575` to 44 bits without time steps. The
+sequential solver was faster for single queries on that symmetric launch.
 [A finite spatial formula](#how-many-terms-for-a-spatial-launch)
 gives an advance error bound for an open set of initial conditions,
 with examples for every positive mass triple.
 [The spatial checker](#certify-a-spatial-distance) encloses all three
 distances of an unequal-mass launch at `t=1,048,575` to 64 bits.
+In a [matched benchmark](COST.md#matched-spatial-horizons-tb-16) at
+`t=1,048,576`, the direct formula was 7.3× faster than our validated
+Taylor chain for one 64-bit distance, including verification. At
+`t=1` and 128 bits the chain was faster.
 [Changing the reference expansion](#when-does-the-expansion-fail)
 can make the guarantee succeed or provably fail for the same motion.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
@@ -112,6 +116,21 @@ equations of motion over the entire forward ray, then bounds the
 rounding at the requested time. Neither step samples the intervening
 orbit. Degree 12 worked for this input; it is not a general order bound.
 See [file format, proof and rejection tests](COST.md#rounded-spatial-distances-tb-32).
+
+### How much time does skipping the steps save?
+
+For pair 0–1 of this launch at `t=2²⁰`, both methods returned the same
+dyadic interval of width `5/2⁶⁸`. Median times over five runs were
+**1.43 s direct vs 10.48 s sequential**. For all 22 times `0,1,2,4,…,2²⁰`
+together the medians were **1.56 s vs 10.50 s**. Both methods reused
+their setup. The [sequential solver](cmd/powercert/chain.go) takes
+[six steps per doubling](ThreeBody/ChainMesh.lean) after time 1, and
+[Lean checks](ThreeBody/ChainCertificate.lean) every step. Verifying
+the whole chain cost more here, but reading an already checked endpoint
+was cheaper than evaluating the formula. These are timings for this
+launch and code, not a general complexity bound.
+
+See [the runs](cmd/horizon/horizon.csv) and [replay instructions](COST.md#reproduce-the-experiment).
 
 ## When does the expansion fail?
 

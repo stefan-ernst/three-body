@@ -1542,3 +1542,232 @@ producer nor a timing advantage over validated integration.
    comparison counts, certificate sizes and widths. Separate batch throughput
    from single-query latency. Include transfers if testing a GPU backend.
    Timings and the number of intervening events are not complexity proofs.
+
+## Matched spatial horizons (TB-16)
+
+**Question.** Starting from the same 21 rational launch entries, which
+implementation returns one checked distance sooner? Use pair 0–1 of
+[spatial.txt](cmd/powercert/testdata/spatial.txt), the TB-32 launch
+with masses `(1,2,3)`, `R=8`, positions `(0,0,0),(10,0,0),(0,12,0)`
+and velocities `(0,0,0),(50,0,0),(0,1201/20,1/20)`. This is not a
+similarity motion: at zero the fractional rates of length change of
+edges 01 and 02 are `5` and `5+1/240` respectively, and the relative
+velocity of body 2 leaves the plane. TB-29 gives separation at least
+`4(1+5t)` for every `t≥0`. The timing experiment is forward only.
+The separate TB-19 control uses the same masses but the unit-periapsis
+parabolic Lagrange launch. It tests a solvable input class, not another
+solver for the spatial data.
+
+### Sequential certificate
+
+[Go](cmd/powercert/chain.go) proposes local Taylor polynomials for the
+normalized positions `Y=x/U` and physical velocities `V`, with `U=1+5t`.
+One tick is `1/40`. On a step starting at tick `n` with positive span `s`,
+let `0≤z≤1`, `t=(n+sz)/40`, `B=40U`. Primes below are with respect to `z`.
+With `F` the ordinary Newtonian acceleration evaluated on `Y`, advance
+
+```text
+B Y′ = s(V−5Y)                 B² V′ = 40s F(Y).
+```
+
+The step size in ticks is `floor((40+5n)/40)`, clipped to land at 1
+and each successive power of two, and at the final target. Thus the
+relative change in `U` per step is at most `1/8`. [Mesh.horizon](ThreeBody/ChainMesh.lean)
+proves **19 + 6j** steps for `T=2^j`: 19 to reach tick 40 and exactly
+six per subsequent doubling. This counts the specified mesh, independent
+of acceptance. It makes the sequential reference logarithmic in horizon
+in step count, without a clock inversion.
+
+The certificate starts with `g N` and uses scale `Q=gD`, where `D` is
+the launch denominator. Each step supplies a span, nine rows for `Y`,
+nine for `V` and three for the inverse cubes `W` in order 01,02,12.
+Rows are integer numerators in ascending powers of `z`, one row per
+line. [The checker](ThreeBody/ChainCheck.lean) requires exact initial
+values and continuity of `Y,V` (sum of one row = next constant). On
+each closed step, full integer polynomial products and coefficient
+bounds check the same tube and weight tests as TB-32, and
+
+```text
+|B Y′/s + 5Y − V| ≤ 1/N       |B² V′/(40s) − force using W| ≤ 1/N.
+```
+
+These are componentwise tests. The [residual proof](ThreeBody/ChainResidual.lean)
+charges the weight errors too. Set `d=4(1+R)/N`. Then the physical
+position derivative error relative to trial `V` is at most `d/4` and
+the physical velocity derivative error relative to gravity at trial
+`UY` is at most `d/(4U²)`. [Propagation](ThreeBody/ChainStability.lean)
+preserves the bounds `dt` for physical position error and `3dt/U` for
+velocity error. In brief, if `M` is the step's maximum velocity error,
+the normalized position error is at most `(M+d)/5`. The gravity estimate
+and `(t/U)′=1/U²` in physical time give `M≤max(3d,M+2d)/5`, hence
+`M≤3d/4`, enough to close both bounds. There is no per-step reset of
+the accumulated error.
+
+[Chain.verify](ThreeBody/ChainCertificate.lean) proves global existence,
+inclusion for **every** solution with this launch on `[0,T]`, and the
+full width bound on acceptance. The final tick must equal `40T`. The
+coordinates `UY` are rational; the same square-root test as TB-32
+gives a distance radius `4dT+1/Q`. For either method `Cert.dyadic`
+justifies the final rational comparisons: round outward to denominator
+`2^(p+4)`, require containment and numerator gap at most 16. As for
+TB-32, these are theorems about the parsed data and tests. They do not
+verify the parser, compiler, Go code, clock or recorded measurements.
+
+### Reproduce the experiment
+
+[Benchmark source](https://github.com/stefan-ernst/three-body/tree/8c83ec2b912fbe55f99fa627b8974631a4799109)
+on an Apple M4 Pro (14 cores, 48 GiB), macOS 26.6.2 arm64, Go 1.24.1,
+Lean and Mathlib 4.36.0. One child at a time, `GOMAXPROCS=1` and
+`LEAN_NUM_THREADS=1`, no CPU affinity, no separate memory cap. The
+host was shared with development and checks. Five repetitions alternate
+the order of the two methods. Each child has a 20 s wall limit. Cold
+means a new process and a new certificate, not a flushed filesystem cache.
+
+```sh
+lake build
+lake env lean Play.lean
+go build -o .lake/build/bin/powercert ./cmd/powercert
+go build -o .lake/build/bin/parabolic ./cmd/parabolic
+go test ./...
+GOMAXPROCS=1 go run ./cmd/horizon -runs 5 -limit 20s > horizon.csv
+```
+
+Use `-short -runs 1` for a smoke test. To inspect the far checks alone:
+
+```sh
+input=cmd/powercert/testdata/spatial.txt
+.lake/build/bin/powercert -spatial "$input" -degree 13 -work 128 -accuracy 92 > direct.cert
+.lake/build/bin/checkSpatial --timing "$input" direct.cert 0 1 1048576 64
+.lake/build/bin/powercert -spatial "$input" -chain 1048576 -degree 37 -work 138 -accuracy 94 > chain.cert
+.lake/build/bin/checkChain "$input" chain.cert 64 1048576
+```
+
+* Cold `p=64`: `0,1,2,4,…,256` and `2²⁰`. Batch: **all 22** times
+  from 0 through `2²⁰` on the powers-of-two grid. Direct generates and
+  inspects once; sequential integrates and checks each step **once**,
+  reading the requested endpoints on the way. The same final precision
+  is used throughout the batch. The single-time precision sweep is at 1.
+* For `j=log₂ T` (use 0 at time 0), `A=p+j+8`. Direct uses
+  `accuracy=A`, degree `floor((A+14)/8)`, work `A+36`. Chain uses
+  `accuracy=A+2`, degree `floor((A+20)/3)`, work `A+26+j`.
+  `N=2^accuracy`, `g=2^work`. Two extra chain bits equalize the
+  physical position error budgets. These are pilot-based choices,
+  not optimal orders or guaranteed stopping rules. The zero-time
+  direct run pays for the generic formula even though the launch
+  alone suffices; the chain has zero steps.
+* Direct generation uses scale `10D·2^(work+degree+16)` before
+  conversion, chain `D·2^work`. The direct readout uses `p+32` terms
+  for each range-reduced logarithm series; the chain uses no logarithm.
+  Beyond fixed-point generation, integer products and rational operations
+  have arbitrary precision. `work` is not a maximum operand length.
+  For example the squared weight times cubed edge square has scale `Q⁸`;
+  exact log sums and Horner denominators can be much larger. No maximum
+  temporary bit length was instrumented.
+* [The driver](cmd/horizon/main.go) includes Go startup, generation,
+  certificate write, checker startup, parsing, verification, readout,
+  rational output and final dyadic conversion in total time. `inspect_ns`
+  and `query_ns` are subsets of `checker_ns`, summed across a batch.
+  `output_ns` covers the driver's parsing and outward conversion for
+  spatial answers. The control includes cubic inversion in generation;
+  the driver times the adjacent-integer cubic check including parsing
+  as `checker_ns`. `steps` counts cubic comparisons or chain steps.
+  RSS is the larger child peak in bytes, excluding the driver, which
+  also buffers the certificate. Hashing, cross-method overlap comparisons
+  and writing benchmark metadata are outside the totals.
+* `max_width` is a display approximation to the largest **rational**
+  width before outward rounding. `dyadic_p_plus_4` gives the exact
+  signed `lo:hi` numerators in time order, separated by semicolons.
+  Compare original rational intervals for overlap before rounding.
+  `sha256` hashes the producer stdout; `cert_bytes` is its byte count.
+  On timeout there is no answer; zero width and absent timing fields
+  encoded as zeros in such rows are not measurements.
+
+### Measurements
+
+[All 220 observations](cmd/horizon/horizon.csv), 2026-12-16. Median
+total seconds [minimum, maximum] over five runs. The last column counts
+steps of the sequential method. Both spatial methods passed every
+64-bit request; all the corresponding rational intervals overlapped.
+
+| Physical time, `p=64` | Direct | Sequential | Steps |
+|---:|---:|---:|---:|
+| 0 | 0.767 [0.762, 1.828] | 0.009 [0.009, 0.042] | 0 |
+| 1 | 0.787 [0.764, 1.776] | 0.830 [0.819, 1.855] | 19 |
+| 2 | 0.799 [0.793, 1.829] | 1.147 [1.144, 2.869] | 25 |
+| 4 | 0.851 [0.837, 1.658] | 1.465 [1.451, 2.855] | 31 |
+| 8 | 0.869 [0.860, 1.558] | 1.795 [1.790, 4.136] | 37 |
+| 16 | 0.884 [0.877, 1.786] | 2.213 [2.199, 4.564] | 43 |
+| 32 | 0.900 [0.894, 1.568] | 2.566 [2.539, 5.650] | 49 |
+| 64 | 0.927 [0.919, 1.692] | 2.938 [2.919, 5.541] | 55 |
+| 128 | 0.953 [0.941, 1.748] | 3.448 [3.407, 7.337] | 61 |
+| 256 | 1.002 [0.989, 1.450] | 3.845 [3.832, 6.011] | 67 |
+| 1,048,576 | 1.434 [1.418, 2.094] | 10.479 [10.449, 14.427] | 139 |
+| 22 times through 1,048,576 | 1.556 [1.539, 2.225] | 10.503 [10.480, 16.747] | 139 |
+
+At the far time, both cold and batch, **both methods returned**
+
+```text
+[15471909572348963189877079957, 15471909572348963189877079962] / 2^68.
+```
+
+That width is `5/2⁶⁸` after rounding, from rational widths about
+`1.524659·10⁻²⁰` before rounding. All five copies of each certificate
+had the same hash, including between the far single and batch cases
+for each method. This is an implementation speed ratio of **7.30**
+for the far single and **6.75** for the batch (sequential median
+divided by direct median). The ranges overlap at short horizons;
+the data do not locate a reliable crossover there.
+
+Far cases, median milliseconds except peak child RSS (maximum MiB)
+and file size (bytes). Medians of parts need not sum to the median
+total. Inspection and readout are **inside** checker wall time.
+
+| Method | Generate | Checker | Inspect | Readout, sum | Total / answer | RSS | Bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Direct, one | 24.6 | 1,410 | 1,397 | 6.108 | 1,434.5 | 11.02 | 11,058 |
+| Chain, one | 141.5 | 10,339 | 10,069 | 0.071 | 10,478.6 | 8.81 | 2,287,317 |
+| Direct, 22 | 24.5 | 1,532 | 1,395 | 122.051 | 70.7 | 11.09 | 11,058 |
+| Chain, 22 | 143.2 | 10,359 | 10,086 | 1.436 | 477.4 | 8.81 | 2,287,317 |
+
+**Where time went.** Most of the difference is verification. After
+inspection, reading out an endpoint already on the mesh is cheaper
+than evaluating the formula: 0.065 vs 5.55 ms per answer in the batch.
+That does not price a new off-mesh time. Conversely, direct inspection
+is reused across queries, not free on a cold call. Increasing `T` from
+1 to `2²⁰` at 64 bits multiplied the median total by about 1.82 for
+direct and 12.62 for sequential. Both used more precision and higher
+degree. The direct count of zero time steps does not imply constant cost.
+
+| `T=1`, absolute bits | Direct, seconds | Sequential, seconds |
+|---:|---:|---:|
+| 32 | 0.191 [0.186, 0.259] | 0.348 [0.344, 0.480] |
+| 64 | 0.787 [0.764, 1.776] | 0.830 [0.819, 1.855] |
+| 128 | 4.767 [4.752, 6.584] | 2.544 [2.516, 3.543] |
+| 256 | 5/5 checker timeouts | 8.989 [8.928, 9.161] |
+
+**Timeout diagnosis, separate from the five runs.** One replay with
+a 150 s checker limit reproduced the two 256-bit certificate hashes.
+Both passed, their rational intervals overlapped, and they rounded to
+the same dyadic interval of width `6/2²⁶⁰`. Direct inspection alone
+took 45.44 s. This explains the five missing answers without converting
+the timeouts into successful measurements. Replay with the commands
+above, changing direct `(degree,work,accuracy)` to `(34,300,264)`,
+chain to `(94,290,266)`, `-chain 1`, and checker arguments after the
+certificate to `0 1 1 256` and `256 1` respectively.
+
+The control passed every run. From 1 to `2²⁰` at 64 bits its exact
+cubic search rose from 66 to 80 comparisons. Median total times were
+3.94 [3.34, 8.99] and 4.15 [4.11, 5.49] **ms**, including process
+startup, with median independent checks of 0.020 and 0.021 ms. Width
+was exactly `2⁻⁶⁴`. This is a control for inversion, not evidence that
+the spatial IVP admits a comparable cubic.
+
+The [chain regression](cmd/powercert/chain_test.go) also rejects a
+one-unit discontinuity at the second step, insufficient degree, extra
+steps after the requested endpoint and a tighter width. The [driver
+regression](cmd/horizon/main_test.go) checks outward rounding and a
+case where the rational interval fits but its rounded width fails.
+These results apply to the stated launch, horizons, orders and
+implementations. They give no lower bound on validated integration,
+general complexity upper bound for rounded generation, or comparison
+with an optimized external solver.

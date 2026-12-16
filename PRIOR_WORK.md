@@ -1028,6 +1028,32 @@ comparison, not a lower bound or a claim to a new integration method.
   reuse its prefix and exploit expansion too. We did not find this exact
   head-to-head in the sample; this does not establish exclusivity.
 
+**Recheck.** Searching for `three-body validated Taylor horizon` in
+Lean also turned up LeanPool's [FigureEight checker](https://github.com/LeanPool/lean-pool/blob/e1ecfb114478020a885a4484e07c2359cb5e677c/LeanPool/FigureEight/Checker.lean)
+and [step and run soundness](https://github.com/LeanPool/lean-pool/blob/e1ecfb114478020a885a4484e07c2359cb5e677c/LeanPool/FigureEight/Soundness/Step.lean).
+It already checks integer interval Taylor steps, with a Picard box,
+`2^80` scale, regularized planar flow and fixed steps in the shooting
+run. [jacobrsullivan/3body](https://github.com/jacobrsullivan/3body)
+investigates lift-integrability obstructions. Checked the repositories,
+branches, visible forks and issue/PR results; these are different tasks.
+Rechecked flyryan at `4c5434b` (`validated_step` uses an order-plus-one
+tube remainder) and the pinned `SpaceSharedFast.all_queries` theorem
+(a shared series budget for a window under nonzero angular momentum).
+Neither a validated chain nor reuse is new. Our [chain proof](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/ChainCertificate.lean)
+uses variable physical spans and full polynomial defects, with an
+expansion-specific invariant on both state components. The [mesh proof](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/ChainMesh.lean)
+counts steps, not the cost of obtaining acceptable rounded polynomials.
+
+**Result.** The [matched measurements](https://github.com/stefan-ernst/three-body/blob/main/COST.md#matched-spatial-horizons-tb-16)
+favor the direct formula for both one answer and the 22-time grid
+through `2²⁰` at 64 bits on this launch. Most time went into checking
+the proposals. At time 1 and 128 bits the sequential implementation
+won; at 256 bits the direct checker exceeded the 20 s budget but
+accepted the same proposal on a longer replay. This compares our
+two implementations, not CAPD, flyryan or an optimal
+solver. It establishes neither a uniform speedup nor a new complexity
+class. Public searches cannot exclude parallel work.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
