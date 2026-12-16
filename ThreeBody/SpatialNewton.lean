@@ -34,7 +34,7 @@ private theorem realPrim {f : ℝ → State} (hc : ContinuousOn f ray)
   exact intervalIntegral.integral_congr fun s hs => hf _ (by
     rw [uIcc_of_le ht] at hs; exact hs.1)
 
-private theorem realRoot (p : Triple) (i j : Body) :
+theorem realRoot (p : Triple) (i j : Body) :
     root (lift p) i j = ↑(separation (p i) (p j)) := by
   have e : quad (lift p) i j = ↑(∑ k, (p j k-p i k)^2) := by
     simp [quad,edge,lift]

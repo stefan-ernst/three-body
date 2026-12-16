@@ -9,7 +9,21 @@ basis. We use derivatives here, so products carry binomial factors. -/
 @[expose] public section
 noncomputable section
 namespace ThreeBody.Escape.Coupling.Deform
-open Filter Topology Finset
+open Filter Topology Finset Metric
+
+theorem zero_mem : D ∈ 𝓝 (0:ℂ) := ball_mem_nhds _ (by norm_num)
+
+theorem project {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+    (p : E →L[ℂ] ℂ) {f : ℂ → E} (d : DifferentiableOn ℂ f D) (n : ℕ) :
+    iteratedDeriv n (fun z => p (f z)) 0 = p (iteratedDeriv n f 0) := by
+  induction n generalizing f with
+  | zero => simp
+  | succ n ih =>
+    rw [iteratedDeriv_succ',iteratedDeriv_succ',← ih (d.deriv isOpen_ball)]
+    apply EventuallyEq.iteratedDeriv_eq
+    filter_upwards [zero_mem] with z hz
+    exact (p.hasFDerivAt.comp_hasDerivAt z
+      (d.differentiableAt (isOpen_ball.mem_nhds hz)).hasDerivAt).deriv
 
 abbrev Scalar := ℝ → ℂ → ℂ
 def jet (f : Scalar) (n : ℕ) (t : ℝ) := iteratedDeriv n (f t) 0
@@ -110,15 +124,19 @@ theorem root (a : Known n f) (d : ∀ t ≥ 0, AnalyticAt ℂ (g t) 0)
       field_simp
       ring
 
-theorem shift (a : Known n f) (t : ℝ) (ht : 0 ≤ t) :
+theorem shift_of_analytic {t : ℝ} (a : AnalyticAt ℂ (f t) 0) (n : ℕ) :
     iteratedDeriv (n+1) (fun z => z * f t z) 0 = (n+1:ℂ)*jet f n t := by
   change iteratedDeriv (n+1) (fun z => id z * f t z) 0 = _
   rw [iteratedDeriv_fun_mul (f:=id) analyticAt_id.contDiffAt
-    (a.analytic t ht).contDiffAt,sum_range_succ',sum_range_succ']
+    a.contDiffAt,sum_range_succ',sum_range_succ']
   have e : ∀ k : ℕ, iteratedDeriv (k+1+1) (id : ℂ → ℂ) 0 = 0 := by
     intro k
     simp [iteratedDeriv_id]
   simp [e,jet]
+
+theorem shift (a : Known n f) (t : ℝ) (ht : 0 ≤ t) :
+    iteratedDeriv (n+1) (fun z => z * f t z) 0 = (n+1:ℂ)*jet f n t :=
+  shift_of_analytic (a.analytic t ht) n
 
 end Known
 end ThreeBody.Escape.Coupling.Deform

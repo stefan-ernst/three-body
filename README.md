@@ -20,9 +20,9 @@ same unit launch using just arithmetic, `√2` and one logarithm at the
 requested time in each finite approximation. A [checked power-log formula](#certify-a-power-log-formula)
 encloses the base at `t=1,048,575` to 44 bits without time steps. For a single
 query the sequential solver was faster in all our comparisons.
-[A spatial convergence theorem](#how-many-terms-for-a-spatial-launch)
-also gives an advance bound on the number of terms for an open set
-of initial conditions, with examples for every positive mass triple.
+[A finite spatial formula](#how-many-terms-for-a-spatial-launch)
+gives an advance error bound for an open set of initial conditions,
+with examples for every positive mass triple.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
 and the [prior-work comparison](PRIOR_WORK.md).
@@ -65,10 +65,24 @@ The series is in a parameter that changes both velocity and gravity,
 not in time. [Play.lean](Play.lean) checks the example `m=(1,2,3)`,
 `P=((0,0,0),(10,0,0),(0,12,0))`, `V=((0,0,0),(50,0,0),(0,60.05,0.05))`.
 With `R=8` and `t=1,048,575`, `k=23` works: **87 terms for 64 bits**.
-This proves a truncation bound. The spatial coefficients still involve
-integrals; the earlier Go evaluator is specific to the symmetric launch.
+
+**What do we evaluate?** For `n ≥ 1`, put `U = 1+5t`. Each approximate
+position coordinate is
+
+```text
+U × ∑_{j=0}^{n−1} ∑_{l=0}^j c[j,l] (log U)^l / U^j .
+```
+
+The [finite recurrence](ThreeBody/SpatialRecurrence.lean) builds the
+coefficients using only arithmetic on the launch entries and the three
+initial distances. No orbit samples, fitted scattering data or time
+integration are required. Share one logarithm across coordinates and
+take the Euclidean length of the approximate edge. Lean proves the
+[resulting distance bound](ThreeBody/SpatialReadout.lean) in exact
+arithmetic. The example checks the bound without numerically evaluating
+the 87-term formula. The earlier Go evaluator is for the symmetric launch.
 See [derivation and costs](COST.md#spatial-truncation-tb-29) and
-[overlapping work](PRIOR_WORK.md#tb-28--public-overlap-check-for-spatial-escape).
+[overlapping work](PRIOR_WORK.md#tb-31--spatial-coefficient-generation).
 
 ## A distance with a direct formula but no finite linear predictor
 

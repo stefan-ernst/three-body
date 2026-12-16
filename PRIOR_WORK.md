@@ -802,8 +802,8 @@ positive mass triple at a suitable scale. With the [explicit finite
 launch hypotheses](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialForce.lean)
 it gives a [global solution](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialNewton.lean)
 and a full distance width `≤ Rt/2ⁿ` after `n` terms for every pair
-and every `t ≥ 0`. This is a bound on exact Taylor truncation, not
-bit cost or a method of computing the spatial coefficients yet.
+and every `t ≥ 0`. This bounds exact Taylor truncation. TB-31 below
+addresses coefficient generation separately from bit cost.
 
 * A second pass using `Chazy extension:lean in:file` found a closer
   antecedent inside the Maderna–Venturelli submission:
@@ -834,6 +834,56 @@ bit cost or a method of computing the spatial coefficients yet.
   `threebody`, `Chazy` and `celestial mechanics` was metadata only.
   Rechecked flyryan through `4c5434b` (further documentation), bentley-14
   and jspaulding42. No exclusion of parallel work follows from this search.
+
+## TB-31 · Spatial coefficient generation
+
+**Decision (2026-12-16, before implementation).** Reuse the TB-24
+monomial primitives and TB-29 disk. Prove a finite recurrence for the
+actual spatial coefficients, with a degree bound over the field generated
+by launch entries and initial lengths. Separate the number of monomial
+slots from expression size, precision and evaluation costs.
+
+* GitHub code searches included `"three-body" "Taylor recurrence"`,
+  `"power-log" "Newtonian"`, `"Chazy" "recurrence" "scattering"`,
+  `"homotopy" "three-body" "convergent series"` and `"iteratedDeriv"
+  "Chazy" extension:lean`. Checked branches and open issues/PRs of
+  the TB-28 leads, PaperLib and the following projects, and visible
+  forks of the dynamics leads. The [hyperchoreography manuscript](https://github.com/lycium/hyperchoreography/blob/19d3e8b97c5f56e8c958a68e5cf1fbb391b82fb1/paper/hyperchoreography.tex)
+  already uses the squared-distance and power recurrences for spatial
+  pair forces, with interval time steps for shooting. [Senamakel's
+  flow layer](https://github.com/senamakel/three-body-problem/blob/24eee6bd4975d784b3ac878602e35c2633425b14/three_bodies/leaves/b4-t-termination-flow-chazy-escape.md)
+  studies computability under a separation promise and explicitly
+  identifies unformalized steps. [Chamo and Eliaz](https://github.com/zozo123/threebody-closing-the-open)
+  continue planar periodic orbits. No equivalent all-time spatial
+  launch recurrence identified in this sample.
+* [PaperLib](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumericalAnalysis/TimeIntegration/TaylorRecurrence.lean)
+  uses the same Lean release. `taylorCoeff_mul`, `taylorCoeff_inv`
+  and `taylorCoeff_rpow_const_comp_succ` cover normalized jets (the
+  last for positive real bases). Use Mathlib's Leibniz rule as in
+  TB-24 for unnormalized complex derivatives; the extra work is the
+  finite representation of their time dependence and its connection
+  to the actual fixed point. The generic arithmetic is established.
+* Rechecked [flyryan HC4–5](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/escape_computation.md),
+  [the atlas tail](https://github.com/jspaulding42/three-body-regularized-atlas/blob/a51b5d9a1d6c17986b9d1e7866497ec004b04e4a/docs/hyperbolic-scattering-fixed-point-convergence-lemma.md)
+  and [Wu, proofs of Theorems 1–2](https://arxiv.org/pdf/2611.11945).
+  Power–log rows and force coefficient recurrences at infinity already
+  exist. Here the expansion index counts derivatives of the **launch
+  deformation**. The time rows occur inside each derivative and must
+  work down to zero without fitting any scattering data.
+
+**Result and recheck (2026-12-16).** [The verified generator](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialRecurrence.lean)
+uses the same differential power identity as hyperchoreography and
+PaperLib, with binomial weights because the table holds derivatives.
+The [collected readout](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialReadout.lean)
+now has the TB-29 width guarantee. It uses only the finite launch,
+arithmetic, initial square roots, one shared logarithm and a final
+distance square root. The degree bound gives a triangular table,
+not a bound on the cost of generating or rounding it. Repeated the
+GitHub recurrence and Chazy searches, checked current heads of the
+closest implementations and revisited [Duignan et al., §4](https://arxiv.org/html/1910.05871v2#S4).
+The distinction from the scattering expansions is still the finite
+initial data and advance error order for every forward time. No claim
+of priority or faster evaluation follows.
 
 ## Research priorities
 

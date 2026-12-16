@@ -49,7 +49,7 @@ theorem widen (hf : Rows d n f) (h : n ≤ m) : Rows d m f := by
   | scale c hc _ a => exact a.scale c hc
   | congr _ e a => exact a.congr e
 
-private theorem ac (j k : ℕ) : ContinuousOn (atom j k) ray := by
+theorem ac (j k : ℕ) : ContinuousOn (atom j k) ray := by
   have u : ContinuousOn (fun t : ℝ => 1+5*t) ray := by fun_prop
   have s : ContinuousOn S ray := Complex.continuous_ofReal.comp_continuousOn
     (u.log fun t ht => by have : 0 ≤ t := ht; positivity)
@@ -173,6 +173,17 @@ theorem kick (hf : Rows 0 n f) :
       rw [uIcc_of_le ht] at hs
       rw [e s hs.1]
 
+theorem resonance {t : ℝ} (ht : 0 ≤ t) :
+    1/5 * atom 1 1 t = prim (atom 1 0) t / U t := by
+  have eq := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f:=fun s => S s / 5) (f':=atom 1 0) (fun s hs => by
+      rw [uIcc_of_le ht] at hs
+      apply ((ds hs.1).div_const 5).congr_deriv
+      simp [atom]; ring) (onArc (ac 1 0) le_rfl ht)
+  rw [prim,eq]
+  simp [atom,S]
+  ring
+
 theorem drift (hf : Rows 1 n f) (hn : 1 ≤ n) :
     Rows 0 n (fun t => prim f t / U t) := by
   have inv : Rows 0 n (fun t => 1 / U t) :=
@@ -197,15 +208,7 @@ theorem drift (hf : Rows 1 n f) (hn : 1 ≤ n) :
         subst k
         apply ((Rows.row (gap:=0) 1 1 (by decide) (by decide) hn).scale (1/5)
           (K.div_mem K.one_mem (by simp))).congr
-        intro t ht
-        have eq := intervalIntegral.integral_eq_sub_of_hasDerivAt
-          (f:=fun s => S s / 5) (f':=atom 1 0) (fun s hs => by
-            rw [uIcc_of_le ht] at hs
-            apply ((ds hs.1).div_const 5).congr_deriv
-            simp [atom]; ring) (onArc (ac 1 0) le_rfl ht)
-        rw [prim,eq]
-        simp [atom,S]
-        ring
+        exact fun _ ht => resonance ht
       | succ j =>
         have b := lower (d:=0) (n:=n-1) j k (by omega) (by omega)
         have i : Rows 0 1 (fun t => 1/U t) :=

@@ -172,13 +172,15 @@ theorem fixed (hz : z ∈ D) (ht : 0 ≤ t) :
     (Eventually.of_forall fun k =>
       h.contract (h.fits k hz) (h.valid hz) hz (by positivity) (d k) ht)
 
-theorem analytic (ht : 0 ≤ t) : DifferentiableOn ℂ (a.displacement t) D := by
-  have d (s : ℝ) (hs : 0 ≤ s) : DifferentiableOn ℂ (fun z => a.correction z s) D := by
-    have l : TendstoUniformlyOn (fun n z => a.iter n z s) (fun z => a.correction z s) atTop D :=
-      (h.uniform.comp (fun z => (z,s))).mono (fun _ hz => ⟨hz,hs⟩)
-    exact l.tendstoLocallyUniformlyOn.differentiableOn
-      (Eventually.of_forall fun n => h.hol n s hs) isOpen_ball
-  exact prim_holo (fun _ hz => (h.valid hz).cont) d (fun _ hz => (h.valid hz).bound) ht
+theorem correction_holo (s : ℝ) (hs : 0 ≤ s) :
+    DifferentiableOn ℂ (fun z => a.correction z s) D := by
+  have l : TendstoUniformlyOn (fun n z => a.iter n z s) (fun z => a.correction z s) atTop D :=
+    (h.uniform.comp (fun z => (z,s))).mono (fun _ hz => ⟨hz,hs⟩)
+  exact l.tendstoLocallyUniformlyOn.differentiableOn
+    (Eventually.of_forall fun n => h.hol n s hs) isOpen_ball
+
+theorem analytic (ht : 0 ≤ t) : DifferentiableOn ℂ (a.displacement t) D :=
+  prim_holo (fun _ hz => (h.valid hz).cont) h.correction_holo (fun _ hz => (h.valid hz).bound) ht
 
 theorem tail (ht : 0 ≤ t) (n : ℕ) :
     ‖a.displacement t 1-trunc (a.displacement t) 1 n‖ ≤ R*t/8/2^n :=

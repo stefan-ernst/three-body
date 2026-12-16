@@ -11,17 +11,6 @@ noncomputable section
 namespace ThreeBody.Escape.Coupling.Deform
 open Filter Topology Metric Set
 
-private theorem project (p : Axis) {f : ℂ → V} (d : DifferentiableOn ℂ f D) (n : ℕ) :
-    iteratedDeriv n (fun z => p (f z)) 0 = p (iteratedDeriv n f 0) := by
-  induction n generalizing f with
-  | zero => simp
-  | succ n ih =>
-    rw [iteratedDeriv_succ',iteratedDeriv_succ',← ih (d.deriv isOpen_ball)]
-    apply EventuallyEq.iteratedDeriv_eq
-    filter_upwards [zero_mem] with z hz
-    exact (p.hasFDerivAt.comp_hasDerivAt z
-      (d.differentiableAt (isOpen_ball.mem_nhds hz)).hasDerivAt).deriv
-
 private theorem acc_cont (z : ℂ) (hz : z ∈ D) : ContinuousOn (acceleration z) ray :=
   (flow.reg hz).cont_acc _
 private theorem acc_holo (t : ℝ) (ht : 0 ≤ t) :

@@ -25,8 +25,6 @@ def horizontal : Scalar := fun t z =>
 def vertical : Scalar := fun t z =>
   -3 * (coord yAxis t z * ((radius t z)⁻¹ * (radius t z)⁻¹ * (radius t z)⁻¹))
 
-theorem zero_mem : D ∈ 𝓝 (0:ℂ) := ball_mem_nhds _ (by norm_num)
-
 theorem free_path {t : ℝ} (ht : 0 ≤ t) : path t 0 = (U t,U t) := by
   have v (s : ℝ) (hs : 0 ≤ s) : flow.v 0 s = (5,5) := by
     rw [flow.eqn (mem_of_mem_nhds zero_mem) hs]
