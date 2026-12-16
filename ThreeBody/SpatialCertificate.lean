@@ -54,10 +54,9 @@ theorem Valid.readout (h : q.Valid) (hl : (q.point t n:ℝ) ∈ Cells.I) (i k : 
   push_cast
   rw [arg]
 
-private theorem sqrt_check {y : ℚ} (hq : 0 < (q.Q:ℝ)) (hy : 0 ≤ y)
-    (lo : y^2 ≤ normSq (q.coord t n) i j)
-    (hi : normSq (q.coord t n) i j ≤ (y+1/q.Q)^2) :
-    |separation (q.sample t n i) (q.sample t n j)-(y:ℝ)| ≤ 1/q.Q := by
+theorem sqrt_check {y : ℚ} {Q : ℤ} {z : Grid ℚ} (hq : 0 < (Q:ℝ)) (hy : 0 ≤ y)
+    (lo : y^2 ≤ normSq z i j) (hi : normSq z i j ≤ (y+1/Q)^2) :
+    |separation (fun k => z i k) (fun k => z j k)-(y:ℝ)| ≤ 1/Q := by
   have a := Rat.cast_le (K:=ℝ) |>.mpr lo
   have b := Rat.cast_le (K:=ℝ) |>.mpr hi
   simp only [normSq,cast_sum,Rat.cast_pow,Rat.cast_sub,Rat.cast_add,Rat.cast_div,
@@ -65,7 +64,7 @@ private theorem sqrt_check {y : ℚ} (hq : 0 < (q.Q:ℝ)) (hy : 0 ≤ y)
   have p : 0 ≤ (y:ℝ) := Rat.cast_nonneg.mpr hy
   have l := Real.le_sqrt_of_sq_le a
   have r := Real.sqrt_le_iff.mpr ⟨by positivity,b⟩
-  unfold separation sample
+  unfold separation
   rw [abs_of_nonneg (sub_nonneg.mpr l)]
   linarith
 
@@ -88,7 +87,8 @@ theorem verify {a : Answer} (ok : q.inspect) (out : q.query t n bits i j = some 
     have hl : (q.point t n:ℝ) ∈ Cells.I := ⟨Rat.cast_nonneg.mpr l,by exact_mod_cast r⟩
     have h0 := (abs_nonneg _).trans (h.readout hl 0 0)
     have d := change_bound _ _ i j h0 (h.readout hl)
-    have e := (abs_sub_le _ _ _).trans (add_le_add d (sqrt_check h.denom y lo hi))
+    have e := (abs_sub_le _ _ _).trans
+      (add_le_add d (sqrt_check (z:=q.coord t n) h.denom y lo hi))
     rw [← Option.some.inj out]
     constructor
     · intro x v s hx hv

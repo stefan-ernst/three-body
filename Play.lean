@@ -1,5 +1,7 @@
 module
 
+import ThreeBody.ChainCertificate
+import ThreeBody.ChainMesh
 import ThreeBody.Collinear
 import ThreeBody.CouplingImpulse
 import ThreeBody.DeformReadout
@@ -23,6 +25,14 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#check Spatial.Cert.Chain.verify
+#print axioms Spatial.Cert.Chain.propagate
+#print axioms Spatial.Cert.Chain.Step.Valid.advance
+#print axioms Spatial.Cert.Chain.Covers.walk
+#print axioms Spatial.Cert.Chain.verify
+#print axioms Spatial.Cert.Chain.Mesh.horizon
+#print axioms Spatial.Cert.dyadic
 
 #check Spatial.Cert.Plan.verify
 #print axioms Spatial.Cert.Data.admits

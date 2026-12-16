@@ -993,6 +993,41 @@ the generator is untrusted. Unlike stepwise Taylor certification,
 one polynomial defect bound covers the forward ray, with a readout
 budget that grows with physical time. No general bit-cost result follows.
 
+## TB-16 · Matched horizon experiment
+
+**Decision (2026-12-16, before implementation).** Compare TB-32 with
+sequential Taylor integration on the **same** spatial launch. Reuse
+the normalized pair-force checks and price both the position and
+velocity equation defects. Let physical step sizes grow geometrically,
+landing exactly at the requested powers of two. Carry a continuous
+rounded polynomial chain and prove an error envelope in Lean. Charge
+generation, inspection and readout for both cold and shared-prefix
+queries, check dyadic containment and overlap, and retain TB-19's
+parabolic cubic as a separate control. This is an implementation
+comparison, not a lower bound or a claim to a new integration method.
+
+* Refreshed GitHub code, repository, issue and PR searches for interval
+  Taylor, Chazy forecasts, validated integration and three-body benchmarks.
+  Checked branches, open issues/PRs and visible forks for flyryan,
+  CAPD, Shadowhusky, senamakel, bentley-14, Principia and the regularized
+  atlas. [Shadowhusky](https://github.com/Shadowhusky/three-body/blob/1ff679cc77bab43ce6cf255d43176a5af4c600b5/research/proof.py)
+  uses Arb Taylor enclosures and Krawczyk for symmetric relative periodic
+  orbits. [senamakel](https://github.com/senamakel/three-body-problem/blob/24eee6bd4975d784b3ac878602e35c2633425b14/three_bodies/leaves/b4-x-integration-validated-flow.md)
+  explicitly labels the flow applications conditional. The
+  [atlas](https://github.com/jspaulding42/three-body-regularized-atlas/tree/a51b5d9a1d6c17986b9d1e7866497ec004b04e4a)
+  checks supplied planar chains; Principia's Chazy document concerns
+  classification. These are different outputs.
+* [CAPD::DynSys](https://arxiv.org/pdf/2010.07097) and
+  [OdeSolver](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/dynsys/OdeSolver.hpp)
+  combine validated one-step solvers and step control. [Biscani–Izzo](https://arxiv.org/pdf/2105.00800)
+  benchmark high-order floating-point Taylor integration, not a proof
+  of a prescribed enclosure. The pinned foundation already provides a
+  [dyadic Picard-tube/Taylor solver](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/checks/src/validated_three_body.py),
+  [shared series](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/Reuse.md)
+  and a fast-forecast draft (Theorem AA, see TB-10). A baseline should
+  reuse its prefix and exploit expansion too. We did not find this exact
+  head-to-head in the sample; this does not establish exclusivity.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

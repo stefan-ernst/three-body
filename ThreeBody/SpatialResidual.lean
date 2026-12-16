@@ -20,9 +20,11 @@ private theorem run_sum (b : Ix → Table) :
 
 def W (q : Plan) (t : ℝ) (i j : Body) := run (q.weight i j) t/q.Q
 
-def model (q : Plan) (t : ℝ) (i k : Body) :=
+def weighted (a : Input) (p : Triple) (w : Grid ℝ) (i k : Body) :=
   ∑ j, if i = j then 0 else
-    q.data.input.m j * (q.pos t j k-q.pos t i k) * q.W t i j
+    a.m j * (p j k-p i k) * w i j
+
+def model (q : Plan) (t : ℝ) := weighted q.data.input (q.pos t) (q.W t)
 
 namespace Valid
 variable (h : q.Valid)
@@ -72,7 +74,7 @@ theorem weight_error (ht : 0 ≤ t) (i j : Body) (ij : i ≠ j) :
 
 private theorem model_eq (i k : Body) :
     run (q.force i k) t = q.model t i k * q.Q^3 := by
-  rw [force,run_sum,model,Finset.sum_mul]
+  rw [force,run_sum,model,weighted,Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro j _
   by_cases ij : i = j
@@ -99,59 +101,70 @@ theorem accel_error (ht : 0 ≤ t) (i k : Body) :
   field_simp
   ring
 
-private theorem term (ht : 0 ≤ t) (i j k : Body) (ij : i ≠ j) :
-    |q.data.input.m j*(q.pos t j k-q.pos t i k)/separation (q.pos t i) (q.pos t j)^3| ≤
-      q.data.input.m j*(4/q.data.R^2) := by
-  have ha := Data.admits h.admission
+end Valid
+
+variable {a : Input} {R : ℝ} {p : Triple}
+
+private theorem term (ha : Admits a R) (near : ‖lift p-lift a.p‖ ≤ R/80)
+    (i j k : Body) (ij : i ≠ j) :
+    |a.m j*(p j k-p i k)/separation (p i) (p j)^3| ≤ a.m j*(4/R^2) := by
   have r := ha.radius
   have m := ha.positive j
-  obtain ⟨u,v⟩ := ha.size ((h.near ht).trans (by linarith)) ij
-  let l := separation (q.pos t i) (q.pos t j)
+  obtain ⟨u,v⟩ := ha.size (near.trans (by linarith)) ij
+  let l := separation (p i) (p j)
   have l0 : 0 ≤ l := Real.sqrt_nonneg _
   rw [realRoot,Complex.norm_of_nonneg l0] at u
   have w := v k
   simp only [edge,lift,← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs] at w
   rw [realRoot,Complex.norm_of_nonneg l0] at w
-  have lp : 0 < l := by change q.data.R^2/2 ≤ l^2 at u; nlinarith
+  have lp : 0 < l := by change R^2/2 ≤ l^2 at u; nlinarith
   rw [abs_div,abs_mul,abs_of_pos m,abs_of_pos (pow_pos lp _),mul_div_assoc]
   apply mul_le_mul_of_nonneg_left _ m.le
   apply (div_le_div_of_nonneg_right w (pow_nonneg l0 3)).trans
   change 2*l/l^3 ≤ _
   rw [show 2*l/l^3 = 2/l^2 by field_simp,div_le_div_iff₀ (by positivity) (by positivity)]
-  change q.data.R^2/2 ≤ l^2 at u
+  change R^2/2 ≤ l^2 at u
   linarith
 
-theorem residual (ht : 0 ≤ t) (i k : Body) :
-    |accel q.data.input.m (q.pos t) i k-q.f t i k| ≤ (1+q.data.R)/q.N := by
-  have ha := Data.admits h.admission
+theorem weighted_error (ha : Admits a R) (near : ‖lift p-lift a.p‖ ≤ R/80)
+    {w : Grid ℝ} {N : ℝ} (n : 0 < N)
+    (hw : ∀ i j, i ≠ j → |1-separation (p i) (p j)^3*w i j| ≤ 1/N) (i k : Body) :
+    |accel a.m p i k-weighted a p w i k| ≤ R/N := by
   have r := ha.radius
-  have n := h.Npos
-  apply (abs_sub_le _ (q.model t i k) _).trans
-  rw [add_comm (1:ℝ),add_div]
-  apply add_le_add _ (h.accel_error ht i k)
-  rw [accel,model,← Finset.sum_sub_distrib]
+  rw [accel,weighted,← Finset.sum_sub_distrib]
   apply (Finset.abs_sum_le_sum_abs _ _).trans
-  apply le_trans (b:=∑ j, q.data.input.m j*(4/q.data.R^2)*(1/q.N))
+  apply le_trans (b:=∑ j, a.m j*(4/R^2)*(1/N))
   · apply Finset.sum_le_sum
     intro j _
     have m := ha.positive j
     by_cases ij : i = j
     · simp only [ite_eq_left ij,sub_self,abs_zero]; positivity
     simp only [ite_eq_right ij]
-    let l := separation (q.pos t i) (q.pos t j)
+    let l := separation (p i) (p j)
     have lp : l ≠ 0 := by
-      have e := (ha.size ((h.near ht).trans (by linarith)) ij).1
+      have e := (ha.size (near.trans (by linarith)) ij).1
       rw [realRoot,Complex.norm_real,Real.norm_eq_abs,sq_abs] at e
-      change q.data.R^2/2 ≤ l^2 at e
+      change R^2/2 ≤ l^2 at e
       intro z; rw [z] at e; nlinarith
-    have eq (c : ℝ) : c/l^3-c*q.W t i j = c/l^3*(1-l^3*q.W t i j) := by field_simp
+    have eq (c : ℝ) : c/l^3-c*w i j = c/l^3*(1-l^3*w i j) := by field_simp
     rw [eq,abs_mul]
-    exact mul_le_mul (h.term ht i j k ij) (h.weight_error ht i j ij) (abs_nonneg _) (by positivity)
+    exact mul_le_mul (term ha near i j k ij) (hw i j ij) (abs_nonneg _) (by positivity)
   · rw [← Finset.sum_mul,← Finset.sum_mul,← div_eq_mul_one_div]
     apply div_le_div_of_nonneg_right _ n.le
-    apply (mul_le_mul_of_nonneg_right ha.small.le (by positivity : 0 ≤ 4/q.data.R^2)).trans
+    apply (mul_le_mul_of_nonneg_right ha.small.le (by positivity : 0 ≤ 4/R^2)).trans
     field_simp
     linarith
+
+namespace Valid
+variable (h : q.Valid)
+include h
+
+theorem residual (ht : 0 ≤ t) (i k : Body) :
+    |accel q.data.input.m (q.pos t) i k-q.f t i k| ≤ (1+q.data.R)/q.N := by
+  apply (abs_sub_le _ (q.model t i k) _).trans
+  rw [add_comm (1:ℝ),add_div]
+  exact add_le_add (weighted_error (Data.admits h.admission) (h.near ht) h.Npos
+    (h.weight_error ht) i k) (h.accel_error ht i k)
 
 theorem trajectory (ht : 0 ≤ t) (i k : Body) :
     |q.data.input.position t i k-q.x t i k| ≤ t*((1+q.data.R)/q.N) := by

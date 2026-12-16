@@ -255,6 +255,7 @@ func main() {
 	method := flag.String("method", "deform", "deform, shoot (averaged), or raw (unaveraged shooting)")
 	time := flag.String("time", "", "optional natural time for unverified estimates on stderr")
 	spatial := flag.String("spatial", "", "rational spatial launch file (deform only)")
+	chain := flag.String("chain", "", "propose sequential Taylor steps through natural T for -spatial")
 	accuracy := flag.Int("accuracy", 96, "spatial residual target in bits")
 	flag.Parse()
 	if *spatial != "" {
@@ -262,10 +263,17 @@ func main() {
 		flag.Visit(func(f *flag.Flag) { set[f.Name] = true })
 		if !set["degree"] {
 			*degree = 12
+			if *chain != "" {
+				*degree = (*accuracy + 18) / 3
+			}
 		}
 		if !set["work"] {
 			*work = 144
 		}
+	}
+	if *chain != "" && (*spatial == "" || *time != "") {
+		fmt.Fprintln(os.Stderr, "-chain requires -spatial and no -time")
+		os.Exit(2)
 	}
 	if flag.NArg() != 0 || *degree < 1 || *degree > 160 || *work < 1 || *work > 4096 {
 		fmt.Fprintln(os.Stderr, "require degree 1..160 and work 1..4096")
@@ -285,7 +293,13 @@ func main() {
 		if *time == "" {
 			t = nil
 		}
-		if err := generateSpatial(*spatial, out, os.Stderr, *degree, *work, *accuracy, t); err != nil {
+		var err error
+		if *chain != "" {
+			err = generateChain(*spatial, out, *degree, *work, *accuracy, *chain)
+		} else {
+			err = generateSpatial(*spatial, out, os.Stderr, *degree, *work, *accuracy, t)
+		}
+		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}

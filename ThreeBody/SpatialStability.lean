@@ -22,7 +22,7 @@ theorem lift_bound {p q : Triple} {b : ℝ} (hb : 0 ≤ b)
     (pi_norm_le_iff_of_nonneg hb).mpr fun k => ?_
   simpa [lift,← Complex.ofReal_sub,Real.norm_eq_abs] using h i k
 
-private theorem gravity (h : Admits a R) (ht : 0 ≤ t) (p : Triple)
+theorem gravity (h : Admits a R) (ht : 0 ≤ t) (p : Triple)
     (hp : ‖lift p-lift a.p‖ ≤ R/80) (i k : Body) :
     |accel a.m (a.position t) i k - accel a.m p i k / U t^2| ≤
       4*‖lift ((U t)⁻¹ • a.position t)-lift p‖ / U t^2 := by
