@@ -867,6 +867,178 @@ order-48 contribution at `t=1` was `1.63·10⁻²²` direct versus
 accurate. This is a speedup in float64 setup at equal degree, not a
 comparison of certified physical-time queries at equal width.
 
+## Checked power-log predictions (TB-26)
+
+The input is the same unit isosceles launch, with base `2x`. The
+[Go producer](cmd/powercert/main.go) makes one formula, independent of
+the query. [Lean](ThreeBody/PowerCertificate.lean) validates that formula
+against the physical equations. The result is a **partial evaluator**:
+if both `inspect` and `query` succeed, every solution on `[0,t]` has
+its base in the printed interval of width at most `2⁻ᵖ`. There exists
+a global solution of the launch. The theorem takes arbitrary integer
+tables; its assumptions do not mention Go, a convergence rate, or the
+accuracy of the coefficients. This bypasses the finite-sum evaluation
+hypothesis of TB-25 rather than proving it term by term.
+
+### One check for the whole forward ray
+
+Go uses direct products in TB-24's recurrence. With degree `m` and
+work setting `w` it uses scale `Q·2^(m+2)`, `Q=5·2^w`, truncating
+integer quotients toward zero. It accumulates the binomial shift with
+an additional denominator `2^m` before reducing to scale `Q`. A file
+contains `Q`, then three integer tables, each preceded by its row count.
+Row `i` lists the coefficients of `h^i` in ascending powers of `l`.
+Trailing zeros can be omitted. The CLI limits are `1≤m≤160`,
+`1≤w≤4096`, and `0≤p≤4096`. They are not feasibility guarantees.
+
+For `U=1+5t`, put `h=2/U−1`, `l=2 log(U)/U`. For all real `t≥0`,
+`|h|≤1`, `0≤l≤1`. Therefore the sum of absolute coefficients bounds
+the absolute value of any table. [PowerTable](ThreeBody/PowerTable.lean)
+also proves the exact chain rule for `D=d/d log U`:
+
+```text
+D = −(1+h) ∂h + (1+h−l) ∂l.
+```
+
+In real units, the first two tables `P` give `2q/U=a+b l+(1+h)P`
+for `q=x,y`. Lean reconstructs `a,b` to impose `q(0)=1` and the
+respective speeds 3 and 7 **exactly**, even for rounded tables.
+With `W=b+DP` we have `2q'/5=a+(1+h)W`, `U²q''=25(DW−W)`.
+Write `X=2x/U`, `Y=2y/U`, `A=U²x''`, `B=U²y''` for the candidate,
+and `z` for its proposed inverse normalized leg. The checker forms
+all signed products before taking norms, without dropping high orders:
+
+```text
+R = z²(X²+Y²)−1
+F = X²(A+4Xz³)+1
+G = B+12Yz³
+```
+
+The file supplies neither a tolerance nor an answer. `inspect` computes
+an integer `d` bounding each coefficient norm by `d/Q`, checks the
+normalization and verifies `1≤X,Y≤16`, `0≤z≤2` and candidate speeds
+at least 2. [PowerCurve](ThreeBody/PowerCurve.lean) reuses TB-21's
+inverse-length residual and scaled forces. The physical acceleration
+defects are bounded by `2048(d/Q)/(1+2t)²`. Both true and proposed
+coordinates are at least `1+2t`. [PowerStability](ThreeBody/PowerStability.lean)
+controls the maximum weighted velocity error on each compact interval
+using `exp(12t/(1+2t))≤4096`. The resulting **base** error is at most
+`2²⁴ t d/Q`, with no time mesh. This single allowance includes launch
+correction, deformation truncation and all coefficient arithmetic.
+
+For natural time `t`, [PowerRead](ThreeBody/PowerRead.lean) evaluates
+the log using `s=⌊log₂ U⌋+1`, `n=p+32` and the first `n` terms of
+`−log(1−x)` at `1/2` and `1−U/2^s`. Mathlib gives an error at most
+`2⁻ⁿ` at either argument. The rounded `l` must be in `[0,1]`; its
+error is at most `e=2(s+1)/(U·2^n)+1/Q`. Exact rational Horner
+evaluation and one final rounding give total radius
+
+```text
+2²⁴ t d/Q + U ‖∂l X‖₁ e + 1/Q.
+```
+
+The proof is for the parsed data and printed rational expressions.
+Check the query header. In particular a small observed residual or
+a plausible decimal estimate alone is not a passing width check.
+
+### Cancellation and cost
+
+```sh
+go build -o ./powercert ./cmd/powercert
+go build -o ./flight ./cmd/flight
+lake build checkPower checkFlight
+export GOMAXPROCS=1 LEAN_NUM_THREADS=1
+./powercert -degree 48 -work 96 -time 1 > power.txt
+.lake/build/bin/checkPower --timing power.txt 1 8
+./flight -first 1 -bits 8 -work 96 -cert seq.txt
+.lake/build/bin/checkFlight seq.txt
+```
+
+The optional `-time` reports the unshifted fixed-point series on stderr.
+At `t=1`, both `w=96` and `160` gave normalized horizontal order 48
+of `−1.76875249523·10⁻²⁴` versus an absolute term sum `3.40829·10⁻¹⁵`
+(ratio `1.93·10⁹`). Both TB-25 float64 values had the opposite sign.
+Agreement between the higher precisions is a diagnostic, not a proof
+of this coefficient. At degrees 16, 24, 32 and 48 a `w=128` pilot
+gave about `12.0,18.0,24.0,36.2` bits in `−log₂(d/Q)`. Degree 24
+failed `t=1,p=8`. The stability allowance alone costs 24 bits of
+radius at `t=1`, before converting radius to width.
+
+Direct setup needs `O(m⁶)` integer arithmetic operations and `O(m³)`
+coefficient slots. Inspecting a dense formula by ordinary bivariate
+products takes `O(m⁴)` integer operations; support after rounding
+can be much smaller. Readout uses `O(m²)` rational Horner operations
+plus log series and width checks. Operand sizes matter: powers in the
+log sum and denominators during Horner evaluation grow with the time
+encoding and precision. These are arithmetic counts, not bit bounds.
+No proved stopping rule relates `(m,w)` to acceptance for all `(t,p)`.
+
+### Matched physical queries
+
+Apple M4 Pro, darwin/arm64, Go 1.24.1, Lean 4.36.0, one worker each.
+For the following pilot use `t=2^j−1`, the indicated `p`, power-log
+`-degree m -work 96`, and sequential `-first j -bits p -work w`
+without a jump. Timing omits compilation and the optional Go diagnostic.
+Both methods must enclose the **same physical distance** to the same
+absolute tolerance. Actual widths can differ. All five pairs passed
+an independent exact rational check for width and overlap.
+
+| `t` | `p` | `m` | Power width | `w` sequential | Sequential width | Certificate bytes, power / sequential |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 8 | 48 | 4.258e−4 | 44 | 1.749e−3 | 18,937 / 6,400 |
+| 3 | 12 | 56 | 1.892e−5 | 56 | 2.264e−4 | 18,835 / 17,018 |
+| 15 | 16 | 64 | 1.383e−6 | 71 | 1.120e−5 | 18,516 / 45,967 |
+| 1 | 32 | 80 | 1.941e−11 | 70 | 1.638e−10 | 18,332 / 13,668 |
+| 1,048,575 | 12 | 80 | 2.036e−5 | 90 | 2.351e−4 | 18,332 / 293,019 |
+
+Wall seconds for separate producer and checker processes, including
+startup and file I/O. Peak resident memory in decimal MB by
+`/usr/bin/time -l`, producer / checker. For the first power row and
+all sequential rows use medians of five runs; other power rows are
+single observations. The last two rows charge the same generation to
+each query. Work settings were selected in pilots; these timings are
+for successful replays, not a search for sufficient precision.
+
+| `t,p` | Power Go + Lean (s) | Sequential Go + Lean (s) | Power peak MB | Sequential peak MB |
+|---|---:|---:|---:|---:|
+| 1,8 | 3.412 + 6.753 | 0.0084 + 0.0203 | 27.3 / 97.1 | 6.4 / 4.6 |
+| 3,12 | 8.223 + 7.055 | 0.0139 + 0.0441 | 40.3 / 103.0 | 8.8 / 5.0 |
+| 15,16 | 18.157 + 6.950 | 0.0255 + 0.1080 | 54.3 / 101.0 | 9.4 / 5.7 |
+| 1,32 | 65.644 + 6.461 | 0.0128 + 0.0458 | 108.2 / 96.1 | 8.3 / 5.5 |
+| 1048575,12 | 65.644 + 6.505 | 0.1391 + 0.6180 | 108.2 / 96.1 | 11.0 / 7.7 |
+
+At `t=1,p=8` power-log median combined time was 10.161 s
+(10.121–10.223), against 0.0285 s (0.0277–0.0336). Even at
+`-work 96` for both, sequential took 0.103 s (0.102–0.109) and
+returned a much narrower interval. At the largest time, sequential
+took 0.757 s (0.748–0.766) against about 72 s for power-log.
+Higher-work sequential replays (`w=96` for the first three,
+`160` for the last two) produced intervals inside the power-log ones.
+
+For **reused** queries, pass several `TIME BITS` pairs after the file.
+With `--timing`, `inspect_ns` includes parsing and validating once;
+`query_ns` includes rational evaluation and width checking, excluding
+printing. Repeating each pair five times in one process gave median
+query times of 1.59, 1.61, 1.70, 1.69 and 1.72 ms respectively
+(overall range 1.55–1.85 ms). Inspection took 6.44–7.15 s. The
+degree-80 proposal has `d=229178353325`, `Q=5·2^96`. Its three
+trimmed tables have only 1,624 entries, versus 1,698 at degree 48:
+support after summation and rounding need not increase with degree.
+
+```sh
+./powercert -degree 80 -work 96 > far.txt
+.lake/build/bin/checkPower --timing far.txt 1 32 1048575 12
+./flight -first 20 -bits 12 -work 90 -cert seq.txt
+.lake/build/bin/checkFlight seq.txt
+```
+
+SHA-256 of `far.txt`:
+`1bb4c7c30c726c8b566e73615a3c834d92ed881e76de965eddd769c83b7f1395`.
+One inspected formula can answer multiple requests without walking
+the intervening orbit. This does not establish a batch speedup over a
+sequential solver that also shares work. These five cases do not
+measure asymptotic scaling or meet the full TB-16 protocol.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

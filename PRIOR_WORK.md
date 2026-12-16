@@ -607,6 +607,56 @@ shows a float64 setup speedup at larger degrees, with higher allocation
 and visible cancellation. Neither the FFT implementation nor the
 absolute accuracy of a distant query is certified by the product identity.
 
+## TB-26 · Certifying the rounded power-log formula
+
+**Decision (2026-12-16, before implementation).** Validate a rounded
+candidate against the physical IVP itself. The aim is an absolute
+distance enclosure including truncation and arithmetic error, not an
+enclosure of each deformation derivative. Use arbitrary-precision
+fixed-point integers in Go and a separate exact Lean checker.
+
+* [Lessard and Reinhardt, Lemma 2.1 and Theorem 2.1](https://math.mcgill.ca/jplessard/ODEs_files/chebyshev.pdf)
+  turn analytic ODEs into Chebyshev coefficient problems and use
+  radii polynomials for a nearby fixed point. Their inverse and
+  contraction estimates are problem dependent. We already have the
+  physical solution and uniqueness; we need a quantitative comparison
+  on an expanding ray rather than a Chebyshev existence argument.
+* The pinned [WaveFiveSeal](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/WaveFiveSeal.lean)
+  checks polynomial assembly and residual pricing in Lean for another
+  system. [newton_disks.py](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/checks/series/newton_disks.py)
+  recomputes force series, complex tails and real error propagation over
+  input steps. TB-21 already verifies integer residuals in one variable
+  per step. Try one bivariate table instead, in `2/U−1,2 log(U)/U`
+  with `U=1+5t`, to retain signed cancellations **before** taking
+  coefficient norms. Verify the full products, launch data, separation,
+  inverse length, derivatives and stability independently of generation.
+* [FLINT arb_poly](https://github.com/flintlib/flint/blob/main/src/arb_poly/mullow.c)
+  selects classical or block ball multiplication with precision-dependent
+  cutoffs. Ball products enclose arithmetic but do not by themselves
+  enclose a truncated physical solution. Test cheaper untrusted rounded
+  proposals (`math/big.Int`), then recompute polynomial identities with
+  exact integers. Mathlib 4.36 `Real.abs_log_sub_add_sum_range_le`
+  bounds the logarithm for `|x|<1`; reduce the argument before applying
+  it. Check the final width, rejection cases and matched sequential cost.
+
+**Result and comparison.** [Proposal.verify](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/PowerCertificate.lean)
+proved the final enclosure for every solution of this one launch, conditional
+only on the two executable checks. As in the pinned work, exact polynomial
+residuals can validate an untrusted producer. Here the three defects are
+bounded on a compact rectangle containing the **whole forward ray**.
+The proof uses a known expanding solution, a lower bound on both candidate
+speeds and a bounded exponential weight. It needs neither a numerical
+inverse for a fixed-point problem nor subdivision in physical time.
+This comparison argument does not transfer automatically to orbits with
+close approaches. It also does not certify individual Taylor coefficients.
+
+One degree-80 proposal gave checked widths below `2⁻³²` at `t=1` and
+`2⁻¹²` at `t=2²⁰−1`. [Matched queries](https://github.com/stefan-ernst/three-body/blob/main/COST.md#checked-power-log-predictions-tb-26)
+favored sequential integration for one answer. Reusing an inspected
+formula is a different cost question. Neither the analytic convergence
+of TB-25 nor these accepted certificates prove a bound on the work
+needed for this residual test to accept arbitrary requested precision.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

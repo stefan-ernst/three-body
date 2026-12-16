@@ -12,6 +12,7 @@ import ThreeBody.Koopman
 import ThreeBody.LogClock
 import ThreeBody.Prediction
 import ThreeBody.PowerLogDFT
+import ThreeBody.PowerCertificate
 import ThreeBody.Scatter
 import ThreeBody.SquareRoots
 import ThreeBody.UniformError
@@ -208,6 +209,11 @@ example : 320 * 2^(120+64) * 3^464 ≤ (4:ℕ)^464 ∧
 #print axioms Escape.Coupling.Deform.algebraic_scattering
 #print axioms Escape.Coupling.Deform.Grid.no_wrap
 #print axioms Escape.Coupling.Deform.Grid.product
+#check Escape.Power.Proposal.verify
+#print axioms Escape.Power.stable
+#print axioms Escape.Power.Proposal.distance
+#print axioms Escape.Power.log_bound
+#print axioms Escape.Power.Proposal.verify
 
 -- A deliberately crude first cell, reduced in the kernel. Straight lines
 -- and a zero inverse-length approximation have unit residual; one less

@@ -96,7 +96,7 @@ private theorem leave {a p : ℝ} {q z S r : ℤ} (hq : 0 < q) (hS : 0 < S)
   field_simp at h
   simpa [mul_comm] using h
 
-private theorem scaled_force (x y : ℝ) {S : ℝ} (hS : 0 < S) :
+theorem scaled_force (x y : ℝ) {S : ℝ} (hS : 0 < S) :
     fx 1 x y * S^2 = fx 1 (x/S) (y/S) ∧ fy 1 x y * S^2 = fy 1 (x/S) (y/S) := by
   have hl : leg (x/S) (y/S) = leg x y / S := by
     unfold leg

@@ -17,7 +17,9 @@ a [power series in gravity](#expand-in-gravity-instead-of-time) converges
 at full strength for every forward time and for the scattering data.
 A [second series](#predict-without-time-steps-or-quadrature) gives the
 same unit launch using just arithmetic, `√2` and one logarithm at the
-requested time in each finite approximation.
+requested time in each finite approximation. A [checked power-log formula](#certify-a-power-log-formula)
+encloses the base at `t=1,048,575` without time steps. For a single
+query the sequential solver was faster in all our comparisons.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
 and the [prior-work comparison](PRIOR_WORK.md).
@@ -253,6 +255,33 @@ truncation count fell from 2,767 to 464 terms.
 [Go benchmark](COST.md#sharper-bounds-and-faster-products-tb-25) measured
 5.6× faster setup with about four times the allocation. The Go code
 uses uncertified float64 arithmetic; cancellation matters at high orders.
+
+### Certify a power-log formula
+
+For the unit isosceles launch, generate one candidate and ask Lean for
+the base at any list of natural times. Each pair is `TIME BITS`, with
+required absolute interval width `2^(-BITS)`.
+
+```sh
+go run ./cmd/powercert -degree 48 -work 96 > power.txt
+lake exe checkPower power.txt 0 32 1 8
+```
+
+For a longer horizon, the same degree-80 file works for both queries:
+
+```sh
+go run ./cmd/powercert -degree 80 -work 96 > far.txt
+lake exe checkPower --timing far.txt 1 32 1048575 12
+```
+
+The [Lean checker](ThreeBody/PowerCheck.lean) tests the rounded curve
+against Newton's equations once over the entire future. Each query then
+needs only the formula and an error bound. [The proof](ThreeBody/PowerCertificate.lean)
+covers every solution of this launch, including logarithm approximation
+and rounding. A request can fail if the bound is too wide. `-work` sets
+coefficient precision, not guaranteed output bits. The optional Go
+`-time` estimate is diagnostic; use the rational endpoints printed by Lean.
+See [costs, cancellation and matched benchmarks](COST.md#checked-power-log-predictions-tb-26).
 
 ### Predict from three earlier distances
 
