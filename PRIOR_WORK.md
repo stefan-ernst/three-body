@@ -1054,6 +1054,116 @@ two implementations, not CAPD, flyryan or an optimal
 solver. It establishes neither a uniform speedup nor a new complexity
 class. Public searches cannot exclude parallel work.
 
+## TB-33 · Direct predictions through a flyby
+
+**Decision before implementation (2026-12-17).** Free-flight tubes
+and Picard iteration are established. Narrow the test to a finite
+spatial IVP with an initially approaching pair. Seek an explicit
+all-forward error budget and a **finite arithmetic construction**,
+without supplying velocities at infinity, estimating an entry time,
+sampling the trajectory, or marching short arcs. Try enclosing the
+normalized free line `(P+tV)/(1+5t)` using a separating linear
+functional per pair. Reuse TB-29's force bounds at the moving center.
+Replace reciprocal square roots inside Picard steps by polynomial
+Newton iterates and apply TB-31's exact power-log primitives. Even if
+this works the representation may grow prohibitively; no speed claim.
+
+* GitHub first: searched code, READMEs and issues/PRs for straight-line
+  and ballistic scattering, Picard, Chazy, free flight, hyperbolic
+  escape, gravitational coupling, and polynomial inverse square roots,
+  including Lean. Rechecked branches, open issues/PRs and visible forks
+  of flyryan, bentley-14, the regularized atlas, leaneval-deepseek,
+  hyperchoreography, senamakel and PicardChebyshevNRHO. Principia
+  [PR 357](https://github.com/Ma1achy/Principia/pull/357) still marches.
+  [OrbitAR7's implementation](https://github.com/OrbitAR7/PicardChebyshevNRHO.jl/blob/main/src/mcpi.jl)
+  propagates a restricted problem using nodal samples on segments.
+  [Lycium](https://github.com/lycium/hyperchoreography/blob/19d3e8b97c5f56e8c958a68e5cf1fbb391b82fb1/paper/hyperchoreography.tex)
+  validates Taylor steps in shooting. [Moroz et al.](https://arxiv.org/pdf/1603.04483)
+  analyze the standard inverse-square-root iteration with a floating-point
+  seed; here we need a uniform polynomial on a whole distance range.
+* Closest: [bentley-14, Setup and exists_scattering_solution](https://github.com/bentley-14/collinear-beam-density/blob/b4f737cd6b74374f5d8d4e511b490c21bf4868ca/lean/CollinearScattering/Existence.lean)
+  already control a tube around free lines, including flybys, by
+  contraction. They give a planar two-sided solution from positions
+  at zero and velocities at **minus infinity**. [Féjoz–Knauf–Montgomery](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz-Knauf-Montgomery_2021.pdf)
+  Def. 1.9 requires positive radial pairing in their final free region;
+  Thm 2.2 gives eventual entry, not a direct finite query through the
+  earlier approach. [Duignan et al. §4](https://arxiv.org/pdf/1910.05871),
+  [the atlas](https://github.com/jspaulding42/three-body-regularized-atlas/blob/a51b5d9a1d6c17986b9d1e7866497ec004b04e4a/docs/hyperbolic-scattering-fixed-point-convergence-lemma.md)
+  and [pinned HC4–5](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/escape_computation.md#from-the-recovered-data-to-an-actual-orbit)
+  give local expansions/constructions at infinity from scattering data.
+  No equivalent launch-to-finite-expression bound for this test found
+  in the reviewed sample. This does not establish priority.
+
+## TB-34 · Is the existing spatial result already being done?
+
+**Scope (2026-12-17).** Check TB-29/31/32/16 themselves, independently
+of the flyby extension. Separate three questions; a prior theorem need
+not mention Lean, use our constants or reproduce our benchmark to count.
+
+1. Does a sufficient open set of ordinary spatial Newtonian IVPs, with
+   complete finite launch and positive masses, admit an all-forward
+   approximation **in physical time** from launch alone with a geometric
+   order bound like `width ≤ Rt/2ⁿ`?
+2. Can the coefficients be generated without a trajectory or asymptotic
+   inputs, using a finite recurrence with power-log readout? In TB-31,
+   `n` counts **deformation** terms, not time powers or bit operations.
+3. Is there also an independently checked rounded all-ray formula
+   and a matched verified comparison against shared sequential prefixes?
+   The observed speed ratios are implementation measurements, not
+   mathematical novelty and not part of the test for (1) or (2).
+
+**Strong overlap.** [Antoñana, Chartier, Makazaga and Murua](https://arxiv.org/pdf/2001.01221)
+Thms 2–3 and Remark 9, and [Antoñana, Chartier and Murua](https://arxiv.org/pdf/2103.12839)
+Thms 1–3, Cor. 2 and Remark 4 already start with finite spatial
+positions and velocities and give global series via an analytic strip
+and conformal map. They cover much broader data. Their clock depends on
+the state; the physical-time disk is local. The strip bound is not a
+geometric order estimate in the gravity/velocity parameter for a
+given physical time. [Benhadj-Djilali's 2026 preprint](https://doi.org/10.33774/coe-2026-f68fq)
+explicitly separates the global disk (Riemann map not evaluated)
+from the constructive evaluator (§7: interval Taylor steps, endpoint
+restart, time inversion and certificate enumeration). Read the paper;
+did not verify the proofs or run the attached solver. Do not claim
+first global series, first finite-launch solver or first certification.
+
+**Other active lines.** [Wu](https://arxiv.org/pdf/2606.11509) and
+[Wu, Thms 2 and 4](https://arxiv.org/pdf/2611.11945) construct from
+prescribed asymptotics or prove a local analytic form at infinity.
+[Berti, Polimeni and Terracini](https://arxiv.org/pdf/2604.14948) prescribe
+initial configuration and asymptotic direction, not both finite
+positions and velocities. [Moeckel](https://arxiv.org/pdf/2602.17506)
+studies which asymptotic shapes scatter to which in the isosceles
+problem. Compare TB-28–33 above for the free region, power-log tails,
+homotopy and certification work. The closest public code/manuscript
+lead remains flyryan: `escape_computation.md` on main at `4c5434b`
+matched the pin byte for byte. HC4–5 prices a **late** power-log
+expansion from limiting velocities and offsets. The shared-window
+theorem uses a table of short series. Neither is the TB-31 recurrence.
+
+**Search record and limits.** In addition to TB-33's repository checks,
+searched GitHub code, READMEs and issue/PR text for combinations of
+`power-log`, `Chazy`, `all-time`, `direct prediction`, `homotopy`,
+`coupling expansion`, `truncation`, `escape` and `three-body`. Also
+sampled branches, issues/PRs and visible forks of Principia, CAOS_RESEARCH,
+Deep0Thinking, p-dirac and spatial7-v2. Some Chazy hits were central
+configurations or lunar precession. One combined code query returned
+503 even on retry. Searched OpenAlex works (including recent preprints
+and dissertations), awards and indexed citing works of the two series
+papers and Duignan et al.; followed leads via Crossref, arXiv and
+Cambridge. Terms included `hyperbolic motions`, `expansive solutions`,
+`powers of the gravitational constant`, `convergent series`, `homotopy
+analysis`, `gravitational three-body scattering` and `celestial mechanics`.
+The [Polimeni thesis](https://hdl.handle.net/11583/3009443) was metadata
+only (PDF 403); the related paper above was accessible. Zenodo blocked
+the Liu re-fetch; see TB-29's earlier reading. Index coverage is partial.
+
+**Conclusion.** No inspected source or public project description
+identified the same launch-to-order and finite physical-time construction,
+nor the full checked comparison. This is a candidate contribution,
+not evidence nobody else is doing it. No inference about private work,
+unindexed sources or priority. Continue TB-33; frame the claim around
+the precise input, representation and error bound.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
