@@ -706,6 +706,96 @@ validating the final table. This supplements the prior tail results
 with checked finite computations for one launch, not a theorem that
 shooting converges for this or any larger family.
 
+## TB-28 · Public overlap check for spatial escape
+
+**2026-12-16. Decision: narrow the question.** There is already public
+work on escape tests, formal scattering, and certified expansions at
+infinity. These are not unoccupied topics. The specific comparison is:
+given **both** positions and velocities at zero, with three positive
+masses in space, does a finite launch test give a **quantitative order
+bound** for one expansion valid from zero through the whole future?
+Do not count an asymptote, a previously integrated arc, or a successful
+fit as input. Separate the analysis from rounded evaluation cost.
+
+### GitHub first
+
+* At [flyryan main](https://github.com/flyryan/three-body-lean/compare/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec...45f94a624d9c0e048e7a31032d2c01beac459d07)
+  the nine commits since the pin concern collision/measurement questions
+  and documentation. The other observed branch publishes Euler ejections;
+  the only listed PR was our commutator draft. Compare the pin's
+  [HC4–5](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/escape_computation.md#from-the-recovered-data-to-an-actual-orbit):
+  **already** a spatial power-log contraction, explicit truncation and
+  evaluation on a late tail. Inputs are limiting velocities and offsets.
+  [SpaceAnalyticPicard](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceAnalyticPicard.lean)
+  iterates in complex time. The checked Burrau escape leaves a bound
+  pair, a different regime.
+* [bentley-14, Existence.lean](https://github.com/bentley-14/collinear-beam-density/blob/b4f737cd6b74374f5d8d4e511b490c21bf4868ca/lean/CollinearScattering/Existence.lean)
+  is closer than the beam headline suggests. `Setup` assumes free-line
+  separation `κ(R+|t|)` and two quantitative smallness tests.
+  `exists_fixed` uses a half-contraction on weighted trajectories.
+  `exists_scattering_solution` fixes `q(0)` and **incoming** velocities
+  at minus infinity, in the plane. Its open image is in velocity space,
+  not a degree budget for a finite IVP. [The associated numerics](https://github.com/bentley-14/collinear-beam-density/tree/b4f737cd6b74374f5d8d4e511b490c21bf4868ca/numerics)
+  use validated integration outside Lean for additional beam results.
+* [jspaulding42, fixed-point lemma](https://github.com/jspaulding42/three-body-regularized-atlas/blob/a51b5d9a1d6c17986b9d1e7866497ec004b04e4a/docs/hyperbolic-scattering-fixed-point-convergence-lemma.md)
+  corrects `vt−A(v) log t+c` by integrating from infinity with prescribed
+  distinct `v` and offsets `c`. Its [endpoint code](https://github.com/jspaulding42/three-body-regularized-atlas/blob/a51b5d9a1d6c17986b9d1e7866497ec004b04e4a/three_body_symmetry/escape_endpoint.py)
+  distinguishes scattering tails from homothetic launch data. Its finite
+  continuation chains address another cost model. Do not reimplement
+  either as a claimed new escape construction.
+* [Maderna–Venturelli 1.1](https://doi.org/10.4007/annals.2020.192.2.5)
+  has a [Lean formalization](https://github.com/SkidanovAlex/leaneval-deepseek/blob/1c9573f094ae097630c155731b11519d3ce27e52/annals_viscosity_solutions/Submission.lean):
+  initial positions, energy and asymptotic shape, not prescribed launch
+  velocities. The two atp89 projects address [rigidity](https://github.com/atp89/three-body-partial-rigidity)
+  and [differential order](https://github.com/atp89/planar-three-body-order).
+  [OrbitAR7](https://github.com/OrbitAR7/PicardChebyshevNRHO.jl/blob/HEAD/src/mcpi.jl)
+  propagates a restricted problem by successive Picard–Chebyshev segments;
+  [prin-rs](https://github.com/Ma1achy/prin-rs/blob/HEAD/src/chazy.rs)
+  classifies integrated snapshots.
+
+### Literature and limits of the check
+
+[Féjoz–Knauf–Montgomery, Def. 1.9 and Thm 2.2](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz-Knauf-Montgomery_2021.pdf)
+already give a forward-invariant free region and two-sided linear separation
+estimates from phase-space inequalities. Their eventual-entry result is
+stronger than a sufficient-only launch test for classifying motion.
+[Duignan et al. 4.1](https://arxiv.org/abs/1910.05871) and
+[Wu, Thms 1, 2, 4](https://arxiv.org/abs/2611.11945) give convergent
+expansions for sufficiently late times; Wu also constructs minimizing
+motions with prescribed profiles. [Nagy's draft, §11](https://thalens.org/papers/phy_exact_3body_solution/)
+explicitly makes uniform planar windowing conditional. None of these
+statements supplies the above launch-to-order implication.
+
+Search trail: GitHub repository/README searches for `three-body` and
+`n-body` with `language:Lean`, `Chazy`, `Sundman`, `Picard`, `hyperbolic
+escape`, `power-log` and `homotopy` with three-body terms; code searches
+including `Chazy hyperbolic scattering in:file`, `power-log three-body
+in:file`, `Newtonian hyperbolic extension:lean`; issue/PR searches for
+`"three-body" "Chazy"` and `"hyperbolic escape" "three-body"`. Checked
+branches and issue/PR lists for flyryan, bentley-14, jspaulding42 and
+both atp89 repositories, plus visible forks of the first three. Also
+searched OpenAlex and the web for N-body scattering, analytic expansions
+and homotopy, then inspected the cited sources. This is a dated sample,
+not an audit of every proof or branch. Even this repository was absent
+from some matching code searches. Index lag, result caps, different
+terminology, closed or private work and unpublished plans preclude a
+negative guarantee. Recheck before extending the claim or publishing;
+no priority claim.
+
+## TB-29 · Spatial launch to approximation order
+
+**Decision before implementation.** Adapt TB-23–25's deformation in a
+parameter, not physical time. Test `U=1+5t`, initial positions `P`,
+velocities `5P+z(V−5P)` and gravity `z` at `|z|<2`. Seek a uniform
+ball for the velocity correction and normalize the position by `U`.
+Use the [Mathlib Schwarz lemma](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/Schwarz.lean)
+on a larger complex force ball, then integrate the `U⁻²` decay.
+Target an explicit all-time Taylor error from the finite IVP alone
+with independent spatial perturbations. The closest fixed points
+above use different boundary data. This test does not settle the
+convergence of TB-27 shooting, power-log coefficient production for
+general inputs, or computational cost.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
