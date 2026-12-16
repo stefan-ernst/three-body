@@ -41,7 +41,7 @@ theorem tableRate_smooth (m : Body → ℝ) (g : Table)
     (f := fun k z => coeff m z i k * z k j + coeff m z j k * z i k) fun k _ =>
       ((coeffSmooth i k).mul (entry k j)).add ((coeffSmooth j k).mul (entry i k))
 
-def history (x w : Path 3) (s : ℝ) := table (x s) (w s)
+@[expose] def history (x w : Path 3) (s : ℝ) := table (x s) (w s)
 
 theorem Solves.history_deriv (h : Solves m T x w) (ht : t ∈ T) :
     HasDerivAt (history x w) (tableRate m (history x w t)) t :=

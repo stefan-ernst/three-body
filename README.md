@@ -8,7 +8,10 @@ separate floating-point simulation.
 the intervening orbit?** For every positive mass triple we give an orbit
 whose distances have a direct formula, yet every fixed finite linear model
 with polynomial readout incurs unbounded absolute error. The model can be
-tailored to that orbit. [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
+tailored to that orbit. For a [triangle that changes shape](#a-triangle-that-changes-shape),
+one logarithm with orbit-specific coefficients gives vanishing absolute
+error, and three earlier distances can replace those coefficients.
+[Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
 and the [prior-work comparison](PRIOR_WORK.md).
 
@@ -141,6 +144,76 @@ For bounded errors `e`, `Δe` need not tend to zero. But its average over
 The same injectivity argument works on sequences whose averages from each
 fixed starting index tend to zero. A sequence diverging to positive infinity
 cannot have that property after subtracting a constant.
+
+## A triangle that changes shape
+
+Give each body the same mass `0 < μ ≤ 1`. Use the three rows of
+`P(x,y) = ((−x,−y/3,0), (x,−y/3,0), (0,2y/3,0))` as the positions.
+Start with `P(1,1)` and velocities `P(3,7)`. The half-base `x` and
+altitude `y` grow at different rates. We predict the base `B(t) = 2x(t)`.
+
+[Lean constructs the motion](ThreeBody/Escape.lean) and
+[checks Newton's equations](ThreeBody/EscapeNewton.lean) for all `t ≥ 0`.
+In particular `1+t ≤ x ≤ 1+3t` and `1+4t ≤ y`. There is no collision.
+The squared ratio of leg to base starts at `1/2` and is strictly larger
+at every positive time.
+
+### What one logarithm buys
+
+Every [fixed linear model with polynomial readout](#which-linear-predictors-fail)
+still incurs [unbounded absolute error](ThreeBody/EscapePrediction.lean)
+on every uniform forward grid. In contrast, let `c,d` be the limiting
+speeds of `x,y`. For some real offset `A`, [Lean proves](ThreeBody/EscapeLog.lean)
+
+```text
+F(c,d) = −μ/(4c²) − μc/(c²+d²)^(3/2)
+M(t)   = A + 2ct − 2F(c,d) log(1+t)
+|B(t) − M(t)| ≤ E(t) = 96μ (2 + log(1+t))/(1+t) → 0.
+```
+
+This is a statement about expressibility with real coefficients. The
+limit speeds and offset are not known from a direct launch calculation.
+
+### Predict from three earlier distances
+
+Choose `r > 1`. Take measurements `X,Y,Z` at times when `1+t` equals
+`s, rs, r²s`, respectively, with `s ≥ 1`. To predict the base at
+`r³s − 1`, use
+
+```text
+prediction = (r+2)Z − (2r+1)Y + rX
+absolute error ≤ (4r+4) E(s−1) + (4r+3) ε
+```
+
+Here `ε` bounds the absolute error of each measurement. On this grid the
+logarithm increases by the same amount each time. The rule is exact for
+`M` and cancels all three unknown coefficients. For `r=2` it is simply
+`4Z − 5Y + 2X`. The error bound is for one jump; feeding estimates back
+as measurements can amplify their errors.
+
+[Play.lean](Play.lean) checks a unit-mass example: three distances at
+`2²⁰⁰−1, 2³⁰⁰−1, 2⁴⁰⁰−1` accurate to `2⁻¹⁸⁰` imply an error at most
+`2⁻⁶⁶` at `2⁵⁰⁰−1`. The measurements are hypotheses. Obtaining them
+from the launch and counting their cost is TB-21.
+
+### Run the launch-only bound
+
+With no earlier measurements, a separate rational envelope gives certified
+answers when it is narrow enough. It uses only `μ` and physical time.
+The interval is closed. The command exits with an error if it cannot
+certify the requested width.
+
+```sh
+go run ./cmd/escape -time 1 -bits 3 1/16
+# [252/32, 256/32]
+go run ./cmd/escape -time 1/8589934592 -bits 64 -lean 1 | lake env lean --stdin
+go run ./cmd/escape -time 1/4294967296 -bits 64 1  # expected: envelope too wide
+```
+
+Inspect `request = ⟨a,d,n,e,p⟩` for mass `a/d`, time `n/e` and precision
+`p`. [The checker](ThreeBody/EscapeCertificate.lean) proves existence
+on the forward ray, containment for **every** solution from the stated
+launch on `[0,T]`, and the width test. See [costs and failures](COST.md#changing-shape-tb-20).
 
 ## Checking against flyryan's foundation
 

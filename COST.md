@@ -142,6 +142,68 @@ For the [Go replay](README.md#run-a-direct-prediction-go-124-and-lean)
 at `T = 2¹⁰⁰`, masses `1,2,5` and `p = 64`, the offset is
 `7134336677672668707524229349517226858218`, with 133 comparisons.
 
+## Changing shape (TB-20)
+
+**Launch-only evaluation.** The [isosceles launch](README.md#a-triangle-that-changes-shape)
+has rational initial data for rational `0 < μ ≤ 1`. Use only the forward
+ray `t ≥ 0`. The exact half-base acceleration is
+`F(x,y) = −μ/(4x²) − μx/(x²+y²)^(3/2)`. Use the positive square root.
+The [inverse-square comparison](ThreeBody/EscapeBounds.lean) bounds it
+between `−2μ/(1+t)²` and `−(μ/36)/(1+t)²`. Integrating twice from launch
+gives two functions of the form `1+at+b log(1+t)` for the half-base.
+For the base, bounding the natural logarithm below by `t/(1+t)` and
+above by `t−t²/(2(1+t))` gives
+
+```text
+U = 2 + 6t,    D = μt²/(1+t)
+U − 4D ≤ B(t) ≤ U − D/36.
+```
+
+The [Go command](cmd/escape/main.go) rounds outward on the `Q = 4·2ᵖ`
+grid. With `μ=a/d, t=n/e`, the [Lean evaluator](ThreeBody/EscapeCertificate.lean)
+uses the common denominator `36de(e+n)` and numerators
+`36d(2e+6n)(e+n) − ka n²` for `k=144,1`. It floors the lower and ceils
+the upper after scaling by `Q`. The kernel checks both dyadics and rejects
+a gap larger than four units. Before rounding the width is `143D/36`;
+rounding adds less than `2/Q`. For fixed positive mass this width grows
+linearly at large times. More arithmetic precision cannot remove it.
+
+| Common mass | Physical time | Requested bits | Rounded width | Result |
+|---|---:|---:|---:|---|
+| 1/16 | 1 | 3 | 4/32 | passes |
+| 1 | 2⁻³³ | 64 | 4/2⁶⁶ | passes |
+| 1 | 2⁻³² | 64 | 16/2⁶⁶ | fails |
+| 1 | 1 | 0 | 8/4 | fails |
+| 2⁻¹⁶⁸ | 2¹⁰⁰ | 64 | 1/2⁶⁶ | passes, different launch |
+
+The last row tests large integers, not fixed-launch horizon scaling:
+
+```sh
+go run ./cmd/escape -time 1267650600228229401496703205376 -bits 64 -lean 1/374144419156711147060143317175368453031918731001856 | lake env lean --stdin
+```
+
+With `L = 1+B+H+p` as above, setup reduces one mass fraction and retains
+`O(B)` bits. Each attempt and each mathematical check uses a fixed number
+of arithmetic operations on `O(L)`-bit integers, including normalization
+and quotient/remainder for rounding. With schoolbook arithmetic budget
+`O(B²)` setup, `O(L²)` per query and `O(L²)` per check, `O(L)` working
+bits and certificate bits. There is no clock inversion or trajectory
+precomputation. These estimates exclude proof-assistant overhead.
+
+**Three-measurement evaluation.** [Flight.jump](ThreeBody/EscapeLog.lean)
+uses actual inputs at `s−1, rs−1, r²s−1` for `s,r ≥ 1`, targeting `r³s−1`.
+For rationals the readout takes a fixed number of additions and products.
+To bound the error without a logarithm oracle, choose `N ≥ 0` with
+`s ≤ 2ᴺ` by bit lengths; `log s ≤ N log 2 ≤ N`. If each input is known
+within `ε`, use the rational radius
+`(4r+4)·96μ(2+N)/s + (4r+3)ε`, then round outward and test the width.
+The arithmetic after obtaining the inputs has quadratic schoolbook cost
+in their combined bit length plus `B+H+p` for a given rational grid.
+No clock inversion is needed. Charge the cost of producing and validating
+all three inputs **in addition**. The [worked proof](Play.lean) assumes
+those measurements; the launch-only bound above cannot supply them at
+unit mass. No end-to-end speedup follows from the jump alone.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

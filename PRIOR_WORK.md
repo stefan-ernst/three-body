@@ -171,6 +171,40 @@ No orientation recovery is needed for a scalar distance. This algebraic
 restriction and the linear-model restriction concern different languages:
 linear models in TB-11 can use arbitrary real coefficients and initial states.
 
+## TB-20 · Changing shape and a logarithmic correction
+
+Chazy's expansion for hyperbolic escape has a linear term, a logarithm,
+an offset and a decaying remainder. See Duignan, Moeckel, Montgomery and
+Yu, [*Chazy-Type Asymptotics and Hyperbolic Scattering for the n-Body Problem*](https://arxiv.org/abs/1910.05871v2).
+The logarithm and the isosceles reduction are classical. The pinned
+flyryan examples have different goals: [MovingLineup](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/MovingLineup.md)
+bounds an expanding motion through first alignment;
+[AlmostSymmetric](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/AlmostSymmetric.md)
+has a bounded pair and an escaping third body. Their
+[escape observables draft](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/escape_observables.md)
+discusses classification using limiting velocities.
+
+Here the equal-mass triangle is exactly isosceles, all separations grow
+without bound and the shape differs from the initial shape at every
+positive time. [The forward construction](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/Escape.lean)
+uses a bounded auxiliary field and proves the cutoffs inactive.
+For the base, [subtracting the limiting linear trend](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/EscapePrediction.lean)
+leaves unbounded logarithmic drift with vanishing increments, so the
+TB-18 obstruction applies on every uniform forward grid.
+
+[EscapeLog.lean](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/EscapeLog.lean)
+proves a complementary positive result from the equations. Scaling the
+two coordinates by `1+t` keeps them above 1, where an explicit force
+estimate bounds the error in replacing them by their limiting velocities.
+Two derivative comparisons give a base remainder at most
+`96μ(2+log(1+t))/(1+t)` for **all** `t ≥ 0`. On a grid geometric in
+`1+t` with ratio `r`, the ordinary annihilator `(X−1)²(X−r)` cancels the
+three leading terms. The resulting jump bounds truncation and propagation
+of errors in three measured inputs. This uses a different time grid and
+an approximate identity, not an exact recurrence of the Newtonian flow.
+[The launch-only bounds and costs](https://github.com/stefan-ernst/three-body/blob/main/COST.md#changing-shape-tb-20)
+require no fitted constants but lose precision as time grows.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
@@ -194,8 +228,8 @@ Distinguish their checked bounds from proposed algorithms in the drafts.
 TB-15 contributed the force commutation criterion in their coordinates as
 [upstream PR #1](https://github.com/flyryan/three-body-lean/pull/1).
 
-**Expression classes.** Following the square-root test, TB-20 asks about
-reusable functions for changing shapes. Revisit measurement
+**Expression classes.** TB-21 asks what it costs to obtain the three
+inputs of the changing-shape jump directly from the launch. Revisit measurement
 minimality (TB-8) when a predictor needs it. TB-13
 tracks prior art for the two-time commutator and scalar Koopman statements.
 “Open” describes our work, not the state of the literature.

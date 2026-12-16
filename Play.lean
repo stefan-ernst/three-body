@@ -2,6 +2,9 @@ module
 
 import ThreeBody.Collinear
 import ThreeBody.DistanceCertificate
+import ThreeBody.EscapeCertificate
+import ThreeBody.EscapeLog
+import ThreeBody.EscapePrediction
 import ThreeBody.Koopman
 import ThreeBody.Prediction
 import ThreeBody.SquareRoots
@@ -135,3 +138,44 @@ example : backward.answer = 1 := by decide +kernel
 example : ¬ SquareRoots.Constructible (Parabolic.side Parabolic.thirds 1) := by
   simpa using (Parabolic.odd_time (fun _ => by norm_num [Parabolic.thirds])
     Parabolic.thirds_mass 1 (by decide)).1
+
+-- Expanding isosceles launches. The width test can fail even though
+-- the analytic enclosure and the global forward solution still exist.
+#check Escape.changing_shape_obstruction
+#check Escape.Flight.limit_bounds
+#check Escape.Flight.rational_bounds
+#check Escape.Flight.log_prediction
+#check Escape.Flight.jump
+#print axioms Escape.changing_shape_obstruction
+#print axioms Escape.drift_add
+#print axioms Escape.Flight.log_prediction
+#print axioms Escape.predict_exact
+#print axioms Escape.Flight.jump
+#print axioms Escape.Query.encloses
+#print axioms Escape.Query.verify
+
+def expanding : Escape.Query := ⟨1, 16, 1, 1, 3⟩
+example : expanding.Encloses (252/32) (256/32) := by
+  simpa using (expanding.verify 252 256 32 (by decide +kernel)).1
+example : expanding.check 253 256 32 = false := by decide +kernel
+example : (Escape.Query.mk 1 1 1 1 0).check 24 32 4 = false := by decide +kernel
+
+-- A conditional long jump for unit masses. The three certified measurements
+-- are hypotheses; this example checks the error propagation, not their cost.
+open Escape in
+example (f : Flight 1) (x y z : ℝ)
+    (hx : |x - f.base (2^200-1)| ≤ 1/2^180)
+    (hy : |y - f.base (2^300-1)| ≤ 1/2^180)
+    (hz : |z - f.base (2^400-1)| ≤ 1/2^180) :
+    |predict (2^100) x y z - f.base (2^500-1)| ≤ 1/2^66 := by
+  have step (n : ℕ) : stretch (2^100) (2^n-1) = 2^(100+n)-1 := by
+    rw [stretch, add_sub_cancel, pow_add]
+  have e₁ : stretch (2^100) (2^200-1) = 2^300-1 := step 200
+  have e₂ : stretch (2^100) (2^300-1) = 2^400-1 := step 300
+  have e₃ : stretch (2^100) (2^400-1) = 2^500-1 := step 400
+  have h := f.jump one_pos le_rfl (by norm_num : (1 : ℝ) ≤ 2^100) (by norm_num)
+    hx (y := y) (z := z) (by rw [e₁]; exact hy) (by rw [e₁, e₂]; exact hz)
+  rw [e₁, e₂, e₃, add_sub_cancel, Real.log_pow] at h
+  apply h.trans
+  norm_num
+  linarith [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
