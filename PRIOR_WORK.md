@@ -885,6 +885,68 @@ The distinction from the scattering expansions is still the finite
 initial data and advance error order for every forward time. No claim
 of priority or faster evaluation follows.
 
+## TB-30 · Where the spatial guarantee stops
+
+**Decision (2026-12-16, before implementation).** Separate the boundary
+of a sufficient inequality from a genuine obstruction to the method.
+On a spatial family with two speeds, eliminate the scale in TB-29,
+then allow a positive change of time units and transfer the finite
+query back to physical time. On the negative side test a necessary
+condition for a bounded holomorphic family of normalized positions on
+a disk through `z=1`: an interval of negative-energy real launches
+would force some normalized edge to vanish in every large-time limit.
+Try compactness and the analytic identity theorem on the **product**
+of the three squared lengths, without assuming a fixed short pair.
+This would concern a uniform complex representation, not pointwise
+divergence at a particular real time or the classification of capture.
+
+* GitHub searches: `three-body escape basins in:readme`, code for
+  `three-body Galilean scaling` and `negative energy escape` in Lean,
+  `free region n-body hyperbolic`, `Chazy Vitali scattering`,
+  `three-body analytic continuation negative energy`, and issues/PRs
+  for three-body homotopy and normal families. Checked live branches,
+  open issues/PRs and forks of the main basin leads, prin-rs, flyryan
+  and the atlas. [Das's velocity grid](https://github.com/anshu4321/fractal-basins-3bp/blob/15cb16a1f845312958dd686f6666aa0bf010b3e6/experiments/orbit_discovery/extract_basin_map_cpu.py)
+  integrates a planar collinear start to a cutoff (also inspected the
+  follow-up branch's equilateral results). [Nicky-AC](https://github.com/Nicky-AC/tres-cuerpos-mapa-de-escape/blob/b8809be5339a06ca4ba6d348d25a754488669d3c/tres_cuerpos/simulacion.py)
+  maps free-fall escapes; [Loughran](https://github.com/alex-loughran/threebody-committor/blob/bd7cb1341b28c764ca076cd572197da4ce853a1d/experiments/09_learn_threebody_committor.py)
+  studies outcome probabilities. [prin-rs](https://github.com/Ma1achy/prin-rs/blob/57a7f5e7f18139b5825290bfedae918530a00adb/src/chazy.rs)
+  explicitly separates snapshot labels from energy exclusions.
+  Do not replicate these outcome maps as a convergence test.
+* The [pinned foundation](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody)
+  already has `EscapeUnits` (similarity), `SpaceFlyoutFour` and
+  `SpaceFlyoutCoulombUnbounded` (negative-energy short pairs and
+  persistent pairs under additional hypotheses), and `CompactCurves`
+  (compactness by a common modulus). Its negative-decision draft
+  concerns collision/decision problems. [ChaosExtensions](https://github.com/paulklemstine/Lean/blob/97c0b27619bf5070a44d5eda332784c5f979af6a/Catalog/Physics/Chaos/ChaosExtensions.lean)
+  proves a virial obstruction to eternal boundedness. Neither scaling
+  nor the energy exclusion itself is the question here.
+* Rechecked [Féjoz–Knauf–Montgomery, 1.9–1.12, 2.2](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz-Knauf-Montgomery_2021.pdf),
+  [Duignan et al., 3.1, 4.1](https://arxiv.org/pdf/1910.05871),
+  [Moeckel](https://arxiv.org/abs/2602.17506) and
+  [Nagy §11](https://thalens.org/papers/phy_exact_3body_solution/paper.pdf).
+  Free regions and analytic behavior near hyperbolic infinity are
+  established; a uniform complex **time** window is a different
+  hypothesis. The GitHub and OpenAlex sample did not identify a
+  matching launch-parameter obstruction. This is not a priority claim.
+
+**Result and recheck (2026-12-16).** [The disk obstruction](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialObstruction.lean)
+requires nonnegative energy even at intermediate real parameters.
+The proof needs only time-uniform bounds on each smaller parameter
+disk and applies to any [uniformly bounded normalized coefficients](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialDisk.lean)
+representing the interior real problems. [Changing rates](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialRate.lean)
+can certify and obstruct different expansions of one physical orbit.
+The [exact two-speed boundary](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialBoundary.lean)
+is for a sufficient test, not an escape basin. Repeated code searches
+combining Chazy, holomorphic, asymptotic velocity and negative energy,
+and checked current flyryan, Das and prin-rs heads. In particular,
+the pinned [exceptional energies draft, CB4](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/exceptional_energies.md)
+already uses bounded holomorphic functions, Schwarz and analytic
+parameter dependence on hyperbolic tails. That local construction
+does not require continuation along our launch deformation through a
+negative-energy interval. This distinction is about the domain of one
+representation, not an obstruction to all methods of prediction.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

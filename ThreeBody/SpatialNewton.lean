@@ -116,7 +116,7 @@ theorem position_eq (ht : 0 ≤ t) :
 
 end Input
 
-private theorem scaled (p : Triple) {s : ℝ} (hs : 0 < s) (i j : Body) :
+theorem scaled (p : Triple) {s : ℝ} (hs : 0 < s) (i j : Body) :
     separation ((s⁻¹ • p) i) ((s⁻¹ • p) j) = separation (p i) (p j)/s := by
   simp only [separation,Pi.smul_apply,smul_eq_mul,← mul_sub,mul_pow,← Finset.mul_sum]
   rw [Real.sqrt_mul (sq_nonneg _),Real.sqrt_sq (by positivity),div_eq_inv_mul]

@@ -23,6 +23,8 @@ query the sequential solver was faster in all our comparisons.
 [A finite spatial formula](#how-many-terms-for-a-spatial-launch)
 gives an advance error bound for an open set of initial conditions,
 with examples for every positive mass triple.
+[Changing the reference expansion](#when-does-the-expansion-fail)
+can make the guarantee succeed or provably fail for the same motion.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
 and the [prior-work comparison](PRIOR_WORK.md).
@@ -83,6 +85,30 @@ arithmetic. The example checks the bound without numerically evaluating
 the 87-term formula. The earlier Go evaluator is for the symmetric launch.
 See [derivation and costs](COST.md#spatial-truncation-tb-29) and
 [overlapping work](PRIOR_WORK.md#tb-31--spatial-coefficient-generation).
+
+## When does the expansion fail?
+
+The choice `1+5t` matters. We can use `1+5st` for any `s > 0` by
+applying the formula to masses `m/s²`, velocities `V/s` and time `st`.
+[Lean proves](ThreeBody/SpatialRate.lean) this predicts the **same
+physical distances**. It changes the intermediate problems between
+free expansion and the desired motion.
+
+Take masses `(1,2,5)/256`, positions `(-1,-1,0)`, `(1,-1,0)`, `(-1,1,0)`
+and velocities `(-3,-3,-0.01)`, `(3,-3,-0.01)`, `(-3,3,0.01)`.
+[Play.lean](Play.lean) checks three cases:
+
+| Rate `s` | What we can conclude |
+|---:|---|
+| `1` | No `R` passes the sufficient test. Convergence at this rate is undecided. |
+| `3/5` | `R=1.9` passes. All distances grow at least linearly. At `t=1,048,575`, 85 terms suffice for width `2⁻⁶⁴` in exact arithmetic. |
+| `1/1,000,000` | An intermediate problem has negative energy. The bounded analytic family required by this method is impossible. |
+
+The [obstruction](ThreeBody/SpatialObstruction.lean) applies even when
+the desired launch has positive energy. It rules out one all-time
+representation, not convergence at a particular time, and says nothing
+by itself about capture or a close encounter. See the [two-speed
+family and proof](COST.md#boundaries-of-the-spatial-expansion-tb-30).
 
 ## A distance with a direct formula but no finite linear predictor
 

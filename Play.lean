@@ -14,13 +14,78 @@ import ThreeBody.Prediction
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
 import ThreeBody.Scatter
-import ThreeBody.SpatialReadout
+import ThreeBody.SpatialBoundary
 import ThreeBody.SquareRoots
 import ThreeBody.UniformError
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+section
+open Spatial Spatial.Slice
+
+#check Disk.energy_path
+#check AtRate.query
+#print axioms Admits.disk
+#print axioms Disk.of_series
+#print axioms Disk.energy_path
+#print axioms Disk.energy_target
+#print axioms slow_clocks
+#print axioms AtRate.solution
+#print axioms AtRate.query
+#print axioms Slice.optimized
+#print axioms Slice.slow
+#print axioms Slice.inward
+
+-- One genuinely spatial motion, three choices of reference rate.
+private noncomputable def tilted := launch 3 (1/100)
+
+example : ¬ ∃ R, Admits tilted R := by
+  rintro ⟨R,h⟩
+  have b : AtRate tilted 1 R := ⟨one_pos,by simpa⟩
+  have := (fixed_rate (d:=3) (w:=1/100) one_pos).mp ⟨R,b⟩
+  norm_num at this
+
+private theorem goodRate : AtRate tilted (3/5) (19/10) := by
+  refine ⟨by norm_num,?_⟩
+  constructor
+  · norm_num
+  · intro i; fin_cases i <;> norm_num [tilted,Input.reclock,launch]
+  · norm_num [tilted,Input.reclock,launch,Fin.sum_univ_three]
+  · intro i j ij
+    fin_cases i <;> fin_cases j <;> try contradiction
+    all_goals first
+      | (use 0; norm_num [tilted,Input.reclock,launch]; done)
+      | (use 1; norm_num [tilted,Input.reclock,launch])
+  · intro i k; fin_cases i <;> fin_cases k <;> norm_num [tilted,Input.reclock,launch]
+
+example {x v : Path 3} (b : Solves tilted.m (Set.Icc 0 1048575) x v)
+    (hx : x 0 = tilted.p) (hv : v 0 = tilted.v) (i j : Body) :
+    2*|separation (x 1048575 i) (x 1048575 j) -
+      (tilted.reclock (3/5)).predict 85 (3/5*1048575) i j| ≤ 1/2^64 :=
+  goodRate.query (by norm_num) b hx hv 64 21 (by norm_num) i j
+
+example (Y : ℝ → ℂ → State) : ¬ Disk (tilted.reclock (1/1000000)) Y := by
+  intro h
+  have e := energy_curve 3 (1/100) (1/1000000) (s:=1/1000000) (by norm_num)
+  have u := h.energy_path (r:=1/1000000) (by constructor <;> norm_num)
+  unfold tilted at u
+  unfold threshold at e
+  linarith [Real.sqrt_nonneg 2]
+
+-- Reversing radial expansion: high positive launch energy is insufficient.
+example : 0 < (launch (-3) (1/100)).E ∧ ∀ s > 0, ∀ Y,
+    ¬ Disk ((launch (-3) (1/100)).reclock s) Y := by
+  constructor
+  · have e := energy_curve (-3) (1/100) 1 (s:=1) (by norm_num)
+    simp [threshold] at e
+    nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+  · intro s hs Y
+    exact Slice.inward (by norm_num) (by unfold threshold; linarith [Real.sqrt_nonneg 2]) hs Y
+
+end
 
 -- All three masses and all 18 Cartesian launch entries may vary.
 #check Spatial.Admits.query

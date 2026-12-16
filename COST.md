@@ -1326,6 +1326,94 @@ traverse a large tree for every entry. The count does not bound setup
 work, coefficient bit lengths, cancellation, or the precision needed
 for a rounded enclosure. There is no spatial timing result here.
 
+## Boundaries of the spatial expansion (TB-30)
+
+### A sufficient test with a free choice of rate
+
+For `s > 0` use TB-31 with `(m/s², P, V/s)` at time `τ=st`.
+Differentiating twice in physical time restores the original
+acceleration. [AtRate.solution and AtRate.query](ThreeBody/SpatialRate.lean)
+construct the physical orbit and transfer the estimate to any solution
+of the launch on `[0,t]`. The order test becomes `Rst ≤ 2^k`. The
+dilation is now `1+5st` and the intermediate physical velocities are
+`5sP + z(V−5sP)`.
+
+Consider the [two-speed family](ThreeBody/SpatialBoundary.lean)
+
+```text
+m = (1,2,5)/256
+P = ((−1,−1,0), (1,−1,0), (−1,1,0))
+V = ((−d,−d,−w), (d,−d,−w), (−d,d,w)).
+```
+
+The relative velocity of body 2 has scalar triple product `8w` with
+the initial edges. At a fixed rate some `R` passes **exactly** when
+
+```text
+s > 1/2,    |d−5s| < s/50,    |w| < s/50.
+```
+
+Indeed the upper limit on `R` is 2, and all lower tests are strict.
+The interval of admissible rates is
+`max(1/2, 50|w|, 50d/251) < s < 50d/249`.
+Thus `Slice.optimized` gives the exact boundary of this sufficient
+test over all positive time scales: **`d > 249/100` and `249|w| < d`**.
+Axes, origin and inertial frame are held fixed.
+
+### A necessary condition independent of the sufficient test
+
+[Disk](ThreeBody/SpatialDisk.lean) assumes normalized positions `Y(τ,z)`
+holomorphic for `|z|<1` and uniformly bounded over **all** `τ ≥ 0` on
+each smaller disk. At `z=0` they are the distinct launch positions.
+For each real `0<r<1` they must represent an ordinary forward solution
+divided by `1+5τ`, with masses `r m/s²` and velocities
+`5P+r(V/s−5P)` at launch. We assume neither an ODE at complex
+parameters nor convergence at `z=1`. `Admits.disk` proves these
+requirements in the sufficient region. `Disk.of_series` also obtains
+the disk from a series representing those real solutions with a common
+bound on its normalized coefficients in both order and time: each
+smaller disk then has a geometric majorant.
+
+**Every intermediate energy and the target energy must be nonnegative.**
+Here is the argument in [SpatialObstruction](ThreeBody/SpatialObstruction.lean).
+
+1. Take a common large-time limit along an ultrafilter. Compactness
+   gives pointwise limits in the finite-dimensional state space.
+   Schwarz gives a uniform local continuity estimate on smaller balls,
+   so convergence is locally uniform and the limit `g(z)` holomorphic.
+2. At a negative-energy real parameter, if all three limiting squared
+   lengths were nonzero, every physical distance would tend to infinity
+   along that filter. The three binding terms would go to zero, so
+   conservation and nonnegative kinetic energy would force `E ≥ 0`.
+3. Negative energy persists on an interval of real parameters.
+   The product of the three squared lengths of `g` must vanish there,
+   even if the short pair changes labels. Use sums of squares without
+   conjugation. The identity theorem forces that product to vanish at
+   zero, contradicting the distinct free positions. Continuity extends
+   the energy inequality to `r=1`.
+
+Two consequences distinguish this obstruction from a physical outcome:
+
+* **Every** launch with positive masses and distinct positions fails
+  the disk requirement at all sufficiently small rates (`slow_clocks`).
+  Set `r=s`. Velocities `5(1−s)P+V` remain bounded, but the intermediate
+  masses are `m/s`. Multiplying energy by `s²` leaves a term of order
+  `s` minus the strictly positive initial binding sum. For `d=3,w=0.01`
+  the same launch fails this way at `s=10⁻⁶` and passes the sufficient
+  test at `s=3/5`. [Play.lean](Play.lean) checks both.
+* Put `C=(7+5√2)/2048`. The intermediate energy multiplied by `64s⁴`
+  is `r(2(5s(1−r)+rd)²+(rw)²−rC)`. Thus `2d²+w²<C` excludes every
+  rate by target energy. For `d<0, w²<C`, choosing `r=5s/(5s−d)`
+  cancels the radial term and gives negative energy **at every choice
+  of rate**, even for arbitrarily fast inward motion. The example
+  `d=−3,w=0.01` has positive target energy.
+
+These are not complementary classifications. For example, `d=1,w=0.01`
+misses the optimized test and has positive energy. The check does not
+map the full convergence domain, estimate conditioning, classify final
+motion, prove a collision, or imply divergence at a fixed time. No
+numerical simulation or runtime inference enters these results.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,
