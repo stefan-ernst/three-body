@@ -36,9 +36,9 @@ private theorem reciprocal {x z p : ℝ} (hx : 1 ≤ x) (hz : 1 ≤ z) (h : p �
   field_simp
   nlinarith [mul_le_mul_of_nonneg_left h (abs_nonneg (x-z))]
 
-theorem force_change {μ x y z w r : ℝ} (hm : 0 < μ) (hx : 1 ≤ x) (hy : 1 ≤ y)
+theorem force_changes {μ x y z w r : ℝ} (hm : 0 < μ) (hx : 1 ≤ x) (hy : 1 ≤ y)
     (hz : 1 ≤ z) (hw : 1 ≤ w) (h : |x-z| ≤ r) (k : |y-w| ≤ r) :
-    |fx μ x y - fx μ z w| ≤ 8*μ*r := by
+    |fx μ x y - fx μ z w| ≤ 8*μ*r ∧ |fy μ y x - fy μ w z| ≤ 21*μ*r := by
   let a := leg x y
   let b := leg z w
   have xa : x ≤ a := Real.le_sqrt_of_sq_le (by nlinarith)
@@ -76,12 +76,25 @@ theorem force_change {μ x y z w r : ℝ} (hm : 0 < μ) (hx : 1 ≤ x) (hy : 1 �
     unfold fx a b
     simp only [div_eq_mul_inv, mul_inv, inv_pow]
     ring
-  rw [eq, abs_mul, abs_neg, abs_of_pos hm]
   have s := abs_le.mp square
   have c := abs_le.mp cube
   have d := abs_le.mp rest
-  rw [show 8*μ*r = μ*(8*r) by ring]
-  apply mul_le_mul_of_nonneg_left _ hm.le
-  exact abs_le.mpr ⟨by linarith, by linarith⟩
+  constructor
+  · rw [eq, abs_mul, abs_neg, abs_of_pos hm, show 8*μ*r = μ*(8*r) by ring]
+    apply mul_le_mul_of_nonneg_left _ hm.le
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  · have e : fy μ y x - fy μ w z = μ*(-3*(x*(a⁻¹^3-b⁻¹^3) + (x-z)*b⁻¹^3)) := by
+      unfold fy a b leg
+      rw [add_comm (y^2), add_comm (w^2)]
+      simp only [div_eq_mul_inv, inv_pow]
+      ring
+    rw [e, abs_mul, abs_of_pos hm, show 21*μ*r = μ*(21*r) by ring]
+    apply mul_le_mul_of_nonneg_left _ hm.le
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+theorem force_change {μ x y z w r : ℝ} (hm : 0 < μ) (hx : 1 ≤ x) (hy : 1 ≤ y)
+    (hz : 1 ≤ z) (hw : 1 ≤ w) (h : |x-z| ≤ r) (k : |y-w| ≤ r) :
+    |fx μ x y - fx μ z w| ≤ 8*μ*r :=
+  (force_changes hm hx hy hz hw h k).1
 
 end ThreeBody.Escape

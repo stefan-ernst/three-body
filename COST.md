@@ -204,6 +204,176 @@ all three inputs **in addition**. The [worked proof](Play.lean) assumes
 those measurements; the launch-only bound above cannot supply them at
 unit mass. No end-to-end speedup follows from the jump alone.
 
+## Certifying the three inputs (TB-21)
+
+For **one fixed unit-mass launch**, [cmd/flight](cmd/flight/main.go)
+produces a sequence of polynomials starting at the exact rational state.
+It needs no scattering data or initial integration supplied by the caller.
+The direct comparator uses the same algorithm up to the requested time.
+The two routes share the same [log-time motivation](PRIOR_WORK.md#tb-21--prior-work-check-before-computing-the-three-inputs)
+but use physical-time polynomials. Neither invokes a general IVP oracle.
+
+### What is checked
+
+Use `Q=2^work`, `S=2^e`. Each doubling `1+t ∈ [S,2S]` comprises 16
+cells `t=t₀+Sh/16`, `0≤h≤1`. Times are exact; there is no clock inversion.
+Propose polynomials `X,Y,b` in `h` for `x/S, y/S, 1/√(X²+Y²)`, each
+with integer coefficients divided by `Q`. Go generates coefficients from
+the force series, using `2Db′+D′b=0` for `D=X²+Y²`. It truncates when
+coefficients become small or a degree cap is reached. **Neither choice
+is an error estimate.**
+
+The [checker](ThreeBody/FlightCheck.lean) requires `1≤X,Y≤16`, `0≤b≤2`
+and bounds the coefficient absolute sums of all three residuals by `d/Q`:
+
+```text
+b²(X²+Y²) − 1
+4X²(256 S X″ + X b³) + 1
+256 S Y″ + 3 Y b³
+```
+
+It clears denominators `Q⁴,Q⁶,Q⁴` respectively, retaining **all** product
+coefficients. [CellPoly](ThreeBody/CellPoly.lean) proves that these sums
+bound the residuals throughout the cell. [CellEstimate](ThreeBody/CellEstimate.lean)
+converts them to force errors, including error in the reciprocal length.
+At entry, let `p₀,w` bound position and velocity errors in units `S/Q`
+and `16/Q`, including the mismatch with the preceding endpoint. Require
+
+```text
+256 S w + 32 (p₀ + V) + 512 d ≤ 256 S V.
+```
+
+The maximum velocity error on the cell is then at most `16V/Q` and the
+endpoint position error at most `S(p₀+V)/Q`. The factor `S` on the left
+of the force equation comes from inverse-square scaling. A constant
+physical-time Lipschitz estimate over the whole trajectory would lose
+this improvement. [Cell.sound](ThreeBody/CellCheck.lean) relates the test
+to the actual flight, starting with `x=y=1, u=3, v=7`.
+
+The file header is `j k p work lo hi`, then four lines per cell:
+`S p₀ w V d` and the three integer coefficient lists, constant first.
+`[lo/Q,hi/Q]` is a closed interval. [CheckFlight.lean](CheckFlight.lean)
+reads segments of `16j,16k,16k` cells. Independent residuals can run
+concurrently; `walk_cons` reduces to the same ordered check by `rfl`.
+The [soundness theorem](ThreeBody/FlightCertificate.lean) checks actual
+endpoint times, rather than inferring them from cell counts. It applies
+`Flight.jump` with `s=2^j,r=2^k` and twice the largest half-base radius.
+The center stays on the `1/Q` grid. Go rounds the analytic radius **up**
+to the next grid point if needed. Lean checks both endpoint inequalities
+by cross multiplication, and the width separately. With `k=0` the first
+observation is returned directly, without charging an extrapolation error.
+
+### Matched queries
+
+Both routes start from scratch. There is no launch-specific preprocessing
+or stored trajectory. The jump computes its three observations in one pass;
+the comparator goes to exponent `N=j+3k` with the same launch and width
+requirement. `T=2^N−1`. The width column is the actual interval width
+divided by `2⁻ᵖ`, rounded for display. Products count coefficient pairs
+in Go's full residual convolutions per file, excluding series generation,
+scalar arithmetic, serialization and the independent Lean replay.
+
+| N | p | Route (j,k) | Work bits | Cells | Max degree | Products | File bytes | Width / budget |
+|---:|---:|:---|---:|---:|---:|---:|---:|---:|
+| 29 | 2 | jump (20,3) | 93 | 416 | 62 | 6,740,884 | 391,211 | 0.834 |
+| 29 | 2 | direct (29,0) | 89 | 464 | 61 | 6,958,738 | 398,165 | 0.856 |
+| 120 | 64 | jump (96,8) | 249 | 1,792 | 164 | 155,256,466 | 9,049,002 | 0.743 |
+| 120 | 64 | direct (120,0) | 247 | 1,920 | 163 | 163,182,364 | 9,370,836 | 0.695 |
+| 500 | 64 | jump (200,100) | 672 | 6,400 | 438 | 3,570,736,194 | 203,653,640 | 2.26·10⁻⁶ |
+| 500 | 64 | direct (500,0) | 672 | 8,000 | 438 | 4,459,346,794 | 235,705,389 | 4.50·10⁻¹³ |
+
+The intervals overlap in each pair. At 29 and 120, reducing `work` by
+one bit failed the width test for each route. These are observed adjacent
+failures, not proofs of minimal precision. The 500 experiment instead
+holds `work` fixed to compare identical prefixes: the first 6,400 cells
+are byte-for-byte equal. The jump saves 20% of cells and 19.9% of
+residual products, but its interval is about five million times wider.
+The direct route may be able to use substantially fewer work bits.
+
+For maximum degree `D`, each cell takes `O((D+1)²)` coefficient
+operations for generation and again for checking. Actual integer lengths
+include powers through `Q⁶`, `S`, derivative factors and accumulated
+error numerators; `work` is not the largest integer bit length.
+If `L` bounds all intermediate bit lengths, budget `O((D+1)² L²)`
+schoolbook bit operations per cell, plus reading/writing the file and
+the final integer operations. Both programs retain the proposed cells.
+These costs are conditional on the observed degrees and precisions;
+there is no proof this generator meets every requested width.
+
+### The original three measurements
+
+At work precision 672 the three radii are below `2⁻⁴⁰⁶, 2⁻³⁰⁶, 2⁻²⁰⁶`,
+respectively. For compact replay, the following integers `a` give inputs
+`a/2¹⁸⁰` to the [conditional example](Play.lean). Both endpoints of
+each checked base interval lie in `[a/2¹⁸⁰,(a+1)/2¹⁸⁰]`. To recover them
+from the last cell of each segment, take the floor after scaling
+`2S(sum(X coefficients) ± (p₀+V))/Q` by `2¹⁸⁰`, using integer coefficients.
+
+```text
+200  14089620625045442548950029887440289746944160892393003988112781161381873455808126622044584997030439289214986618809745
+300  17860716042326895957011761434550266201754144102292626763365379983957349992002399045210839940065281429485334342052525906331374578709654694356355036
+400  22641147411561655588686366608556935854439866790447540405295470978311128253342200436422857876010939994967430803148579961420204521107217466955364994728867245594894040533772367225
+```
+
+The program uses the full centers and radii. Both final intervals fit
+inside `[a/2⁶⁴,(a+1)/2⁶⁴]` at `2⁵⁰⁰−1` with
+
+```text
+a = 345476492485987176341039529549513791724241131446037909016349349644640018514132697088971830383467712325552838182809142477320300238778974566807137296708653005125176071078307
+```
+
+### Replay and interpretation
+
+Use the table rows as arguments, for example:
+
+```sh
+lake build
+go build -o flight ./cmd/flight
+GOMAXPROCS=1 ./flight -first 20 -stride 3 -bits 2 -work 93 -cert flight.txt
+LEAN_NUM_THREADS=1 .lake/build/bin/checkFlight flight.txt
+go test -count=1 ./cmd/flight
+```
+
+Apple M4 Pro, 48 GiB, macOS arm64, Go 1.24.1, Lean 4.36.0. Timings
+exclude compilation. At exponent 29 five alternating runs per route
+used one worker per program and fresh processes, including file I/O.
+Elapsed seconds, median [range]:
+
+| Route | Go | Lean | Total |
+|---|---:|---:|---:|
+| Jump | 0.184 [0.181–0.190] | 0.804 [0.801–0.815] | 0.988 [0.985–1.005] |
+| Direct | 0.190 [0.189–0.191] | 0.798 [0.794–0.805] | 0.989 [0.983–0.996] |
+
+There is no clear time advantage in that comparison. Both exponent-500
+files also passed the compiled checker. Here are **single runs**, with
+one Go worker and `LEAN_NUM_THREADS=8` for verification. Times include
+file I/O; RSS is the largest resident set across the two processes.
+
+| Route | Go | Lean | Sum | Peak RSS |
+|---|---:|---:|---:|---:|
+| Jump | 221.01 s | 161.65 s | 382.66 s | 1,054,801,920 B |
+| Direct | 283.31 s | 173.16 s | 456.47 s | 1,121,157,120 B |
+
+These runs overlapped other work and used the producer before adding
+the product counter. The sums describe the cost of these runs, not a
+reliable speed ratio. The full TB-16 protocol below is separate. To
+check reproducibility without storing 439 MB in Git, the SHA-256
+digests of the accepted files are:
+
+```text
+71ae6b01a6c28e098efd2c85fd47719d0451e55b2a75e27bab31d890d9eacc5f  jump500.txt
+74154311bdc342dc4befb7cf06ac3f998cb35df9f26075031d22eedcc189b158  direct500.txt
+```
+
+**A limit on this jump.** [Request.jump_limit](ThreeBody/FlightCertificate.lean)
+proves `4k+p+11 ≤ N` for every accepted file with `k>0`. Even with exact
+samples, twice the analytic radius is greater than `2^(k+10)/2^j`.
+Consequently the jump must compute more than three quarters of the
+doublings. At `N=500,p=64` it can skip at most 106. This does not rule
+out sharper error bounds, different grids or other predictors. The
+result concerns one jump; the amplified error cannot be reset when
+reusing an estimate as a new measurement.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

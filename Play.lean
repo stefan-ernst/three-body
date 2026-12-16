@@ -5,7 +5,9 @@ import ThreeBody.DistanceCertificate
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
+import ThreeBody.FlightCertificate
 import ThreeBody.Koopman
+import ThreeBody.LogClock
 import ThreeBody.Prediction
 import ThreeBody.SquareRoots
 import ThreeBody.UniformError
@@ -153,6 +155,26 @@ example : ¬ SquareRoots.Constructible (Parabolic.side Parabolic.thirds 1) := by
 #print axioms Escape.Flight.jump
 #print axioms Escape.Query.encloses
 #print axioms Escape.Query.verify
+#print axioms Escape.LogClock.initial
+#print axioms Escape.LogClock.box
+#print axioms Escape.LogClock.equation
+#print axioms Escape.LogClock.readout_error
+#print axioms Escape.Cells.Cell.sound
+#print axioms Escape.Cells.Request.sample
+#print axioms Escape.Cells.Request.verify
+#print axioms Escape.Cells.Request.jump_limit
+#check Escape.Cells.Request.verify
+
+-- A deliberately crude first cell, reduced in the kernel. Straight lines
+-- and a zero inverse-length approximation have unit residual; one less
+-- unit of defect allowance must fail even with the same endpoints.
+namespace FirstCell
+open Escape.Cells
+def trial : Cell := ⟨1,0,0,37,16,[16,3],[16,7],[0]⟩
+example (f : Escape.Flight 1) : (trial.next (initial 1)).Covers 16 f :=
+  trial.sound 16 (by decide) (initial_covers 1 f) (by decide +kernel)
+example : ({ trial with d := 15 } : Cell).check 16 (initial 1) = false := by decide +kernel
+end FirstCell
 
 def expanding : Escape.Query := ⟨1, 16, 1, 1, 3⟩
 example : expanding.Encloses (252/32) (256/32) := by

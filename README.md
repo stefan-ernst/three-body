@@ -10,7 +10,9 @@ whose distances have a direct formula, yet every fixed finite linear model
 with polynomial readout incurs unbounded absolute error. The model can be
 tailored to that orbit. For a [triangle that changes shape](#a-triangle-that-changes-shape),
 one logarithm with orbit-specific coefficients gives vanishing absolute
-error, and three earlier distances can replace those coefficients.
+error, and three earlier distances can replace those coefficients. For
+one fixed launch we [compute and certify those distances](#check-a-jump-from-launch)
+and skip the last 100 of 500 doublings.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
 and the [prior-work comparison](PRIOR_WORK.md).
@@ -193,8 +195,45 @@ as measurements can amplify their errors.
 
 [Play.lean](Play.lean) checks a unit-mass example: three distances at
 `2²⁰⁰−1, 2³⁰⁰−1, 2⁴⁰⁰−1` accurate to `2⁻¹⁸⁰` imply an error at most
-`2⁻⁶⁶` at `2⁵⁰⁰−1`. The measurements are hypotheses. Obtaining them
-from the launch and counting their cost is TB-21.
+`2⁻⁶⁶` at `2⁵⁰⁰−1`. The following computation supplies the inputs from
+launch. It integrates the prefix sequentially; only the last jump skips ahead.
+
+### Check a jump from launch
+
+After `lake build`, run the unit-mass example first at `T = 2¹²⁰−1`:
+
+```sh
+go run ./cmd/flight -first 96 -stride 8 -bits 64 -work 249 -cert jump.txt
+lake exe checkFlight jump.txt
+go run ./cmd/flight -first 120 -bits 64 -work 247 -cert direct.txt
+lake exe checkFlight direct.txt
+```
+
+`-first j -stride k` takes observations at exponents `j, j+k, j+2k`
+and targets `T = 2^(j+3k)−1`. Omit `-stride` to integrate to the
+target. `-bits` sets the absolute width requirement; `-work` sets the
+fixed-point precision of the proposed polynomials. A failed width test
+produces no new certificate. Check the query printed by Lean.
+
+For the large case (several minutes and about 204 MB for the jump file):
+
+```sh
+go run ./cmd/flight -first 200 -stride 100 -bits 64 -work 672 -cert jump500.txt
+LEAN_NUM_THREADS=8 lake exe checkFlight jump500.txt
+```
+
+The [integer checker](ThreeBody/FlightCheck.lean) recomputes residuals
+over every cell and propagates the errors from the exact initial state.
+[Request.verify](ThreeBody/FlightCertificate.lean) proves that acceptance
+implies the printed interval contains the base for **every** solution
+on `[0,T]` from this launch and meets the requested width. The proof also
+supplies global existence. The large files are evaluated by compiled
+Lean, not reduced as proof terms in the kernel. The Go producer, text
+parser and compiler are outside the mathematical proof.
+
+The jump used 6,400 cells instead of 8,000 at exponent 500. With this
+error allowance it can never save a quarter of the doublings. See the
+[cost comparison and precision tradeoff](COST.md#certifying-the-three-inputs-tb-21).
 
 ### Run the launch-only bound
 

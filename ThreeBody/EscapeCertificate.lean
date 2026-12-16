@@ -19,7 +19,7 @@ def Launch (μ : ℝ) (s : Set ℝ) (p v : Path 3) : Prop :=
 
 -- The launch is at the left endpoint. Use one-sided uniqueness of the
 -- relative Gram system on the two compact history images.
-private theorem base_unique {μ t : ℝ} {p v q w : Path 3}
+theorem base_unique {μ t : ℝ} {p v q w : Path 3}
     (h : Launch μ (Icc 0 t) p v) (h' : Launch μ (Ici 0) q w) (ht : 0 ≤ t) :
     separation (p t 0) (p t 1) = separation (q t 0) (q t 1) := by
   let F := tableRate (fun _ => μ)

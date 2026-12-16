@@ -1,6 +1,6 @@
 name = "threebody"
 version = "0.1.0"
-defaultTargets = ["ThreeBody", "orbit"]
+defaultTargets = ["ThreeBody", "orbit", "checkFlight"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +14,7 @@ globs = ["ThreeBody", "ThreeBody.+"]
 [[lean_exe]]
 name = "orbit"
 root = "Orbit"
+
+[[lean_exe]]
+name = "checkFlight"
+root = "CheckFlight"

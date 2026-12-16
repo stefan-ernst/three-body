@@ -8,7 +8,7 @@ obstruction on a single parabolic orbit. The contribution we can verify is
 an explicit chain of Lean proofs from the same Newtonian equations.
 
 The initial comparison covered [the proofs at `75063ae`](https://github.com/stefan-ernst/three-body/tree/75063ae/ThreeBody).
-It now includes the TB-21 pre-implementation review. Section and equation numbers refer to the linked
+It now includes the TB-21 review and experiments. Section and equation numbers refer to the linked
 preprints. The initial comparison used the external Lean statements. For
 subsequent checks [TB-17](https://live.windshift.dev/workspace/TB/item/17)
 pins [flyryan's source at `dcfa48c`](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec).
@@ -267,7 +267,7 @@ uses the integral of `ΣP max(1,‖state‖∞)^deg P`, called pseudo-length,
 and an oracle for the coefficients, initial data and times. It requires
 existence on the requested interval.
 
-**Our specialization, on paper.** Take the TB-20 unit-mass launch and
+**Our specialization.** Take the TB-20 unit-mass launch and
 `T ≥ 0`. Write `τ=log(1+t)`, `z=1/(1+t)`, `X=zx`, `Y=zy`, `u=dx/dt`,
 `v=dy/dt`, `a=1/X`, `b=1/√(X²+Y²)` with the positive root. The chain
 rule and inverse-square homogeneity give the following polynomial system
@@ -297,7 +297,11 @@ and the series `log w = 2 Σ ((w−1)/(w+1))^(2j+1)/(2j+1)` starting at
 bits for the power-of-two exponent multiplying `log 2`. This gives
 polynomial bit work in `H+p` by the cited theorem. The theorem supplies
 an approximation algorithm, not a Lean proof or a per-query certificate.
-The reduction and complexity inference have not been formalized.
+[LogClock](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/LogClock.lean)
+now proves the initial condition, all seven derivatives, the uniform
+box and the distance readout with its error factor. The coefficient
+count, pseudo-length, oracle implementation and complexity inference
+remain paper arguments using the external theorem.
 
 ### What the three measurements must beat
 
@@ -313,9 +317,44 @@ bound on every method. For the worked example, the latest input is at
 `400 log 2` instead of `500 log 2`; the stated `2⁻¹⁸⁰` measurement
 tolerance asks for 581 bits of `X` versus 567 for direct radius `2⁻⁶⁶`.
 The example spends more precision than the half-budget rule requires.
-The open test is the cost of both certified computations, counting shared
-prefixes, clock accuracy and checks. No exact end-to-end comparison for
+The test below counts shared prefixes, clock accuracy and checks.
+No exact end-to-end comparison for
 this launch was identified in the sources reviewed.
+
+**Choice for the test.** Use a common mesh of 16 rational physical-time
+cells per doubling of `1+t` (a bounded step in log time), avoiding clock
+rounding. Compare Perdomo's rounded Taylor steps above, flyryan's
+[verified-cell clock quadrature](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/checks/src/analytic_clock.py)
+and [Mathlib's approximate-trajectory bounds](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/ODE/Gronwall.lean).
+Validate each proposed polynomial by bounding its full differential
+equation residual, then propagate separate position and velocity errors
+using the decrease in force sensitivity. This tests a sequential baseline
+with logarithmically many cells, not the specific published IVP algorithm.
+
+**Scope of the comparison.** Sidi's cancellation mechanism does not
+specify our error allowance. Test the limitation of this particular
+allowance too: even with exact samples, twice our analytic radius exceeds
+`2^(k+10)/2^j` for `s=2^j, r=2^k`, since `8·96·2 > 1024`. Thus a
+successful jump at width `2⁻ᵖ` requires `j ≥ k+p+11`. This is a limit
+on the selected certificate, not a lower bound for extrapolation in general.
+
+### Outcome and comparison with the sources
+
+[Request.verify and Request.jump_limit](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/FlightCertificate.lean)
+establish the interval guarantee from the fixed launch and the limit
+`4k+p+11 ≤ j+3k` for accepted jumps. At exponent 500 the three
+measurements met the original `2⁻¹⁸⁰` requirement. This computation
+does not require Chazy coefficients as inputs. It pays for all earlier
+cells, unlike an extrapolation analysis starting with given samples.
+The [matched runs](https://github.com/stefan-ernst/three-body/blob/main/COST.md#certifying-the-three-inputs-tb-21)
+save cells but still need more than three quarters of the doublings.
+At exponent 29, four extra working bits nearly erased the time saving.
+At exponent 120 the observed precision difference was two bits. These
+are working precisions for integer polynomial residuals, not the
+scaled-coordinate tolerances in the half-budget calculation above.
+The published IVP result provides a complexity baseline, not a runtime
+prediction for either program. The pilot does not show a new complexity
+class, an asymptotic speedup or general nonsequential prediction.
 
 ## Research priorities
 
@@ -340,8 +379,8 @@ Distinguish their checked bounds from proposed algorithms in the drafts.
 TB-15 contributed the force commutation criterion in their coordinates as
 [upstream PR #1](https://github.com/flyryan/three-body-lean/pull/1).
 
-**Expression classes.** TB-21 asks what it costs to obtain the three
-inputs of the changing-shape jump directly from the launch. Revisit measurement
+**Expression classes.** TB-21 obtains the three inputs for one
+changing-shape launch. Revisit measurement
 minimality (TB-8) when a predictor needs it. TB-13
 tracks prior art for the two-time commutator and scalar Koopman statements.
 “Open” describes our work, not the state of the literature.
