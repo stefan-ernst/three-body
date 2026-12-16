@@ -111,18 +111,18 @@ theorem Good.bound (h : Good u) (hz : z ∈ D) (ht : 0 ≤ t) :
   rw [Prod.norm_def]
   exact max_le (a.1.trans (by gcongr <;> linarith)) (a.2.trans (by gcongr; linarith))
 
-private theorem impulse {w : ℝ → ℂ} {b : ℝ} (hb : 0 ≤ b)
-    (h : ∀ s ≥ 0, ‖w s‖ ≤ 4*b/(1+4*s)^2) (ht : 0 ≤ t) : ‖prim w t‖ ≤ b := by
-  have hi : IntervalIntegrable (fun s => 4*b/(1+4*s)^2) volume 0 t := by
+theorem impulse_le {w : ℝ → ℂ} {b k : ℝ} (hk : 0 < k) (hb : 0 ≤ b)
+    (h : ∀ s ≥ 0, ‖w s‖ ≤ k*b/(1+k*s)^2) (ht : 0 ≤ t) : ‖prim w t‖ ≤ b := by
+  have hi : IntervalIntegrable (fun s => k*b/(1+k*s)^2) volume 0 t := by
     apply ContinuousOn.intervalIntegrable
     rw [uIcc_of_le ht]
     fun_prop (disch := intro s hs; have := hs.1; positivity)
   apply (intervalIntegral.norm_integral_le_of_norm_le ht
     (Eventually.of_forall fun s hs => h s hs.1.le) hi).trans
   have d (s : ℝ) (hs : s ∈ uIcc 0 t) :
-      HasDerivAt (fun r => 0 - (-4*b)*r/(1+4*r)) (4*b/(1+4*s)^2) s := by
+      HasDerivAt (fun r => 0 - (-k*b)*r/(1+k*r)) (k*b/(1+k*s)^2) s := by
     rw [uIcc_of_le ht] at hs
-    simpa only [neg_mul, neg_neg] using impulse_deriv 0 (-4*b) 4 (by norm_num) hs.1
+    simpa only [neg_mul, neg_neg] using impulse_deriv 0 (-k*b) k hk.le hs.1
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt d hi]
   field_simp
   linarith
@@ -135,8 +135,8 @@ theorem Good.next (h : Good u) (hz : z ∈ D) : Good (step z u) := by
   have b : prim (fun s => (acc z u s).2) t = (prim (acc z u) t).2 :=
     (ContinuousLinearMap.snd ℝ ℂ ℂ).intervalIntegral_comp_comm i
   simp only [Tube, step, free, Prod.fst_add, Prod.snd_add, add_sub_cancel_left, ← a, ← b]
-  exact ⟨impulse zero_le_one (fun s hs => by simpa using (h.bounds hz hs).1) ht,
-    impulse (by norm_num) (fun s hs => by norm_num; exact (h.bounds hz hs).2) ht⟩
+  exact ⟨impulse_le (k:=4) (by norm_num) zero_le_one (fun s hs => by simpa using (h.bounds hz hs).1) ht,
+    impulse_le (k:=4) (by norm_num) (by norm_num) (fun s hs => by norm_num; exact (h.bounds hz hs).2) ht⟩
 
 theorem good (n : ℕ) (hz : z ∈ D) : Good (iterate n z) := by
   induction n with

@@ -487,6 +487,61 @@ still samples coefficient functions over the interval. Its mesh error
 dominates at moderate degree. The series does not yet settle certified
 evaluation cost, general initial conditions or novelty.
 
+## TB-24 · Algebra instead of mesh integration
+
+**Decision (2026-12-16, before implementation).** Test a different
+expansion with the same final launch. With embedding parameter `w`,
+start at velocity `(5−2w,5+2w)` and multiply gravity by `w`. At zero
+both coordinates are `1+5t`; at one this is exactly the TB-23 unit
+problem. The new coefficients are not the derivatives at fixed velocity.
+
+* [Panzer, §2, (2.7)](https://arxiv.org/pdf/1403.3385) gives primitives
+  of rational functions times hyperlogarithms over a suitable alphabet.
+  For the old free launch the one quadratic radical can be rationalized,
+  but one must still manage letters, products and endpoint limits.
+  [SymPy's Risch DE solver](https://github.com/sympy/sympy/blob/master/sympy/integrals/rde.py)
+  treats differential-field integration. Neither gives an error bound
+  for our perturbation series.
+* [Yaro et al., (1)–(5)](https://www.ejpam.com/ejpam/article/download/4014/1061)
+  compare Adomian and perturbation coefficients for a finite-interval
+  Volterra equation with power nonlinearity. [Abbasbandy et al.,
+  (2.13)](https://arxiv.org/pdf/0805.3916) deforms several quantities
+  at once and assumes convergence at the target. An embedding parameter
+  and order-by-order linear equations are established methods. We need
+  a disk estimate for this specific Newtonian path, not an assumption
+  or the TB-23 radius with different initial data.
+* [Duignan et al., Theorem 4.1](https://arxiv.org/pdf/1910.05871)
+  and flyryan `dcfa48c` [hyperbolic inertia, HI3](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/hyperbolic_inertia.md)
+  already use convergent power-log expansions and coefficient divisors
+  at infinity with scattering data. Here powers of `1+5t` and its log
+  are a basis **within** an order of the launch deformation. Recover
+  the coefficients from initial conditions. Mathlib provides Leibniz
+  rules and parameter integrals; compare the nonzero-constant power
+  recurrence in TaylorSeries.jl cited above.
+
+**Test.** Prove a uniform disk slightly larger than one, and closure
+under the primitives using monomial recurrences including the resonant
+logarithm. Compare a Go implementation with TB-22. Measure cancellation
+and truncation separately. Avoiding quadrature does not establish low
+bit complexity.
+
+**Outcome and comparison.** [The moving-launch disk](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/DeformDisk.lean)
+reaches `|w|<21/20` uniformly in forward time. Opposite velocity
+shifts cancel in the linear part of the squared leg. This verifies
+convergence at the target independently of the homotopy assumption
+in (2.13). It trades the stronger TB-23 disk for a simpler integrand.
+The [Leibniz and root rules](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/PowerLogJet.lean)
+and [monomial primitives](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/PowerLog.lean)
+close on ordinary powers and logs over `ℚ(√2)`; general hyperlogarithm
+machinery is unnecessary here. Unlike HI3, the recurrence takes launch
+data and [returns the scattering data](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/DeformReadout.lean).
+It represents every forward time by summing in deformation order, not
+by assuming a large-time expansion converges back to launch. This
+neither evaluates the original fixed-velocity derivatives nor establishes
+novelty. [Independent comparisons and costs](https://github.com/stefan-ernst/three-body/blob/main/COST.md#power-log-recurrence-tb-24)
+show cancellation and substantial high-order work; certified finite
+arithmetic and matched cost remain open.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

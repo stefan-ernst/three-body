@@ -182,7 +182,7 @@ theorem finite_arc (n : ℕ) (ht : 0 ≤ t) : coeff (arc t) n = arcTerm t n := b
   simp only [arc,Pi.add_apply,add_sub_add_left_eq_sub]
   exact (pos_error (valid hz) (good n hz) (fun _ hs => order n hz hs) ht).1.trans_eq (by ring)
 
-private theorem difference (hf : DifferentiableOn ℂ f D) (hg : DifferentiableOn ℂ g D)
+theorem difference (hf : DifferentiableOn ℂ f D) (hg : DifferentiableOn ℂ g D)
     (b : ∀ z ∈ D, ‖f z-g z‖ ≤ M) (n : ℕ) :
     ‖coeff f n-coeff g n‖ ≤ M/2^n := by
   have e := coeff_bound (hf.sub hg) b n

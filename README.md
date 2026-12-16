@@ -15,6 +15,9 @@ one fixed launch we [compute and certify those distances](#check-a-jump-from-lau
 and skip the last 100 of 500 doublings. For the same changing triangle,
 a [power series in gravity](#expand-in-gravity-instead-of-time) converges
 at full strength for every forward time and for the scattering data.
+A [second series](#predict-without-time-steps-or-quadrature) gives the
+same unit launch using just arithmetic, `√2` and one logarithm at the
+requested time in each finite approximation.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
 and the [prior-work comparison](PRIOR_WORK.md).
@@ -212,6 +215,38 @@ the independent certified values to within `4·10⁻¹²`. The code samples
 lower-order coefficient functions across the interval. The Lean bounds
 cover truncation, not the numerical integration or roundoff.
 [Proof outline, costs and refinement tests](COST.md#expanding-in-gravity-tb-23).
+
+### Predict without time steps or quadrature
+
+For the unit launch, **we can eliminate the coefficient integrals**.
+Start both expansion speeds at 5. Change the velocities to `5−2w,5+2w`
+while multiplying gravity by `w`. At `w=1` the velocities are `3,7`
+and gravity is at full strength. This changes the intermediate problems,
+so these are different coefficients from the fixed-velocity series above.
+
+Put `U=1+5t`. [Lean proves](ThreeBody/DeformRows.lean) that the solution
+for every `t≥0` has the following convergent representation, with a
+separate table for each of `x,y`:
+
+```text
+x(t) = U ∑_{n≥0} ∑_{0≤k≤j≤n} a[n,j,k] log(U)^k / U^j
+```
+
+Every table entry lies in `ℚ(√2)`. The recurrence starts with free
+motion and uses only earlier orders. The time enters when evaluating
+the sum. [Just three entries per order](ThreeBody/DeformReadout.lean)
+give the outgoing velocity, log correction and offset.
+
+```sh
+go run ./cmd/powerlog -degree 48 -time 1
+```
+
+The Go estimates of all four scattering quantities and the base at
+`t=1` agree with independent certificates within `3·10⁻¹⁵`. This is
+a numerical check. The [proved error bound](COST.md#power-log-recurrence-tb-24)
+is much more conservative, and the Go arithmetic is uncertified.
+The recurrence avoids the intermediate trajectory, but high orders
+are expensive.
 
 ### Predict from three earlier distances
 

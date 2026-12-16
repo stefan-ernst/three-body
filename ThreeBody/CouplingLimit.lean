@@ -69,31 +69,63 @@ private theorem converge (t : ℝ) : Tendsto (fun n => budget n*t) atTop (𝓝 0
   simpa [budget] using ((tendsto_pow_atTop_nhds_zero_of_lt_one
     (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)).const_mul 20).mul_const t
 
+section
+variable {g : ℂ → ℂ} {a : ℂ → V} {I : ℕ → ℂ → ℝ → V}
+  (small : ∀ {z}, z ∈ D → g z ∈ D) (reg : ∀ n, ∀ z ∈ D, Regular (I n z))
+  (next : ∀ n z t, I (n+1) z t = a z + prim (acc (g z) (I n z)) t)
+include small reg next
+
 private theorem close (hz : z ∈ D) (k m n : ℕ) (hm : k ≤ m) (hn : k ≤ n)
-    (ht : 0 ≤ t) : ‖iterate m z t-iterate n z t‖ ≤ budget k*W t := by
+    (ht : 0 ≤ t) : ‖I m z t-I n z t‖ ≤ budget k*W t := by
   induction k generalizing m n t with
   | zero =>
     apply (norm_sub_le _ _).trans
     simp only [budget,pow_zero,mul_one]
-    linarith [(good m hz).reg.bound t ht, (good n hz).reg.bound t ht, (weight ht).1]
+    linarith [(reg m z hz).bound t ht, (reg n z hz).bound t ht, (weight ht).1]
   | succ k ih =>
     cases m <;> cases n <;> try omega
     rename_i m n
     rw [show budget (k+1) = budget k/2 by unfold budget; rw [pow_succ]; ring]
-    exact contract (good m hz).reg (good n hz).reg hz (by unfold budget; positivity)
+    rw [next,next,add_sub_add_left_eq_sub]
+    simpa only [step,add_sub_add_left_eq_sub] using
+      contract (reg m z hz) (reg n z hz) (small hz) (b:=budget k) (by unfold budget; positivity)
       (fun _ hs => ih m n (by omega) (by omega) hs) ht
 
-theorem uniform :
-    TendstoUniformlyOn (fun n (x : ℂ × ℝ) => iterate n x.1 x.2)
-      (fun x => velocity x.1 x.2) atTop (D ×ˢ ray) := by
+theorem picard_uniform :
+    TendstoUniformlyOn (fun n (x : ℂ × ℝ) => I n x.1 x.2)
+      (fun x => limUnder atTop fun n => I n x.1 x.2) atTop (D ×ˢ ray) := by
   apply uniform_limit
   rw [uniformCauchySeqOn_iff]
   intro ε hε
   obtain ⟨k,hk⟩ := ((converge (Real.exp 8000)).eventually (gt_mem_nhds hε)).exists
   refine ⟨k, fun m hm n hn x hx => ?_⟩
   rw [dist_eq_norm]
-  exact ((close hx.1 k m n hm hn hx.2).trans
+  exact ((close small reg next hx.1 k m n hm hn hx.2).trans
     (mul_le_mul_of_nonneg_left (weight hx.2).2 (by unfold budget; positivity))).trans_lt hk
+
+theorem picard_fixed (hz : z ∈ D) (hu : Regular u)
+    (lim : ∀ s ≥ 0, Tendsto (fun n => I n z s) atTop (𝓝 (u s))) (ht : 0 ≤ t) :
+    u t = a z + prim (acc (g z) u) t := by
+  have h (k : ℕ) (s : ℝ) (hs : 0 ≤ s) : ‖I k z s-u s‖ ≤ budget k*W s :=
+    le_of_tendsto ((tendsto_const_nhds (x:=I k z s)).sub (lim s hs)).norm
+      ((eventually_ge_atTop k).mono fun n hn => close small reg next hz k k n le_rfl hn hs)
+  have l := ((lim t ht).comp (tendsto_add_atTop_nat 1)).sub_const (a z + prim (acc (g z) u) t)
+  have e := le_of_tendsto_of_tendsto l.norm ((converge (W t)).div_const 2)
+    (Eventually.of_forall fun k => by
+      dsimp only [Function.comp_apply]
+      rw [mul_div_right_comm,next,add_sub_add_left_eq_sub]
+      simpa only [step,add_sub_add_left_eq_sub] using
+        contract (reg k z hz) hu (small hz) (b:=budget k) (by unfold budget; positivity) (h k) ht)
+  rw [zero_div] at e
+  exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm e (norm_nonneg _)))
+
+end
+
+theorem uniform :
+    TendstoUniformlyOn (fun n (x : ℂ × ℝ) => iterate n x.1 x.2)
+      (fun x => velocity x.1 x.2) atTop (D ×ˢ ray) :=
+  picard_uniform (I:=iterate) (a:=fun _ => free) (g:=id) (fun h => h)
+    (fun n _ hz => (good n hz).reg) (fun _ _ _ => rfl)
 
 theorem iter_limit (hz : z ∈ D) (ht : 0 ≤ t) :
     Tendsto (fun n => iterate n z t) atTop (𝓝 (velocity z t)) :=
@@ -117,18 +149,10 @@ theorem analytic_velocity (t : ℝ) (ht : 0 ≤ t) :
   exact a.tendstoLocallyUniformlyOn.differentiableOn (Eventually.of_forall fun n =>
     holo n t ht) isOpen_ball
 
-theorem fixed (hz : z ∈ D) (ht : 0 ≤ t) : velocity z t = step z (velocity z) t := by
-  have h (k : ℕ) (s : ℝ) (hs : 0 ≤ s) : ‖iterate k z s-velocity z s‖ ≤ budget k*W s :=
-    le_of_tendsto ((tendsto_const_nhds (x:=iterate k z s)).sub (iter_limit hz hs)).norm
-      ((eventually_ge_atTop k).mono fun n hn => close hz k k n le_rfl hn hs)
-  have l := ((iter_limit hz ht).comp (tendsto_add_atTop_nat 1)).sub_const (step z (velocity z) t)
-  have e := le_of_tendsto_of_tendsto l.norm ((converge (W t)).div_const 2)
-    (Eventually.of_forall fun k => by
-      dsimp only [Function.comp_apply]
-      rw [mul_div_right_comm]
-      exact contract (good k hz).reg (valid hz).reg hz (by unfold budget; positivity) (h k) ht)
-  rw [zero_div] at e
-  exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm e (norm_nonneg _)))
+theorem fixed (hz : z ∈ D) (ht : 0 ≤ t) : velocity z t = step z (velocity z) t :=
+  picard_fixed (I:=iterate) (a:=fun _ => free) (g:=id) (fun h => h)
+    (fun n _ h => (good n h).reg) (fun _ _ _ => rfl) hz (valid hz).reg
+    (fun _ h => iter_limit hz h) ht
 
 theorem identify (hz : z ∈ D) (hu : Regular u) (h : ∀ t ≥ 0, u t = step z u t)
     (ht : 0 ≤ t) : velocity z t = u t := by
