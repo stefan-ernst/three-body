@@ -235,6 +235,31 @@ The jump used 6,400 cells instead of 8,000 at exponent 500. With this
 error allowance it can never save a quarter of the doublings. See the
 [cost comparison and precision tradeoff](COST.md#certifying-the-three-inputs-tb-21).
 
+### Recover the coefficients from launch
+
+For the same unit launch, we can also solve for all the earlier intervals
+together. Each round starts with guesses for the entire arc, evaluates
+gravity independently on each interval, then combines the corrections.
+This removes the sequential chain of force evaluations within a round.
+It still represents the earlier trajectory and costs more work in our test.
+
+```sh
+GOMAXPROCS=8 go run ./cmd/flight -first 104 -stride 1 -bits 64 -work 272 -sweeps 28 -cert arc.txt
+LEAN_NUM_THREADS=8 lake exe checkFlight arc.txt 120 127
+```
+
+The checker validates through `2¹⁰⁶−1`, checks the original one-jump
+answer at `2¹⁰⁷−1`, then uses the same three observations to enclose
+`c, d, D = −2F(c,d) log 2` and `A`. The resulting expression is
+`A + 2ct + D log₂(1+t)`. The extra arguments request base intervals at
+`2¹²⁰−1` and `2¹²⁷−1`. Both meet the width requirement; exponent 128 fails.
+
+[Lean proves](ThreeBody/Scatter.lean) the coefficient enclosures, forecast
+and a limitation: any **fixed** affine-plus-log formula with bounded
+absolute error for all sufficiently late times must have exactly the
+right linear and logarithmic coefficients. See the [measured values,
+method and costs](COST.md#recovering-escape-coefficients-tb-22).
+
 ### Run the launch-only bound
 
 With no earlier measurements, a separate rational envelope gives certified

@@ -9,6 +9,7 @@ import ThreeBody.FlightCertificate
 import ThreeBody.Koopman
 import ThreeBody.LogClock
 import ThreeBody.Prediction
+import ThreeBody.Scatter
 import ThreeBody.SquareRoots
 import ThreeBody.UniformError
 import Mathlib.Tactic.NormNum
@@ -164,6 +165,11 @@ example : ¬ SquareRoots.Constructible (Parabolic.side Parabolic.thirds 1) := by
 #print axioms Escape.Cells.Request.verify
 #print axioms Escape.Cells.Request.jump_limit
 #check Escape.Cells.Request.verify
+#print axioms Escape.Cells.Request.recover
+#print axioms Escape.Cells.Request.verify_forecast
+#print axioms Escape.Cells.Request.forecast_limit
+#print axioms Escape.Flight.fixed_coefficients
+#check Escape.Cells.Request.recover
 
 -- A deliberately crude first cell, reduced in the kernel. Straight lines
 -- and a zero inverse-length approximation have unit residual; one less

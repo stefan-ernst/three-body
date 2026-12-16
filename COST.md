@@ -374,6 +374,114 @@ out sharper error bounds, different grids or other predictors. The
 result concerns one jump; the amplified error cannot be reset when
 reusing an estimate as a new measurement.
 
+## Recovering escape coefficients (TB-22)
+
+**Question.** Can we obtain the scattering data of the fixed unit launch
+without feeding one numerical solution into the next? [Parareal with a
+ballistic coarse flow](cmd/flight/parallel.go) removes that dependence
+within each round. It still solves a discretized initial-value problem
+over the earlier arc. See [prior work](PRIOR_WORK.md#tb-22--from-the-launch-to-the-scattering-coefficients).
+
+**Generation.** Write the state in TB-21 integer units. For a cell of
+length `s` ticks, free motion maps `(x,u)` to `(x+su,u)`, likewise for
+`y,v`. Start with this ballistic solution everywhere. Evaluate TB-21's
+polynomial proposer on each current guess independently. Subtract its
+ballistic endpoint to get a correction `(a,b)` per axis. The next set
+of guesses is obtained by applying all prefixes of the affine maps
+
+```text
+(x,u) ↦ (x + su + a, u + b).
+```
+
+For consecutive maps, the combined correction is
+`(a₁ + s₂b₁ + a₂, b₁ + b₂)`. A balanced tree supplies all prefixes
+without any same-round nonlinear dependency. The Go tree traversal is
+serial, with linear work; the force proposals run on worker goroutines.
+Only the final proposals are certified. We charge both position and
+velocity discontinuities between cells in the ordered error pass.
+Neither the check nor its proof assumes convergence of Parareal.
+The file is the standard TB-21 certificate: it authenticates a result,
+not which algorithm generated it.
+
+**Extraction.** Let `S=2^j` and `X,Y,Z` be the three base centers at
+shifted times `S,2S,4S`, in physical units. Write the leading terms at
+`t=2^n−1` as `M(n)=A+2c(2^n−1)+nD`, with `D=−2F(c,d) log 2`.
+Bound the errors of all three centers relative to `M` by
+
+```text
+R = (floor(Q/S)+1)/Q
+E = largest measurement radius + 96(j+4)R.
+```
+
+Here `R` rounds `1/S` strictly upward. Taking two differences gives the
+following simultaneous estimates; right column entries are radii:
+
+| Quantity | Center | Radius |
+|---|---|---|
+| `P=2Sc` | `P₀=Z−2Y+X` | `4E` |
+| `c` | `P₀/(2S)` | `2E/S` |
+| `D` | `D₀=Y−X−P₀` | `6E` |
+| `A` | `X−jD₀−(1−1/S)P₀` | `(5+6j)E` |
+| `d` | vertical velocity at `4S−1` (cell center estimate) | velocity radius `+ 3R` |
+
+For `i≥0` use the anchored forecast `X+(2^i−1)P₀+iD₀` at exponent
+`j+i`. Its radius is `[1+4(2^i−1)+6i]E + 96(j+i+2)R`. All readouts
+are exact fractions. [Request.recover](ThreeBody/Scatter.lean) relates
+these balls to actual limits and the vanishing-remainder expansion.
+`verify_forecast` gives closed-interval containment for every solution
+of the launch and the requested width. The executable reads and verifies
+one file per batch and makes one inexpensive endpoint pass. Each extra
+forecast then needs a fixed number of integer operations, on numbers
+whose bit lengths include the target exponent.
+
+**Experiment.** Use the [replay commands](README.md#recover-the-coefficients-from-launch).
+The 28-sweep certificate yields the following common decimal prefixes
+of the two endpoints, truncated at 18 places. Only the full intervals
+are suitable for extrapolation.
+
+| Quantity | Decimal prefix | Interval width below |
+|---|---:|---:|
+| `c` | 2.860691012496663718 | `2⁻¹⁹²` |
+| `d` | 6.760673051253340546 | `2⁻¹⁰¹` |
+| `D` | 0.052374476361296527 | `2⁻⁸⁷` |
+| `A` | 2.090613918609995484 | `2⁻⁸⁰` |
+
+The width at exponent 120 is about `2.68·10⁻²²`, or 0.495% of the
+`2⁻⁶⁴` budget. The interval overlaps the independent direct and jump
+TB-21 runs. At 127 the width consumes 63.3% of the budget; 128 fails.
+The same coefficient extraction on an ordinary sequential file
+(`-sweeps 0`) gives overlapping intervals for all four parameters.
+
+Both methods produce 1,696 cells, maximum degree 179, file size
+10,459,706 bytes, and 172,606,424 coefficient products in the final
+residual pass. The following are single elapsed observations on the
+TB-21 machine, with concurrent load, including file I/O and checking
+one extra exponent (120). Worker counts are Go/Lean.
+
+| Method | Workers | Fine proposals | Generate | Check | Sum |
+|---|---|---:|---:|---:|---:|
+| Sequential | 1/8 | 1,696 | 6.26 s | 7.35 s | 13.61 s |
+| Global, 28 sweeps | 8/8 | 47,488 | 12.77 s | 7.36 s | 20.13 s |
+
+Twenty sweeps also passed at exponent 120. Sixteen failed the initial
+width test. For `j=32, work=136, p=8`, one and four sweeps failed,
+eight passed the initial test but missed exponent 40, and twelve
+passed at 40. The sweeps are sequential in iteration number. They
+repeat proposal work, but not the expensive residual checks. They
+store guesses, the scan tree and the final polynomials; earlier
+polynomials need not be retained. There is no demonstrated speedup.
+
+**Two different limitations.** `Request.forecast_limit` proves every
+accepted extra query satisfies `i+p+10 ≤ j`: even exact measurements
+leave `E ≥ 384/S`, and the forecast width is at least `2·2^i E`.
+For target exponent `N=j+i` this forces `2j ≥ N+p+10` for this
+certificate. Independently of our numerical method,
+`Flight.fixed_coefficients` proves any single fixed affine-plus-log
+model with eventually bounded absolute error must have the exact slope
+and log coefficient, for all common masses `0<μ≤1` in this family.
+It does not forbid computing more digits per query, and constant
+offset error alone stays bounded.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

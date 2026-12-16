@@ -2,9 +2,11 @@ package main
 
 import (
 	"bytes"
+	"math/big"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -23,6 +25,42 @@ func TestLaunchJump(t *testing.T) {
 	if mul(jump.lo, direct.Q).Cmp(mul(direct.hi, jump.Q)) > 0 ||
 		mul(jump.hi, direct.Q).Cmp(mul(direct.lo, jump.Q)) < 0 {
 		t.Fatal("disjoint enclosures for the same physical time")
+	}
+}
+
+func TestSimultaneousForecast(t *testing.T) {
+	checker := filepath.Join("..", "..", ".lake", "build", "bin", "checkFlight")
+	if _, err := os.Stat(checker); os.IsNotExist(err) {
+		t.Skip("lake build checkFlight to run the cross-language test")
+	}
+	arc := generate(21, 1, 96, 9)
+	path := filepath.Join(t.TempDir(), "arc.txt")
+	var buf bytes.Buffer
+	if err := arc.write(&buf, 21, 1, 2, 96); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, buf.Bytes(), 0600); err != nil {
+		t.Fatal(err)
+	}
+	out, err := exec.Command(checker, path, "24", "25").CombinedOutput()
+	if err != nil || !bytes.Contains(out, []byte("base(2^24-1)=")) {
+		t.Fatalf("failed to recover from global sweeps: %v: %s", err, out)
+	}
+	_, interval, ok := strings.Cut(strings.TrimSpace(string(out)), "base(2^25-1)=[")
+	if !ok {
+		t.Fatal("missing second forecast")
+	}
+	a, b, _ := strings.Cut(strings.TrimSuffix(interval, "]"), ", ")
+	lo, ok1 := new(big.Rat).SetString(a)
+	hi, ok2 := new(big.Rat).SetString(b)
+	direct := solve(25, 0, 96)
+	if !ok1 || !ok2 || lo.Cmp(new(big.Rat).SetFrac(direct.hi, direct.Q)) > 0 ||
+		hi.Cmp(new(big.Rat).SetFrac(direct.lo, direct.Q)) < 0 {
+		t.Fatal("forecast disagrees with independent direct run")
+	}
+	out, err = exec.Command(checker, path, "26").CombinedOutput()
+	if err == nil || !bytes.Contains(out, []byte("forecast too wide")) {
+		t.Fatalf("expected width failure: %v: %s", err, out)
 	}
 }
 

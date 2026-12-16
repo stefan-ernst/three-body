@@ -162,7 +162,7 @@ func (c cell) defect(Q *z) (*z, uint64) {
 func (c *cell) advance(n node, Q *z) (node, uint64) {
 	gap := largest(abs(sub(n.x, mul(c.s, c.x[0]))), abs(sub(n.y, mul(c.s, c.y[0]))))
 	c.p = ceil(add(n.pos, gap), c.s)
-	c.w = n.vel // the velocity coefficients are copied exactly
+	c.w = add(n.vel, largest(abs(sub(n.u, c.x[1])), abs(sub(n.v, c.y[1]))))
 	var products uint64
 	c.d, products = c.defect(Q)
 	m := mul(num(256), c.s)
@@ -194,15 +194,28 @@ type result struct {
 
 // The direct run uses k=0. A jump reuses one prefix for all three inputs.
 func solve(j, k, bits uint) result {
+	return generate(j, k, bits, 0)
+}
+
+func generate(j, k, bits, sweeps uint) result {
 	var out result
 	Q := pow(bits)
 	out.Q = Q
 	m := quo(Q, num(16))
 	n := node{Q, Q, mul(num(3), m), mul(num(7), m), num(0), num(0)}
+	var batch []cell
+	if sweeps != 0 {
+		batch = simultaneous(n, Q, bits, int(16*(j+2*k)), sweeps)
+	}
 	for e := uint(0); e < j+2*k; e++ {
 		s := pow(e)
 		for range 16 {
-			c := propose(n, s, Q, bits)
+			var c cell
+			if batch == nil {
+				c = propose(n, s, Q, bits)
+			} else {
+				c = batch[len(out.cells)]
+			}
 			var products uint64
 			n, products = c.advance(n, Q)
 			out.products += products
@@ -242,16 +255,20 @@ func run() error {
 	p := flag.Uint("bits", 0, "requested fractional bits of interval width")
 	work := flag.Uint("work", 96, "fixed-point fractional bits (at least 4)")
 	file := flag.String("cert", "", "write a certificate for CheckFlight.lean")
+	sweeps := flag.Uint("sweeps", 0, "global Parareal fine passes (0: sequential baseline)")
 	flag.Parse()
-	if flag.NArg() != 0 || *j == 0 || *j > 10000 || *k > 10000 || *work < 4 || *work > 10000 || *p > 10000 {
+	if flag.NArg() != 0 || *j == 0 || *j > 10000 || *k > 10000 || *work < 4 || *work > 10000 || *p > 10000 || *sweeps > 10000 {
 		return fmt.Errorf("expected 1 ≤ first, 4 ≤ work and all inputs ≤ 10000")
 	}
 	start := time.Now()
-	out := solve(*j, *k, *work)
+	out := generate(*j, *k, *work, *sweeps)
 	elapsed := time.Since(start)
 	width := sub(out.hi, out.lo)
 	fmt.Printf("target=2^%d-1 cells=%d max_degree=%d work=%d defect_products=%d solve=%v\n",
 		*j+3*(*k), len(out.cells), out.degree, *work, out.products, elapsed)
+	if *sweeps != 0 {
+		fmt.Printf("sweeps=%d proposals=%d\n", *sweeps, uint(len(out.cells))*(*sweeps))
+	}
 	for i, n := range out.samples {
 		fmt.Printf("sample=2^%d-1 center=%s/%s radius=%s/%s\n",
 			*j+uint(i)*(*k), mul(num(2), n.x), out.Q, mul(num(2), n.pos), out.Q)

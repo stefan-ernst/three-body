@@ -356,6 +356,76 @@ The published IVP result provides a complexity baseline, not a runtime
 prediction for either program. The pilot does not show a new complexity
 class, an asymptotic speedup or general nonsequential prediction.
 
+## TB-22 · From the launch to the scattering coefficients
+
+**Prior-work decision (2026-12-16).** Test a global solve for the
+coefficients of the unit launch, using only the initial state. Separate
+three questions: is the coefficient map defined, can we compute without
+marching the nonlinear state forward, and can we avoid representing the
+earlier trajectory at all?
+
+* [Féjoz, Knauf and Montgomery, Theorems 3.3 and 5.3](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz-Knauf-Montgomery_2021.pdf)
+  establish regularity of the asymptotic velocity on the free region
+  and an inverse Dollard–Møller transformation for long-range exponents
+  in `(1/2,1]` including collision singularities. Our distinct outgoing
+  velocities give forward freedom. Equation (5.5) uses the actual forward
+  flow in a limit. Existence and smoothness do not supply a finite
+  evaluation cost. Use the TB-20 normalization of the offset rather
+  than identifying it with an arbitrary modified free-flow coordinate.
+* [Duignan et al., (18)–(20)](https://arxiv.org/html/1910.05871v2)
+  give coefficients from linearized data at infinity. [Wu, Theorem 1](https://arxiv.org/pdf/2606.11509)
+  constructs solutions on a tail with **prescribed** asymptotic data
+  (preprint). [Solomon's dissertation abstract](https://doi.org/10.33915/etd.6689)
+  describes a contraction construction with prescribed asymptotics; the
+  repository PDF request returned HTML, so its precise launch domain
+  remains unchecked. None of these statements gives the required
+  quantitative inversion for our finite launch.
+* In flyryan `dcfa48c`, [escape computation](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/escape_computation.md)
+  starts with rational scattering parameters or rows of asymptotic
+  information. The named hyperbolic tail and trace scripts are absent
+  at the pin. [SpaceAnalyticPicard](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceAnalyticPicard.lean)
+  controls iterations on a complex disk. Neither is a certified map
+  from these initial positions and velocities to all three coefficients.
+* Whole-arc iteration is established in orbital computation, e.g.
+  [Fukushima (1997)](https://doi.org/10.1086/118404). The specific
+  correction to test is [Gander and Vandewalle, (2.2)](https://www.unige.ch/~gander/Preprints/parareal.pdf):
+  Parareal with ballistic coarse flow and TB-21 polynomial fine flow.
+  [Gander and Hairer, Theorem 1](https://www.unige.ch/~gander/Preprints/gander_plenary2007.pdf)
+  assumes equal steps and an exact fine flow; do not import that rate
+  for our dyadic cells and rounded arithmetic. [pyParareal](https://github.com/Parallel-in-Time/pyParareal)
+  targets matrix analysis, mainly linear IVPs. Use a balanced
+  [associative scan, Blelloch §1.4](https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf)
+  of affine corrections to avoid a serial coarse propagation.
+
+**Test.** Solve the finite segment as simultaneous unknowns, using
+ballistic guesses from launch, then validate the final polynomials and
+link mismatches independently of convergence. At shifted times `S,2S,4S`
+recover the slope, logarithm per doubling and offset by the power-log
+elimination above. Bound their errors with TB-20, including the
+amplification by the target time. Count all sweeps, storage, ordered
+checks and failed trials against one ordinary TB-21 march. This can
+remove sequential force propagation, but still constructs the earlier
+trajectory. It cannot demonstrate a trajectory-free coefficient formula.
+
+For interpretation, also check the elementary uniqueness consequence of
+Duignan et al. (18)–(20): divide the difference of two bounded-error
+expansions first by `1+t`, then by `log(1+t)`. This tests which fixed
+coefficient errors are compatible with uniform absolute accuracy. It
+does not apply to a predictor that refines its coefficients per query.
+
+**Outcome.** [The Go experiment](https://github.com/stefan-ernst/three-body/blob/main/cmd/flight/parallel.go)
+and [Lean proofs](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/Scatter.lean)
+obtain certified intervals for the four coefficients and use them at
+exponents 120 and 127. This realizes the launch-to-asymptotics direction
+numerically, rather than prescribing the asymptotic data. Unlike the
+abstract inverse wave operator it returns rational error bounds. Unlike
+a trajectory-free expression it constructs a full finite arc. The
+[comparison](https://github.com/stefan-ernst/three-body/blob/main/COST.md#recovering-escape-coefficients-tb-22)
+shows the cost of repeated fine solves, even with eight workers.
+The observed iteration counts are not a convergence theorem.
+`forecast_limit` bounds the reach of this error budget; the general
+fixed-coefficient uniqueness argument is formalized separately.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
