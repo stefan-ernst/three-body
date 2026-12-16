@@ -114,22 +114,43 @@ It rules out neither all finite formulas nor orbit-dependent matrices. Each
 test orbit has **constant distances**, so the proof does not decide whether
 distances admit such a model.
 
-## Open in this project
+## Research priorities
 
-[Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) tracks
-these questions. “Open” describes our work, not the state of the literature.
+[Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
+what it costs to predict **one output at physical time T**. Determining the
+whole history uniquely does not tell us how to evaluate that output.
 
-| Item | Question |
-| --- | --- |
-| TB-12 | Can a fixed linear model predict a distance or its square? |
-| TB-11 | Does choosing the matrix once per orbit suffice? |
-| TB-9 | Which restricted nonlinear readouts or clock changes permit direct prediction? |
-| TB-8 | How many continuous or smooth measurements are necessary, generically and globally? |
-| TB-10 | What counts as direct evaluation, and how does it relate to [Doron-Arad and Mossel, Theorem 1](https://arxiv.org/abs/2612.22767) on computational hardness? |
-| TB-13 | Are there earlier exact statements of the two-time commutator or scalar Koopman results? |
+1. **One model for all launches ([TB-12](https://live.windshift.dev/workspace/TB/item/12)).**
+   Test a distance and its square separately, in continuous time and at
+   fixed sampling intervals. A squared-distance obstruction would also
+   rule out a fixed linear model that returns the full Gram table.
+2. **One operator per launch ([TB-11](https://live.windshift.dev/workspace/TB/item/11)).**
+   Allow the matrix and linear readout to depend on the initial state.
+   A single orbit with no finite constant-coefficient recurrence for the
+   chosen output would settle the sampled version of both questions on
+   any domain containing it. Varying the frequency across orbits cannot.
+3. **Cost versus horizon ([TB-10](https://live.windshift.dev/workspace/TB/item/10),
+   [TB-16](https://live.windshift.dev/workspace/TB/item/16)).** Hold the launch
+   fixed and increase T. Specify the input encoding, tolerance and collision
+   assumptions. Account for preprocessing, storage, precision, clock
+   inversion and cost per answer. Compare against a certified baseline.
+   Timing a program and proving a bit-complexity bound are separate tasks.
+
+Use `flyryan/three-body-lean` as a reference for [distance observations](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/SideRecord.md),
+[continuation and series evaluation](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/Series.md)
+and [forecast costs](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/Prediction.md).
+Distinguish their checked bounds from proposed algorithms in the drafts.
+TB-15 tracks contributing the force commutation criterion in their coordinates.
+
+**Supporting questions.** Revisit measurement minimality (TB-8) and nonlinear
+readouts or alternative clocks (TB-9) when a predictor needs them. TB-13
+tracks prior art for the two-time commutator and scalar Koopman statements.
+“Open” describes our work, not the state of the literature.
 
 For TB-8, [Poznanski's planar result](https://github.com/atp89/planar-three-body-order/tree/f651c449637b78189ca92971796cfe168d960858)
 concerns the minimum polynomial differential order of **one squared distance**,
 not the number of inputs for the three spatial distance histories. For TB-10,
-the preprint's complexity claim is separate from our exact-real Lean proofs;
-we have not independently checked its proof artifact.
+[Doron-Arad and Mossel, Theorem 1](https://arxiv.org/abs/2612.22767) varies
+the input instance and reports hardness even at fixed prediction time.
+It does not by itself give a lower bound as T grows for one fixed launch.
+We have not independently checked its proof artifact.

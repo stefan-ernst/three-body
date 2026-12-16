@@ -4,8 +4,12 @@ Newtonian gravity in three dimensions, with positive masses, `G = 1`, and
 labeled bodies 0, 1 and 2. The proofs use real numbers. `Orbit.lean` is a
 separate floating-point simulation.
 
-See [Prior work and open questions](PRIOR_WORK.md) for the published
-equations, related Lean proofs, and the scope of the results below.
+**Can we predict one quantity at a distant physical time without tracing
+the intervening orbit?** We study three questions: whether one finite
+linear model can predict distances, whether choosing a different operator
+for each launch helps, and how the cost of a prediction grows with the
+time horizon. See [research priorities](PRIOR_WORK.md#research-priorities)
+and the [comparison with published work and Lean proofs](PRIOR_WORK.md).
 
 ```sh
 lake build
