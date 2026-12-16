@@ -148,6 +148,29 @@ bounded orbits, relative tolerances, or predictors redesigned as the horizon
 grows. The radical formula for this very orbit shows why an obstruction for
 polynomial readouts cannot establish a general computational lower bound.
 
+## TB-9 · Arithmetic and nested square roots
+
+The classical constructible-root theorem says that a cubic over the
+rationals with a constructible root has a rational root; see
+[*Notes on Quadratic Extension Fields*](https://users.math.msu.edu/users/shapiro/pubvit/Downloads/QuadExtn/quadxtn.pdf).
+[`SquareRoots.lean`](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SquareRoots.lean)
+specializes the conjugation argument to `x³ + 3x² = c` with odd natural
+`c`. In a real tower starting at `ℚ`, a new root `a+bz` with `z²` in the
+previous field forces a root `−3−2a` in that field. Descent and parity
+exclude every such tower. The argument permits either real sign of a root.
+
+For the unit-periapsis parabolic launch of total mass 2, the cubic has
+`c = 4 + 9n²` at time `n`. For equal masses `2/3` the complete initial state
+is in `ℚ(√3)`, so supplying those coordinates and velocities gives no escape
+at odd natural times. Input constants matter: the total-mass condition
+alone does not place arbitrary individual masses in a square-root tower.
+The time here is physical; changing clocks (TB-4, TB-5) would still
+require computing the clock value. The explicit radical inversion works,
+as does certified approximation by TB-19 without evaluating radicals.
+No orientation recovery is needed for a scalar distance. This algebraic
+restriction and the linear-model restriction concern different languages:
+linear models in TB-11 can use arbitrary real coefficients and initial states.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
@@ -171,8 +194,8 @@ Distinguish their checked bounds from proposed algorithms in the drafts.
 TB-15 contributed the force commutation criterion in their coordinates as
 [upstream PR #1](https://github.com/flyryan/three-body-lean/pull/1).
 
-**Expression classes.** TB-9 asks which nonlinear operations suffice;
-TB-20 asks about reusable functions for changing shapes. Revisit measurement
+**Expression classes.** Following the square-root test, TB-20 asks about
+reusable functions for changing shapes. Revisit measurement
 minimality (TB-8) when a predictor needs it. TB-13
 tracks prior art for the two-time commutator and scalar Koopman statements.
 “Open” describes our work, not the state of the literature.

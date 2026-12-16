@@ -4,6 +4,7 @@ import ThreeBody.Collinear
 import ThreeBody.DistanceCertificate
 import ThreeBody.Koopman
 import ThreeBody.Prediction
+import ThreeBody.SquareRoots
 import ThreeBody.UniformError
 import Mathlib.Tactic.NormNum
 
@@ -122,3 +123,15 @@ example : backward.DistanceIn (5/4) (6/4) ∧ backward.answer = 1 := by
   simpa using backward.verify 1 5 6 4 (by decide +kernel)
 example : backward.check 0 = false := by decide +kernel
 example : backward.answer = 1 := by decide +kernel
+
+-- Exact field operations and real square roots versus certified approximation.
+#check Parabolic.thirds_inputs
+#check Parabolic.thirds_obstruction
+#check Parabolic.odd_time
+#print axioms Parabolic.thirds_inputs
+#print axioms Parabolic.thirds_obstruction
+#print axioms Parabolic.odd_time
+
+example : ¬ SquareRoots.Constructible (Parabolic.side Parabolic.thirds 1) := by
+  simpa using (Parabolic.odd_time (fun _ => by norm_num [Parabolic.thirds])
+    Parabolic.thirds_mass 1 (by decide)).1

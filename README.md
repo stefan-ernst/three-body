@@ -68,7 +68,31 @@ search result. Inspect `request` for the exact inputs: `⟨a,b,c,d,t,e,p⟩`
 means masses `(a/d,b/d,c/d)` and time `t/e`. Lean checks the certificate,
 not the Go source or its argument parser. See the [cost analysis](COST.md#parabolic-control-tb-19).
 
-### Which predictors fail?
+### Can we remove the cube root?
+
+For this launch with each mass `2/3`, **arithmetic and real square roots
+alone cannot give the exact distance at any positive odd integer time**.
+Every initial coordinate and velocity already belongs to `ℚ(√3)`. The
+allowed operations are addition, subtraction, multiplication, division
+and any finite nesting of real square roots, starting with rational
+constants, the launch data and the requested time.
+
+For example at `t = 1`, the distance satisfies `r³ + 3r² = 13`. More
+generally the right side is `4 + 9t²`, odd for odd integer `t`. No
+rational number solves this cubic: clearing a reduced denominator and
+checking parity forces both numerator and denominator to be even.
+Adjoining a square root cannot introduce the first root of a cubic.
+If it did, conjugating that root would give a second one, leaving the
+third in the previous field.
+
+[`thirds_inputs`, `thirds_obstruction` and `odd_time`](ThreeBody/SquareRoots.lean)
+verify the initial data and exclusion, including `r²` (otherwise one
+more square root would recover `r`). The radical formula above suffices;
+other operations such as inversion of the monotone cubic also work.
+The integer search returns certified **bounds**, not the exact irrational
+number. Arbitrary real constants are outside this expression class.
+
+### Which linear predictors fail?
 
 Now let a predictor choose any finite dimension, constant real matrix `A`,
 initial vector and fixed polynomial `P`, even after seeing this entire orbit.
