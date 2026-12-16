@@ -8,7 +8,7 @@ obstruction on a single parabolic orbit. The contribution we can verify is
 an explicit chain of Lean proofs from the same Newtonian equations.
 
 The initial comparison covered [the proofs at `75063ae`](https://github.com/stefan-ernst/three-body/tree/75063ae/ThreeBody).
-It now includes TB-11, TB-12 and TB-18. Section and equation numbers refer to the linked
+It now includes the TB-21 pre-implementation review. Section and equation numbers refer to the linked
 preprints. The initial comparison used the external Lean statements. For
 subsequent checks [TB-17](https://live.windshift.dev/workspace/TB/item/17)
 pins [flyryan's source at `dcfa48c`](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec).
@@ -204,6 +204,118 @@ of errors in three measured inputs. This uses a different time grid and
 an approximate identity, not an exact recurrence of the Newtonian flow.
 [The launch-only bounds and costs](https://github.com/stefan-ernst/three-body/blob/main/COST.md#changing-shape-tb-20)
 require no fitted constants but lose precision as time grows.
+
+## TB-21 · Prior-work check before computing the three inputs
+
+**Decision (2026-12-16).** Compare the jump against solving directly in
+logarithmic time. A calculation from the published polynomial-ODE bound
+below already gives a polynomial upper bound in the time encoding length
+and precision for this particular launch. The question is whether the
+jump saves work **including** obtaining and checking the three inputs.
+Compare both with identical output guarantees. Neither a polynomial
+upper bound nor a short final formula establishes a nonsequential solver.
+
+### Which pieces have precedents?
+
+* **Escape and coefficients.** [Duignan et al., §4, equations (18)–(20)
+  and Theorem 4.1](https://arxiv.org/html/1910.05871v2) give a convergent
+  expansion near hyperbolic infinity. The logarithmic coefficient is minus
+  the force at the limiting velocities. Its sign and `O(log t/t)` remainder
+  agree with TB-20: take the difference of the two base positions and
+  note `log(1+t)−log t = O(1/t)`. The asymptotic data determine the series;
+  they are not given by the finite launch. [Moeckel, Proposition 9 and
+  Corollary 3](https://arxiv.org/pdf/2602.17506#page=18) address the positive
+  energy isosceles case specifically. His Jacobi coordinates are `2x,y`
+  here. For a nonbinary limiting shape he reports velocity errors `O(1/t)`
+  and linear position terms with `O(log t)` errors. This is a preprint.
+* **Extrapolation.** [Sidi (1997)](https://doi.org/10.1137/S0036142994278589)
+  studies elimination of powers times polynomials in the logarithm on
+  geometric grids. With `h=1/(1+t)`, TB-20's leading terms are a linear
+  combination of `1/h, log h, 1`. On `h_j=h₀r⁻ʲ` these are combinations
+  of `rʲ, j, 1`, explaining the ordinary annihilator `(X−r)(X−1)²`.
+  Sidi targets limits or antilimits; our use predicts the next finite
+  sample. The cancellation principle is established. Its application
+  here needs the Newtonian remainder and a separate input-error bound.
+* **Validated computation.** [Perdomo, §2.1, Theorem 2.3](https://arxiv.org/abs/1507.01100)
+  controls Taylor truncation and rounding for a three-body application.
+  His example is periodic; the fixed-box exponential error factor in
+  physical time is a poor comparison for escape. In flyryan `dcfa48c`,
+  [forecast tests](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/forecast_tests.md#velocities-at-infinity)
+  describe enclosing limiting velocities from outward speed and separation.
+  The named `final_velocities.py` and `verify_final_velocities.py` are
+  absent from that pin. These are reported results, not replayed here.
+  A velocity interval of radius `δ` alone incurs a `2Tδ` contribution
+  from the base's linear term; it does not supply the offset.
+* **Upstream cost claims.** The [AA draft](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/fast_forecast.md)
+  already proposes polynomial bit work in precision and time length for
+  this launch. Its angular momentum is zero, but the general form (AA1)
+  uses minimum size instead. Here `R²=2x²+2y²/3 ≥ (8/3)(1+t)²` and
+  `E=9+49/3−1/2−√2 > 0`. In the [AL draft, (AL3)](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/intrinsic_length.md)
+  the integral of `√κ/R^(3/2)` is therefore bounded independently of
+  the horizon. Both documents label the full arguments unverified in Lean.
+
+### A published bound that changes the baseline
+
+[Pouly and Graça (2016)](https://doi.org/10.1016/j.tcs.2016.02.002)
+give an accuracy-controlled solver for polynomial initial-value problems;
+see [Definition 12 and Theorem 16](https://arxiv.org/html/1409.0451v4).
+For the **nonrational** initial reciprocal length and end time use
+[Bournez, Graça and Pouly (2017)](https://doi.org/10.1145/3127496),
+[Theorem 6.4 in the linked manuscript](https://arxiv.org/pdf/1609.08059),
+also [Pouly, Theorem 7](https://arxiv.org/pdf/1608.00135). The bound
+uses the integral of `ΣP max(1,‖state‖∞)^deg P`, called pseudo-length,
+and an oracle for the coefficients, initial data and times. It requires
+existence on the requested interval.
+
+**Our specialization, on paper.** Take the TB-20 unit-mass launch and
+`T ≥ 0`. Write `τ=log(1+t)`, `z=1/(1+t)`, `X=zx`, `Y=zy`, `u=dx/dt`,
+`v=dy/dt`, `a=1/X`, `b=1/√(X²+Y²)` with the positive root. The chain
+rule and inverse-square homogeneity give the following polynomial system
+with primes in `τ`:
+
+```text
+X′ = u−X                 Y′ = v−Y                 z′ = −z
+u′ = −z(a²/4 + Xb³)     v′ = −3zYb³
+a′ = −a²(u−X)           b′ = −b³(X(u−X)+Y(v−Y))
+(X,Y,u,v,z,a,b)(0) = (1,1,3,7,1,1,1/√2).
+```
+
+The existing [flight bounds](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/Escape.lean)
+give `1 ≤ X ≤ 3`, `1 ≤ Y ≤ 7`, `1 ≤ u ≤ 3`, `4 ≤ v ≤ 7` for the
+constructed solution (the velocity bounds occur inside `exists_flight`).
+Thus `0 < z,a,b ≤ 1`. The system has fixed dimension seven, degree five
+and maximum absolute coefficient sum four. Its pseudo-length is at most
+`4·7⁵ log(1+T)`. This controls a complexity parameter, not an actual step count.
+
+For a rational `T` of bit length `H`, let `N=⌈log₂(1+T)⌉`. Recover
+`B(T)=2(1+T)X(log(1+T))`. Requesting `p+N+4` fractional bits of `X`
+limits the distance error to `2⁻ᵖ/8`. Add that radius and round outward
+on the `2⁻⁽ᵖ⁺²⁾` grid for width at most `2⁻ᵖ`. The oracle costs are
+polynomial: integer square root gives `1/√2`; range reduction to `[1,2]`
+and the series `log w = 2 Σ ((w−1)/(w+1))^(2j+1)/(2j+1)` starting at
+`j=0` give the endpoint and `log 2` with geometric tails. Include guard
+bits for the power-of-two exponent multiplying `log 2`. This gives
+polynomial bit work in `H+p` by the cited theorem. The theorem supplies
+an approximation algorithm, not a Lean proof or a per-query certificate.
+The reduction and complexity inference have not been formalized.
+
+### What the three measurements must beat
+
+Let `S=1+T=r³s` and allocate half a target radius `ρ` to measurement
+error and half to the analytic remainder. TB-20's sufficient rule then
+uses common input radius `ε=ρ/(2(4r+3))`, provided the remainder fits.
+At the latest measurement the scaled coordinate `X` must be supplied
+within `ε/(2r²s)` under that rule. Direct evaluation only asks for
+`ρ/(2S)`. The ratio is `r/(2(4r+3))`: **the jump uses about three to four
+extra bits** there even though it shortens the log-time interval by
+`log r`. This comparison concerns a sufficient error budget, not a lower
+bound on every method. For the worked example, the latest input is at
+`400 log 2` instead of `500 log 2`; the stated `2⁻¹⁸⁰` measurement
+tolerance asks for 581 bits of `X` versus 567 for direct radius `2⁻⁶⁶`.
+The example spends more precision than the half-budget rule requires.
+The open test is the cost of both certified computations, counting shared
+prefixes, clock accuracy and checks. No exact end-to-end comparison for
+this launch was identified in the sources reviewed.
 
 ## Research priorities
 
