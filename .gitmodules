@@ -1,0 +1,3 @@
+[submodule "foundation/three-body-lean"]
+	path = foundation/three-body-lean
+	url = https://github.com/flyryan/three-body-lean.git

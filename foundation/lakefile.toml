@@ -1,0 +1,16 @@
+name = "threebody_foundation"
+defaultTargets = ["Bridge"]
+# The two projects pin the same Mathlib revision. Share its checkout and cache.
+packagesDir = "../.lake/packages"
+
+[[require]]
+name = "three_body"
+path = "three-body-lean"
+
+# LocalNewton.lean points to our core file under a distinct module name.
+# Upstream owns the ThreeBody module hierarchy in this workspace.
+[[lean_lib]]
+name = "LocalNewton"
+
+[[lean_lib]]
+name = "Bridge"

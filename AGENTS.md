@@ -12,3 +12,9 @@ Include the key in the commit subject.
 Run `lake build` and `lake env lean Play.lean` for proof changes. Keep the
 domain and quantifiers explicit, distinguish simulations from proofs, and
 update [the prior-work comparison](PRIOR_WORK.md) when making research claims.
+
+For upstream comparisons, initialize `foundation/three-body-lean` with
+`git submodule update --init foundation/three-body-lean`. Run `lake build`
+and `lake env lean Check.lean` inside `foundation/` after changing the bridge,
+the core `ThreeBody.lean` or the upstream pin. Keep local work outside the
+submodule. Check that Lean and Mathlib pins still match before upgrading it.

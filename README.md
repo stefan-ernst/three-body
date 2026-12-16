@@ -22,6 +22,34 @@ lake exe orbit             # circular triangle with and without a vertical kick
 The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installed,
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
 
+## Checking against flyryan's foundation
+
+The optional [foundation workspace](foundation/) pins
+[flyryan/three-body-lean](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec)
+as a Git submodule. After the root setup, run:
+
+```sh
+git submodule update --init foundation/three-body-lean
+cd foundation
+lake build
+lake env lean Check.lean
+```
+
+[`Foundation.solves_iff`](foundation/Bridge.lean) connects our component
+equations to upstream's `Masses.accel` and `Sundman.ordinary` at the same
+physical times. It covers any spatial dimension, including collinear states
+with distinct bodies. The local weights are `G` times the upstream masses.
+[`Check.lean`](foundation/Check.lean) shows how to use results in both directions.
+
+Both libraries define modules named `ThreeBody`, `ThreeBody.Clock` and
+`ThreeBody.Equilateral`. In `foundation/`, `ThreeBody.*` refers to upstream;
+`LocalNewton.lean` links to our actual `ThreeBody.lean` under a different module
+name. This workspace shares the root Mathlib cache. The default check builds
+only the upstream dependencies used by the bridge. For additional checks,
+build the specific module there (for example `lake build ThreeBody.SpatialSideInputs`)
+and import it alongside `Bridge`. Collision continuation and bounds on series
+evaluation require their own hypotheses.
+
 ## Can a finite linear system predict positions?
 
 **No single fixed matrix works for all initial states with a linear position

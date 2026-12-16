@@ -9,8 +9,13 @@ an explicit chain of Lean proofs from the same Newtonian equations.
 
 This comparison covers [the proofs at `75063ae`](https://github.com/stefan-ernst/three-body/tree/75063ae/ThreeBody)
 as of 16 December 2026. Section and equation numbers refer to the linked
-preprints. We inspected the cited external Lean statements, without rebuilding
-those projects. The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
+preprints. The initial comparison used the external Lean statements. For
+subsequent checks [TB-17](https://live.windshift.dev/workspace/TB/item/17)
+pins [flyryan's source at `dcfa48c`](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec).
+The [Lean bridge](https://github.com/stefan-ernst/three-body/blob/main/foundation/Bridge.lean)
+compares the ordinary equations, including the mass normalization and
+collision-free domain. This is a targeted check, not a full external audit.
+The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
 ## TB-6 · Ten measurements and the entire distance history
@@ -140,7 +145,8 @@ Use `flyryan/three-body-lean` as a reference for [distance observations](https:/
 [continuation and series evaluation](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/Series.md)
 and [forecast costs](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/Prediction.md).
 Distinguish their checked bounds from proposed algorithms in the drafts.
-TB-15 tracks contributing the force commutation criterion in their coordinates.
+TB-15 contributed the force commutation criterion in their coordinates as
+[upstream PR #1](https://github.com/flyryan/three-body-lean/pull/1).
 
 **Supporting questions.** Revisit measurement minimality (TB-8) and nonlinear
 readouts or alternative clocks (TB-9) when a predictor needs them. TB-13
