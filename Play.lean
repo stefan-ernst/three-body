@@ -1,6 +1,7 @@
 module
 
 import ThreeBody.Collinear
+import ThreeBody.CouplingImpulse
 import ThreeBody.DistanceCertificate
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
@@ -170,6 +171,22 @@ example : ¬ SquareRoots.Constructible (Parabolic.side Parabolic.thirds 1) := by
 #print axioms Escape.Cells.Request.forecast_limit
 #print axioms Escape.Flight.fixed_coefficients
 #check Escape.Cells.Request.recover
+
+-- At full coupling, the series centered at zero is inside its disk.
+open Escape.Coupling in
+example : HasSum (fun n => coeff speed n) (speed 1) := by
+  simpa using (scattering_series (z:=1) (by norm_num [D, Metric.mem_ball])).1
+
+#check Escape.Coupling.direct
+#check Escape.Coupling.scattering_error
+#print axioms Escape.Coupling.scattering
+#print axioms Escape.Coupling.scattering_series
+#print axioms Escape.Coupling.scattering_error
+#print axioms Escape.Coupling.recover_speed
+#print axioms Escape.Coupling.recover_offset
+#print axioms Escape.Coupling.direct
+#print axioms Escape.Coupling.launch_query
+#print axioms Escape.Coupling.first_impulse
 
 -- A deliberately crude first cell, reduced in the kernel. Straight lines
 -- and a zero inverse-length approximation have unit residual; one less

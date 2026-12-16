@@ -482,6 +482,140 @@ and log coefficient, for all common masses `0<μ≤1` in this family.
 It does not forbid computing more digits per query, and constant
 offset error alone stays bounded.
 
+## Expanding in gravity (TB-23)
+
+The question here is whether a perturbation at zero gravity reaches
+the unit launch, **including at infinity**. For this one isosceles
+family the answer is yes. The functions being expanded are determined
+by the launch; no TB-21 or TB-22 data enter their construction. See
+[prior work](PRIOR_WORK.md#tb-23--expansion-in-gravitational-coupling).
+
+### Why the series reaches one
+
+Write `F` for the **vector** of reduced accelerations at unit coupling.
+For complex `z` start with `v₀=(3,7)` and repeat the following substitution
+as an operation on functions, with physical time `t≥0`:
+
+```text
+Xₙ(t) = ((1,1) + ∫₀ᵗ vₙ(s) ds)/(1+t)
+vₙ₊₁(t) = (3,7) + z ∫₀ᵗ F(Xₙ(s))/(1+s)² ds.
+```
+
+1. [Force bounds](ThreeBody/CouplingForce.lean) and
+   [Picard iteration](ThreeBody/CouplingPicard.lean). Suppose the
+   velocity components differ from free motion by at most 1 and 2.
+   At `r=t/(1+t)` the normalized positions `X,Y` then differ from
+   `1+2r,1+6r` by at most `r,2r`. Consequently `|X|≥1` and
+   `Re(X²+Y²) ≥ (6/5)²(1+3r)²`. The complex square root is regular.
+   For `|z|<2` the two acceleration bounds are `4,8` divided by
+   `(1+4t)²`. Integrating gives back the assumed velocity bounds.
+2. [Parameter integration](ThreeBody/CouplingIntegral.lean) and
+   [convergence](ThreeBody/CouplingLimit.lean). Each iterate is
+   holomorphic in `z`. The force Lipschitz constant 2000 suffices
+   on the normalized domain. With `W=exp(8000t/(1+t))` a difference
+   bounded by `bW` becomes at most `bW/2` in one substitution.
+   `W≤exp(8000)` gives uniform convergence on the whole ray but a
+   poor practical iteration bound. [Real identification](ThreeBody/CouplingReal.lean)
+   shows agreement with every reduced flight at `0<μ≤1`.
+3. [Complex tail](ThreeBody/CouplingTail.lean). The limiting velocity
+   `C` has error `≤8/(1+t)` at time `t`. Put `P=z F(C)` and
+   `H=lim(q(t)−tC+P log(1+t))` for the unscaled position pair `q`.
+   The adjusted velocity differs from `C` by at most
+   `48000(1+log(1+t))/(1+t)²`. Its integral gives the uniform
+   position allowance `48000(2+log(1+t))/(1+t)`. Thus both limiting
+   operations preserve holomorphy. In TB-22 notation `C=(c,d)`,
+   `D=−2Pₓ log 2`, `A=2Hₓ`. The sharper real remainder from TB-20
+   still applies.
+4. [CouplingSeries](ThreeBody/CouplingSeries.lean). In the maximum
+   norm the bounds on `C,P,H` are `10,1,96001`. Cauchy estimates on
+   circles approaching radius 2 from below give `M/2ⁿ` for coefficient
+   `n` of a function bounded by `M`. The tails from index `N` on
+   `|z|≤1` are therefore bounded by `20,2,192002` times `2⁻ᴺ`,
+   respectively. These are vector bounds: double the offset error for
+   the base. The radius is a lower bound; no singularity at 2 is claimed.
+
+### What a coefficient costs
+
+`finite_velocity` and `finite_arc` prove that index `n` needs just `n`
+substitutions. The difference from the limiting velocity **function of
+time** is bounded by `8·2000ⁿ|z|ⁿ⁺¹`. This is useful near zero: Cauchy's
+estimate on shrinking circles makes the first `n+1` coefficients agree
+exactly. At unit coupling use the geometric Taylor tail above instead.
+
+For the scattering coefficients, `recover_speed` bounds the errors of
+using order `n` from `vₙ(s)` and `z F(vₙ(s))` by `8,32000` times
+`2⁻ⁿ/(1+s)`. For `H` use the order-`n` position at `t`, subtract
+`t` times that velocity estimate and add `log(1+t)` times that force
+estimate. `recover_offset` bounds its error by
+
+```text
+2⁻ⁿ [48000(2+log(1+t))/(1+t) + (8t+32000 log(1+t))/(1+s)].
+```
+
+Taking `s=(1+t)²` makes both contributions vanish. All integrals so
+far are exact mathematical operations. [The first velocity correction](ThreeBody/CouplingImpulse.lean)
+reduces to radicals by integrating the free-line force.
+
+For a single finite-time query `direct` bypasses scattering altogether:
+the exact base series has error at most `4(1+10t)2⁻ᴺ`. If `1+t≤2ᵏ`,
+`launch_query` takes `N=k+p+8` terms. An evaluator within `2⁻ᵖ/4`
+of the finite sum gives a center whose radius `2⁻ᵖ/2` encloses the base
+of **every** Newtonian solution of the specified launch on `[0,t]`.
+Thus `k=120,p=64` needs at most 192 terms under this rule. The term
+count does not bound the bit cost of evaluating nested integrals.
+
+### Numerical cross-check
+
+[Go](cmd/coupling/main.go) uses `r=t/(1+t)` so the normalized free
+position is `(1+2r,1+6r)`. For order `n≥1` let `g` be order `n−1`
+of `F` applied to the normalized position. Changing variables in
+the integrated equations gives the numerical recipe
+
+```text
+Xₙ(r) = ∫₀ʳ (r-s)/(1-s) g(s) ds      (here n denotes Taylor order)
+Cₙ = ∫₀¹ g(s) ds,   Pₙ = g(1)
+Hₙ = −∫₀¹ s/(1-s) [g(s)−g(1)] ds.
+```
+
+The last formula subtracts the constant force term before taking
+the endpoint limit. Indeed a constant `g(1)` contributes exactly
+`g(1)(t−log(1+t))` to unscaled position. The implementation computes
+only the horizontal component of `H`. It integrates the position
+kernel exactly for piecewise constant forces and uses midpoint
+quadrature for the subtracted offset. The `m` panel boundaries are
+`u²(3−2u)` for `u=i/m`. Each order uses linear prefix sums for
+integration, with no feedback from the current order into its force.
+With ordinary series products the work is `O(m·degree²)` float
+operations and storage `O(m·degree)`. This represents lower-order
+functions across the interval, not just a few scalar coefficients.
+
+```sh
+go run ./cmd/coupling -degree 12 -panels 262144 -coupling 1
+```
+
+Absolute discrepancies of the printed sums from TB-22 (maximum
+distance to either endpoint, rounded for display):
+
+| Degree | Panels | c | d | D | A |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 16384 | 2.97e−3 | 4.44e−3 | 4.45e−3 | 1.12e−4 |
+| 4 | 16384 | 4.08e−7 | 3.82e−7 | 2.77e−6 | 5.83e−6 |
+| 8 | 16384 | 5.78e−10 | 9.82e−10 | 1.72e−10 | 6.81e−10 |
+| 12 | 1024 | 1.46e−7 | 2.50e−7 | 4.98e−9 | 3.56e−8 |
+| 12 | 4096 | 9.10e−9 | 1.56e−8 | 3.11e−10 | 2.37e−9 |
+| 12 | 16384 | 5.68e−10 | 9.78e−10 | 1.94e−11 | 1.58e−10 |
+| 12 | 65536 | 3.55e−11 | 6.11e−11 | 1.22e−12 | 1.05e−11 |
+| 12 | 262144 | 2.23e−12 | 3.82e−12 | 8.46e−14 | 7.25e−13 |
+| 20 | 16384 | 5.68e−10 | 9.78e−10 | 1.94e−11 | 1.57e−10 |
+
+At fixed mesh, increasing degree eventually stops helping. The
+finest run took 0.18 s and 215,416,832 bytes maximum RSS in one local
+observation of the compiled binary. This is a floating-point comparison
+against independent certified values, **not** a certified solver timing.
+It supplies neither a verified mesh/roundoff budget nor a demonstrated
+speedup at matched precision. In particular a small error in `c` is
+multiplied by `2t` in the base prediction.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

@@ -12,7 +12,9 @@ tailored to that orbit. For a [triangle that changes shape](#a-triangle-that-cha
 one logarithm with orbit-specific coefficients gives vanishing absolute
 error, and three earlier distances can replace those coefficients. For
 one fixed launch we [compute and certify those distances](#check-a-jump-from-launch)
-and skip the last 100 of 500 doublings.
+and skip the last 100 of 500 doublings. For the same changing triangle,
+a [power series in gravity](#expand-in-gravity-instead-of-time) converges
+at full strength for every forward time and for the scattering data.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
 and the [prior-work comparison](PRIOR_WORK.md).
@@ -173,8 +175,43 @@ M(t)   = A + 2ct − 2F(c,d) log(1+t)
 |B(t) − M(t)| ≤ E(t) = 96μ (2 + log(1+t))/(1+t) → 0.
 ```
 
-This is a statement about expressibility with real coefficients. The
-limit speeds and offset are not known from a direct launch calculation.
+The expansion by itself leaves the limit speeds and offset unknown.
+We can replace them by measurements, certify them from a finite arc,
+or expand them in the strength of gravity.
+
+### Expand in gravity instead of time
+
+Keep `P(1,1), P(3,7)` fixed. Start at zero gravity, with the straight
+lines `x=1+3t`, `y=1+7t`. Multiply gravity by `z` and expand in powers
+of `z`. **Lean proves convergence on the complex disk `|z|<2`** for the
+outgoing velocity, force coefficient and offset. In particular the
+series reaches `z=1`. The real launch theorem covers `0<μ≤1`, where
+the common mass plays the role of `z`.
+
+The first velocity correction already has a closed form:
+
+```text
+c = 3 + (−1/12 − 7/(4√58) + 1/(4√2)) z + …
+d = 7 + (         9/(4√58) − 3/(4√2)) z + …
+```
+
+[Lean checks this impulse](ThreeBody/CouplingImpulse.lean). At higher
+orders, [the coefficient formulas](ThreeBody/CouplingSeries.lean)
+use nested integrals starting from free motion. They require no measured
+trajectory or fitted constants. There is also a series for the base
+itself. For any `t≥0`, its first `N` exact terms give absolute error
+at most `4(1+10t)/2^N`.
+
+```sh
+go run ./cmd/coupling -degree 12 -panels 16384 -coupling 1
+```
+
+This floating-point experiment estimates `c,d,D,A` with `D` the log
+increment per doubling. At 262,144 panels the estimates agree with
+the independent certified values to within `4·10⁻¹²`. The code samples
+lower-order coefficient functions across the interval. The Lean bounds
+cover truncation, not the numerical integration or roundoff.
+[Proof outline, costs and refinement tests](COST.md#expanding-in-gravity-tb-23).
 
 ### Predict from three earlier distances
 

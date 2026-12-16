@@ -426,6 +426,67 @@ The observed iteration counts are not a convergence theorem.
 `forecast_limit` bounds the reach of this error budget; the general
 fixed-coefficient uniqueness argument is formalized separately.
 
+## TB-23 · Expansion in gravitational coupling
+
+**Decision (2026-12-16, before implementation).** Keep the initial
+positions and velocities fixed. Multiplying both reduced accelerations
+by `z` is varying `G` with unit masses, or equivalently varying the
+common mass at `G=1`. The test is convergence **at** `z=1`, starting at
+`z=0`, for the forward scattering data, not just for a finite-time IVP.
+
+* [Duignan et al., Lemma 5.1 (34)](https://arxiv.org/pdf/1910.05871)
+  integrate the first variation of the impulse along an orbit at
+  infinity. That perturbation is of a full incoming/outgoing orbit.
+  [Damour §II](https://arxiv.org/pdf/1912.02139) expands in Newton's
+  constant for relativistic two-body scattering. Neither gives a
+  radius for this Newtonian half-line launch. [Féjoz et al., §5,
+  (5.12)](https://arxiv.org/pdf/2103.13717) get a contraction on a
+  sufficiently late tail, using the forward flow.
+* At flyryan `dcfa48c`, [generic inertia](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/generic_inertia.md)
+  already splits free differentiation and gravitational perturbation.
+  [Exceptional energies, CB4](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/exceptional_energies.md)
+  argues local analytic dependence of scattering data on parameters
+  by inverting a late-time chart. This does not quantify the disk at
+  zero coupling. `SpaceAnalyticPicard` iterates in complex **time**.
+* [Bessenyei and Páles, Theorem 1, (3)](https://doi.org/10.1007/s11784-020-00845-x)
+  use an integral supersolution to weight a Lipschitz kernel. Adapt
+  the estimate directly on the invariant domain: the force is
+  Lipschitz there, not globally. [TaylorSeries.jl](https://github.com/JuliaDiff/TaylorSeries.jl)
+  supports truncated jets, but the algebra alone does not bound the
+  infinite-time integrals or the series tail. Mathlib 4.36 supplies
+  parameter differentiation, holomorphic limits and Cauchy estimates.
+
+**Plan.** Try to trap complex velocity iterates within `1,2` of `3,7`
+for `|z|<2`. Normalize positions by `1+t`; use the integrable factor
+`(1+t)⁻²` in an exponential weight. Pass to the outgoing limit and
+apply Cauchy's estimates on a circle strictly beyond one. Compare
+order-by-order quadrature against TB-22. Separately account for
+truncation, quadrature and the cost of representing coefficient
+functions; convergence alone does not give a fast evaluator.
+
+For the numerical cross-check, [QUADPACK's infinite interval
+kernel](https://github.com/scipy/scipy/blob/main/scipy/integrate/__quadpack.c)
+uses `t=(1-u)/u` with Jacobian `1/u²`. Use its reversed coordinate
+`r=1-u`; the Jacobian cancels the inverse-square force scaling.
+For the jet powers compare [TaylorSeries.jl `pow!`](https://github.com/JuliaDiff/TaylorSeries.jl/blob/master/src/arithmetic/power.jl):
+the free squared lengths are positive, so the ordinary nonzero
+constant term recurrence applies. Use a fixed graded mesh and panel
+integration of the linear kernel, not an adaptive quadrature error
+estimate. These are unverified numerical choices.
+
+**Outcome.** [The Lean series theorems](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/CouplingSeries.lean)
+give a disk `|z|<2` at the free launch, including the limit velocity,
+log coefficient and offset. This is a quantitative check for this
+family beyond local dependence. [The first impulse](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/CouplingImpulse.lean)
+is the half-ray counterpart of integrating a free variation, with
+fixed finite launch data. Higher coefficients require only finitely
+many Picard substitutions and controlled cutoffs. Unlike the TB-22
+iteration no nonlinear finite-coupling arc is an input to the terms.
+The [Go comparison](https://github.com/stefan-ernst/three-body/blob/main/COST.md#expanding-in-gravity-tb-23)
+still samples coefficient functions over the interval. Its mesh error
+dominates at moderate degree. The series does not yet settle certified
+evaluation cost, general initial conditions or novelty.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
