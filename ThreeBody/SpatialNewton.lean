@@ -41,7 +41,7 @@ theorem realRoot (p : Triple) (i j : Body) :
   rw [root,e,separation,Real.sqrt_eq_rpow,Complex.ofReal_cpow (by positivity)]
   simp [Complex.sqrt]
 
-private theorem realForce (a : Input) (p : Triple) :
+theorem realForce (a : Input) (p : Triple) :
     a.force (lift p) = lift (accel a.m p) := by
   funext i k
   simp only [Input.force,realRoot,lift,accel,edge,Complex.ofReal_sum]

@@ -15,6 +15,7 @@ import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
 import ThreeBody.Scatter
 import ThreeBody.SpatialBoundary
+import ThreeBody.SpatialCertificate
 import ThreeBody.SquareRoots
 import ThreeBody.UniformError
 import Mathlib.Tactic.FinCases
@@ -22,6 +23,15 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#check Spatial.Cert.Plan.verify
+#print axioms Spatial.Cert.Data.admits
+#print axioms Spatial.Cert.stable
+#print axioms Spatial.Cert.Plan.Valid.weight_error
+#print axioms Spatial.Cert.Plan.Valid.residual
+#print axioms Spatial.Cert.Plan.Valid.trajectory
+#print axioms Spatial.Cert.Plan.Valid.readout
+#print axioms Spatial.Cert.Plan.verify
 
 section
 open Spatial Spatial.Slice
@@ -108,6 +118,19 @@ end
 -- R=8 leaves k=23, hence 87 terms for 64 bits of absolute width.
 private noncomputable def launch3 : Spatial.Input :=
   ⟨![1,2,3], ![0, ![10,0,0], ![0,12,0]], ![0, ![50,0,0], ![0,60+1/20,1/20]]⟩
+
+-- The independent launch file cmd/powercert/testdata/spatial.txt.
+private def rationalLaunch : Spatial.Cert.Data :=
+  ⟨20,160,![20,40,60],![0, ![200,0,0], ![0,240,0]],![0, ![1000,0,0], ![0,1201,1]]⟩
+
+example : rationalLaunch.ok = true := by decide
+example : rationalLaunch.input = launch3 ∧ rationalLaunch.R = 8 := by
+  constructor
+  · unfold Spatial.Cert.Data.input launch3
+    congr 1
+    · funext i; fin_cases i <;> norm_num [rationalLaunch]
+    all_goals funext i k; fin_cases i <;> fin_cases k <;> norm_num [rationalLaunch]
+  · norm_num [Spatial.Cert.Data.R,rationalLaunch]
 
 example {x v : Path 3} (s : Solves launch3.m (Set.Icc 0 1048575) x v)
     (hx : x 0 = launch3.p) (hv : v 0 = launch3.v) (i j : Body) :

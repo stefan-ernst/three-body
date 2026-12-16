@@ -1414,6 +1414,116 @@ map the full convergence domain, estimate conditioning, classify final
 motion, prove a collision, or imply divergence at a fixed time. No
 numerical simulation or runtime inference enters these results.
 
+## Rounded spatial distances (TB-32)
+
+The [spatial generator](cmd/powercert/spatial.go) uses TB-31's collected
+power-log rows and ordinary series coefficients (derivatives divided
+by factorials). At order `n`, each pair contributes its squared-length
+row `Sₙ` and a weight `Wₙ` for `S^(−3/2)`. The recurrence for `n>0` is
+
+```text
+2 n S₀ Wₙ = ∑_{j=1}^n (−j−2n) Sⱼ W_{n−j}.
+```
+
+Convolve each weight with the three edge coordinates, distribute the
+forces with the opposite body's mass and integrate the monomials twice
+algebraically. Only the first correction uses `V−5P`. The producer uses
+fixed-point integers, with `degree+16` extra binary digits before the
+basis change. It may round, truncate or fail. Its optional `-time`
+output is a diagnostic, not the certified answer.
+
+### What the checker proves
+
+The [executable tests](ThreeBody/SpatialCheck.lean) use TB-26's
+`U=1+5t`, `h=2/U−1`, `l=2 log(U)/U`. For each coordinate the generator
+supplies the polynomial `p` in
+
+```text
+x/U = (2a + b l + (1+h) p(h,l)) / Q.
+```
+
+The checker reconstructs `a,b` so `x(0)=P, x′(0)=V`, and computes
+`U² x″` by exact polynomial differentiation. [SpatialTrial](ThreeBody/SpatialTrial.lean)
+proves these identities. On the whole forward ray `|h|≤1, 0≤l≤1`.
+Sum absolute coefficients **after** multiplying and subtracting, without
+dropping high degrees. Require all nine coordinates of `x/U−P` to
+stay within `R/80`. Check three nonnegative inverse-cube tables `W`,
+one per unordered pair, and all nine acceleration components:
+
+```text
+S = squared length of the corresponding edge of x/U
+|S³ W² − 1| ≤ 1/N
+|U² x″ − force using W on x/U| ≤ 1/N.
+```
+
+Since `S^(3/2) W ≥ 0`, its difference from 1 is at most `1/N` in
+absolute value. The TB-29 bound on the sum of absolute pair forces
+then gives [scaled acceleration error](ThreeBody/SpatialResidual.lean)
+at most `d=(1+R)/N` including errors in the weights. This residual
+accounts jointly for omitted rows, coefficient rounding and all other
+producer errors; the TB-29 Taylor tail need not be added again.
+
+[SpatialStability](ThreeBody/SpatialStability.lean) bounds the maximum
+coordinate velocity error `M` up to any finite horizon. The normalized
+position error is at most `Mt/U ≤ M/5`. The Lipschitz constant 4 on
+the tube bounds physical acceleration error by `(M+d)/U²`. Since
+`(t/U)′=1/U²`, integration gives `M ≤ (M+d)/5`, in particular `M ≤ d`.
+Hence the physical coordinate error is at most `td` for every `t≥0`.
+
+At integer time `T`, let `e` bound error in `l` from the range-reduced
+logarithm and rounding to `1/Q`, and `J` be the sum of coefficient norms
+of the nine unscaled position numerator derivatives with respect to `l`.
+Check that the rounded `l` belongs to `[0,1]`. Exact rational Horner
+evaluation followed by coordinate rounding gives the coordinate radius
+`E=T d + U J e/Q + 1/Q`. For the rounded edge square `s`, check
+`0≤y`, `y²≤s≤(y+1/Q)²`. The returned distance has center `y` and
+radius `4E+1/Q`. [Plan.verify](ThreeBody/SpatialCertificate.lean)
+proves global existence, inclusion for every ordinary solution of the
+given launch through `T`, and **twice** this radius at most `2⁻ᵖ` on
+acceptance. The proof concerns the two executable tests on parsed data;
+file I/O and running the compiled checker are outside the theorem.
+
+### Replay
+
+The launch file uses decimal integers separated by single spaces.
+Line 1 is `D Rnum`, line 2 the three masses, then three position rows
+and three velocity rows in label order. Divide the radius and all 21
+launch entries by `D>0`. The launch is supplied independently to the
+checker. The certificate starts with `g N` where `g=2^work`,
+`Q=10gD`, `N=2^accuracy`, then nine position tails in body/axis order
+and weights `01,02,12`, all scaled by `Q`. Each table starts with its
+height, followed by one row per increasing power of `h`, coefficients
+in increasing powers of `l`. Trailing zeros may be omitted.
+
+Run the [README commands](README.md#certify-a-spatial-distance). For
+`spatial.txt` the degree-12 proposal (orders 0 through 12) was 15,251
+bytes, SHA-256 `0db2b7194eead3a7749c366254bc84036abcc3681b9dc20f570ed05a2ff5826c`.
+At `T=1048575`, `p=64`, each rational width was about `9.52912×10⁻²²`.
+These endpoints are widened to 21 fractional decimal places:
+
+| Pair | Lower | Upper |
+|---|---:|---:|
+| 0,1 | 52420818.666448529388271034138 | 52420818.666448529388271034140 |
+| 0,2 | 62959821.641769948010747866337 | 62959821.641769948010747866339 |
+| 1,2 | 81929885.860992255054024038861 | 81929885.860992255054024038863 |
+
+The second input is the TB-30 tilted example in the `s=3/5` units:
+
+```sh
+input=cmd/powercert/testdata/tilted.txt
+go run ./cmd/powercert -spatial "$input" -degree 18 -work 144 -accuracy 96 > tilted.cert
+.lake/build/bin/checkSpatial "$input" tilted.cert 0 2 629145 64
+go test ./cmd/powercert -run TestSpatialCertificate -count=1
+```
+
+The [regression](cmd/powercert/spatial_test.go) checks the irrational
+initial distance `√244`, all three far intervals and both launches.
+For the first input, pair 1,2 passes 69 bits but fails 70 at the far
+time. Degree 9/work 128 fails inspection at the same `N`; replacing a
+mass by another admissible one also invalidates the original proposal.
+These checks establish neither a general stopping rule for the rounded
+producer nor a timing advantage over validated integration.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

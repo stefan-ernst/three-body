@@ -23,6 +23,8 @@ query the sequential solver was faster in all our comparisons.
 [A finite spatial formula](#how-many-terms-for-a-spatial-launch)
 gives an advance error bound for an open set of initial conditions,
 with examples for every positive mass triple.
+[The spatial checker](#certify-a-spatial-distance) encloses all three
+distances of an unequal-mass launch at `t=1,048,575` to 64 bits.
 [Changing the reference expansion](#when-does-the-expansion-fail)
 can make the guarantee succeed or provably fail for the same motion.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
@@ -81,10 +83,35 @@ initial distances. No orbit samples, fitted scattering data or time
 integration are required. Share one logarithm across coordinates and
 take the Euclidean length of the approximate edge. Lean proves the
 [resulting distance bound](ThreeBody/SpatialReadout.lean) in exact
-arithmetic. The example checks the bound without numerically evaluating
-the 87-term formula. The earlier Go evaluator is for the symmetric launch.
+arithmetic. The 87-term bound is sufficient before calculation. A
+separate check of the rounded result can succeed at much lower order.
 See [derivation and costs](COST.md#spatial-truncation-tb-29) and
 [overlapping work](PRIOR_WORK.md#tb-31--spatial-coefficient-generation).
+
+## Certify a spatial distance
+
+For the launch above, run from the repository root after `lake build`:
+
+```sh
+input=cmd/powercert/testdata/spatial.txt
+go run ./cmd/powercert -spatial "$input" -degree 12 -work 144 -accuracy 96 > spatial.cert
+.lake/build/bin/checkSpatial "$input" spatial.cert \
+  0 1 1048575 64  0 2 1048575 64  1 2 1048575 64
+```
+
+Each query gives two body labels, a nonnegative integer time and the
+requested bits of **absolute interval width**. The checker prints exact
+rational endpoints. For example, the distance between bodies 1 and 2
+lies in `[81929885.860992255054024038861, 81929885.860992255054024038863]`
+after rounding the endpoints outward. All three rational intervals have
+width below `2⁻⁶⁴`.
+
+[Go](cmd/powercert/spatial.go) proposes a formula from the launch alone.
+[Lean](ThreeBody/SpatialCertificate.lean) checks its error against the
+equations of motion over the entire forward ray, then bounds the
+rounding at the requested time. Neither step samples the intervening
+orbit. Degree 12 worked for this input; it is not a general order bound.
+See [file format, proof and rejection tests](COST.md#rounded-spatial-distances-tb-32).
 
 ## When does the expansion fail?
 

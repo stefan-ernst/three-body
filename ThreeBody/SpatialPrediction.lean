@@ -26,7 +26,7 @@ private def euclid (x : V3) : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 x
 private theorem len (x y : V3) : separation x y = ‖euclid (y-x)‖ := by
   simp [separation,EuclideanSpace.norm_eq,euclid,Real.norm_eq_abs]
 
-private theorem change_bound (p q : Triple) (i j : Body) {b : ℝ} (hb : 0 ≤ b)
+theorem change_bound (p q : Triple) (i j : Body) {b : ℝ} (hb : 0 ≤ b)
     (d : ∀ l k, |p l k-q l k| ≤ b) :
     |separation (p i) (p j)-separation (q i) (q j)| ≤ 4*b := by
   rw [len,len]

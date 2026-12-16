@@ -947,6 +947,52 @@ does not require continuation along our launch deformation through a
 negative-energy interval. This distinction is about the domain of one
 representation, not an obstruction to all methods of prediction.
 
+## TB-32 · Rounded spatial distances
+
+**Decision (2026-12-16, before implementation).** Generate the spatial
+deformation in Go with collected rows as in TB-31, but verify the
+rounded result independently against the spatial IVP. Reuse TB-26's
+integer bivariate products, derivatives and logarithm. Check all nine
+accelerations, three pair weights and the launch on the whole forward
+ray. Use TB-29's force bound and contraction region to control the
+error, then include the Euclidean readout and full requested width.
+This can certify a particular proposal without a rounding theorem for
+every intermediate row or an advance work bound.
+
+* Refreshed GitHub code, repository and issue/PR searches for Chazy,
+  power-log residuals, validated three-body scattering and interval
+  arithmetic in Lean and Go. Inspected branches, open issues/PRs and
+  visible forks of flyryan, leaneval-deepseek, hyperchoreography and
+  spatial7-v2. [Taylor integration](https://github.com/lycium/hyperchoreography/blob/19d3e8b97c5f56e8c958a68e5cf1fbb391b82fb1/src/taylor.hpp)
+  uses pair differences, squares and powers, but steps through time for
+  choreography shooting. [LimitShape](https://github.com/SkidanovAlex/leaneval-deepseek/blob/896822d055dbaee35de1ca04cf46c2bf203000c9/annals_viscosity_solutions/Submission/NBody/LimitShape.lean)
+  treats asymptotic velocities of calibrating curves;
+  [spatial7](https://github.com/ivan-fr/spatial7-equal-mass-central-configurations-v2/tree/a389860bec599e815b494c7a43cf71dc03c60ccc)
+  certifies static central configurations. The pinned foundation's
+  `hyperbolic_inertia` concerns identification from traces, not rounded
+  evaluation. Rechecked `WaveFiveSeal` and `checks/series/newton_disks.py`
+  [compared in TB-26](#tb-26--certifying-the-rounded-power-log-formula):
+  the latter bounds residuals and tails over input steps.
+* Revisited [Lessard–Reinhardt §2](https://math.mcgill.ca/jplessard/ODEs_files/chebyshev.pdf)
+  (Chebyshev coefficients and a nearby fixed point) and
+  [Duignan et al. Thm 4.1](https://arxiv.org/pdf/1910.05871) (asymptotic
+  data at hyperbolic infinity). Neither alone prices a rounded physical
+  query from a finite rational launch. No matching checker identified
+  in this sample; no exclusivity or priority inference.
+
+**Result and recheck.** [Plan.verify](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialCertificate.lean)
+checks a rounded all-time formula from a finite rational spatial launch,
+including the log, coordinate and Euclidean length readout. At the
+unequal-mass example's `T=1048575`, degree 12 sufficed for all three
+distances at 64 bits using a posteriori defects. The 87-term advance
+estimate concerns an exact truncation instead. The [replay](https://github.com/stefan-ernst/three-body/blob/main/COST.md#rounded-spatial-distances-tb-32)
+also checks a fractional-mass case. Rechecked the flyryan, Lycium
+and leaneval heads and searches for Chazy/inverse-cube and power-log
+residuals, including issues and PRs. As with the pinned residual work,
+the generator is untrusted. Unlike stepwise Taylor certification,
+one polynomial defect bound covers the forward ray, with a readout
+budget that grows with physical time. No general bit-cost result follows.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

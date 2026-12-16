@@ -1,5 +1,5 @@
-// Command powercert proposes a single rounded power-log curve. Only
-// checkPower's independent integer residual test certifies a distance.
+// Command powercert proposes rounded power-log curves. Only the independent
+// integer tests in checkPower or checkSpatial certify a distance.
 package main
 
 import (
@@ -61,8 +61,7 @@ func (p poly) div(d *big.Int) poly {
 	return p
 }
 
-// q b' = alpha q' b. Only use this for q0=1,alpha=-1 or
-// q0=2,alpha=-3/2,-1/2. Accumulate before dividing.
+// q b' = alpha q' b, with a nonzero constant q0. Accumulate before dividing.
 func power(q, b series, n, twiceAlpha int) poly {
 	p := zero(n)
 	for i := 1; i <= n; i++ {
@@ -95,9 +94,12 @@ func integrate(b, row []big.Int) *big.Int {
 }
 
 func solve(g poly, launch int, unit *big.Int) poly {
+	return solveScaled(g, new(big.Int).Mul(unit, big.NewInt(int64(launch))))
+}
+
+func solveScaled(g poly, launch *big.Int) poly {
 	q := zero(len(g))
-	q[0][0].Mul(unit, big.NewInt(int64(launch)))
-	q[0][0].Quo(&q[0][0], big.NewInt(5))
+	q[0][0].Quo(launch, big.NewInt(5))
 	for i, row := range g {
 		q[0][0].Sub(&q[0][0], integrate(q[i+1], row))
 	}
@@ -248,11 +250,23 @@ func generate(out io.Writer, n, work int, method string) (poly, poly, *big.Int, 
 }
 
 func main() {
-	degree := flag.Int("degree", 48, "highest deformation order or shooting row")
-	work := flag.Int("work", 96, "fractional bits before additional guard bits")
+	degree := flag.Int("degree", 48, "highest deformation order or shooting row (spatial default 12)")
+	work := flag.Int("work", 96, "fractional bits before additional guard bits (spatial default 144)")
 	method := flag.String("method", "deform", "deform, shoot (averaged), or raw (unaveraged shooting)")
 	time := flag.String("time", "", "optional natural time for unverified estimates on stderr")
+	spatial := flag.String("spatial", "", "rational spatial launch file (deform only)")
+	accuracy := flag.Int("accuracy", 96, "spatial residual target in bits")
 	flag.Parse()
+	if *spatial != "" {
+		set := map[string]bool{}
+		flag.Visit(func(f *flag.Flag) { set[f.Name] = true })
+		if !set["degree"] {
+			*degree = 12
+		}
+		if !set["work"] {
+			*work = 144
+		}
+	}
 	if flag.NArg() != 0 || *degree < 1 || *degree > 160 || *work < 1 || *work > 4096 {
 		fmt.Fprintln(os.Stderr, "require degree 1..160 and work 1..4096")
 		os.Exit(2)
@@ -263,6 +277,24 @@ func main() {
 		os.Exit(2)
 	}
 	out := bufio.NewWriter(os.Stdout)
+	if *spatial != "" {
+		if *method != "deform" || *accuracy < 1 || *accuracy > 4096 {
+			fmt.Fprintln(os.Stderr, "spatial requires deform and accuracy 1..4096")
+			os.Exit(2)
+		}
+		if *time == "" {
+			t = nil
+		}
+		if err := generateSpatial(*spatial, out, os.Stderr, *degree, *work, *accuracy, t); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		if err := out.Flush(); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
+	}
 	x, last, unit, err := generate(out, *degree, *work, *method)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)

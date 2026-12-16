@@ -80,7 +80,7 @@ theorem safe (hp : ‖p-lift a.p‖ ≤ R/16) (ij : i ≠ j) :
     linarith [im 0,im 1,im 2]
   exact ⟨by nlinarith,fun l => by nlinarith [one l]⟩
 
-private theorem size (hp : ‖p-lift a.p‖ ≤ R/16) (ij : i ≠ j) :
+theorem size (hp : ‖p-lift a.p‖ ≤ R/16) (ij : i ≠ j) :
     R^2/2 ≤ ‖root p i j‖^2 ∧ ∀ k, ‖edge p i j k‖ ≤ 2*‖root p i j‖ := by
   have e : root p i j ^ 2 = quad p i j := by
     rw [root,Complex.sqrt,← Complex.cpow_nat_mul]; norm_num

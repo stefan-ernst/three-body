@@ -33,7 +33,7 @@ private theorem weight (ht : 0 ≤ t) : 1 ≤ W t ∧ W t ≤ 4096 := by
       ((Real.exp_bound_div_one_sub_of_interval (by norm_num) (by norm_num)).trans_eq (by norm_num)) _
     _ = 4096 := by norm_num
 
-private theorem grow {f g u v : ℝ → ℝ}
+theorem grow {f g u v : ℝ → ℝ}
     (df : ∀ s ≥ 0, HasDerivAt f (u s) s) (dg : ∀ s ≥ 0, HasDerivAt g (v s) s)
     (zero : f 0 = 0) (start : 0 ≤ g 0)
     (bound : ∀ s ∈ Icc 0 t, |u s| ≤ v s) (ht : 0 ≤ t) : |f t| ≤ g t := by
