@@ -1,7 +1,7 @@
 module
 
 import ThreeBody.Collinear
-import ThreeBody.Equilateral
+import ThreeBody.Koopman
 import ThreeBody.Prediction
 import Mathlib.Tactic.NormNum
 
@@ -66,3 +66,19 @@ example {T : Set ℝ} {x w : Path 3} {τ : ℝ → ℝ} {t : ℝ}
     (by rw [ha]; norm_num) hτ
   rw [eq, hr, hv, hstart, sub_zero, inv_one, totalMass]
   ring
+
+-- Does lifting the state to finitely many nonlinear observables allow a single
+-- linear evolution rule with a linear readout for position?
+#check Koopman.no_finite_position
+#check Koopman.no_fixed_matrix
+#print axioms Circular.solves
+#print axioms Koopman.no_finite_position
+#print axioms Koopman.no_fixed_matrix
+
+-- For example, even an exact one-second update for equal unit masses fails
+-- if the feature space must contain x₁ − x₀ along the first spatial axis.
+example (V : Koopman.Space) [FiniteDimensional ℝ V] (hx : Koopman.edgeX ∈ V) :
+    ¬ Koopman.ShiftClosed (fun _ => 1) V 1 := by
+  intro h
+  exact Koopman.no_finite_position (fun _ => one_pos) (Or.inr hx)
+    (Or.inr ⟨1, one_pos, h⟩) inferInstance

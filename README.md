@@ -15,6 +15,53 @@ lake exe orbit             # circular triangle with and without a vertical kick
 The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installed,
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
 
+## Can a finite linear system predict positions?
+
+**No single fixed matrix works for all initial states with a linear position
+readout.** This holds for every fixed choice of three positive masses. The
+features may be arbitrary nonlinear functions of the state. The obstruction
+already holds for one coordinate: the x coordinate of body 0, or the x
+component of the edge from body 0 to body 1.
+
+[`Koopman.no_fixed_matrix`](ThreeBody/Koopman.lean) rules out both of these
+exact models, where `z` is the physical state and `Φ(z)` is any finite vector
+of real features:
+
+```text
+continuous:  dΦ/dt = A Φ            position coordinate = vᵀ Φ
+sampled:     Φ(t + δ) = A Φ(t)      position coordinate = vᵀ Φ
+```
+
+The sampled result holds for **any** prescribed `δ > 0`. The matrix and
+readout may depend on the masses and step size but must be the same across
+orbits. `Koopman.no_finite_position` states the equivalent obstruction in terms
+of a real vector space of observables closed under differentiation or a
+fixed forward shift. Only agreement on global collision-free solutions is
+required.
+
+### The proof uses circular orbits, not chaos
+
+1. [`Circular.solves`](ThreeBody/Circular.lean) verifies rotating equilateral
+   triangles of every side length `R > 0` directly against Newton's equations.
+   The mass center is fixed. For total mass `M`, the edge's x component is
+   `R cos(ωt)` with `ω² = M/R³`.
+2. Choose `N` distinct sizes. To eliminate one frequency `ωⱼ` from a signal
+   while retaining the others, apply `f ↦ f″ + ωⱼ² f`. On frequency `ωᵢ`
+   this multiplies the signal by `ωⱼ² − ωᵢ²`. An invariant linear space must
+   contain the result.
+3. For sampled data the corresponding filter is
+   `f(t+2δ) − 2 cos(ωⱼδ) f(t+δ) + f(t)`. Choosing large enough triangles
+   keeps every `ωᵢδ` in `(0,1]`, where the cosines are distinct.
+4. Eliminate all but one orbit in turn. The resulting `N` observables are
+   linearly independent: each is nonzero on its own test orbit and zero on
+   the others. Since `N` is arbitrary, no finite dimension suffices.
+
+Each circular orbit itself has an elementary formula. This explains the
+scope of the proof: it does **not** rule out a formula with a frequency
+computed from the initial conditions, a nonlinear readout, a different
+clock, or approximation. It also does not settle a linear lift of the
+**distances alone**: those are constant on these circular orbits.
+
 ## What determines the state?
 
 Write `a = x₁ − x₀`, `b = x₂ − x₀`, `u = v₁ − v₀`, `w = v₂ − v₀`.
