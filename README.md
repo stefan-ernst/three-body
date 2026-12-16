@@ -5,11 +5,11 @@ labeled bodies 0, 1 and 2. The proofs use real numbers. `Orbit.lean` is a
 separate floating-point simulation.
 
 **Can we predict one quantity at a distant physical time without tracing
-the intervening orbit?** We study three questions: whether one finite
-linear model can predict distances, whether choosing a different operator
-for each launch helps, and how the cost of a prediction grows with the
-time horizon. See [research priorities](PRIOR_WORK.md#research-priorities)
-and the [comparison with published work and Lean proofs](PRIOR_WORK.md).
+the intervening orbit?** For every positive mass triple we give an orbit
+whose distances have a direct formula, yet every fixed finite linear model
+with polynomial readout incurs unbounded absolute error. The model can be
+tailored to that orbit. [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
+remains open in this project. See the [prior-work comparison](PRIOR_WORK.md).
 
 ```sh
 lake build
@@ -21,6 +21,72 @@ lake exe orbit             # circular triangle with and without a vertical kick
 
 The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installed,
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
+
+## A distance with a direct formula but no finite linear predictor
+
+Fix any three positive masses with total `M`. Start a centered equilateral
+triangle at its minimum side length 1. For the parabolic launch in
+[`Parabolic.solves`](ThreeBody/Parabolic.lean), the triangle stays equilateral
+and collision-free for all real times. To find any side at time `t`, use
+[`Parabolic.distance_formula`](ThreeBody/Parabolic.lean):
+
+```text
+κ = √(M/2)                 y = 3κt/2
+u = ∛(√(1+y²) + y)         s = u − 1/u
+r(t) = 1 + s²
+```
+
+This inverts Barker's equation `s + s³/3 = κt`. It takes no intermediate
+orbit samples. These are exact real identities; the cost of computing the
+roots to a requested precision is a separate question.
+
+Now let a predictor choose any finite dimension, constant real matrix `A`,
+initial vector and fixed polynomial `P`, even after seeing this entire orbit.
+The two models in physical time are:
+
+```text
+continuous:  z′(t) = A z(t)       output P(z(t))      t ≥ 0
+sampled:     z[k+1] = A z[k]      output P(z[k])      t = kδ, k = 0, 1, …
+```
+
+For **every** `δ > 0`, the same orbit defeats both models. The sampled
+model may be chosen specifically for `δ`.
+
+- [`no_linear_distances`](ThreeBody/DistancePrediction.lean) excludes exact
+  linear readouts of `r`, `r²` and hence the full relative Gram table, whose
+  first diagonal entry is `r²`.
+- [`no_recurrence` and `no_polynomial`](ThreeBody/PolynomialReadout.lean)
+  exclude finite constant-coefficient linear recurrences for either sequence
+  and fixed polynomial readouts, even combining several models. Edge 01's
+  x component, `2 − r`, also has no such polynomial readout.
+- [`unbounded_error`](ThreeBody/UniformError.lean) proves that for every
+  proposed absolute bound `C`, some sample has error greater than `C` for
+  `r`, and likewise for `r²`. This concerns one model over the whole forward
+  grid. It gives no deadline for the first violation and no relative-error
+  or finite-horizon lower bound.
+
+### Why the model fails
+
+A sampled linear model produces a sequence in a finite-dimensional space
+closed under forward shifts. For a continuous model, ODE uniqueness gives
+the same property after sampling. Sums and pointwise products preserve it.
+
+Write `Δf[k] = f[k+1] − f[k]`. On the subspace of sequences tending to
+zero, `Δ` is injective: only constants have zero difference. In finite
+dimension it is therefore onto. If `Δf` tends to zero, it equals `Δg` for
+some `g` tending to zero, so `f = g + constant` converges
+([`FiniteShifts.converges`](ThreeBody/LinearPrediction.lean)).
+
+Here `r` grows without bound but `r′ = 2κs/r` tends to zero. For `r²`,
+apply the same test to its **first differences**: `(r²)′ = 4κs` grows
+without bound while `s′ = κ/r` tends to zero. The mean value theorem
+transfers both tests to every positive step.
+
+For bounded errors `e`, `Δe` need not tend to zero. But its average over
+`n` consecutive steps is `(e[k+n] − e[k])/n`, which does tend to zero.
+The same injectivity argument works on sequences whose averages from each
+fixed starting index tend to zero. A sequence diverging to positive infinity
+cannot have that property after subtracting a constant.
 
 ## Checking against flyryan's foundation
 
@@ -91,11 +157,10 @@ required.
    linearly independent: each is nonzero on its own test orbit and zero on
    the others. Since `N` is arbitrary, no finite dimension suffices.
 
-Each circular orbit itself has an elementary formula. This explains the
-scope of the proof: it does **not** rule out a formula with a frequency
-computed from the initial conditions, a nonlinear readout, a different
-clock, or approximation. It also does not settle a linear lift of the
-**distances alone**: those are constant on these circular orbits.
+Each circular orbit itself has an elementary formula with a frequency
+computed from the initial conditions. Its distances are constant. The
+parabolic example above addresses the separate question of choosing a
+model for just one orbit with varying distances.
 
 ## What determines the state?
 

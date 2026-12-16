@@ -45,15 +45,19 @@ theorem centered (hm : ∀ i, 0 < m i) (u : Body → ℝ) :
   rw [show ∑ i, m i = totalMass m by simp [totalMass, Fin.sum_univ_three],
       mul_div_cancel₀ _ (mass_pos hm).ne', sub_self]
 
-theorem mass_center (hm : ∀ i, 0 < m i) (R t : ℝ) (k : Fin 3) :
-    ∑ i, m i * position m R t i k = 0 := by
+-- Both basis triangles are centered; any common rotation and dilation is too.
+theorem centered_pair (hm : ∀ i, 0 < m i) (k : Fin 3) (u v : ℝ) :
+    ∑ i, m i * (a m i k * u + b m i k * v) = 0 := by
   have ha : ∑ i, m i * a m i k = 0 := by
     fin_cases k <;> simp [a, centered hm]
   have hb : ∑ i, m i * b m i k = 0 := by
     fin_cases k <;> simp [b, Finset.sum_neg_distrib, centered hm]
-  simp only [position, mul_left_comm (m _) R, ← Finset.mul_sum]
   simp only [mul_add, ← mul_assoc, Finset.sum_add_distrib, ← Finset.sum_mul,
-    ha, hb, zero_mul, add_zero, mul_zero]
+    ha, hb, zero_mul, add_zero]
+
+theorem mass_center (hm : ∀ i, 0 < m i) (R t : ℝ) (k : Fin 3) :
+    ∑ i, m i * position m R t i k = 0 := by
+  simp only [position, mul_left_comm (m _) R, ← Finset.mul_sum, centered_pair hm, mul_zero]
 
 theorem unit_edges {i j : Body} (hij : i ≠ j) :
     (X j - X i)^2 + (Y j - Y i)^2 = 1 := by
@@ -71,20 +75,27 @@ theorem edge (m : Body → ℝ) (hR : 0 < R) (t : ℝ) {i j : Body} (hij : i ≠
       ring
     _ = _ := by rw [unit_edges hij, Real.cos_sq_add_sin_sq, mul_one, mul_one]
 
-theorem gravity (hm : ∀ i, 0 < m i) (hR : 0 < R) (t : ℝ) (i : Body) (k : Fin 3) :
-    accel m (position m R t) i k = -(freq m R ^ 2) * position m R t i k := by
+theorem gravity_of_edges {p : Triple}
+    (hc : ∀ k, ∑ i, m i * p i k = 0)
+    (he : ∀ i j, i ≠ j → separation (p i) (p j) = R) (i : Body) (k : Fin 3) :
+    accel m p i k = -(totalMass m / R^3) * p i k := by
   calc
-    _ = ∑ j, m j * (position m R t j k - position m R t i k) / R^3 := by
+    _ = ∑ j, m j * (p j k - p i k) / R^3 := by
       apply Finset.sum_congr rfl
       intro j _
       by_cases h : i = j
       · simp [h]
-      · simp [h, edge m hR t h]
+      · simp [h, he i j h]
     _ = _ := by
       simp only [div_eq_mul_inv, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul,
-        mass_center hm, freq_sq hm hR]
+        hc]
       rw [show ∑ j, m j = totalMass m by simp [totalMass, Fin.sum_univ_three]]
       ring
+
+theorem gravity (hm : ∀ i, 0 < m i) (hR : 0 < R) (t : ℝ) (i : Body) (k : Fin 3) :
+    accel m (position m R t) i k = -(freq m R ^ 2) * position m R t i k := by
+  rw [freq_sq hm hR]
+  exact gravity_of_edges (mass_center hm R t) (fun _ _ h => edge m hR t h) i k
 
 theorem solves (hm : ∀ i, 0 < m i) (hR : 0 < R) :
     Solves m Set.univ (position m R) (velocity m R) where

@@ -2,13 +2,13 @@
 
 **No mathematical priority claim.** The ten-scalar reduction and equilateral
 solutions are classical, and both have close Lean precedents. The most
-specific results worth comparing further are the force commutator test and
-the single-coordinate Koopman obstruction for every sampling interval.
-Both follow from familiar mathematics. The contribution we can verify is
+specific results worth comparing further are the force commutator test,
+the single-coordinate Koopman obstruction and the uniform absolute-error
+obstruction on a single parabolic orbit. The contribution we can verify is
 an explicit chain of Lean proofs from the same Newtonian equations.
 
-This comparison covers [the proofs at `75063ae`](https://github.com/stefan-ernst/three-body/tree/75063ae/ThreeBody)
-as of 16 December 2026. Section and equation numbers refer to the linked
+The initial comparison covered [the proofs at `75063ae`](https://github.com/stefan-ernst/three-body/tree/75063ae/ThreeBody).
+It now includes TB-11, TB-12 and TB-18. Section and equation numbers refer to the linked
 preprints. The initial comparison used the external Lean statements. For
 subsequent checks [TB-17](https://live.windshift.dev/workspace/TB/item/17)
 pins [flyryan's source at `dcfa48c`](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec).
@@ -119,27 +119,48 @@ It rules out neither all finite formulas nor orbit-dependent matrices. Each
 test orbit has **constant distances**, so the proof does not decide whether
 distances admit such a model.
 
+## TB-11, TB-12 and TB-18 · One parabolic launch
+
+The orbit is a classical equilateral homographic solution (see Chenciner
+above). [Weber, *Parabolic Trajectories*, equations 235–239](https://orbital-mechanics.space/time-since-periapsis-and-keplers-equation/parabolic-trajectories/)
+gives Barker's equation and the real radical inversion, citing Meire (1985).
+For unit closest approach and gravitational parameter `M`, the specific
+angular momentum is `√(2M)`, so Weber's `2Mₚ` is our `√(M/2)t`.
+[`Parabolic.solves` and `distance_formula`](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/Parabolic.lean)
+check the three accelerations and direct distance formula in physical time.
+
+Constant-coefficient recurrences and closure under pointwise multiplication
+are standard in the theory of C-finite sequences; see [Kauers and Zeilberger,
+*Factorization of C-finite Sequences*](https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/Cfac.pdf).
+Our [finite-shift argument](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/LinearPrediction.lean)
+uses only injectivity of forward difference on a subspace with no nonzero
+constants. For the exact test use sequences tending to zero. For the
+[bounded-error test](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/UniformError.lean)
+use sequences whose Cesàro means from every fixed offset tend to zero.
+Differences of bounded errors belong to the latter space by telescoping.
+
+Unlike the circular family in TB-7, **one launch per positive mass triple**
+works for all steps. Both `r` and `Δ(r²)` diverge while their increments
+vanish. A bounded error in `r²` gives a bounded error in `Δ(r²)`. Thus even
+polynomials of finitely many linear model outputs have unbounded absolute
+error for either target on every infinite forward grid. This does not cover
+bounded orbits, relative tolerances, or predictors redesigned as the horizon
+grows. The radical formula for this very orbit shows why an obstruction for
+polynomial readouts cannot establish a general computational lower bound.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
 what it costs to predict **one output at physical time T**. Determining the
 whole history uniquely does not tell us how to evaluate that output.
 
-1. **One model for all launches ([TB-12](https://live.windshift.dev/workspace/TB/item/12)).**
-   Test a distance and its square separately, in continuous time and at
-   fixed sampling intervals. A squared-distance obstruction would also
-   rule out a fixed linear model that returns the full Gram table.
-2. **One operator per launch ([TB-11](https://live.windshift.dev/workspace/TB/item/11)).**
-   Allow the matrix and linear readout to depend on the initial state.
-   A single orbit with no finite constant-coefficient recurrence for the
-   chosen output would settle the sampled version of both questions on
-   any domain containing it. Varying the frequency across orbits cannot.
-3. **Cost versus horizon ([TB-10](https://live.windshift.dev/workspace/TB/item/10),
-   [TB-16](https://live.windshift.dev/workspace/TB/item/16)).** Hold the launch
-   fixed and increase T. Specify the input encoding, tolerance and collision
-   assumptions. Account for preprocessing, storage, precision, clock
-   inversion and cost per answer. Compare against a certified baseline.
-   Timing a program and proving a bit-complexity bound are separate tasks.
+**Cost versus horizon ([TB-10](https://live.windshift.dev/workspace/TB/item/10),
+[TB-16](https://live.windshift.dev/workspace/TB/item/16)).** Hold the launch
+fixed and increase T. Specify the input encoding, tolerance and collision
+assumptions. Account for preprocessing, storage, precision, clock
+inversion and cost per answer. The parabolic formula gives a solvable
+control for comparison with a certified baseline. Timing a program and
+proving a bit-complexity bound are separate tasks.
 
 Use `flyryan/three-body-lean` as a reference for [distance observations](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/SideRecord.md),
 [continuation and series evaluation](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/Series.md)

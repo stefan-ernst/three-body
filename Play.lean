@@ -3,6 +3,7 @@ module
 import ThreeBody.Collinear
 import ThreeBody.Koopman
 import ThreeBody.Prediction
+import ThreeBody.UniformError
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
@@ -82,3 +83,26 @@ example (V : Koopman.Space) [FiniteDimensional ℝ V] (hx : Koopman.edgeX ∈ V)
   intro h
   exact Koopman.no_finite_position (fun _ => one_pos) (Or.inr hx)
     (Or.inr ⟨1, one_pos, h⟩) inferInstance
+
+-- A single noncircular launch, with a direct solution in physical time.
+#check Parabolic.distance_formula
+#check Parabolic.no_linear_distances
+#check Parabolic.no_recurrence
+#check Parabolic.no_polynomial
+#check Parabolic.unbounded_error
+#print axioms Parabolic.solves
+#print axioms Parabolic.distance_formula
+#print axioms Parabolic.no_linear_distances
+#print axioms Parabolic.no_recurrence
+#print axioms Parabolic.no_polynomial
+#print axioms Parabolic.unbounded_error
+
+-- Even a model fitted just to this launch misses the true distance by
+-- more than C at some integer time, for every proposed absolute bound C.
+open Prediction in
+example (g : Signal) (hg : StepModel g) (C : ℝ) :
+    ∃ k : ℕ, C < |g k - radius (Parabolic.position (fun _ => 1)) k| := by
+  have hm : ∀ i : Body, (0 : ℝ) < (fun _ => (1 : ℝ)) i := fun _ => one_pos
+  have hp : g ∈ polynomialOutputs 1 := Algebra.subset_adjoin (Or.inl hg)
+  simpa [radius, Parabolic.edge _ _ (show (0 : Body) ≠ 1 by decide)] using
+    (Parabolic.unbounded_error hm one_pos hp C).1
