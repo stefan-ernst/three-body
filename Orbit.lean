@@ -68,11 +68,37 @@ def compareAligned : IO Unit := do
         let r := (c.pos - d.pos).normSq.sqrt
         IO.println s!"{i.toFloat * 0.001}   {l}              {r}"
       | _, _ => throw (IO.userError "Expected three bodies")
-    left ← step 0.001 left
-    right ← step 0.001 right
+    if i < 200 then
+      left ← step 0.001 left
+      right ← step 0.001 right
+
+-- Increase the circular speed to make the triangle expand and contract.
+-- r(0) = 1, r'(0) = 0, total mass = 3, squared specific angular momentum = 4.
+-- Compare the 3D integrator with 1/r = (3 + cos(2τ))/4 using a trapezoidal clock.
+def breathing (stepsPerUnit : Nat) : IO Unit := do
+  let dt := 1 / stepsPerUnit.toFloat
+  let mut bs := (initial 0).map fun b => { b with vel := b.vel.scale (2 / Float.sqrt 3) }
+  let mut clock := 0.0
+  let mut lastRate := 1.0
+  let mut maxError := 0.0
+  IO.println s!"dt = {dt}\ntime       clock      3D radius  formula"
+  for i in [0:7*stepsPerUnit+1] do
+    let [a, b, _] := bs | throw (IO.userError "Expected three bodies")
+    let r2 := (a.pos - b.pos).normSq
+    if i > 0 then clock := clock + dt * (lastRate + 1/r2) / 2
+    lastRate := 1/r2
+    let predicted := 4 / (3 + Float.cos (2*clock))
+    maxError := max maxError (r2.sqrt - predicted).abs
+    if i % stepsPerUnit == 0 then
+      IO.println s!"{i.toFloat * dt}   {clock}   {r2.sqrt}   {predicted}"
+    if i < 7*stepsPerUnit then bs ← step dt bs
+  IO.println s!"max absolute difference × 10⁶: {maxError * 1000000}\n"
 
 def main (args : List String) : IO Unit := do
   if args == ["aligned"] then compareAligned
+  else if args == ["breathing"] then
+    breathing 500
+    breathing 1000
   else
     simulate 0
     simulate 0.3

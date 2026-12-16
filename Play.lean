@@ -1,6 +1,7 @@
 module
 
 import ThreeBody.Collinear
+import ThreeBody.Equilateral
 import ThreeBody.Prediction
 import Mathlib.Tactic.NormNum
 
@@ -41,3 +42,27 @@ example : accel (fun _ => 1) positions 0 2 = 1 / 125 := by
     apply (Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)).2
     norm_num
   norm_num [accel, positions, separation, Fin.sum_univ_three, h]
+
+-- Clock experiments: ordering, obstruction, and the equilateral oscillator.
+#check generator_clock_iff
+#check Solves.no_commuting_clock
+#check Solves.inverse_radius
+#print axioms generator_clock_iff
+#print axioms isoModes_diagonalize
+#print axioms Solves.clock_system
+#print axioms Solves.no_commuting_clock
+#print axioms Solves.equilateral_scaled
+#print axioms Solves.inverse_radius
+
+-- Specialize the theorem to the initial data in `lake exe orbit breathing`.
+-- The numerical program estimates τ; here the clock derivative is exact.
+example {T : Set ℝ} {x w : Path 3} {τ : ℝ → ℝ} {t : ℝ}
+    (h : Solves (fun _ => 1) T x w) (ho : IsOpen T) (hc : IsPreconnected T)
+    (he : ∀ r ∈ T, Equilateral (lengths x r)) (h0 : 0 ∈ T) (ht : t ∈ T)
+    (hr : radius x 0 = 1) (hv : rate x w 0 = 0) (ha : arealSq x w 0 = 4)
+    (hτ : ∀ r ∈ T, HasDerivAt τ ((radius x r ^ 2)⁻¹) r) (hstart : τ 0 = 0) :
+    (radius x t)⁻¹ = (3 + Real.cos (2 * τ t)) / 4 := by
+  have eq := h.inverse_radius ho hc he h0 ht (by norm_num : (2 : ℝ) ≠ 0)
+    (by rw [ha]; norm_num) hτ
+  rw [eq, hr, hv, hstart, sub_zero, inv_one, totalMass]
+  ring

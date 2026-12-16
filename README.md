@@ -8,6 +8,7 @@ separate floating-point simulation.
 lake build
 lake env lean Play.lean    # inspect theorem statements, axioms and worked examples
 lake exe orbit aligned     # compare two initially identical lines of bodies
+lake exe orbit breathing   # test a changing clock on an expanding/contracting triangle
 lake exe orbit             # circular triangle with and without a vertical kick
 ```
 
@@ -75,3 +76,58 @@ interval. It assumes the solutions exist and are collision-free. It does not
 give a closed formula in time or a complexity bound. The separate question
 of computational hardness is explored in
 [Doron-Arad and Mossel, arXiv:2612.22767](https://arxiv.org/abs/2612.22767).
+
+## Can we simplify the dynamics by changing the clock?
+
+For each spatial axis, collect the two relative positions into a column `q`.
+The first-order generator has block form `A = [0 I; K 0]`, so `q″ = K q`.
+The following results distinguish two ways of simplifying this system.
+
+**First-order system.** `generator_clock_iff` in `ThreeBody/Generators.lean`
+proves that two generators commute exactly when their three labeled distances
+agree. Indeed, the upper-left blocks of the two products are the two force
+matrices in opposite order, and `K` determines all three distances. This test
+survives any fixed invertible change of basis and nonzero scalar multipliers.
+It obstructs the usual commuting-matrix exponential shortcut, not every
+possible formula.
+
+**Second-order system.** Put `a = r₀₁⁻³`, `b = r₀₂⁻³`, `c = r₁₂⁻³`.
+`force_bracket` factors the commutator of two force matrices into a fixed
+mass matrix times the 2D determinant of their vectors `(a−c, b−c)`.
+For positive masses the force matrices commute iff this determinant vanishes.
+When `r₀₁ = r₀₂` throughout the motion, `isoModes_diagonalize` gives a fixed
+basis: the mass-weighted sum `m₁q₁ + m₂q₂` and the difference `q₂ − q₁`.
+The scalar coefficients still depend on the distances.
+
+`ThreeBody/Clock.lean` checks the substitution
+
+```text
+z = q/ρ,     p = ρ q′ − ρ′ q,       dτ/dt = 1/ρ²
+dz/dτ = p,  dp/dτ = (ρ⁴ K − ρ³ ρ″ I) z.
+```
+
+The scalar shift and nonzero scaling preserve the force commutation test.
+`Solves.no_commuting_clock` gives a concrete obstruction: if two sides agree
+at one instant but differ from the third and have unequal rates, the scaled
+matrices cannot commute throughout any open interval around that instant.
+This covers common dilations with the indicated clock and a fixed basis.
+
+### A solvable case: Lagrange's equilateral family
+
+Assume the triangle **stays** equilateral on an open connected collision-free
+interval. Let `r` be its side length, `M` the total mass and `ω²` the squared
+length of the cross product of edge 01 with its relative velocity.
+`ThreeBody/Equilateral.lean` proves that `ω²` is constant and that setting
+`ρ = r` makes the scaled matrix `−ω² I`. For `ω ≠ 0`, `Solves.inverse_radius`
+gives the exact relation, with `Δτ = τ(t) − τ(s)`:
+
+```text
+1/r(t) = M/ω² + (1/r(s) − M/ω²) cos(ω Δτ) − r′(s)/ω sin(ω Δτ).
+```
+
+This is a formula in the transformed clock. Getting physical time from it
+requires `dt/dτ = r²` and in general an inversion. `Play.lean` checks the
+specialization `1/r = (3 + cos(2τ))/4` for the breathing experiment.
+`lake exe orbit breathing` integrates the original Cartesian equations and
+estimates the clock by trapezoidal quadrature from the simulated distances.
+The reported difference checks consistency, not an independent error bound.
