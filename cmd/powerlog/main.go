@@ -156,14 +156,20 @@ func position(x series, t float64) float64 {
 }
 
 func main() {
-	n := flag.Int("degree", 24, "highest embedding order (1..64)")
+	n := flag.Int("degree", 24, "highest embedding order (1..128)")
+	method := flag.String("method", "direct", "coefficient products: direct or fft")
 	t := flag.Float64("time", 1, "physical time")
 	flag.Parse()
-	if flag.NArg() != 0 || *n < 1 || *n > 64 || !(*t >= 0 && *t <= 1e300) {
-		fmt.Fprintln(os.Stderr, "require degree 1..64, time 0..1e300")
+	if flag.NArg() != 0 || *n < 1 || *n > 128 || !(*t >= 0 && *t <= 1e300) ||
+		(*method != "direct" && *method != "fft") {
+		fmt.Fprintln(os.Stderr, "require degree 1..128, time 0..1e300, method direct or fft")
 		os.Exit(2)
 	}
-	x, y := expand(*n)
+	build := expand
+	if *method == "fft" {
+		build = expandFFT
+	}
+	x, y := build(*n)
 	fmt.Println("float64 estimates (uncertified): degree c d D A base")
 	for k := 1; k <= *n; k++ {
 		d := scatter(x[:k+1], y[:k+1])

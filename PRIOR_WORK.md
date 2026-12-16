@@ -525,7 +525,7 @@ logarithm. Compare a Go implementation with TB-22. Measure cancellation
 and truncation separately. Avoiding quadrature does not establish low
 bit complexity.
 
-**Outcome and comparison.** [The moving-launch disk](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/DeformDisk.lean)
+**Outcome and comparison.** [The original moving-launch disk](https://github.com/stefan-ernst/three-body/blob/4d06a5bf2854fcf91b8247f470df642679d55660/ThreeBody/DeformDisk.lean)
 reaches `|w|<21/20` uniformly in forward time. Opposite velocity
 shifts cancel in the linear part of the squared leg. This verifies
 convergence at the target independently of the homotopy assumption
@@ -541,6 +541,71 @@ neither evaluates the original fixed-velocity derivatives nor establishes
 novelty. [Independent comparisons and costs](https://github.com/stefan-ernst/three-body/blob/main/COST.md#power-log-recurrence-tb-24)
 show cancellation and substantial high-order work; certified finite
 arithmetic and matched cost remain open.
+
+## TB-25 · Sharper bounds and faster products
+
+**Decision (2026-12-16, before implementation).** Keep the TB-24
+physical deformation and exact basis. Test a larger disk by integrating
+separate force majorants rather than bounding every contribution by the
+same inverse square. Test Fourier multiplication of the two row indices,
+retaining the causal recurrence in deformation order.
+
+* [Antoñana, Chartier and Murua, Theorem 1, Corollaries 1–2](https://arxiv.org/pdf/2103.12839)
+  compare majorants for gravitational trajectories and improve complex
+  physical-time disks and a renormalized-time strip. Their series variable
+  is time, not our deformation with simultaneous velocity changes. The
+  pinned [flyryan disk checker](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/checks/series/newton_disks.py)
+  bounds real parts of squared gaps and inverse-cube forces on complex
+  time disks over supplied cells using Arb. We need a uniform estimate
+  from launch to infinity without input cells. Recheck invariance,
+  the Cauchy rate and coefficient identification in Lean.
+* [Lecerf and Schost](https://cs.uwaterloo.ca/~eschost/publications/LeSc:2001:fmsp.pdf)
+  reduce products of total-degree series to evaluation, univariate
+  products and interpolation. [Van der Hoeven, §6, Theorem 4](https://www.texmacs.org/joris/issac04/issac04.pdf)
+  uses truncated Fourier transforms for quasi-linear complete products
+  with suitable roots of unity. [Relaxed multiplication, §§6.3.4–5](https://www.csd.uwo.ca/~mmorenom/Publications/Relax_but_dont_be_too_lazy.pdf)
+  also addresses online dependencies. Our three indices can be written
+  as `(n−j,j−k,k)`. Test the simpler rectangular transform in the last
+  two indices: each new order depends on solved positions at earlier
+  orders. Count the online scalar convolutions and memory, not just a
+  single offline polynomial product.
+* [Gonum CmplxFFT](https://github.com/gonum/gonum/blob/master/dsp/fourier/fourier.go)
+  supports in-place unnormalized transforms. Mathlib 4.36.0
+  `Analysis/Fourier/ZMod.lean` provides exact DFT inversion via character
+  orthogonality. Verify the product and no-wrap condition, then check
+  floating error against direct multiplication and TB-21/22 independently.
+  Neither exact inversion nor arithmetic complexity proves floating
+  stability or a certified speedup.
+
+**Grid implementation decision.** [Schost, introduction and Corollary 2](https://cs.uwaterloo.ca/~eschost/publications/SeriesProduct.pdf)
+discusses Kronecker substitution for partial-degree truncations.
+Pack the rectangle with stride `m` into one univariate FFT of length
+`m²`. We form forces only through order `m−1`, so it suffices to
+prove that the two output exponents sum to at most `m−1`. Use the
+[real FFT](https://github.com/gonum/gonum/blob/v0.16.0/dsp/fourier/fourier.go)
+with its nonredundant half spectrum and divide its inverse by `m²`.
+Check this specialization against the original triangular convolution.
+
+**Outcome and comparison.** Retaining the signed real part of the
+ballistic shift in each perturbation estimate gave a stronger lower
+bound on the squared leg. After estimating the two force terms separately
+we could still integrate one common inverse-square profile. The
+[new disk](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/DeformDisk.lean)
+is `|w|<4/3` for every forward time. This is a sufficient radius in
+the launch parameter, not an estimate of the nearest time singularity.
+The [integer test](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/DeformReadout.lean)
+separates truncation from the error of evaluating a finite sum.
+
+[Packed multiplication](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/PowerLogDFT.lean)
+uses the usual Fourier orthogonality argument, specialized to bounded
+natural indices via `Complex.exp_eq_one_iff` and `geom_sum_mul`. This
+avoids importing the full Fourier analysis dependency chain. The
+online recurrence still costs `O(m⁴)` arithmetic through degree `m`:
+the complete-product complexity in the literature does not directly
+apply to the feedback from the differential solves. [The comparison](https://github.com/stefan-ernst/three-body/blob/main/COST.md#sharper-bounds-and-faster-products-tb-25)
+shows a float64 setup speedup at larger degrees, with higher allocation
+and visible cancellation. Neither the FFT implementation nor the
+absolute accuracy of a distant query is certified by the product identity.
 
 ## Research priorities
 

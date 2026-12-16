@@ -11,6 +11,7 @@ import ThreeBody.FlightCertificate
 import ThreeBody.Koopman
 import ThreeBody.LogClock
 import ThreeBody.Prediction
+import ThreeBody.PowerLogDFT
 import ThreeBody.Scatter
 import ThreeBody.SquareRoots
 import ThreeBody.UniformError
@@ -198,9 +199,15 @@ example (n : ℕ) : Rows 0 n (term xAxis n) := finite_rows _ _ (all_orders n).1
 #print axioms Escape.Coupling.Deform.expansion
 #print axioms Escape.Coupling.Deform.predict
 #print axioms Escape.Coupling.Deform.distance
+#print axioms Escape.Coupling.Deform.query
+set_option exponentiation.threshold 464 in
+example : 320 * 2^(120+64) * 3^464 ≤ (4:ℕ)^464 ∧
+    320 * 2^(120+64) * 3^463 > (4:ℕ)^463 := by decide
 #print axioms Escape.Coupling.Deform.scattering_sums
 #print axioms Escape.Coupling.Deform.scattering_tail
 #print axioms Escape.Coupling.Deform.algebraic_scattering
+#print axioms Escape.Coupling.Deform.Grid.no_wrap
+#print axioms Escape.Coupling.Deform.Grid.product
 
 -- A deliberately crude first cell, reduced in the kernel. Straight lines
 -- and a zero inverse-length approximation have unit residual; one less

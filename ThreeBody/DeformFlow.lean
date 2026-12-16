@@ -122,14 +122,14 @@ theorem at_infinity : flow.speed target = speed 1 ∧ flow.pull target = pull 1 
 
 theorem tail_at_target {f : ℂ → V} {M : ℝ} (h : DifferentiableOn ℂ f D)
     (b : ∀ z ∈ D, ‖f z‖ ≤ M) (N : ℕ) :
-    ‖f target-trunc f target N‖ ≤ 21*M*(20/21)^N := by
+    ‖f target-trunc f target N‖ ≤ 4*M*(3/4)^N := by
   have a := series h inside
   have e := a.summable.sum_add_tsum_nat_add N
   rw [a.tsum_eq] at e
   rw [trunc,sub_eq_iff_eq_add'.mpr e.symm]
   have s := (summable_nat_add_iff N).mpr a.summable
-  have geo := (hasSum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 20/21)
-    (by norm_num)).mul_left (M*(20/21)^N)
+  have geo := (hasSum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 3/4)
+    (by norm_num)).mul_left (M*(3/4)^N)
   refine (s.hasSum.norm_le_of_bounded geo (fun i => ?_)).trans_eq (by ring)
   rw [norm_smul,norm_pow,target,norm_div,Complex.norm_ofNat,Complex.norm_ofNat]
   apply (mul_le_mul_of_nonneg_left (coeff_bound h b _) (by positivity)).trans_eq
@@ -141,7 +141,7 @@ theorem tail_at_target {f : ℂ → V} {M : ℝ} (h : DifferentiableOn ℂ f D)
 theorem predict (f : Flight 1) (ht : 0 ≤ t) (N : ℕ) :
     HasSum (fun n => target^n • coeff (path t) n) ((f.x t:ℂ),(f.y t:ℂ)) ∧
     ‖((f.x t:ℂ),(f.y t:ℂ))-trunc (path t) target N‖ ≤
-      21*(1+10*t)*(20/21)^N := by
+      4*(1+10*t)*(3/4)^N := by
   have e : path t target = ((f.x t:ℂ),(f.y t:ℂ)) := by
     rw [at_path ht]
     simpa [arc] using real_position f one_pos le_rfl ht

@@ -239,14 +239,20 @@ give the outgoing velocity, log correction and offset.
 
 ```sh
 go run ./cmd/powerlog -degree 48 -time 1
+go run ./cmd/powerlog -method fft -degree 48 -time 1
 ```
 
 The Go estimates of all four scattering quantities and the base at
-`t=1` agree with independent certificates within `3·10⁻¹⁵`. This is
-a numerical check. The [proved error bound](COST.md#power-log-recurrence-tb-24)
-is much more conservative, and the Go arithmetic is uncertified.
-The recurrence avoids the intermediate trajectory, but high orders
-are expensive.
+`t=1` agree with independent certificates within `3·10⁻¹⁵` for both
+methods. Lean proves a base error of at most `8(1+10t)(3/4)^N` after
+`N` **exact** terms. For `t=2^120−1` and width `2⁻⁶⁴`, the sufficient
+truncation count fell from 2,767 to 464 terms.
+
+[Packed Fourier products](ThreeBody/PowerLogDFT.lean) reduce setup from
+`O(m⁶)` to `O(m⁴)` arithmetic through degree `m`. At degree 64, the
+[Go benchmark](COST.md#sharper-bounds-and-faster-products-tb-25) measured
+5.6× faster setup with about four times the allocation. The Go code
+uses uncertified float64 arithmetic; cancellation matters at high orders.
 
 ### Predict from three earlier distances
 

@@ -7,22 +7,22 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-! Move the two initial speeds and gravity together. In the existing
-radius-two parameter use w=21z/40, so the endpoint is strictly interior. -/
+radius-two parameter use w=2z/3, so the endpoint is strictly interior. -/
 @[expose] public section
 noncomputable section
 namespace ThreeBody.Escape.Coupling.Deform
 open Metric Set
 
-def w (z : ℂ) := 21/40*z
+def w (z : ℂ) := 2/3*z
 def launch (z : ℂ) : V := (5-2*w z,5+2*w z)
-def target : ℂ := 40/21
+def target : ℂ := 3/2
 theorem full : w target = 1 := by norm_num [w,target]
 theorem inside : target ∈ D := by
   rw [mem_ball,dist_zero_right,target,norm_div]
   norm_num
 
 variable {z : ℂ} {u : ℝ → V} {t : ℝ}
-theorem strength (hz : z ∈ D) : ‖w z‖ ≤ 21/20 := by
+theorem strength (hz : z ∈ D) : ‖w z‖ ≤ 4/3 := by
   rw [w,norm_mul,norm_div,Complex.norm_ofNat,Complex.norm_ofNat]
   linarith [normD hz]
 
@@ -31,8 +31,22 @@ theorem subdisk (hz : z ∈ D) : w z ∈ D := by
   linarith [strength hz]
 
 def Close (z : ℂ) (p : V) (r : ℝ) :=
-  ‖p.1-(↑(1+4*r:ℝ)-2*w z*r)‖ ≤ 1/2*r ∧
-  ‖p.2-(↑(1+4*r:ℝ)+2*w z*r)‖ ≤ 21/20*r
+  ‖p.1-(↑(1+4*r:ℝ)-2*w z*r)‖ ≤ 9/20*r ∧
+  ‖p.2-(↑(1+4*r:ℝ)+2*w z*r)‖ ≤ 3/4*r
+
+-- Retain the signed linear term. Bounding both centers by a + ‖d‖
+-- simultaneously would overcharge the perturbations of the squared leg.
+private theorem center {r : ℝ} (hr : r ∈ Icc (0:ℝ) 1) {d : ℂ}
+    (hd : ‖d‖ ≤ 8/3*r) :
+    ‖↑(1+4*r:ℝ)+d‖ ≤ 1+4*r+d.re+3/4*r := by
+  have h := hr.1
+  have e := (abs_le.mp ((Complex.abs_re_le_norm d).trans hd)).1
+  apply le_of_sq_le_sq _ (by linarith)
+  rw [Complex.sq_norm,Complex.normSq_apply,Complex.add_re,Complex.add_im,
+    Complex.ofReal_re,Complex.ofReal_im]
+  have m := pow_le_pow_left₀ (norm_nonneg _) hd 2
+  rw [Complex.sq_norm,Complex.normSq_apply] at m
+  nlinarith [sq_nonneg (d.re+3/4*r),mul_nonneg h (sub_nonneg.mpr hr.2)]
 
 private theorem perturb {a x : ℂ} {b m : ℝ} (h : ‖x-a‖ ≤ b) (ha : ‖a‖ ≤ m) :
     ‖x‖ ≤ m+b ∧ (a^2).re-b*(2*m+b) ≤ (x^2).re := by
@@ -48,66 +62,83 @@ private theorem perturb {a x : ℂ} {b m : ℝ} (h : ‖x-a‖ ≤ b) (ha : ‖a
 
 theorem bounds {p : V} {r : ℝ} (hz : z ∈ D) (hr : r ∈ Icc (0:ℝ) 1)
     (h : Close z p r) :
-    Safe p ∧ ‖w z • (F p).1‖ ≤ 3*(1/2)/(1+2*r)^2 ∧
-      ‖w z • (F p).2‖ ≤ 3*(21/20)/(1+2*r)^2 := by
+    Safe p ∧ ‖w z • (F p).1‖ ≤ 2*(9/20)/(1+r)^2 ∧
+      ‖w z • (F p).2‖ ≤ 2*(3/4)/(1+r)^2 := by
   have h0 := hr.1
   have h1 := hr.2
   let a := (↑(1+4*r:ℝ) : ℂ)
   let d := 2*w z*r
   have na : ‖a‖ = 1+4*r := Complex.norm_of_nonneg (by positivity)
-  have nd : ‖d‖ ≤ 21/10*r := by
+  have nd : ‖d‖ ≤ 8/3*r := by
     rw [norm_mul,norm_mul,Complex.norm_ofNat,Complex.norm_of_nonneg h0]
     nlinarith [strength hz]
-  have ax : ‖a-d‖ ≤ 1+61/10*r := by linarith [norm_sub_le a d]
-  have ay : ‖a+d‖ ≤ 1+61/10*r := by linarith [norm_add_le a d]
-  obtain ⟨xu,xs⟩ := perturb h.1 ax
-  obtain ⟨yu,ys⟩ := perturb h.2 ay
-  have xl : 1+7/5*r ≤ ‖p.1‖ := by
+  have xu : ‖p.1‖ ≤ 1+89/12*r := by
+    have m := (perturb h.1 (norm_sub_le a d)).1
+    linarith
+  have yu : ‖p.2‖ ≤ 1+89/12*r := by
+    have m := (perturb h.2 (norm_add_le a d)).1
+    linarith
+  have xl : 1+53/60*r ≤ ‖p.1‖ := by
     have e := norm_sub_norm_le (a-d) p.1
     rw [norm_sub_rev (a-d) p.1] at e
     change ‖p.1-(a-d)‖ ≤ _ ∧ _ at h
     linarith [h.1,norm_sub_norm_le a d]
-  let b := 1+2*r
-  have pb : 0 < b := by unfold b; positivity
-  have re : (7/5*b)^2 ≤ (legSq p).re := by
+  let q := 2+27/2*r+5*r^2
+  have re : q ≤ (legSq p).re := by
+    have ax : ‖a-d‖ ≤ 1+4*r-d.re+3/4*r := by
+      simpa [sub_eq_add_neg,a] using center hr (d:=-d) (by rwa [norm_neg])
+    have xs := (perturb h.1 ax).2
+    have ys := (perturb h.2 (center hr nd)).2
     have e : ((a-d)^2).re+((a+d)^2).re = 2*(1+4*r)^2+2*(d^2).re := by
       rw [← Complex.add_re,show (a-d)^2+(a+d)^2=2*a^2+2*d^2 by ring]
       simp [a,sq,Complex.mul_re]
-    have m : |(d^2).re| ≤ (21/10*r)^2 := (Complex.abs_re_le_norm (d^2)).trans
-      (by rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) nd 2)
+    have m : (d^2).re ≥ 2*d.re^2-(8/3*r)^2 := by
+      have s := pow_le_pow_left₀ (norm_nonneg _) nd 2
+      rw [Complex.sq_norm,Complex.normSq_apply] at s
+      rw [sq d,Complex.mul_re]
+      nlinarith
     rw [legSq,Complex.add_re]
-    unfold b
+    unfold q
     change ((a-d)^2).re-_ ≤ _ at xs
     change ((a+d)^2).re-_ ≤ _ at ys
-    nlinarith [abs_le.mp m,mul_nonneg h0 (sub_nonneg.mpr h1)]
+    linarith [sq_nonneg (2*d.re-3/20*r),sq_nonneg r]
   have safe : Safe p := by
-    refine ⟨by linarith,by unfold b at re; nlinarith,?_⟩
+    refine ⟨by linarith,by unfold q at re; nlinarith,?_⟩
     rw [Prod.norm_def]
     exact max_le (by linarith) (by linarith)
-  have low : 7/5*b ≤ ‖L p‖ := by
-    apply le_of_sq_le_sq _ (norm_nonneg _)
+  have low : q ≤ ‖L p‖^2 := by
     rw [← norm_pow,sqL]
     exact re.trans (Complex.re_le_norm _)
-  have x : 4/5*b ≤ ‖p.1‖ := by unfold b; linarith
-  have x' : ‖p.1‖ ≤ 13/5*b := by unfold b; linarith
-  have y' : ‖p.2‖ ≤ 68/25*b := by unfold b; linarith
-  have px : 0 < ‖p.1‖ := by linarith
-  have pl : 0 < ‖L p‖ := by linarith
+  have root : 141/100+31/10*r ≤ ‖L p‖ := by
+    apply le_of_sq_le_sq _ (norm_nonneg _)
+    apply le_trans _ low
+    unfold q
+    nlinarith [mul_nonneg h0 (sub_nonneg.mpr h1)]
+  have leg {v : ℝ} (hv : v ≤ 1+89/12*r) :
+      v/‖L p‖^3 ≤ 3/8/(1+r)^2 := by
+    have pl : 0 < ‖L p‖ := by linarith
+    rw [div_le_div_iff₀ (by positivity) (by positivity),pow_succ ‖L p‖ 2]
+    have pq : 0 ≤ q := by unfold q; positivity
+    apply (mul_le_mul_of_nonneg_right hv (sq_nonneg _)).trans
+    apply le_trans _ (mul_le_mul_of_nonneg_left
+      (mul_le_mul low root (by positivity) (sq_nonneg _)) (by norm_num))
+    unfold q
+    linarith [mul_nonneg (sq_nonneg r) (sub_nonneg.mpr h1),sq_nonneg r]
+  have base : 1/(4*‖p.1‖^2) ≤ 3/10/(1+r)^2 := by
+    have px : 0 < ‖p.1‖ := by linarith
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [pow_le_pow_left₀ (by positivity : 0 ≤ 93/100*(1+r))
+      (by linarith : 93/100*(1+r) ≤ ‖p.1‖) 2]
   refine ⟨safe,?_,?_⟩
   · rw [norm_smul]
     apply (mul_le_mul (strength hz) (norm_sub_le _ _) (norm_nonneg _) (by norm_num)).trans
     simp only [norm_div,norm_neg,norm_one,norm_mul,norm_pow,Complex.norm_ofNat]
-    apply le_trans (b:=21/20*(1/(4*(4/5*b)^2)+(13/5*b)/(7/5*b)^3))
-    · gcongr
-    change _ ≤ 3*(1/2)/b^2
-    field_simp
-    linarith
+    exact (mul_le_mul_of_nonneg_left (add_le_add base (leg xu))
+      (by norm_num : (0:ℝ) ≤ 4/3)).trans_eq (by ring)
   · simp only [F,norm_smul,norm_div,norm_neg,norm_mul,norm_pow,Complex.norm_ofNat]
-    apply le_trans (b:=21/20*(3*(68/25*b)/(7/5*b)^3))
-    · gcongr; exact strength hz
-    change _ ≤ 3*(21/20)/b^2
-    field_simp
-    linarith
+    rw [mul_div_assoc]
+    exact (mul_le_mul (strength hz) (mul_le_mul_of_nonneg_left (leg yu) (by norm_num))
+      (by positivity) (by norm_num)).trans_eq (by ring)
 
 structure Fits (z : ℂ) (u : ℝ → V) : Prop where
   cont : ContinuousOn u ray
@@ -132,9 +163,9 @@ private theorem axis {f : ℝ → ℂ} {a : ℂ} {b : ℝ} (hc : ContinuousOn f 
   exact (mul_le_mul_of_nonneg_left i (by positivity : 0 ≤ (1+t)⁻¹)).trans_eq (by ring)
 
 theorem Fits.position (h : Fits z u) (ht : 0 ≤ t) : Close z (pos u t) (t/(1+t)) := by
-  have a := axis (a:=5-2*w z) (b:=1/2) h.cont.fst (fun s hs => by
+  have a := axis (a:=5-2*w z) (b:=9/20) h.cont.fst (fun s hs => by
     have e := (h.near s hs).1; norm_num at e; exact e) ht
-  have b := axis (a:=5+2*w z) (b:=21/20) h.cont.snd (fun s hs => by
+  have b := axis (a:=5+2*w z) (b:=3/4) h.cont.snd (fun s hs => by
     have e := (h.near s hs).2; norm_num at e; exact e) ht
   have i := onArc h.cont le_rfl ht
   have x : prim (fun s => (u s).1) t = (prim u t).1 :=
@@ -154,11 +185,11 @@ theorem Fits.reg (h : Fits z u) (hz : z ∈ D) : Regular u :=
     fun _ ht => (bounds hz ⟨zero_le_one,le_rfl⟩ (h.near _ ht)).1.size⟩
 
 theorem Fits.force (h : Fits z u) (hz : z ∈ D) (ht : 0 ≤ t) :
-    ‖(acc (w z) u t).1‖ ≤ 3*(1/2)/(1+3*t)^2 ∧
-    ‖(acc (w z) u t).2‖ ≤ 3*(21/20)/(1+3*t)^2 := by
+    ‖(acc (w z) u t).1‖ ≤ 2*(9/20)/(1+2*t)^2 ∧
+    ‖(acc (w z) u t).2‖ ≤ 2*(3/4)/(1+2*t)^2 := by
   obtain ⟨_,x,y⟩ := bounds hz (frac ht) (h.position ht)
-  have aux (v : ℂ) (k : ℝ) (hv : ‖v‖ ≤ k/(1+2*(t/(1+t)))^2) :
-      ‖((1+t)^2)⁻¹ • v‖ ≤ k/(1+3*t)^2 := by
+  have aux (v : ℂ) (k : ℝ) (hv : ‖v‖ ≤ k/(1+t/(1+t))^2) :
+      ‖((1+t)^2)⁻¹ • v‖ ≤ k/(1+2*t)^2 := by
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by positivity)]
     apply (mul_le_mul_of_nonneg_left hv (by positivity : 0 ≤ ((1+t)^2)⁻¹)).trans_eq
     field_simp
@@ -181,7 +212,7 @@ theorem Fits.next (h : Fits z u) (hz : z ∈ D) :
   have b : prim (fun s => (acc (w z) u s).2) t = (prim (acc (w z) u) t).2 :=
     (ContinuousLinearMap.snd ℝ ℂ ℂ).intervalIntegral_comp_comm i
   norm_num [Close,launch,← a,← b]
-  exact ⟨impulse_le (k:=3) (by norm_num) (by norm_num) (fun _ hs => (h.force hz hs).1) ht,
-    impulse_le (k:=3) (by norm_num) (by norm_num) (fun _ hs => (h.force hz hs).2) ht⟩
+  exact ⟨impulse_le (k:=2) (by norm_num) (by norm_num) (fun _ hs => (h.force hz hs).1) ht,
+    impulse_le (k:=2) (by norm_num) (by norm_num) (fun _ hs => (h.force hz hs).2) ht⟩
 
 end ThreeBody.Escape.Coupling.Deform

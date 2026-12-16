@@ -47,7 +47,7 @@ theorem y_force : Component yAxis vertical := by
 
 theorem velocity_rule (a : Known n f) (e : Component p f) {t : ℝ} (ht : 0 ≤ t) :
     vjet p (n+1) t = p (iteratedDeriv (n+1) launch 0) +
-      (21/40*(n+1:ℂ)) * prim (fun s => jet f n s / U s^2) t := by
+      (2/3*(n+1:ℂ)) * prim (fun s => jet f n s / U s^2) t := by
   have eq : (fun z => flow.v z t) =ᶠ[𝓝 (0:ℂ)]
       (fun z => launch z + prim (acceleration z) t) :=
     (eventually_mem_set.mpr zero_mem).mono fun _ hz => flow.eqn hz ht
@@ -66,7 +66,7 @@ theorem velocity_rule (a : Known n f) (e : Component p f) {t : ℝ} (ht : 0 ≤ 
   simp only [e s hs.1,iteratedDeriv_div_const]
   have d : AnalyticAt ℂ (fun z => z * f s z) 0 :=
     (analyticAt_id (𝕜:=ℂ) (z:=(0:ℂ))).fun_mul (a.analytic s hs.1)
-  rw [show (fun z => w z * f s z) = fun z => 21/40*(z*f s z) by
+  rw [show (fun z => w z * f s z) = fun z => 2/3*(z*f s z) by
     funext z; unfold w; ring,iteratedDeriv_const_mul _ d.contDiffAt,a.shift s hs.1]
   ring
 
@@ -86,15 +86,15 @@ theorem position_rule (p : Axis) (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
 private theorem initial (p : Axis) (hp : p = xAxis ∨ p = yAxis) (n : ℕ) :
     p (iteratedDeriv (n+1) launch 0) ∈ K := by
   obtain ⟨c,hc,e⟩ : ∃ c ∈ K, (fun z => p (launch z)) = fun z => 5 + c*z := by
-    have m : (21/20:ℂ) ∈ K := K.div_mem (by simp) (by simp)
+    have m : (4/3:ℂ) ∈ K := K.div_mem (by simp) (by simp)
     rcases hp with rfl|rfl
     · refine ⟨_,K.neg_mem m,?_⟩
       funext z
-      change 5 - 2*(21/40*z) = _
+      change 5 - 2*(2/3*z) = _
       ring
     · refine ⟨_,m,?_⟩
       funext z
-      change 5 + 2*(21/40*z) = _
+      change 5 + 2*(2/3*z) = _
       ring
   have d : deriv (fun z : ℂ => 5 + c*z) = fun _ => c := by
     funext z
@@ -105,7 +105,7 @@ private theorem initial (p : Axis) (hp : p = xAxis ∨ p = yAxis) (n : ℕ) :
 private theorem advance (a : Known n f) (e : Component p f) (b : Known n (coord p))
     (hp : p = xAxis ∨ p = yAxis) :
     Known (n+1) (coord p) := by
-  have m : 21/40*(n+1:ℂ) ∈ K :=
+  have m : 2/3*(n+1:ℂ) ∈ K :=
     K.mul_mem (K.div_mem (by simp) (by simp)) (K.add_mem (by simp) K.one_mem)
   have v : Rows 1 (n+1) (vjet p (n+1)) :=
     ((Rows.const _ (initial p hp n)).add ((a.rows n le_rfl).kick.scale _ m)).congr
@@ -133,7 +133,7 @@ def term (p : Axis) (n : ℕ) (t : ℝ) := p (target^n • coeff (path t) n) / U
 
 theorem finite_rows (p : Axis) (n : ℕ) (h : Known n (coord p)) :
     Rows 0 n (term p n) := by
-  have ht : target ∈ K := K.div_mem (ofNat_mem K 40) (ofNat_mem K 21)
+  have ht : target ∈ K := K.div_mem (ofNat_mem K 3) (ofNat_mem K 2)
   apply ((h.rows n le_rfl).scale _ (K.mul_mem (K.pow_mem ht n)
     (K.inv_mem (natCast_mem K n.factorial)))).congr
   intro t ht

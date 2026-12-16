@@ -629,7 +629,8 @@ See the [prior-work comparison](PRIOR_WORK.md#tb-24--algebra-instead-of-mesh-int
 ### Why the new series converges
 
 The TB-23 disk cannot simply be reused after changing velocities.
-[DeformDisk](ThreeBody/DeformDisk.lean) uses `w=21z/40`, `|z|<2`,
+[TB-24's original disk](https://github.com/stefan-ernst/three-body/blob/4d06a5bf2854fcf91b8247f470df642679d55660/ThreeBody/DeformDisk.lean)
+used `w=21z/40`, `|z|<2`,
 so the unit endpoint is `z=40/21`. The velocity components stay
 within `1/2,21/20` of their respective complex launch values. Indeed,
 write `r=t/(1+t)`, `a=1+4r`, `d=2wr`. For positions divided by `1+t`,
@@ -647,8 +648,9 @@ and scattering limit theorems. At the endpoint the integral equation
 coincides with TB-23, so uniqueness identifies both the solution and
 the data at infinity. For the first **N** exact terms (orders `0..N−1`),
 the common Cauchy tail factor is `21(20/21)^N` times the disk bound.
-[Theorems `distance` and `scattering_tail`](ThreeBody/DeformReadout.lean)
-give these absolute bounds, with the maximum norm for pairs:
+[The original `distance` and `scattering_tail`](https://github.com/stefan-ernst/three-body/blob/4d06a5bf2854fcf91b8247f470df642679d55660/ThreeBody/DeformReadout.lean)
+gave these absolute bounds, with the maximum norm for pairs.
+[TB-25](#sharper-bounds-and-faster-products-tb-25) improves all four.
 
 | Output | Bound divided by `(20/21)^N` |
 |---|---:|
@@ -761,6 +763,109 @@ gave median elapsed times `0.29 s` (0.15–0.55) for degree 48 and
 These measurements do not establish a certified speedup. Exact field
 operations still cost bits, and a verified evaluator would need to
 enclose the logarithm and control cancellation and absolute error.
+
+## Sharper bounds and faster products (TB-25)
+
+The same unit launch and the same power-log coefficients admit a
+larger **proved** deformation disk. We also changed how the Go code
+multiplies coefficients. These improvements address different costs.
+See the [comparison with earlier work](PRIOR_WORK.md#tb-25--sharper-bounds-and-faster-products).
+
+### Truncation
+
+[DeformDisk](ThreeBody/DeformDisk.lean) now takes `w=2z/3`, `|z|<2`
+and `target=3/2`. The velocity errors about the free launch are at
+most `9/20,3/4`. As above put `r=t/(1+t)`, `a=1+4r`, `d=2wr`.
+Charging both center norms `a+|d|` lost too much in the first search.
+Instead `|a±d|≤a±Re d+3r/4` by squaring, since `|d|≤8r/3` and
+`0≤r≤1`. Combining these signed bounds with
+`Re(d²)=2(Re d)²−|d|²` and completing a square gives
+
+```text
+Re(X²+Y²) ≥ 2 + (27/2)r + 5r² = q,    |X| ≥ 1 + (53/60)r.
+```
+
+For the inverse cube use `|L|³ ≥ q(1.41+3.1r)`, keeping the quadratic
+factor. The base contribution `1/(4|X|²)` is at most `0.3/(1+r)²`;
+each leg ratio `|X|/|L|³, |Y|/|L|³` is at most `(3/8)/(1+r)²`.
+Including the coupling, the physical acceleration bounds are
+`(9/10,3/2)/(1+2t)²`. Integrating recovers the asserted velocity
+radii. This works uniformly through infinity without subdividing time.
+
+[DeformFlow](ThreeBody/DeformFlow.lean) identifies the same endpoint
+and gives the new Cauchy factor `4(3/4)^N`. After `N` terms (degree
+`N−1`), [distance and scattering_tail](ThreeBody/DeformReadout.lean)
+bound absolute errors by `(3/4)^N` times `8(1+10t)` for the base,
+`40` for velocity, `4` for pull and `384004` for offset. At degree 48
+the speed allowance drops from over 19 to about `3.02·10⁻⁵`.
+
+For `1+t≤2^k`, `Deform.query` checks `320·2^(k+p)·3^N ≤ 4^N`.
+If the finite sum for the base is evaluated within `2^(−p−2)`, the
+interval of radius `2^(−p−1)` about that evaluation encloses every
+solution's base on the specified launch at the requested time.
+Sufficient counts for `p=64`:
+
+| k | TB-24 | TB-25 | TB-23 (integral coefficients) |
+|---:|---:|---:|---:|
+| 1 | 1,076 | 177 | 73 |
+| 120 | 2,767 | 464 | 192 |
+| 500 | 8,165 | 1,379 | 572 |
+
+[Play.lean](Play.lean) checks both 464 and the failure of 463 for
+the middle TB-25 test. Failure only means this sufficient rule does
+not apply. The CLI stops at degree 128 and does not meet the finite
+arithmetic hypothesis for these examples.
+
+### Packed Fourier products
+
+For requested degree `m`, round the stride `M` up to the next integer
+with no prime factors other than 2, 3 and 5. Encode slot `(j,k)` at
+`M(j−k)+k`. Products for force order `n` combine orders `a+b=n<m`.
+Both nonnegative output digits sum to at most `n`, so neither carries,
+and the index is below `M²`. This is why a single length-`M²` cyclic
+transform suffices. [Grid.no_wrap and Grid.product](ThreeBody/PowerLogDFT.lean)
+prove the slot correspondence and equality to direct convolution for
+arbitrary finite input tables using exact complex arithmetic.
+
+[Go](cmd/powerlog/fft.go) transforms both positions at each order,
+stores the real-input half spectra, computes the squares, inverse
+powers and forces there, and inverse-transforms both forces before
+the triangular solves. Gonum's inverse requires division by `M²`.
+The `O(m)` transforms cost `O(m³ log m)` arithmetic and `O(m²)`
+order pairs each cost `O(m²)` pointwise arithmetic. Total setup is
+`O(m⁴)` with `O(m³)` storage; the order dependence remains sequential.
+These counts assume fixed-cost arithmetic. Lean proves the product
+identity, not the operation counts, the FFT library or its rounding.
+
+```sh
+go run ./cmd/powerlog -method fft -degree 64 -time 1
+go test -count=1 -v ./cmd/powerlog
+go test -run '^$' -bench '^BenchmarkExpand$' -benchmem -benchtime=300ms -count=5 -cpu=1 ./cmd/powerlog
+```
+
+Go 1.24.1, darwin/arm64, Apple M4 Pro. Five samples per method,
+median and range in ms. Each operation constructs fresh tables including
+FFT setup. Timing excludes CLI startup, queries and printing. Allocation
+is total bytes per operation, not peak RSS.
+
+| Degree | Direct ms | FFT ms | Direct / FFT | Direct bytes | FFT bytes |
+|---:|---:|---:|---:|---:|---:|
+| 12 | 0.079 (0.077–0.083) | 0.147 (0.146–0.149) | 0.54 | 53,616 | 123,920 |
+| 24 | 1.76 (1.67–1.84) | 1.53 (1.46–1.64) | 1.15 | 305,136 | 859,408 |
+| 32 | 7.64 (7.40–7.99) | 4.13 (3.60–4.35) | 1.85 | 664,176 | 2,147,600 |
+| 48 | 59.16 (56.47–59.88) | 18.25 (16.99–19.15) | 3.24 | 1,998,960 | 6,429,968 |
+| 64 | 329.24 (320.34–339.41) | 58.42 (57.56–59.21) | 5.64 | 4,464,240 | 17,760,528 |
+
+The direct method remains the default. At degree 48 both methods
+printed identical final values for `c,d,D,A,B(1)`, within `3·10⁻¹⁵`
+of the independent TB-21/22 interval endpoints. At degree 64 the
+relative difference of the two order-64 coefficient tables (combined
+L1 norm divided by the direct norm) was `3.48·10⁻¹³`. Cancellation
+can amplify discrepancies: with degree 48, the normalized horizontal
+order-48 contribution at `t=1` was `1.63·10⁻²²` direct versus
+`7.05·10⁻²²` by FFT. The comparison does not determine which is more
+accurate. This is a speedup in float64 setup at equal degree, not a
+comparison of certified physical-time queries at equal width.
 
 ## Replay protocol (TB-16)
 

@@ -209,9 +209,9 @@ theorem algebraic_scattering (n : ℕ) (p : Axis) (hp : p = xAxis ∨ p = yAxis)
   exact ⟨a,h.field.1,b,h.field.2.1,l,h.field.2.2,h,extract p n h⟩
 
 theorem scattering_tail (N : ℕ) :
-    ‖speed 1-trunc flow.speed target N‖ ≤ 210*(20/21)^N ∧
-    ‖pull 1-trunc flow.pull target N‖ ≤ 21*(20/21)^N ∧
-    ‖offset 1-trunc flow.offset target N‖ ≤ 2016021*(20/21)^N := by
+    ‖speed 1-trunc flow.speed target N‖ ≤ 40*(3/4)^N ∧
+    ‖pull 1-trunc flow.pull target N‖ ≤ 4*(3/4)^N ∧
+    ‖offset 1-trunc flow.offset target N‖ ≤ 384004*(3/4)^N := by
   have b (z : ℂ) (hz : z ∈ D) : ‖flow.pull z‖ ≤ 1 := by
     have l := flow.speed_limit.1.tendsto_at hz
     have a : Close z (flow.speed z) 1 :=
@@ -233,7 +233,7 @@ theorem distance {t : ℝ} (ht : 0 ≤ t) (N : ℕ) {x v : Path 3}
     (hx : Launch 1 (Set.Icc 0 t) x v) :
     |separation (x t 0) (x t 1) -
       2*(U t * ∑ n ∈ Finset.range N, term xAxis n t).re| ≤
-      42*(1+10*t)*(20/21)^N := by
+      8*(1+10*t)*(3/4)^N := by
   obtain ⟨f⟩ := exists_flight one_pos le_rfl
   have hf : Launch 1 (Set.Ici 0) f.position f.velocity :=
     ⟨f.solves one_pos,by simp [Flight.position,f.x0,f.y0],by simp [Flight.velocity,f.u0,f.v0]⟩
@@ -246,5 +246,32 @@ theorem distance {t : ℝ} (ht : 0 ≤ t) (N : ℕ) {x v : Path 3}
   change |f.base t - _| ≤ _
   rw [f.base_eq ht,← mul_sub,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2)]
   exact (mul_le_mul_of_nonneg_left b (by norm_num : (0:ℝ) ≤ 2)).trans_eq (by ring)
+
+/-- An integer truncation check, leaving half of the radius for the
+finite power-log evaluation. -/
+theorem query {t : ℝ} (ht : 0 ≤ t) (k p N : ℕ) (hk : 1+t ≤ 2^k)
+    (budget : 320 * 2^(k+p) * 3^N ≤ 4^N) (a : ℝ)
+    (eval : |2*(U t * ∑ n ∈ Finset.range N, term xAxis n t).re - a| ≤ (2^(p+2):ℝ)⁻¹) :
+    let r := (2^(p+1):ℝ)⁻¹
+    (a+r)-(a-r) ≤ (2^p:ℝ)⁻¹ ∧
+    ∀ x v, Launch 1 (Set.Icc 0 t) x v → separation (x t 0) (x t 1) ∈ Set.Icc (a-r) (a+r) := by
+  have cut : 8*(1+10*t)*(3/4)^N ≤ (2^(p+2):ℝ)⁻¹ := by
+    have b : (320:ℝ) * 2^(k+p) * 3^N ≤ 4^N := by exact_mod_cast budget
+    apply le_trans (b:=8*(10*2^k)*(3/4)^N)
+    · gcongr
+      linarith
+    rw [pow_add] at b
+    rw [div_pow,pow_add]
+    field_simp
+    linarith
+  have half : (2^(p+1):ℝ)⁻¹ = 2*(2^(p+2):ℝ)⁻¹ := by
+    rw [pow_succ _ (p+1)]
+    field_simp
+  refine ⟨?_,fun x v hx => ?_⟩
+  · rw [pow_succ]
+    field_simp
+    linarith
+  · have err := abs_le.mp ((distance ht N hx).trans cut)
+    exact ⟨by linarith [abs_le.mp eval],by linarith [abs_le.mp eval]⟩
 
 end ThreeBody.Escape.Coupling.Deform
