@@ -154,13 +154,11 @@ polynomial readouts cannot establish a general computational lower bound.
 what it costs to predict **one output at physical time T**. Determining the
 whole history uniquely does not tell us how to evaluate that output.
 
-**Cost versus horizon ([TB-10](https://live.windshift.dev/workspace/TB/item/10),
-[TB-16](https://live.windshift.dev/workspace/TB/item/16)).** Hold the launch
-fixed and increase T. Specify the input encoding, tolerance and collision
-assumptions. Account for preprocessing, storage, precision, clock
-inversion and cost per answer. The parabolic formula gives a solvable
-control for comparison with a certified baseline. Timing a program and
-proving a bit-complexity bound are separate tasks.
+**Cost versus horizon.** [TB-10's cost contract](https://github.com/stefan-ernst/three-body/blob/main/COST.md)
+defines the input classes, precision, collision promise and accounting
+for a single certified pair distance. TB-19 uses the parabolic launch
+as a control. TB-16 compares against a validated baseline. Timing a
+program and proving a bit-complexity bound are separate tasks.
 
 Use `flyryan/three-body-lean` as a reference for [distance observations](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/SideRecord.md),
 [continuation and series evaluation](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/Series.md)
@@ -169,8 +167,9 @@ Distinguish their checked bounds from proposed algorithms in the drafts.
 TB-15 contributed the force commutation criterion in their coordinates as
 [upstream PR #1](https://github.com/flyryan/three-body-lean/pull/1).
 
-**Supporting questions.** Revisit measurement minimality (TB-8) and nonlinear
-readouts or alternative clocks (TB-9) when a predictor needs them. TB-13
+**Expression classes.** TB-9 asks which nonlinear operations suffice;
+TB-20 asks about reusable functions for changing shapes. Revisit measurement
+minimality (TB-8) when a predictor needs it. TB-13
 tracks prior art for the two-time commutator and scalar Koopman statements.
 “Open” describes our work, not the state of the literature.
 

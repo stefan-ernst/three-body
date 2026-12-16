@@ -9,7 +9,8 @@ the intervening orbit?** For every positive mass triple we give an orbit
 whose distances have a direct formula, yet every fixed finite linear model
 with polynomial readout incurs unbounded absolute error. The model can be
 tailored to that orbit. [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
-remains open in this project. See the [prior-work comparison](PRIOR_WORK.md).
+remains open in this project. See the [cost and benchmark contract](COST.md)
+and the [prior-work comparison](PRIOR_WORK.md).
 
 ```sh
 lake build
