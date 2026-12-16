@@ -18,7 +18,7 @@ at full strength for every forward time and for the scattering data.
 A [second series](#predict-without-time-steps-or-quadrature) gives the
 same unit launch using just arithmetic, `√2` and one logarithm at the
 requested time in each finite approximation. A [checked power-log formula](#certify-a-power-log-formula)
-encloses the base at `t=1,048,575` without time steps. For a single
+encloses the base at `t=1,048,575` to 44 bits without time steps. For a single
 query the sequential solver was faster in all our comparisons.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
@@ -267,12 +267,19 @@ go run ./cmd/powercert -degree 48 -work 96 > power.txt
 lake exe checkPower power.txt 0 32 1 8
 ```
 
-For a longer horizon, the same degree-80 file works for both queries:
+For higher precision, fit a single expansion at infinity to the launch
+instead of computing a sequence of deformations. The fit starts from
+straight lines and takes no scattering data as input. One file certifies
+the base to 64 bits at `t=1` and 44 bits at `t=1,048,575`:
 
 ```sh
-go run ./cmd/powercert -degree 80 -work 96 > far.txt
-lake exe checkPower --timing far.txt 1 32 1048575 12
+go run ./cmd/powercert -method shoot -degree 96 -work 112 > far.txt
+lake exe checkPower --timing far.txt --speeds 1 64 1048575 44
 ```
+
+`--speeds` also encloses the two limiting velocities `x′` and `y′`
+of the isosceles coordinates. Each interval is about `2.61·10⁻²⁰`
+wide for this file. [Fitting and benchmarks](COST.md#shooting-from-infinity-tb-27).
 
 The [Lean checker](ThreeBody/PowerCheck.lean) tests the rounded curve
 against Newton's equations once over the entire future. Each query then

@@ -657,6 +657,55 @@ formula is a different cost question. Neither the analytic convergence
 of TB-25 nor these accepted certificates prove a bound on the work
 needed for this residual test to accept arbitrary requested precision.
 
+## TB-27 · Fitting one expansion at infinity to launch
+
+**Decision (2026-12-16, before implementation).** Try solving for four
+unknown leading coefficients from the four launch conditions, starting
+from free motion. Build one total-degree table per trial. Keep the
+independent TB-26 acceptance test for the **entire** forward ray.
+
+* [Duignan, Moeckel, Montgomery and Yu, §4, Theorem 4.1](https://arxiv.org/html/1910.05871v2#S4)
+  give the power-log germ for hyperbolic motion and `B=−F(A)`.
+  [Wu, Theorem 1](https://arxiv.org/html/2606.11509v1#S1) constructs a
+  late solution given the asymptotic velocity and offset. Neither gives
+  the four numbers for our finite launch or guarantees that truncating
+  this germ gives useful accuracy at launch.
+* The pinned [HI3 recurrence](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/hyperbolic_inertia.md#reading-the-power-log-coefficients)
+  and [HC4–5](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/escape_computation.md#from-the-recovered-data-to-an-actual-orbit)
+  already describe the triangular operator and an explicit weighted
+  contraction and truncation allowance on a **late tail**. These are
+  draft arguments from scattering parameters. Reuse the total-degree
+  solve after the affine clock change `U=1+5t`, with TB-26's Lean
+  `drun`, `Curve.correct` and global residual proof for validation.
+  Aim to extract checked outgoing velocity bounds from the same
+  stability estimate, without trusting the fitted parameters.
+* [SciPy 1.15.2 `BroydenFirst`](https://github.com/scipy/scipy/blob/v1.15.2/scipy/optimize/_nonlin.py#L841-L953)
+  implements an inverse-Jacobian rank-one update. Test that update
+  using fixed-point integers on four preconditioned launch errors.
+  [DLMF §3.9(ii)](https://dlmf.nist.gov/3.9.ii) gives Euler's binomial
+  transformation for series; [mpmath `cohen_alt`](https://github.com/mpmath/mpmath/blob/1.3.0/mpmath/calculus/extrapolation.py#L728-L753)
+  targets alternating terms. Our force rows do not have a guaranteed
+  sign pattern. Compare raw truncation with binomial averaging of
+  partial tables as an empirical acceleration. Neither summation nor
+  root finding is part of the trusted error estimate. Charge all trial
+  tables and the final check, including any unsuccessful runs.
+
+**Result and comparison.** The [Go fit](https://github.com/stefan-ernst/three-body/blob/main/cmd/powercert/shoot.go)
+uses the known total-degree operator as a finite proposal, without
+assuming the germ reaches the launch. At degree 40 and work 56,
+the unaveraged fit failed the `t=1,p=8` width test; averaging passed.
+No sign or convergence hypothesis about that averaging is needed
+by [the Lean proof](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/PowerCertificate.lean).
+`verify_speeds` passes the uniform velocity bounds to the limit and
+certifies two of the parameters that enter the classical asymptotics.
+The offset parameters used in shooting are still untrusted. `horizon`
+bounds the reach of each inspected file, not the complexity of escape.
+The [degree-96 run](https://github.com/stefan-ernst/three-body/blob/main/COST.md#shooting-from-infinity-tb-27)
+certified 64 bits at `t=1` and 44 at `t=2²⁰−1`. Most time was spent
+validating the final table. This supplements the prior tail results
+with checked finite computations for one launch, not a theorem that
+shooting converges for this or any larger family.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

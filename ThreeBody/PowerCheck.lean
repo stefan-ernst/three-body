@@ -112,6 +112,13 @@ structure Answer where
   mid : Rat
   rad : Rat
 
+-- The candidate velocity tends to 5*a/(2Q), with a reconstructed
+-- from the displacement table. The defect is from inspect, not the fit.
+def Proposal.speeds (q : Proposal) (d : Int) : Answer × Answer :=
+  let one (p : Table) : Answer :=
+    ⟨5*((q.Q - init p : Int) : Rat)/q.Q, 8388608*(d/q.Q : Rat)⟩
+  (one q.x, one q.y)
+
 def Proposal.answer (q : Proposal) (d : Int) (t n : Nat) : Answer :=
   let u : Rat := argument t
   let l := roundDown q.Q (logPoint t n)

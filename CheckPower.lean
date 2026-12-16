@@ -19,10 +19,11 @@ private def table (h : IO.FS.Handle) : IO Table := do
 
 def main (args : List String) : IO Unit := do
   let timed := args.head? == some "--timing"
-  let usage := IO.userError "usage: checkPower [--timing] CERT TIME BITS [TIME BITS ...]"
+  let usage := IO.userError "usage: checkPower [--timing] CERT [--speeds] [TIME BITS ...]"
   let file::rest := (if timed then args.tail else args) | throw usage
-  let some inputs := rest.mapM String.toNat? | throw usage
-  unless inputs.length > 0 && inputs.length % 2 == 0 do throw usage
+  let speeds := rest.head? == some "--speeds"
+  let some inputs := (if speeds then rest.tail else rest).mapM String.toNat? | throw usage
+  unless (speeds || inputs.length > 0) && inputs.length % 2 == 0 do throw usage
   let inputs := inputs.toArray
   let mut queries := #[]
   for i in [:inputs.size/2] do
@@ -36,8 +37,16 @@ def main (args : List String) : IO Unit := do
     unless (← h.getLine).isEmpty do throw (IO.userError "trailing data")
     let some d := q.inspect | throw (IO.userError "invalid proposal")
     if timed then IO.eprintln s!"inspect_ns={(← IO.monoNanosNow)-start} defect={d}/{Q}"
+    if speeds then
+      let (x,y) := q.speeds d
+      IO.println s!"horizontal=[{x.mid-x.rad}, {x.mid+x.rad}]"
+      IO.println s!"vertical=[{y.mid-y.rad}, {y.mid+y.rad}]"
     for (t,p) in queries do
       let before ← IO.monoNanosNow
+      -- Proposal.horizon: no choice of logarithm precision can pass
+      -- this query when the residual alone exceeds the width budget.
+      if 33554432*(t:Int)*d*2^p > Q then
+        throw (IO.userError s!"insufficient precision at T={t}, bits={p}: residual exceeds budget")
       let some a := q.query d t (p+32) p
         | throw (IO.userError s!"insufficient precision at T={t}, bits={p}")
       if timed then IO.eprintln s!"query_ns={(← IO.monoNanosNow)-before}"

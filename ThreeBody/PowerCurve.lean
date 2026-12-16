@@ -158,13 +158,10 @@ private theorem defects (ok : q.valid d) {t : ℝ} (ht : 0 ≤ t) :
       unfold S U; linarith
   exact ⟨xx,yy,aux _ _ e.1,aux _ _ e.2⟩
 
-theorem distance (ok : q.valid d) {T : ℝ} (ht : 0 ≤ T)
-    {p v : Path 3} (h : Launch 1 (Set.Icc 0 T) p v) :
-    |separation (p T 0) (p T 1) - U T*run q.X.pos T/q.Q| ≤
-      16777216*T*(d/q.Q:ℝ) := by
-  obtain ⟨f⟩ := exists_flight one_pos le_rfl
-  have hf : Launch 1 (Set.Ici 0) f.position f.velocity :=
-    ⟨f.solves one_pos,by simp [Flight.position,f.x0,f.y0],by simp [Flight.velocity,f.u0,f.v0]⟩
+theorem trajectory (ok : q.valid d) (f : Flight 1) {T : ℝ} (ht : 0 ≤ T) :
+    |f.x T - q.X.x q.Q T| ≤ T*(8388608*(d/q.Q:ℝ)) ∧
+    |f.u T - q.X.v q.Q T| ≤ 8388608*(d/q.Q:ℝ) ∧
+    |f.v T - q.Y.v q.Q T| ≤ 8388608*(d/q.Q:ℝ) := by
   have good := ok
   simp only [valid,tests,Bool.and_eq_true,decide_eq_true_eq] at good
   obtain ⟨⟨⟨hq,h5,hd,_⟩,_⟩,_⟩ := good
@@ -204,11 +201,21 @@ theorem distance (ok : q.valid d) {T : ℝ} (ht : 0 ≤ T)
     (fun t hs => (f.du t hs).fun_sub (X.dv t hs)) (fun t hs => (f.dv t hs).fun_sub (Y.dv t hs))
     (by simp [f.x0,X.launch]) (by simp [f.y0,Y.launch])
     (by simp [f.u0,X.rate]) (by simp [f.v0,Y.rate]) F ht
+  rwa [show D*4096 = 8388608*(d/q.Q:ℝ) by unfold D; ring] at e
+
+theorem distance (ok : q.valid d) {T : ℝ} (ht : 0 ≤ T)
+    {p v : Path 3} (h : Launch 1 (Set.Icc 0 T) p v) :
+    |separation (p T 0) (p T 1) - U T*run q.X.pos T/q.Q| ≤
+      16777216*T*(d/q.Q:ℝ) := by
+  obtain ⟨f⟩ := exists_flight one_pos le_rfl
+  have hf : Launch 1 (Set.Ici 0) f.position f.velocity :=
+    ⟨f.solves one_pos,by simp [Flight.position,f.x0,f.y0],by simp [Flight.velocity,f.u0,f.v0]⟩
+  have e := (q.trajectory ok f ht).1
   rw [base_unique h hf ht]
   change |f.base T - _| ≤ _
   rw [f.base_eq ht,show U T*run q.X.pos T/q.Q = 2*q.X.x q.Q T by unfold Curve.x; field_simp,
     ← mul_sub,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2)]
-  exact (mul_le_mul_of_nonneg_left e (by norm_num : (0:ℝ) ≤ 2)).trans_eq (by unfold D; ring)
+  exact (mul_le_mul_of_nonneg_left e (by norm_num : (0:ℝ) ≤ 2)).trans_eq (by ring)
 
 end Proposal
 end ThreeBody.Escape.Power

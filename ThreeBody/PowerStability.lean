@@ -66,7 +66,7 @@ theorem stable {x y u v a b : ℝ → ℝ} {d : ℝ} (hd : 0 ≤ d)
     (hx : x 0 = 0) (hy : y 0 = 0) (hu : u 0 = 0) (hv : v 0 = 0)
     (force : ∀ t ≥ 0, ∀ r, |x t| ≤ t*r → |y t| ≤ t*r → 0 ≤ r →
       |a t| ≤ (11*r+d)/S t^2 ∧ |b t| ≤ (11*r+d)/S t^2)
-    (ht : 0 ≤ T) : |x T| ≤ T*(d*4096) := by
+    (ht : 0 ≤ T) : |x T| ≤ T*(d*4096) ∧ |u T| ≤ d*4096 ∧ |v T| ≤ d*4096 := by
   have wp (s : ℝ) : 0 < W s := Real.exp_pos _
   have h0 : (0:ℝ) ∈ Icc 0 T := ⟨le_rfl,ht⟩
   have cu : ContinuousOn (fun s => max (|u s|/W s) (|v s|/W s)) (Icc 0 T) := by
@@ -100,8 +100,11 @@ theorem stable {x y u v a b : ℝ → ℝ} {d : ℝ} (hd : 0 ≤ d)
       (mul_nonneg pc (wp _).le) (fun _ h => (A _ h).1) hs.1))
     ((div_le_iff₀ (wp _)).mpr (grow dv (fun _ h => (dw h).const_mul c) hv
       (mul_nonneg pc (wp _).le) (fun _ h => (A _ h).2) hs.1))
-  exact (X T ⟨ht,le_rfl⟩).trans (mul_le_mul_of_nonneg_left
-    (mul_le_mul (by unfold c at mc; linarith) (weight ht).2 (wp _).le hd) ht)
+  have bT : M*W T ≤ d*4096 :=
+    mul_le_mul (by unfold c at mc; linarith) (weight ht).2 (wp _).le hd
+  have vT := B T ⟨ht,le_rfl⟩
+  exact ⟨(X T ⟨ht,le_rfl⟩).trans (mul_le_mul_of_nonneg_left bT ht),
+    vT.1.trans bT,vT.2.trans bT⟩
 
 theorem flight_floor (f : Flight 1) (ht : 0 ≤ t) : S t ≤ f.x t := by
   have acc (s : ℝ) (hs : 0 ≤ s) :

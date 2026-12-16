@@ -71,28 +71,35 @@ func power(q, b series, n, twiceAlpha int) poly {
 	return p.div(new(big.Int).Mul(big.NewInt(int64(2*n)), &q[0][0][0]))
 }
 
+// Integrate force row i twice into normalized position row i+1.
+// Return the velocity row at log U = 0 before the second integration.
+func integrate(b, row []big.Int) *big.Int {
+	i := len(row) - 1
+	var v big.Int
+	for k := i; k >= 0; k-- {
+		b[k].Mul(&b[k+1], big.NewInt(int64(k+1)))
+		b[k].Sub(&b[k], v.Quo(&row[k], big.NewInt(25)))
+		b[k].Quo(&b[k], big.NewInt(int64(i+1)))
+	}
+	first := new(big.Int).Set(&b[0])
+	if i == 0 {
+		b[0], b[1] = b[1], b[0]
+	} else {
+		for k := i; k >= 0; k-- {
+			v.Mul(&b[k+1], big.NewInt(int64(k+1)))
+			b[k].Sub(&v, &b[k])
+			b[k].Quo(&b[k], big.NewInt(int64(i)))
+		}
+	}
+	return first
+}
+
 func solve(g poly, launch int, unit *big.Int) poly {
 	q := zero(len(g))
 	q[0][0].Mul(unit, big.NewInt(int64(launch)))
 	q[0][0].Quo(&q[0][0], big.NewInt(5))
-	var v big.Int
 	for i, row := range g {
-		b := q[i+1]
-		for k := i; k >= 0; k-- {
-			b[k].Mul(&b[k+1], big.NewInt(int64(k+1)))
-			b[k].Sub(&b[k], v.Quo(&row[k], big.NewInt(25)))
-			b[k].Quo(&b[k], big.NewInt(int64(i+1)))
-		}
-		q[0][0].Sub(&q[0][0], &b[0])
-		if i == 0 {
-			b[0], b[1] = b[1], b[0]
-		} else {
-			for k := i; k >= 0; k-- {
-				v.Mul(&b[k+1], big.NewInt(int64(k+1)))
-				b[k].Sub(&v, &b[k])
-				b[k].Quo(&b[k], big.NewInt(int64(i)))
-			}
-		}
+		q[0][0].Sub(&q[0][0], integrate(q[i+1], row))
 	}
 	for j := range q {
 		if j != 1 {
@@ -207,23 +214,43 @@ func table(out io.Writer, p poly, den *big.Int) {
 	}
 }
 
-func generate(out io.Writer, n, work int) (poly, poly, *big.Int) {
+func generate(out io.Writer, n, work int, method string) (poly, poly, *big.Int, error) {
 	unit := new(big.Int).Lsh(big.NewInt(5), uint(work))
-	fmt.Fprintln(out, unit)
-	guard := new(big.Int).Lsh(big.NewInt(1), uint(n+2))
+	// The deformation solver retains its original guard budget. For
+	// shooting the shift and binomial weights are accumulated exactly
+	// before division, so use a smaller empirical working margin.
+	extra := 16
+	if method == "deform" {
+		extra = n + 2
+	}
+	guard := new(big.Int).Lsh(big.NewInt(1), uint(extra))
 	internal := new(big.Int).Mul(unit, guard)
-	x, y, b, last := expand(n, internal)
+	var x, y, b, last poly
+	switch method {
+	case "deform":
+		x, y, b, last = expand(n, internal)
+	case "shoot", "raw":
+		var err error
+		x, y, b, err = fit(n, work, internal, method == "shoot")
+		if err != nil {
+			return nil, nil, nil, err
+		}
+	default:
+		return nil, nil, nil, fmt.Errorf("unknown method %q", method)
+	}
+	fmt.Fprintln(out, unit)
 	guard.Lsh(guard, uint(n))
 	for _, p := range []poly{x, y} {
 		table(out, translate(p, true), new(big.Int).Rsh(guard, 1))
 	}
 	table(out, translate(b, false), new(big.Int).Lsh(guard, 1))
-	return x, last, internal
+	return x, last, internal, nil
 }
 
 func main() {
-	degree := flag.Int("degree", 48, "highest deformation order")
+	degree := flag.Int("degree", 48, "highest deformation order or shooting row")
 	work := flag.Int("work", 96, "fractional bits before additional guard bits")
+	method := flag.String("method", "deform", "deform, shoot (averaged), or raw (unaveraged shooting)")
 	time := flag.String("time", "", "optional natural time for unverified estimates on stderr")
 	flag.Parse()
 	if flag.NArg() != 0 || *degree < 1 || *degree > 160 || *work < 1 || *work > 4096 {
@@ -236,7 +263,11 @@ func main() {
 		os.Exit(2)
 	}
 	out := bufio.NewWriter(os.Stdout)
-	x, last, unit := generate(out, *degree, *work)
+	x, last, unit, err := generate(out, *degree, *work, *method)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 	if err := out.Flush(); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)

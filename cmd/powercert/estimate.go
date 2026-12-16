@@ -54,6 +54,9 @@ func report(out io.Writer, x, last poly, unit, t *big.Int) {
 		return new(big.Rat).SetFrac(a, unit).FloatString(unit.BitLen() * 3 / 10)
 	}
 	fmt.Fprintf(out, "unverified T=%s base=%s\n", t, decimal(base))
+	if last == nil {
+		return
+	}
 	fmt.Fprintf(out, "normalized x order=%d signed=%s absolute_sum=%s\n", len(last)-1,
 		decimal(last.eval(u, l, unit, false)), decimal(last.eval(u, l, unit, true)))
 }

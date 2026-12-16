@@ -2,6 +2,7 @@ module
 
 public import ThreeBody.PowerCurve
 public import ThreeBody.PowerRead
+public import ThreeBody.EscapeLog
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -11,7 +12,7 @@ returned by checkPower. No hypothesis about the producer or its precision. -/
 @[expose] public section
 noncomputable section
 namespace ThreeBody.Escape.Power.Proposal
-open Cells Set
+open Cells Set Filter Topology
 
 variable (q : Proposal) {d : ℤ} {t n bits : ℕ}
 
@@ -21,6 +22,50 @@ theorem inspected (e : q.inspect = some d) : q.valid d := by
   split at e
   · rwa [← Option.some.inj e]
   · contradiction
+
+-- The nonconstant velocity correction contains an explicit 2/U.
+-- Its remaining factor is bounded on the whole compact box.
+private theorem curve_limit (Q s : ℤ) (p : Table) :
+    Tendsto ((curve Q s p).v Q) atTop (𝓝 (5*((Q:ℝ)-init p)/Q)) := by
+  let a := 2*Q-2*init p
+  let b := Q/5*s-a/2-init (D p)
+  let w := add (C b) (D p)
+  have top : Tendsto U atTop atTop :=
+    tendsto_atTop_mono (fun s => show 5*s ≤ U s by unfold U; linarith)
+      (tendsto_id.const_mul_atTop (by norm_num))
+  have z : Tendsto (fun t => 2/U t*run w t) atTop (𝓝 0) := by
+    apply squeeze_zero_norm' _ ((tendsto_const_nhds (x:=2*(mass w:ℝ))).div_atTop top)
+    refine (eventually_ge_atTop (0:ℝ)).mono fun t ht => ?_
+    have u := up ht
+    rw [Real.norm_eq_abs,abs_mul,abs_of_pos (by positivity : 0 < 2/U t),
+      show 2*(mass w:ℝ)/U t = 2/U t*mass w by ring]
+    exact mul_le_mul_of_nonneg_left (bound _ _ _ (box ht).1 (box ht).2) (by positivity)
+  have eq : (curve Q s p).v Q = fun t => 5*((a:ℝ)+2/U t*run w t)/(2*Q) := by
+    funext t
+    change 5*run (add (C a) (liftH w)) t / _ = _
+    simp [run,H]
+  rw [eq,show 5*((Q:ℝ)-init p)/Q = 5*((a:ℝ)+0)/(2*Q) by
+    unfold a; push_cast; ring]
+  exact ((z.const_add _).const_mul _).div_const _
+
+/-- An accepted table encloses both outgoing speeds, even without a
+finite-time query. No fit parameters are supplied to this theorem. -/
+theorem verify_speeds (hd : q.inspect = some d) (f : Flight 1) :
+    let (x,y) := q.speeds d
+    ∃ c e, Tendsto f.u atTop (𝓝 c) ∧ Tendsto f.v atTop (𝓝 e) ∧
+      c ∈ Icc (↑(x.mid-x.rad:ℚ)) (↑(x.mid+x.rad:ℚ)) ∧
+      e ∈ Icc (↑(y.mid-y.rad:ℚ)) (↑(y.mid+y.rad:ℚ)) := by
+  obtain ⟨c,e,_,hc,he,_⟩ := f.log_prediction one_pos le_rfl
+  have h := fun t ht => (q.trajectory (q.inspected hd) f (T:=t) ht).2
+  have a := le_of_tendsto (hc.sub (curve_limit q.Q 3 q.x)).abs
+    ((eventually_ge_atTop (0:ℝ)).mono fun t ht => (h t ht).1)
+  have b := le_of_tendsto (he.sub (curve_limit q.Q 7 q.y)).abs
+    ((eventually_ge_atTop (0:ℝ)).mono fun t ht => (h t ht).2)
+  refine ⟨c,e,hc,he,?_⟩
+  simp only [mem_Icc]
+  push_cast
+  exact ⟨⟨by linarith [abs_le.mp a],by linarith [abs_le.mp a]⟩,
+    ⟨by linarith [abs_le.mp b],by linarith [abs_le.mp b]⟩⟩
 
 private theorem readout (ok : q.valid d)
     (hl : (roundDown q.Q (logPoint t n):ℝ) ∈ I)
@@ -55,6 +100,34 @@ private theorem readout (ok : q.valid d)
   simp only [answer]
   push_cast
   rw [arg]
+
+/-- Increasing the log precision alone cannot get around the linear
+residual allowance. This is a restriction of the checker, not a lower
+bound for prediction from the launch. -/
+theorem horizon {a : Answer} (hd : q.inspect = some d) (h : q.query d t n bits = some a) :
+    33554432*(t:ℤ)*d*2^bits ≤ q.Q := by
+  have ok := q.inspected hd
+  simp only [valid,tests,Bool.and_eq_true,decide_eq_true_eq] at ok
+  have pos : (0:ℝ) < q.Q := by exact_mod_cast ok.1.1.1
+  unfold query at h
+  dsimp only at h
+  split at h
+  · rename_i test
+    have W := Rat.cast_le (K:=ℝ) |>.mpr test.2.2
+    have ht : (0:ℝ) ≤ t := by positivity
+    have m : (0:ℝ) ≤ mass (q.X.pos.map diff) :=
+      (abs_nonneg _).trans (bound _ _ _ (box ht).1 (box ht).2)
+    have u := up ht
+    simp only [answer] at W
+    push_cast at W
+    rw [arg] at W
+    have e : 2*(16777216*(t:ℝ)*(d/q.Q:ℝ))*2^bits ≤ 1 := by
+      apply le_trans _ W
+      gcongr
+      exact (le_add_of_nonneg_right (by positivity)).trans (le_add_of_nonneg_right (by positivity))
+    field_simp at e
+    exact_mod_cast e
+  · contradiction
 
 theorem verify {a : Answer} (hd : q.inspect = some d) (h : q.query d t n bits = some a) :
     (∃ p v, Launch 1 (Ici 0) p v) ∧

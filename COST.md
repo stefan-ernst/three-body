@@ -1039,6 +1039,168 @@ the intervening orbit. This does not establish a batch speedup over a
 sequential solver that also shares work. These five cases do not
 measure asymptotic scaling or meet the full TB-16 protocol.
 
+## Shooting from infinity (TB-27)
+
+**Question.** Can we pay for a single power-log table instead of the
+whole deformation history? The outgoing velocities and offsets are
+not inputs. The [Go solver](cmd/powercert/shoot.go) guesses them from
+the free launch and fits the four initial conditions. The same Lean
+residual check as TB-26 decides whether the proposal works.
+
+### Four parameters and one table
+
+Use `U=1+5t`, `s=log U`, `Z=(x,y)/U`. Write a trial through row `m`
+as `Z=Σ U^(−j) Pⱼ(s)` with `deg Pⱼ≤j`. Since the physical force `F`
+is homogeneous of degree `−2`, the equation for a row is
+
+```text
+(∂s−j)(∂s+1−j) Pⱼ = [U^(−j+1)] F(Z) / 25,   j≥1.
+P₀ = A,   P₁ = C − s F(A)/25.
+```
+
+This is the Chazy recurrence in the shifted clock, grouped by total
+degree; see [prior work](PRIOR_WORK.md#tb-27--fitting-one-expansion-at-infinity-to-launch).
+The right side uses only earlier rows. For `j≥2` solve both factors
+from highest log degree down. Compute inverse powers from
+`q b′=α q′ b` in the formal inverse-power variable at fixed `s`.
+For each trial we start from `A,C` and compute all higher rows, with
+no time integration. In particular one must divide by the **trial**
+leading squared length in the inverse-power recurrence.
+
+At `U=1`, each coordinate has position `Σ Pⱼ(0)` and velocity
+`5 Σ ((1−j)Pⱼ(0)+Pⱼ′(0))`. The fit starts from
+`(A,C)=(3/5,7/5,2/5,−2/5)` in coordinate pairs. Let `v` be the two
+velocity discrepancies divided by five and `r` the two position
+discrepancies. The residual vector `(v,r−v)` has identity Jacobian for
+free motion. Use inverse Broyden updates starting with that identity;
+increase degree from 12 by doubling, capped at `m`. Retain the inverse
+approximation but start a new secant sequence at each degree. At most
+32 trial tables per stage; a singular update, an out-of-range trial or
+failure to meet the fitting tolerance can stop generation. The tolerance
+uses a fixed-point bit-length gap of `min(w,degree+8)`; this is only
+a heuristic. The final independent check is what matters.
+
+`-method raw` uses the truncated trial directly. For `-method shoot`,
+average partial sums of that trial with cutoff `1+Binomial(m−1,3/4)`.
+In other words, rows 0 and 1 are unchanged and each higher row `j`
+gets the exact weight
+
+```text
+Σ_{i=j−1}^{m−1} choose(m−1,i) 3^i / 4^(m−1).
+```
+
+The mean is computed deterministically, never by sampling. Apply the
+weights after generating the rows, also to the final inverse-length
+table generated from the **unaveraged** trial. This distinction matters
+because the force is nonlinear. Shooting uses `Q=5·2^w` and 16 extra
+working bits. The default `-method deform` retains TB-26's `m+2`
+guard bits. No method passes its fitted constants to Lean.
+
+Dense convolution for one trial uses `O(m⁴)` arithmetic operations:
+row pairs `i+j≤m` cost `O((i+1)(j+1))` each. The same bound holds
+after summing the geometrically increasing stages with the fixed
+iteration cap; live tables use `O(m²)` slots. This compares with
+`O(m⁶)` and `O(m³)` for direct deformation. It prices **attempts**,
+not guaranteed accepted answers, and does not bound bit complexity.
+
+### What Lean certifies
+
+[Proposal.trajectory](ThreeBody/PowerCurve.lean) gives errors at most
+`2²³ d/Q` in **each velocity** on the whole ray, where `d` is the
+inspection defect. The nonconstant part of the trial velocity is a
+bounded polynomial times `2/U`, so it vanishes. For either displacement
+table `P` in integer units, the corresponding limiting velocity is in
+the interval with center `5(Q−P(1,0))/Q` and radius `2²³ d/Q`.
+[Proposal.verify_speeds](ThreeBody/PowerCertificate.lean) proves this
+for every `Flight 1`, including existence of the two limits. It works
+for any accepted file, even if no time query is requested.
+
+`Proposal.horizon` proves the following necessary condition on every
+successful query, independent of the number of log terms:
+
+```text
+2²⁵ t d 2^p ≤ Q.
+```
+
+`checkPower` rejects a violation before rational evaluation. Passing
+this screen is insufficient: the log and rounding terms also count.
+It bounds this checker's reach, not the actual error of the formula.
+
+### Replays
+
+```sh
+go build -o ./powercert ./cmd/powercert
+lake build checkPower checkFlight
+export GOMAXPROCS=1 LEAN_NUM_THREADS=1
+./powercert -method shoot -degree 64 -work 80 > medium.txt
+.lake/build/bin/checkPower --timing medium.txt --speeds 1 32 1048575 12
+./powercert -method shoot -degree 96 -work 112 > high.txt
+.lake/build/bin/checkPower --timing high.txt --speeds 1 64 1048575 44
+```
+
+Single serial measurements on the TB-26 machine. Fit includes all
+attempts, final inverse length, conversion and writing. Inspection
+includes parsing. Reused time is the range of three evaluations of
+each printed request in one process, excluding I/O. Peak RSS is in
+decimal MB for producer / checker. Both the exact TB-22 speed intervals
+and the `w=160` TB-21 distance intervals were contained in the new ones.
+
+| Degree / work | Fit s | Inspect s | Reused ms | Peak MB | File bytes | `−log₂(d/Q)` |
+|---|---:|---:|---:|---:|---:|---:|
+| 40 / 56 | 0.101 | 0.864 | 0.76–0.80 | 9.4 / 18.9 | 3,881 | 36.97 |
+| 64 / 80 | 0.562 | 4.275 | 1.73–1.81 | 10.0 / 52.2 | 10,794 | 59.22 |
+| 96 / 112 | 3.496 | 18.357 | 3.82–4.03 | 13.3 / 159.8 | 28,857 | 89.06 |
+
+| Degree | Base width at 1 | Base width at 1,048,575 | Width of each speed |
+|---:|---:|---:|---:|
+| 40 | 2.496e−4 | — | 1.248e−4 |
+| 64 | 5.012e−11 | 5.255e−5 | 2.506e−11 |
+| 96 | 5.213e−20 | 5.466e−14 | 2.606e−20 |
+
+`high.txt` SHA-256:
+`a547fb146b63aa5420fdd0846721709db27fd5f316b41f7d61a1d0f668153982`.
+Here `d=40331010` and `Q=5·2^112`. The residual budget rules out
+`p=65` at time 1 and `p=45` at `2²⁰−1`. An earlier pilot with 98
+extra bits produced the same file. Under concurrent load two pilot
+sweeps hit their overall limits (450 s during raw degree 80, 240 s
+during averaged degree 104); neither interrupted check is evidence of
+acceptance or mathematical rejection.
+
+At `m=40,w=56`, raw and deformation reached only 20.82 and 30.10
+bits in `−log₂(d/Q)`, respectively. Both failed `t=1,p=8`, while
+the averaged fit passed. A small launch mismatch alone is insufficient.
+
+### What got faster?
+
+Five interleaved runs at `t=1,p=8`, with both direct methods set to
+`-degree 48 -work 64` and the sequential reference at `-first 1
+-bits 8 -work 44`. Same requested width, different internal guard
+bits and actual widths. Medians in seconds, total range in parentheses;
+each run includes generating a file and checking one answer.
+
+| Method | Go | Lean | Total | Width |
+|---|---:|---:|---:|---:|
+| `deform` | 4.501 | 1.590 | 6.088 (6.049–6.130) | 4.265e−4 |
+| `shoot` | 0.196 | 1.597 | 1.792 (1.780–1.803) | 1.829e−6 |
+| `flight` | 0.009 | 0.027 | 0.036 (0.034–0.040) | 1.749e−3 |
+
+The new producer was **22.9× faster** than deformation here, or
+**3.4× including Lean**. Verification is now the largest cost. The
+degree-64 shooting table above also answers both of TB-26's degree-80
+requests. Its roughly 4.84 s setup compares with about 72 s there;
+that is a comparison across runs with different degrees and work
+settings, not an isolated algorithmic speed ratio.
+
+For the degree-96 targets the sequential baseline had median total
+0.171 s (0.167–0.172) at `-first 1 -bits 64 -work 104` and 2.150 s
+(2.136–2.171) at `-first 20 -bits 44 -work 124`, five runs each.
+The widths, `3.294e−20` and `3.399e−14`, met the same tolerances
+and the intervals overlapped their shooting counterparts exactly
+as checked with rational arithmetic. Even charging the 21.85 s
+setup only once, the direct formula took longer than these two
+separate sequential runs combined. Reuse beyond that pair needs a
+comparison against a baseline sharing its own prefixes.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

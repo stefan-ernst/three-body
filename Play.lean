@@ -214,6 +214,10 @@ example : 320 * 2^(120+64) * 3^464 ≤ (4:ℕ)^464 ∧
 #print axioms Escape.Power.Proposal.distance
 #print axioms Escape.Power.log_bound
 #print axioms Escape.Power.Proposal.verify
+#check Escape.Power.Proposal.verify_speeds
+#print axioms Escape.Power.Proposal.trajectory
+#print axioms Escape.Power.Proposal.verify_speeds
+#print axioms Escape.Power.Proposal.horizon
 
 -- A deliberately crude first cell, reduced in the kernel. Straight lines
 -- and a zero inverse-length approximation have unit residual; one less
