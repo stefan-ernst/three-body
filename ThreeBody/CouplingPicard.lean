@@ -111,7 +111,8 @@ theorem Good.bound (h : Good u) (hz : z ∈ D) (ht : 0 ≤ t) :
   rw [Prod.norm_def]
   exact max_le (a.1.trans (by gcongr <;> linarith)) (a.2.trans (by gcongr; linarith))
 
-theorem impulse_le {w : ℝ → ℂ} {b k : ℝ} (hk : 0 < k) (hb : 0 ≤ b)
+theorem impulse_le {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {w : ℝ → E} {b k : ℝ} (hk : 0 < k) (hb : 0 ≤ b)
     (h : ∀ s ≥ 0, ‖w s‖ ≤ k*b/(1+k*s)^2) (ht : 0 ≤ t) : ‖prim w t‖ ≤ b := by
   have hi : IntervalIntegrable (fun s => k*b/(1+k*s)^2) volume 0 t := by
     apply ContinuousOn.intervalIntegrable

@@ -15,12 +15,15 @@ noncomputable section
 namespace ThreeBody.Escape.Coupling
 open Filter Topology Set Metric
 
-def coeff (f : ℂ → V) (n : ℕ) : V :=
+section
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+
+def coeff (f : ℂ → E) (n : ℕ) : E :=
   (n.factorial:ℂ)⁻¹ • iteratedDeriv n f 0
-def trunc (f : ℂ → V) (z : ℂ) (N : ℕ) : V :=
+def trunc (f : ℂ → E) (z : ℂ) (N : ℕ) : E :=
   ∑ n ∈ Finset.range N, z^n • coeff f n
 
-variable {f g : ℂ → V} {z : ℂ} {t M : ℝ}
+variable {f : ℂ → E} {z : ℂ} {M : ℝ}
 
 theorem series (h : DifferentiableOn ℂ f D) (hz : z ∈ D) :
     HasSum (fun n => z^n • coeff f n) (f z) := by
@@ -60,6 +63,10 @@ theorem remainder (h : DifferentiableOn ℂ f D) (b : ∀ z ∈ D, ‖f z‖ ≤
   rw [norm_smul,norm_pow]
   apply (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hz)).trans
   exact (coeff_bound h b _).trans_eq (by rw [pow_add,div_pow]; ring)
+
+end
+
+variable {f g : ℂ → V} {z : ℂ} {t M : ℝ}
 
 theorem scattering_series (hz : z ∈ D) :
     HasSum (fun n => z^n • coeff speed n) (speed z) ∧

@@ -1201,6 +1201,65 @@ setup only once, the direct formula took longer than these two
 separate sequential runs combined. Reuse beyond that pair needs a
 comparison against a baseline sharing its own prefixes.
 
+## Spatial truncation (TB-29)
+
+This is an analytic order estimate. It answers a question that the
+shot fits leave open: for a specified set of launches, how many
+terms suffice **before** constructing any coefficients?
+
+Use the [three launch tests](README.md#how-many-terms-for-a-spatial-launch)
+in the given frame. For rational data one can even avoid searching
+for a scale: let `g` be the minimum over pairs of their largest absolute
+coordinate gap, `b = max |V−5P|`, and `M` the mass sum. A real `R`
+exists exactly when `100b < g` and `64M < g³` for positive masses.
+Indeed `max(100b, (64M)^(1/3)) < R < g` is the required open interval.
+An upper bound on `g t` therefore suffices to choose the order. This
+elimination is a paper observation; the Lean theorem takes `R` explicitly.
+
+### Why the estimate holds
+
+Write `U=1+5t`. At parameter `z`, use velocity `5P+z(V−5P)` at launch
+and multiply the Newtonian force by `z`. The unknown `u` is velocity
+minus `5P`. For each `|z|<2` solve a single integral equation:
+
+```text
+Y(t) = P + (∫₀ᵗ u(s) ds)/U(t)
+u(t) = z(V−5P) + ∫₀ᵗ z F(Y(s))/U(s)² ds
+```
+
+* [SpatialForce](ThreeBody/SpatialForce.lean): extend the squared
+  lengths by sums of squares without conjugation. In the maximum-norm
+  ball `‖Y−P‖ ≤ R/16` their real parts stay at least `R²/2`.
+  This keeps the square root analytic and gives `‖F(Y)‖ ≤ R/16`.
+  In the smaller ball `R/80`, apply Schwarz on radius `R/32` about
+  either point. The force changes by at most `R/8` on that larger
+  ball, hence its Lipschitz constant on the smaller one is at most 4.
+* [SpatialFlow](ThreeBody/SpatialFlow.lean): `‖u‖ ≤ R/16` implies
+  `‖Y−P‖ ≤ R/80` since `t/U ≤ 1/5`. The impulse bound uses
+  `∫₀^∞ U⁻² dt = 1/5`. Thus the next velocity correction has norm
+  at most `2R/100+R/40 < R/16`. The Lipschitz factor is at most
+  `2·4/25 < 1/2`. The iterates converge uniformly on the product
+  of the disk and the whole future ray.
+* [SpatialNewton](ThreeBody/SpatialNewton.lean): at `z=1` the limit
+  is real and gives a collision-free solution with the prescribed
+  initial state. [Gram uniqueness](ThreeBody/EscapeCertificate.lean)
+  transfers the distance estimates to any ordinary solution on `[0,t]`.
+* [SpatialPrediction](ThreeBody/SpatialPrediction.lean): keep `UP`
+  exact. Approximate the displacement `∫₀ᵗ u(s) ds` at `z=1` by the
+  Taylor terms of indices `0,…,n−1` about zero and take real parts.
+  Cauchy's estimate on the disk bounds the omitted part in each
+  coordinate by `Rt/(8·2ⁿ)`. Taking a difference of two positions and
+  then the Euclidean norm costs at most a factor four. Twice the
+  resulting radius gives full width at most `Rt/2ⁿ`.
+
+Hence `n=p+k` for any natural `k` with `Rt ≤ 2ᵏ`. For a fixed
+admitted launch this is `O(p+log(1+t))` terms. A fixed order does
+not give uniform absolute error at arbitrarily late times. Nor does
+the bound price computation of the derivatives of the integral
+solution. TB-31 asks for the finite spatial recurrence, TB-30 for
+the behavior beyond the test, and TB-16 for comparison including
+arithmetic, evaluation, rounding and checking.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

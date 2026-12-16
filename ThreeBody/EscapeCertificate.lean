@@ -3,6 +3,7 @@ module
 public import ThreeBody.EscapeBounds
 import ThreeBody.Prediction
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -19,16 +20,17 @@ def Launch (μ : ℝ) (s : Set ℝ) (p v : Path 3) : Prop :=
 
 -- The launch is at the left endpoint. Use one-sided uniqueness of the
 -- relative Gram system on the two compact history images.
-theorem base_unique {μ t : ℝ} {p v q w : Path 3}
-    (h : Launch μ (Icc 0 t) p v) (h' : Launch μ (Ici 0) q w) (ht : 0 ≤ t) :
-    separation (p t 0) (p t 1) = separation (q t 0) (q t 1) := by
-  let F := tableRate (fun _ => μ)
+theorem pair_unique {m : Body → ℝ} {t : ℝ} {p v q w : Path 3}
+    (h : Solves m (Icc 0 t) p v) (h' : Solves m (Ici 0) q w) (ht : 0 ≤ t)
+    (hp : p 0 = q 0) (hv : v 0 = w 0) (i j : Body) :
+    separation (p t i) (p t j) = separation (q t i) (q t j) := by
+  let F := tableRate m
   let S := history p v '' Icc 0 t ∪ history q w '' Icc 0 t
   have cp : ContinuousOn (history p v) (Icc 0 t) :=
-    fun _ hs => (h.1.history_deriv hs).continuousAt.continuousWithinAt
+    fun _ hs => (h.history_deriv hs).continuousAt.continuousWithinAt
   have cq : ContinuousOn (history q w) (Icc 0 t) :=
-    fun _ hs => (h'.1.history_deriv hs.1).continuousAt.continuousWithinAt
-  have smooth {s : Set ℝ} {x u : Path 3} (hx : Solves (fun _ => μ) s x u)
+    fun _ hs => (h'.history_deriv hs.1).continuousAt.continuousWithinAt
+  have smooth {s : Set ℝ} {x u : Path 3} (hx : Solves m s x u)
       {r : ℝ} (hr : r ∈ s) : ContDiffAt ℝ 1 F (history x u r) := by
     apply tableRate_smooth
     all_goals simp only [history, read_distances]
@@ -39,20 +41,30 @@ theorem base_unique {μ t : ℝ} {p v q w : Path 3}
     intro z hz
     have dz : ContDiffAt ℝ 1 F z := by
       rcases hz with ⟨r, hr, rfl⟩ | ⟨r, hr, rfl⟩
-      · exact smooth h.1 hr
-      · exact smooth h'.1 hr.1
+      · exact smooth h hr
+      · exact smooth h' hr.1
     obtain ⟨K, U, hu, hk⟩ := dz.exists_lipschitzOnWith
     exact ⟨K, U, nhdsWithin_le_nhds hu, hk⟩
   obtain ⟨_, hk⟩ := lip.exists_lipschitzOnWith_of_compact
     ((isCompact_Icc.image_of_continuousOn cp).union (isCompact_Icc.image_of_continuousOn cq))
   have eq := ODE_solution_unique_of_mem_Icc_right (v := fun _ => F) (s := fun _ => S)
-    (fun _ _ => hk) cp (fun _ hs => (h.1.history_deriv (Ico_subset_Icc_self hs)).hasDerivWithinAt)
+    (fun _ _ => hk) cp (fun _ hs => (h.history_deriv (Ico_subset_Icc_self hs)).hasDerivWithinAt)
     (fun r hs => Or.inl ⟨r, Ico_subset_Icc_self hs, rfl⟩)
-    cq (fun _ hs => (h'.1.history_deriv hs.1).hasDerivWithinAt)
+    cq (fun _ hs => (h'.history_deriv hs.1).hasDerivWithinAt)
     (fun r hs => Or.inr ⟨r, Ico_subset_Icc_self hs, rfl⟩)
-    (by simp [history, h.2.1, h.2.2, h'.2.1, h'.2.2])
-  simpa [history, read_distances] using
-    congrArg (fun z => (distances z).r01) (eq (right_mem_Icc.mpr ht))
+    (by simp [history,hp,hv])
+  have e := congrArg distances (eq (right_mem_Icc.mpr ht))
+  simp only [history,read_distances,Sides.mk.injEq] at e
+  have self (x : V3) : separation x x = 0 := by simp [separation]
+  fin_cases i <;> fin_cases j <;> simp only [self] <;>
+    first | exact e.1 | exact e.2.1 | exact e.2.2 |
+      (rw [separation_symm, separation_symm (q t _)]
+       first | exact e.1 | exact e.2.1 | exact e.2.2)
+
+theorem base_unique {μ t : ℝ} {p v q w : Path 3}
+    (h : Launch μ (Icc 0 t) p v) (h' : Launch μ (Ici 0) q w) (ht : 0 ≤ t) :
+    separation (p t 0) (p t 1) = separation (q t 0) (q t 1) :=
+  pair_unique h.1 h'.1 ht (h.2.1.trans h'.2.1.symm) (h.2.2.trans h'.2.2.symm) 0 1
 
 /-- Common mass `a/d`, physical time `n/e`, requested width `2⁻ᵖ`. -/
 structure Query where

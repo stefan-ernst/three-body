@@ -796,6 +796,45 @@ above use different boundary data. This test does not settle the
 convergence of TB-27 shooting, power-log coefficient production for
 general inputs, or computational cost.
 
+**Result and second overlap check (2026-12-16).** The [spatial theorem](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialPrediction.lean)
+proves openness and exhibits nonplanar relative motion for every
+positive mass triple at a suitable scale. With the [explicit finite
+launch hypotheses](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialForce.lean)
+it gives a [global solution](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/SpatialNewton.lean)
+and a full distance width `≤ Rt/2ⁿ` after `n` terms for every pair
+and every `t ≥ 0`. This is a bound on exact Taylor truncation, not
+bit cost or a method of computing the spatial coefficients yet.
+
+* A second pass using `Chazy extension:lean in:file` found a closer
+  antecedent inside the Maderna–Venturelli submission:
+  [ChazyTube.lean](https://github.com/SkidanovAlex/leaneval-deepseek/blob/1c9573f094ae097630c155731b11519d3ce27e52/annals_viscosity_solutions/Submission/NBody/ChazyTube.lean).
+  `invariant_tube` and `exists_asymptotic_velocity_of_tube` take an
+  existing solution on `[t₁,∞)`, force and noncollision hypotheses on
+  a real ball, and small position/velocity errors. They control the
+  motion and its limiting shape. A shift of time alone is no distinction.
+  What we sought here is the **complex parameter radius and explicit
+  finite-launch distance order**. Neither that source nor the beam
+  contraction above provided this bound in the inspected statements.
+* [Nagy's N-body draft](https://thalens.org/papers/phy_nbody_latent_solution/paper.pdf)
+  distinguishes smooth periodic seams from general windows (Thms 1,
+  3 and 6). The [Padé draft](https://thalens.org/papers/phy_practical_pade_3body/paper.pdf)
+  assumes a minimum separation on a solution interval and chains
+  expansions in time. I did not locate the claimed Lean artifacts by
+  filename. [PaperLib's TaylorRecurrence](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumericalAnalysis/TimeIntegration/TaylorRecurrence.lean)
+  is relevant general coefficient algebra to compare before TB-31.
+* [Liu's preprint](https://zenodo.org/records/20398510), §§4.1 and
+  4.4, starts Algorithm 4.8 with a two-body reference solution,
+  advances a homotopy by predictor/corrector steps, and can return
+  “maximum steps exceeded”. Lemma 4.9 invokes Assumptions 3.11–3.13.
+  The stated operation count depends on homotopy steps and time samples.
+  This is an important precedent for parameter continuation; it differs
+  from a single disk about free dilation with an advance term count.
+  Checked the PDF text, not the preprint's proofs or benchmarks.
+* The GitLab public project search for `three-body`,
+  `threebody`, `Chazy` and `celestial mechanics` was metadata only.
+  Rechecked flyryan through `4c5434b` (further documentation), bentley-14
+  and jspaulding42. No exclusion of parallel work follows from this search.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

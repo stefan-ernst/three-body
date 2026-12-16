@@ -20,6 +20,9 @@ same unit launch using just arithmetic, `√2` and one logarithm at the
 requested time in each finite approximation. A [checked power-log formula](#certify-a-power-log-formula)
 encloses the base at `t=1,048,575` to 44 bits without time steps. For a single
 query the sequential solver was faster in all our comparisons.
+[A spatial convergence theorem](#how-many-terms-for-a-spatial-launch)
+also gives an advance bound on the number of terms for an open set
+of initial conditions, with examples for every positive mass triple.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
 and the [prior-work comparison](PRIOR_WORK.md).
@@ -34,6 +37,38 @@ lake exe orbit             # circular triangle with and without a vertical kick
 
 The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installed,
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
+
+## How many terms for a spatial launch?
+
+Let `P` and `V` be the nine initial position and velocity coordinates.
+Choose `R > 0`. The following strict inequalities use only the launch:
+
+* The masses are positive and their sum is less than `R³/64`.
+* For each pair, the positions differ by more than `R` along at
+  least one coordinate axis. The axis can depend on the pair.
+* Every component of `V − 5P` has absolute value less than `R/100`.
+
+This is a sufficient test for widely separated, rapidly expanding
+systems. [Lean proves](ThreeBody/SpatialPrediction.lean) that this set
+is open in all 21 inputs. For **every** positive mass triple some
+scale `R` admits a launch in which a relative velocity points out of
+the initial triangle's plane. [The global solution](ThreeBody/SpatialNewton.lean)
+has all pair distances at least `R(1+5t)/2` for all `t ≥ 0`.
+
+For any pair, any physical time `t ≥ 0` and natural numbers `p,k`:
+
+```text
+R t ≤ 2^k  ⇒  p+k Taylor terms suffice for absolute interval width 2^(−p).
+```
+
+The series is in a parameter that changes both velocity and gravity,
+not in time. [Play.lean](Play.lean) checks the example `m=(1,2,3)`,
+`P=((0,0,0),(10,0,0),(0,12,0))`, `V=((0,0,0),(50,0,0),(0,60.05,0.05))`.
+With `R=8` and `t=1,048,575`, `k=23` works: **87 terms for 64 bits**.
+This proves a truncation bound. The spatial coefficients still involve
+integrals; the earlier Go evaluator is specific to the symmetric launch.
+See [derivation and costs](COST.md#spatial-truncation-tb-29) and
+[overlapping work](PRIOR_WORK.md#tb-28--public-overlap-check-for-spatial-escape).
 
 ## A distance with a direct formula but no finite linear predictor
 

@@ -14,11 +14,42 @@ import ThreeBody.Prediction
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
 import ThreeBody.Scatter
+import ThreeBody.SpatialPrediction
 import ThreeBody.SquareRoots
 import ThreeBody.UniformError
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+-- All three masses and all 18 Cartesian launch entries may vary.
+#check Spatial.Admits.query
+#print axioms Spatial.isOpen_admits
+#print axioms Spatial.spatial_witness
+#print axioms Spatial.Admits.solves
+#print axioms Spatial.Admits.separation_bound
+#print axioms Spatial.Admits.analytic
+#print axioms Spatial.Admits.distance
+#print axioms Spatial.Admits.query
+
+-- Body 2 has velocity out of the initial triangle's plane. At T=2^20−1,
+-- R=8 leaves k=23, hence 87 terms for 64 bits of absolute width.
+private noncomputable def launch3 : Spatial.Input :=
+  ⟨![1,2,3], ![0, ![10,0,0], ![0,12,0]], ![0, ![50,0,0], ![0,60+1/20,1/20]]⟩
+
+example {x v : Path 3} (s : Solves launch3.m (Set.Icc 0 1048575) x v)
+    (hx : x 0 = launch3.p) (hv : v 0 = launch3.v) (i j : Body) :
+    2*|separation (x 1048575 i) (x 1048575 j)-launch3.read 1048575 87 i j| ≤ 1/2^64 := by
+  have h : Spatial.Admits launch3 8 := by
+    constructor
+    · norm_num
+    · intro i; fin_cases i <;> norm_num [launch3]
+    · norm_num [launch3,Fin.sum_univ_three]
+    · intro i j hij
+      fin_cases i <;> fin_cases j <;> try contradiction
+      all_goals first | (use 0; norm_num [launch3]; done) | (use 1; norm_num [launch3])
+    · intro i k; fin_cases i <;> fin_cases k <;> norm_num [launch3]
+  exact h.query (by norm_num) s hx hv 64 23 (by norm_num) i j
 
 -- Run with `lake env lean Play.lean`, or step through the proof in the Lean editor.
 #check lift_solution
