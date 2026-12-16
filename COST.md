@@ -85,6 +85,63 @@ They describe the upstream statements, not a fresh replay of the proofs.
   matters. This is a draft, distinct from the checked term budgets.
   The fixed-time hard instances permit unbounded mass ratios.
 
+## Parabolic control (TB-19)
+
+**Launch.** Take the mass-centered unit triangle from `Circular.a` and its
+quarter-turn `Circular.b`. At zero the positions are `a` and velocities
+are `2√(M/2) b` for total mass `M`. This fixes phase, orientation, drift
+and length scale. [Parabolic.solves](ThreeBody/Parabolic.lean) supplies the
+global solution. The inputs are the tag for this family and three positive
+rational masses, not rounded Cartesian states. No square roots or orientation
+recovery are needed for a distance query.
+
+**Eliminate the clock.** For `x = r−1 = s² ≥ 0` the equation for `s` gives
+`2x(x+3)² = 9MT²`. The left side strictly increases on `x ≥ 0`. Squaring
+loses the sign of `s` but preserves the unique distance, even for negative
+time. This calculation does not recover a signed phase for the whole state.
+
+Use the common denominator representation `(a/d,b/d,c/d)` of the masses
+and time `t/e`. Put `Q = 2ᵖ`, `A = 9(a+b+c)t²`, and `R = A Q³`. Define
+
+```text
+F(k) = 2 d e² k (k+3Q)².
+```
+
+`F(k) ≤ R < F(k+1)` certifies `r ∈ [(Q+k)/Q,(Q+k+1)/Q)`. Equality goes
+to the lower endpoint. Because `F(k) ≥ k³`, the initial upper bound
+`2^N` suffices for `N = 1 + floor(log₂(R)/3)` using integer log with
+`log₂(0) = 0`. Test each bit of `k` from high to low, keeping it exactly
+when the resulting candidate satisfies `F(k) ≤ R`. Even at `t=0` this
+terminates (one comparison). No intermediate physical times are queried.
+
+**Formal guarantees.** In [DistanceCertificate.lean](ThreeBody/DistanceCertificate.lean),
+`side_unique` identifies the branch; `initial_upper`, `search_spec` and
+`answer_correct` prove the initial bound, inductive search invariant and
+end-to-end result. `steps_le` proves `N ≤ p + floor(log₂(A)/3) + 1`.
+`verify` checks the actual interval and agreement with the reference
+search using the two adjacent tests, without repeating the search.
+`Play.lean` includes a negative-time dyadic boundary case.
+
+**Bit estimate.** Let `L = 1+B+H+p`. Reducing a fixed number of fractions
+and forming the common denominator by gcd/lcm take `O(B²+H²)` bit operations
+with classical arithmetic on compact inputs. Retain `O(B)` launch bits.
+The common denominator divides the product of three denominators. Hence
+`A` has `O(B+H+1)` bits, `N = O(L)` and every candidate, product and
+endpoint has `O(L)` bits. Each comparison takes `O(L²)` bit operations
+by schoolbook arithmetic. The search therefore takes `O(L³)` bit operations
+and `O(L)` working bits in an iterative implementation. The certificate
+has `O(L)` bits and its two checks cost `O(L²)` bit operations. Decimal
+I/O of canonical integers fits the same bound by elementary conversion.
+Count extra input text if accepting redundant digits or unreduced fractions.
+These are algorithmic upper bounds; the bit estimates are a paper analysis,
+not formal runtime theorems about `math/big` or the Lean kernel.
+
+For a fixed launch, precision and integer `T`, the number of search steps
+is at most logarithmic in `2+|T|`. Bit work need not be logarithmic.
+For the [Go replay](README.md#run-a-direct-prediction-go-124-and-lean)
+at `T = 2¹⁰⁰`, masses `1,2,5` and `p = 64`, the offset is
+`7134336677672668707524229349517226858218`, with 133 comparisons.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

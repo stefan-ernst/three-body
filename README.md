@@ -38,8 +38,37 @@ r(t) = 1 + s²
 ```
 
 This inverts Barker's equation `s + s³/3 = κt`. It takes no intermediate
-orbit samples. These are exact real identities; the cost of computing the
-roots to a requested precision is a separate question.
+orbit samples. For a certified numerical answer we can avoid evaluating
+the radicals altogether.
+
+### Run a direct prediction (Go 1.24 and Lean)
+
+After `lake build`, supply a signed rational time, fractional bits `p`
+and three positive rational masses. Write fractions explicitly (`2/3`).
+The output is a half-open interval containing **each** pair distance.
+
+```sh
+go test ./...
+go run ./cmd/parabolic -time 1 -bits 8 2/3 2/3 2/3
+# [427/256, 428/256)
+# width = 2^(-8); comparisons = 10
+
+go run ./cmd/parabolic -time -13/24 -bits 2 -lean 1/2 5/6 2/3 | lake env lean --stdin
+
+# 2^100 time units, 64 fractional bits, 133 comparisons
+go run ./cmd/parabolic -time 1267650600228229401496703205376 -bits 64 1 2 5
+go run ./cmd/parabolic -time 1267650600228229401496703205376 -bits 64 -lean 1 2 5 | lake env lean --stdin
+```
+
+[`DistanceCertificate.lean`](ThreeBody/DistanceCertificate.lean) proves
+the integer search terminates and encloses the physical distance with
+width `2⁻ᵖ` for every valid query. `-lean` emits a proof for the specific
+request, including the displayed endpoints and equality with Lean's own
+search result. Inspect `request` for the exact inputs: `⟨a,b,c,d,t,e,p⟩`
+means masses `(a/d,b/d,c/d)` and time `t/e`. Lean checks the certificate,
+not the Go source or its argument parser. See the [cost analysis](COST.md#parabolic-control-tb-19).
+
+### Which predictors fail?
 
 Now let a predictor choose any finite dimension, constant real matrix `A`,
 initial vector and fixed polynomial `P`, even after seeing this entire orbit.

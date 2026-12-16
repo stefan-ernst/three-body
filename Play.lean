@@ -1,6 +1,7 @@
 module
 
 import ThreeBody.Collinear
+import ThreeBody.DistanceCertificate
 import ThreeBody.Koopman
 import ThreeBody.Prediction
 import ThreeBody.UniformError
@@ -106,3 +107,18 @@ example (g : Signal) (hg : StepModel g) (C : ℝ) :
   have hp : g ∈ polynomialOutputs 1 := Algebra.subset_adjoin (Or.inl hg)
   simpa [radius, Parabolic.edge _ _ (show (0 : Body) ≠ 1 by decide)] using
     (Parabolic.unbounded_error hm one_pos hp C).1
+
+-- Total search in physical time and a separately checkable answer.
+#check Parabolic.Query.answer_correct
+#check Parabolic.Query.steps_le
+#print axioms Parabolic.side_unique
+#print axioms Parabolic.Query.answer_correct
+#print axioms Parabolic.Query.steps_le
+#print axioms Parabolic.Query.verify
+
+-- At T = -13/24 with total mass 2 we land exactly on the lower endpoint.
+def backward : Parabolic.Query := ⟨3, 5, 4, 6, -13, 24, 2⟩
+example : backward.DistanceIn (5/4) (6/4) ∧ backward.answer = 1 := by
+  simpa using backward.verify 1 5 6 4 (by decide +kernel)
+example : backward.check 0 = false := by decide +kernel
+example : backward.answer = 1 := by decide +kernel

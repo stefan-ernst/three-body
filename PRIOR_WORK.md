@@ -157,7 +157,11 @@ whole history uniquely does not tell us how to evaluate that output.
 **Cost versus horizon.** [TB-10's cost contract](https://github.com/stefan-ernst/three-body/blob/main/COST.md)
 defines the input classes, precision, collision promise and accounting
 for a single certified pair distance. TB-19 uses the parabolic launch
-as a control. TB-16 compares against a validated baseline. Timing a
+as a control. Its [direct evaluator](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/DistanceCertificate.lean)
+eliminates Barker's anomaly and bisects the resulting monotone cubic with
+integers. The Lean proof covers the search, comparison budget and width;
+the [bit-cost estimate](https://github.com/stefan-ernst/three-body/blob/main/COST.md#parabolic-control-tb-19)
+uses ordinary schoolbook arithmetic. TB-16 compares against a validated baseline. Timing a
 program and proving a bit-complexity bound are separate tasks.
 
 Use `flyryan/three-body-lean` as a reference for [distance observations](https://github.com/flyryan/three-body-lean/blob/6ae5f73da9940d99f606b4f19049d8762ddc6be8/docs/SideRecord.md),
