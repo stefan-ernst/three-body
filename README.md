@@ -4,6 +4,9 @@ Newtonian gravity in three dimensions, with positive masses, `G = 1`, and
 labeled bodies 0, 1 and 2. The proofs use real numbers. `Orbit.lean` is a
 separate floating-point simulation.
 
+See [Prior work and open questions](PRIOR_WORK.md) for the published
+equations, related Lean proofs, and the scope of the results below.
+
 ```sh
 lake build
 lake env lean Play.lean    # inspect theorem statements, axioms and worked examples

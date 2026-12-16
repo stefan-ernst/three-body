@@ -1,0 +1,14 @@
+# Three-body research
+
+Read the local [Windshift guide](WINDSHIFT.md) before working on tracked items.
+This repository uses workspace **TB** (Three Body), epic **TB-1**. If the guide
+is missing, configure `ws` for TB and run `ws -w TB config docs`. Keep the
+generated guide and `ws.toml` local.
+
+Read the item with `ws -w TB task get <key>`, update its status, and record
+the result, sources, checks and upstream commit in a comment before closing it.
+Include the key in the commit subject.
+
+Run `lake build` and `lake env lean Play.lean` for proof changes. Keep the
+domain and quantifiers explicit, distinguish simulations from proofs, and
+update [the prior-work comparison](PRIOR_WORK.md) when making research claims.
