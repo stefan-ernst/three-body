@@ -8,9 +8,10 @@ one point. We do not know how to obtain that function efficiently.
 
 | ID | Question for contributors | What we have |
 | --- | --- | --- |
-| [R1](research/R1.md) | Can a scalar formula supply the derivatives that reveal the other bodies? [Discuss R1](https://github.com/stefan-ernst/three-body/issues/3) | A fixed order (seven) suffices on paper, including equal masses. Lean checks the two-source inversion algebra. |
-| [R2](research/R2.md) | How can we construct and certify a fixed-date map without following its characteristics? [Discuss R2](https://github.com/stefan-ernst/three-body/issues/1) | An endpoint identity checked in Lean for tangent fields, and a paper uniqueness test with a boundary condition at large scale. |
-| [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? [Discuss R3](https://github.com/stefan-ernst/three-body/issues/2) | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
+| [R1](research/R1.md) | Can a scalar formula supply the derivatives that reveal the other bodies? | A fixed order (seven) suffices on paper, including equal masses. Lean checks the two-source inversion algebra. |
+| [R2](research/R2.md) | How can we construct and certify a fixed-date map without following its characteristics? | An endpoint identity checked in Lean for tangent fields, and a paper uniqueness test with a boundary condition at large scale. |
+| [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
+| [R4](research/R4.md) | Can we sum a block of the nonlinear series without generating the prefix? | [Six-page note](paper/clock-obstruction.pdf): why a single analytic clock cannot generally turn the problem into linear recurrences with polynomial coefficients. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,
@@ -58,9 +59,9 @@ does not rule out implicit inversion or other special functions.
 
 ## Contribute or cite
 
-Use the ID and the note's title in an [issue](https://github.com/stefan-ernst/three-body/issues)
-or pull request. A counterexample to a stated implication, an earlier
-source with the same inputs, or a proof of one missing step is useful.
-For a fixed citation, open the note on GitHub and press **y** to get
-the commit permalink. Keep the ID if a problem is resolved and link the
-proof from its note.
+The versioned notes are the research record. Cite the ID, title, version
+and revision. Each note links to its first published version. A counterexample
+to a stated implication, an earlier source with the same inputs, or a
+proof of one missing step is useful. Contributions can cite the relevant
+ID and section directly. Keep the ID when a question is resolved and
+link the proof from its note.

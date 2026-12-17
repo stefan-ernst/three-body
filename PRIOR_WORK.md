@@ -18,6 +18,79 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · Can a clock give the scalar a linear recurrence?
+
+**Intake and proposal, 17 December 2026.** A concrete route to R1–R2
+would be a univariate D-finite function of an auxiliary clock. Its
+Taylor coefficients would satisfy a fixed linear recurrence with
+polynomial coefficients in the index, a prerequisite for certain
+fast summation methods, not a cost guarantee. Allow different equations
+at different launches. Can such a clock traverse the whole real orbit?
+
+- GitHub searches for Kepler singularities, analytic continuation,
+  three-body series, Euler variations, D-finite recurrences and
+  Harris–Sibuya included the pin and flyryan `421224c2`, branches,
+  issues, PRs and visible forks. [The pinned series](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/Series.md)
+  uses nonlinear products and a quotient readout. It does not assert
+  D-finiteness of an actual Cartesian coordinate.
+  [ore_algebra](https://github.com/mkauers/ore_algebra/blob/a9bce94221c11ae142a0e95e26baa8987783d246/src/ore_algebra/analytic/analytic_continuation.py)
+  continues a supplied linear equation; [Johansson's Lean formalization](https://github.com/fredrik-johansson/holonomic-sums/blob/1b7e6b27eea01b981952b8538e952c647bb0ab20/lean/ZetaF/Holonomic/ThetaOperator.lean)
+  formalizes the operator-to-coefficients rule. Checked their branches,
+  PRs, issues and visible fork samples. Neither derives such an operator
+  for this flow. [Costin–Dunne Thm 8](https://arxiv.org/abs/2009.01962)
+  uses continuation geometry and growth data not given at launch.
+- [Flajolet–Gerhold–Salvy Thm 1](https://algo.inria.fr/flajolet/Publications/FlGeSa05.pdf)
+  limits the singularities of D-finite germs. Counting critical values
+  of the Kepler inverse in physical time would miss a clock that simply
+  uses eccentric anomaly. Instead use [Harris–Sibuya](https://doi.org/10.1016/0001-8708(85)90113-6)
+  as stated and reproved in [Hillar Prop. 1.1](https://arxiv.org/abs/math/0309124):
+  a function and its reciprocal satisfying linear ODEs over a
+  characteristic-zero differential field have algebraic logarithmic
+  derivative over that field.
+- [Zhou–Long §2.1](https://arxiv.org/abs/1510.06822) gives the Euler
+  configurations for all masses and studies planar elliptic stability.
+  [Chenciner–Féjoz §1.1](https://arxiv.org/abs/0807.0427) derives the
+  vertical equation along any planar solution. [Combot's thesis ch. 5](https://www.imcce.fr/content/medias/publications/publications-recherche/theses-habilitations/docs/Combot_These.pdf)
+  studies integrability at nonzero angular momentum. Meromorphic first
+  integrals in involution, [finite Liouvillian formulas](#tb-49--which-general-formulas-can-be-excluded)
+  and a D-finite Cartesian germ after a clock change are different tests.
+
+**Decision before implementation.** Vary the vertical output around a
+planar elliptic Euler orbit. The clock variation multiplies zero vertical
+velocity. Two rotations supply the phase and reciprocal; two normal
+variations supply a second-order equation. After differentiating once
+in eccentric anomaly it has a simple pole. Prove that the two solutions
+together generate unbounded pole orders if the phase is transcendental
+over the clock's algebraic function field. Then check what algebraic
+phase implies for real revolutions, and use analytic minors to address
+launch-dependent operator bounds. A special ellipse here tests the
+general expression class. No numerical experiment or priority claim.
+
+**Quotient recheck.** [Singer Def. 1.3.2 and Prop. 1.3.20](https://arxiv.org/abs/0712.4124)
+give simplicity and the torsor description of a Picard–Vessiot ring.
+Compared [the Lean PV development](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/FieldTheory/DifferentialGalois/PicardVessiot.lean)
+including its simple-ring construction, repository branches and samples
+of issues, PRs and forks. [Mityagin Prop. 0](https://arxiv.org/abs/1512.07276)
+gives the measure-zero step. A common boost supplies physical time,
+so the eccentric anomaly is in the PV field with its phase. Valuations
+at height one force the phase and a translate to be units. Applying
+Harris–Sibuya twice then forces an algebraic phase. This extra argument
+is needed because D-finite germs are not closed under division.
+
+**Result.** [R4 paper, §§1–4](paper/clock-obstruction.pdf) gives a
+countable analytic exceptional set bound for each fixed clock family
+on the stated domain, including simultaneous D-finiteness of a specified
+analytic numerator and denominator. §5 uses the pin's `SpatialSeeds`,
+`SpatialSeries`, `SpatialRead`, `SpaceData`, `SpaceMajorBase` and
+`SpaceCertificate`: chart and weight choices, finite coefficient
+formulas and the quadratic-over-height-squared position readout give a
+countable algebraic exceptional set bound for simultaneous P-recursiveness
+of the normalized series. This does not classify rational launches or
+bound the cost of nonlinear summation. [ClockPole.Pole.independent](ThreeBody/ClockPole.lean)
+checks the abstract derivative-pair obstruction of §3.1, not the PV
+extension or the full theorem. [R4](research/R4.md) isolates the
+remaining block problem. No efficient direct scalar evaluator yet.
+
 ## TB-55 · One distance as a function of launch
 
 **Intake before formalization, 17 December 2026.** At fixed masses and

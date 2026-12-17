@@ -15,6 +15,12 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
+**Latest research:** [Can a change of clock make three-body motion
+D-finite?](paper/clock-obstruction.pdf) The draft tests whether one
+analytic clock can turn the launch series into fixed linear recurrences
+with polynomial coefficients. [R4](research/R4.md) states what this
+rules out and asks how to sum the nonlinear recurrence directly.
+
 **Can we predict all positions and velocities at a distant physical time
 without tracing the intervening orbit?** [Yes, to any prescribed accuracy
 on the maximal collision-free interval](#what-if-the-launch-fails-both-tests).

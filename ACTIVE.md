@@ -18,6 +18,13 @@ Integrating the characteristic would reproduce the orbit. The missing
 step (TB-56) is to solve that identity directly and bound evaluation cost.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-56 finding.** [R4](research/R4.md) rules out simultaneous
+P-recursiveness of the pinned series for almost every spatial launch
+on paper. The [Lean pole lemma](ThreeBody/ClockPole.lean) checks one
+step. Look for an exact identity for a weighted coefficient block that
+does not generate the prefix, or a different nonlinear representation.
+Even a fast block calculation needs a physical-time cost argument.
+
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),
 launch data determine a convergent series, a unique clock inverse and

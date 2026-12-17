@@ -1,4 +1,19 @@
-# Finite power-log prediction for the spatial Newtonian three-body problem
+# Research drafts
+
+## R4 · Can a change of clock make three-body motion D-finite?
+
+[PDF](clock-obstruction.pdf) · [Typst source](clock-obstruction.typ) ·
+[Open problem](../research/R4.md) · [Lean pole lemma](../ThreeBody/ClockPole.lean)
+
+Sections 1–4 test a general analytic clock and one Cartesian output.
+Section 5 applies the quotient result to the pinned normalized series.
+The full theorem is a paper proof for review. To rebuild from the root:
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/clock-obstruction.typ", output="paper/clock-obstruction.pdf")'
+```
+
+## Finite power-log prediction for the spatial Newtonian three-body problem
 
 [Review draft (PDF)](whole-curve.pdf) · [Typst source](whole-curve.typ)
 
