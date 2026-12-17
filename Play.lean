@@ -4,6 +4,7 @@ import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
 import ThreeBody.ClippedDomain
+import ThreeBody.ClusterWindow
 import ThreeBody.ClockPole
 import ThreeBody.Collinear
 import ThreeBody.CouplingImpulse
@@ -38,6 +39,13 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms ClusterWindow.contract
+#print axioms ClusterWindow.node_eq
+#print axioms ClusterWindow.outside
+#print axioms ClusterWindow.shift
+#print axioms ClusterWindow.step_moment
+#print axioms ClusterWindow.test
 
 #print axioms PinnedTorus.secular
 #print axioms PinnedTorus.gram

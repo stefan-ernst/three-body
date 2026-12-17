@@ -18,6 +18,70 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · Contractions before spectral extrapolation
+
+**Before implementation, 17 December 2026.** Can the R10 contractions
+be made *inside the launch series*, then evaluated without the R9
+assumption about growth of nearby orbits? In particular, can we avoid
+recovering the individual frequencies of a nearly resonant cluster?
+
+- Rechecked flyryan `421224c2`, branches, issues, PRs and visible fork.
+  The pin's [BA](foundation/three-body-lean/docs/drafts/zero_momentum_words.md)
+  uses returns up to rotation in an existence problem. It does not
+  recognize such a return from a specified rational launch. Compare
+  [LeanPool ActionPoisson](https://github.com/LeanPool/lean-pool/blob/b272996dbfa17da5df40e600a380972882730250/LeanPool/PoincareThreeBody/ActionPoisson.lean)
+  for canonical pairings and [LaunchVariation](ThreeBody/LaunchVariation.lean)
+  for tangent pairings. Poisson invariance and iterated Leibniz are
+  classical. [Biscani–Izzo](https://arxiv.org/abs/2105.00800) and
+  [heyoka nbody](https://github.com/bluescarni/heyoka/blob/5aefa82e08c495c28d1c378b549b4e71889c1bbd/src/model/nbody.cpp)
+  concern Taylor integration. Use the one-sided [coefficient cells](paper/capped-date.pdf)
+  instead, now with a boundary functional.
+- [Laskar, Thms 1–2](https://arxiv.org/abs/math/0305364),
+  [Luque–Villanueva, Remark 2.3 and Prop. 2.4](https://doi.org/10.1016/j.physd.2022.133344),
+  [Tong–Li, Cor. 3.5](https://arxiv.org/abs/2205.09496) and
+  [Daubechies–Lu–Wu](https://arxiv.org/abs/0912.2437) compare windowed
+  recovery, refinement from a sample, averaging and reassignment.
+  Rechecked NAFFlib branches, issues/PRs and visible forks;
+  [Prony.jl](https://github.com/IlianPihlajamaa/PronyMethod.jl/blob/2a132488dffee18f9db43313f8881a6725b8510e/src/Prony.jl)
+  fits exponential bases on an equidistant sample. Here neither a
+  signal sample nor an initial line estimate is given.
+- [Batenkov et al., Def. 3.1 and Thm 3.2](https://arxiv.org/abs/1809.00658)
+  bound Fourier matrix conditioning with an intra-cluster separation.
+  [Batenkov–Yomdin](https://arxiv.org/abs/1306.1097) use decimated
+  samples for Prony inversion. We need only one smooth functional of
+  the local measure, not node recovery. [Basu, Thm 2.27](https://arxiv.org/abs/1409.1534)
+  prices real quantifier elimination at fixed dimension and degree.
+
+**Decision.** Use gamma windows of consecutive orders to get local
+rational moments. Absorb the common power into unknown complex weights.
+Find any bounded feasible list by fixed-size polynomial tests.
+Interpolate the requested date times a smooth partition on the union
+of true and candidate nodes. Divided differences should charge date
+length times cluster size, without inverse internal gaps. Derive the
+spectral assumptions for relative returns and compare with R9; keep the
+cost of establishing an infinite-tail promise distinct from checking
+the finite calculation. No inference of novelty from the search.
+
+**Result, for review.** [Cluster window](paper/cluster-window.pdf)
+§2 moves each bracket inside the ordinary Lie series. Sections 3–7
+derive a polynomial cost under quantitative compactness and spectral
+bounds. For `d=2b−1` the local date loss has power `d`, independent of
+within-cluster gaps; finite differences show this power is necessary
+for these moments at fixed window order. This is not a lower bound
+on Newtonian prediction. The filter integrals are absolutely convergent
+boundary sums in a one-sided launch disk. The auxiliary coefficients
+encode window information even though no trajectory samples are used.
+[Lean](ThreeBody/ClusterWindow.lean) checks iterated contraction,
+off-window suppression and the moment test under Newton coefficient
+bounds. The analytic estimates and cost are paper arguments.
+
+In §8 relative returns with a promised period upper bound require
+at most nine local lines, without knowing the actual period or angle.
+Analytic Diophantine tori with quantitative bounds allow arbitrary
+transverse growth. In contrast to the R9 finite-date verifier, a fit
+here cannot certify the tail promise. That missing step is
+[R11](research/R11.md).
+
 ## TB-56 · Recovering the frequencies through a prescribed point
 
 **Before implementation, 17 December 2026.** Can a finite calculation
