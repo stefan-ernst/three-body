@@ -19,6 +19,7 @@ import ThreeBody.LogClock
 import ThreeBody.ParityBlock
 import ThreeBody.PhaseExample
 import ThreeBody.Prediction
+import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
 import ThreeBody.ReturnPrefix
@@ -34,6 +35,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms PrefixInverse.ray
+#print axioms PrefixInverse.budget
+#print axioms PrefixInverse.project_mem
+#print axioms PrefixInverse.project_dist
+#print axioms PrefixInverse.recover
 
 #print axioms ParityBlock.term
 #print axioms ParityBlock.exact_model

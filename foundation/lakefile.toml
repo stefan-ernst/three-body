@@ -1,5 +1,5 @@
 name = "threebody_foundation"
-defaultTargets = ["Bridge", "WholeArc", "EulerClock", "EulerTail", "Survivor", "AxialCorrection"]
+defaultTargets = ["Bridge", "WholeArc", "EulerClock", "EulerTail", "Survivor", "AxialCorrection", "PrefixClock"]
 # The two projects pin the same Mathlib revision. Share its checkout and cache.
 packagesDir = "../.lake/packages"
 
@@ -14,6 +14,9 @@ name = "LocalNewton"
 
 [[lean_lib]]
 name = "Bridge"
+
+[[lean_lib]]
+name = "PrefixClock"
 
 [[lean_lib]]
 name = "WholeArc"

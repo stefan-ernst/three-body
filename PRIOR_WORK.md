@@ -18,6 +18,64 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · What does an unweighted prefix encode?
+
+**Intake, 17 December 2026.** [R5](research/R5.md) requests signed
+moments through a binary-encoded level. Can a single sum with order
+zero already reveal the normalized state at that level? Does the
+physical three-body hardness theorem apply to this different problem?
+
+- [Flajolet–Odlyzko, Thm 1, (2.8)](https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf)
+  deforms a coefficient integral around a dominant singularity.
+  [Schädle–López-Fernández–Lubich §3](https://arxiv.org/abs/math/0504461)
+  use moving contours for sectorial convolution weights. Neither gives
+  an inverse state map for a moving, bounded orbit. Compared the Lean
+  [Darboux transfer theorem](https://github.com/xiangyazi24/AnalyticCombinatorics/blob/7a1157d76b30c95d646f2e908762702859fb83b8/AnalyticCombinatorics/Ch4/Analytic/TransferGeneral.lean)
+  and [Hankel definition](https://github.com/RamanujanMachine/an-infinite-family-of-apery-like-recurrences-for-eulers-constant/blob/240f9d310289dcd96dddb9e060e9166b44066474/lean/ThisWork/ContourDefinitions.lean).
+  [Johansson](https://arxiv.org/abs/1802.07942) and [FLINT](https://github.com/flintlib/flint/blob/47cfcea9a83321df209941d24016b7aef43c7440/src/acb_calc/integrate_gl_auto_deg.c)
+  cover certified analytic quadrature. [Bournez et al., Thm 2](https://arxiv.org/abs/1202.4407)
+  charge polynomial ODE evaluation by the **value** of elapsed time.
+  This is useful for local corrections, not jumps to a binary date.
+- Reviewed GitHub branches, issues, PRs and visible fork samples for
+  those three software projects and flyryan. Compared
+  [the pin](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec),
+  `SpatialBall`, `SpatialBallFlow`, `SpaceMajorField`, `SpaceComplexDisk`
+  and `SpaceExplicit`. The real ball is invariant, including for seeds
+  off the physical manifold. The published strip has scaled half-width
+  one; to reach both slit banks we must justify a wider strip.
+  [Horizon](foundation/three-body-lean/docs/Horizon.md), `SpatialProtection`,
+  `SpatialHours` and `SpaceMeterInverse` give algebraic horizon bounds
+  and cubic inverse control at nonzero spin, not fast binary-time flow.
+- [Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1), quantitative
+  Lemma 1.3 in Appendix E, gives an additive gap on a polynomial-time
+  family of rational, planar, ordinary launches. Check the **centered**
+  spin using Appendices B–C, especially the estimates just before
+  (211), and the final scaling (471). A multiplicative approximation
+  theorem alone would not give the required precision bound. Searches
+  for the paper number, authors, TQBF and three-body PSPACE did not
+  identify a Lean artifact we independently verified. We use the
+  preprint's reduction as an external theorem. Compare the different
+  input model of [flyryan draft AJ](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/docs/drafts/fixed_orbit.md):
+  one program-specified real velocity need not be rational.
+
+**Decision before implementation.** Deform the prefix integral on
+both slits. Near one, translate the autonomous flow by `log(2N)/2`;
+bound the other slit by `O(1/N)`. Test whether the resulting Hankel
+map minus identity contracts on the real ball. Use partial summation
+for higher moments. For physical inversion, a probe with very small
+height must have passed the protected window. At other probes test
+the undivided clock residual and apply the pin's inverse estimate.
+Keep the Turing reduction distinct from a fixed-launch time bound.
+No numerical experiment or priority claim.
+
+**Refinement after checking the search proofs.** The pin already has
+the stronger one-sided test `Shared.prior` in `SpaceSharedSign` and
+logarithmic search on a cache in `SpaceSharedCenter`. Use that test:
+only an earlier probe needs a height floor. Maintain a bracket with
+slack instead of detecting overshoot. The new cost question is how to
+supply arbitrary probes without building the cache. `SpatialInitialBudget`
+relates its protection constants to physical launch data.
+
 ## TB-56 · Compressed nonlinear coefficient blocks
 
 **Question and intake, 17 December 2026.** [R4](research/R4.md) asks

@@ -1,4 +1,5 @@
 import Bridge
+import PrefixClock
 import WholeArc
 import EulerClock
 import KeplerInverse
@@ -11,6 +12,9 @@ import CorrectedTideExample
 import CorrectedTideReplay
 
 open ThreeBody ThreeBody.Foundation
+
+#print axioms PrefixClock.cut_bound
+#print axioms PrefixClock.locate
 
 section
 open Survivor
