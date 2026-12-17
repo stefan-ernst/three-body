@@ -1,5 +1,9 @@
 # Three-body research
 
+Start with [the active working set](ACTIVE.md). Look up the relevant
+item headings in the long reference files as needed. Load [archived
+routes](archive/README.md) only when a task depends on them.
+
 Read the local [Windshift guide](WINDSHIFT.md) before working on tracked items.
 This repository uses workspace **TB** (Three Body), epic **TB-1**. If the guide
 is missing, configure `ws` for TB and run `ws -w TB config docs`. Keep the

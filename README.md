@@ -1,5 +1,7 @@
 # Three-body experiments in Lean
 
+[Active research](ACTIVE.md) · [Paused methods and limits](archive/README.md)
+
 Newtonian gravity in three dimensions, with positive masses, `G = 1`, and
 labeled bodies 0, 1 and 2. The proofs use real numbers. `Orbit.lean` is a
 separate floating-point simulation.
