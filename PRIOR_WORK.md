@@ -18,6 +18,78 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · Recovering the frequencies through a prescribed point
+
+**Before implementation, 17 December 2026.** Can a finite calculation
+from the launch certify the state and its derivatives on a bounded
+quasiperiodic orbit, without even sampling a short trajectory? The
+frequency, embedding, torsion and a truncation schedule are not inputs.
+
+- Rechecked flyryan HEAD `421224c2`, branches, issues, PRs and visible
+  fork. The pin's [AA, last section](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  derives Euler's growing shape mode for a sensitivity argument;
+  compare [Zhou–Long](https://arxiv.org/abs/1510.06822). Check its
+  projection on the **single** R1 observable with fixed rational data.
+  The [lift](foundation/EscapeLift.lean) needs transport from launch.
+  Compare [Xiao–Chang–Niu, §§I–II](https://arxiv.org/pdf/0907.2021)
+  on phase, curvature and cutting the torus.
+- [Luque–Villanueva, §§2–4](https://web.mat.upc.edu/jordi.villanueva/publications/freqanal.pdf)
+  extract and refine frequencies from iterates. [Tong–Li, Cor. 3.5](https://arxiv.org/abs/2205.09496)
+  give stretched exponential convergence for weighted averages.
+  [Ruth–Kulik–Burby](https://arxiv.org/abs/2505.08715) start without a
+  guess but use a trajectory, lattice recovery and least squares.
+  [NAFFlib](https://github.com/xsuite/nafflib/blob/9421088e4ab30f31759043556407510514096ea9/nafflib/naff.py)
+  windows a sample and refines an FFT estimate. No samples are supplied
+  here. [Fourier Methods for CAPS](https://github.com/esandivi9/Fourier-Methods-for-CAPS-of-Invariant-Tori)
+  validates a fiberwise hyperbolic skew product.
+- [Figueras–Haro, Prop. 2.9 and Thm 2.18](https://arxiv.org/abs/2304.10205)
+  give automatic triangularization and an a posteriori theorem with
+  commuting integrals. Their [planar application, §§2–3](https://arxiv.org/abs/2403.10152)
+  continues and refines prescribed frequencies. Rechecked KAM-dev
+  `b6af80d7`, branches, issues, PRs and public forks.
+  [G1](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Theorems/AposterioriKam.lean)
+  fixes frequency; [8](https://github.com/scottnarmstrong/KAM-dev/issues/8)
+  and [9](https://github.com/scottnarmstrong/KAM-dev/issues/9) distinguish
+  numerical confinement and spectral support from proof. Even an exact
+  nearby torus need not contain the specified point.
+
+**Decision.** Pin phase zero to launch and free the frequency. Bound
+the *left* inverse on finite sections by separation on a proof-only
+time interval; try dyadic seeds and refine by rectangular least squares.
+Independently verify finite-time errors via the symplectic adjoint.
+In twelve centered dimensions test rank five using the two transverse
+rotations as a symplectic plane. For R6 use a polygon in the universal
+cover, so no global section is assumed. Separate existence of an
+efficient solver on such tori from exhibiting rational points on them.
+
+**Recheck and R1 consequence.** [Pinned torus](paper/pinned-torus.pdf)
+§§1–8 use only subexponential divisor loss and do not require a twist
+inverse. The proof-only interval controls the rectangular Jacobian;
+the finite-date residual, not a guessed Diophantine constant or an
+empirical fit, certifies an answer. The rank-five condition concerns
+an exact immersion through this launch. No rational example of such
+rank is established. [Lean](ThreeBody/PinnedTorus.lean) checks components
+of the left bound and the nonlinear first-exit test. Section 9 applies
+AA's instability to explicit derivative **output** on one fixed rational
+launch rather than precision in varying inputs.
+
+**Before changing the decoder interface.** Reuse the TB-55
+[moment comparison](#tb-55--one-distance-as-a-function-of-launch):
+Nara–Ando, El Badia–Ha-Duong, Mathlib Vandermonde, the pin and
+[SourceMoments](ThreeBody/SourceMoments.lean). Their inversion step
+does not supply small launch partials. Keep canonical bracket values
+and differentiate the *whole* symmetric mass tag `Σ(M−m₂)x` at a
+tie. Its identity `(m₁−m₂)x₁` kills the potentially large derivative
+of the moving node. Compare the resulting output cost with the state
+itself; leave construction without prior state information open.
+
+**Result.** [§10](paper/pinned-torus.pdf) prices the contracted list
+in both directions with guard bits logarithmic in endpoint size and
+inverse separation, at fixed launch. The tag is requested only after
+certifying the projection. This is an equivalence, not an independent
+algorithm. `PinnedTorus.tag` checks differentiation after factorization;
+`growing` and `two_dates` check the algebra of the separate §9 barrier.
+
 ## TB-56 · One solve over the turn indices
 
 **Question before implementation, 17 December 2026.** Can a single

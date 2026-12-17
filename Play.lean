@@ -19,6 +19,7 @@ import ThreeBody.LaunchVariation
 import ThreeBody.LogClock
 import ThreeBody.ParityBlock
 import ThreeBody.PhaseExample
+import ThreeBody.PinnedTorus
 import ThreeBody.Prediction
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
@@ -37,6 +38,15 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms PinnedTorus.secular
+#print axioms PinnedTorus.gram
+#print axioms PinnedTorus.recover
+#print axioms PinnedTorus.adjoint
+#print axioms PinnedTorus.verify
+#print axioms PinnedTorus.two_dates
+#print axioms PinnedTorus.growing
+#print axioms PinnedTorus.tag
 
 #print axioms TurnIndex.earlier
 #print axioms TurnIndex.budget
