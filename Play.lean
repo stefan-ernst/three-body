@@ -26,6 +26,7 @@ import ThreeBody.LogClock
 import ThreeBody.ParityBlock
 import ThreeBody.PhaseExample
 import ThreeBody.PinnedTorus
+import ThreeBody.PlanetaryBlocks
 import ThreeBody.Prediction
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
@@ -66,6 +67,18 @@ open ThreeBody
 #print axioms TorusBlocks.graph_row
 #print axioms TorusBlocks.lift_bound
 #print axioms TorusBlocks.glue
+
+#print axioms PlanetaryBlocks.budget
+#print axioms PlanetaryBlocks.distinct
+#print axioms PlanetaryBlocks.locate
+#print axioms PlanetaryBlocks.fraction
+#print axioms PlanetaryBlocks.horizons
+#print axioms PlanetaryBlocks.grid_theorem
+#print axioms PlanetaryBlocks.tube
+#print axioms PlanetaryBlocks.retract
+#print axioms PlanetaryBlocks.coefficient
+#print axioms PlanetaryBlocks.chart_bound
+#print axioms PlanetaryBlocks.normal_tail
 
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy

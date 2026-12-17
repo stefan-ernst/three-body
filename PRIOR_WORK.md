@@ -23,6 +23,65 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-65 · Exact mesh launches near planetary tori
+
+**Question before implementation, 17 December 2026.** For some fixed
+rational masses, does a positive fraction of a twelve-dimensional
+dyadic grid admit one uniform polynomial bit bound for certified
+prediction out to `2^(cB)` at arbitrary precision? `B` is grid depth.
+
+- [Pinzari, Thm A, §3 (47), Thm 3.1](https://arxiv.org/abs/1310.0181v3)
+  gives positive measure and analytic Diophantine five-tori for the
+  spatial three-body problem with small planetary masses and separated
+  axes (`n₁=2,n₂=3`). For bounded domains and the precise lift use
+  [Chierchia–Pinzari, §§2,4–5, Prop. 8.1 and Thm 11.2](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf).
+  At `n=2` the same positive ten-dimensional measure set is suspended
+  over two constant canonical variables. Vary both; invert the analytic
+  coordinates with the moving Sun and the original clock. Condition
+  (11.1) permits a fixed positive rational mass scale. Thm 11.3 gives
+  four frequencies after full reduction; Remark 11.2 warns that a
+  reconstructed rotation can resonate. [Féjoz, Thm 63 and pp. 60–61](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz_2004_Arnold.pdf)
+  gives the ambient measure argument but states `C∞`, insufficient
+  by itself for the common complex strip.
+- [KAM-dev `b6af80d7`, G1](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Theorems/AposterioriKam.lean)
+  uses supplied embedding and frequency; its [planetary comparison](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/docs/explorations/planetary-and-nekhoroshev.md)
+  distinguishes the degenerate planetary theorem from nondegenerate
+  KAM. [Figueras–Haro](https://arxiv.org/abs/2403.10152) numerically
+  continue translated tori and refine a planar solution;
+  [NAFFlib `tune`](https://github.com/xsuite/nafflib/blob/9421088e4ab30f31759043556407510514096ea9/nafflib/naff.py)
+  uses sampled signals. Neither provides the proposed exact-grid cost.
+- [Pouly, Thm 7](https://arxiv.org/abs/1608.00135) charges polynomial
+  IVP length. At `dcfa48c` [AT](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  uses continuous laws with bounded density; [AL2–3](foundation/three-body-lean/docs/drafts/intrinsic_length.md)
+  charge a size clock of order `H` under uniform confinement and
+  separation. These are different from a grid fraction with cost
+  polynomial in `log H`. [R16 §§1–5](research/R16.md) and
+  [R16a §§1,3–6](research/R16a.md) supply the block and Green tests,
+  linear transport and fourth-order approximation on a fixed torus.
+  [TorusBlocks](ThreeBody/TorusBlocks.lean) and [BitBlocks](ThreeBody/BitBlocks.lean)
+  cover transport, gluing, contractions and verification separately.
+
+**Decision.** Use countable uniform budgets and outer measure to avoid
+selecting tori measurably. Damp just the graph and center. Compare the
+exact rounded lift to a nearby torus on a complex normal disk of radius
+`a H⁻³`; its drift should cost `O(H 2⁻ᴮ)`, leaving room for `c<1/4`.
+Expand to variable normal order on fixed phase charts before polynomial
+gluing. Audit the same successful search branch, including variable
+launch radicals and both signs, and count intersected mesh cells.
+The nearby torus will be neither the answer nor an algorithm input.
+
+**Result.** [R16c](research/R16c.md) proves the positive-fraction
+claim on paper for every fixed `0<c<1/4`. CP Thm 11.2 supplies the
+real family, not rational tori. Countable budgets and outer measure
+give uniform witnesses; the actual rounded solution stays in restart
+range. Cauchy in the scalar displacement parameter gives error
+`O(2⁻ᑫ)` at order `q` with only `O(q log(2H))` log size on a fixed
+chart. R16's finite test checks the exact launch at every precision.
+Eleven [Lean results](ThreeBody/PlanetaryBlocks.lean) include the
+grid implication and the two Taylor estimates. The assembly and
+cost proof remain on paper. This counts launches at each depth,
+without averaging the work or obtaining one infinite-time example.
+
 ## TB-56 · Correcting short extensions on the time interval
 
 **Question before implementation, 17 December 2026.** For the
