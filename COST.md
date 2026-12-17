@@ -2332,3 +2332,81 @@ reference `a=1` satisfies `Safe` with `H=3`. With `L=5832`, `D=2^−24`,
 `g=3·2^−24`, [Play.lean](Play.lean) excludes a summary of `2^32` values
 for `N=2^32` at error below `g/2`. This is a symbolic proof, not that
 many integrations. These constants are sufficient, not optimized.
+
+## Bounded motion approaching Euler rotation (TB-45)
+
+**Which launch?** One real initial state `(X(0),V(0))` specified below,
+with `G=1` and masses `(20/7,2/7,20/7)`. The ordering matters. The
+solution is for physical times `t ≥ 0`. All vector errors use the
+maximum over the three bodies of the Euclidean norm in space, so each
+coordinate satisfies the same bound.
+
+### Direct readout
+
+Set `e=(cos t,sin t,0)`, `f=(−sin t,cos t,0)` and
+
+```
+λ = √(2+√69)                  c = 2λ/(λ²+5)
+a = 10⁻⁶ exp(−λt)             q = a(e+c f)
+q' = a(f−c e) − λq
+trial = (−e+q, −20q, e+q)    speed = (−f+q', −20q', f+q')
+```
+
+These are inertial coordinates. The [mode calculation](foundation/EulerMode.lean)
+gives the linearized solution and bounds the nonlinear acceleration
+residual. The exact state differs from the formula. With `R=10⁻⁷`,
+`W(t)=exp(−6t)`, [EulerTail.forecast](foundation/EulerTail.lean) proves
+
+```
+‖X(t)−trial(t)‖ ≤ R W(t)       ‖V(t)−speed(t)‖ ≤ 6R W(t).
+```
+
+`late` gives both errors at most `2^−p` for `6t ≥ p`.
+[Check.lean](foundation/Check.lean) instantiates `t=2^100, p=256`.
+This is an error theorem, not a table of rounded outputs. For a rounded
+answer one could use `6t ≥ p+1` and reserve `2^−(p+1)` for evaluation.
+The formula takes a fixed number of real operations; trigonometric
+argument reduction, the input length of `t`, evaluation of the exponential
+or a certified cutoff, and rounding still cost bits.
+
+### Construction and launch cost
+
+Write `F(y,t)` for Newtonian acceleration at `trial(t)+W(t)y(t)` minus
+the derivative of `speed`. For `t<0` extend the forcing by its value
+at zero, only to obtain the derivative at launch. Let `J` integrate
+from the query date to infinity. The correction solves
+
+```
+y = W⁻¹ J J F(y)              X = trial + W y
+V = speed − J F(y).
+```
+
+On the closed sup-norm ball `‖y‖ ≤ R` of bounded continuous functions,
+all future distances are at least `19/20`. The pinned force bound
+`4·6/(19/20)³ < 30` and the residual `≤6R W` give `‖F‖ ≤ 36R W`
+pointwise. Each `J` divides an exponential envelope by six. Thus the
+[weighted map](foundation/FutureIntegral.lean) preserves the ball and
+contracts by at most `30/36`. `EulerTail.solves` verifies the nonlinear
+equations through the foundation bridge, including at zero.
+
+Starting from zero or any ball element, after `n` exact iterations
+`launch` bounds the position error by `2R(5/6)^n` and the velocity
+error by `10R(5/6)^n` using one further force integral. This counts
+iterations, **not** finite arithmetic. Nested improper integrals still
+need certified truncation and quadrature or a different representation.
+The construction neither decides membership of arbitrary input data
+nor proves the launch rational. The uncorrected trial launch is not
+certified to have the same future.
+
+### Physical content
+
+`bounded` gives `‖X‖,‖V‖ ≤ 2`. The [shape proof](foundation/EulerShape.lean)
+uses `⟨e,q⟩=a`: the trial's two adjacent edges are `e−21q` and `e+21q`.
+Their lengths lie below `1−a` and above `1+a`, respectively. Each
+length changes by at most `2R W ≤ a/5` under the correction. The exact
+long-to-short ratio is therefore strictly above 1 at every finite
+forward date and tends to 1. A positive period on any tail would repeat
+one of these values arbitrarily late, contradicting that limit. This
+is a forward-bounded, asymptotically periodic example. There is no
+claim about negative times, recurrent nonperiodic dynamics, or nearby
+launches.

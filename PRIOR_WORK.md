@@ -1752,6 +1752,62 @@ under the stated bounds, but do not provide a certified example.
 Next remove similarity from the search and require a launch-dependent
 description of genuinely changing shape before building a phase evaluator.
 
+## TB-45 · A changing shape approaching Euler rotation
+
+**Before implementation, 17 December 2026.** GitHub first: rechecked
+flyryan `421224c2`, senamakel `24eee6bd` and KAM-dev `b6af80d7` against
+TB-44. Searched strong stable manifolds, parameterization, bounded
+aperiodic orbits and Lean, including LeanPool branches, issues and
+visible forks. Senamakel's `b4-a-admission-f3-euler-rational` addresses
+zero-energy homothetic launches. [RTBP](https://github.com/roldanpau/RTBP)
+studies restricted dynamics. The [LeanPool stable manifold theorem](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/StableManifold/Theorem.lean)
+assumes a hyperbolic derivative; the circular Euler solution has center
+modes too. The fixed-frequency KAM arguments above concern different
+motions.
+
+**Direct overlap.** [Moeckel](https://www-users.cse.umn.edu/~rmoeckel/research/Block5.pdf)
+studies the collinear relative equilibria and isolating blocks.
+[Cabré–Fontich–de la Llave §5](https://web.mat.upc.edu/xavier.cabre/docs/inonres3.pdf)
+parameterize one-dimensional stable directions of analytic periodic
+orbits under spectral hypotheses. The pin's [AA, input precision
+obstruction](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+already uses the real mode of the rotating Euler solution and a changing
+gap on its strong unstable branch. Reverse the direction for prediction.
+Existence of this type of motion is not a priority claim. The draft
+does not supply a Lean witness with a numerical remainder enclosure.
+
+**Decision.** Use masses `(20,2,20)/7`, unit angular frequency and
+the exact decaying eigenmode. Test a future integral contraction for the
+nonlinear remainder using the pinned `Newton.accel_lip` and
+`Transport.pulls_error`. Integrating twice from infinity on an
+`exp(−6t)` envelope costs `1/36` in norm. Require a positive uniform
+clearance, a nonperiodic scale-invariant shape observation, and an
+inertial physical-time bound. The candidate is a real launch defined
+by the construction; do not infer rationality, past boundedness,
+recurrence, or efficient inversion of arbitrary input data.
+
+**Result and recheck.** [EulerTail](foundation/EulerTail.lean) and
+[EulerShape](foundation/EulerShape.lean) verify the forward construction
+and rule out every periodic tail of the adjacent distance ratio. The
+direct approximation has [explicit physical-time errors](COST.md#bounded-motion-approaching-euler-rotation-tb-45).
+The solution approaches a periodic orbit; this does not address persistent
+quasiperiodic or chaotic shape changes. The launch comes from the branch
+construction, not from recognizing an independently chosen rational state.
+
+Rechecked Cabré–Fontich–de la Llave Thm. 5.4: it gives an analytic
+parameterization assuming a contracting real multiplier and exclusion
+of its higher powers from the monodromy spectrum. Here the twice-integrated
+force bound proves convergence for one specified amplitude without a
+monodromy calculation. It does not yield their analytic chart.
+Additional GitHub checks for collinear relative equilibria found
+[Three-Body Lab](https://github.com/lindgreendavid/three-body-lab/blob/main/docs/research-report.md)
+(linear stability and numerical diagnostics) and senamakel's
+`b4-a-admission-floored-rational-start` (classification of special starts).
+The closest construction remains the pin's draft AA. Our proof uses
+its repository's `Frame.turning`, force variation, quadratic remainder
+and Lipschitz estimates at `dcfa48c4`. These checks cannot exclude
+independent work elsewhere.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

@@ -1,6 +1,7 @@
 import Bridge
 import WholeArc
 import EulerClock
+import EulerShape
 
 open ThreeBody ThreeBody.Foundation
 
@@ -51,4 +52,33 @@ example {α : Type} [Finite α] {c : ℕ → α} (hc : BinaryStates c)
       1/4 < |read (c n) u - first.radius (n+u)| := by
   simpa only [Rat.cast_one,mul_one,show (1:ℝ)/2/2 = 1/4 by norm_num]
     using (rationalGap 1 one_pos).noReadout hc read
+end
+
+section
+open EulerTail
+#print axioms Future.Problem.contract
+#print axioms Future.Problem.fixed
+#print axioms Future.Problem.solve
+#print axioms eigen
+#print axioms EulerTail.residual
+#print axioms clearance
+#print axioms solves
+#print axioms bounded
+#print axioms launch
+#print axioms forecast
+#print axioms late
+#print axioms unequal
+#print axioms limit
+#print axioms nonperiodic
+
+-- An arbitrarily distant physical date. Both inertial readouts use
+-- the elementary trial, whereas the nonperiodicity concerns the exact path.
+example : ‖X (2^100)-trial (2^100)‖ ≤ 1/2^256 ∧
+    ‖V (2^100)-EulerTail.speed (2^100)‖ ≤ 1/2^256 :=
+  late 256 (t:=2^100) (by norm_num)
+
+example (P : ℝ) (h : 0 < P) :
+    ∃ t ≥ (2:ℝ)^100, ratio (t+P) ≠ ratio t := by
+  by_contra! repeats
+  exact nonperiodic (by positivity) h repeats
 end

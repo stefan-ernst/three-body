@@ -98,6 +98,22 @@ coordinates. [The precision estimate](COST.md#launch-dependent-clock-tb-44)
 charges both the clock and the reference error. How to obtain the
 reference prediction efficiently for general bounded motion remains open.
 
+## A bounded orbit whose shape is never periodic
+
+For masses `(20,2,20)/7`, [Lean constructs a solution](foundation/EulerTail.lean)
+that approaches a rotating straight line. At every future time, one
+adjacent distance is less than 1 and the other greater than 1. Their
+ratio tends to 1. [No tail of the shape is periodic](foundation/EulerShape.lean),
+even after removing translation, rotation and scale.
+
+For this particular launch, a [formula using sine, cosine and a decaying
+exponential](foundation/EulerMode.lean) gives all positions and velocities
+to absolute error at most `2^−p` whenever `6t ≥ p`, without tracing the
+orbit. The launch is defined by [a convergent integral iteration](foundation/FutureIntegral.lean).
+Its coordinates are not known to be rational. [What remains to compute](COST.md#bounded-motion-approaching-euler-rotation-tb-45)
+is a finite, certified evaluation of that launch and of the correction
+at earlier dates or higher precision.
+
 ## How many terms for a spatial launch?
 
 Let `P` and `V` be the nine initial position and velocity coordinates.
