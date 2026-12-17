@@ -26,6 +26,8 @@ here. Section 9 treats thick tubes on the R11 ellipse. Sections 10–11
 give a certified state result when unknown neutral columns complete
 the R12 frame. [Lean](ThreeBody/RestartTube.lean) ·
 [Comparison](PRIOR_WORK.md#tb-56--a-surviving-hyperbolic-pair).
+The [Euler check](paper/euler-check.pdf) gives an explicit rational
+instance for §9 and a capped simulation of the separation mechanism.
 
 **TB-56 · Launch constraints.** [R12](research/R12.md) uses exact
 polynomial identities of the lifted orbit. On an ordinary analytic

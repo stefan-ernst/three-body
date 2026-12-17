@@ -1,5 +1,16 @@
 # Research drafts
 
+## R11–R13 · When does a vertical perturbation become visible?
+
+[Two-page report](euler-check.pdf) · [Typst source](euler-check.typ) · [Versioned method and raw data](https://github.com/stefan-ernst/three-body/tree/0e30c1a9b89d24716e672ea93241cff96b8f64a9/cmd/eulercheck)
+
+An integer enclosure of a linear return and a separate Cartesian
+simulation. Five crossings matched; two were not observed by the cap.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/euler-check.typ", root=".", output="paper/euler-check.pdf")'
+```
+
 ## R9, R12–R13 · Finding the orbit and certifying its launch
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/e661c8f5ec43e0fc6f048a545ee2a811cbe516e8/paper/restart-tube.pdf) · [Typst source](restart-tube.typ) · [Lean components](../ThreeBody/RestartTube.lean)

@@ -22,6 +22,11 @@ the search is eventually correct, but gives no threshold for trusting
 a particular answer. [R13](research/R13.md) explains why a class of
 forward error bounds cannot cheaply supply that guarantee.
 
+**Supporting results:** [When does a vertical perturbation become visible?](paper/euler-check.pdf)
+The linear return predicted all five observed crossing periods in
+independent Cartesian simulations. Two smaller perturbations stayed
+below threshold at all 512 samples. [Method and data](cmd/eulercheck/README.md).
+
 **Launch constraints:** [What exact launch data can certify](paper/launch-rows.pdf).
 Exact polynomial relations at launch can exclude unstable directions
 from the error calculation. The draft gives a sufficient test on
