@@ -187,6 +187,14 @@ shifts. At the exact AW1 triangle and energy, even the squared kinetic
 energy is irrational. A fixed rational hard distance test remains open.
 [Lean](ThreeBody/FixedTape.lean) · [Comparison](PRIOR_WORK.md#tb-57--a-computer-or-a-prescribed-tape).
 
+**TB-60 · Hardness with fixed masses.** [R17](research/R17.md) compares
+apsidal drift with the energy transferred during a distant planar
+encounter. A Kepler clock driven by that transfer cannot support
+exponentially many consecutive returns in an angular window of polynomial
+total movement at polynomial bit cost. Can the launch schedule the
+gates while tracking many windings?
+[Lean](ThreeBody/ApsidalBudget.lean) · [Comparison](PRIOR_WORK.md#tb-60--can-a-distant-binary-drive-the-encounter-clock).
+
 **TB-61 · Time bits as an address.** [R16](research/R16.md) constructs
 state and two-time error products by reusing blocks with bounded
 interpolation weights. One polynomial per duration must approximate
