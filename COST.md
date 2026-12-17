@@ -1524,6 +1524,89 @@ mass by another admissible one also invalidates the original proposal.
 These checks establish neither a general stopping rule for the rounded
 producer nor a timing advantage over validated integration.
 
+## Direct flybys (TB-33)
+
+This is a second exact-arithmetic construction. The earlier deformation
+started from a dilation so the normalized initial force denominators
+were constant in time. Replacing the dilation by free lines destroys
+that property. Instead, approximate the inverse cube over an interval
+**before** taking primitives. This makes each iteration a finite
+power-log calculation, at substantial cost.
+
+### A moving center from launch data
+
+Write `U=1+5t`, `L=(P+tV)/U`. For `R>0`, `B≥R`, require positive
+masses of sum less than `R³/64`. For each oriented edge find `d` with
+`∑ |dₖ| ≤ 1`, `d·ΔP > R`, `d·ΔV > 5R`; reversing the edge negates `d`.
+Also bound the components of `ΔP` and `ΔV/5` in absolute value by `B/4`.
+These are finite linear constraints on the supports for fixed launch
+and scales. Because `L` traces the segment from `P` toward `V/5`,
+each normalized edge has at least one component larger than `R` in
+absolute value at every time. The component can change with time.
+
+In [FlybyFlow](ThreeBody/FlybyFlow.lean) take continuous velocity
+corrections `u` with component sup norm at most `R/16`. Write `A` for
+Newtonian acceleration. The exact map is
+
+```text
+Y[u](t) = L(t) + U(t)⁻¹ ∫₀ᵗ u(s) ds
+F[u](t) = ∫₀ᵗ A(Y[u](s)) / U(s)² ds .
+```
+
+The normalized offset is at most `R/80`. Apply the TB-29 force bounds
+at the moving center with the same masses. Since `t/U ≤ 1/5` and
+`∫₀ᵗ U⁻² ≤ 1/5`, `F` maps into radius `R/80` and contracts by at most
+`1/2`. [FlybyNewton](ThreeBody/FlybyNewton.lean) identifies the fixed
+point with a global physical solution, including both initial derivatives,
+and proves distance clearance `RU/2`. Pair uniqueness transfers query
+bounds to every solution of that launch on the requested interval.
+
+### Error and finite evaluation
+
+All trial edge lengths `l` in the tube are in `[R/2,B]`. Starting at
+`y=1/B`, perform `m` updates `y ← y(3−l²y²)/2`. Then `0 ≤ z=ly ≤ 1`
+and `e=1−z²` updates to `e²(3+e)/4 ≤ e²`. Hence
+
+```text
+|1−l³y³| ≤ 3(1−(R/(2B))²)^(2^m).
+```
+
+Choose `n=p+k` with `Rt ≤ 2^k`, then increase `m` until the right
+side is at most `1/(8·2ⁿ)`. This test terminates and uses only rational
+comparisons for rational `R,B`. Replace `l⁻³` by `y³` in each Picard
+round, starting with zero correction. The relative force-weight bound
+from TB-32 prices the one-round velocity error at `R/(40·2ⁿ)`. This
+keeps every round inside the tube. Contraction of the **exact** map
+gives total velocity error at most `R/(16·2ⁿ) + 2R/(40·2ⁿ) ≤ R/(8·2ⁿ)`.
+After integrating the correction and taking an edge length the distance
+radius is at most `Rt/(2·2ⁿ)`. See [FlybyWeights](ThreeBody/FlybyWeights.lean)
+and [FlybyError](ThreeBody/FlybyError.lean).
+
+[FlybyRows](ThreeBody/FlybyRows.lean) and [FlybyPrediction](ThreeBody/FlybyPrediction.lean)
+replace both primitives by TB-31's `kick` and `drift` on finite rows.
+`Contains.coefficients` requires only a field containing `P,V,masses,B`.
+`Corridor.finite_query` proves full width `≤ 2⁻ᵖ` in exact arithmetic.
+Once generated, the same table works for all times with `Rt ≤ 2^k`.
+The only non-arithmetic operations at readout are a shared logarithm
+and the final Euclidean square root. No rounded checker is claimed here.
+
+### Why this is expensive
+
+From normalized degree bound `D`, a squared edge has bound `2D`.
+The inverse-root bounds start at zero and update by `l ← 3l+2D`.
+The force has bound `D+3l`, and `kick` followed by `drift` adds one.
+Thus the table's degree parameter starts at `D₀=1` and satisfies
+`Dᵢ₊₁=(3^(m+1)−2)Dᵢ+1`. Collection allows at most `(D+1)(D+2)/2`
+slots per coordinate. This bounds the readout index set, not the
+number of nonzero entries, generation work or coefficient bit sizes.
+
+For the [example family](ThreeBody/FlybyExample.lean), `B=16R`.
+The exact integer order test is `24·2ⁿ·1023^(2^m) ≤ 1024^(2^m)`.
+At `n=1`, `m=12` suffices and `D₁=1,594,322` (checked in [Play.lean](Play.lean)).
+At `n=64`, `m=16` suffices but `D₆₄` already has 520 decimal digits
+by integer arithmetic. These are bounds, not timings or lower bounds.
+The TB-16 measurements do not carry over to flybys.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

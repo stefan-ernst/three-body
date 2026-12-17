@@ -1094,6 +1094,35 @@ this works the representation may grow prohibitively; no speed claim.
   No equivalent launch-to-finite-expression bound for this test found
   in the reviewed sample. This does not establish priority.
 
+**Budget refinement.** The first geometric estimate for inverse roots
+checks, but already asks for 246 Newton steps at `B=16R,n=1`. Keep
+the polynomial update and bound its squared residual instead. Quadratic
+convergence is standard: compare Moroz et al. §4.2 (4.15) for relative
+error and [HexTruncatedSeries/Sqrt.lean](https://github.com/leanprover/hex-truncated-series/blob/13538d912d30badceecc8beac9e4e78d1b10f0f4/HexTruncatedSeries/Sqrt.lean)
+for doubling agreement of formal series with a supplied constant root.
+Here the squared length varies over a real interval, and a single
+constant seed must work even at the worst endpoint. Need a uniform
+inequality after finitely many steps, not formal agreement at zero.
+
+**Result and recheck.** [The proof](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/FlybyPrediction.lean)
+starts at a finite IVP, certifies a global solution, and builds finite
+power-log approximations of width `Rt/2ⁿ` using `n` Picard rounds and
+`m` inverse-root steps satisfying `3(1−(R/(2B))²)^(2^m) ≤ 1/(8·2ⁿ)`.
+The [example](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/FlybyExample.lean)
+works at suitable scale for any positive mass triple. One distance
+starts at `4R` with derivative `−20R`, falls below `3R` by `t=0.1`,
+and exceeds `4R` from `t=2` onward. Thus it is outside both the old
+positive-rate test and FKM's final free region **at launch**. This
+does not contradict eventual entry. Rechecked bentley-14 and flyryan
+heads (`b4f737c`, `4c5434b`): the respective mixed incoming and
+late-tail data distinctions still apply. A `Picard` + `Chazy` +
+`power-log` code hit was an arXiv metadata archive. The comparison
+supports proceeding on the finite quantitative question, not claiming
+priority for flyby existence, Newton iteration or direct series.
+The [degree bounds](https://github.com/stefan-ernst/three-body/blob/main/COST.md#direct-flybys-tb-33)
+are prohibitive even after refinement. This is a sufficient class,
+not a test for all eventual escapes or a fast rounded algorithm.
+
 ## TB-34 · Is the existing spatial result already being done?
 
 **Scope (2026-12-17).** Check TB-29/31/32/16 themselves, independently

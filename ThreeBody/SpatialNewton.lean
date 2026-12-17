@@ -34,6 +34,10 @@ private theorem realPrim {f : ℝ → State} (hc : ContinuousOn f ray)
   exact intervalIntegral.integral_congr fun s hs => hf _ (by
     rw [uIcc_of_le ht] at hs; exact hs.1)
 
+theorem lift_prim {f : ℝ → State} (hc : ContinuousOn f ray)
+    (hf : ∀ t ≥ 0, lift (part (f t)) = f t) {t : ℝ} (ht : 0 ≤ t) :
+    lift (part (prim f t)) = prim f t := realPrim hc hf ht
+
 theorem realRoot (p : Triple) (i j : Body) :
     root (lift p) i j = ↑(separation (p i) (p j)) := by
   have e : quad (lift p) i j = ↑(∑ k, (p j k-p i k)^2) := by
@@ -81,13 +85,13 @@ end Admits
 -- at launch. The negative-time extension is not a claimed orbit.
 def integral (f : ℝ → State) := prim (fun s => f (max 0 s))
 
-private theorem integral_eq (f : ℝ → State) (ht : 0 ≤ t) : integral f t = prim f t := by
+theorem integral_eq (f : ℝ → State) (ht : 0 ≤ t) : integral f t = prim f t := by
   apply intervalIntegral.integral_congr
   intro s hs
   rw [uIcc_of_le ht] at hs
   simp only [max_eq_right hs.1]
 
-private theorem integral_deriv {f : ℝ → State} (hc : ContinuousOn f ray)
+theorem integral_deriv {f : ℝ → State} (hc : ContinuousOn f ray)
     (ht : 0 ≤ t) (i : Body) (k : Fin 3) :
     HasDerivAt (fun s => part (integral f s) i k) (part (f t) i k) t := by
   have c : Continuous (fun s => f (max 0 s)) :=

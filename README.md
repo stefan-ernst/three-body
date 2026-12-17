@@ -31,6 +31,8 @@ Taylor chain for one 64-bit distance, including verification. At
 `t=1` and 128 bits the chain was faster.
 [Changing the reference expansion](#when-does-the-expansion-fail)
 can make the guarantee succeed or provably fail for the same motion.
+[A separate construction](#predict-through-a-flyby) also handles launches
+where two bodies first approach each other and then escape.
 [Prediction cost for more general orbits](PRIOR_WORK.md#research-priorities)
 remains open in this project. See the [cost and benchmark contract](COST.md)
 and the [prior-work comparison](PRIOR_WORK.md).
@@ -91,6 +93,35 @@ arithmetic. The 87-term bound is sufficient before calculation. A
 separate check of the rounded result can succeed at much lower order.
 See [derivation and costs](COST.md#spatial-truncation-tb-29) and
 [overlapping work](PRIOR_WORK.md#tb-31--spatial-coefficient-generation).
+
+## Predict through a flyby
+
+The pair need not be moving apart at launch. For any positive masses
+choose `R > 0` with `∑ m < R³/64`. Here is a [proved spatial example](ThreeBody/FlybyExample.lean):
+
+```text
+P = R × ((0,0,0), (  4, 0,0), (0, 4, 0))
+V = R × ((0,0,0), (−20,20,0), (0,20,20))
+```
+
+Bodies 0 and 1 start `4R` apart with distance derivative `−20R`.
+At `t=0.1` they are less than `3R` apart. From `t=2` onward they
+are more than `4R` apart, and all three distances grow without bound.
+This launch fails the earlier expansion test at **every** positive rate.
+
+The new [launch test](ThreeBody/Flyby.lean) asks for a direction `d`
+for each edge with `∑ |dₖ| ≤ 1`, `d·ΔP > R` and `d·ΔV > 5R`.
+This keeps the free lines separated without requiring `ΔP·ΔV > 0`.
+Take `B ≥ R` large enough that every component of `ΔP` and `ΔV/5`
+has absolute value at most `B/4`. The example uses `B=16R`.
+
+The [finite prediction theorem](ThreeBody/FlybyPrediction.lean) gives
+distance width at most `Rt/2ⁿ` for any `t ≥ 0` after `n` whole-curve
+iterations and sufficiently many polynomial inverse-root updates.
+It uses only the launch, `B`, arithmetic, one logarithm and the final
+square root. The [degree bound](COST.md#direct-flybys-tb-33) is enormous.
+This is an exact-arithmetic result; the speed measurements below concern
+the earlier, rapidly expanding launch.
 
 ## Certify a spatial distance
 

@@ -10,6 +10,7 @@ import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
 import ThreeBody.FlightCertificate
+import ThreeBody.FlybyExample
 import ThreeBody.Koopman
 import ThreeBody.LogClock
 import ThreeBody.Prediction
@@ -25,6 +26,35 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+section
+open Spatial.Flyby
+#check Corridor.finite_query
+#print axioms Corridor.solves
+#print axioms Corridor.clearance
+#print axioms Corridor.sufficient
+#print axioms Contains.coefficients
+#print axioms sample_eq
+#print axioms Corridor.finite_query
+#print axioms Example.every_mass
+#print axioms Example.spatial
+#print axioms Example.excluded
+#print axioms Example.approaching
+#print axioms Example.closer
+#print axioms Example.farther
+
+example : Corridor (Example.launch ![1/512,2/512,3/512] 1) 1 16 := by
+  simpa using Example.admitted (m:=![1/512,2/512,3/512]) (r:=1)
+    (by intro i; fin_cases i <;> norm_num) (by norm_num) (by norm_num [Fin.sum_univ_three])
+
+example : Enough 1 16 12 1 := by
+  norm_num [Enough,factor]
+  rw [show 4096 = 64*64 by decide,pow_mul]
+  have h : ((1023:ℝ)/1024)^64 ≤ 94/100 := by norm_num
+  exact (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) h 64)
+    (by norm_num : (0:ℝ) ≤ 3)).trans (by norm_num)
+example : degree 12 1 = 1594322 := by decide
+end
 
 #check Spatial.Cert.Chain.verify
 #print axioms Spatial.Cert.Chain.propagate
