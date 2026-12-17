@@ -9,7 +9,8 @@ simple rotation can make the derivative list too large to write.
 [R10](research/R10.md) isolates the combinations we actually need.
 [R11](research/R11.md) asks when a short window certifies a distant date.
 [R12](research/R12.md) asks which unstable directions remain after
-using exact identities at launch.
+using exact identities at launch. [R13](research/R13.md) asks how
+to certify one Fourier branch when a hyperbolic pair survives.
 
 | ID | Question for contributors | What we have |
 | --- | --- | --- |
@@ -24,7 +25,8 @@ using exact identities at launch.
 | [R9](research/R9.md) | Can we find the frequencies through a specified launch without sampling its orbit? | [§§1–8](paper/pinned-torus.pdf) give a conditional Fourier solve and independent finite-date check. No rational five-frequency witness yet. |
 | [R10](research/R10.md) | Can the scalar decoder cancel large derivatives before expansion? | [§§9–10](paper/pinned-torus.pdf) give a fixed rational obstruction. [Pre-contraction](paper/cluster-window.pdf) works on every ordinary germ; efficient evaluation is conditional. |
 | [R11](research/R11.md) | What certifies extrapolation beyond a short window? | [Bounded clusters](paper/cluster-window.pdf) suffice with a promise. [§§6–8](paper/launch-rows.pdf) show why a common compact bound and rounded data cannot replace it. |
-| [R12](research/R12.md) | Can we control the directions left over by exact launch relations? | [§§2–5](paper/launch-rows.pdf) give a sufficient Poisson rank and finite-date test on analytic tori. Rank deficit remains open. |
+| [R12](research/R12.md) | Can we control the directions left over by exact launch relations? | [Poisson rank](paper/launch-rows.pdf) suffices on qualifying tori. [§§10–11](paper/restart-tube.pdf) also recover missing neutral columns. |
+| [R13](research/R13.md) | Can a finite proof select the correct Fourier branch? | [§§2–9](paper/restart-tube.pdf) give eventual recovery with a surviving hyperbolic pair and an obstruction to polynomial-size restartable tubes. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,

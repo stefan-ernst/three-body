@@ -16,7 +16,18 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-56 · Current result.** [R12](research/R12.md) uses exact
+**TB-56 · Current result.** [R13](research/R13.md) separates
+finding a Fourier candidate from verifying the exact launch.
+[Restartable tubes](paper/restart-tube.pdf) §§2–8 give eventual
+correctness under a uniformly hyperbolic residual, but a power-of-time
+lower bound for the specified restartable polynomial/harmonic tubes.
+No rational example with this residual after all identities is known
+here. Section 9 treats thick tubes on the R11 ellipse. Sections 10–11
+give a certified state result when unknown neutral columns complete
+the R12 frame. [Lean](ThreeBody/RestartTube.lean) ·
+[Comparison](PRIOR_WORK.md#tb-56--a-surviving-hyperbolic-pair).
+
+**TB-56 · Launch constraints.** [R12](research/R12.md) uses exact
 polynomial identities of the lifted orbit. On an ordinary analytic
 `d`-torus with subexponential divisor loss, Poisson rank `12−2d` at
 launch suffices on paper for the state and, at nonzero spin, R6.
@@ -72,9 +83,9 @@ work in date length and precision for each fixed rational launch in
 the five expanding classes with ordinary future. [Lean](ThreeBody/TurnIndex.lean)
 checks six components; [comparison](PRIOR_WORK.md#tb-56--one-solve-over-the-turn-indices).
 
-**Next questions.** When the R12 rank falls short, can a finite check
-control the remaining transverse directions, starting with one
-hyperbolic pair? Can one obtain the [R6](research/R6.md) prefix bits
+**Next questions.** Can a finite launch argument prove that one
+Fourier seed passes every refinement, or certify its endpoint without
+permitting arbitrary restarts? Can one obtain the [R6](research/R6.md) prefix bits
 for a fixed rational launch despite repeated returns? Even given fast
 positions, [R8](research/R8.md) asks whether the explicit velocity
 output always fits a polynomial bit budget at rational dates.

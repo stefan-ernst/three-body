@@ -1,5 +1,18 @@
 # Research drafts
 
+## R9, R12–R13 · Finding the orbit and certifying its launch
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/e661c8f5ec43e0fc6f048a545ee2a811cbe516e8/paper/restart-tube.pdf) · [Typst source](restart-tube.typ) · [Lean components](../ThreeBody/RestartTube.lean)
+
+Sections 2–4 give a two-sided estimate and eventual candidate recovery.
+Sections 5–9 bound the size of restartable tubes. Sections 10–11 give
+a finite-date check with an unknown invariant isotropic frame under
+a different hypothesis. Paper proofs for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/restart-tube.typ", output="paper/restart-tube.pdf")'
+```
+
 ## R6, R9, R11–R12 · What exact launch data can certify
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/c444be78e7309b1d9077acff0c5a87e36977612e/paper/launch-rows.pdf) · [Typst source](launch-rows.typ) · [Lean components](../ThreeBody/LaunchRows.lean)

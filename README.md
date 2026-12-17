@@ -15,7 +15,14 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [What exact launch data can certify](paper/launch-rows.pdf).
+**Latest research:** [Finding the orbit and certifying its launch](paper/restart-tube.pdf).
+The draft shows how to find missing neutral directions and certify
+the state under a frame condition. With one surviving hyperbolic pair
+the search is eventually correct, but gives no threshold for trusting
+a particular answer. [R13](research/R13.md) explains why a class of
+forward error bounds cannot cheaply supply that guarantee.
+
+**Launch constraints:** [What exact launch data can certify](paper/launch-rows.pdf).
 Exact polynomial relations at launch can exclude unstable directions
 from the error calculation. The draft gives a sufficient test on
 analytic tori and proves a limit on prediction from rounded windows
