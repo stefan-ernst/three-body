@@ -71,6 +71,62 @@ gives successful inputs of both signs for every ordinary rational
 launch and precision. Neither proves the long-time construction or
 bit cost. Those are TB-70.
 
+## TB-71 · From the cylinder theorem to spatial five-tori
+
+**Before implementation, 18 December 2026.** Which part of the
+planetary input to [R16d v2](research/R16d.md) follows from a checked
+KAM theorem without assuming a torus?
+
+- [Chierchia–Pinzari](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  (2.1), (4.3)–(4.7), (5.1)–(5.3) keep the same Hamiltonian on every
+  leaf, with one passive pair. At two planets (7.28)–(7.30) give three
+  oscillator actions and a sixth-order remainder; §8.1 and Prop. 8.1
+  give full torsion for separated axes and **positive** small μ.
+  Thms 11.1–2 give five frequencies; 11.3 after full reduction gives
+  four. The Kepler masses, action boxes and chart in this presentation
+  depend on μ. Pointwise nonvanishing alone is insufficient at μ=0.
+- [LeanPool `44167a34`](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Frozen/Planetary/Theorems/ProperlyDegenerateKAM.lean)
+  delegates via `Provider` to `Planetary.PGAssembly.Main`. Its type
+  needs fixed H₀, a fast inverse on a neighborhood, a boundary collar,
+  three **discs** inside the secular ball, joint analyticity through
+  zero, integrable fast average and little-o including zero, symmetric
+  torsion uniformly bounded away from singularity. `IsCylinderTorus`
+  uses period one over a 2π fast lattice, and differentiates in actual
+  time. `IsCylinderKolmogorovSet` gives a measurable union with
+  torus-dependent real Diophantine exponents and volume in one cell.
+- [KAM-dev `b6af80d7`, planar assembly](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Planetary/PlanarAssembly/Main.lean)
+  and `MovingKolmogorovSet` already reconstruct moving-Sun orbits in
+  the plane (Lean 4.35); that application has `b=2`. Use its fixed
+  Kepler split: with unit base masses, absorb `μ |y₁+y₂|²/2` in the
+  perturbation. Verify the extra self averages depend only on fast
+  actions and check the spatial jet in this fixed chart. Neither
+  numerical continuation (TB-65) nor
+  [the pin's spatial_series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  supplies such a chart: the latter gives a series and clock per launch.
+
+**Decision.** Isolate the 4.36 import, convert fixed analytic secular
+data to the actual theorem input, choose a radius before a positive
+rational scale, and transport via a periodic local coordinate map with
+the moving-Sun vector field identity. Vary both passive variables and
+use local inverse bounds for ambient volume. Check spin in the chart.
+No orbit or frequency is an input. TB-68/69/70 concern approximation,
+checking and cost downstream; the Bounemoura–Farré normal form around
+each resulting torus is a separate theorem.
+
+**Result.** [R16-kam](research/R16-kam.md) records the exact remaining
+input. [Secular.cylinders](kam/SpatialKAM/Secular.lean) reuses the
+fast inverse and collar from LeanPool's planar **boxes** (both concern
+only the two Kepler actions), proves the averaged estimate and uniform
+bound and applies the frozen theorem. The optional [check](kam/Check.lean)
+inhabits this secular interface with a polynomial; no physical chart
+for that example is claimed. [spatial_five_tori](kam/SpatialKAM.lean)
+proves the lift from one fixed chart with a pointwise differential
+identity. It uses the Jacobian on the half-open cell, recovers the
+moving Sun and proves `ThreeBody.Solves` in physical time. Still
+missing in Lean: a common spatial RPS chart and the actual normalized
+Newtonian jet. CP (8.7) controls the separated limit; its estimate
+must be justified in the fixed Kepler coordinates, including μ=0.
+
 ## TB-65 · Exact mesh launches near planetary tori
 
 **Question before implementation, 17 December 2026.** For some fixed
