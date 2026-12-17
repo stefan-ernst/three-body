@@ -14,6 +14,8 @@ to certify one Fourier branch when a hyperbolic pair survives.
 [R14](research/R14.md) asks whether polynomial growth of the remaining
 variations guarantees a short quadratic error bound.
 [R14a](research/R14a.md) checks different returns separately.
+[R14b](research/R14b.md) removes the overall rotation before counting
+how many frequencies the return table must handle.
 
 | ID | Question for contributors | What we have |
 | --- | --- | --- |
@@ -31,7 +33,8 @@ variations guarantees a short quadratic error bound.
 | [R12](research/R12.md) | Can we control the directions left over by exact launch relations? | [Poisson rank](paper/launch-rows.pdf) suffices on qualifying tori. [§§10–11](paper/restart-tube.pdf) also recover missing neutral columns. |
 | [R13](research/R13.md) | Can a finite proof select the correct Fourier branch? | [§§2–9](paper/restart-tube.pdf) give eventual recovery with a surviving hyperbolic pair and an obstruction to polynomial-size restartable tubes. |
 | [R14](research/R14.md) | Does polynomial growth imply a short quadratic error bound? | [§§2–8](paper/date-metric.pdf) give two searches, an exact coefficient budget criterion and sufficient conditions on the residual bundle. |
-| [R14a](research/R14a.md) | Can local return maps certify a date without a common metric? | [§§2–6](paper/return-boxes.pdf) give a conditional two-frequency state theorem. §§7–9 rule out short metrics for an abstract analytic equation. The higher-dimensional return scale is open. |
+| [R14a](research/R14a.md) | Can local return maps certify a date without a common metric? | [§§2–6](paper/return-boxes.pdf) give a conditional two-frequency state theorem. §§7–9 rule out short metrics for an abstract analytic equation. |
+| [R14b](research/R14b.md) | With three distance frequencies in space, can we certify the last pair of variations from forward polynomial growth? | [§§2–7](paper/shape-drift.pdf) separate rotation and handle maximal ranks. §§8–11 obstruct a common strip in general and give a sufficient one-direction test for both signs. |
 | [R15](research/R15.md) | Can one rational launch compute a PSPACE-hard language with only the date as input? | [Two obstructions](ThreeBody/FixedTape.lean): the exact AW1 energy rules out rational velocities, and a signed shift cannot faithfully simulate the padded run on its closure. |
 | [R16](research/R16.md) | Can we learn time blocks from their starting states? | A shared polynomial approximation on thin tubes suffices to construct and check short matrix products. Polynomial variation alone fails outside gravity. |
 

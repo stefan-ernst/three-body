@@ -15,7 +15,14 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Two incompatible returns and a way to certify both](paper/return-boxes.pdf).
+**Latest research:** [Count the distance frequencies before the rotation](paper/shape-drift.pdf).
+When two frequencies describe the squared distances, a third can
+describe the rotation of the whole system. The draft shows how to
+find that rate without adding an angle to the return table.
+[R14b](research/R14b.md) gives the hypotheses and isolates the
+remaining pair of variations for three spatial distance frequencies.
+
+**Local returns:** [Two incompatible returns and a way to certify both](paper/return-boxes.pdf).
 For qualifying two-frequency tori, a table of local linear maps
 checks a distant state without sampling the intervening orbit.
 [R14a](research/R14a.md) explains why more frequencies pose a

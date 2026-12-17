@@ -16,14 +16,25 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-56 · Current result.** [R14a](research/R14a.md) checks each
+**TB-56 · Current result.** [R14b](research/R14b.md) fits the
+overall rotation separately. Under the stated hypotheses this
+covers two distance frequencies plus an independent rotation, three
+planar distance frequencies and four spatial ones. At three spatial
+distance frequencies only one pair remains after the spin rows.
+Does polynomial growth of its forward products suffice for a short
+check? [Shape and drift §§9–11](paper/shape-drift.pdf) give a
+sufficient derivative test in one section direction for both signs.
+[Lean](ThreeBody/ShapeDrift.lean) ·
+[Comparison](PRIOR_WORK.md#tb-56--count-the-distance-frequencies-first).
+
+**TB-56 · Local returns.** [R14a](research/R14a.md) checks each
 kind of return on a shrinking phase box. On analytic two-frequency
 tori with the stated lattice bound, real polynomial growth after
 launch constraints suffices on paper for polynomial fixed-launch
 state cost. [Return boxes](paper/return-boxes.pdf) also gives an
-abstract obstruction to a common short metric. The question for
-more frequencies is whether the return products stay simple on
-boxes of width `N^(−1/(d−1))` up to logarithms.
+abstract obstruction to a common short metric. For higher ranks
+the proposed common strip of width `N^(−1/(d−1))` up to logarithms
+fails for abstract Hamiltonian systems by R14b §8.
 [Lean](ThreeBody/ReturnBoxes.lean) ·
 [Comparison](PRIOR_WORK.md#tb-56--two-returns-and-a-local-certificate).
 

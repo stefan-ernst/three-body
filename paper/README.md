@@ -1,5 +1,19 @@
 # Research drafts
 
+## R14b · Count the distance frequencies before the rotation
+
+[Version 2 PDF](https://github.com/stefan-ernst/three-body/blob/87d9376347ec079b3c242c2eb4130b41ac774618/paper/shape-drift.pdf) · [Typst source](shape-drift.typ) · [Lean components](../ThreeBody/ShapeDrift.lean)
+
+Sections 2–7 separate the overall rotation and count the remaining
+variations. Section 8 gives an abstract Hamiltonian obstruction to
+the common strip proposed in R14a. Sections 9–11 give a sufficient
+test on the forward normal pair for three distance frequencies
+in space, including prediction at negative dates. Paper proofs for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/shape-drift.typ", output="paper/shape-drift.pdf")'
+```
+
 ## R14a · Two incompatible returns and a way to certify both
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/b96997b0739c7223191c517e517caed49fe00a8d/paper/return-boxes.pdf) · [Typst source](return-boxes.typ) · [Lean components](../ThreeBody/ReturnBoxes.lean)
