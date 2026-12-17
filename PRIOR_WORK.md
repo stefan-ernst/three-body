@@ -1267,6 +1267,21 @@ states. The degree and guard costs are large; see [TB-36](https://github.com/ste
 No comparable launch-to-guard construction was identified in the
 inspected work. The survey cannot exclude parallel or earlier work.
 
+**TB-35 manuscript checks.** Revisited Lessard–Reinhardt §2 (a nearby
+fixed point in Chebyshev coefficient space), the
+[OrbitAR7 implementation](https://github.com/OrbitAR7/PicardChebyshevNRHO.jl/blob/cbd5bbdf857a6fc9d9c522b3a6249ffe0372863f/src/mcpi.jl)
+and Benhadj-Djilali §7 above. A combined GitHub search for Picard,
+validated, three-body, Bernstein and orbit also surfaced
+[MYBLib](https://github.com/RATWareLua/MYBLib/blob/5f54c48c6ef4d0d72cb46c71e697c241a7159b66/docs/PLAN.en.md):
+Picard refinement for within-step interpolation and Bernstein hulls
+for collision screening, not polynomial replacement of the force.
+The geometry-atlas hit lists unrelated examples. These comparisons
+motivate giving a concrete cost warning in the draft. `Guard.order_floor`
+now verifies that the integer-scale TB-36 inequalities force Bernstein
+order `d > 2^107004` even on the shortest nonnegative horizon. The bound
+applies to this certificate only, not to other methods or even to the
+actual degree after cancellation.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

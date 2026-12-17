@@ -1685,7 +1685,15 @@ At fixed `H,N` take `n` growing as `p+log₂(1+T)` plus a launch-dependent
 constant, then `d` of order `4ⁿ` times a launch-dependent constant.
 The readout degree parameter starts at `D₀=1` and obeys
 `Dᵢ₊₁=(2d+1)Dᵢ+1`. Even the dense triangular index set can therefore
-be enormous. The test uses up to `3M` distinct pair checks, plus search
+be enormous. In fact, [Guard.order_floor](ThreeBody/ClippedGuard.lean)
+shows that **every passing integer-scale guard** at a nonnegative
+horizon has `N ≥ 17834` and `d > 2^107004`. At node zero the open
+interval must be nonempty, so `H² > 5` and integer `H ≥ 3`. Substitute
+into `2(K+1)`, use `B > 2ᴺ` and `2ⁿ ≥ 2ᴺ` from the rate test, and
+obtain `d > 2^(6N)`. This concerns the prescribed Bernstein order,
+not the degree after cancellations or an intrinsic cost of prediction.
+
+The test uses up to `3M` distinct pair checks, plus search
 and verification. For a general finite arc, the successful `H` itself
 can depend on `T` and on close encounters. Counting only `n` omits
 precisely these costs. No implementation speed or complexity separation

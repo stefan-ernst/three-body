@@ -35,6 +35,53 @@ theorem Flight.continuous (s : Flight a x v T) (ht : t ∈ Icc 0 T) (i j : Body)
     ((coord j k).tendsto.sub (coord i k).tendsto).pow 2).sqrt
 
 namespace Guard
+
+/-- Cost of these sufficient inequalities, not a lower bound on the
+degree of a simplified expression or on prediction by other means. -/
+theorem order_floor (g : Guard a c M T) (ht : 0 ≤ T) {h : ℕ} (hh : c.H = h) :
+    17834 ≤ c.N ∧ (2:ℝ)^107004 < c.d := by
+  have hp : 0 < c.H := by linarith [g.valid.large]
+  have m : 0 < M := by
+    exact_mod_cast (lt_of_lt_of_le (by positivity) g.mesh : (0:ℝ) < M)
+  obtain ⟨lo,hi⟩ := g.check 0 m (by simpa [node] using ht) 0 1 (by decide)
+  have gap : 5/c.H < c.H := by
+    rw [show (5:ℝ) = 3+2 by norm_num,add_div]
+    exact (add_lt_add_left lo _).trans hi
+  have three : 3 ≤ c.H := by
+    have two : 2 < c.H := by nlinarith [(div_lt_iff₀ hp).mp gap]
+    rw [hh] at two ⊢
+    exact_mod_cast (show 3 ≤ h from (by exact_mod_cast two : 2 < h))
+  have N : 17834 ≤ c.N := by
+    have b : (17834:ℝ) ≤ 2*(K c.H+1) := by
+      calc
+        _ = 2*(K 3+1) := by norm_num [K]
+        _ ≤ _ := by unfold K; gcongr
+    exact_mod_cast b.trans g.valid.big
+  have one := g.valid.large
+  have e := le_mul_of_one_le_left (by positivity : 0 ≤ (2:ℝ)^c.N) (one_le_pow₀ one (n:=3))
+  have p : (2:ℝ)^c.N < width c.H c.N := by
+    unfold width
+    linarith [show 0 < (2:ℝ)^c.N by positivity]
+  have q : (2:ℝ)^c.N ≤ 2^c.n := by
+    have z := g.fine
+    unfold Plan.rate at z
+    rw [← mul_div_assoc,div_le_iff₀ (by positivity)] at z
+    have u : 1/c.H ≤ 1 := (div_le_one hp).mpr one
+    linarith [mul_le_mul_of_nonneg_right u (by positivity : 0 ≤ (2:ℝ)^c.n),
+      show 0 < (2:ℝ)^c.N by positivity]
+  refine ⟨N,lt_of_lt_of_le ?_ g.valid.fine.2⟩
+  calc
+    (2:ℝ)^107004 ≤ 2^(c.N*3*2) := pow_le_pow_right₀ (by norm_num) (by omega)
+    _ = ((2^c.N)^2*2^c.N)^2 := by rw [pow_mul,pow_mul,pow_succ _ 2]
+    _ < (3*c.H^5*width c.H c.N^2*2^c.n)^2 := by
+      have b : 1 ≤ 3*c.H^5 := by linarith [one_le_pow₀ one (n:=5)]
+      have z : ((2:ℝ)^c.N)^2 < 3*c.H^5*width c.H c.N^2 :=
+        (pow_lt_pow_left₀ p (by positivity) (by decide : (2:ℕ) ≠ 0)).trans_le
+          (le_mul_of_one_le_left (sq_nonneg _) b)
+      apply pow_lt_pow_left₀ _ (by positivity) (by decide)
+      exact (mul_lt_mul_of_pos_right z (by positivity : 0 < (2:ℝ)^c.N)).trans_le
+        (mul_le_mul_of_nonneg_left q (by positivity))
+
 variable (g : Guard a c M T) (s : Flight a x v T)
 include g s
 
