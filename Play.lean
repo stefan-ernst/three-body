@@ -1,5 +1,6 @@
 module
 
+import ThreeBody.ApsidalBudget
 import ThreeBody.BitBlocks
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
@@ -50,6 +51,13 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms ApsidalBudget.transverse
+#print axioms ApsidalBudget.turn
+#print axioms ApsidalBudget.advance
+#print axioms ApsidalBudget.window
+#print axioms ApsidalBudget.clock
+#print axioms ApsidalBudget.readable
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise

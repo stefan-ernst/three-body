@@ -329,6 +329,71 @@ polynomial growth to the directional criterion in the remaining
 Newtonian pair has been proved. [Lean](ThreeBody/ShapeDrift.lean)
 checks fourteen component statements, not the global or cost theorems.
 
+## TB-60 · Can a distant binary drive the encounter clock?
+
+**Before implementation, 17 December 2026.** Fix positive rational
+masses; vary rational launch and date. Can the *transfer of binding
+energy*, amplified by outer Kepler waiting time, replace the two close
+encounters of [Doron-Arad–Mossel](https://arxiv.org/abs/2612.22767)?
+The version history still lists only v1. A search for later fixed-mass
+reductions located no extension to use.
+
+* In the local v1 TeX, `eq:block-steps`, `lm:word`, `th:word`,
+  `lm:terminal`, `est:grid` and `cor:physical-scales` require more
+  than a symbolic shift. The circuit-indexed word of length `m < 2^n`
+  uses ten steps per bit, additive errors at most `3·2^(-14n)` per
+  step and a last normalized gap of order `2^(-7n)` or `2^(-12n)`.
+  Its physical grid selects `4m+1` encounters. Even at fixed time
+  `m₃/m₁ ≥ 2^|Φ|`. The authors report Lean verification; using the
+  paper statements here, not an independent replay of their archive.
+* [Guardia–Martín–Paradela–Seara, §§3–4](https://arxiv.org/pdf/2207.14351v1)
+  already handle full positive masses, negative energy and a distant
+  planar third body. Prop. 4.2 and Thm 4.3 separate exponential splitting
+  in the fast direction from algebraic drift. Thm 4.5 gives **two**
+  symplectic scattering maps for unequal inner masses, fixing `L₀` on
+  their near-circular domain at parabolic infinity. Thm 1.4 supplies
+  symbolic dynamics, not polynomial-bit rational launches, dates or a
+  finite kick estimate uniform in apocenter. [Treschev §2](https://arxiv.org/pdf/math/0304459)
+  explains exponential fast-phase elimination; check the uniform
+  scaling and the section endpoints here. [AIRBALL's energy estimate](https://github.com/zyrxvo/airball/blob/main/src/airball/analytic.py)
+  uses Roy–Haddow and Heggie for one flyby, without a composable error bound.
+* At `dcfa48c`, the research drafts [BS](foundation/three-body-lean/docs/drafts/mass_scales.md),
+  [AA](foundation/three-body-lean/docs/drafts/fast_forecast.md) and
+  [AL](foundation/three-body-lean/docs/drafts/intrinsic_length.md)
+  respectively charge a mass factor, negative-energy time, and integrated
+  inverse size to power `3/2`. Fixed masses remove the first factor;
+  exponentially many excursions can still be expensive. Real-name
+  precision is not a lower bound on rational computation.
+  [SpatialAverageCourse](foundation/three-body-lean/ThreeBody/SpatialAverageCourse.lean)
+  bounds a chosen fast shooting family; [turn index §§2–3](paper/turn-index.pdf)
+  uses growing separation in escape. Neither gives uniform repeated
+  bound returns. [R15](research/R15.md) fixes even the launch.
+
+**Decision.** On actual planar apoapsis sections, use the outer
+longitude to price back-reaction uniformly through long waits. Compare
+accumulated apsidal drift with an analytic, radius-weighted bound on
+corrected inner action transfer. Charge the entire word, clock gain and
+output bits. Test a grid that can refresh its angular reference only
+polynomially often. Distinguish this restriction from coding in the
+precession itself or exploiting exponential instability.
+
+**Result.** [R17 §§2–6](research/R17.md) gives a finite planar section
+estimate. In binary units with outer semilatus rectum comparable to `Q`,
+outer apsidal advance is at least `c/Q²` per turn. The apparent fast
+phase contribution to the inner energy is an endpoint term. Corrected
+energy transfer is at most `C Q^(-3/2) exp(−c Q^(3/2))` per turn.
+The physical wait is the sum of two half-periods up to `O(Q^(-1/2))`;
+that algebraic correction is **not** included in the transfer signal.
+With total advance `≤D` and `B` bits for count and gain, resolving even
+one `2^(-p)` transfer signal implies `N≤C D (1+B+p)^(4/3)` for the
+entire run. A reference of polynomial
+total variation therefore fails for exponentially many consecutive
+returns. This is consistent with the two GMPS channels: no bound on
+the complexity of tracking many windings follows from their existence.
+[Lean](ThreeBody/ApsidalBudget.lean) checks the angular integral, sign
+deduction, moving window, accumulated shear and budget implication.
+The dynamical estimates are on paper. Fixed-mass hardness remains open.
+
 ## TB-57 · A computer or a prescribed tape?
 
 **Before implementation, 17 December 2026.** For [R6](research/R6.md)
