@@ -81,6 +81,82 @@ the arithmetic obstruction is at the printed data, and the return
 obstruction concerns full configurations, not output traces. No
 fixed-rational hardness or upper bound follows.
 
+## TB-56 · Two returns and a local certificate
+
+**Question and decision, 17 December 2026.** Does polynomial real
+growth force the [R14](research/R14.md) Fourier width for *arbitrary*
+analytic variational equations? Can we verify the variation-of-constants
+bound instead, without supplying the frequency or using a trajectory?
+The comparisons below motivate two separate arguments. A restriction
+on the certificate language would leave Newtonian realization open.
+
+- [Koch, author's version](https://web.ma.utexas.edu/users/koch/papers/skewunivers/skewunivers4.pdf),
+  Thms 2.2–2.3, (2.4), (3.1)–(3.7), (3.12)–(3.16), Lemma 3.1,
+  §5.2 and Thm 6.3: at zero energy, critical coupling, inverse golden
+  mean and the anti-reversible phase, the even renormalizations of
+  the almost Mathieu pair converge locally in rescaled phase, with
+  orthogonal fiber changes. This is a computer-assisted theorem.
+  Use the commuting **signed** words (3.2), keeping track of which
+  time is negative, rather than identifying both positive Fibonacci
+  products with positive translations. Only the zero parameter is
+  needed. The fixed point is in the domain of (3.14): the centered
+  symmetric factor cannot be scalar. This is stronger information
+  than nonconstancy of the functions. Checked the author's
+  [Ada archive and logs](https://web.ma.utexas.edu/users/koch/papers/skewunivers/)
+  (`SkewUnivers-Section9.tgz`, SHA256
+  `391a1d90c879067e0c8e2cd321fbc48c7678f5c61ff40a722f9bf425a85b2354`):
+  `taylors1-skews2.adb` uses the square root and divides by it in
+  `RotParam`, and `Equalize` rotates both matrices. The fixed-point
+  log enables this normalization. No independent interval rerun.
+  Derive the all-phase polynomial bound by joining nested visits,
+  then test a putative short form at **two** centered returns.
+  These implications are not the Lyapunov exponent statement §6.
+- [Avila–Krikorian §§4–5](https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n3-p04.pdf)
+  develop the commuting action and renormalized bounds assuming
+  square-integrable conjugacy to rotations, at almost every center.
+  We need a particular center and no such conjugacy. [You–Zhou
+  Thm 1.1 and Cor. 1.1](https://arxiv.org/abs/1202.2911v2) give
+  analytic embeddings near constants and for additional classes.
+  Do not assume subcriticality at critical coupling. For this explicit
+  transfer use time convolution of an equivariant frame; a section
+  gauge suffices because its derivatives have fixed bounds.
+- [Khanin–Lopes Dias–Marklof §2.5](https://arxiv.org/abs/math-ph/0509007)
+  give the bounded-type lattice criterion and dual Diophantine
+  formulation. Their renormalization concerns KAM linearization and
+  invariant tori. Use bounded bases (also allow polynomial growth in
+  the scale index) to cut *forward* products, including dissipative
+  ones. No search through exponentially many denominators is needed.
+  [Breden–Gonzalez–Mireles James](https://arxiv.org/abs/2409.20457)
+  validate Feigenbaum fixed points by Chebyshev interpolation and
+  operator estimates. Compared the [Julia transforms](https://github.com/joluigonza/renor/blob/27de995fbdb5eaee996d1f504e5a3d7e1fdc23cd/renor_code_submit/general_renor_functs_final.jl);
+  the visible fork has the same main, no other upstream branches,
+  issues or PRs found. Our check needs finite real product residuals
+  on boxes, not a fixed point theorem for a renormalization operator.
+- [PaperLib's renormalization](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Dynamics/Torus/CompactCocycle/Renormalization.lean)
+  includes group-general `CocycleAction.cfStep_commutes`; the
+  compact-group estimates do not control noncompact stretches.
+  [TauCeti](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Basic.lean)
+  supplies scalar convergent estimates. The Dani–Sahasrabudhe
+  formalization (formal-papers-2025, 2512.06937) concerns complex
+  continued fractions. No corresponding return certificate located
+  in the pinned three-body foundation. Use [Mathlib's three-lines
+  theorem](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/Hadamard.lean)
+  to pass from real bounds to strips of width proportional to inverse
+  product length. In one transverse phase these strips match the
+  return scale; more phases generally need wider strips. Verify the
+  DAG size, error amplification, cost of obtaining the base maps and
+  stability at a rational trial before claiming a fixed-launch result.
+
+**Result.** [R14a](research/R14a.md) and [the draft](paper/return-boxes.pdf)
+give the forward construction and trial checks in §§2–6. Three-lines
+is enough for two frequencies. The extra higher-dimensional scale
+is unresolved. §§7–9 derive a separate abstract width obstruction
+from Koch's signed pair convergence. The first generator at even
+scales runs backward; use its inverse for the forward stretch.
+This closes neither Newtonian realization nor fixed-launch hardness.
+[Lean](ThreeBody/ReturnBoxes.lean) checks eight supporting statements;
+the renormalization input and global derivations are not formalized.
+
 ## TB-56 · Supporting proofs for the date metric
 
 **Repository check, 17 December 2026.** Which existing Lean proofs can

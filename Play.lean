@@ -30,6 +30,7 @@ import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
 import ThreeBody.RestartTube
+import ThreeBody.ReturnBoxes
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.Scatter
@@ -67,6 +68,15 @@ open ThreeBody
 #print axioms FixedTape.sweep
 #print axioms FixedTape.correct
 #print axioms FixedTape.pair_gap
+
+#print axioms ReturnBoxes.incompatible
+#print axioms ReturnBoxes.width
+#print axioms ReturnBoxes.thin_strip
+#print axioms ReturnBoxes.cut
+#print axioms ReturnBoxes.product_error
+#print axioms ReturnBoxes.node
+#print axioms ReturnBoxes.boundary
+#print axioms ReturnBoxes.no_exit
 
 #print axioms RestartTube.projected
 #print axioms RestartTube.inward
