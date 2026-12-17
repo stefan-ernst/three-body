@@ -18,6 +18,75 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · Which bits of one fixed prefix carry motion?
+
+**R6 intake, 17 December 2026.** For one nonzero-spin launch with an
+ordinary future, at what precision does writing a constant vector stop
+being sufficient? How many bits actually suffice for fixed-accuracy
+positions? Compare [R6 v1](https://github.com/stefan-ernst/three-body/blob/a6236430ecbd825fe1931634b4f7997e98458beb/research/R6.md),
+which used a finite-horizon bound with a large precision multiplier.
+
+- [Sundman, Mémoire (1913)](https://doi.org/10.1007/BF02422379) and
+  [Chazy (1922), ch. V, §15, pp. 109–110](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=82):
+  read the latter's statement of both algebraic launch bounds and
+  discussion of their proofs. At nonzero angular momentum two distances
+  are always at least a positive length; a body that far from both
+  others has bounded speed in the center frame. This is stronger than
+  excluding triple collision. Neither gives a minimum for the third
+  distance. [Saari (1970)](https://doi.org/10.1007/BF01231138)
+  reports at most two-thirds growth in oscillatory motion. The linear
+  bound needed here can already be deduced from the two older estimates.
+- In `flyryan/three-body-lean` at `dcfa48c4`, `SpatialVariance`,
+  `SpatialGrowth` and `SpatialCeiling` convert the spectator bound to
+  linear growth of squared raw phase size. `SpatialVirial`,
+  `SpatialReserve`, `SpaceKinetic`, `SpatialMeter` and `SpaceMeterFlow`
+  give rates in three different clocks. `SpatialHours` instead uses a
+  worst-case local cubic inverse. The file `Sundman` treats necessary
+  collapse conditions, not the two uniform bounds. Rechecked current
+  upstream HEAD `421224c2`, branches, issues, PRs and visible forks.
+- Compared [PaperLib's Levi-Civita correspondence](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Dynamics/NBody/LeviCivitaCorrespondence.lean)
+  (planar restricted and Hill systems, a different integral clock) and
+  [the WP6 checks](https://github.com/jacobrsullivan/3body/blob/5835f650ede6dd9bfc341e76103fbdfff0241e74/validation-external/wp6_dz_feas_qualification.py)
+  (lift integrability and special collision certificates). Sampled
+  branches, issues, PRs and forks of both projects. These checks do
+  not give a coefficient access rule for the normalized spatial field.
+
+**Decision before implementation.** Compare the meter with the
+virial primitive `radial − 2 E t`. Multiplying the binding potential
+by the edge product cancels the possible small divisor. Seek quartic
+and eighth-power bounds, conditional in Lean on the classical data.
+Then estimate the displacement in the R5 Hankel transform by initial
+field speed. Test whether the raw prefix itself, using two roots and
+the two clock entries, can provide positions at integer dates. Count
+the precision needed to use only integer levels, including the error
+of a physical-time mismatch near a close approach. No experiment.
+
+**Follow-up comparison before extending the argument.** Checked the
+[1913 primary text, §§28–31, pp. 165–172](https://zenodo.org/records/2440705/files/article.pdf#page=61):
+the size floor gives the two larger distances in §29; §30 and (175)
+bound the exterior speed when the remaining edge is small. The
+[1929 Chazy paper, pp. 353–354](https://numdam.org/item/JMPA_1929_9_8__353_0.pdf)
+explicitly allows a bounded pair at *any* energy. The
+[2023 dissertation, Thm 1.1.1](https://doi.org/10.5821/dissertation-2117-402146)
+recounts the seven classes. Use the pin's `SpaceFlyoutCoulombReadout`,
+`Report`, `ThreeWays`, `Pace` (same prefix) and `SpaceFlyoutTwoReadings`
+for precise rates including the negative-energy diameter envelope.
+These are limit statements, not a finite classification algorithm.
+
+For complete escape compare [Duignan et al., Thm 4.1](https://arxiv.org/pdf/1910.05871)
+(hyperbolic, scattering parameters), the [TB-21 polynomial IVP bound](#a-published-bound-that-changes-the-baseline)
+and [upstream AA](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/fast_forecast.md)
+(physical positions, not the phases of the lifted series). Try all
+edge exponents 2/3 and 1 in logarithmic time. A correct scaling keeps
+the relative positions, velocities and reciprocal lengths bounded.
+To obtain **all 26 entries**, transport each horizontal root from launch
+by `Lt(root, edge velocity)/(2 distance)` and eliminate the common
+momentum shift using `SpaceData`, `SpaceRadii`, `SpaceClifford` and
+`SpaceSeparation`. Integrate a rescaled meter alongside them. This
+would remove the completely escaping classes from R6 at arbitrary
+precision. Count sequential log-time continuation as such: it would
+prove a bit bound, not a nonsequential formula for R2.
+
 ## TB-56 · What does an unweighted prefix encode?
 
 **Intake, 17 December 2026.** [R5](research/R5.md) requests signed

@@ -1,5 +1,8 @@
 import Bridge
 import PrefixClock
+import VirialClock
+import PrefixPole
+import EscapeLift
 import WholeArc
 import EulerClock
 import KeplerInverse
@@ -15,6 +18,14 @@ open ThreeBody ThreeBody.Foundation
 
 #print axioms PrefixClock.cut_bound
 #print axioms PrefixClock.locate
+#print axioms Space.Horizon.VirialClock.cancel_gap
+#print axioms Space.Horizon.VirialClock.upper
+#print axioms Space.Horizon.VirialClock.eighth
+#print axioms Space.Horizon.VirialClock.lower
+#print axioms Space.PrefixPole.speed
+#print axioms Space.PrefixPole.posterior
+#print axioms Space.EscapeLift.transport
+#print axioms Space.EscapeLift.gauge_readout
 
 section
 open Survivor

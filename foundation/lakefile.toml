@@ -17,6 +17,7 @@ name = "Bridge"
 
 [[lean_lib]]
 name = "PrefixClock"
+roots = ["PrefixClock", "VirialClock", "PrefixPole", "EscapeLift"]
 
 [[lean_lib]]
 name = "WholeArc"
