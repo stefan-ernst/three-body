@@ -34,6 +34,7 @@ import ThreeBody.ReturnBoxes
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.Scatter
+import ThreeBody.ShapeDrift
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
 import ThreeBody.SpatialCertificate
@@ -77,6 +78,20 @@ open ThreeBody
 #print axioms ReturnBoxes.node
 #print axioms ReturnBoxes.boundary
 #print axioms ReturnBoxes.no_exit
+
+#print axioms ShapeDrift.skew_rate
+#print axioms ShapeDrift.area_from_gram
+#print axioms ShapeDrift.axial_from_area
+#print axioms ShapeDrift.split_area
+#print axioms ShapeDrift.marker
+#print axioms ShapeDrift.align
+#print axioms ShapeDrift.readout
+#print axioms ShapeDrift.rotating
+#print axioms ShapeDrift.column
+#print axioms ShapeDrift.drift_secular
+#print axioms ShapeDrift.product_defect
+#print axioms ShapeDrift.strip_margin
+#print axioms ShapeDrift.translated
 
 #print axioms RestartTube.projected
 #print axioms RestartTube.inward

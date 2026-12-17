@@ -23,6 +23,92 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-56 · Count the distance frequencies first
+
+**Question and decision, 17 December 2026.** In [R14a](research/R14a.md),
+can the absolute rotation be removed *before* estimating the phase
+width of the products? In particular, do two independent frequencies
+of the squared distances suffice for three frequencies of the physical
+state, with no arithmetic condition on the additional rotation?
+
+- [Dullin](https://arxiv.org/abs/1207.5883) and
+  [Dullin–Montgomery §§2,5–6](https://arxiv.org/abs/2504.01272)
+  give the Gram reduction, rank strata and the distinction between
+  orthogonal and special orthogonal quotients. Our
+  [closed equations](ThreeBody/Reduced.lean) use relative instead
+  of normalized Jacobi columns. Need the reverse implication from
+  analytic distances to a global analytic choice of phase-space
+  representative on a finite angle cover. The rank here includes
+  velocities. A triangle normal alone fails at syzygy.
+- [Montgomery §1.1](https://arxiv.org/abs/dg-ga/9510005) reconstructs
+  rotation between similar triangles; [Kuang](https://arxiv.org/abs/2106.15106)
+  treats individual vectors and different endpoint shapes.
+  [Foundation AR](foundation/three-body-lean/docs/drafts/geometric_phase.md)
+  uses the planar horizontal lift and curvature at zero momentum.
+  [Xiao–Chang–Niu (1.11)](https://arxiv.org/abs/0907.2021) and
+  [Azimifard](https://arxiv.org/abs/2609.29577) illustrate why one
+  cannot assume a periodic phase on a general line bundle. The latter
+  concerns eigensections over translations, with additional dominated
+  hypotheses for the analytic discharge. Instead, in rank three use
+  the *axial phase-space row* to give a nonvanishing transverse marker
+  by a four-dimensional symplectic determinant identity.
+- [Fassò–García-Naranjo–Giacobbe Thms 1–3](https://arxiv.org/abs/1411.7976v3)
+  give reconstruction, possible finite coverings and reducibility
+  criteria for relative tori assuming commuting lifts or equivalent
+  structure. [Liang–Xia–Zhou](https://arxiv.org/abs/2610.10101)
+  study variational persistence of rotating loops, not a prescribed
+  rational launch. [Figueras–Haro Prop. 2.9](https://arxiv.org/abs/2304.10205)
+  use a completed Lagrangian frame. Our search has an extra unknown
+  drift column even *without* a complete frame. Check the launch,
+  close exact identities under rotations in the independent case,
+  and keep the resonant case separate. Test maximality using only
+  the distance tangents and rotation.
+- [Avila, Appendix A, Thm 10](https://arxiv.org/abs/0905.3902)
+  gives the complexified almost Mathieu exponent. The critical example
+  of [Return boxes §§7–9](paper/return-boxes.pdf) suggests an obstruction
+  even to the *wider strip* in §5, after adjoining passive frequencies.
+  Check finite products by their extreme coefficient and check that
+  the enlarged translation still satisfies the polynomial lattice
+  bound ([Khanin–Lopes Dias–Marklof §2.4](https://arxiv.org/abs/math-ph/0509007)).
+  A larger abstract Hamiltonian system is not a Newtonian example.
+- Software and formal comparison: [LeanPool's rotating ellipse](https://github.com/LeanPool/lean-pool/blob/1da3f88c3b4a400282d2cac172fce4d9d9f5c356/LeanPool/PoincareThreeBody/RotatingEllipse.lean)
+  treats the planar restricted perturbation. [TauCeti's magnetic
+  Hopf reduction](https://github.com/TauCetiProject/TauCeti/blob/a82025074c51f06b7a4f5f7abe59070f25edd379/TauCeti/Geometry/Symplectic/Hamiltonian/Reduction/Cotangent/Magnetic/Hopf.lean)
+  proves curvature and nonexactness on the full sphere; this module
+  is absent at the compatible pin. Targeted branch, issue, pull,
+  fork and Lean code checks did not locate the marker or the
+  fixed-launch search. Flyryan main remains `421224c2`, other
+  visible branch on Euler ejections. Use local `dot_deriv`,
+  `PinnedTorus.secular` and the existing return verifier.
+
+**One direction at a time.** [Huguet–de la Llave–Sire, Algorithm 1](https://arxiv.org/abs/1102.2461)
+costs `k C(N)` for `2^k` iterates at chosen resolution `N` and
+discusses the stability question. [Krishnaswami–Vishnu, (63) and
+Appendix D](https://arxiv.org/abs/2004.05791) give the endpoint
+derivative of a transition matrix for a flat connection.
+[Formal-papers-2025, LaxAndMCYBE](https://github.com/google-deepmind/formal-papers-2025/blob/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2505.22589/Papers/arxiv_2505_22589/LaxAndMCYBE.lean)
+concerns exact zero curvature in sigma models. No comparable
+finite error or cost proof found in the pin. For the three-angle
+shape problem try an approximate endpoint identity in just one
+section coordinate. Prove a product bound by stopping at twice
+the real bound; retain that coordinate on a whole interval in each
+node, allowing an extra period per level for translations. This
+would avoid assuming that the launch supplies a symmetry or a
+change of frame, but the small derivative defect must still follow
+from a mathematical hypothesis.
+
+**Result.** [R14b](research/R14b.md) and the [draft](paper/shape-drift.pdf)
+derive the marker (opposite quarter turns on positions and momenta),
+the moving-frame solve and the maximal rank tests. The independent
+rotation is fitted without including its angle in the small divisors
+or return labels. §8 gives the abstract obstruction with an added
+passive frequency; §§9–10 prove the one-direction criterion even
+with a scale-dependent approximate correction. The joint isotropic
+strip is therefore too strong in general. No implication from real
+polynomial growth to the directional criterion in the remaining
+Newtonian pair has been proved. [Lean](ThreeBody/ShapeDrift.lean)
+checks thirteen component statements, not the global or cost theorems.
+
 ## TB-57 · A computer or a prescribed tape?
 
 **Before implementation, 17 December 2026.** For [R6](research/R6.md)
