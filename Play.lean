@@ -34,6 +34,7 @@ import ThreeBody.ReturnBoxes
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.Scatter
+import ThreeBody.ShapeBlocks
 import ThreeBody.ShapeDrift
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
@@ -105,6 +106,19 @@ open ThreeBody
 #print axioms ShapeDrift.strip_margin
 #print axioms ShapeDrift.translated
 #print axioms ShapeDrift.reverse_product
+
+#print axioms ShapeBlocks.skew_equation
+#print axioms ShapeBlocks.jet_cover
+#print axioms ShapeBlocks.corrected
+#print axioms ShapeBlocks.analytic_readout
+#print axioms ShapeBlocks.finite_observer
+#print axioms ShapeBlocks.planar_speeds
+#print axioms ShapeBlocks.common_scale
+#print axioms ShapeBlocks.gauge
+#print axioms ShapeBlocks.spatial_kernel
+#print axioms ShapeBlocks.extension
+#print axioms ShapeBlocks.winding
+#print axioms ShapeBlocks.readout
 
 #print axioms SliceBlocks.kinetic
 #print axioms SliceBlocks.observe

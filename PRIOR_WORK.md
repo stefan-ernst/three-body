@@ -88,6 +88,79 @@ rotated outputs at all addresses, or a bound for an arbitrary
 rotating normal pair. Ten [Lean components](ThreeBody/SliceBlocks.lean)
 support the paper proof.
 
+## TB-64 · Learn the section and integrate the rotation
+
+**Before implementation, 17 December 2026.** Do three planar or four
+spatial independent analytic squared-distance frequencies suffice for
+polynomial fixed-launch state cost, without a quantitative divisor
+condition or an inertial torus?
+
+- [Dullin–Montgomery, Thms 1, 3–4 and Lemmas 5–6](https://arxiv.org/abs/2504.01272)
+  reduce by the full Gram matrix, distinguish orthogonal from oriented
+  reduction and relate momentum rank to local freeness. The input here
+  only specifies the launch; even in the proof only the position block
+  is initially known on the torus. [R14b §§2–4](paper/shape-drift.pdf)
+  recovers the skew product and flattens the angular rate by two
+  Fourier divisions. [Fassò–García-Naranjo–Giacobbe, Thms 1–3](https://arxiv.org/abs/1411.7976v3)
+  relate reconstruction on tori to commuting lifts and reducibility.
+  A section by itself does not give a constant drift.
+- [Marsden–Weinstein reduction](https://doi.org/10.1016/0034-4877%2874%2990021-4)
+  ([Marsden–Ratiu, Prop. 3.2 and Thm 3.3](https://www.cds.caltech.edu/~marsden/bib/2009/13-MaRa2009/MaRa2009.pdf))
+  gives the restricted form modulo the momentum stabilizer. Check the
+  slice by its Poisson matrix and use `H−rate·(J_axis−h)` as a local
+  Hamiltonian extension on the level. The polynomial field actually
+  learned must preserve its graph and section even before damping.
+- [TT-Toolbox `sum`](https://github.com/oseledets/TT-Toolbox/blob/a8a27cca54a7dc8090d1395575c2f74d3004ea38/%40tt_tensor/sum.m)
+  contracts a supplied tensor with ones; [FLINT `arb/sin_cos.c`](https://github.com/flintlib/flint/blob/47cfcea9a83321df209941d24016b7aef43c7440/src/arb/sin_cos.c)
+  propagates interval error for trigonometric readout. Neither supplies
+  a rate tensor nor bounds its accumulated error from launch.
+  [Pinned `dcfa48c`](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives exact disk readout; [draft AR](foundation/three-body-lean/docs/drafts/geometric_phase.md)
+  treats planar horizontal lift at zero momentum, without this cost.
+- [Reduced](ThreeBody/Reduced.lean) evolves all ten Gram entries;
+  [ShapeDrift](ThreeBody/ShapeDrift.lean) proves the marker and skew
+  rate. Mathlib `Analysis/Analytic/Order` connects analytic vanishing
+  order to iterated derivatives. [TorusBlocks](ThreeBody/TorusBlocks.lean)
+  gives shear and damping; [BitBlocks](ThreeBody/BitBlocks.lean) checks
+  paired contractions and Green inequalities.
+
+**Decision.** Form an analytic equation `d·skew=F` from differentiated
+velocity products. Differentiate and subtract the known skew rate;
+compactness should give a finite family with no common zero unless
+the coefficient matrix is scalar. Use R14b's sign cover and marker,
+check the reduced symplectic transport and [R16a](research/R16a.md)
+hypotheses, then integrate only the requested prefix by a comparison
+mask. Account for winding, absolute error and both signs.
+
+**Concurrent work and refinement.** [R14c](research/R14c.md) landed
+as `07edd11` during TB-64. It already proves the requested date
+theorem by translating the observation patch and adjoining `1/x`
+on the slice. Reuse [its Lean proofs](ThreeBody/SliceBlocks.lean).
+[Albouy (5)](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf)
+gives the skew rate and kinetic observation. The pin's
+[fifth-order argument](foundation/three-body-lean/ThreeBody/SpatialSideOrder.lean),
+[history theorem](foundation/three-body-lean/ThreeBody/SpatialSideFive.lean)
+and [uniform exception](foundation/three-body-lean/ThreeBody/SpatialSideUniform.lean)
+already settle order five for comparison of two ordinary launches.
+They do not give an analytic inverse on the torus. Differentiate
+both coefficients separately through order two, exclude simultaneous
+zeros by the equilateral invariant subsystem, and test whether these
+jets give an embedding modulo the distance periods. Keep the
+reciprocal-norm gauge and an explicit winding budget for the readout.
+
+**Result.** [R16b §1](research/R16b.md) gives a single analytic
+Gram formula on the distance jet image: order four in the plane,
+five in space, with constant launch skew for the scalar case. The
+jet embeds the torus modulo its distance periods. Unlike comparing
+two launches, the formula must stay analytic at every limiting phase.
+The common scalar central equation rules out a denominator zero in
+the nontrivial case. §§2–6 verify R14c's maximal-rank date conclusion
+with the invariant denominator and a checked final error budget.
+Twelve [Lean results](ThreeBody/ShapeBlocks.lean) include the general
+finite observer and local identities. The fixed orders and global
+cost proof remain on paper. No estimate for the general spatial
+normal pair follows.
+
 ## TB-56 · Count the distance frequencies first
 
 **Question and decision, 17 December 2026.** In [R14a](research/R14a.md),
