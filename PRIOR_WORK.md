@@ -82,6 +82,57 @@ grid implication and the two Taylor estimates. The assembly and
 cost proof remain on paper. This counts launches at each depth,
 without averaging the work or obtaining one infinite-time example.
 
+## TB-66 · Recenter after frequency drift
+
+**Before implementation, 17 December 2026.** At mesh `2⁻ᴮ`, can the
+finite-horizon question of TB-65 reach `exp(c 2^(aB))` in time
+polynomial in the *actual date bit length*, `B` and output precision?
+
+- [Chierchia–Pinzari](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  (2.1), §§4–5, Prop. 8.1 and Thm 11.2 give a common reduced
+  Hamiltonian, two passive variables and analytic Diophantine
+  Lagrangian five-tori on a positive-measure set for two planets.
+  Use partial reduction: Rem. 11.2 warns against inferring the
+  fifth frequency from Thm 11.3. [Berti–Bolle Thm 1](https://web.ma.utexas.edu/mp_arc/c/14/14-61.pdf)
+  uses an isotropic graph. Use the relative Moser construction
+  directly in the analytic leaf, without a graph assumption.
+- [Bounemoura–Farré Thm 1](https://arxiv.org/abs/2105.01297)
+  (3.1)–(3.3) give a **complex** finite Birkhoff normalization
+  with remainder `exp(−c r^(−1/(τ+1)))`. Their real angle estimate
+  (1.3) by itself gives neither arbitrary precision nor estimates on
+  general lifted variations. Their Thm A goes much longer on an
+  open subset, whose small exceptional volume alone would not control
+  a prescribed lattice. Use only Thm 1, for *every* nearby action.
+- [Caracciolo–Locatelli](https://arxiv.org/abs/2102.05959) use
+  rigorous majorants for stability near elliptic equilibria.
+  [Birkhoff.py](https://github.com/yonesuke/Birkhoff.py/blob/2027b619a363af293c20ebb2f4240ad66160c452/Birkhoff.py)
+  implements symbolic Lie transforms (main only, no visible forks,
+  issues or PRs at check). The Lean [decorated trees](https://github.com/google-deepmind/formal-papers-2025/blob/main/arxiv/2505.04547/Papers/arxiv_2505_04547/MainTheorem.lean)
+  and [normalization operators](https://github.com/google-deepmind/formal-papers-2026/blob/main/arxiv/2605.02839/Papers/arxiv_2605_02839/Normalization.lean)
+  concern formal expansions. The [pin's AT](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  prices work under continuous input laws. These comparisons do
+  not supply a checked endpoint algorithm on this mesh.
+
+**Decision.** Take action radius comparable to `(1+log H)^(−τ−1)`.
+Freeze the *new* action of the input, retaining the passive pair.
+Prove that the actual polynomial flow from its complex phase graph
+is bounded on an ambient `H⁻³` tube: `w⁻²−distance²` is conserved
+even off graph, so the error enters as a small forcing and costs
+two time factors. Check uniform charts, all orders in the tube
+and the [R16](research/R16.md) construction with varying inputs.
+The normal form must serve only to prove the cost of this search.
+
+**Result.** [R16d](research/R16d.md) extends the [R16c](research/R16c.md)
+date scale from `2^(cB)` to `exp(c 2^(B/m))` on paper. The first
+normal form suffices. With angle drift `O(H⁻¹)` on the full complex
+tube and `O(H⁻¹⁸)` on its central graph, R16c's variable-order
+estimate now applies around a moving reference instead of the old
+torus. Use the existing `PlanetaryBlocks` tail and grid proofs.
+The high fraction is obtained by choosing a smaller fixed box;
+the all-actions normal form, not the zoom, gives the longer time.
+The [Lean components](ThreeBody/Recenter.lean) check individual
+implications, not the full analytic construction or complexity.
+
 ## TB-56 · Correcting short extensions on the time interval
 
 **Question before implementation, 17 December 2026.** For the

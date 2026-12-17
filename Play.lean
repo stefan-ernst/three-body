@@ -31,6 +31,7 @@ import ThreeBody.Prediction
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
+import ThreeBody.Recenter
 import ThreeBody.RestartTube
 import ThreeBody.ReturnBoxes
 import ThreeBody.ReturnPrefix
@@ -155,6 +156,17 @@ open ThreeBody
 #print axioms IntervalReset.deficit
 #print axioms IntervalReset.gram_lower
 #print axioms IntervalReset.line_metric
+
+#print axioms Recenter.offset_rate
+#print axioms Recenter.displacement
+#print axioms Recenter.offset_constant
+#print axioms Recenter.drift
+#print axioms Recenter.no_contact
+#print axioms Recenter.mesh
+#print axioms Recenter.action_margin
+#print axioms Recenter.transport
+#print axioms Recenter.normal_tail
+#print axioms Recenter.grid
 
 #print axioms RestartTube.projected
 #print axioms RestartTube.inward
