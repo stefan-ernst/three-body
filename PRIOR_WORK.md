@@ -1372,6 +1372,73 @@ the common state guarantee, not maximality or certification alone.
 The sufficient order remains prohibitive. No rounded search or general
 runtime comparison follows from uniform convergence.
 
+## TB-41 · Reuse review of flyryan's seven-paper release
+
+**17 December 2026.** [Main `421224c2`](https://github.com/flyryan/three-body-lean/tree/421224c29672263f69e7c91c346b84d564590b78)
+is still the last revision reviewed for TB-38. Compared the complete
+recursive Git tree with our [pin `dcfa48c4`](https://github.com/flyryan/three-body-lean/compare/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec...421224c29672263f69e7c91c346b84d564590b78),
+not just GitHub's first 300 comparison entries. In 11 commits, 510 paths
+changed, including 294 Lean files. All 290 new modules under `ThreeBody/`
+are additions; every pre-existing module there has the same blob ID.
+Top-level `ThreeBody.lean` and `Audit.lean` did change. The Lean toolchain
+and Lake manifest match the pin. The only other visible branch was the
+Euler v1 paper, the sole listed issue/PR our open #1, the only visible
+fork our own. **Keep the pin.** This was a source and theorem review,
+not an independent replay of the new proofs.
+
+**Best fit for TB-39.** The new [Escape paper](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/papers/reading/Escape.pdf)
+explains an existing proof in a form useful for our full-state problem:
+
+* [Tight.accel_response](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonTightSeparated.lean#L48-L85)
+  uses separate positive lower bounds on the three gaps of **both**
+  configurations. The acceleration Lipschitz constant is the largest
+  of the three sums `4G Σⱼ mⱼ/dᵢⱼ³` over the other bodies. Its norm is
+  the maximum of three Euclidean norms, not our scalar sup norm.
+* [Tight.Barrier.compare](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonTightCompare.lean#L21-L58)
+  requires a continuous position error `f`, initial bounds and the
+  derivative laws with `‖f″‖ ≤ J + C‖f‖` only while inside the barrier.
+  It bounds position and scaled velocity throughout `[0,1]`. It does
+  not require a Taylor producer. [The quartic conditions](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonTightBarrier.lean#L52-L60)
+  still limit the span: with positive initial height, nonnegative
+  defect and `C>0`, `q₂>0` and `C(q₂+q₃/3+q₄/12) ≤ q₄` force `C<12`.
+  The paper joins 3,896 and 410 steps for its two examples.
+* [discrepancy_bound](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonResidual.lean#L67-L87)
+  checks scaled acceleration defects for integer polynomial curves and
+  inverse cubes with a shared denominator and rational mass law. It
+  uses [signed exact convolution](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonMultiply.lean#L51-L80).
+  [covers_flight](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonVerify.lean#L61-L74)
+  proves a continuous physical-time enclosure given a matching law,
+  an initial box containing the state and an accepted basic panel.
+  This simpler [Section](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonSection.lean#L22-L34)
+  necessarily has `h² K ρ ≤ J ≤ |h| σ < ρ`, hence `h² K < 1` for
+  `K=4G Σm/d³`. Checked that scalar implication separately in Lean.
+  This is not a lower bound for the quartic verifier or other methods.
+
+**Decision.** Reuse the per-pair response and comparison interface
+before the full panel engine. One possible test is to restrict a single
+launch-generated trial to independent intervals, validate the defects
+there, and prove a common error bound. The latter needs new work: no
+interval may assume an uncertified starting state, and chaining the
+outgoing boxes would be a sequential baseline. The upstream integer
+checker needs polynomial data; our power-log rows require a separate
+enclosure or a different basis. No general stopping or speedup follows.
+
+**TB-40.** [Space.spatial](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/Spatial.lean#L16-L44)
+supplies `MaximalFlight`; [Newton.dynamics](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonFill.lean#L77-L93)
+gives the ordinary acceleration law where the filled curve is separated.
+Combine with our `Foundation.solves_iff` and uniqueness on the ordinary
+component containing launch. Proving the precise domain correspondence
+is still a bridge task. [System.certified and complete](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialCartesian.lean#L59-L84)
+cover rounded positions on their continued domain, not finite physical
+velocities at contact.
+
+**New modules.** [Mass precision](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/docs/MassPrecision.md)
+concerns the necessary inertia record at binary collision. The
+[91 encounter selections](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/docs/ReadingTable.md)
+certify a stored inverse model. [ReadingTransfer.certificate](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/ThreeBody/ReadingTransfer.lean#L13-L60)
+still needs derivative enclosures for the physical encounter map.
+Our state error bounds alone do not supply them.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
