@@ -18,6 +18,78 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · A surviving hyperbolic pair
+
+**Before implementation, 17 December 2026.** In R12, can the
+rectangular Fourier solve still find the orbit when the residual
+bundle has one contracting and one expanding line? Can the result
+be checked by a polynomial-size tube valid on restarting from any
+admitted state at any intermediate time?
+
+- [Fontich–de la Llave–Sire §8.6, Prop. 8.18](https://arxiv.org/abs/0903.0311)
+  solve the two hyperbolic equations by opposite time directions.
+  Use this on R12's quotient over a *proof-only* interval. Need a
+  pinned left estimate, not a nearby torus theorem. Separately,
+  [Majumdar–Ahmadi–Tedrake (6)](https://arxiv.org/abs/1210.0888)
+  specifies restart invariance for funnels. Their controllers and
+  sampled relaxations are not part of our autonomous prediction model.
+  Compare [OnlinePlanning](https://github.com/psiorx/OnlinePlanning/blob/2013e2ff5c42bbb4a0ee328a256bb9cdbbcdc00c/FunnelLibrary/sampledFiniteTimeReach.m)
+  and [PRoTECT](https://github.com/Kiguli/PRoTECT/blob/149298f5982e29fb02b6a75d441e8ed9e42a31d3/src/functions/ct_DS.py)
+  on polynomial barriers. Rechecked those repos and flyryan `421224c2`
+  including branches, issues, PRs and visible forks.
+- [Gabrielov Thm 3](https://arxiv.org/abs/math/9702229),
+  [Binyamini Cor. 1](https://arxiv.org/abs/1406.1858) and
+  [Lemma 5](https://arxiv.org/abs/1510.00120) bound finite contact
+  order by a polynomial in degree at fixed dimension, even in the
+  presence of identities. A local estimate suffices; compare
+  [Binyamini–Salant](https://arxiv.org/abs/2609.24148) on global
+  zero counting under additional hypotheses. [Basu Thm 2.27](https://arxiv.org/abs/1409.1534)
+  prices fixed-variable elimination. Use algebraic Taylor coefficients
+  to turn finite order into a common sign margin at one early date.
+- [Pin, observation order](foundation/three-body-lean/docs/drafts/finite_observation_order.md)
+  uses analytic prime kernels and separants. Compare [Stacks 056V](https://stacks.math.columbia.edu/tag/056V)
+  for generic smoothness over a field, and Mathlib `Analysis/Analytic/Order`
+  for local order. The pin's [AA](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  uses an unstable branch for input precision. [Hu et al. Thm 2.9(ii)](https://arxiv.org/abs/2308.00338)
+  gives the R11 compact Euler example. Neither alone addresses a
+  certificate built with access to the exact fractions.
+
+**Decision.** Treat exact atoms separately. Project the joint
+algebraic closure with trial clock circles to the physical closure.
+Lift a backward-asymptotic perturbation near recurrent regular points,
+then transport the phase error isometrically. This should preserve
+even resonant identities. Compare the resulting sign margin with
+exponential separation for restartable tubes, including those of
+empty interior. Also check the relative-interior version on the
+known Euler launch. Distinguish a good search branch from recognizing
+it. No experiments or novelty claim.
+
+**Result for review.** [Restartable tubes](paper/restart-tube.pdf)
+§§2–4 combine two-sided hyperbolic control with the secular variation
+of R9. The search is eventually correct for each qualifying fixed
+launch. The selection step is [Gold's identification by enumeration,
+§7](https://www.jeffreyheinz.net/classes/25F/materials/Gold--1967--LanguageIdentificationInTheLimit.pdf):
+earlier incorrect branches eventually fail a checkpoint. It gives
+no computable stopping certificate in this argument.
+
+Sections 5–8 show a power-of-time lower bound on the specified
+polynomial/harmonic restart format if an expanding direction survives
+in the full algebraic closure with the stated splitting. In contrast
+to AA's oracle bound, even exact input is allowed. We have no rational
+Newtonian witness for that full hypothesis. Section 9 applies the
+relative-interior variant on the actual R11 Euler family, where thin
+tubes do succeed. Neither bound proves hardness of state evaluation.
+
+Sections 10–11 revisit [Figueras–Haro, Prop. 2.9](https://arxiv.org/abs/2304.10205).
+Extra neutral columns can complete an isotropic frame, as in
+automatic reducibility. Here the frame is unknown. Solve for the
+entire analytic constrained kernel using a subset of point rows,
+then select a maximal isotropic subspace. This gives a finite check
+under a different hypothesis from the hyperbolic case.
+[Lean](ThreeBody/RestartTube.lean) checks seven components.
+[R13](research/R13.md) asks how to certify a branch without granting
+arbitrary restarts.
+
 ## TB-56 · Exact launch relations versus rounded windows
 
 **Before implementation, 17 December 2026.** Can a finite calculation

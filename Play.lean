@@ -26,6 +26,7 @@ import ThreeBody.Prediction
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
+import ThreeBody.RestartTube
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.Scatter
@@ -40,6 +41,14 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms RestartTube.projected
+#print axioms RestartTube.inward
+#print axioms RestartTube.stabilization
+#print axioms RestartTube.transport
+#print axioms RestartTube.margin
+#print axioms RestartTube.same_signs
+#print axioms RestartTube.obstruction
 
 #print axioms LaunchRows.capacity
 #print axioms LaunchRows.pairing
