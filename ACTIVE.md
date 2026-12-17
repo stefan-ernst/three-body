@@ -204,6 +204,15 @@ one product per sign for all integer addresses. The finite strip
 condition of date metric §4 also suffices without rank equality.
 [Lean](ThreeBody/TorusBlocks.lean) · [Comparison](PRIOR_WORK.md#tb-63--full-rank-without-frequency-separation).
 
+**TB-65 · Exact rational planetary launches.** [R16c](research/R16c.md)
+uses real five-tori to bound the flow near them. For some fixed
+rational masses and spatial box, a positive fraction of each fine
+`2⁻ᴮ` grid admits one polynomial prediction cost through `2^(B/5)`
+in both directions, at every precision. The algorithm checks the
+actual launch. The proof needs no rational point on a torus.
+[Lean](ThreeBody/PlanetaryBlocks.lean) ·
+[Comparison](PRIOR_WORK.md#tb-65--exact-mesh-launches-near-planetary-tori).
+
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),
 launch data determine a convergent series, a unique clock inverse and

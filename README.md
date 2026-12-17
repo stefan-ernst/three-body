@@ -15,7 +15,14 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Short extensions with a fresh launch condition](paper/interval-reset.pdf).
+**Exact rational launches:** [R16c](research/R16c.md) gives a paper
+proof for some fixed rational planetary masses and a spatial box.
+On a positive fraction of each fine `2⁻ᴮ` grid, one algorithm certifies
+the state through time `±2^(B/5)` in polynomial work in grid depth,
+date length and precision. The proof uses nearby real invariant tori;
+the algorithm needs only the launch and query.
+
+**Rotating variations:** [Short extensions with a fresh launch condition](paper/interval-reset.pdf).
 For motion with three independent distance frequencies in space,
 [R14d](research/R14d.md) shows how to check a prediction when the
 remaining pair of variations rotates in a preserved analytic metric.
