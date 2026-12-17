@@ -213,6 +213,14 @@ actual launch. The proof needs no rational point on a torus.
 [Lean](ThreeBody/PlanetaryBlocks.lean) ·
 [Comparison](PRIOR_WORK.md#tb-65--exact-mesh-launches-near-planetary-tori).
 
+**TB-69 · Soundness of the compressed check.** [R16-check](research/R16-check.md)
+proves in Lean that acceptance implies ordinary existence, uniqueness
+and Euclidean error at most `2⁻ᵖ` at a signed date. One certificate
+works locally at every ordinary rational launch for each precision.
+TB-70 can use [the coefficient bounds](ThreeBody/BlockSlack.lean)
+to prove long-time acceptance. [Verifier](ThreeBody/BlockCheck.lean) ·
+[Comparison](PRIOR_WORK.md#tb-69--from-a-compressed-residual-to-an-ordinary-arc).
+
 **TB-66 · After frequency drift.** [R16d](research/R16d.md) extends
 the date scale to `exp(c 2^(B/m))` on paper. A finite Birkhoff
 normal form at the actual transformed action supplies the reference

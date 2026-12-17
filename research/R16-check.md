@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [R16 §§1–2,5](R16.md) · [R16d](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-69--from-a-compressed-residual-to-an-ordinary-arc)
 
-**Version 1, 18 December 2026 (TB-69).** Does a finite check of
+**[Version 1, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/68e598136361700a991ea561e3a570692e442a82/research/R16-check.md) (TB-69).** Does a finite check of
 compressed polynomial arrays suffice for a correct Newtonian endpoint,
 without assuming that a solution reaches the requested date?
 
