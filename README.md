@@ -81,6 +81,23 @@ finite binary code of this kind, even with arbitrarily large fixed
 windows. This is a [limit on uniform sampling](COST.md#uniform-sampling-obstruction-tb-43),
 not a lower bound on prediction with an explicit orbital phase.
 
+## Can we learn just the starting phase?
+
+Changing the size of an orbit also changes the speed of its clock.
+For **any** forward solution with bounded speeds and pair distances
+bounded above and away from zero, [Lean proves](ThreeBody/PhaseScale.lean)
+that a small scale error `Δa` causes a largest velocity-coordinate error
+of order `T Δa` at sufficiently late times while `T Δa` is still small.
+The proof needs no period. Merely changing the initial phase of one
+fixed compact rotation with continuous readout [cannot handle even a
+narrow interval of scales](ThreeBody/PhasePacking.lean).
+
+Within a known similarity family, the launch determines the scale.
+One reference prediction at a rescaled time suffices for all 18
+coordinates. [The precision estimate](COST.md#launch-dependent-clock-tb-44)
+charges both the clock and the reference error. How to obtain the
+reference prediction efficiently for general bounded motion remains open.
+
 ## How many terms for a spatial launch?
 
 Let `P` and `V` be the nine initial position and velocity coordinates.

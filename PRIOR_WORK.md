@@ -1681,6 +1681,77 @@ the launch determines a continuous phase or return section with effective
 error bounds. A fitted frequency or a torus supplied independently of
 the launch is insufficient.
 
+## TB-44 · Which part of the phase must come from launch?
+
+**Before implementation, 17 December 2026.** GitHub first: searched
+invariant tori, three-body KAM, Kepler scaling and Lean formalizations;
+checked visible branches, issues/PRs and forks of KAM-dev, senamakel
+and flyryan (main still `421224c2`). Important overlap:
+
+* [senamakel/three-body-problem](https://github.com/senamakel/three-body-problem/tree/24eee6bd4975d784b3ac878602e35c2633425b14/three_bodies/notes)
+  is actively pursuing a general classification from initial data.
+  Notes 27–28 propose prescribed return sizes via computable launch
+  velocities and many rational long trips followed by escape. Note 50
+  recovers binary phase given trip duration and outer binding at the
+  turn. Those inputs cost something; recovering them from the launch
+  is different from using them. The authors distinguish hand arguments
+  from checked interval inputs. Note 124 concerns a formal series.
+* [KAM-dev G1](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Theorems/AposterioriKam.lean)
+  assumes a parameterization, Diophantine frequency, strip and twist
+  bounds, and small invariance error. Its nearby exact torus need not
+  pass through the nominal launch. [Issue 8](https://github.com/scottnarmstrong/KAM-dev/issues/8)
+  distinguishes a floating-point confinement test. [Figueras–Haro
+  §§3–4](https://arxiv.org/pdf/2403.10152v1) numerically continue and
+  refine a planar Sun–Jupiter–Saturn torus at chosen frequencies.
+  [Bešević](https://github.com/ivan-fr/three-body-choreographies-kam/blob/main/paper/main.tex)
+  assumes reduced-return enclosures. These are not procedures to
+  infer the exact frequencies of a specified rational spatial launch.
+* [Montgomery §3.4 (44)](https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf)
+  and the pin's `SpatialSimilarityFlight.lean` give time scaling,
+  including an upstream proof for regularized flights. [Punctuated
+  Chaos (1)–(2)](https://arxiv.org/pdf/2308.14803) already describes
+  linear Kepler phase drift under small perturbations. The pin's
+  `fast_forecast.md` uses a different, unstable transverse perturbation
+  of the Euler orbit for an input-precision obstruction.
+
+**Decision.** Test the phase-only approach on a similarity family
+through an arbitrary bounded, separated ordinary solution. Prove
+two-sided finite-time estimates for differences of inertial velocities
+at a common date, without periodicity. Use them to test a fixed
+compact isometric phase model even with arbitrary initialization.
+Account separately for identification of scale and for obtaining a
+reference trajectory. This is about sensitivity along one direction,
+not hardness for fixed inputs. Public searches do not establish priority.
+
+**Packing comparison.** [Marco](https://doi.org/10.1134/S1560354713060051)
+studies polynomial covering growth; [Labrousse–Marco Prop. 3.2](https://arxiv.org/pdf/1207.4937)
+relates it to frequency rank on compact action-angle domains. Mathlib
+`Dynamics.TopologicalEntropy.NetEntropy` compares separated sets with
+covers. Use an elementary rational grid and pairwise witness times
+instead. The Newtonian similarity segment need not be invariant, and
+we assume no action-angle chart or integrability.
+
+**Interpretation.** [The proved bounds](COST.md#launch-dependent-clock-tb-44)
+agree with the linear phase drift known for Kepler motion and the
+covering behavior expected for one varying frequency. We derive them
+directly for spatial Newtonian velocities using the sign of a force
+component at an isolated body, even if no frequency vector is known.
+This neither contradicts fixed-frequency KAM nor proves that a given
+launch misses every invariant torus. The conclusion rules out using
+the same compact isometric phase evolution and continuous decoder for
+all nearby scales. `Safe.readout` instead changes the rate using the
+launch. The obstruction disappears as a reason to reject that method.
+
+Rechecked the [published Figueras–Haro article](https://doi.org/10.1007/s00332-024-10109-4)
+against the preprint record, senamakel's `STATUS.md` (general rational
+return invariance remains open there), and [Sullivan's project](https://github.com/jacobrsullivan/3body)
+(integrability obstructions and phase-error diagnostics). These do not
+provide the missing reference predictor. The explicit regression orbit
+here is periodic. For nonperiodic bounded motion the results apply
+under the stated bounds, but do not provide a certified example.
+Next remove similarity from the search and require a launch-dependent
+description of genuinely changing shape before building a phase evaluator.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

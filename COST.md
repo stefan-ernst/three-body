@@ -2227,3 +2227,108 @@ inversion of Kepler time. TB-42 permits rational approximations of
 rounded period as the exact mesh forever is a different hypothesis.
 Neither a bounded nonperiodic launch nor general fixed-launch hardness
 follows from these controls.
+
+## Launch-dependent clock (TB-44)
+
+### Input and identification
+
+Let `x,v` solve the spatial Newtonian equations for the given three
+positive masses at all `t ≥ 0`. Fix `H ≥ 1` with masses at least `1/H`,
+sum at most `H`, all pair distances in `[1/H,H]` and Cartesian speed
+components at most `H` in absolute value. These are the hypotheses of
+[`Safe`](ThreeBody/PhaseDrift.lean), not a test of boundedness from input.
+Translations of the center of mass need not be bounded for the velocity
+result. No periodicity, invariant torus or small mass ratio is assumed.
+
+Newtonian similarity for `a > 0` gives ordinary solutions
+
+```
+x_a(t) = x(a³t) / a²,      v_a(t) = a v(a³t).
+```
+
+Given reference launch `x(0),v(0)` and candidate positions `p` and
+velocities `w` at the same masses, take `a` to be the square root of
+the reference 01 distance divided by the candidate 01 distance.
+[`member`](ThreeBody/PhaseScale.lean) proves an iff: check `a>0` and
+**all** the positions and velocities after scaling. This fixes the
+labels and inertial orientation. No unknown rotation is recovered from
+one distance. For rational launches a nonzero reference velocity
+component gives a candidate rational `a` by division. If all vanish,
+a nonzero reference position component gives a candidate `a²` instead.
+Check positivity and the remaining rational equalities. These are
+constant counts of scalar operations with input-dependent bit costs.
+Deciding equality for arbitrary real inputs is not assumed effective.
+
+### Which precision is needed?
+
+Put `A = 1/(8H⁵)`, `d = 1/(16H²)` and `Δ = b−a`. Suppose
+`1 ≤ a < b ≤ 2`, `T ≥ 1`, `A T ≥ H` and `12 Δ T ≤ d`.
+`Safe.sensitivity` proves in the maximum coordinate norm
+
+```
+A Δ T ≤ ‖v_b(T) − v_a(T)‖ ≤ (H + 24H³) Δ T.
+```
+
+At every date, the separation of bodies 0 and 1 implies a projected
+gap of at least `1/(2H)` on some axis. The third projection leaves
+one extreme isolated by at least `1/(4H)`. During the next `d` units
+of time each body moves by at most `1/(16H)` on that axis. The isolated
+body therefore has a signed acceleration of magnitude at least `A`
+throughout. Applying the mean value theorem to that coordinate gives
+the lower bound on the **reference** velocity change. The two
+reference dates differ by between `2 Δ T` and `12 Δ T`; the change
+in velocity multiplier costs at most `H Δ`. This proves the lower
+estimate even for nonperiodic motion. It need not hold for a particular
+pair distance, which can be constant on a rotating solution.
+
+For one reference evaluation at `b³T` with maximum errors `ε` in both
+positions and velocities, rescale the result by `1/b²` and `b`.
+If `‖x(a³T)‖ ≤ R`, `Safe.readout` proves the following simultaneous
+error bounds for the desired launch `a` (also allowing `b=a`):
+
+```
+position: ε + (4R + 12H) Δ T,     velocity: 2ε + (H + 24H³) Δ T.
+```
+
+For example, take `ε = 2^−(p+3)` and round `a` up in `[1,2]` with
+`Δ T ≤ min(d/12, 2^−(p+2)/max(4R+12H,H+24H³))`.
+Then each absolute error is at most `2^−(p+1)`. For fixed bounds,
+`p + log₂ T + O(1)` fractional bits for scale suffice. The lower
+estimate requires this order to use one common answer for two
+indistinguishable scales in the indicated range. It is **not** a
+precision bound for perturbations in other directions. Forming the
+time argument costs a cube and a product, with the bit length of
+`T` and up to three times the scale length. Charge identification,
+one full reference evaluation at up to `8T`, and output arithmetic.
+The error inequalities are formal; this bit accounting and the
+rounding prescription are not an implementation.
+
+### Why initializing a fixed rotation fails
+
+[`Safe.schedule`](ThreeBody/PhasePacking.lean) permits rational `L ≥ 1`
+and arbitrarily small positive rational `D ≤ 1` with `A L ≥ H` and
+`12 D L ≤ d`. On the grid `a_i = 1 + i D/N`, `0 ≤ i ≤ N`, each
+pair `i < j` has a distinguishing **rational** date `L N/(j−i)`
+between `L` and `L N`. Their velocity arrays differ by at least
+`g = A D L`. The witness date can depend on the pair.
+
+* `Schedule.count`: a reusable summary that is the only launch input
+  to a time query needs at least `N+1` distinct values for error
+  strictly below `g/2` throughout that horizon. That is logarithmic in
+  horizon in **bits**, not linear running time.
+* `Schedule.noFixedPhase`: take any compact metric phase space, any
+  launch-independent isometry for each rational date, any fixed
+  continuous velocity decoder and any initialization, even discontinuous.
+  Some rational scale in `[1,1+D]` and rational date `≥ L` give error
+  greater than `g/4`. Otherwise uniform continuity and a finite net of
+  phases give a fixed finite summary at error below `g/2` for every `N`.
+  Fixed torus translations are included. Changing frequencies with
+  launch or using a horizon-dependent decoder is outside this argument.
+
+**Regression.** [Rotation](ThreeBody/PhaseExample.lean) uses masses `4/5`,
+stationary center, outer positions `±(1/a²,0,0)` and velocities
+`±(0,a,0)`. All inputs on the rational scale grid are rational. The
+reference `a=1` satisfies `Safe` with `H=3`. With `L=5832`, `D=2^−24`,
+`g=3·2^−24`, [Play.lean](Play.lean) excludes a summary of `2^32` values
+for `N=2^32` at error below `g/2`. This is a symbolic proof, not that
+many integrations. These constants are sufficient, not optimized.

@@ -14,6 +14,7 @@ import ThreeBody.FlightCertificate
 import ThreeBody.FlybyExample
 import ThreeBody.Koopman
 import ThreeBody.LogClock
+import ThreeBody.PhaseExample
 import ThreeBody.Prediction
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
@@ -29,6 +30,35 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+section
+open PhaseDrift
+#print axioms similarity
+#print axioms member
+#print axioms Safe.drift
+#print axioms Safe.sensitivity
+#print axioms Safe.readout
+#print axioms Safe.schedule
+#print axioms Schedule.witness
+#print axioms Schedule.count
+#print axioms Schedule.noFixedPhase
+#print axioms Rotation.safe
+#print axioms Rotation.launch
+#print axioms Rotation.gap
+
+-- No summary with 2^32 possible values handles this rational family
+-- to the indicated accuracy, even with arbitrary real-valued readout.
+example (code : Fin (2^32+1) → Fin (2^32)) (read : Fin (2^32) → ℚ → Triple) :
+    ¬ ∀ i, ∀ t : ℚ, 5832 ≤ t → t ≤ 5832*2^32 →
+      dist (read (code i) t) (vel Rotation.v (Rotation.schedule.grid (2^32) i) t) <
+        3/2^24/2 := by
+  intro h
+  have bad := Rotation.schedule.count Rotation.safe code read (by
+    rw [Rotation.gap]
+    simpa only [Rotation.schedule,Nat.cast_pow,Nat.cast_ofNat] using h)
+  rw [Fintype.card_fin] at bad
+  exact Nat.not_succ_le_self _ bad
+end
 
 section
 open ReturnClock
