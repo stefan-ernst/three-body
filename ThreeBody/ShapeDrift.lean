@@ -178,4 +178,17 @@ argument in the child interval, without reducing it piecewise. -/
 theorem translated {x shift r : ℝ} (box : |x| ≤ r) (step : |shift| ≤ 1) :
     |x+shift| ≤ r+1 := (abs_add_le ..).trans (add_le_add box step)
 
+/-- `A` transports orthogonal representatives, `T` is its transpose
+and `B` transports backwards. `J₀`, `J₁` are endpoint forms, `L` the
+inverse source form on its range. All are extended by zero. The
+ambient map `A` need not have an inverse. -/
+theorem reverse_product {R : Type*} [Monoid R] {A T B J₀ J₁ L p q : R}
+    (preserves : T * J₁ * A = J₀) (inverse : L * J₀ = p)
+    (onto : A * B = q) (source : p * B = B) (target : J₁ * q = J₁) :
+    B = L * T * J₁ := by
+  calc
+    B = p * B := source.symm
+    _ = L * (T * J₁ * A) * B := by rw [preserves, inverse]
+    _ = L * T * J₁ := by simp only [mul_assoc, onto, target]
+
 end ThreeBody.ShapeDrift

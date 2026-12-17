@@ -11,7 +11,7 @@
 #set page(paper: "a4", margin: (x: 23mm, top: 23mm, bottom: 22mm),
   header: context {
     set text(size: 8.5pt, fill: muted)
-    [DIRECT THREE-BODY PREDICTION #h(1fr) SHAPE AND DRIFT  ·  VERSION 1]
+    [DIRECT THREE-BODY PREDICTION #h(1fr) SHAPE AND DRIFT  ·  VERSION 2]
     line(length: 100%, stroke: 0.4pt + muted)
   },
   footer: context {
@@ -72,9 +72,9 @@ The proof uses the earlier search and finite checks with the changes
 in §§4–6. The rank is the rank of the whole centered phase matrix,
 not of an instantaneous triangle. We give no rational witness at
 these ranks. Section 7 isolates the spatial three-shape-frequency
-case. Section 8 obstructs a general strip argument. Sections 9–10
-give an additional sufficient condition for three shape frequencies
-using only one directional derivative of a one-turn map.
+case. Section 8 obstructs a general strip argument. Sections 9–11
+give a sufficient condition for three spatial shape frequencies
+using only the forward normal pair and one directional derivative.
 
 #pagebreak()
 = Recovering a phase matrix from distance functions
@@ -403,8 +403,7 @@ a Newtonian counterexample nor a lower bound on prediction.
 = A directional test for three shape frequencies
 
 Return to §7's spatial case $s=3$. Use the two transverse spin rows
-in the rotating frame. Assume the physical polynomial growth bound
-on their kernel, and choose a section of the shape flow with two
+in the rotating frame. Choose a section of the shape flow with two
 remaining coordinates $(x,y)$ in turns and advance $beta$ per crossing.
 Assume #boxes §2's polynomial basis bound for *just* $beta_x$.
 Retain the subexponential divisor condition on *all three* base rates.
@@ -414,8 +413,9 @@ Let $M$ be the one-turn map of the two-dimensional quotient in §7.
 Use the analytic orthogonal representatives inside $V inter I^(perp Omega)$
 perpendicular to $I$, extending by zero on their orthogonal complement.
 This gives periodic matrices even without a global basis of the
-quotient. They compose correctly. Let $Z=C(1+N)^b>=1$ bound all
-real products of lengths through $N$, including the empty identity.
+quotient. They compose correctly. Assume $Z=C(1+N)^b>=1$ bounds
+all forward products of lengths through $N$ at every real phase,
+including the empty identity.
 
 #note[
 *Sufficient condition.* For every large $N$, suppose some real matrix
@@ -423,8 +423,8 @@ trigonometric polynomial $P=P_N$ of degree and real sup norm at most
 $q(log N)$, for fixed polynomial $q>=1$, satisfies
 $ norm(partial_y M - (P compose tau) M + M P)_infinity
     <= N^(-b-3), quad tau(x,y)=(x,y)+beta $
-on real phases. Impose this for both time directions with their
-own maps and bounds. Then the conclusion of §1 also holds here.
+on real phases. Then the conclusion of §1 also holds here.
+Section 11 shows why the forward hypothesis covers both signs.
 The search does not need $P$. For example an exact analytic
 solution suffices by truncation, including a map
 $M=(S compose tau) M_0(x) S^(-1)$ in a fixed space with analytic
@@ -493,5 +493,58 @@ argument of #boxes §5 applies to both shifts, and tensor Chebyshev
 compression and independent real checks carry over verbatim in
 fixed dimension. In particular there is no resolution supplied as
 advice (compare #link("https://arxiv.org/abs/1102.2461")[Huguet–de la Llave–Sire, Algorithm 1]).
-This proves §9. Whether Newtonian structure forces a useful
-directional estimate or another short certificate remains open.
+This gives the forward table. We still need the reverse estimate
+and the real growth used by the search in §6.
+
+#pagebreak()
+= Why the forward pair suffices for signed dates
+
+The inverse of a symplectic matrix is its symplectic adjoint.
+Here the two endpoint spaces can differ and their representatives
+in ambient coordinates have a large kernel. We transfer the bound
+itself, rather than a differential equation for a backward correction.
+
+At phase $theta$ let $p$ project orthogonally onto the representatives
+of §9. The form $J_0=p^top Omega p$ is nondegenerate on their range:
+in the symplectic space $V$ the radical of $V inter I^(perp Omega)$
+is exactly $I$. The inverse of the restricted form, extended by zero,
+is
+$ L_0=(J_0+1-p)^(-1)p, quad L_0 J_0=p. $
+The first inverse exists since the matrix is block diagonal with
+the restricted form and identity as blocks. Everything here is
+real analytic by constant rank. Compactness gives bounded analytic
+continuations to a common fixed strip. The same applies to the
+endpoint projector $q$ and form $J_1$ at $tau^n theta$, uniformly
+in $n$, since the translation is real.
+
+Let $A$ be a forward product of positive length $n$ and $B$ the
+backward product starting at its endpoint, both on representatives.
+Symplectic transport preserves the induced pairing since changing
+a representative adds only a radical vector. Therefore
+$ A^top J_1 A=J_0, quad A B=q, quad p B=B, quad J_1 q=J_1. $
+It follows that
+#note[
+$ B=L_0 J_0 B=L_0 A^top J_1 A B=L_0 A^top J_1. $
+This identity continues analytically. In Euclidean operator norm
+the backward product costs at most a fixed constant times the
+forward one on the same strip, after intersecting with the fixed
+strip of the endpoint matrices.
+]
+
+Thus §10's two widths work also for reverse time. The lattice
+condition is invariant under changing the sign of the advance.
+Apply the flag argument separately for each sign, adding damping
+*after* choosing the sign. In particular the real bound on the
+pair gives real polynomial growth on $V$ in both directions:
+there are at most two strict block changes within $V$, and the
+partial turns at both ends have bounded duration. This supplies
+§6's search estimate and completes §9. We used no inverse of a
+damped product or of a trial.
+
+The same argument applies for two distance frequencies with the
+planar space or the spatial transverse spin kernel. There the
+residual has dimension two or four respectively; forward real
+polynomial growth on it suffices with §1's lattice hypothesis,
+using #boxes §5 directly. For three spatial distance frequencies
+it remains open whether forward real polynomial growth alone,
+with the stated arithmetic, suffices for a short certificate.

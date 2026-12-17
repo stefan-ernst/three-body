@@ -97,17 +97,30 @@ would avoid assuming that the launch supplies a symmetry or a
 change of frame, but the small derivative defect must still follow
 from a mathematical hypothesis.
 
+**Signed dates.** [Pinned torus §3](paper/pinned-torus.pdf) and
+[Mathlib `SymplecticGroup.coe_inv`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/SymplecticGroup.lean#L193)
+use the symplectic adjoint for an invertible map in a fixed space.
+Here the ambient matrix representing a quotient map has a kernel.
+Use the restricted two-form and its inverse on the orthogonal
+representatives, both extended by zero, at the two endpoints.
+Check that the adjoint gives exactly the backward product on that
+bundle. Transfer the strip itself, without differentiating an
+inverse or reversing the damping.
+
 **Result.** [R14b](research/R14b.md) and the [draft](paper/shape-drift.pdf)
 derive the marker (opposite quarter turns on positions and momenta),
 the moving-frame solve and the maximal rank tests. The independent
 rotation is fitted without including its angle in the small divisors
 or return labels. §8 gives the abstract obstruction with an added
-passive frequency; §§9–10 prove the one-direction criterion even
-with a scale-dependent approximate correction. The joint isotropic
+passive frequency; §§9–11 prove the one-direction criterion even
+with a scale-dependent approximate correction. Only forward products
+on the quotient are needed: the symplectic adjoint transfers their
+strip bound and the invariant flag restores the full kernel bound
+for both signs. The joint isotropic
 strip is therefore too strong in general. No implication from real
 polynomial growth to the directional criterion in the remaining
 Newtonian pair has been proved. [Lean](ThreeBody/ShapeDrift.lean)
-checks thirteen component statements, not the global or cost theorems.
+checks fourteen component statements, not the global or cost theorems.
 
 ## TB-57 · A computer or a prescribed tape?
 

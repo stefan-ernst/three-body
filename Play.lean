@@ -92,6 +92,7 @@ open ThreeBody
 #print axioms ShapeDrift.product_defect
 #print axioms ShapeDrift.strip_margin
 #print axioms ShapeDrift.translated
+#print axioms ShapeDrift.reverse_product
 
 #print axioms RestartTube.projected
 #print axioms RestartTube.inward
