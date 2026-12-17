@@ -1,5 +1,6 @@
 module
 
+import ThreeBody.BitBlocks
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
@@ -43,6 +44,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms BitBlocks.contract
+#print axioms BitBlocks.pointwise
+#print axioms BitBlocks.exchanges
+#print axioms BitBlocks.predict
+#print axioms BitBlocks.verify
 
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy
