@@ -18,6 +18,41 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · A coefficient formula at the requested date
+
+**Question before implementation, 17 December 2026.** Can the
+logarithmic scaling below be used *without* marching in logarithmic
+time, even for launch derivatives and a finite ordinary arc? A bounded
+polynomial IVP gives a bit bound by [TB-21](#a-published-bound-that-changes-the-baseline).
+That theorem allows continuation through intermediate states. The
+[R4 proof](paper/coefficient-blocks.pdf) uses only coefficient cells
+but assumes a global strip. The rescaled physical solution need not
+exist beyond the requested date.
+
+* Rechecked the [R4 comparison](#tb-56--compressed-nonlinear-coefficient-blocks),
+  [TB-26 residual methods](#tb-26--certifying-the-rounded-power-log-formula)
+  and [TB-39](archive/PRIOR_WORK.md#tb-39--one-residual-certificate-for-a-signed-interval).
+  [A posteriori Chebyshev validation](https://doi.org/10.1145/3208976.3209000)
+  treats linear problems with work tied to degree; [nonlinear
+  validation by domain decomposition](https://doi.org/10.3934/jcd.2021015)
+  uses subintervals and a fixed-point test. Rechecked
+  [segmented MCPI](https://github.com/OrbitAR7/PicardChebyshevNRHO.jl/blob/cbd5bbdf857a6fc9d9c522b3a6249ffe0372863f/src/mcpi.jl)
+  and its branches, issues, PRs and forks: restricted problem, carrying
+  states between segments. Mathlib 4.36 `dist_le_of_approx_trajectories_ODE_of_mem`
+  requires both paths in a common Lipschitz set; use a first-exit
+  argument. None of these comparisons establishes novelty.
+* **Decision.** Put a logistic cap just past the date, so a finite
+  ordinary interval supplies an infinite forward ray in the new
+  parameter. A one-sided logarithm then permits R4's two Cauchy
+  estimates. Scale variations before forming a fixed truncated jet.
+  Use binomial sums to check the low residual in coefficient norm and
+  bound the high residual geometrically. The stability price should be
+  polynomial in disk depth in *bits*, even if exponential in amplitude.
+  Charge the size of the scaled orbit, including reciprocal distances,
+  as a condition parameter to be eliminated only where proved. No
+  experiment. The global strip and the condition bound are for proving
+  termination, not premises given to the checker.
+
 ## TB-56 · Which bits of one fixed prefix carry motion?
 
 **R6 intake, 17 December 2026.** For one nonzero-spin launch with an

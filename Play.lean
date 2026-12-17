@@ -1,5 +1,6 @@
 module
 
+import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
 import ThreeBody.ClippedDomain
@@ -35,6 +36,11 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms CappedDate.rates
+#print axioms CappedDate.target
+#print axioms CappedDate.residual
+#print axioms CappedDate.verify
 
 #print axioms PrefixInverse.ray
 #print axioms PrefixInverse.budget
