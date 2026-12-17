@@ -76,6 +76,42 @@ slack instead of detecting overshoot. The new cost question is how to
 supply arbitrary probes without building the cache. `SpatialInitialBudget`
 relates its protection constants to physical launch data.
 
+**Result.** [What a three-body coefficient sum reveals](paper/prefix-state.pdf)
+§§1–4 gives the moving-center estimate at every integer cutoff `m`,
+with error at most `32/m`. The negative slit is essential. Subtracting
+the constant kernel gives a displacement with Lipschitz constant
+below `4/5`. Invert on the whole real ball, then use partial summation:
+one same-sign zeroth prefix suffices for every order at deep levels.
+Shallow moments use R4. Unlike a fixed singular expansion the leading
+term depends on the translated state; no asymptotic orbit is assumed.
+Local flow calls in the transform have time span linear in precision.
+
+Sections 5–6 transfer the external quantitative hardness theorem to
+`σ=1, r=0` by polynomial-time **Turing** reduction. This direction
+needs neither R4 nor higher moments. The rounded second mass dominates
+the first in the centered spin; (471) preserves nonvanishing. The pin
+gives algebraic control up to the target; one-sided tests need no
+height bound after it. Constant-error positions resolve the additive
+gap. [PrefixInverse](ThreeBody/PrefixInverse.lean) checks the scalar
+majorants and noisy inversion under a displacement bound;
+[PrefixClock](foundation/PrefixClock.lean) checks the direct probe
+search from the pinned margins. The analytic transfer, cost accounting
+and hardness reduction are paper proofs, not formal complexity results.
+
+**Fixed rational data ([R6](research/R6.md)).** Rechecked the distinction
+on p. 7 of Doron-Arad–Mossel and the hypotheses of
+[AI](foundation/three-body-lean/docs/drafts/final_motions.md) and
+[AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md). Their
+computable-real velocity coding supplies no fixed rational witness.
+For a fixed nonzero-spin launch with at most linear growth of pair
+distances, §7 combines the stamp derivative with the explicit exponents
+in `SpatialHorizonFloor`, `SpatialVariance`, `SpatialMomentum`,
+`SpatialGrowth`, `SpatialCap`, `SpatialEnvelope` and `SpaceMeterData`.
+Even a single prescribed precision `256 ceil(log₂(2+j))` suffices for
+fixed-accuracy positions at nonnegative integer dates. The open step
+is access to that sequence for rational data. No claim of optimality
+for the multiplier, or of a lower bound for one fixed launch.
+
 ## TB-56 · Compressed nonlinear coefficient blocks
 
 **Question and intake, 17 December 2026.** [R4](research/R4.md) asks
