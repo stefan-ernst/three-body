@@ -11,6 +11,8 @@ simple rotation can make the derivative list too large to write.
 [R12](research/R12.md) asks which unstable directions remain after
 using exact identities at launch. [R13](research/R13.md) asks how
 to certify one Fourier branch when a hyperbolic pair survives.
+[R14](research/R14.md) asks whether polynomial growth of the remaining
+variations guarantees a short quadratic error bound.
 
 | ID | Question for contributors | What we have |
 | --- | --- | --- |
@@ -19,7 +21,7 @@ to certify one Fourier branch when a hyperbolic pair survives.
 | [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
 | [R4](research/R4.md) | Can we sum a block of the nonlinear series without listing the prefix? | [Resolved on paper](paper/coefficient-blocks.pdf) for a supplied dyadic disk argument. Lean checks the Newton tail and affine coefficient law. |
 | [R5](research/R5.md) | Can we obtain signed prefix moments without visiting every scale? | [Paper reduction](paper/prefix-state.pdf): one unweighted sum suffices at deep levels. Even that query is PSPACE-hard for varying rational launches. |
-| [R6](research/R6.md) | For one fixed rational launch, can we compute ten entries of each sum? | All 26 to arbitrary precision for the five expanding classes and conditionally on R9 or R12 tori. General recurrence remains open. |
+| [R6](research/R6.md) | For one fixed rational launch, can we compute ten entries of each sum? | All 26 to arbitrary precision for the five expanding classes and conditionally on R9, R12 or R14 tori. General recurrence remains open. |
 | [R7](research/R7.md) | Can a coefficient certificate at one date avoid paying for fast binary rotation? | [Conditioned general jet](paper/capped-date.pdf) and [escaping binary extension](paper/turn-index.pdf) on paper. The coefficients still encode a history. |
 | [R8](research/R8.md) | How many bits does the smallest separation at a rational date cost? | [§§10–11](paper/turn-index.pdf) give power bounds in escape. A superpolynomial bit cost on one ordinary future would obstruct explicit velocity output. |
 | [R9](research/R9.md) | Can we find the frequencies through a specified launch without sampling its orbit? | [§§1–8](paper/pinned-torus.pdf) give a conditional Fourier solve and independent finite-date check. No rational five-frequency witness yet. |
@@ -27,6 +29,7 @@ to certify one Fourier branch when a hyperbolic pair survives.
 | [R11](research/R11.md) | What certifies extrapolation beyond a short window? | [Bounded clusters](paper/cluster-window.pdf) suffice with a promise. [§§6–8](paper/launch-rows.pdf) show why a common compact bound and rounded data cannot replace it. |
 | [R12](research/R12.md) | Can we control the directions left over by exact launch relations? | [Poisson rank](paper/launch-rows.pdf) suffices on qualifying tori. [§§10–11](paper/restart-tube.pdf) also recover missing neutral columns. |
 | [R13](research/R13.md) | Can a finite proof select the correct Fourier branch? | [§§2–9](paper/restart-tube.pdf) give eventual recovery with a surviving hyperbolic pair and an obstruction to polynomial-size restartable tubes. |
+| [R14](research/R14.md) | Does polynomial growth imply a short quadratic error bound? | [§§2–8](paper/date-metric.pdf) give two searches, an exact coefficient budget criterion and sufficient conditions on the residual bundle. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,

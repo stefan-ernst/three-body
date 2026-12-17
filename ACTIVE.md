@@ -16,7 +16,17 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-56 · Current result.** [R13](research/R13.md) separates
+**TB-56 · Current result.** [R14](research/R14.md) measures
+the error by a quadratic form chosen for the requested date.
+[Date metric](paper/date-metric.pdf) gives a conditional polynomial
+fixed-launch cost on analytic tori, including oscillatory residual
+directions without known normal frequencies. Real polynomial growth
+suffices for candidate recovery. Finite complex strip control or a
+coefficient-row bound also gives finite certification. At nonzero
+spin this extends R6. [Lean](ThreeBody/DateMetric.lean) ·
+[Comparison](PRIOR_WORK.md#tb-56--a-date-dependent-quadratic-form).
+
+**TB-56 · Hyperbolic residual.** [R13](research/R13.md) separates
 finding a Fourier candidate from verifying the exact launch.
 [Restartable tubes](paper/restart-tube.pdf) §§2–8 give eventual
 correctness under a uniformly hyperbolic residual, but a power-of-time
@@ -85,7 +95,9 @@ work in date length and precision for each fixed rational launch in
 the five expanding classes with ordinary future. [Lean](ThreeBody/TurnIndex.lean)
 checks six components; [comparison](PRIOR_WORK.md#tb-56--one-solve-over-the-turn-indices).
 
-**Next questions.** Can a finite launch argument prove that one
+**Next questions.** Does real polynomial growth on the R12 quotient
+force the R14 row bound? In the hyperbolic case, can a finite launch
+argument prove that one
 Fourier seed passes every refinement, or certify its endpoint without
 permitting arbitrary restarts? Can one obtain the [R6](research/R6.md) prefix bits
 for a fixed rational launch despite repeated returns? Even given fast

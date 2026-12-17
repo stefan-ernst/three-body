@@ -1,5 +1,17 @@
 # Research drafts
 
+## R12, R14 · Checking a date without finding the normal frequencies
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/916b0859ae5667be9168e8be19e384cc43c8873b/paper/date-metric.pdf) · [Typst source](date-metric.typ) · [Lean components](../ThreeBody/DateMetric.lean)
+
+Sections 2–3 give a finite check for a trial. Sections 4–6 price
+two searches for a quadratic form. Sections 7–9 give sufficient
+conditions on the remaining variations. Paper proofs for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/date-metric.typ", output="paper/date-metric.pdf")'
+```
+
 ## R11–R13 · When does a vertical perturbation become visible?
 
 [Two-page report](euler-check.pdf) · [Typst source](euler-check.typ) · [Versioned method and raw data](https://github.com/stefan-ernst/three-body/tree/0e30c1a9b89d24716e672ea93241cff96b8f64a9/cmd/eulercheck)

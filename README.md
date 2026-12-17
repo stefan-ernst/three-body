@@ -15,7 +15,13 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Finding the orbit and certifying its launch](paper/restart-tube.pdf).
+**Latest research:** [Checking a date without finding the normal frequencies](paper/date-metric.pdf).
+The draft bounds the error of a predicted orbit using a quadratic form
+chosen for the requested date. It gives two ways to find that form
+on qualifying tori. [R14](research/R14.md) asks whether polynomial
+growth of the remaining variations alone suffices.
+
+**Unstable motion:** [Finding the orbit and certifying its launch](paper/restart-tube.pdf).
 The draft shows how to find missing neutral directions and certify
 the state under a frame condition. With one surviving hyperbolic pair
 the search is eventually correct, but gives no threshold for trusting
