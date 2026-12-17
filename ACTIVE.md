@@ -7,16 +7,31 @@ containing launch. Seek a representation that can be evaluated efficiently
 without reconstructing the intervening orbit. Treat positions at binary
 contact and triple collision separately.
 
-## Current question: can we construct one scalar launch function?
+## Current question: can we separate fast rotation from the cost?
 
 Start with the [public problem register](RESEARCH.md). The leading
 target is [R1](research/R1.md): a differentiable expression for one
 Cartesian component at one date. Its launch derivatives would reveal
 the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
-Integrating the characteristic would reproduce the orbit. The missing
-step (TB-56) is to solve that identity directly and bound evaluation cost.
 For a distance-only approach see [R3](research/R3.md).
+
+**TB-56 · New conditioned construction.** [R7](research/R7.md) gives
+the scalar jet on every signed ordinary arc. A clock capped just beyond
+the requested date gives an explicit series argument. Index cells
+and a residual check avoid intermediate state samples while encoding
+the arc. [§§1–6](paper/capped-date.pdf) price the work including the
+decoder; [Lean](ThreeBody/CappedDate.lean) checks the clock, residual
+split and first-exit estimate. The cost is polynomial in input length,
+precision and the **value** of the largest scaled state and mass.
+That last quantity stays bounded on each fixed complete escape.
+
+**Next step.** When a pair keeps orbiting, even a change of time and
+positive scalar rescaling cannot shorten the path of its unit direction.
+Can fast phase be evaluated separately at the endpoint while retaining
+a small coefficient certificate for the launch derivatives? Start with
+[R7's surviving-pair question](research/R7.md#the-open-extension-separating-a-fast-binary)
+and the [AA/AL comparison](PRIOR_WORK.md#tb-56--a-coefficient-formula-at-the-requested-date).
 
 **TB-56 constructive result.** [R4](research/R4.md) now gives a
 [paper proof](paper/coefficient-blocks.pdf) of polynomial bit work in
@@ -34,12 +49,11 @@ launch, the sum is PSPACE-hard by reduction from Doron-Arad–Mossel.
 [Lean](ThreeBody/PrefixInverse.lean) checks inverse estimates and
 [the bridge](foundation/PrefixClock.lean) checks the direct clock search.
 
-**Next question.** [R6](research/R6.md) fixes the rational launch, sign,
-order and precision schedule. For nonzero spin and at most linear
-distance growth, access to this one sequence would give fixed-accuracy
-positions at integer dates. Can an identity derived from the launch
-give that access? Keep this fixed-input question distinct from a
-uniform construction of the R1–R2 launch derivatives.
+**Fixed-launch alternative.** [R6](research/R6.md) now needs only ten
+entries of one sum with leading precision multiplier `2/5` for fixed
+accuracy positions at integer dates. [§§7–10](paper/capped-date.pdf)
+remove the growth assumption and give all precisions for complete
+escape. Access in the four remaining classes is open.
 
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),

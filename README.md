@@ -15,7 +15,15 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [What a three-body coefficient sum reveals](paper/prefix-state.pdf).
+**Latest research:** [A three-body series for a specified date](paper/capped-date.pdf).
+[R7](research/R7.md) gives a series for the state and the scalar's
+launch derivatives on any signed collision-free arc. It solves for
+blocks of coefficients without sampling intermediate dates. The cost
+depends on scaled size. For a fixed launch with all three distances
+tending to infinity, the paper bound is polynomial in date length and
+precision. A rotating pair can still make the size bound large.
+
+**A different series:** [What a three-body coefficient sum reveals](paper/prefix-state.pdf).
 The sum of the first `2^j` terms encodes the normalized state at a
 time proportional to `j`. [R4](research/R4.md) gives a polynomial
 bound in `j`. If `j` is written in binary, [R5](research/R5.md)

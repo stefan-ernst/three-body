@@ -1,5 +1,21 @@
 # Research drafts
 
+## R1–R2, R6–R7 · A three-body series for a specified date
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/2e08d2308abc954708f0c212d01b5e5573046d2a/paper/capped-date.pdf) · [Typst source](capped-date.typ) ·
+[Capped clock and residual](../ThreeBody/CappedDate.lean) ·
+[Virial bound](../foundation/VirialClock.lean) · [Pole bound](../foundation/PrefixPole.lean) ·
+[Root transport](../foundation/EscapeLift.lean)
+
+Sections 1–6 give the [conditioned scalar jet](../research/R7.md)
+and a cost bound for all ordinary arcs. Sections 7–10 give a
+[fixed-launch prefix result](../research/R6.md) and a reduced
+precision target. The full argument is a paper proof for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/capped-date.typ", output="paper/capped-date.pdf")'
+```
+
 ## R5–R6 · What a three-body coefficient sum reveals
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/a6236430ecbd825fe1931634b4f7997e98458beb/paper/prefix-state.pdf) · [Typst source](prefix-state.typ) ·
