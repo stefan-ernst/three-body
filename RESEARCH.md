@@ -12,7 +12,8 @@ one point. We do not know how to obtain that function efficiently.
 | [R2](research/R2.md) | How can we construct and certify a fixed-date map without following its characteristics? | An endpoint identity checked in Lean for tangent fields, and a paper uniqueness test with a boundary condition at large scale. |
 | [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
 | [R4](research/R4.md) | Can we sum a block of the nonlinear series without listing the prefix? | [Resolved on paper](paper/coefficient-blocks.pdf) for a supplied dyadic disk argument. Lean checks the Newton tail and affine coefficient law. |
-| [R5](research/R5.md) | Can we obtain signed prefix moments without visiting every scale? | [§6](paper/coefficient-blocks.pdf) reduces evaluation near the boundary to moments at one binary-encoded depth. Computing them at that cost is open. |
+| [R5](research/R5.md) | Can we obtain signed prefix moments without visiting every scale? | [Paper reduction](paper/prefix-state.pdf): one unweighted sum suffices at deep levels. Even that query is PSPACE-hard for varying rational launches. |
+| [R6](research/R6.md) | For one fixed rational launch, can we compute one prescribed precision of each sum? | [§7](paper/prefix-state.pdf) shows why logarithmic precision suffices for fixed-accuracy positions at integer dates under spin and growth hypotheses. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,

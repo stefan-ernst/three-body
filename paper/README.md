@@ -1,5 +1,20 @@
 # Research drafts
 
+## R5–R6 · What a three-body coefficient sum reveals
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/a6236430ecbd825fe1931634b4f7997e98458beb/paper/prefix-state.pdf) · [Typst source](prefix-state.typ) ·
+[Inverse estimates](../ThreeBody/PrefixInverse.lean) · [Clock search](../foundation/PrefixClock.lean)
+
+Sections 1–4 relate a signed prefix to a distant normalized state.
+Sections 5–6 transfer a varying-input hardness result to the prefix.
+Section 7 gives a sufficient precision schedule for [R6](../research/R6.md).
+The reductions are paper proofs. The Lean files check parts of the
+inverse and the one-sided search.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/prefix-state.typ", output="paper/prefix-state.pdf")'
+```
+
 ## R4–R5 · Summing three-body series by blocks of indices
 
 [PDF](coefficient-blocks.pdf) · [Typst source](coefficient-blocks.typ) ·

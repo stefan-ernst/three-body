@@ -26,11 +26,20 @@ compresses an interval of coefficient indices, not a time step.
 difference bound and the exact affine coefficient law. Physical-time
 inversion still pays for disk depth `b` and endpoint conditioning `g`.
 
-**Next question.** [R5](research/R5.md) asks for scaled prefix moments
-in work polynomial in the *binary length* of the level. One deep
-prefix would suffice for a compressed disk argument (§6). Can a
-launch identity skip the intervening scales including their precision
-cost? A result here also needs an efficient clock search and readout.
+**TB-56 cost barrier.** [R5](research/R5.md) reduces all deep moments
+to one unweighted sum. The [paper proof](paper/prefix-state.pdf)
+identifies this sum with a distant normalized state up to an invertible
+transform and a controlled error. With binary level and varying rational
+launch, the sum is PSPACE-hard by reduction from Doron-Arad–Mossel.
+[Lean](ThreeBody/PrefixInverse.lean) checks inverse estimates and
+[the bridge](foundation/PrefixClock.lean) checks the direct clock search.
+
+**Next question.** [R6](research/R6.md) fixes the rational launch, sign,
+order and precision schedule. For nonzero spin and at most linear
+distance growth, access to this one sequence would give fixed-accuracy
+positions at integer dates. Can an identity derived from the launch
+give that access? Keep this fixed-input question distinct from a
+uniform construction of the R1–R2 launch derivatives.
 
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),

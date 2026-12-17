@@ -15,12 +15,13 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Summing three-body series by blocks of indices](paper/coefficient-blocks.pdf).
-The draft gives a way to sum a block of `2^j` terms in work polynomial
-in `j`, precision and input length. [R4](research/R4.md) explains the
-proof. Even a rigidly rotating orbit can need a disk argument with
-order `|T|^8` bits or more. [R5](research/R5.md) asks how to evaluate
-near the disk boundary without writing out those bits.
+**Latest research:** [What a three-body coefficient sum reveals](paper/prefix-state.pdf).
+The sum of the first `2^j` terms encodes the normalized state at a
+time proportional to `j`. [R4](research/R4.md) gives a polynomial
+bound in `j`. If `j` is written in binary, [R5](research/R5.md)
+shows on paper that even the unweighted sum is PSPACE-hard when the
+rational launch varies. [R6](research/R6.md) asks what happens for
+one fixed rational launch.
 
 **Can we predict all positions and velocities at a distant physical time
 without tracing the intervening orbit?** [Yes, to any prescribed accuracy
