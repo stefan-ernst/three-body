@@ -14,6 +14,7 @@ import ThreeBody.DistanceCertificate
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
+import ThreeBody.FixedTape
 import ThreeBody.FlightCertificate
 import ThreeBody.FlybyExample
 import ThreeBody.Koopman
@@ -52,6 +53,13 @@ open ThreeBody
 #print axioms DateMetric.discounted
 #print axioms DateMetric.verify
 #print axioms DateMetric.budget_iff
+
+#print axioms FixedTape.aw_kinetic
+#print axioms FixedTape.no_similarity
+#print axioms FixedTape.noShift
+#print axioms FixedTape.sweep
+#print axioms FixedTape.correct
+#print axioms FixedTape.pair_gap
 
 #print axioms RestartTube.projected
 #print axioms RestartTube.inward

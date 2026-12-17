@@ -23,6 +23,64 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-57 · A computer or a prescribed tape?
+
+**Before implementation, 17 December 2026.** For [R6](research/R6.md)
+fix *all* rational data once, with an ordinary future. Can binary
+integer dates alone select PSPACE-hard, constant-gap pair distances?
+
+* [Doron-Arad–Mossel v1, p. 7](https://arxiv.org/pdf/2612.22767v1#page=7)
+  explicitly vary the mass ratio and leave this quantifier order open.
+  [Moore, (2), Lemma 0 and Theorem 4](https://sites.santafe.edu/~moore/nonlinearity-gs.pdf)
+  allows local writes and variable shifts, and distinguishes periodic
+  cylinders from periodic points of nonzero net displacement. His
+  piecewise affine realization does not identify a Newtonian section.
+  [Bennett, (11)](https://cs.princeton.edu/courses/archive/fall04/cos576/papers/bennett73.html)
+  records transitions on a fresh tape. Use the forward stage indefinitely,
+  charging a cell per tick. Check what happens on the closure of **one**
+  run with arbitrarily long readout sweeps, not arbitrary unused tapes.
+* At `dcfa48c`, [AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  schedules by hypothetical completion; [AX](foundation/three-body-lean/docs/drafts/inertia_alphabet.md)
+  uses two corrective letters and (AX1) to hold phase for every symbol.
+  Their polynomial cost is in the number of velocity places, with the
+  answers used to construct the name. AX's rational finite records use
+  **nearby** data. Check the exact [AW1](foundation/three-body-lean/docs/drafts/exact_words_check.md)
+  side lengths against the energy before searching for rational words.
+  Square-root independence is classical (see [Aymone et al., §1](https://arxiv.org/pdf/2609.14161));
+  here two positive terms permit elementary elimination, even after
+  squaring the centered kinetic energy to allow spatial similarities.
+* [AW](foundation/three-body-lean/docs/drafts/exact_words_check.md)
+  and [AZ](foundation/three-body-lean/docs/drafts/word_clearance.md)
+  propose a two-sided full shift with alternating sign **modulo rotation**.
+  [verify_lineup.py](foundation/three-body-lean/checks/research/verify_lineup.py)
+  checks local enclosures and synchronization inequalities;
+  [verify_word_boxes.py](foundation/three-body-lean/checks/research/verify_word_boxes.py)
+  concerns the AZ boxes. These are research drafts and software.
+  [InitialLineup](foundation/three-body-lean/ThreeBody/InitialLineup.lean)
+  concerns a first alignment at zero spin; [PassageWords](foundation/three-body-lean/ThreeBody/PassageWords.lean)
+  proves combinatorial erasure identities. Neither proves this return
+  conjugacy. [TB-42](ThreeBody/ReturnPrefix.lean) needs a substitution
+  and variation bounds as inputs.
+
+**Decision.** Give an answer-independent binary schedule and a quantitative
+clock test. Compare the continuum of idle limits on this run with the
+countable periodic points available at positive return counts. Separately
+test rationality at the specified launch and convert AX timing to a single
+pair test. Neither comparison can exclude an accidental hard rational
+word elsewhere, lossy readout, or computation in additional variables.
+
+**Result.** [R15 §§1–4](research/R15.md) gives the reversible local
+update, exact timer and two obstructions. [Lean](ThreeBody/FixedTape.lean)
+rules out a faithful signed shift given the adjacent limits, and checks
+irrationality of the squared kinetic energy at AW1 and the scaling
+contradiction. The machine and limit construction are on paper.
+Under AX's draft bounds, `d₁₂(6k+1)` separates the two letters by a
+margin of `.15` about `1.19`. Lean checks the phase induction step
+and pair inequality. AX's nearby rational finite records are compatible:
+the arithmetic obstruction is at the printed data, and the return
+obstruction concerns full configurations, not output traces. No
+fixed-rational hardness or upper bound follows.
+
 ## TB-56 · Supporting proofs for the date metric
 
 **Repository check, 17 December 2026.** Which existing Lean proofs can
