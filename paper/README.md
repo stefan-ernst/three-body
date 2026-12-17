@@ -1,5 +1,18 @@
 # Research drafts
 
+## R1, R6, R9–R10 · Finding the frequencies through a specified launch
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/441b10b6278c8184e02dffb818176e4c20309aac/paper/pinned-torus.pdf) · [Typst source](pinned-torus.typ) · [Lean components](../ThreeBody/PinnedTorus.lean)
+
+Sections 1–8 give a conditional Fourier construction on analytic
+invariant tori and a separate finite-date verifier. Sections 9–10
+show why explicit derivatives cannot be the general output and give
+a reduced scalar-decoder target. Paper proofs for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/pinned-torus.typ", output="paper/pinned-torus.pdf")'
+```
+
 ## R6–R8 · A single coefficient solve for an escaping binary
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/08d0dd5a99253a99588660eea5aeed5dfd469a80/paper/turn-index.pdf) · [Typst source](turn-index.typ) · [Lean components](../ThreeBody/TurnIndex.lean)

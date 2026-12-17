@@ -4,19 +4,22 @@
 The most concrete new target here is **one Cartesian coordinate as a
 function of the launch**. The calculation in [R1](research/R1.md) gives
 an explicit way to recover all 18 coordinates from its derivatives at
-one point. [R7](research/R7.md) gives a series for this function
-and a cost bound. Its dependence on the motion is the outstanding issue.
+one point. [R7](research/R7.md) gives a conditioned series. Even a
+simple rotation can make the derivative list too large to write.
+[R10](research/R10.md) isolates the combinations we actually need.
 
 | ID | Question for contributors | What we have |
 | --- | --- | --- |
-| [R1](research/R1.md) | Can a scalar formula supply the derivatives that reveal the other bodies? | A fixed order (seven) suffices on paper, including equal masses. Lean checks the two-source inversion algebra. |
+| [R1](research/R1.md) | Can a scalar formula supply the derivatives that reveal the other bodies? | Order seven suffices on paper. Explicit fixed-point jets fail the general cost target; see R10. |
 | [R2](research/R2.md) | How can we construct and certify a fixed-date map without following its characteristics? | An endpoint identity checked in Lean for tangent fields, and a paper uniqueness test with a boundary condition at large scale. |
 | [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
 | [R4](research/R4.md) | Can we sum a block of the nonlinear series without listing the prefix? | [Resolved on paper](paper/coefficient-blocks.pdf) for a supplied dyadic disk argument. Lean checks the Newton tail and affine coefficient law. |
 | [R5](research/R5.md) | Can we obtain signed prefix moments without visiting every scale? | [Paper reduction](paper/prefix-state.pdf): one unweighted sum suffices at deep levels. Even that query is PSPACE-hard for varying rational launches. |
-| [R6](research/R6.md) | For one fixed rational launch, can we compute ten entries of each sum? | All 26 to arbitrary precision for the five expanding classes on paper. Bounded and oscillatory motion remain open. |
+| [R6](research/R6.md) | For one fixed rational launch, can we compute ten entries of each sum? | All 26 to arbitrary precision for the five expanding classes and conditionally on R9 tori. General recurrence remains open. |
 | [R7](research/R7.md) | Can a coefficient certificate at one date avoid paying for fast binary rotation? | [Conditioned general jet](paper/capped-date.pdf) and [escaping binary extension](paper/turn-index.pdf) on paper. The coefficients still encode a history. |
 | [R8](research/R8.md) | How many bits does the smallest separation at a rational date cost? | [§§10–11](paper/turn-index.pdf) give power bounds in escape. A superpolynomial bit cost on one ordinary future would obstruct explicit velocity output. |
+| [R9](research/R9.md) | Can we find the frequencies through a specified launch without sampling its orbit? | [§§1–8](paper/pinned-torus.pdf) give a conditional Fourier solve and independent finite-date check. No rational five-frequency witness yet. |
+| [R10](research/R10.md) | Can the scalar decoder cancel large derivatives before expansion? | [§§9–10](paper/pinned-torus.pdf) give a fixed rational obstruction and a smaller list equivalent in cost to the state up to endpoint guard bits. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,

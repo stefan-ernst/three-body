@@ -15,7 +15,15 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [A single coefficient solve for an escaping binary](paper/turn-index.pdf).
+**Latest research:** [Finding the frequencies through a specified launch](paper/pinned-torus.pdf).
+The draft gives a conditional calculation for bounded quasiperiodic
+motion. It solves for frequencies and the torus together from the
+initial point, without orbit samples. [R9](research/R9.md) lists the
+hypotheses. [R10](research/R10.md) shows that even on one rational
+periodic orbit the full derivative list can be too large to write,
+and identifies smaller combinations that still recover the state.
+
+**Escaping binaries:** [A single coefficient solve for an escaping binary](paper/turn-index.pdf).
 When two bodies keep orbiting and the third escapes, the draft derives
 a way to account for many turns at once. Combined with the previous
 paper, the bit bound for positions, velocities and launch derivatives

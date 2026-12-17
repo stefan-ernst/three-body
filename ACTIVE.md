@@ -16,7 +16,21 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-56 · New conditioned construction.** [R7](research/R7.md) gives
+**TB-56 · Bounded motion.** [R9](research/R9.md) solves for a torus
+and its frequencies together through launch, with no trajectory samples.
+[§§1–8](paper/pinned-torus.pdf) price the state, variations and R6
+on analytic tori with subexponential divisor loss and polynomial-in-time
+variations with analytic periodic coefficients. The last condition
+follows at rank five with nonzero spin. No rational five-frequency
+example is established. [Lean](ThreeBody/PinnedTorus.lean) checks
+components including the finite-date residual implication.
+
+**TB-56 · Limit of R1.** [R10](research/R10.md) shows that even
+on one rational unit rotation an explicit first partial can require
+exponentially many fixed-point bits in date length. Keep the bracket
+values and the symmetric mass tag, not the raw jet. [Comparison](PRIOR_WORK.md#tb-56--recovering-the-frequencies-through-a-prescribed-point).
+
+**TB-56 · Conditioned construction.** [R7](research/R7.md) gives
 the scalar jet on every signed ordinary arc. A clock capped just beyond
 the requested date gives an explicit series argument. Index cells
 and a residual check avoid intermediate state samples while encoding
@@ -36,8 +50,9 @@ work in date length and precision for each fixed rational launch in
 the five expanding classes with ordinary future. [Lean](ThreeBody/TurnIndex.lean)
 checks six components; [comparison](PRIOR_WORK.md#tb-56--one-solve-over-the-turn-indices).
 
-**Next questions.** Bounded and oscillatory motion lack the small
-turn increment. Can one obtain the [R6](research/R6.md) prefix bits
+**Next questions.** Can one certify just the state in the presence
+of transverse instability, or compute R10 contractions before
+expanding derivatives? Can one obtain the [R6](research/R6.md) prefix bits
 for a fixed rational launch despite repeated returns? Even given fast
 positions, [R8](research/R8.md) asks whether the explicit velocity
 output always fits a polynomial bit budget at rational dates.
