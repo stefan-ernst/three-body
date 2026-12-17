@@ -130,6 +130,72 @@ grid implication and the two Taylor estimates. The assembly and
 cost proof remain on paper. This counts launches at each depth,
 without averaging the work or obtaining one infinite-time example.
 
+## TB-72 · Shared time curves on the successful grid
+
+**Before implementation, 18 December 2026.** Does a single library
+of time curves need linear dimension on the very launches where
+[R16c](research/R16c.md) gives fast individual prediction?
+
+- Gao, *Incompressibility without chaos*, R4.2,
+  [Theorem 1, (1), (4)–(7)](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex),
+  [three-body grouping](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/three-body.tex),
+  [B3, B8–B16](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/appendix-b.tex)
+  and [D1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/appendix-d.tex)
+  give a continuous volume/time estimate, even after allowing two
+  one-sided terms. A Jacobi position component has velocity derivative
+  nonzero almost everywhere. Extend the finite table over cells and
+  time slabs for a direct corollary without those terms. This uses
+  no regularity of the proposed entries. The [figure code](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/artwork/generate.py)
+  uses quadrature and eigenvalues for cosines. Main only, no visible
+  forks, PRs or issues at inspection.
+- [Arbes–Greif–Urban, Thm 4.7](https://arxiv.org/abs/2305.00066)
+  use Fourier subspaces for a translated profile with half-wave
+  symmetry. We need neither an optimal space nor exact translations
+  of one common waveform. Mathlib's finite `ZMod.dft`, orthonormal
+  bases and Bessel inequality cover the finite linear algebra.
+  The [pinned foundation](foundation/three-body-lean) and Lean code
+  search did not locate this grid result. Our [Koopman](ThreeBody/Koopman.lean)
+  obstruction concerns an exact evolution law, not arbitrary columns.
+- [Chierchia–Pinzari Thm 11.2](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  gives a positive-volume family. [Bounemoura–Farré Thm 1](https://arxiv.org/abs/2105.01297)
+  (3.1)–(3.3) give a complex normal form at **every** small radius.
+  Use [R16d](research/R16d.md) with radius proportional to mesh for
+  a spectral comparison at all dates, keeping its query-dependent
+  radius for the algorithm's cost.
+
+**Decision.** Seek an independent finite proof with RMS rank
+`Ω(min(H,2^B))` through the R16d horizon. Select a uniform visible
+line, dilate in time at common rates, separate the base witnesses so
+rounding is injective at each rate. Check distinct Fourier bins for
+each witness and sum the projection budget of a common time subspace.
+This proposed extension must pay for the frequency shift at the
+new action; a small position error relative to the old torus cannot
+be assumed on long windows.
+
+**Jacobi transfer.** Rechecking [Gao A.1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/appendix-a.tex),
+one can keep both free terms in the short-window corollary. Use
+disjoint smaller boxes rooted on the *Jacobi* lattice. Rational masses
+give a common fixed denominator. The projected coordinates are rounded
+separately, and the unused space is harmless if the total occupied
+volume stays bounded below. This avoids transferring free terms through
+rounding in coordinates that mix the two groups.
+
+**Result.** [R17](research/R17.md), [draft §§2–4](paper/shared-curves.pdf)
+uses both injections and the mesh-radius normal form to prove the
+proposed RMS bound on paper. The frequency change is `O(2⁻ᴮ)`; the
+error after using that new frequency is uniformly `O(2⁻ᴮ)` by
+integrating the exponentially small remainder twice. Only the finite
+retained modes need gaps. The bound levels off at inverse mesh because
+the proof can no longer separate finer scales. [Lean](ThreeBody/SharedCurves.lean)
+proves `spectral` from finite row models and incidence hypotheses,
+including rounding, demodulation and normalization. The Newtonian
+witness construction and cost remain paper proofs. Draft §§5–6 give
+the Gao corollary with free terms through a small multiple of inverse
+mesh, and the shorter scale-averaging argument without them. For
+`H = 2^floor(B/5)` the original R16c first-exit estimate suffices
+for that transfer. Neither argument rules out short bit-address
+products or nonlinear prediction.
+
 ## TB-66 · Recenter after frequency drift
 
 **Before implementation, 17 December 2026.** At mesh `2⁻ᴮ`, can the

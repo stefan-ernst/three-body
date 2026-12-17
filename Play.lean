@@ -40,6 +40,7 @@ meta import ThreeBody.ReturnPrefix
 import ThreeBody.Scatter
 import ThreeBody.ShapeBlocks
 import ThreeBody.ShapeDrift
+import ThreeBody.SharedCurves
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -121,6 +122,31 @@ open ThreeBody
 #print axioms ReturnBoxes.node
 #print axioms ReturnBoxes.boundary
 #print axioms ReturnBoxes.no_exit
+
+#print axioms SharedCurves.budget
+#print axioms SharedCurves.visible
+#print axioms SharedCurves.incidence
+#print axioms SharedCurves.table
+#print axioms SharedCurves.rank
+#print axioms SharedCurves.tone_inner
+#print axioms SharedCurves.bins
+#print axioms SharedCurves.detune
+#print axioms SharedCurves.leakage
+#print axioms SharedCurves.peak
+#print axioms SharedCurves.separated
+#print axioms SharedCurves.dictionary
+#print axioms SharedCurves.pad_norm
+#print axioms SharedCurves.pad_bin
+#print axioms SharedCurves.raw_peak
+#print axioms SharedCurves.samples
+#print axioms SharedCurves.rounded_phase
+#print axioms SharedCurves.demodulate
+#print axioms SharedCurves.distinct_bins
+#print axioms SharedCurves.Line.hit
+#print axioms SharedCurves.spectral
+#print axioms SharedCurves.label
+#print axioms SharedCurves.slab
+#print axioms SharedCurves.transfer
 
 #print axioms ShapeDrift.skew_rate
 #print axioms ShapeDrift.area_from_gram
