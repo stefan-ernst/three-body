@@ -10,6 +10,9 @@ collision-free interval](#what-if-the-launch-fails-both-tests).
 For complete hyperbolic escape, one finite test on the launch suffices
 for all future horizons. The general construction is very expensive.
 
+[Read the eight-page research draft](paper/whole-curve.pdf) ·
+[Source and reproduction instructions](paper/README.md)
+
 For every positive mass triple we give an orbit
 whose distances have a direct formula, yet every fixed finite linear model
 with polynomial readout incurs unbounded absolute error. The model can be
