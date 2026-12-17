@@ -133,6 +133,33 @@ the all-actions normal form, not the zoom, gives the longer time.
 The [Lean components](ThreeBody/Recenter.lean) check individual
 implications, not the full analytic construction or complexity.
 
+**Physical-torus follow-up, before implementation.** Does the local
+estimate require the planetary chart? [Guillemin–Jeffrey–Sjamaar,
+Thm 2.5](https://arxiv.org/abs/math/0101159) describes a symplectic
+cross-section and its group saturation. For `SO(3)` use just the
+positive momentum ray; compare [CP §2 and Remark 5.1](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+on the vertical leaf. [TauCeti `3777c6a`, cross-section embedding](https://github.com/TauCetiProject/TauCeti/blob/3777c6a468d492b6097421881649945511866ae7/TauCeti/Geometry/Symplectic/Hamiltonian/MomentMap/CrossSection/Submanifold.lean)
+checks the smooth submanifold result under a nondegenerate Kirillov
+pairing. The pin's [angular_constant](foundation/three-body-lean/ThreeBody/SpatialReserve.lean)
+is conservation on a regularized run. Neither provides the analytic
+product chart for the complex restart estimate. [Pinned torus §2](paper/pinned-torus.pdf)
+projects dual columns for linear transport, but the projected columns
+need not be isotropic. Correct their skew pairing before applying
+relative Moser. Use a local analytic rotation depending on spin direction
+to restore the two passive parameters; only the leaf must be canonical
+for Bounemoura–Farré Thm 1. Verify the frame algebra and the passage
+from the logarithmic budget to `exp(2^(δB))` on the closure in Lean.
+
+**Result.** [R16d v2](research/R16d.md#the-local-result-for-a-physical-five-torus)
+derives the local estimate for any fixed ordinary analytic embedded
+Diophantine five-torus of nonzero spin. The angular momentum bracket
+gives a ten-dimensional symplectic section without fixing spin magnitude.
+The half-skew correction makes its dual columns isotropic, and the
+analytic rotation inverse transfers the complex perturbation estimate.
+This meets BF (1.1) on the section. CP is still the positive-measure
+input. Five additional Lean checks cover the frame algebra and the
+grid implication for every `0<δ<1/m`, including the horizon floor.
+
 ## TB-56 · Correcting short extensions on the time interval
 
 **Question before implementation, 17 December 2026.** For the

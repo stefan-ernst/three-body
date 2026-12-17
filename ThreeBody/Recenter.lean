@@ -17,6 +17,63 @@ noncomputable section
 namespace ThreeBody.Recenter
 open Set Metric
 
+section Spin
+variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+  (ω : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (u v : E)
+
+/-- Remove the two transverse rotations, retaining the axial rotation.
+The denominator is the signed component of spin along the chosen ray. -/
+def project (x : E) : E :=
+  x + (ω v x / ω u v) • u - (ω u x / ω u v) • v
+
+theorem project_pairings (skew : ∀ x y, ω x y = -ω y x) (spin : ω u v ≠ 0)
+    (x : E) :
+    ω u (project ω u v x) = 0 ∧ ω v (project ω u v x) = 0 ∧
+    ∀ l, ω l u = 0 → ω l v = 0 → ω l (project ω u v x) = ω l x := by
+  have uu : ω u u = 0 := by linarith [skew u u]
+  have vv : ω v v = 0 := by linarith [skew v v]
+  refine ⟨?_, ?_, fun l hu hv => ?_⟩
+  · simp [project, uu, div_mul_cancel₀ _ spin]
+  · simp [project, vv, skew v u, div_mul_cancel₀ _ spin]
+  · simp [project, hu, hv]
+
+/-- The restriction to the common kernel of the two momentum rows is
+nondegenerate, without requiring regularity of the third row. -/
+theorem ray_nondegenerate (skew : ∀ x y, ω x y = -ω y x) (spin : ω u v ≠ 0)
+    (nd : ∀ x, (∀ y, ω x y = 0) → x = 0) {l : E}
+    (hu : ω u l = 0) (hv : ω v l = 0)
+    (rad : ∀ y, ω u y = 0 → ω v y = 0 → ω l y = 0) : l = 0 := by
+  apply nd
+  intro y
+  obtain ⟨a,b,h⟩ := project_pairings ω u v skew spin y
+  rw [← h l (by rw [skew, hu, neg_zero]) (by rw [skew, hv, neg_zero])]
+  exact rad _ a b
+
+/-- Projecting dual columns preserves duality but can destroy isotropy.
+Correct by half the skew pairing in tangent directions. Any row `a`
+annihilating both families (in particular either spin row) is preserved. -/
+theorem canonical_duals {n : ℕ} (L W : Fin n → E)
+    (skew : ∀ x y, ω x y = -ω y x) (iso : ∀ i j, ω (L i) (L j) = 0)
+    (dual : ∀ i j, ω (L i) (W j) = if i = j then 1 else 0) :
+    let N := fun j => W j + ∑ k, (ω (W k) (W j) / 2) • L k
+    (∀ i j, ω (L i) (N j) = if i = j then 1 else 0) ∧
+    (∀ i j, ω (N i) (N j) = 0) ∧
+    ∀ a, (∀ j, ω a (L j) = 0) → (∀ j, ω a (W j) = 0) → ∀ j, ω a (N j) = 0 := by
+  intro N
+  have h (i j) : ω (L i) (N j) = if i = j then 1 else 0 := by
+    simp [N, map_sum, dual, iso]
+  refine ⟨h, ?_, fun a ha hw j => by simp [N, map_sum, ha, hw]⟩
+  intro i j
+  have eval (a : E) (k : Fin n) (d : ∀ t, ω (L t) a = if t = k then 1 else 0) (s) :
+      ω a (N s) = ω a (W s) - ω (W k) (W s) / 2 := by
+    have e (t) : ω a (L t) = -(if t = k then 1 else 0) := (skew _ _).trans (congrArg Neg.neg (d t))
+    simp [N, map_sum, e, sub_eq_add_neg]
+  rw [eval _ i (fun t => h t i) j, skew (N i) (W j), eval _ j (fun t => dual t j) i,
+    skew (W j) (W i)]
+  ring
+
+end Spin
+
 /-- `q` is the bilinear squared distance, not the squared Hermitian norm.
 The polynomial lift has constant offsets even away from its physical graph. -/
 theorem offset_rate {q w : ℝ → ℂ} {t : ℝ} {b : ℂ}
@@ -200,5 +257,60 @@ theorem grid {d B m N : ℕ} {a : Fin d → ℝ} {S : Set (Fin d → ℝ)}
   apply transfer x hx y H lo
   have h := mesh hd (show 0 < 1+Real.log H by linarith [Real.log_nonneg lo]) slack hi
   exact (mul_le_mul_of_nonneg_left near hd).trans (by simpa [div_eq_mul_inv] using h)
+
+open Filter in
+/-- `b = 2^δ`, `δ m < 1`. A fixed multiplier `A` allows the dyadic
+horizon ceiling and the minimum horizon for the normal form. -/
+theorem horizons {m : ℕ} {A b c : ℝ} (ha : 1 ≤ A) (hb : 1 ≤ b)
+    (slow : b^m < 2) (hc : 0 < c) :
+    ∀ᶠ B : ℕ in atTop, ∀ H : ℝ, 1 ≤ H → H ≤ A * Real.exp (b^B) →
+      (1 + Real.log H)^m ≤ c * 2^B := by
+  have bp := zero_lt_one.trans_le hb
+  have ap := zero_lt_one.trans_le ha
+  have ht := (tendsto_pow_atTop_nhds_zero_of_lt_one
+    (by positivity : 0 ≤ b^m / 2) (by linarith)).const_mul ((2 + Real.log A)^m)
+  rw [mul_zero] at ht
+  filter_upwards [ht.eventually (gt_mem_nhds hc)] with B small
+  intro H lo hi
+  have t := Real.log_le_log (zero_lt_one.trans_le lo) hi
+  rw [Real.log_mul ap.ne' (Real.exp_pos _).ne', Real.log_exp] at t
+  have h : 1 + Real.log H ≤ (2 + Real.log A)*b^B := by
+    nlinarith [one_le_pow₀ hb (n := B), Real.log_nonneg ha]
+  refine (pow_le_pow_left₀ (by linarith [Real.log_nonneg lo]) h m).trans ?_
+  rw [div_pow, ← mul_div_assoc, div_lt_iff₀ (by positivity)] at small
+  rw [mul_pow, ← pow_mul, Nat.mul_comm B, pow_mul]
+  exact small.le
+
+open Filter MeasureTheory PlanetaryBlocks in
+/-- The transfer hypothesis is only needed on the witnesses `W`. A
+high-density subset of their closure suffices for the count, even if
+none of the witnesses themselves are rational. -/
+theorem closure_grid {d m : ℕ} {S W : Set (Fin d → ℝ)}
+    (sub : S ⊆ closure W) {A b D κ : ℝ} (ha : 1 ≤ A) (hb : 1 ≤ b)
+    (slow : b^m < 2) (hd : 0 < D) (hk : 0 < κ)
+    (Good : (Fin d → ℝ) → ℝ → Prop)
+    (transfer : ∀ x ∈ W, ∀ y H, 1 ≤ H →
+      D*‖x-y‖ ≤ (κ/(1+Real.log H)^m)/4 → Good y H) :
+    ∀ᶠ B : ℕ in atTop, ∀ (a : Fin d → ℝ) (N : ℕ), S ⊆ cube a (N*(1/2^B)) →
+      ∃ G : Finset (Fin d → Fin N),
+        (∀ i ∈ G, ∀ H : ℝ, 1 ≤ H → H ≤ A * Real.exp (b^B) →
+          Good (corner a (1/2^B) i) H) ∧
+        volume.real S * (N : ℝ)^d ≤ G.card * ((N : ℝ)*(1/2^B))^d := by
+  filter_upwards [horizons ha hb slow (by positivity : 0 < κ / (8*D))] with B budget
+  intro a N box
+  apply fraction N (by positivity) box (fun y =>
+    ∀ H : ℝ, 1 ≤ H → H ≤ A * Real.exp (b^B) → Good y H)
+  intro x hx y near H lo hi
+  obtain ⟨w,hw,e⟩ := Metric.mem_closure_iff.mp (sub hx) (1/2^B) (by positivity)
+  rw [dist_comm, dist_eq_norm] at e
+  apply transfer w hw y H lo
+  have margin := mesh (D := 2*D) (κ := κ) (by positivity)
+    (by linarith [Real.log_nonneg lo]) (by field_simp; linarith) (budget H lo hi)
+  apply le_trans _ margin
+  have bound : ‖w-y‖ ≤ 2 * (1/2^B) := by
+    have tri := dist_triangle w x y
+    simp only [dist_eq_norm] at tri
+    linarith
+  exact (mul_le_mul_of_nonneg_left bound hd.le).trans_eq (by ring)
 
 end ThreeBody.Recenter

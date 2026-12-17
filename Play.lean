@@ -157,6 +157,9 @@ open ThreeBody
 #print axioms IntervalReset.gram_lower
 #print axioms IntervalReset.line_metric
 
+#print axioms Recenter.project_pairings
+#print axioms Recenter.ray_nondegenerate
+#print axioms Recenter.canonical_duals
 #print axioms Recenter.offset_rate
 #print axioms Recenter.displacement
 #print axioms Recenter.offset_constant
@@ -167,6 +170,8 @@ open ThreeBody
 #print axioms Recenter.transport
 #print axioms Recenter.normal_tail
 #print axioms Recenter.grid
+#print axioms Recenter.horizons
+#print axioms Recenter.closure_grid
 
 #print axioms RestartTube.projected
 #print axioms RestartTube.inward
