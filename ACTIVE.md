@@ -135,6 +135,14 @@ shifts. At the exact AW1 triangle and energy, even the squared kinetic
 energy is irrational. A fixed rational hard distance test remains open.
 [Lean](ThreeBody/FixedTape.lean) · [Comparison](PRIOR_WORK.md#tb-57--a-computer-or-a-prescribed-tape).
 
+**TB-61 · Time bits as an address.** [R16](research/R16.md) constructs
+state and two-time error products by reusing blocks with bounded
+interpolation weights. One polynomial per duration must approximate
+the flow near all relevant starts. Does polynomial constrained growth
+give this for Newtonian launches? A rational polynomial oscillator
+outside gravity needs exponential width despite linear growth.
+[Lean](ThreeBody/BitBlocks.lean) · [Comparison](PRIOR_WORK.md#tb-61--learning-blocks-from-their-starts).
+
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),
 launch data determine a convergent series, a unique clock inverse and

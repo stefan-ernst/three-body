@@ -235,6 +235,28 @@ start. Need quantitative polynomial approximation of the forward
 maps on thin tubes about the actual starts; test whether growth alone
 pays for that, including the derivative needed for the kernel.
 
+**Result.** [R16 §§1–6](research/R16.md) gives a conditional
+launch-only constructor, not just a test of supplied ranks. Approximate
+each duration map on the union of thin balls at mesh starts by one
+polynomial of affordable degree and log height. Its existence suffices:
+finite differences cover the transports; only the feature rows are
+computed. A determinant exchange pays for each recursive split and
+only split blocks enter the dictionary. This avoids both the snapshot
+assumption and optimization over future starts. The kernel branches
+into two single-address products only once. The finite check repairs
+source joins and charges the full pair count. Unlike the exact
+[PaperLib transport](research/proof-reuse.md), a trial row can have
+a residual. [Lean](ThreeBody/BitBlocks.lean) checks the contraction,
+exchange, prediction error and first-exit inequalities; construction
+and costs are paper arguments.
+
+The common polynomial bound remains open for the stated Newtonian
+class. [§7](research/R16.md#7-why-a-proof-using-only-polynomial-variation-cannot-work)
+forces width `Ω(T^(1/4))` at fixed tolerance in a bounded polynomial
+ODE with linear variation growth. [§8](research/R16.md#8-what-the-pinned-real-velocity-construction-would-imply)
+obtains an exponential split conditional on AJ with real velocity via
+Hadamard signs. Neither obstruction has both required hypotheses.
+
 ## TB-56 · A date-dependent quadratic form
 
 **Before implementation, 17 December 2026.** Can one certify a

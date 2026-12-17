@@ -31,6 +31,7 @@ variations guarantees a short quadratic error bound.
 | [R13](research/R13.md) | Can a finite proof select the correct Fourier branch? | [§§2–9](paper/restart-tube.pdf) give eventual recovery with a surviving hyperbolic pair and an obstruction to polynomial-size restartable tubes. |
 | [R14](research/R14.md) | Does polynomial growth imply a short quadratic error bound? | [§§2–8](paper/date-metric.pdf) give two searches, an exact coefficient budget criterion and sufficient conditions on the residual bundle. |
 | [R15](research/R15.md) | Can one rational launch compute a PSPACE-hard language with only the date as input? | [Two obstructions](ThreeBody/FixedTape.lean): the exact AW1 energy rules out rational velocities, and a signed shift cannot faithfully simulate the padded run on its closure. |
+| [R16](research/R16.md) | Can we learn time blocks from their starting states? | A shared polynomial approximation on thin tubes suffices to construct and check short matrix products. Polynomial variation alone fails outside gravity. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,
