@@ -16,7 +16,18 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-56 · Current result.** [R14](research/R14.md) measures
+**TB-56 · Current result.** [R14a](research/R14a.md) checks each
+kind of return on a shrinking phase box. On analytic two-frequency
+tori with the stated lattice bound, real polynomial growth after
+launch constraints suffices on paper for polynomial fixed-launch
+state cost. [Return boxes](paper/return-boxes.pdf) also gives an
+abstract obstruction to a common short metric. The question for
+more frequencies is whether the return products stay simple on
+boxes of width `N^(−1/(d−1))` up to logarithms.
+[Lean](ThreeBody/ReturnBoxes.lean) ·
+[Comparison](PRIOR_WORK.md#tb-56--two-returns-and-a-local-certificate).
+
+**TB-56 · Common metric.** [R14](research/R14.md) measures
 the error by a quadratic form chosen for the requested date.
 [Date metric](paper/date-metric.pdf) gives a conditional polynomial
 fixed-launch cost on analytic tori, including oscillatory residual

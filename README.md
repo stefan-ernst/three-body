@@ -15,7 +15,13 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Checking a date without finding the normal frequencies](paper/date-metric.pdf).
+**Latest research:** [Two incompatible returns and a way to certify both](paper/return-boxes.pdf).
+For qualifying two-frequency tori, a table of local linear maps
+checks a distant state without sampling the intervening orbit.
+[R14a](research/R14a.md) explains why more frequencies pose a
+different problem.
+
+**Quadratic bounds:** [Checking a date without finding the normal frequencies](paper/date-metric.pdf).
 The draft bounds the error of a predicted orbit using a quadratic form
 chosen for the requested date. It gives two ways to find that form
 on qualifying tori. [R14](research/R14.md) asks whether polynomial

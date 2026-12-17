@@ -1,5 +1,18 @@
 # Research drafts
 
+## R14a · Two incompatible returns and a way to certify both
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/b96997b0739c7223191c517e517caed49fe00a8d/paper/return-boxes.pdf) · [Typst source](return-boxes.typ) · [Lean components](../ThreeBody/ReturnBoxes.lean)
+
+Sections 2–6 give a conditional fixed-launch state theorem using
+shrinking return boxes. Sections 7–9 use Koch's renormalization
+theorem to obstruct a short Fourier metric for an abstract analytic
+equation. Paper arguments for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/return-boxes.typ", output="paper/return-boxes.pdf")'
+```
+
 ## R12, R14 · Checking a date without finding the normal frequencies
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/916b0859ae5667be9168e8be19e384cc43c8873b/paper/date-metric.pdf) · [Typst source](date-metric.typ) · [Lean components](../ThreeBody/DateMetric.lean)
