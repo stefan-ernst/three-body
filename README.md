@@ -1,10 +1,19 @@
 # Three-body experiments in Lean
 
-[Active research](ACTIVE.md) · [Paused methods and limits](archive/README.md)
+[**Open research problems**](RESEARCH.md) · [Active research](ACTIVE.md) · [Paused methods and limits](archive/README.md)
 
 Newtonian gravity in three dimensions, with positive masses, `G = 1`, and
 labeled bodies 0, 1 and 2. The proofs use real numbers. `Orbit.lean` is a
 separate floating-point simulation.
+
+> **Research question:** Can we compute one Cartesian coordinate as a
+> differentiable function of launch, without following the orbit?
+> [R1](research/R1.md) derives how its derivatives through order seven
+> at a single launch would recover the complete spatial state.
+> [R2](research/R2.md) gives a test for a proposed formula.
+> [R3](research/R3.md) explains why a distance leaves a rotation unresolved.
+> These are paper arguments with partial Lean proofs. Efficient general
+> evaluation remains open.
 
 **Can we predict all positions and velocities at a distant physical time
 without tracing the intervening orbit?** [Yes, to any prescribed accuracy

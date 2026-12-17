@@ -36,6 +36,11 @@ and the Windshift item before implementation. Recheck the comparison when
 interpreting results. A search that finds no exact match does not establish
 novelty.
 
+Give each useful, potentially new missing concept a stable entry in
+[the public problem register](RESEARCH.md). State the precise question,
+its role in the general solution, closest sources, what is proved and
+what would resolve it. Retain the ID and link the proof when resolved.
+
 Run `lake build` and `lake env lean Play.lean` for proof changes. Keep the
 domain and quantifiers explicit, distinguish simulations from proofs, and
 update [the prior-work comparison](PRIOR_WORK.md) when making research claims.

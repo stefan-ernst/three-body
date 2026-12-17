@@ -18,6 +18,98 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-55 · One distance as a function of launch
+
+**Intake before formalization, 17 December 2026.** At fixed masses and
+signed physical date, compare knowing a single squared distance as a
+function on *launch space* with knowing its time history for one launch.
+These data are different. The object under study is an exact reduction
+of observables, not an algorithm for obtaining that function.
+
+- GitHub first: checked flyryan `421224c2` (main and the Euler ejection
+  branch, issues/PRs and visible fork), the pin and
+  [Poznanski `f651c449`](https://github.com/atp89/planar-three-body-order/blob/f651c449637b78189ca92971796cfe168d960858/Challenge.lean)
+  (main, no visible issues/PRs or forks). `jets` and `planar_minimum`
+  concern Lie derivatives in **time** and polynomial relations on planar
+  patches. The pin's [Sides.inputs](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialSideInputs.lean#L22-L69)
+  compares entire distance records using launch invariants. Its
+  [geometric phase draft](foundation/three-body-lean/docs/drafts/geometric_phase.md)
+  transports a horizontal lift through special zero-spin excursions.
+  [LeanPool's Poincaré development](https://github.com/LeanPool/lean-pool/blob/82bdfa302e6a897e679d4e8be3af2cd645bb8641/LeanPool/PoincareThreeBody.lean)
+  includes Hamiltonian and Poisson machinery for first integrals.
+  Searched GitHub code, repositories and issues for three-body Poisson
+  brackets, observability and phase reconstruction.
+- [Chenciner §§2–3](https://arxiv.org/abs/1111.1334) and
+  [Dullin–Montgomery §§6.2–6.4](https://arxiv.org/abs/2504.01272)
+  give the virial identity, Gram variables, their Poisson algebra and
+  orthogonal reduction. [Montgomery §1.1](https://arxiv.org/abs/dg-ga/9510005),
+  [Kuang Thms 1.1–1.2](https://arxiv.org/abs/2106.15106) and
+  [Blaom §2](https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-07/18.pdf)
+  reconstruct rotations from projected paths or periodic reduced
+  motion. The alternative question here is transport across *different
+  launches at a fixed date*. Neither the first variation of action nor
+  symplectic invariance is new.
+- [Koiran–Portier–Tavenas, Lemma 5 and Thm 13](https://arxiv.org/abs/1205.1015)
+  and [Binyamini et al., proof of Thm 1.3](https://arxiv.org/abs/2609.02871)
+  factor Wronskians of powers of polynomials. We need a local order of
+  contact for a particular sum of inverse square roots, not a bound
+  on the number of distinct roots.
+
+**Decision.** Examine the conjugate of a canonical dilation of just one
+Jacobi pair. Its energy profile has two inverse-square-root terms.
+Test whether their singularities recover the other distances, then
+recover the remaining rotation via an endpoint variation identity.
+Check the calculation for equal masses, collinear data and zero spin.
+Keep any assumed access to launch derivatives, global continuation,
+phase normalization and cost explicit. No novelty inference from this
+search. See the [public question index](RESEARCH.md) for the derivations
+and open implications.
+
+**Directional alternative, before implementing its algebra.** A distance
+forgets rotations. For one Cartesian component instead, use equivariance
+and canonical brackets to obtain the field and its first three spatial
+derivatives at the observed body. Searched GitHub for Prony, harmonic
+moments, multipoles and inverse point sources, including Lean; checked
+the pin, [upstream's forward multipole calculation](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/ThreeBody/SpaceFlyoutCoulombImpactMultipole.lean)
+and [Mathlib's Vandermonde results](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/Vandermonde.lean).
+[El Badia–Ha-Duong, §4, Thm 2](https://doi.org/10.1088/0266-5611/16/3/308)
+recover point sources from harmonic moments using a finite recurrence.
+[Nara–Ando, eqs. 10–11, 18–23 and 28–31](https://doi.org/10.1088/0266-5611/19/2/307)
+already give complex projections, inversion, weighted heights and the
+Hankel solve from boundary data. Here the moments start at **one**:
+the local potential value is absent. Shift the weights by the projected
+node, choose among four planes, differentiate the local inverse for
+velocities and use a mass derivative to mark equal sources. Verify the
+shifted solve over a field first. The question is how to supply these
+moments from a single scalar launch function, not a claim of a new
+inverse gravimetry method.
+
+[Sayas Bordonaba's thesis, introduction and Ch. 5](https://hdl.handle.net/2454/16091)
+reconstructs invariant tori in perturbative regimes, not a general
+fixed-date map. For local dependence compare [Teschl, Thm 4.2](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf):
+the same Picard argument works for the finite vector system on complex
+polydisks away from the zero squared separations, composing finitely
+many local maps along an ordinary compact arc. This supplies regularity,
+not an efficient derivative oracle.
+
+**Result and recheck.** [R1](research/R1.md) derives a joint order-seven
+jet decoder for one Cartesian component, using a single mass direction
+to label equal sources. Three coordinate planes suffice, improving the
+initial four-plane argument. [SourceMoments](ThreeBody/SourceMoments.lean)
+checks the plane and shifted inversion algebra, conditional on the
+moments. This does not supersede the inverse-source results above.
+[R2](research/R2.md) gives a fixed-date uniqueness test and scalar
+transport equation. [LaunchVariation](ThreeBody/LaunchVariation.lean)
+checks the variational pairing and endpoint identity on ordinary arcs.
+Integrating the scaling characteristic replays the orbit exactly.
+[R3](research/R3.md) derives a sufficient order 36 for the position
+Gram up to equal-pair exchange and exhibits a continuous ambiguity
+of the local canonical tests at nonzero spin. These are paper
+derivations beyond the named Lean results. None supplies efficient
+launch derivatives. The next question is to construct an R2 scalar
+solution with a direct evaluation rule; compare any such rule with
+the [series and clock baseline](#research-priorities).
+
 ## TB-51 · A surviving binary from launch
 
 **Before implementation, 17 December 2026.** Look for a persistent

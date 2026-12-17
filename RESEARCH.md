@@ -1,0 +1,66 @@
+# Open problems in direct three-body prediction
+
+**Can one compute a distant state without computing the states on the way?**
+The most concrete new target here is **one Cartesian coordinate as a
+function of the launch**. The calculation in [R1](research/R1.md) gives
+an explicit way to recover all 18 coordinates from its derivatives at
+one point. We do not know how to obtain that function efficiently.
+
+| ID | Question for contributors | What we have |
+| --- | --- | --- |
+| [R1](research/R1.md) | Can a scalar formula supply the derivatives that reveal the other bodies? | A fixed order (seven) suffices on paper, including equal masses. Lean checks the two-source inversion algebra. |
+| [R2](research/R2.md) | How can we construct and certify a fixed-date map without following its characteristics? | An endpoint identity checked in Lean for tangent fields, and a paper uniqueness test with a boundary condition at large scale. |
+| [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
+
+These are alternative routes. R1 avoids the phase problem in R3; R2 can
+test a proposed map from either route. The IDs denote research questions,
+not claims of priority. Each note distinguishes the proposed step, its
+precedents, the derivation and what would settle the remaining question.
+
+## Common terms
+
+- Three labeled points in three dimensions, positive real masses, `G=1`,
+  arbitrary velocities. The closed segment from launch to signed physical
+  date `T` must be collision-free. This includes zero, collinearity and
+  zero angular momentum. There is no clearance supplied. Binary-contact
+  positions and triple collision are separate questions.
+- Write `L=(q,p)` with `pᵢ=mᵢvᵢ`, and `Φ_T` for ordinary motion. A launch
+  **jet of order k** means the value and all indicated partial derivatives
+  through total order `k` evaluated at a single launch, keeping `T` fixed.
+  These derivatives are extra information, not observations obtained free
+  with a scalar value. The canonical bracket is
+  `{f,g}=∂q f·∂p g−∂p f·∂q g`. The Hamiltonian is
+  `H=Σ |pᵢ|²/(2mᵢ)−Σᵢ<ⱼ mᵢmⱼ/|qᵢ−qⱼ|`.
+- The collision-free vector field is analytic. Local analytic dependence
+  composed over a compact ordinary arc gives an open domain of launches
+  and masses and permits differentiation even at a degenerate triangle.
+  The flow is canonical and conserves `H`. Thus
+  `{f∘Φ_T,g∘Φ_T}={f,g}∘Φ_T` and `{f∘Φ_T,H}={f,H}∘Φ_T`.
+  See [sources and formal coverage](PRIOR_WORK.md#tb-55--one-distance-as-a-function-of-launch).
+- For computation use the [bit contract](COST.md#contract-tb-10), extended
+  to **each** of the 18 outputs. Charge all setup, branches, derivatives,
+  guard proofs, precision, memory, inversion and checking. Separate the
+  fixed-launch growth in date length from the worst case over rational
+  inputs. [Varying-input hardness](https://arxiv.org/abs/2612.22767v1)
+  makes a uniform polynomial claim particularly strong. It does not give
+  the same conclusion for a single fixed rational launch.
+
+## What is already known?
+
+An [exact series with a unique clock inverse](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialFormula.lean)
+and an [exact limit in physical time](ThreeBody/ClippedDomain.lean) already
+exist. The unresolved cost includes generating the data of those formulas.
+[Strip analyticity alone](PRIOR_WORK.md#research-priorities) gives no
+better disk parameter by remapping within that strip. This says nothing
+about cancellations specific to the Newtonian coefficients.
+[The finite Liouvillian obstruction](PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded)
+does not rule out implicit inversion or other special functions.
+
+## Contribute or cite
+
+Use the ID and the note's title in an [issue](https://github.com/stefan-ernst/three-body/issues)
+or pull request. A counterexample to a stated implication, an earlier
+source with the same inputs, or a proof of one missing step is useful.
+For a fixed citation, open the note on GitHub and press **y** to get
+the commit permalink. Keep the ID if a problem is resolved and link the
+proof from its note.

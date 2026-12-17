@@ -7,7 +7,16 @@ containing launch. Seek a representation that can be evaluated efficiently
 without reconstructing the intervening orbit. Treat positions at binary
 contact and triple collision separately.
 
-## Current question: what structure is missing?
+## Current question: can we construct one scalar launch function?
+
+Start with the [public problem register](RESEARCH.md). The leading
+target is [R1](research/R1.md): a differentiable expression for one
+Cartesian component at one date. Its launch derivatives would reveal
+the other two gravitational sources. [R2](research/R2.md) gives a
+fixed-date identity and boundary condition for checking a candidate.
+Integrating the characteristic would reproduce the orbit. The missing
+step (TB-56) is to solve that identity directly and bound evaluation cost.
+For a distance-only approach see [R3](research/R3.md).
 
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),

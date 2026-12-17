@@ -13,6 +13,7 @@ import ThreeBody.EscapePrediction
 import ThreeBody.FlightCertificate
 import ThreeBody.FlybyExample
 import ThreeBody.Koopman
+import ThreeBody.LaunchVariation
 import ThreeBody.LogClock
 import ThreeBody.PhaseExample
 import ThreeBody.Prediction
@@ -21,6 +22,7 @@ import ThreeBody.PowerCertificate
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.Scatter
+import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
 import ThreeBody.SpatialCertificate
 import ThreeBody.SquareRoots
@@ -30,6 +32,16 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms LaunchVariation.symmetric
+#print axioms LaunchVariation.linear_rate
+#print axioms LaunchVariation.time_tangent
+#print axioms LaunchVariation.wronskian
+#print axioms LaunchVariation.endpoint
+#print axioms SourceMoments.plane
+#print axioms SourceMoments.usable
+#print axioms SourceMoments.roots
+#print axioms SourceMoments.recover
 
 section
 open PhaseDrift
