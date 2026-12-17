@@ -1708,9 +1708,40 @@ Finite Liouvillian formulas fail; numerical Kepler inversion remains available. 
 
 ## Research priorities
 
-[Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
-what it costs to predict **one output at physical time T**. Determining the
-whole history uniquely does not tell us how to evaluate that output.
+[Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1)
+prioritizes an exact general state representation with efficient direct
+evaluation. One distance is a diagnostic. Restricted finite-horizon
+accuracy is not evidence for a theorem covering general launches.
+
+**Exact baseline, rechecked 17 December 2026.** The pin's
+[SpatialFormula, lines 20–25 and 48–70](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialFormula.lean#L20-L70)
+already gives an exact implicit answer. For any ordinary spatial launch
+the recurrence determines a series `B`. For every physical date `T` in
+the flight there is exactly one `u` in the open unit interval `(-1,1)`
+with `stamp(B(u)) = T`. The position readout is exact; the velocity
+readout requires an ordinary configuration. This is stronger than
+existence of arbitrarily accurate numerical forecasts. It does not price
+the coefficient computation, series summation or inversion at distant dates.
+
+**What a clock change alone buys.** [Antoñana et al., Theorems 2–3
+and Remark 9](https://arxiv.org/pdf/2001.01221) distinguish local
+analyticity in physical time from a uniform strip in a new clock.
+[Antoñana, Chartier and Murua, Corollary 2 and Remark 4](https://arxiv.org/pdf/2103.12839)
+map `|Im τ| < β` to the unit disk by `φ(τ) = tanh(πτ/(4β))`.
+This map is extremal in a precise sense. Let `g` be any holomorphic
+map of the unit disk into that strip with `g(0)=0`. If `g(u)=τ`, the
+[Schwarz lemma](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/Schwarz.lean#L234)
+applied to `φ ∘ g` gives `|φ(τ)| ≤ |u|`, with equality for `g=φ⁻¹`.
+Thus no change of this kind can place a given real auxiliary date
+closer to the expansion center than the conformal map does. This
+elementary deduction is about the parameter, not a lower bound on
+the true series tail, on physical time or on other representations.
+
+**Decision.** Look first for exact dynamical information absent from
+the strip hypothesis. Require a derivation showing how that information
+is obtained from ordinary launch data. A narrower truncation bound,
+another special launch or a faster implementation alone does not answer
+this question. The earlier numerical work below provides controls.
 
 **Cost versus horizon.** [TB-10's cost contract](https://github.com/stefan-ernst/three-body/blob/main/COST.md)
 defines the input classes, precision, collision promise and accounting

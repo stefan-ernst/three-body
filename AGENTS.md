@@ -4,6 +4,20 @@ Start with [the active working set](ACTIVE.md). Look up the relevant
 item headings in the long reference files as needed. Load [archived
 routes](archive/README.md) only when a task depends on them.
 
+Theory first. The target is an exact general representation of spatial
+Newtonian motion from positive masses, initial state and physical time,
+with a way to evaluate it without reconstructing the intervening orbit.
+Start with the literature and a precise mathematical question. State
+what existing theorems already imply, the missing implication, and the
+proposed derivation or proof before implementation. Preserve the goal
+of complete Lean proofs. Apply these priorities to parallel work too.
+
+Use experiments only for limited verification of a stated theoretical
+step. Record the claim, what would falsify it and when to stop before
+running one. Do not launch approximation, benchmark, precision or
+special-family projects as substitutes for the general theory. A
+restricted case needs an explicit role in the general argument.
+
 Read the local [Windshift guide](WINDSHIFT.md) before working on tracked items.
 This repository uses workspace **TB** (Three Body), epic **TB-1**. If the guide
 is missing, configure `ws` for TB and run `ws -w TB config docs`. Keep the
