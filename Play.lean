@@ -16,6 +16,7 @@ import ThreeBody.FlybyExample
 import ThreeBody.Koopman
 import ThreeBody.LaunchVariation
 import ThreeBody.LogClock
+import ThreeBody.ParityBlock
 import ThreeBody.PhaseExample
 import ThreeBody.Prediction
 import ThreeBody.PowerLogDFT
@@ -34,6 +35,11 @@ import Mathlib.Tactic.NormNum
 
 open ThreeBody
 
+#print axioms ParityBlock.term
+#print axioms ParityBlock.exact_model
+#print axioms ParityBlock.error
+#print axioms ParityBlock.linearize
+#print axioms ParityBlock.low_coeff
 #print axioms ClockPole.Pole.leading
 #print axioms ClockPole.Pole.cleared
 #print axioms ClockPole.Pole.fractions
