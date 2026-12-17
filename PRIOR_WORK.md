@@ -182,6 +182,59 @@ MaxCoeff pulls endpoint returned 404). The newer [TauCeti Hill work](https://git
 uses a scalar π-periodic convention; the checked release's PaperLib
 matrix theorem accepts our `2π` period directly.
 
+## TB-61 · Learning blocks from their starts
+
+**Before implementation, 17 December 2026.** For one bounded,
+separated rational launch, can bit-addressed products certify the
+whole state through `2^m` in work polynomial in `m+p`? Start with
+uniform polynomial forward variation on the constrained directions.
+
+- [Oseledets, Thms 2.1–2.2 and §§3–4](https://users.math.msu.edu/users/iwenmark/Teaching/CMSE890/TENSOR_oseledets2011.pdf)
+  ([DOI](https://doi.org/10.1137/090752286)) relates train widths to
+  unfolding ranks, gives Frobenius error control and arithmetic on
+  supplied tensors. TT-SVD on a table would already cost the horizon.
+  [Dolgov §3.4, Alg. 1](https://arxiv.org/abs/1403.8085) and
+  [`tamen.m`](https://github.com/dolgov/tamen/blob/2179572837184fad0d1dfbb7f4837c011142e7e7/tamen.m)
+  solve space-time systems by alternating sweeps with adaptive time
+  splitting. Neither sweep counts nor the number of time slabs come
+  with our bit bound. [Dolgov–Khoromskij](https://doi.org/10.1137/120864210)
+  also quantize time globally for parabolic problems; their structured
+  potential/solution estimates do not cover this nonlinear IVP.
+- [Williams–Kevrekidis–Rowley §§2–3](https://arxiv.org/abs/1408.4408)
+  use observables and snapshot pairs to estimate a Koopman operator.
+  [Awerbuch–Kleinberg Prop. 2.5, Fig. 2](https://www.cs.cornell.edu/courses/cs683/2007sp/papers/OLSP.pdf)
+  exchange columns to get bounded interpolation weights using a linear
+  optimization oracle. Use that determinant argument online instead:
+  small dummy columns, split only on an actual large coordinate,
+  recursively build the new label. No global optimizer or trajectory
+  data. [Mathlib `det_updateCol_sum`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean#L461-L467)
+  is the exact exchange identity.
+- [ReturnPrefix `Fixed.fromPrefix`](ThreeBody/ReturnPrefix.lean) needs
+  a fixed substitution, context accuracy and prefix data; [R11](research/R11.md)
+  uses clustered spectra. [R14 §2](paper/date-metric.pdf) damps the
+  complement of invariant variations but gives no bit ranks. The
+  [pin's spatial series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives exact evaluation and a disk tail, not short time products.
+  [Draft AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  permits arbitrary E records at integer multiples of a fixed spacing
+  via a computable **real** velocity. Neither rationality nor polynomial
+  tangent growth is provided.
+- [Lindsey Prop. 2 and §4](https://arxiv.org/abs/2311.12554v3)
+  control interpolation from smoothness on a fixed interval with
+  function values available. Rescaling a growing horizon can lose
+  that control. Test the variation-only inference on a rational
+  polynomial oscillator with decreasing frequency: frequencies on
+  aligned blocks may span many orthogonal rows even at fixed error.
+  This tests the proof strategy only, outside Newtonian mechanics.
+
+**Decision.** Check the lifted residual, joins and a paired-address
+backward Green kernel by exact square contractions. Integrate the
+error against the trial kernel up to first exit. Try to build both
+arrays by determinant exchanges on monomials of the rounded block
+start. Need quantitative polynomial approximation of the forward
+maps on thin tubes about the actual starts; test whether growth alone
+pays for that, including the derivative needed for the kernel.
+
 ## TB-56 · A date-dependent quadratic form
 
 **Before implementation, 17 December 2026.** Can one certify a
