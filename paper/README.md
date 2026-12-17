@@ -1,5 +1,18 @@
 # Research drafts
 
+## R14c · Predicting from a distance torus without a frequency gap
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/07edd1131483d82e44db2767f3ddd9622ced3cf1/paper/slice-blocks.pdf) · [Typst source](slice-blocks.typ) · [Lean components](../ThreeBody/SliceBlocks.lean)
+
+Sections 2–4 recover the full Gram matrix and fix one direction
+without changing physical time. Sections 5–7 transfer the R16a
+bound to the reduced state and sum the rotation rate from its
+compressed certificate. Paper proofs for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/slice-blocks.typ", output="paper/slice-blocks.pdf")'
+```
+
 ## R14b · Count the distance frequencies before the rotation
 
 [Version 2 PDF](https://github.com/stefan-ernst/three-body/blob/87d9376347ec079b3c242c2eb4130b41ac774618/paper/shape-drift.pdf) · [Typst source](shape-drift.typ) · [Lean components](../ThreeBody/ShapeDrift.lean)

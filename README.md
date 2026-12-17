@@ -15,7 +15,13 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Count the distance frequencies before the rotation](paper/shape-drift.pdf).
+**Latest research:** [Predicting from a distance torus without a frequency gap](paper/slice-blocks.pdf).
+The draft recovers the rotation by summing its speed in compressed
+form and rotating once at the requested date. [R14c](research/R14c.md)
+removes the frequency-gap assumption for three planar or four spatial
+distance frequencies and gives a conditional result for three in space.
+
+**Separating rotation:** [Count the distance frequencies before the rotation](paper/shape-drift.pdf).
 When two frequencies describe the squared distances, a third can
 describe the rotation of the whole system. The draft shows how to
 find that rate without adding an angle to the return table.

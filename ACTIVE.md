@@ -16,7 +16,18 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-56 · Current result.** [R14b](research/R14b.md) fits the
+**TB-56 · Current result.** [R14c](research/R14c.md) uses
+[R16a](research/R16a.md) on a rotation slice. At maximal distance
+rank (three planar or four spatial frequencies) the fixed-launch
+state result now requires no quantitative frequency separation.
+For three spatial distance frequencies an analytic invariant real
+line plus uniform real polynomial growth of the remaining pair
+suffices. Can we remove the line hypothesis?
+[Seven-page draft](paper/slice-blocks.pdf) ·
+[Lean](ThreeBody/SliceBlocks.lean) ·
+[Comparison](PRIOR_WORK.md#tb-56--a-distance-torus-without-frequency-separation).
+
+**TB-56 · Distance frequencies.** [R14b](research/R14b.md) fits the
 overall rotation separately. Under the stated hypotheses this
 covers two distance frequencies plus an independent rotation, three
 planar distance frequencies and four spatial ones. At three spatial
