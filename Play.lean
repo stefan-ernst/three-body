@@ -16,6 +16,7 @@ import ThreeBody.EscapePrediction
 import ThreeBody.FlightCertificate
 import ThreeBody.FlybyExample
 import ThreeBody.Koopman
+import ThreeBody.LaunchRows
 import ThreeBody.LaunchVariation
 import ThreeBody.LogClock
 import ThreeBody.ParityBlock
@@ -39,6 +40,14 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms LaunchRows.capacity
+#print axioms LaunchRows.pairing
+#print axioms LaunchRows.phase
+#print axioms LaunchRows.verify
+#print axioms LaunchRows.conic
+#print axioms LaunchRows.cone
+#print axioms LaunchRows.contrast
 
 #print axioms ClusterWindow.contract
 #print axioms ClusterWindow.node_eq

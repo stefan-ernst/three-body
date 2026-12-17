@@ -18,6 +18,82 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · Exact launch relations versus rounded windows
+
+**Before implementation, 17 December 2026.** Can a finite calculation
+certify the predicted state in the presence of transverse instability?
+Compare two inputs: bounded-error R11 data versus explicit rationals.
+
+- [Chesley, (4)–(6)](https://doi.org/10.1017/S025292110007264X)
+  gives the bounded region for the massive isosceles system (see also
+  his 1998 thesis cited there). [Santos, (1)–(6)](https://arxiv.org/abs/2501.03517)
+  gives the spatial equations. [Misquero, Thm 1 and (14)](https://www.ugr.es/~ecuadif/files/ResonanceMisquero.pdf)
+  identifies open negative-hyperbolic intervals in the linear equation.
+  Crucially, [Hu–Liu–Ou–Salomão–Yu, (1.2), Thm 2.9(ii), §7.4](https://arxiv.org/abs/2308.00338)
+  already put hyperbolicity **inside the compact region**. Use this
+  directly. Compare [recent work on the same energy surfaces](https://arxiv.org/abs/2602.24025).
+- The [pin AA, final argument](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  already obstructs low-precision launch oracles via a circular Euler
+  orbit and a real unstable branch through a finite horizon.
+  [Vasiliev–Pavlov](https://arxiv.org/abs/1704.08762) use restricted
+  Sitnikov motion and oracle inputs. [Viswanath–Liang–Serkh](https://doi.org/10.1137/110824772)
+  treat prediction from history and entropy. Here require rational
+  alternatives on the very same compact energy and spin level, and
+  allow noisy queries even to integrals extending to infinity.
+- For a stronger test of the promise itself compare
+  [Avdonin–Ivanov, (4) and Thm 2](https://arxiv.org/abs/math/0103160)
+  and [the weakened-gap Ingham–Beurling theorem, §3](https://arxiv.org/abs/0903.3361).
+  Use exponential divided differences and a smooth Gram bound uniform
+  over **varying finite** spectra after rescaling by the date. Compare
+  early and late squared integrals without recovering any line.
+- [Boreale, §4, Thm 1 and Cor. 2](https://arxiv.org/abs/1708.05377)
+  recovers all polynomial identities in each template and eventually
+  the whole ideal, without a given sufficient degree. [Platzer–Tan,
+  §4.2](https://arxiv.org/abs/1802.01226) give the vectorial differential
+  invariant rule. Use the polynomial reciprocal-length lift but take
+  gradients on the physical graph. [Figueras–Haro, Prop. 2.9](https://arxiv.org/abs/2304.10205)
+  use automatic reducibility; [whiskered KAM](https://arxiv.org/abs/0903.0311)
+  establishes nearby tori. Neither result on its own pins the specified
+  launch or gives the desired finite-date bit bound.
+- Rechecked flyryan `421224c2`, branches, issues, PRs and visible fork.
+  Compared [TuriMath's statement](https://github.com/TuriMath/floquet-theorem/blob/c7f3fe7ed669c031463f6bd1901c7b4a1579b139/Theorems/FloquetTheorem/A.lean)
+  on periodic linear systems, Mathlib `RingTheory/Polynomial/Basic`
+  on Noetherianity, [KeYmaera X / Pegasus](https://github.com/LS-Lab/KeYmaeraX-release/blob/2753f99b53cea5f946386998a39faded05ede677/keymaerax-core/src/main/resources/Pegasus/Primitives/LZZ.m)
+  on Lie derivatives, and [Sitnikov simulation](https://github.com/IlgamF/Sitnikov_problem/blob/8d84d5484473f5d07de071ff99dc128d95f3e1ca/model.py)
+  and [section code](https://github.com/AlejandraTM/HamiltonianDynamicalSystems-SitnikovProblem/blob/b3e0631ac6928caa2d316bd81a16475be5188bd8/Cods/RungeKutta.cpp).
+  Checked branches, issues, PRs and visible forks (first 100 per list).
+  These provide components or simulations, not the two input comparisons.
+
+**Decision.** Perturb radial and vertical velocities on a rational
+energy conic. Prove finite nonlinear separation and gamma-tail bounds.
+For exact input test whether the torus tangent is maximal isotropic
+inside the kernel of the launch identities. Combine their gradients
+with the symplectic tangent rows, add the identities to R9's rectangular
+solve and bound the phase drift directly. The intended certificate
+checks a finite date, not infinite quasiperiodicity. No experiment or
+priority inference.
+
+**Result for review.** [Launch relations](paper/launch-rows.pdf)
+§§2–5 use the differential invariant rule for exact input, with a
+launch-specific Poisson rank test. On an analytic immersed torus
+with subexponential divisor loss, rank `12−2d` suffices to certify
+the state independently of transverse instability. The proof controls
+the prescribed launch by a finite-date inequality rather than by
+existence of a nearby torus. [R12](research/R12.md) asks about the
+directions left over when the rank is smaller.
+
+Sections 6–8 use the existing compact hyperbolicity theorem, not a
+new stability calculation. A rational energy conic and return cone
+give rational alternatives with the same masses, initial positions,
+energy and spin on a common compact ordinary level. Unlike the AA
+launch-oracle argument, even noisy infinite gamma integrals of bounded
+order and inverse rate can hide departure. The divided-difference
+inequality gives a separate obstruction on the true signals:
+`W ≥ c_b T` at error `1/T` even without bounds on frequency size
+or total amplitude. The launches vary; this does not obstruct reading
+the exact rationals or prove fixed-launch hardness. [Lean](ThreeBody/LaunchRows.lean)
+checks seven components. The global results remain paper arguments.
+
 ## TB-56 · Contractions before spectral extrapolation
 
 **Before implementation, 17 December 2026.** Can the R10 contractions
