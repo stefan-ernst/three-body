@@ -23,6 +23,107 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-56 · Supporting proofs for the date metric
+
+**Repository check, 17 December 2026.** Which existing Lean proofs can
+replace steps in [R14](research/R14.md), and do their hypotheses fit?
+Following [flyryan's Floquet imports](https://github.com/flyryan/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2607.17339/Papers/arxiv_2607_17339/FloquetODE.lean)
+led to [PaperLib v4.36.0](https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86)
+and [TauCeti](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0).
+Their release chain uses our Mathlib commit `fc4f59e5`. The two-time
+propagator and the strip Fourier estimates are direct candidates;
+the periodic Hill theorem needs a trace integral and a strict
+discriminant bound. The analytic KAM existence theorem does not pin a
+specified launch. Poznanski's two three-body solutions target older Lean.
+
+**Check protocol.** Try the unmodified source closures in isolation
+against our Lean and Mathlib for the propagator, parameter dependence,
+Fourier solver, density, jets and Hill test, plus the two `Solution`
+projects. Stop at the first failed prerequisite per chain or after the
+selected theorem axiom checks, capping the external library slice at
+160 modules. Missing imports or elaboration failures rule out immediate
+reuse of that checkout as tested. This is a compatibility check, not a
+numerical experiment. No change to the foundation pin.
+
+**Proposed reuse before implementation.** Apply
+[Wronskian, lines 116–135 and 197–201](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/ODE/Wronskian.lean#L116-L201)
+to the continuous path `B` on the trial line. This supplies the
+homogeneous solution through every vector at any time. Avoid selecting
+eigenvectors in §3: set `Y=P[u,u]`, `N=‖u‖²`, `d=a+2J`. Then
+`Y′≤aY−N/2`, `N′≥−2JN` give `D′≤aD` for `D=2dY−N`. Pull
+nonnegativity back from unbounded future returns, first for `Y`, then
+for `2Y+(T−t)D` on `t≤T`. If `D` were negative, a sufficiently late
+return `T` would contradict the latter bound. This gives the same
+constant without compactness of the unit sphere. Check an optional
+PaperLib specialization separately from the Mathlib-only proof.
+
+**Checked result.** The [reuse guide](research/proof-reuse.md) maps
+17 audited external declarations to their proof obligations. All 120
+modules in the selected PaperLib/TauCeti closure compiled after using
+package-specific options for the failed determinant chain. The
+[optional bridge](CheckPaperLib.lean) removes the solution premise from
+[`periodic_lower`](ThreeBody/DateMetric.lean). All 18 checks use only
+standard axioms. The uniform bound follows from a **semidefinite**
+one-phase check; the strict differential deficit does the rest.
+
+**Other matches, inspected at source level.**
+
+- [AnalyticFlow](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/ODE/AnalyticFlow.lean#L690-L703)
+  gives a common analytic launch neighborhood along an existing
+  ordinary compact arc, a better fit for R1–R2 than a globally
+  Lipschitz flow. Reverse the field for negative times.
+  [VariationalTube](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/ODE/VariationalTube.lean#L402-L405)
+  bounds the Taylor defect by `L‖e‖²` in a smooth tube. For R13 the
+  [Green identity](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/ODE/NonautonomousDichotomy/Green.lean#L689-L696)
+  assumes a global bounded solution; it cannot supply the missing
+  finite-date branch selection.
+- [TorusFourier](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Dynamics/Hamiltonian/TorusFourier.lean#L1391-L1405)
+  proves isotropy for a smooth Diophantine invariant graph over all
+  angles. [KamTori](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Dynamics/Hamiltonian/KamTori.lean#L642-L662)
+  assumes a nondegenerate integrable part and small perturbation.
+  R9–R14 allow lower rank and require the specified launch. The
+  [converse Lyapunov theorem](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/ODE/ConverseQuadraticLyapunov.lean#L444-L452)
+  starts with exponential decay and yields a smooth function **bounded
+  by quadratics**, not an affordable phase-dependent quadratic form.
+- Poznanski's non-default branches are particularly relevant:
+  [Cubic.dualExists](https://github.com/atp89/lyapunov-degree/blob/ec9557938c1eb7f28ab8961e9fed157ebddf910f/Dual.lean)
+  turns failed scalar residual feasibility into positive moments;
+  [CollisionDegree.minimum_degree](https://github.com/atp89/lyapunov-degree/blob/b2192d251ac5f7f2613ed542febb58e84f106f87/Solution.lean#L58-L76)
+  gives logarithmic versus inverse-damping degree costs for specified
+  planar angular profiles. These are leads for the R14 row obstruction,
+  not a counterexample: Cartesian polynomial degree couples radial
+  and angular powers, unlike a free Fourier matrix on a torus.
+- **Port needed.** Tested the `Solution` sources, not `Challenge`
+  placeholders. [NBody.three_bounds](https://github.com/atp89/planar-three-body-order/blob/f651c449637b78189ca92971796cfe168d960858/Solution.lean#L620-L622)
+  includes a spatial order-nine polynomial law on an open family,
+  not an inverse from nine observations. The `4.35.0-rc2` file fails
+  on `4.36.0` at lines 823 and 878 (strict derivative API and induction
+  case). [Partial rigidity](https://github.com/atp89/three-body-partial-rigidity/blob/4147d6822996cca0c3c8e45da97f56a6fc0761a5/Solution.lean#L96)
+  treats one distance constant over an interval in any real inner
+  product space. Its `4.35.0` chain stops at `Solution/Selection.lean`
+  lines 136 and 447 (sum simplification and induction case). Neither
+  failure assesses the proofs under their own pins.
+- **Critical almost Mathieu check.** [Bellissard](https://github.com/xiaruizhan/critical-aa-bellissard/blob/ab85768701583609f874a5a7fbf8f4ac3b32aa8e/CriticalAA.lean#L67-L105)
+  gives the operator recurrence and a dimension reduction.
+  [Ten Martini](https://github.com/facebookresearch/atlas-lean/blob/9802562c38ac4a20b2568d66289e692b840771b4/WantedExt/Analysis/TenMartiniWanted.lean)
+  is a target. [MaxCoeff](https://github.com/akuncu/MaxCoeff/tree/a7cce4764e2eea3d5055534ccaa362e66c5764d1)
+  controls largest coefficients, not products at a fixed rotation.
+  The [Fibonacci return](https://github.com/Chacha-Mafu/fibonacci-amo-gap-width-asymptotics/blob/11049f368f95393a8698860a2bc5405744f939e9/paper.pdf)
+  and [bounded-type moment](https://github.com/Chacha-Mafu/critical-amo-bounded-type/blob/779376d87923a874ee7164b08ba4eb652782be12/24_49AMO1211_ver5.pdf)
+  drafts use finite chiral Jacobi matrices and sine products. A
+  phase-family spectral identification does not give uniform bounds
+  on every nonsingular transfer product. [Douglas–Mghirbi](https://github.com/Apsiape/almost-mathieu-exact-transport/tree/f6bcf00d8abc4256ce30eaadbca8e3ad2f276b4b)
+  assume supercritical coupling. None of these comparisons establishes
+  the real-growth premise and failure of the R14 budget together.
+
+Checked the foundation's [11 changes since the pin](https://github.com/flyryan/three-body-lean/compare/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec...421224c29672263f69e7c91c346b84d564590b78):
+collision orders, reading recovery and publication changes. The Euler
+branch adds paper files. Retain the pin. Reviewed visible branches,
+issues, PRs and forks on the relevant projects (sampled large lists;
+MaxCoeff pulls endpoint returned 404). The newer [TauCeti Hill work](https://github.com/TauCetiProject/TauCeti/pull/52177)
+uses a scalar π-periodic convention; the checked release's PaperLib
+matrix theorem accepts our `2π` period directly.
+
 ## TB-56 · A date-dependent quadratic form
 
 **Before implementation, 17 December 2026.** Can one certify a

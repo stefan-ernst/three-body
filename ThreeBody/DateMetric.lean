@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic.Abel
@@ -52,20 +53,100 @@ theorem energy {P : ℝ → E →L[ℝ] E →L[ℝ] ℝ} {Q : E →L[ℝ] E →L
   rw [symm b (e t), symm (B (e t)) (e t)]
   linarith [form (e t), sq_nonneg ‖e t‖]
 
+private theorem pull {y : ℝ → ℝ} {s t a : ℝ} (hst : s ≤ t)
+    (rate : ∀ u ≤ t, ∃ d, HasDerivAt y d u ∧ d ≤ a * y u) :
+    exp (-a*t) * y t ≤ exp (-a*s) * y s := by
+  let z := fun u => exp (-a*u) * y u
+  have dz (u : ℝ) (hu : u ∈ Iic t) : ∃ v, HasDerivAt z v u ∧ v ≤ 0 := by
+    obtain ⟨d, dy, hd⟩ := rate u hu
+    refine ⟨_, (((hasDerivAt_id' u).const_mul (-a)).exp).mul dy, ?_⟩
+    linarith [mul_le_mul_of_nonneg_left hd (exp_pos (-a*u)).le]
+  have anti : AntitoneOn z (Iic t) := antitoneOn_of_deriv_nonpos (convex_Iic _)
+    (fun u hu => (dz u hu).choose_spec.1.continuousAt.continuousWithinAt)
+    (fun u hu => (dz u (interior_subset hu)).choose_spec.1.differentiableAt.differentiableWithinAt)
+    (fun u hu => by
+      obtain ⟨v,dv,hv⟩ := dz u (interior_subset hu)
+      exact dv.deriv.trans_le hv)
+  exact anti hst le_rfl hst
+
 /-- Pull a positive value at a later return back to the current phase.
 Apply to the form evaluated on a homogeneous variation. -/
 theorem backward {y : ℝ → ℝ} {s t a : ℝ} (hst : s ≤ t) (ht : 0 < y t)
-    (rate : ∀ u, ∃ d, HasDerivAt y d u ∧ d ≤ a * y u) : 0 < y s := by
-  let z := fun u => exp (-a*u) * y u
-  have dz (u : ℝ) : ∃ v, HasDerivAt z v u ∧ v ≤ 0 := by
-    obtain ⟨d, dy, hd⟩ := rate u
-    refine ⟨_, (((hasDerivAt_id' u).const_mul (-a)).exp).mul dy, ?_⟩
-    linarith [mul_le_mul_of_nonneg_left hd (exp_pos (-a*u)).le]
-  have anti : Antitone z := antitone_of_deriv_nonpos
-    (fun u => (dz u).choose_spec.1.differentiableAt)
-    (fun u => (dz u).choose_spec.1.deriv.symm ▸ (dz u).choose_spec.2)
-  exact pos_of_mul_pos_right ((mul_pos (exp_pos _) ht).trans_le (anti hst))
-    (exp_pos _).le
+    (rate : ∀ u, ∃ d, HasDerivAt y d u ∧ d ≤ a * y u) : 0 < y s :=
+  pos_of_mul_pos_right ((mul_pos (exp_pos _) ht).trans_le
+    (pull hst (fun u _ => rate u))) (exp_pos _).le
+
+/-- The derivative deficit forces a quantitative lower bound from
+unbounded returns to nonnegative energy. No minimum is required. -/
+theorem return_bound {y n : ℝ → ℝ} {a J : ℝ} (hd : 0 ≤ a + 2*J)
+    (nn : ∀ t, 0 ≤ n t) (returns : ∀ s, ∃ t > s, 0 ≤ y t)
+    (rate : ∀ t, ∃ v w, HasDerivAt y v t ∧ HasDerivAt n w t ∧
+      v ≤ a*y t - n t/2 ∧ -2*J*n t ≤ w) (s : ℝ) :
+    n s ≤ 2*(a+2*J)*y s := by
+  have pos (u : ℝ) : 0 ≤ y u := by
+    obtain ⟨t,ht,hy⟩ := returns u
+    have h : exp (-a*t)*y t ≤ exp (-a*u)*y u := by
+      apply pull ht.le
+      intro r _
+      obtain ⟨v,_,dv,_,hv,_⟩ := rate r
+      exact ⟨v,dv,by linarith [nn r]⟩
+    exact nonneg_of_mul_nonneg_right ((mul_nonneg (exp_pos _).le hy).trans h) (exp_pos _)
+  let D := fun t => 2*(a+2*J)*y t - n t
+  by_contra! bad
+  have neg : 0 < -D s := neg_pos.mpr (sub_neg.mpr bad)
+  obtain ⟨T,hT,hret⟩ := returns (s + 2*y s / (-D s))
+  have hs : s ≤ T := (le_add_of_nonneg_right
+    (div_nonneg (mul_nonneg (by norm_num) (pos s)) neg.le)).trans hT.le
+  let z := fun t => 2*y t + (T-t)*D t
+  have hz : exp (-a*T)*z T ≤ exp (-a*s)*z s := by
+    apply pull hs
+    intro t ht
+    obtain ⟨v,w,dv,dw,hv,hw⟩ := rate t
+    have dd : HasDerivAt D (2*(a+2*J)*v - w) t := (dv.const_mul _).sub dw
+    have bd : 2*(a+2*J)*v - w ≤ a*D t := by
+      unfold D
+      linarith [mul_le_mul_of_nonneg_left hv hd]
+    refine ⟨_, (dv.const_mul 2).add (((hasDerivAt_id' t).const_sub T).mul dd), ?_⟩
+    have h := mul_le_mul_of_nonneg_left bd (sub_nonneg.mpr ht)
+    unfold z
+    unfold D at h ⊢
+    linarith [mul_nonneg hd (pos t)]
+  have endpt : 0 ≤ z T := by simpa [z] using mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hret
+  have start := nonneg_of_mul_nonneg_right ((mul_nonneg (exp_pos _).le endpt).trans hz)
+    (exp_pos _)
+  have gap := (div_lt_iff₀ neg).mp (show 2*y s / (-D s) < T-s by linarith)
+  unfold z at start
+  linarith
+
+open scoped RealInnerProductSpace in
+/-- The trial metric need only be semidefinite at the returning phase.
+The solution premise is discharged by PaperLib's linear propagator. -/
+theorem periodic_lower {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {P : ℝ → V →L[ℝ] V →L[ℝ] ℝ} {B : ℝ → V →L[ℝ] V} {a J τ : ℝ}
+    (hd : 0 ≤ a+2*J) (hb : ∀ t, ‖B t‖ ≤ J)
+    (hp : 0 < τ) (per : Function.Periodic P τ) (init : ∀ x, 0 ≤ P 0 x x)
+    (symm : ∀ t x y, P t x y = P t y x)
+    (form : ∀ t, ∃ Q, HasDerivAt P Q t ∧
+      ∀ x, Q x x + 2 * P t x (B t x) ≤ a * P t x x - ‖x‖^2 / 2)
+    (solve : ∀ s x, ∃ u : ℝ → V, u s = x ∧ ∀ t, HasDerivAt u (B t (u t)) t)
+    (s : ℝ) (x : V) : ‖x‖^2 ≤ 2*(a+2*J)*P s x x := by
+  obtain ⟨u, rfl, du⟩ := solve s x
+  refine return_bound (y := fun t => P t (u t) (u t)) (n := fun t => ‖u t‖^2)
+    hd (fun t => sq_nonneg _) ?_ ?_ s
+  · intro r
+    obtain ⟨k,hk⟩ := exists_nat_gt (r / τ)
+    refine ⟨k*τ, (div_lt_iff₀ hp).mp hk, ?_⟩
+    rw [per.nat_mul_eq]
+    exact init _
+  intro t
+  obtain ⟨Q,dQ,hQ⟩ := form t
+  refine ⟨_,_, (dQ.clm_apply (du t)).clm_apply (du t), (du t).norm_sq, ?_, ?_⟩
+  · simp only [add_apply]
+    rw [symm t (B t (u t)) (u t)]
+    linarith [hQ (u t)]
+  · have h := (abs_real_inner_le_norm (u t) (B t (u t))).trans
+      (mul_le_mul_of_nonneg_left ((B t).le_of_opNorm_le (hb t) (u t)) (norm_nonneg _))
+    linarith [(abs_le.mp h).1]
 
 /-- Evaluate at a unit eigenvector at a minimum over a period.
 `b` is the component of the linear velocity in that direction. -/

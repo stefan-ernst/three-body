@@ -46,6 +46,8 @@ open ThreeBody
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy
 #print axioms DateMetric.backward
+#print axioms DateMetric.return_bound
+#print axioms DateMetric.periodic_lower
 #print axioms DateMetric.coercive
 #print axioms DateMetric.discounted
 #print axioms DateMetric.verify

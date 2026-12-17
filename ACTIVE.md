@@ -24,6 +24,7 @@ directions without known normal frequencies. Real polynomial growth
 suffices for candidate recovery. Finite complex strip control or a
 coefficient-row bound also gives finite certification. At nonzero
 spin this extends R6. [Lean](ThreeBody/DateMetric.lean) ·
+[Checked PaperLib imports and uniform lower bound](research/proof-reuse.md) ·
 [Comparison](PRIOR_WORK.md#tb-56--a-date-dependent-quadratic-form).
 
 **TB-56 · Hyperbolic residual.** [R13](research/R13.md) separates
