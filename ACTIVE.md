@@ -213,6 +213,14 @@ actual launch. The proof needs no rational point on a torus.
 [Lean](ThreeBody/PlanetaryBlocks.lean) ·
 [Comparison](PRIOR_WORK.md#tb-65--exact-mesh-launches-near-planetary-tori).
 
+**TB-71 · Five-torus input.** [R16-kam](research/R16-kam.md) applies
+the checked cylinder theorem to two fast and three secular pairs.
+One fixed spatial chart and its averaged jet suffice for positive
+physical volume at rational masses, including the moving Sun.
+The first missing proof is the regular inverse spatial RPS chart.
+[Optional Lean build](research/R16-kam.md#reproduce) ·
+[Comparison](PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori).
+
 **TB-69 · Soundness of the compressed check.** [R16-check](research/R16-check.md)
 proves in Lean that acceptance implies ordinary existence, uniqueness
 and Euclidean error at most `2⁻ᵖ` at a signed date. One certificate
