@@ -165,6 +165,15 @@ give this for Newtonian launches? A rational polynomial oscillator
 outside gravity needs exponential width despite linear growth.
 [Lean](ThreeBody/BitBlocks.lean) · [Comparison](PRIOR_WORK.md#tb-61--learning-blocks-from-their-starts).
 
+**TB-63 · No frequency gap at full rank.** [R16a](research/R16a.md)
+proves the shared approximation on paper at R12 rank equality,
+including five frequencies with nonzero spin. Rational independence
+suffices. For each fixed qualifying rational launch the state cost
+is polynomial in signed rational date length and precision, with
+one product per sign for all integer addresses. The finite strip
+condition of date metric §4 also suffices without rank equality.
+[Lean](ThreeBody/TorusBlocks.lean) · [Comparison](PRIOR_WORK.md#tb-63--full-rank-without-frequency-separation).
+
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),
 launch data determine a convergent series, a unique clock inverse and

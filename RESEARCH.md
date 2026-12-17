@@ -37,6 +37,7 @@ how many frequencies the return table must handle.
 | [R14b](research/R14b.md) | With three distance frequencies in space, can we certify the last pair of variations from forward polynomial growth? | [§§2–7](paper/shape-drift.pdf) separate rotation and handle maximal ranks. §§8–11 obstruct a common strip in general and give a sufficient one-direction test for both signs. |
 | [R15](research/R15.md) | Can one rational launch compute a PSPACE-hard language with only the date as input? | [Two obstructions](ThreeBody/FixedTape.lean): the exact AW1 energy rules out rational velocities, and a signed shift cannot faithfully simulate the padded run on its closure. |
 | [R16](research/R16.md) | Can we learn time blocks from their starting states? | A shared polynomial approximation on thin tubes suffices to construct and check short matrix products. Polynomial variation alone fails outside gravity. |
+| [R16a](research/R16a.md) | Does full Poisson rank suffice without a quantitative frequency gap? | [Resolved on paper](https://github.com/stefan-ernst/three-body/blob/c7119ddc39cd8d9b567cc6f82039f7afe39e91ce/research/R16a.md) for states on ordinary analytic immersed tori. Conserved rows give R16's shared approximation. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,
