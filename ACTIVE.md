@@ -27,6 +27,14 @@ suffices. Can we remove the line hypothesis?
 [Lean](ThreeBody/SliceBlocks.lean) ·
 [Comparison](PRIOR_WORK.md#tb-56--a-distance-torus-without-frequency-separation).
 
+**TB-64 · Distance derivatives.** [R16b](research/R16b.md) recovers
+the Gram matrix at every phase using squared-distance derivatives
+through order four in the plane or five in space. These derivatives
+are proof witnesses. At maximal distance rank the algorithm learns
+the aligned motion from launch and integrates its rotation for one
+requested date. [Lean](ThreeBody/ShapeBlocks.lean) ·
+[Comparison](PRIOR_WORK.md#tb-64--learn-the-section-and-integrate-the-rotation).
+
 **TB-56 · Distance frequencies.** [R14b](research/R14b.md) fits the
 overall rotation separately. Under the stated hypotheses this
 covers two distance frequencies plus an independent rotation, three
