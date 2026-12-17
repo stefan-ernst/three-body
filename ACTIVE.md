@@ -128,6 +128,13 @@ accuracy positions at integer dates. [§§7–10](paper/capped-date.pdf)
 remove the growth assumption. [Turn index §7](paper/turn-index.pdf)
 extends arbitrary-precision access to the two surviving-binary classes.
 
+**TB-57 · Time as the only input.** [R15](research/R15.md) gives a
+reversible enumerator with answer-independent dates. Its full run
+closure cannot embed by positive returns into the proposed signed
+shifts. At the exact AW1 triangle and energy, even the squared kinetic
+energy is irrational. A fixed rational hard distance test remains open.
+[Lean](ThreeBody/FixedTape.lean) · [Comparison](PRIOR_WORK.md#tb-57--a-computer-or-a-prescribed-tape).
+
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),
 launch data determine a convergent series, a unique clock inverse and
