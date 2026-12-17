@@ -23,6 +23,75 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-56 · Correcting short extensions on the time interval
+
+**Question before implementation, 17 December 2026.** For the
+remaining pair in [R14c](research/R14c.md), can we recover the
+state under just polynomial real growth and certify it when the
+pair rotates in an analytic metric, without solving for that angle?
+
+- [Erdélyi, Theorem 2.3](https://arxiv.org/abs/1602.02315) bounds
+  the sup of an exponential sum by `πk/2` times its interval RMS
+  for `k` arbitrary real frequencies. [Zhang, Theorem 1.1](https://arxiv.org/abs/2607.10501v2)
+  gives sharp extrapolation rates and algorithms using observations.
+  Only a relative extension of order `1/k²` is needed here. Absorb
+  the added interval in the first inequality. Include polynomial
+  modulation by coalescing frequencies in the proof, never numerically.
+- [He–Li–Ekici](https://arxiv.org/abs/2512.13631) lift to torus
+  collocation. [Blessing–Mireles James](https://arxiv.org/abs/2306.16597)
+  estimate rotation and Fourier data from sampled invariant circles.
+  [R11](research/R11.md) needs a spectral promise for window readout;
+  [R9](research/R9.md) uses quantitative divisors to identify a
+  pinned branch. Instead fit the *time interval*, move the same
+  initial condition into each linearized least-squares solve, and
+  use the computed endpoint with coarse character observables only
+  to keep carrier errors below a fraction of a turn. The true
+  trajectory should compete in this space to exponentially small
+  error. Check that every extension resets the error, including
+  coefficient regularization, moment evaluation and rounding.
+- [Tobenkin–Manchester–Tedrake](https://arxiv.org/abs/1010.3013)
+  verify polynomial funnels around approximate trajectories.
+  [SumOfSquares.jl](https://github.com/jump-dev/SumOfSquares.jl/blob/e1ade10febe2f1a11c8dc4e399f53f25898f9a36/src/gram_matrix.jl)
+  represents polynomial Gram matrices; compare [issue 252](https://github.com/jump-dev/SumOfSquares.jl/issues/252)
+  and [PR 488](https://github.com/jump-dev/SumOfSquares.jl/pull/488)
+  on trigonometric problems and forced zeros. Branch, visible fork
+  and Lean searches did not locate the interval argument. The pin's
+  [BJ, separation and precision](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+  supplies a rounded ellipsoid analysis. Use approximate Gram
+  identities with strict slack in RMS rather than exact coefficient
+  matching. [Date metric §§3,7](paper/date-metric.pdf) supplies
+  the energy test and flag weights. Need short square factors for
+  the two positive matrices even when their condition numbers grow
+  with the horizon. No invariant metric may enter as advice.
+
+**Rotation comparison.** [Avila–Fayad–Krikorian Thm 1.1](https://arxiv.org/abs/1001.2878)
+gives analytic conjugacy to rotations for positive-measure energies
+in a near-constant, one-frequency setting. [Bochi–Navas §1](https://arxiv.org/abs/1301.5464)
+compares adapted norms and isometries for vector-bundle maps.
+Here an analytic isometry on the actual quotient is a hypothesis,
+not a consequence of a perturbation or a parameter theorem. Check
+the distinction from [R16a](research/R16a.md)'s complex product
+bound by a variable-speed rotation with very small divisors. Also
+check the metric obtained from any nonreal invariant complex line
+without a global choice of vector. The concurrent [R16b](research/R16b.md)
+recovers the slice by finite jets at maximal rank; here only the
+embedded state and the polynomial slice field are used.
+
+**Result.** [R14d](research/R14d.md) and the [draft](paper/interval-reset.pdf)
+use the interval inequality for the *difference* of the old trial
+and an accurate competitor. At each extension the linearized solve
+with the original launch row restores exponentially small error.
+Only real polynomial growth enters candidate recovery; this alone
+gives eventual correctness with no known threshold. A preserved
+analytic metric gives two short approximate Gram identities and a
+polynomial-time finite check, even without a real invariant line.
+Unlike the supplied-trajectory and sampled-frequency methods above,
+the search starts from the launch. Section 10 gives an abstract
+Hamiltonian isometry failing the earlier transport strip condition;
+it is not an obstruction to prediction. The ten [Lean components](ThreeBody/IntervalReset.lean)
+use the interval inequality as an input where needed. The global
+analysis and bit cost are paper proofs.
+
 ## TB-56 · A distance torus without frequency separation
 
 **Question before implementation, 17 December 2026.** Can the

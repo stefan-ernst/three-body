@@ -18,6 +18,7 @@ import ThreeBody.EscapePrediction
 import ThreeBody.FixedTape
 import ThreeBody.FlightCertificate
 import ThreeBody.FlybyExample
+import ThreeBody.IntervalReset
 import ThreeBody.Koopman
 import ThreeBody.LaunchRows
 import ThreeBody.LaunchVariation
@@ -130,6 +131,17 @@ open ThreeBody
 #print axioms SliceBlocks.sum_before
 #print axioms SliceBlocks.angle_error
 #print axioms SliceBlocks.log_strip
+
+#print axioms IntervalReset.extend
+#print axioms IntervalReset.phase
+#print axioms IntervalReset.retune
+#print axioms IntervalReset.ridge
+#print axioms IntervalReset.rebase
+#print axioms IntervalReset.endpoint
+#print axioms IntervalReset.reset
+#print axioms IntervalReset.deficit
+#print axioms IntervalReset.gram_lower
+#print axioms IntervalReset.line_metric
 
 #print axioms RestartTube.projected
 #print axioms RestartTube.inward
