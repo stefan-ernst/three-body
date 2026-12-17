@@ -1,5 +1,18 @@
 # Research drafts
 
+## R17 · Fast prediction can require many shared time curves
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/4c1e31dfd6d6e0dfc49e4e320649c4ebe854a1e1/paper/shared-curves.pdf) · [Typst source](shared-curves.typ) · [Finite Lean theorem](../ThreeBody/SharedCurves.lean)
+
+The same successful dyadic launches admit fast individual queries
+and require many shared time curves. Sections 2–4 count Fourier
+bins after rounding. Sections 5–6 transfer Gao's continuous theorem
+to a finite table while preserving the two Jacobi groups.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/shared-curves.typ", output="paper/shared-curves.pdf")'
+```
+
 ## R16d · After the rounded orbit changes frequency
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/452f3fd0f11a964dab992449c86e9ea60ac63326/paper/recenter.pdf) · [Typst source](recenter.typ) · [Lean components](../ThreeBody/Recenter.lean)

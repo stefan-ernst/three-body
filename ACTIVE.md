@@ -231,6 +231,14 @@ stability on a large open set be transferred to a prescribed lattice?
 [Draft](paper/recenter.pdf) · [Lean](ThreeBody/Recenter.lean) ·
 [Comparison](PRIOR_WORK.md#tb-66--recenter-after-frequency-drift).
 
+**TB-72 · Many shared time curves.** [R17](research/R17.md) gives
+fast individual queries and a linear lower bound on shared time
+rank on the same successful planetary grid through `H = 2^B`.
+It tests one relative position component at rational dates. The
+bound leaves launch-dependent products and nonlinear decoders open.
+[Draft](paper/shared-curves.pdf) · [Lean](ThreeBody/SharedCurves.lean) ·
+[Comparison](PRIOR_WORK.md#tb-72--shared-time-curves-on-the-successful-grid).
+
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),
 launch data determine a convergent series, a unique clock inverse and
