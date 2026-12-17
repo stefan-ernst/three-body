@@ -2,6 +2,7 @@ module
 
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
+import ThreeBody.ClippedComplete
 import ThreeBody.Collinear
 import ThreeBody.CouplingImpulse
 import ThreeBody.DeformReadout
@@ -26,6 +27,23 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+section
+open Spatial.Clip
+#check Flight.complete
+#check hyperbolic_iff
+#check AllGuard.forecast
+#print axioms approx
+#print axioms Band.error
+#print axioms Flight.velocity_error
+#print axioms Plan.exact
+#print axioms Flight.variation
+#print axioms Guard.sound
+#print axioms Guard.query
+#print axioms Flight.complete
+#print axioms hyperbolic_iff
+#print axioms AllGuard.forecast
+end
 
 section
 open Spatial.Flyby

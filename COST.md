@@ -1607,6 +1607,90 @@ At `n=64`, `m=16` suffices but `D₆₄` already has 520 decimal digits
 by integer arithmetic. These are bounds, not timings or lower bounds.
 The TB-16 measurements do not carry over to flybys.
 
+## Whole-curve guards (TB-36)
+
+The earlier constructions prove global existence under sufficient
+launch tests. Here we **assume a classical solution on the requested
+interval** and remove the small-force and free-line restrictions.
+All simultaneous guard checks refer to a single formula, never to an
+earlier computed state. The following are exact-real bounds.
+
+### Integer search and query
+
+Write `U=1+5t`. Search positive integers `H,N,d,n,M`:
+
+1. Check `Ready`: total mass and all `|V−5P|` components are below
+   `H`. Check each launch distance strictly between `1/H` and `H`.
+2. Put `K=H(12H⁵+2(H³+1))`, `B=H+4H³2ᴺ`. Require
+   `N ≥ 2(K+1)`, `d ≥ (3H⁵B²2ⁿ)²`, `M ≥ 4H⁴`.
+   The distance radius is `tρ`, with `ρ=4H³2ᴺ/2ⁿ`. Require `ρ ≤ 1/H`.
+3. Generate the polynomial-force approximation below. For each
+   `j=0,…,M−1`, put `tⱼ=((1−j/M)⁻²−1)/5`. Check all three predicted
+   distances divided by `U(tⱼ)` strictly between `3/H` and `H−2/H`.
+   For a finite horizon `T`, omit nodes after `T`. Also require
+   `2Tρ ≤ 2⁻ᵖ` if using this same plan for a `p`-bit query.
+4. For a reusable all-forward guard, check **all** nodes once.
+   For future queries keep `H` and use any valid `N,d,n` with
+   `2Tρ ≤ 2⁻ᵖ`. The new table need not pass the node tests again.
+
+For rational launch and horizon the parameter inequalities are
+rational. The strict tests involving radicals and logarithms can be
+recognized with refining enclosures. Dovetail candidates and precision:
+reject on a proved violation, accept on strict success, and never
+wait indefinitely for a comparison at equality. For an arbitrary
+real-query promise use the exact-real interpretation. Lean proves
+existence of successful finite parameters, formula correctness and
+guard soundness. The dovetail and its rounded arithmetic are a paper
+algorithm, not a verified executable. To round the final answer, reserve
+slack (e.g. request one extra bit before outward rounding).
+
+### Why the search works
+
+For `Y=x/U` call `1/H ≤ |ΔY| ≤ H` the band. No such bound on trial
+curves is assumed. [ClippedWeight](ThreeBody/ClippedWeight.lean) builds
+the degree-`d` Bernstein polynomial of `max(1/H,B√s)⁻³` on `[0,1]`,
+evaluated at squared trial length divided by `B²`. The function is
+`3H⁵B²`-Lipschitz; the binomial variance gives error at most `2⁻ⁿ`.
+This polynomial is defined even at zero. Starting at the free lines,
+update the velocity by integrating the model acceleration divided by
+`U²` and update normalized position by integrating velocity and dividing
+by `U`. [ClippedRows](ThreeBody/ClippedRows.lean) evaluates both
+operations by finite power-log algebra. No orbit samples enter the rows.
+
+While the true solution stays in band, [ClippedError](ThreeBody/ClippedError.lean)
+bounds the velocity error after `i ≤ n` rounds by
+`H³ exp(Nt/U)/2ⁱ` per coordinate. This also bounds normalized position
+error and keeps trial edges below `B`, since `exp(Nt/U) ≤ 2ᴺ`.
+The scaled force error is at most `K` times that bound plus `H²/2ⁿ`.
+The exponential weight has derivative `N exp(Nt/U)/U²`, so the next
+round halves the weighted bound. Taking the length of an edge costs a
+factor four in coordinate error.
+
+The band is self-verifying. `(Uv−5x)′=Ua` and `|a| ≤ H³/U²`
+componentwise imply `|Uv−5x| ≤ 2H³√U`. Thus normalized distances
+vary by at most `4H³` times the change in `1−1/√U`. From the preceding
+node the variation is at most `1/H`, even in the final infinite cell.
+The normalized prediction error there costs at most another `1/H`.
+[Continuous induction](ThreeBody/ClippedGuard.lean) rules out a first
+exit. [Completeness](ThreeBody/ClippedComplete.lean) follows on a
+compact arc from positivity and continuity of all normalized distances.
+If they tend to positive finite limits, one `H` works on the whole ray.
+Conversely an accepted all-ray test gives Cauchy convergence in the
+compact clock, and the band excludes zero limits. This equivalence
+presupposes an ordinary solution on the entire ray.
+
+### Cost boundary
+
+At fixed `H,N` take `n` growing as `p+log₂(1+T)` plus a launch-dependent
+constant, then `d` of order `4ⁿ` times a launch-dependent constant.
+The readout degree parameter starts at `D₀=1` and obeys
+`Dᵢ₊₁=(2d+1)Dᵢ+1`. Even the dense triangular index set can therefore
+be enormous. The test uses up to `3M` distinct pair checks, plus search
+and verification. For a general finite arc, the successful `H` itself
+can depend on `T` and on close encounters. Counting only `n` omits
+precisely these costs. No implementation speed or complexity separation
+is implied.
+
 ## Replay protocol (TB-16)
 
 1. Publish exact launch inputs, source revision, toolchain, hardware,

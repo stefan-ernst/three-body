@@ -1193,6 +1193,80 @@ not evidence nobody else is doing it. No inference about private work,
 unindexed sources or priority. Continue TB-33; frame the claim around
 the precise input, representation and error bound.
 
+## TB-35/36 · What can be removed from the launch test?
+
+**Review before implementation (2026-12-17).** Rechecked GitHub
+code, projects and issue/PR text for `complete hyperbolic escape`,
+`Chazy`, `Picard`, `asymptotic velocities`, `nonsequential`,
+`truncation`, `residual` and Bernstein orbit propagation. Reviewed
+public branches, issue/PR and fork lists for flyryan, senamakel,
+the regularized atlas, bentley-14 and Principia. The senamakel
+[coverage note](https://github.com/senamakel/three-body-problem/blob/main/three_bodies/leaves/CORE-c4-t3.md)
+discusses a Sitnikov test and classification, not a uniform physical
+distance approximant. Checked the seven-paper release on flyryan main:
+[Escape, Thm 1](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/papers/reading/Escape.pdf)
+certifies **one** departing body with a bounded binary by controlling
+remaining torque; its examples validate a finite flight. Important
+for a later binary project. [Inertia](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/papers/reading/Inertia.pdf)
+recovers a motion from a collision jet. Rechecked the pinned HC4–5
+tail, FKM Def. 1.9/Thm 2.2, Duignan et al. Thm 4.1 and Antoñana et al.
+Thm 3 (links above). Eventual entry does not supply the earlier
+flight. Late expansions require scattering data; the majorant series
+uses a state clock. The earlier results warrant a focused manuscript
+with the narrower claims in TB-34 and with the TB-33 size caveat.
+
+**Method comparison.** Also searched OpenAlex for Picard propagation,
+hyperbolic motion, global series and Bernstein IVP methods.
+[Bessenyei–Páles](https://arxiv.org/pdf/2001.07538) already give weighted
+contraction arguments for Volterra equations; [Mathlib](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecialFunctions/Bernstein.lean)
+already proves the basis probabilities, variance and uniform approximation.
+[OrbitAR7](https://github.com/OrbitAR7/PicardChebyshevNRHO.jl/blob/main/src/mcpi.jl)
+uses segmented Picard iteration on a restricted problem. No inspected
+source supplied the following combination; no priority conclusion.
+
+**Decision.** Test a clipped inverse cube approximated by a Bernstein
+polynomial of squared length, and an exponential weight in `t/(1+5t)`
+for whole-curve Picard. Use TB-33's power-log integration. Aim first
+for a quantitative theorem conditional on bounds on normalized pair
+distances, then check when those bounds exist. In particular, distinct
+limiting velocities are stronger than mere divergence of all distances.
+An unknown bound is not a computable launch test: track the difference
+between a convergent launch-only sequence and certified stopping.
+
+**Stopping test, before implementation.** A second GitHub search on
+`first exit`, Picard and hyperbolic escape found the senamakel
+[flow leaf](https://github.com/senamakel/three-body-problem/blob/24eee6bd/three_bodies/leaves/b4-t-termination-flow-chazy-escape.totum.py)
+and [step kernel](https://github.com/senamakel/three-body-problem/blob/24eee6bd/three_bodies/leaves/b4-x-integration-validated-flow.totum.py):
+Taylor chains with local Picard inclusions, with some facts marked
+`sorry`. Pinned [PositiveTime.guard_safe](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialPositiveSafety.lean)
+guards a Sundman size floor, not every physical normalized edge.
+Mathlib already has continuous induction on a closed interval. Try it
+with independent evaluations of a single trial formula on a finite
+grid in `1−1/√(1+5t)`. A bound on the derivative of `Uv−5x` should
+control the variation between checks, including the last infinite
+tail. Count the grid in setup, even though no state propagates.
+
+**Result and interpretation.** [ClippedComplete](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/ClippedComplete.lean)
+proves two different completeness statements. On any promised ordinary
+compact arc a finite trial and guard meeting the requested width exist.
+Given a global ordinary solution, *one* guard covers the entire ray iff
+each pair distance divided by time tends to a positive finite limit.
+`AllGuard.forecast` refines order after setup. The weaker condition
+that all distances diverge does not suffice for the all-ray theorem.
+The proof certifies a prediction conditional on existence; it does
+not construct a global solution from an arbitrary passing guard.
+
+Rechecked flyryan main at `421224c2`, FKM 2.2 and the combined GitHub
+searches after the proof. The atlas-coelestis hit was a census and
+the flyryan hyperbolic-inertia hit concerns recovery. In particular,
+FKM already gives a finite open condition eventually reached by every
+free orbit. Our distinction is computing and testing a single **trial
+formula from launch**, not the mere existence of an escape witness.
+The grid samples that formula independently, not a succession of true
+states. The degree and guard costs are large; see [TB-36](https://github.com/stefan-ernst/three-body/blob/main/COST.md#whole-curve-guards-tb-36).
+No comparable launch-to-guard construction was identified in the
+inspected work. The survey cannot exclude parallel or earlier work.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

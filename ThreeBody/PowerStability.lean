@@ -33,21 +33,27 @@ private theorem weight (ht : 0 ≤ t) : 1 ≤ W t ∧ W t ≤ 4096 := by
       ((Real.exp_bound_div_one_sub_of_interval (by norm_num) (by norm_num)).trans_eq (by norm_num)) _
     _ = 4096 := by norm_num
 
-theorem grow {f g u v : ℝ → ℝ}
-    (df : ∀ s ≥ 0, HasDerivAt f (u s) s) (dg : ∀ s ≥ 0, HasDerivAt g (v s) s)
+theorem growOn {f g u v : ℝ → ℝ} (ht : 0 ≤ t)
+    (df : ∀ s ∈ Icc 0 t, HasDerivAt f (u s) s) (dg : ∀ s ∈ Icc 0 t, HasDerivAt g (v s) s)
     (zero : f 0 = 0) (start : 0 ≤ g 0)
-    (bound : ∀ s ∈ Icc 0 t, |u s| ≤ v s) (ht : 0 ≤ t) : |f t| ≤ g t := by
-  have aux {a b : ℝ → ℝ} (da : ∀ s ≥ 0, HasDerivAt a (b s) s)
+    (bound : ∀ s ∈ Icc 0 t, |u s| ≤ v s) : |f t| ≤ g t := by
+  have aux {a b : ℝ → ℝ} (da : ∀ s ∈ Icc 0 t, HasDerivAt a (b s) s)
       (hb : ∀ s ∈ Icc 0 t, 0 ≤ b s) : a 0 ≤ a t :=
     monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 t)
-      (fun s hs => (da s hs.1).continuousAt.continuousWithinAt)
-      (fun s hs => (da s (interior_subset hs).1).hasDerivWithinAt)
+      (fun s hs => (da s hs).continuousAt.continuousWithinAt)
+      (fun s hs => (da s (interior_subset hs)).hasDerivWithinAt)
       (fun s hs => hb s (interior_subset hs)) ⟨le_rfl,ht⟩ ⟨ht,le_rfl⟩ ht
   have a := aux (fun s hs => (dg s hs).fun_add (df s hs))
     (fun s hs => by linarith [abs_le.mp (bound s hs)])
   have b := aux (fun s hs => (dg s hs).fun_sub (df s hs))
     (fun s hs => by linarith [abs_le.mp (bound s hs)])
   exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+theorem grow {f g u v : ℝ → ℝ}
+    (df : ∀ s ≥ 0, HasDerivAt f (u s) s) (dg : ∀ s ≥ 0, HasDerivAt g (v s) s)
+    (zero : f 0 = 0) (start : 0 ≤ g 0)
+    (bound : ∀ s ∈ Icc 0 t, |u s| ≤ v s) (ht : 0 ≤ t) : |f t| ≤ g t :=
+  growOn ht (fun s hs => df s hs.1) (fun s hs => dg s hs.1) zero start bound
 
 private theorem displacement {x u : ℝ → ℝ} {M : ℝ} (hm : 0 ≤ M)
     (dx : ∀ s ≥ 0, HasDerivAt x (u s) s) (hx : x 0 = 0)

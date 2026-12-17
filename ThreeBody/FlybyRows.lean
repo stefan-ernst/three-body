@@ -50,7 +50,7 @@ variable {F : Subfield ℂ} {a : Input} {B : ℝ} {x : Frame} {d : ℕ} {p : ℝ
 def ModelsFrame (F : Subfield ℂ) (d : ℕ) (x : Frame) (p : ℝ → Triple) :=
   ∀ i k, Poly.Rep F 0 d (x i k) (fun t => ↑(p t i k))
 
-private theorem sum_rep {q : Fin 3 → Poly} {f : Fin 3 → ℝ → ℝ}
+theorem sum_rep {q : Fin 3 → Poly} {f : Fin 3 → ℝ → ℝ}
     (h : ∀ k, Poly.Rep F 0 d (q k) (fun t => ↑(f k t))) :
     Poly.Rep F 0 d (sumRow q) (fun t => ↑(∑ k, f k t)) := by
   exact (((h 0).add (h 1)).add (h 2)).congr fun _ _ => by simp [Fin.sum_univ_three]
@@ -76,10 +76,7 @@ theorem edge (i j k : Body) :
     Poly.Rep F 0 d (edgeRow x i j k) (fun t => ↑(p t j k-p t i k)) :=
   ((h j k).sub (h i k)).congr fun _ _ => (Complex.ofReal_sub _ _).symm
 
-theorem weights (b : (B:ℂ) ∈ F) (m : ℕ) (i j : Body) :
-    let l := inverseDegree d m
-    Poly.Rep F 0 (l+l+l) (weightRow B m x i j) (fun t => ↑(weight B m (p t) i j)) := by
-  have s : Poly.Rep F 0 (d+d)
+theorem squared (i j : Body) : Poly.Rep F 0 (d+d)
       (sumRow fun k => let u := edgeRow x i j k; u.mul u)
       (fun t => ↑(separation (p t i) (p t j)^2)) := by
     have sqr (t : ℝ) : separation (p t i) (p t j)^2 = ∑ k, (p t j k-p t i k)^2 :=
@@ -88,7 +85,11 @@ theorem weights (b : (B:ℂ) ∈ F) (m : ℕ) (i j : Body) :
     apply sum_rep (f:=fun k t => (p t j k-p t i k)^2)
     intro k
     exact ((h.edge i j k).mul (h.edge i j k) rfl).congr fun _ _ => by simp [sq]
-  have y := inverse_rep b s m
+
+theorem weights (b : (B:ℂ) ∈ F) (m : ℕ) (i j : Body) :
+    let l := inverseDegree d m
+    Poly.Rep F 0 (l+l+l) (weightRow B m x i j) (fun t => ↑(weight B m (p t) i j)) := by
+  have y := inverse_rep b (h.squared i j) m
   exact ((y.mul y rfl).mul y rfl).congr fun _ _ => by simp [weight,pow_succ]
 
 theorem forces (c : Contains F a B) (m : ℕ) (i k : Body) :

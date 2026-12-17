@@ -52,6 +52,28 @@ theorem free (d : ℕ) (i k : Body) :
   push_cast
   ring
 
+theorem propagate {d : ℕ} {q : Poly} {u : Curve} {f : Path 3} (i k : Body)
+    (row : Poly.Rep F 0 d q (fun t => ↑(f t i k)))
+    (reg : ContinuousOn (fun t => (Power.U t^2)⁻¹ • lift (f t)) ray)
+    (eq : ∀ t ≥ 0, u t = prim (fun t => (Power.U t^2)⁻¹ • lift (f t)) t)
+    (cu : ContinuousOn u ray) (ru : ∀ t ≥ 0, lift (part (u t)) = u t) :
+    Poly.Rep F 0 (d+1) ((freeRow a i k).add q.kick.drift) (fun t => ↑(point a u t i k)) := by
+  have v : Poly.Rep F 1 (d+1) q.kick (fun t => axis i k (u t)) := by
+    apply row.kick.congr
+    intro s hs
+    rw [eq _ hs,prim,prim,← (axis i k).intervalIntegral_comp_comm (onArc reg le_rfl hs)]
+    apply intervalIntegral.integral_congr
+    intro r _
+    change ↑(f r i k) / Deform.U r^2 = (Power.U r^2)⁻¹ • (f r i k:ℂ)
+    rw [Complex.real_smul,Complex.ofReal_inv,Complex.ofReal_pow,div_eq_inv_mul]
+    rfl
+  apply ((c.free _ i k).add v.drift).congr
+  intro s hs
+  rw [point,Complex.ofReal_add,Complex.ofReal_div]
+  congr 1
+  rw [prim, (axis i k).intervalIntegral_comp_comm (onArc cu le_rfl hs)]
+  exact congrArg (fun x => axis i k x / Deform.U s) (lift_prim cu ru hs).symm
+
 theorem generated (m n : ℕ) : ModelsFrame F (degree m n) (table a B m n)
     (point a (rounds a B m n)) := by
   induction n with
@@ -60,27 +82,9 @@ theorem generated (m n : ℕ) : ModelsFrame F (degree m n) (table a B m n)
     exact (c.free 0 i k).congr fun _ _ => by simp [point,rounds,part,prim]
   | succ n ih =>
     intro i k
-    have f := ih.forces c m i k
-    have v : Poly.Rep F 1 (forceDegree (degree m n) m+1)
-        (forceRow a B m (table a B m n) i k).kick
-        (fun t => axis i k (rounds a B m (n+1) t)) := by
-      apply f.kick.congr
-      intro s hs
-      rw [rounds,prim,prim,← (axis i k).intervalIntegral_comp_comm
-        (onArc (approx_cont a B m (rounds_cont a B m n)) le_rfl hs)]
-      apply intervalIntegral.integral_congr
-      intro r _
-      change ↑(trial a B m (rounds a B m n) r i k) / Deform.U r^2 =
-        (Power.U r^2)⁻¹ • (trial a B m (rounds a B m n) r i k:ℂ)
-      rw [Complex.real_smul,Complex.ofReal_inv,Complex.ofReal_pow,div_eq_inv_mul]
-      rfl
-    apply ((c.free _ i k).add v.drift).congr
-    intro s hs
-    have real := lift_prim (rounds_cont a B m (n+1)) (fun _ hr => rounds_real a B m (n+1) hr) hs
-    rw [point,Complex.ofReal_add,Complex.ofReal_div]
-    congr 1
-    rw [prim, (axis i k).intervalIntegral_comp_comm (onArc (rounds_cont a B m (n+1)) le_rfl hs)]
-    exact congrArg (fun x => axis i k x / Deform.U s) real.symm
+    exact c.propagate (f:=trial a B m (rounds a B m n)) i k (ih.forces c m i k)
+      (approx_cont a B m (rounds_cont a B m n)) (fun _ _ => rfl)
+      (rounds_cont a B m (n+1)) (fun _ hr => rounds_real a B m (n+1) hr)
 
 theorem coefficients (m n : ℕ) (i k : Body) (j l : ℕ) :
     (table a B m n i k).slot j l ∈ F :=
