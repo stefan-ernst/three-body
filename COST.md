@@ -1610,8 +1610,9 @@ The TB-16 measurements do not carry over to flybys.
 ## Whole-curve guards (TB-36)
 
 The earlier constructions prove global existence under sufficient
-launch tests. Here we **assume a classical solution on the requested
-interval** and remove the small-force and free-line restrictions.
+launch tests. Here we remove the small-force and free-line restrictions.
+TB-36 first derived the estimates for any classical solution on the
+requested interval. TB-37 proves that a passing guard supplies one.
 All simultaneous guard checks refer to a single formula, never to an
 earlier computed state. The following are exact-real bounds.
 
@@ -1676,8 +1677,29 @@ exit. [Completeness](ThreeBody/ClippedComplete.lean) follows on a
 compact arc from positivity and continuity of all normalized distances.
 If they tend to positive finite limits, one `H` works on the whole ray.
 Conversely an accepted all-ray test gives Cauchy convergence in the
-compact clock, and the band excludes zero limits. This equivalence
-presupposes an ordinary solution on the entire ray.
+compact clock, and the band excludes zero limits.
+
+### Existence from a passing test (TB-37)
+
+[ClippedExistence](ThreeBody/ClippedExistence.lean) uses a bounded
+auxiliary field on all 18 phase coordinates. In each denominator
+replace the distance by the larger of the distance and `max(1,U)/H`.
+Cap each component of the position derivative at `±(‖V‖∞+H³)`.
+These operations give a locally Lipschitz field with a global bound;
+`bounded_flow` supplies a solution with ordinary derivatives even at
+zero. On the forward ray, its acceleration is at most `H³/U²` per
+component. The velocity change is thus at most `H³t/U` and the speed
+cap is inactive. On every prefix in band the denominator is also
+unchanged, so the prefix satisfies Newton's equations. `Guard.bootstrap`
+uses only such prefixes to prove the band for the entire horizon.
+The same auxiliary path works for every horizon under `AllGuard`.
+
+For positive masses this proves existence directly from the finite
+test. Two ordinary solutions of the same launch must agree: refine
+one common guard to arbitrarily small error and compare both to the
+same positions and velocities. The auxiliary flow never enters the
+certificate or the readout. Failure of one candidate proves nothing
+about existence.
 
 ### Cost boundary
 

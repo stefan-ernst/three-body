@@ -5,7 +5,7 @@ labeled bodies 0, 1 and 2. The proofs use real numbers. `Orbit.lean` is a
 separate floating-point simulation.
 
 **Can we predict one quantity at a distant physical time without tracing
-the intervening orbit?** [Yes, in exact arithmetic on any promised
+the intervening orbit?** [Yes, in exact arithmetic on any
 collision-free interval](#what-if-the-launch-fails-both-tests).
 For complete hyperbolic escape, one finite test on the launch suffices
 for all future horizons. The general construction is very expensive.
@@ -133,28 +133,28 @@ the earlier, rapidly expanding launch.
 
 ## What if the launch fails both tests?
 
-The [general construction](ThreeBody/ClippedComplete.lean) assumes that
-an ordinary Newtonian solution exists on the requested interval. It
-needs no given minimum separation, direction of launch, energy sign or
+The [general construction](ThreeBody/ClippedExistence.lean) certifies
+existence along with the prediction. It needs no given minimum
+separation, direction of launch, energy sign or
 time of escape. It constructs a finite expression from positions,
 velocities and masses and checks that expression at a finite set of
 independent arguments. No computed state becomes another initial state.
 
-* **Any finite horizon.** `Spatial.Clip.Flight.complete` proves that
-  some finite choice of integer parameters passes the test and achieves
-  the requested absolute width. `Guard.query` proves the distance bound
-  for every ordinary solution with those initial data. This includes
-  bounded motion and slower escape on each collision-free compact arc.
-* **One reusable test.** Given a global ordinary solution,
-  `hyperbolic_iff` says that a single finite `AllGuard` exists exactly
-  when every distance divided by time tends to a strictly positive
+* **Any finite horizon.** `Spatial.Clip.ordinary_iff` proves that
+  an ordinary solution exists on `[0,T]` exactly when a finite test
+  passes at the requested precision. `Flight.unique` proves agreement
+  on all positions and velocities. `Guard.query` gives the distance
+  bound, including on bounded motion and slower escape.
+* **One reusable test.** `escape_iff` says that a single finite
+  `AllGuard` exists exactly when there is a global forward ordinary
+  solution on which every distance divided by time tends to a strictly positive
   finite limit. Early encounters may be arbitrarily long. Once that
   test passes, `AllGuard.forecast` allows a new table for any precision
   and horizon without repeating the test.
 
-These are exact-real existence and correctness theorems. They do not
-prove global existence for an arbitrary input or decide whether the
-test will fail forever. [The construction and costs](COST.md#whole-curve-guards-tb-36)
+These are exact-real existence and correctness theorems. Searching
+for a passing test need not terminate if a collision intervenes.
+[The construction and costs](COST.md#whole-curve-guards-tb-36)
 explain why the following benchmark uses a more restricted method.
 
 ## Certify a spatial distance

@@ -24,15 +24,18 @@ structure Guard (a : Input) (c : Plan) (M : ℕ) (T : ℝ) : Prop where
 
 variable {a : Input} {c : Plan} {x v : Path 3} {T t H : ℝ} {M : ℕ}
 
-theorem Flight.continuous (s : Flight a x v T) (ht : t ∈ Icc 0 T) (i j : Body) :
+theorem continuous_gap (q : ContinuousAt x t) (ht : 0 ≤ t) (i j : Body) :
     ContinuousAt (fun u => gap x u i j) t := by
-  have q : ContinuousAt x t := continuousAt_pi.mpr fun m =>
-    continuousAt_pi.mpr fun k => (s.sol.velocity t ht m k).continuousAt
   have u : ContinuousAt U t := du.continuousAt
-  have p : ContinuousAt (normed x) t := (u.inv₀ (Escape.Power.up ht.1).ne').smul q
+  have p : ContinuousAt (normed x) t := (u.inv₀ (Escape.Power.up ht).ne').smul q
   have coord (l k : Body) := continuousAt_pi.mp (continuousAt_pi.mp p l) k
   exact (tendsto_finsetSum Finset.univ fun k _ =>
     ((coord j k).tendsto.sub (coord i k).tendsto).pow 2).sqrt
+
+theorem Flight.continuous (s : Flight a x v T) (ht : t ∈ Icc 0 T) (i j : Body) :
+    ContinuousAt (fun u => gap x u i j) t :=
+  continuous_gap (continuousAt_pi.mpr fun m =>
+    continuousAt_pi.mpr fun k => (s.sol.velocity t ht m k).continuousAt) ht.1 i j
 
 namespace Guard
 
@@ -82,15 +85,15 @@ theorem order_floor (g : Guard a c M T) (ht : 0 ≤ T) {h : ℕ} (hh : c.H = h) 
       exact (mul_lt_mul_of_pos_right z (by positivity : 0 < (2:ℝ)^c.N)).trans_le
         (mul_le_mul_of_nonneg_left q (by positivity))
 
-variable (g : Guard a c M T) (s : Flight a x v T)
-include g s
+variable (g : Guard a c M T)
+include g
 
-theorem strict (ht : t ∈ Icc 0 T) (b : Inside a x t c.H) (i j : Body) (ij : i ≠ j) :
+theorem strict (f : Flight a x v t) (ht : t ∈ Icc 0 T) (b : Inside a x t c.H)
+    (i j : Body) (ij : i ≠ j) :
     1/c.H < gap x t i j ∧ gap x t i j < c.H := by
   have hp : 0 < c.H := by linarith [g.valid.large]
   have mp : 0 < (M:ℝ) := lt_of_lt_of_le (by positivity) g.mesh
   obtain ⟨u,hu,r,z⟩ := previous (by exact_mod_cast mp : 0 < M) ht.1
-  have f := s.restrict ht.2
   have h := (clock_node hu).1
   have a := f.variation b g.launch h r ⟨ht.1,le_rfl⟩ i j
   have d : |gap x t i j-gap x (node M u) i j| ≤ 1/c.H := by
@@ -105,7 +108,11 @@ theorem strict (ht : t ∈ Icc 0 T) (b : Inside a x t c.H) (i j : Body) (ij : i 
   simp only [div_eq_mul_inv] at lo hi d e ⊢
   constructor <;> linarith [abs_le.mp d,abs_le.mp e]
 
-theorem sound : Inside a x T c.H := by
+/-- Only prefixes known to stay in band need obey Newton's equations. -/
+theorem bootstrap (mass : ∀ i, 0 < a.m i) (pos : x 0 = a.p)
+    (cont : ∀ t ∈ Icc 0 T, ∀ i j, ContinuousAt (fun u => gap x u i j) t)
+    (prefixes : ∀ t ∈ Icc 0 T, Inside a x t c.H → Flight a x v t) :
+    Inside a x T c.H := by
   let S := {u | ∀ i j, i ≠ j → 1/c.H ≤ gap x u i j ∧ gap x u i j ≤ c.H}
   have cl : IsClosed (S ∩ Icc 0 T) := by
     unfold S
@@ -118,7 +125,7 @@ theorem sound : Inside a x T c.H := by
     by_cases ij : i = j
     · simpa [ij] using (isClosed_Icc : IsClosed (Icc (0:ℝ) T))
     have cg : ContinuousOn (fun u => gap x u i j) (Icc 0 T) :=
-      fun _ hu => (s.continuous hu i j).continuousWithinAt
+      fun _ hu => (cont _ hu i j).continuousWithinAt
     have lo := isClosed_Icc.isClosed_le (continuousOn_const (c:=1/c.H)) cg
     have hi := isClosed_Icc.isClosed_le cg (continuousOn_const (c:=c.H))
     convert lo.inter hi using 1
@@ -127,22 +134,28 @@ theorem sound : Inside a x T c.H := by
   have start : 0 ∈ S := by
     intro i j ij
     obtain ⟨lo,hi⟩ := g.start i j ij
-    simpa [gap,normed,U,s.pos] using And.intro lo.le hi.le
+    simpa [gap,normed,U,pos] using And.intro lo.le hi.le
   have step (t : ℝ) (ht : t ∈ Ico 0 T) (past : Icc 0 t ⊆ S) : S ∈ 𝓝[>] t := by
     have b : Inside a x t c.H := fun _ hu =>
-      ⟨g.valid.large,s.sol.positive,g.mass,past hu⟩
+      ⟨g.valid.large,mass,g.mass,past hu⟩
     have l : t ∈ Icc 0 T := Ico_subset_Icc_self ht
     apply mem_nhdsWithin_of_mem_nhds
     change ∀ᶠ u in 𝓝 t, ∀ i j, i ≠ j → 1/c.H ≤ gap x u i j ∧ gap x u i j ≤ c.H
     refine eventually_all.mpr fun i => eventually_all.mpr fun j => ?_
     by_cases ij : i = j
     · simp [ij]
-    obtain ⟨lo,hi⟩ := g.strict s l b i j ij
-    have q := (s.continuous l i j).tendsto
+    obtain ⟨lo,hi⟩ := g.strict (prefixes t l b) l b i j ij
+    have q := (cont t l i j).tendsto
     exact ((q.eventually_const_lt lo).and (q.eventually_lt_const hi)).mono
       fun _ h _ => ⟨h.1.le,h.2.le⟩
   have all := cl.Icc_subset_of_forall_mem_nhdsGT_of_Icc_subset start step
-  exact fun _ hu => ⟨g.valid.large,s.sol.positive,g.mass,all hu⟩
+  exact fun _ hu => ⟨g.valid.large,mass,g.mass,all hu⟩
+
+variable (s : Flight a x v T)
+include s
+
+theorem sound : Inside a x T c.H :=
+  g.bootstrap s.sol.positive s.pos (fun _ ht => s.continuous ht) (fun _ ht _ => s.restrict ht.2)
 
 theorem query {q : Plan} (ok : q.Valid) (same : q.H = c.H)
     (ht : t ∈ Icc 0 T) (p : ℕ) (budget : 2*t*q.rate ≤ 1/2^p) (i j : Body) :

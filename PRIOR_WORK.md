@@ -1282,6 +1282,77 @@ order `d > 2^107004` even on the shortest nonnegative horizon. The bound
 applies to this certificate only, not to other methods or even to the
 actual degree after cancellation.
 
+## TB-37 · Can a passing test also certify existence?
+
+**Before implementation, 17 December 2026.** Yes in principle: a
+maximal Newtonian solution with a finite endpoint cannot keep a uniform
+positive pair floor (Painlevé's criterion, as stated in
+[Antoñana et al., Thm 1](https://arxiv.org/pdf/2001.01221)).
+[Teschl, §2.6, Thm 2.13 and Cor. 2.15–16](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)
+give the maximal interval and compact continuation argument. On a
+finite horizon separation controls acceleration, then velocity and
+position. These are classical existence results, not queries or cost
+estimates.
+
+GitHub searches for Newtonian continuation, Lipschitz extension and
+guarded windows found the pinned foundation's
+[CompactEnd.extend_until](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/CompactEnd.lean)
+(same blob at `421224c2`): an open flow in a compact ordinary set
+extends through its endpoint. [SpatialTidalContinue](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialTidalContinue.lean)
+uses continuous induction for a binary on a given maximal flight.
+Also checked [LeanAsteroidPairs local existence](https://github.com/alexodas/LeanAsteroidPairs/blob/f9b0c8e4fb4c960742988ee790729d9babfc6bd7/AsteroidPairs/LocalExistence.lean)
+and its [guarded window](https://github.com/alexodas/LeanAsteroidPairs/blob/f9b0c8e4fb4c960742988ee790729d9babfc6bd7/AsteroidPairs/NewtonianGuardedWindow.lean)
+(relative pair with external perturbations; the window assumes a
+solution) and [NewtonianLipschitzOptimality](https://github.com/alexodas/NewtonianLipschitzOptimality)
+(sharp variation outside safety cubes). The sampled branches and
+issues of the first two repositories revealed no matching launch test.
+
+**Decision.** Use the existing local `ThreeBody.bounded_flow` built
+on Mathlib `Analysis/ODE/ExistUnique`, as in the isosceles example,
+rather than port maximal intervals across the separate foundation
+workspace. Set a physical denominator floor `max(1,U)/H` and cap
+the position derivative at a launch-dependent speed. A uniform bound
+on the auxiliary acceleration should remove the speed cap. Reuse
+TB-36 continuous induction to prove the denominator never needs
+clipping on a certified interval. Prove phase uniqueness and both
+finite and whole-ray existence, including ordinary derivatives at
+endpoints. The auxiliary flow is a proof device: no extra integration
+is allowed as input to the test. This does not reduce the order cost.
+
+**Result.** `Guard.exists_flight`, `AllGuard.exists_global`,
+`ordinary_iff` and `escape_iff` in
+[ClippedExistence](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/ClippedExistence.lean)
+remove the existence premise from both criteria for positive masses.
+`Flight.unique` obtains equality of the entire Cartesian state from
+arbitrarily accurate common approximations. This implements the
+classical continuation implication above for our specific test; the
+test only succeeds for ordinary motion, not binary continuation.
+
+## TB-38 · What is general about the state query?
+
+**Before implementation.** Strong overlap: pinned
+[SpatialForecast, certificate_iff and arbitrary_time](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialForecast.lean),
+[SpatialCartesian, can_answer](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialCartesian.lean)
+and [SpatialDirectCertificate, stops](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialDirectCertificate.lean)
+already relate physical-time membership to successful position
+certificates. Their domain can include binary collisions and their
+packet search includes working precision, stronger in both respects.
+They bracket the transformed event. The [uniform prediction draft](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/uniform_prediction.md)
+instead targets two collapse observables over bounded input families.
+Rechecked [Antoñana et al., Cor. 2 and Remark 4](https://arxiv.org/pdf/2103.12839):
+global expansion in a conformally transformed clock. GitHub searches
+on Picard, physical time, power-log and velocity returned among others
+[apsis](https://github.com/GabrielEstefanski/apsis/blob/HEAD/paper/notebooks/2026-04-30-rebound-parity-pythagorean.md)
+(numerical IAS15 parity), MYBLib and flyryan's asymptotic recovery.
+
+Use the same finite kick rows as TB-36 for all nine velocity
+components. Require **ordinary** motion throughout the intervening
+interval, including endpoints. Use time reversal and agreement on
+overlaps (the usual maximal-solution argument, Teschl 2.13 above).
+Target simultaneous position and velocity errors in physical time
+without clock inversion. This is not a claim of first general
+prediction, a computable collision decision, or efficiency.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

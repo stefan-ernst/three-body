@@ -2,7 +2,7 @@ module
 
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
-import ThreeBody.ClippedComplete
+import ThreeBody.ClippedExistence
 import ThreeBody.Collinear
 import ThreeBody.CouplingImpulse
 import ThreeBody.DeformReadout
@@ -44,6 +44,15 @@ open Spatial.Clip
 #print axioms Flight.complete
 #print axioms hyperbolic_iff
 #print axioms AllGuard.forecast
+#check ordinary_iff
+#check escape_iff
+#print axioms Auxiliary.Bounds.flow
+#print axioms Guard.bootstrap
+#print axioms Guard.exists_flight
+#print axioms AllGuard.exists_global
+#print axioms Flight.unique
+#print axioms ordinary_iff
+#print axioms escape_iff
 end
 
 section

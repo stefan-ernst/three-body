@@ -28,32 +28,43 @@ private theorem component (p : Triple) (i j k : Body) :
   rw [sq_abs]
   exact single_le_sum (f:=fun l => (p j l-p i l)^2) (fun _ _ => sq_nonneg _) (mem_univ k)
 
+def forceAt (a : Input) (p r : Triple) (i k : Body) :=
+  ∑ j, if i = j then 0 else a.m j * (p j k-p i k) / r i j ^ 3
+
+theorem force_size (positive : ∀ i, 0 < a.m i) (mass : ∑ i, a.m i ≤ H)
+    {r : Triple} {u : ℝ} (hp : 0 < H) (hu : 0 < u)
+    (floor : ∀ i j, i ≠ j → u/H ≤ r i j)
+    (major : ∀ i j, i ≠ j → separation (p i) (p j) ≤ r i j) (i k : Body) :
+    |forceAt a p r i k| ≤ H^3/u^2 := by
+  unfold forceAt
+  apply (abs_sum_le_sum_abs _ _).trans
+  apply le_trans (b:=∑ j, a.m j*(H/u)^2)
+  · refine sum_le_sum fun j _ => ?_
+    have m := positive j
+    split
+    · rw [abs_zero]; positivity
+    rename_i ij
+    have l := floor i j ij
+    have s := (div_pos hu hp).trans_le l
+    rw [abs_div,abs_mul,abs_of_pos m,abs_of_pos (pow_pos s _),mul_div_assoc]
+    apply mul_le_mul_of_nonneg_left _ m.le
+    apply (div_le_div_of_nonneg_right ((component p i j k).trans (major i j ij))
+      (by positivity : 0 ≤ r i j ^ 3)).trans
+    rw [show r i j / r i j ^ 3 = (1 / r i j)^2 by field_simp]
+    apply pow_le_pow_left₀ (by positivity)
+    rw [div_le_div_iff₀ s hu]
+    linarith [(div_le_iff₀ hp).mp l]
+  rw [← sum_mul]
+  exact (mul_le_mul_of_nonneg_right mass (sq_nonneg _)).trans_eq (by ring)
+
 namespace Band
 variable (h : Band a H p)
 include h
 
 theorem size (i k : Body) : |accel a.m p i k| ≤ H^3 := by
-  have hp : 0 < H := by linarith [h.large]
-  unfold accel
-  apply (abs_sum_le_sum_abs _ _).trans
-  apply le_trans (b:=∑ j, a.m j*H^2)
-  · refine sum_le_sum fun j _ => ?_
-    have m := h.positive j
-    split
-    · rw [abs_zero]; positivity
-    rename_i ij
-    have l := (h.edges i j ij).1
-    have s := (one_div_pos.mpr hp).trans_le l
-    rw [abs_div,abs_mul,abs_of_pos m,abs_of_pos (pow_pos s _),mul_div_assoc]
-    apply mul_le_mul_of_nonneg_left _ m.le
-    apply (div_le_div_of_nonneg_right (component p i j k) (by positivity : 0 ≤ separation (p i) (p j)^3)).trans
-    rw [show separation (p i) (p j)/separation (p i) (p j)^3 =
-      (1/separation (p i) (p j))^2 by field_simp]
-    apply pow_le_pow_left₀ (by positivity)
-    rw [div_le_iff₀ s,mul_comm]
-    exact (div_le_iff₀ hp).mp l
-  rw [← sum_mul]
-  exact (mul_le_mul_of_nonneg_right h.mass (sq_nonneg _)).trans_eq (by ring)
+  exact (force_size h.positive h.mass (p:=p) (r:=fun i j => separation (p i) (p j))
+    (by linarith [h.large]) zero_lt_one (fun i j ij => (h.edges i j ij).1)
+    (fun _ _ _ => le_rfl) i k).trans_eq (by simp)
 
 private theorem pair (fine : Fine H B d n) (be : H+4*E ≤ B)
     (ep : 0 ≤ E) (e : ∀ i k, |p i k-q i k| ≤ E) (i j k : Body) (ij : i ≠ j) :
