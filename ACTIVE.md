@@ -216,7 +216,9 @@ actual launch. The proof needs no rational point on a torus.
 **TB-66 · After frequency drift.** [R16d](research/R16d.md) extends
 the date scale to `exp(c 2^(B/m))` on paper. A finite Birkhoff
 normal form at the actual transformed action supplies the reference
-graph. The search checks the original motion. Can the longer real
+graph. [Version 2](research/R16d.md#the-local-result-for-a-physical-five-torus)
+uses the spin direction to obtain the local bound without planetary
+coordinates. The search checks the original motion. Can the longer real
 stability on a large open set be transferred to a prescribed lattice?
 [Draft](paper/recenter.pdf) · [Lean](ThreeBody/Recenter.lean) ·
 [Comparison](PRIOR_WORK.md#tb-66--recenter-after-frequency-drift).
