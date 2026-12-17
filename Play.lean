@@ -39,6 +39,7 @@ import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
 import ThreeBody.SpatialCertificate
 import ThreeBody.SquareRoots
+import ThreeBody.TorusBlocks
 import ThreeBody.TurnIndex
 import ThreeBody.UniformError
 import Mathlib.Tactic.FinCases
@@ -52,6 +53,16 @@ open ThreeBody
 #print axioms BitBlocks.exchanges
 #print axioms BitBlocks.predict
 #print axioms BitBlocks.verify
+
+#print axioms TorusBlocks.fiber_iff
+#print axioms TorusBlocks.finite_fiber
+#print axioms TorusBlocks.no_residual
+#print axioms TorusBlocks.shear
+#print axioms TorusBlocks.forced
+#print axioms TorusBlocks.damped
+#print axioms TorusBlocks.graph_row
+#print axioms TorusBlocks.lift_bound
+#print axioms TorusBlocks.glue
 
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy

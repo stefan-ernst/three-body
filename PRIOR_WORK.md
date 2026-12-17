@@ -357,6 +357,65 @@ MaxCoeff pulls endpoint returned 404). The newer [TauCeti Hill work](https://git
 uses a scalar π-periodic convention; the checked release's PaperLib
 matrix theorem accepts our `2π` period directly.
 
+## TB-63 · Full rank without frequency separation
+
+**Before implementation, 17 December 2026.** Can we drop even
+subexponential divisor control for the [R12](research/R12.md)
+equality case, for certified state cost at one fixed rational launch?
+
+- [Figueras–Haro, Prop. 2.9, (2.10–11)](https://arxiv.org/abs/2304.10205)
+  gives triangular reduction for an invariant torus with ergodic
+  frequency and a Lagrangian completion using commuting integrals.
+  This step precedes the small-divisor solves. Our transverse spin
+  generators do **not** commute. [Pinned torus §2](paper/pinned-torus.pdf)
+  removes their symplectic plane; [launch rows §§2–3](paper/launch-rows.pdf)
+  gives the more general rank count. [Date metric §§2,4,7](paper/date-metric.pdf)
+  gives damping, finite strip bounds as a hypothesis, and a flag.
+  Its pinned search still uses divisors. [R14a §§2–6](paper/return-boxes.pdf)
+  pays for checked lattice bases and a Fourier trial even in dimension two.
+- [Oseledets §2](https://doi.org/10.1137/090752286) relates train
+  widths to unfolding ranks; the [TT-Toolbox dense constructor](https://github.com/oseledets/TT-Toolbox/blob/a8a27cca54a7dc8090d1395575c2f74d3004ea38/%40tt_tensor/tt_tensor.m)
+  reshapes and factors the input. [Lindsey Props. 2,5,13](https://arxiv.org/abs/2311.12554v3)
+  builds from function values with smoothness on a fixed interval;
+  a growing physical horizon need not preserve those constants.
+  [tAMEn](https://github.com/dolgov/tamen/blob/2179572837184fad0d1dfbb7f4837c011142e7e7/tamen.m)
+  allows adaptive time slabs and sweeps, without our count.
+  [Awerbuch–Kleinberg Prop. 2.5](https://www.cs.cornell.edu/courses/cs683/2007sp/papers/OLSP.pdf)
+  uses an optimization oracle. [R16 §§1–6](research/R16.md) instead
+  splits actual starts; it needs a *common* thin-tube approximation.
+- The [pin `dcfa48c`, SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  proves exact series, inverse and disk tail, without a date-length
+  bound. [PaperLib](research/proof-reuse.md) gives qualitative density
+  (`denseRange_pos_smul_torusMk`) and linear transport, not a strip
+  budget. [LaunchRows](ThreeBody/LaunchRows.lean) checks capacity,
+  pairing and phase cancellation; [BitBlocks](ThreeBody/BitBlocks.lean)
+  checks exchange, prediction, contraction and the Green test.
+
+**Decision.** Bound the shear by elapsed time before Fourier division.
+Use conserved rows for general rank equality, continue the projected
+estimates on the actual polynomial lift, then extend ambient jets
+along phase only. Check immersion, coefficient growth on shrinking
+charts and the entire recursive cost before inferring state prediction.
+
+**Result.** [R16a §§1–5](research/R16a.md) proves (P) on paper at
+full Poisson rank, including five frequencies with nonzero centered
+spin. Density gives constant ranks and translation fibers. The
+conserved rows give linear growth on a fixed complex phase strip.
+The polynomial field is damped in all 21 coordinates after centering,
+with the graph and center rows included. A shrinking real normal
+tube suffices. Unlike the supplied-data constructions above, the
+bounded polynomials are existence witnesses for [R16](research/R16.md).
+§§6–7 audit the recursion and finite test through signed rational
+dates and all integer addresses. The finite complex alternative of
+date metric §4 works too: charge inverse strip width in the chart
+degrees and log heights. With larger guard budgets even that strip
+bound alone suffices, without the original real-growth assumption.
+This does not obtain the strip from real growth, nor assume just
+[R14b](research/R14b.md)'s distance torus or one wide direction.
+[Lean](ThreeBody/TorusBlocks.lean) checks the rank implication,
+transport, graph, moving projection, fiber and gluing lemmas. The
+analytic construction and cost theorem are paper proofs for review.
+
 ## TB-61 · Learning blocks from their starts
 
 **Before implementation, 17 December 2026.** For one bounded,
