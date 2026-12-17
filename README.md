@@ -110,9 +110,16 @@ For this particular launch, a [formula using sine, cosine and a decaying
 exponential](foundation/EulerMode.lean) gives all positions and velocities
 to absolute error at most `2^−p` whenever `6t ≥ p`, without tracing the
 orbit. The launch is defined by [a convergent integral iteration](foundation/FutureIntegral.lean).
-Its coordinates are not known to be rational. [What remains to compute](COST.md#bounded-motion-approaching-euler-rotation-tb-45)
-is a finite, certified evaluation of that launch and of the correction
-at earlier dates or higher precision.
+Its coordinates are not known to be rational.
+
+[A finite calculation](foundation/EulerBack.lean) also recovers this
+same launch and the full state at **any** `t ≥ 0`. Start with the
+formula at `t+D` and step backward to `t`, where `D` can be any
+nonnegative integer with `6t+D ≥ p`. The late-time error shrinks
+faster than the backward calculation amplifies it. This avoids the
+improper integrals, but [the step count](COST.md#finite-backward-recovery-tb-46)
+is exponential in precision. At `t=0`, the sufficient count for
+64 bits is about `10^239`. A practical high-order method remains open.
 
 ## How many terms for a spatial launch?
 

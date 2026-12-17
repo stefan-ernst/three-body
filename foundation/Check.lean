@@ -2,6 +2,7 @@ import Bridge
 import WholeArc
 import EulerClock
 import EulerShape
+import EulerBack
 
 open ThreeBody ThreeBody.Foundation
 
@@ -52,6 +53,29 @@ example {α : Type} [Finite α] {c : ℕ → α} (hc : BinaryStates c)
       1/4 < |read (c n) u - first.radius (n+u)| := by
   simpa only [Rat.cast_one,mul_one,show (1:ℝ)/2/2 = 1/4 by norm_num]
     using (rationalGap 1 one_pos).noReadout hc read
+end
+
+section
+open EulerTail.Back
+#print axioms advance
+#print axioms track
+#print axioms certify
+#print axioms rounded
+#print axioms mesh
+#print axioms read_error
+#print axioms launch_error
+
+-- Shorten the future interval using the requested date, or omit it entirely.
+example : ‖EulerTail.Back.read 64 4 10-state 10‖ ≤ 1/2^64 :=
+  read_error (by norm_num) (by norm_num)
+
+example : EulerTail.Back.read 256 0 (2^100) = seed (2^100) ∧
+    ‖seed (2^100)-state (2^100)‖ ≤ 1/2^256 := by
+  have e (t : ℝ) : EulerTail.Back.read 256 0 t = seed t := by
+    simp only [EulerTail.Back.read,count,zero_mul,Function.iterate_zero_apply,
+      Nat.cast_zero,add_zero]
+  rw [e]
+  exact ⟨rfl,by rw [← e]; exact read_error (by norm_num) (by norm_num)⟩
 end
 
 section

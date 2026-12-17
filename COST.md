@@ -2410,3 +2410,85 @@ one of these values arbitrarily late, contradicting that limit. This
 is a forward-bounded, asymptotically periodic example. There is no
 claim about negative times, recurrent nonperiodic dynamics, or nearby
 launches.
+
+## Finite backward recovery (TB-46)
+
+For the **specific TB-45 solution**, choose a physical query time
+`t ≥ 0`, precision `p ∈ ℕ` and lookahead `D ∈ ℕ` with `6t+D ≥ p`.
+Use `D=p` without a time comparison, or, for rational `t`, take
+`D=max(0,⌈p−6t⌉)`. [EulerBack.lean](foundation/EulerBack.lean) proves
+that the following finite calculation has absolute error at most
+`2^−p` for the whole state. Norms are maxima over bodies and over the
+position and velocity blocks, with Euclidean norms within each vector.
+
+```
+B = 10⁶ · 4^(p+5D)       h = 1/B       N = D B
+(P,U) = (trial(t+D), speed(t+D))
+repeat N times:
+    (P,U) = (P − h U, U − h M.accel(P))     # simultaneous update
+```
+
+`Back.read_error` proves this formula in exact real arithmetic.
+`Back.launch_error` sets `t=0, D=p`. The elementary seed is computed
+from the fixed constants in TB-45; it uses no measured future state.
+The calculation reconstructs a short **future** interval of length
+`D` relative to the requested date. It does not march from launch to
+`t`. The launch case itself is an integration from `p` back to zero.
+The comparison is with the exact TB-45 solution at every step, so it
+selects that branch even though the numerical seed need not lie on it.
+
+### Why the terminal uncertainty shrinks
+
+If position error is at most `0.001`, the new gap estimate puts the
+numerical state above `0.99` in all three distances. The pinned
+acceleration Lipschitz constant there is `24/0.99³ < 25`. Use the
+larger of position error and **one fifth** of velocity error for `r`.
+Then a step amplifies existing error by at most `1+5h`. A unit-weight
+estimate with exponent 25 would lose the benefit of terminal decay.
+
+True speed and acceleration are bounded by 2. The mean value theorem
+gives local position and velocity defects at most `2h²` and `50h²`.
+Allowing an extra `h²` per numerical step, `Back.advance` gives
+
+```
+r_next ≤ (1+5h) r + 12h².
+```
+
+By TB-45, the exact seed error is at most `6·10⁻⁷ exp(−6(t+D))`.
+Since `6(t+D) ≥ p+5D`, an initial numerical error up to `h` still
+fits the following bound, preserved inductively by `Back.track`:
+
+```
+r_k ≤ exp(−p−5D+5kh)/1000 − 3h       (0 ≤ k ≤ N).
+```
+
+This bound stays below `0.001`, justifying every use of the gap
+estimate. At `Nh=D` both errors are at most `2^−p`.
+
+### Rounding and cost
+
+`Back.certify` checks the mathematical implications of a finite trace;
+`Back.rounded` allows any encoded state type and update. Supply a seed
+within `h`, and an update within `h²` of the exact simultaneous step
+**at its decoded input**, for decoded inputs of norm at most 3 with
+gaps at least `0.99`. The proof establishes that every input used
+meets those conditions. More generally the mesh only needs `Nh=D`
+and `0 < h ≤ exp(−p−5D)/10⁶`.
+
+For example, an implementation could enclose each Cartesian component
+of the seed to error `h/2` and each step to `h²/2`, since `√3 < 2`.
+The latter is a total update budget, including force evaluation and
+rounding. These absolute budgets require order `p+5D` fractional bits.
+Also charge the bit length of the time, argument reduction and
+elementary function enclosures. No rounded primitive implementation
+or bit-runtime theorem is supplied by this real-arithmetic proof.
+
+The explicit formula uses `N` force calls, a constant number of state
+arrays if streamed, and one elementary seed. A stored trace would have
+`N+1` states. For `D=0` there are zero steps. For `D=p=64` the
+sufficient count is `64·10⁶·2^768 ≈ 9.94·10^238`. This is an upper
+bound for this choice of mesh, not a lower bound on prediction.
+[Check.lean](foundation/Check.lean) verifies the shortened `t=10,p=64,D=4`
+and zero-step `t=2^100,p=256` cases symbolically. The count rules out
+this mesh for practical launch recovery. A high-order expansion in the
+decaying amplitude is the next candidate.

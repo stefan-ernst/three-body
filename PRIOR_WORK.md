@@ -1808,6 +1808,89 @@ its repository's `Frame.turning`, force variation, quadratic remainder
 and Lipschitz estimates at `dcfa48c4`. These checks cannot exclude
 independent work elsewhere.
 
+## TB-46 · Finite evaluation of the bounded branch
+
+**Comparison before implementation, 17 December 2026.** Searched GitHub
+for validated invariant manifolds, parameterizations, backward stable
+propagation and Lean integrator proofs. Checked default revisions,
+branches, open issues and PRs and sampled visible forks. The heads of
+flyryan (`421224c29`), senamakel (`24eee6bd4`) and KAM-dev (`b6af80d73`)
+match TB-45. The pin's `Newton.accel_lip` gives the usable constant
+`4 G totalMass/d³` outside a gap floor `d`. AA discusses a growing mode;
+the TB-45 enclosure for its reversed counterpart supplies a terminal
+state with an explicit error for a particular real launch.
+
+* [ThreeBodyProblemExamples.jl](https://github.com/jared711/ThreeBodyProblemExamples.jl/blob/d86c30741/07_HaloOrbitManifolds..jl)
+  perturbs a halo orbit along a stable direction and integrates backward.
+  This is a numerical restricted-problem example. A small perturbation
+  alone gives no error guarantee for our specified nonlinear branch.
+  [NRHO tori](https://github.com/jared711/nrho-lagrangian-tori/tree/932e74664)
+  concern restricted return maps. [Loh](https://github.com/Aloh5/parameterization-method/tree/faa415e88)
+  explicitly labels the Hénon/Lorenz scripts exploratory.
+* [Capsule Math lesson 5](https://github.com/capsule-math/Computer-assisted-proofs-in-nonlinear-analysis/blob/adf5c136d/5-invariant-manifolds/application.jl)
+  uses [RadiiPolynomial.jl](https://github.com/OlivierHnt/RadiiPolynomial.jl/tree/4768a916e)
+  for a one-dimensional Lorenz stable manifold. It bounds a finite
+  inverse, coefficient tails and a validation radius. Transferring
+  that method requires Newtonian nonlinear coefficient and tail
+  estimates and an identification with the TB-45 normalization.
+* [PaperLib ForwardEuler](https://github.com/google-deepmind/formal-papers/blob/6fbdced1b/PaperLib/NumericalAnalysis/TimeIntegration/ForwardEuler.lean)
+  proves local and global errors on subsets, including the issue of
+  discrete invariance. [DynaLean](https://github.com/swarnava1207/DynaLean/blob/5c8ee13fe/DynaLean/EulerBound.lean)
+  gives geometric error sums with model error. Reuse the standard
+  argument, proving the numerical clearance during induction and
+  keeping position and velocity errors separate.
+
+**Primary sources.** [Pötzsche–Rasmussen §3](https://opus.bibliothek.uni-augsburg.de/opus4/files/602/mpreprint_07_041.pdf)
+truncate a Lyapunov–Perron operator for difference equations and solve
+a finite nonlinear system. [Mireles James–Murray](https://arxiv.org/pdf/1706.03345)
+use Chebyshev–Taylor charts for periodic solutions including restricted
+three- and four-body examples; Remark 2.1 distinguishes the numerical
+defect check from validation. [Kalies–Kepley–Mireles James](https://arxiv.org/pdf/1706.10107)
+validate a local Taylor chart at an equilibrium and propagate patches
+with rigorous integration. [Barcelona–Gimeno–Jorba-Cuscó](https://arxiv.org/pdf/2611.34437)
+assume a torus and its Floquet reduction for a map. These methods and
+Cabré et al. above establish substantial overlap on both routes.
+
+**Decision.** First test a finite calculation from `t+p` back to `t`,
+including `t=0`, without reconstructing `[0,t]`. For a gap floor `0.99`
+the pin gives force Lipschitz constant below 25. Weight velocity errors
+by `1/5` to keep amplification at most `exp(5p)`, below the terminal
+decay `exp(−6p)`. Verify a perturbed explicit Euler recurrence and an
+unconditional finite real-arithmetic instance, with a step count
+independent of `t` but exponential in precision. A high-order chart
+would target practical cost; neither a generic integrator nor a nearby
+stable orbit suffices to certify the particular launch.
+
+**Rounding check.** [LeanCert](https://github.com/alerad/leancert/blob/fe6aa4903/LeanCert/Core/IntervalRat/Taylor.lean)
+has rational exponential and trigonometric interval inclusions on
+Lean 4.36. [FloatLib](https://github.com/lean-dojo/FloatLib/blob/1f57cff33/FloatLib/Numerics/Enclosure/Trigonometric/SinCosConvergence.lean)
+proves convergence for fixed rational trigonometric arguments on 4.37;
+[interval](https://github.com/girving/interval/blob/2562d37bb/Interval/Interval/Sincos.lean)
+has reduced-argument series on 4.35. A primitive enclosure does not by
+itself budget a whole step. Expose sufficient error contracts on the
+bounded, separated numerical inputs actually reached, without importing
+another workspace.
+
+**Result and recheck.** [Back.read_error and Back.launch_error](foundation/EulerBack.lean)
+remove the infinite integrals from the formula for the TB-45 state,
+including at zero. This uses the exact same branch because the error
+recurrence compares with that solution throughout. `Back.rounded`
+requires a seed and a step with proved error bounds on a fixed safe
+domain; it does not implement rational arithmetic. [The cost](COST.md#finite-backward-recovery-tb-46)
+is exponential in precision. At 64 bits the explicit launch mesh needs
+about `10^239` force calls. Do not benchmark this mesh. Prioritize
+validated high-order charts for practical cost, using the physical-time
+normalization and weighted defect already available here.
+
+An additional close GitHub match is senamakel's
+[Euler direction §3](https://github.com/senamakel/three-body-problem/blob/24eee6bd4/three_bodies/leaves/b4-r-return-case-two-dichotomy.md)
+and [follow-up §3.3](https://github.com/senamakel/three-body-problem/blob/24eee6bd4/three_bodies/leaves/b4-r-return-negative-side.md).
+It treats equal masses and nearby rational starts leaving a neighborhood.
+The follow-up explicitly distinguishes local instability from reaching
+the required distant section. Our result for one incoming branch with
+different masses answers neither their escape question nor rational
+membership. The searches establish overlap, not exclusivity.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
