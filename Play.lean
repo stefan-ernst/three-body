@@ -8,6 +8,7 @@ import ThreeBody.ClusterWindow
 import ThreeBody.ClockPole
 import ThreeBody.Collinear
 import ThreeBody.CouplingImpulse
+import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EscapeCertificate
@@ -41,6 +42,14 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms DateMetric.feedback
+#print axioms DateMetric.energy
+#print axioms DateMetric.backward
+#print axioms DateMetric.coercive
+#print axioms DateMetric.discounted
+#print axioms DateMetric.verify
+#print axioms DateMetric.budget_iff
 
 #print axioms RestartTube.projected
 #print axioms RestartTube.inward

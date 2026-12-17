@@ -18,6 +18,94 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+The [publication review at `0bcaabf`](paper/publication-review.md) compares
+the candidate manuscripts, their closest precedents and proof coverage.
+For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
+on the actual separation of the surviving pair.
+
+## TB-56 · A date-dependent quadratic form
+
+**Before implementation, 17 December 2026.** Can one certify a
+recurrent launch without finding invariant columns or normal
+frequencies, if the remaining variations grow polynomially? This
+is the oscillatory alternative to the R13 hyperbolic case. The
+Euler control motivates the question; its finite data are not a
+hypothesis or evidence about long-time growth in general.
+
+- [Bochi–Navas Thm 1.1](https://arxiv.org/abs/1301.5464) get
+  adapted continuous norms for uniform subexponential growth and
+  note the distortion issue. [Giesl Thm 3.1](https://arxiv.org/abs/1808.02691)
+  represents a contraction metric by integrating a projected
+  variational flow for an exponentially stable periodic orbit.
+  [Zhao et al. Thm 1](https://arxiv.org/abs/2109.04453) and
+  [code](https://github.com/boranzhao/robust_ccm_tube/tree/f28723f44773d71ddffaf5e46381cd7476811d43)
+  synthesize feedback and tubes via metric inequalities. Our flow is
+  fixed, possibly shearing, and the horizon is binary. Need analytic
+  width, size and a launch-only way to compute a form, not just
+  existence. [Fourier validation Thm 3.4](https://arxiv.org/abs/2403.18566)
+  validates a nearby hyperbolic torus for a prescribed skew product;
+  here the unknown frequency and initial point must agree together.
+- [Avila–Jitomirskaya Thm 6.3](https://arxiv.org/abs/0805.1761)
+  gives a real polynomial bound for a class of Schrödinger cocycles.
+  [Avila](https://arxiv.org/abs/1006.0704) distinguishes subcriticality
+  and almost reducibility. Neither definition alone is a polynomial
+  strip estimate. Compare the adjacent resonance scales and strip
+  losses in [Ge–You–Zhou v2 Prop. 3.2, (3.4)–(3.9), Prop. 6.1](https://arxiv.org/abs/2407.05490v2).
+  Check what those quantitative bounds would buy for a two-dimensional
+  section return with determinant one, without assuming such a
+  normal form for Newtonian tori.
+- [Pin BJ](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+  prices convex matrix tests for a different boundary problem.
+  [Mathlib](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/PosDef.lean)
+  has positive forms. Compare
+  [the observable Lyapunov proof](https://github.com/SHENMR-web/mo-487334-lean-proof/blob/85735fd9a93938f795e3cf710029781aac8f979d/proofs/mo-487334.lean)
+  `lyapunov_psd` for a constant decaying system. Checked the two
+  software projects and flyryan `421224c2` including branches, issues,
+  PRs and visible forks.
+
+**Decision.** On an R12 cofactor branch add `−κGᵀG` to the
+variational equation only, to damp the complement of `ker G`.
+For the proof form a discounted Gram integral with discount of
+order `1/(1+|T|)` and bound it on a phase strip. Recover it by
+a rectangular Fourier solve, checking positivity at one phase
+and a strict differential inequality everywhere. Use recurrence
+to transfer positivity and exact identities to bound the price of
+the artificial term on the nonlinear error. Compare real-only and
+complex growth carefully. No simulations.
+
+**Second construction before implementation.** The discounted
+equation fixes its right side unnecessarily. If some analytic
+subquotients preserve a positive form, their complex propagators
+need not be small. Search the inequalities instead, adapting the
+rational rounded ellipsoids in [pin BJ, separation and precision](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+and [Basu Thm 2.27](https://arxiv.org/abs/1409.1534). Separate at
+an individual phase and real unit vector, using a fixed slack gap
+so only polynomial bits of the witness are needed. Quantify the
+obstruction by the closest convex combination of the coefficient
+rows to zero. Also compare [Ge–You–Zhou v2 Prop. 3.1](https://arxiv.org/abs/2407.05490v2)
+for the cost of a single resonance step. No inference of a Newtonian
+normal form from their Schrödinger examples.
+
+**Result for review.** [Date metric](paper/date-metric.pdf) §§2–4
+separate two costs. A real polynomial growth bound on the constrained
+variations suffices for the pinned left estimate. Finite analytic
+strip control gives a cheap discounted Gram witness and an independent
+linear solve for it. Unlike the stable periodic-orbit result above,
+only the artificial complement is made contracting. Positivity at one
+trial phase propagates by periodic return in the proof. The verifier
+requires no growth promise.
+
+Sections 5–7 give an alternative via separation of a convex hull
+of coefficient rows. This adapts BJ's coefficient-space search to
+phase and direction cuts with fixed slack. Analytic isometric
+quotients suffice, even without a known frame. Section 8 uses
+explicit adjacent-scale bounds of the type in Ge–You–Zhou, not
+qualitative almost reducibility. Neither those bounds nor the
+existence of a qualifying higher-rank rational torus are inferred
+from the Euler control. [R14](research/R14.md) asks whether real
+growth alone forces affordable rows; the expanding case of R13
+is separate. [Lean](ThreeBody/DateMetric.lean) checks seven components.
+
 ## TB-56 · Finite check of the Euler separation mechanism
 
 **Protocol before running, 17 December 2026.** The requested supporting
