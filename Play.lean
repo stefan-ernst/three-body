@@ -3,6 +3,7 @@ module
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
 import ThreeBody.ClippedDomain
+import ThreeBody.ClockPole
 import ThreeBody.Collinear
 import ThreeBody.CouplingImpulse
 import ThreeBody.DeformReadout
@@ -33,6 +34,10 @@ import Mathlib.Tactic.NormNum
 
 open ThreeBody
 
+#print axioms ClockPole.Pole.leading
+#print axioms ClockPole.Pole.cleared
+#print axioms ClockPole.Pole.fractions
+#print axioms ClockPole.Pole.independent
 #print axioms LaunchVariation.symmetric
 #print axioms LaunchVariation.linear_rate
 #print axioms LaunchVariation.time_tangent
