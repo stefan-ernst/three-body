@@ -1,9 +1,23 @@
 # Research drafts
 
+## R4–R5 · Summing three-body series by blocks of indices
+
+[PDF](coefficient-blocks.pdf) · [Typst source](coefficient-blocks.typ) ·
+[Lean lemmas](../ThreeBody/ParityBlock.lean) · [Next question](../research/R5.md)
+
+Sections 1–4 give a proof of the [R4 block target](../research/R4.md).
+Section 5 accounts for the physical clock and gives a rational example
+where its argument is expensive to encode. Section 6 derives the R5
+moment reduction. These are paper proofs with partial Lean coverage.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/coefficient-blocks.typ", output="paper/coefficient-blocks.pdf")'
+```
+
 ## R4 · Can a change of clock make three-body motion D-finite?
 
 [PDF](clock-obstruction.pdf) · [Typst source](clock-obstruction.typ) ·
-[Open problem](../research/R4.md) · [Lean pole lemma](../ThreeBody/ClockPole.lean)
+[Research note](../research/R4.md) · [Lean pole lemma](../ThreeBody/ClockPole.lean)
 
 Sections 1–4 test a general analytic clock and one Cartesian output.
 Section 5 applies the quotient result to the pinned normalized series.

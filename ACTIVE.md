@@ -18,19 +18,26 @@ Integrating the characteristic would reproduce the orbit. The missing
 step (TB-56) is to solve that identity directly and bound evaluation cost.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-56 finding.** [R4](research/R4.md) rules out simultaneous
-P-recursiveness of the pinned series for almost every spatial launch
-on paper. The [Lean pole lemma](ThreeBody/ClockPole.lean) checks one
-step. Look for an exact identity for a weighted coefficient block that
-does not generate the prefix, or a different nonlinear representation.
-Even a fast block calculation needs a physical-time cost argument.
+**TB-56 constructive result.** [R4](research/R4.md) now gives a
+[paper proof](paper/coefficient-blocks.pdf) of polynomial bit work in
+the dyadic block level `j`, precision and input length. Each solve
+compresses an interval of coefficient indices, not a time step.
+[Lean](ThreeBody/ParityBlock.lean) checks the Newton tail under a
+difference bound and the exact affine coefficient law. Physical-time
+inversion still pays for disk depth `b` and endpoint conditioning `g`.
+
+**Next question.** [R5](research/R5.md) asks for scaled prefix moments
+in work polynomial in the *binary length* of the level. One deep
+prefix would suffice for a compressed disk argument (§6). Can a
+launch identity skip the intervening scales including their precision
+cost? A result here also needs an efficient clock search and readout.
 
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),
 launch data determine a convergent series, a unique clock inverse and
 the ordinary state. [TB-38](PRIOR_WORK.md#tb-38--what-is-general-about-the-state-query)
-also gives an exact limit directly in physical time. Neither theorem
-establishes efficient general evaluation.
+also gives an exact limit directly in physical time. The dependence
+on physical date length remains open for efficient general evaluation.
 
 Start with the [primary-source comparison](PRIOR_WORK.md#research-priorities).
 What exact property of the Newtonian flow, beyond existence, uniqueness

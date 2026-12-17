@@ -15,11 +15,12 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Can a change of clock make three-body motion
-D-finite?](paper/clock-obstruction.pdf) The draft tests whether one
-analytic clock can turn the launch series into fixed linear recurrences
-with polynomial coefficients. [R4](research/R4.md) states what this
-rules out and asks how to sum the nonlinear recurrence directly.
+**Latest research:** [Summing three-body series by blocks of indices](paper/coefficient-blocks.pdf).
+The draft gives a way to sum a block of `2^j` terms in work polynomial
+in `j`, precision and input length. [R4](research/R4.md) explains the
+proof. Even a rigidly rotating orbit can need a disk argument with
+order `|T|^8` bits or more. [R5](research/R5.md) asks how to evaluate
+near the disk boundary without writing out those bits.
 
 **Can we predict all positions and velocities at a distant physical time
 without tracing the intervening orbit?** [Yes, to any prescribed accuracy

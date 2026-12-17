@@ -11,7 +11,8 @@ one point. We do not know how to obtain that function efficiently.
 | [R1](research/R1.md) | Can a scalar formula supply the derivatives that reveal the other bodies? | A fixed order (seven) suffices on paper, including equal masses. Lean checks the two-source inversion algebra. |
 | [R2](research/R2.md) | How can we construct and certify a fixed-date map without following its characteristics? | An endpoint identity checked in Lean for tangent fields, and a paper uniqueness test with a boundary condition at large scale. |
 | [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
-| [R4](research/R4.md) | Can we sum a block of the nonlinear series without generating the prefix? | [Six-page note](paper/clock-obstruction.pdf): why a single analytic clock cannot generally turn the problem into linear recurrences with polynomial coefficients. |
+| [R4](research/R4.md) | Can we sum a block of the nonlinear series without listing the prefix? | [Resolved on paper](paper/coefficient-blocks.pdf) for a supplied dyadic disk argument. Lean checks the Newton tail and affine coefficient law. |
+| [R5](research/R5.md) | Can we obtain signed prefix moments without visiting every scale? | [§6](paper/coefficient-blocks.pdf) reduces evaluation near the boundary to moments at one binary-encoded depth. Computing them at that cost is open. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,
@@ -53,7 +54,8 @@ and an [exact limit in physical time](ThreeBody/ClippedDomain.lean) already
 exist. The unresolved cost includes generating the data of those formulas.
 [Strip analyticity alone](PRIOR_WORK.md#research-priorities) gives no
 better disk parameter by remapping within that strip. This says nothing
-about cancellations specific to the Newtonian coefficients.
+about the work of summing at a given argument. R4 compresses the
+coefficients but still pays for the argument's depth.
 [The finite Liouvillian obstruction](PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded)
 does not rule out implicit inversion or other special functions.
 

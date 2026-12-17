@@ -18,6 +18,82 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · Compressed nonlinear coefficient blocks
+
+**Question and intake, 17 December 2026.** [R4](research/R4.md) asks
+for the sum over indices from `2^j` to `2^(j+1)−1` at a given dyadic
+disk argument, in bit work polynomial in `j`, precision and input
+length. A list of the terms would already be too long.
+
+- [Flajolet–Odlyzko, Thm 1](https://algo.inria.fr/flajolet/Publications/FlOd90b.pdf)
+  transfers local analytic bounds to asymptotic coefficient bounds.
+  [OTransfer.lean](https://github.com/xiangyazi24/AnalyticCombinatorics/blob/7a1157d76b30c95d646f2e908762702859fb83b8/AnalyticCombinatorics/Ch4/Analytic/OTransfer.lean)
+  treats a circle estimate for a singular exponent above one. We need
+  constants uniform in the difference order and two possible singular
+  points. Mathlib's `shift_eq_sum_fwdDiff_iter` gives the finite Newton
+  identity; [Tau Ceti](https://github.com/TauCetiProject/TauCeti/blob/8e0c5c98c373868ba8b1426b4bba29228d2af29d/TauCeti/Analysis/Fourier/Hardy/Multiplier.lean)
+  studies boundary multipliers. Interior circle Parseval suffices here.
+- [Bostan et al., Thm 3](https://arxiv.org/abs/cs/0604101) compute a
+  nonlinear system's full prefix in arithmetic complexity tied to
+  series operations. [FLINT](https://github.com/flintlib/flint/blob/47cfcea9a83321df209941d24016b7aef43c7440/src/gr_poly/exp_series_newton.c)
+  illustrates dense Newton updates. [Schädle, López-Fernández and Lubich](https://arxiv.org/abs/math/0504461)
+  compress history for a sectorial convolution kernel but perform all
+  steps. [Olver–Townsend §4](https://arxiv.org/abs/1202.1347) analyze
+  conditioning for linear ODEs in a function basis, not compression in
+  the index. Checked [Ultraspherical](https://github.com/dlfivefifty/Ultraspherical)
+  and [Chebfun's solver](https://github.com/chebfun/chebfun/blob/7574c77680d7e82b79626300bf255498271a72df/@chebop/solvebvp.m).
+  GitHub review included branch, issue, PR and visible fork samples for
+  FLINT, AnalyticCombinatorics, Ultraspherical and flyryan.
+- [Pinned strip and field](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceExplicit.lean)
+  give a bounded continuation farther than the disk needs.
+  `SpaceComplexField`, `SpaceComplexSize`, `SpatialTaylor` and
+  `SpaceSeriesTerm` supply the local field bounds and exact coefficients.
+  `SpaceSearchErrors` uses a coefficient oracle and a prefix;
+  `Meter.clock_rate` in `SpaceMeterFlow` and `SpatialRead`
+  give the clock derivative and endpoint readouts.
+  [Current upstream draft AA](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/docs/drafts/fast_forecast.md)
+  uses a different, physical-horizon bound and can describe the whole
+  run, including binary-contact positions. It does not require this
+  particular disk coordinate to have a short encoding.
+
+**Decision before implementation.** Apply Cauchy twice to
+`(1−z²)^k B(z)` to control every parity difference, then Newton's
+identity to get small spaces on narrow geometric index cells. Project
+the recurrence *before* dividing by the index. Two current factors
+start too late, so solve one linear system per cell. For stability
+replace the truncated prefix in the multiplier by the full analytic
+solution plus prefix error, using equality of low coefficients. Check
+rounded rational moment arithmetic, endpoint inversion and the cost
+of approaching the disk boundary separately. No numerical experiment.
+
+**Next scale question (R5).** [Kunis–Melzer, Thm 3.5](https://sines.de/data/publications/paper/KuMe14.pdf)
+give a discrete Laplace transform estimate relative to the input
+one-norm. [Loh](https://doi.org/10.1016/j.jcmds.2023.100082) and
+[DLTFast](https://github.com/lohyenlee/flt/blob/5f87b0601dcf27f0a07c7f6ceed7e8a257b4126b/flt.py#L301)
+use Taylor moments of supplied data, in the code with logarithms of
+positive weights. Reviewed the branch, issues, PRs, visible fork and
+Lean moment search results. Here even reading all the weights would
+exceed the budget. Test whether a few signed **prefix** moments suffice
+for disk evaluation at binary-encoded depth, with no factor linear in
+depth even in the precision. The pin's two-endpoint strip estimate
+permits a direct coefficient bound to control that loss.
+
+**Result and recheck.** [Block paper, §§1–4](paper/coefficient-blocks.pdf)
+answers R4 for the pin: polynomial bit work in the level, precision
+and explicit input length for one weighted sum. It uses the nonlinear
+field, so the linear recurrence obstruction below does not apply.
+The new comparison with a full-prefix algorithm is for an aggregate,
+not a faster way to output every term. [ParityBlock.lean](ThreeBody/ParityBlock.lean)
+checks the finite Newton estimate given the analytic coefficient bound
+and the affine low-coefficient law. The analytic and cost proofs are
+on paper. §5 gives a self-terminating ordinary-date procedure with
+cost polynomial also in disk depth and endpoint conditioning. Even
+a rational circular solution can force depth at least proportional to
+the eighth power of elapsed time. This parameter is not the physical
+cost parameter of draft AA. §6 reduces a compressed disk query to
+[R5](research/R5.md), using signed launch-derived weights at one
+level. The known methods with explicit weights do not supply them.
+
 ## TB-56 · Can a clock give the scalar a linear recurrence?
 
 **Intake and proposal, 17 December 2026.** A concrete route to R1–R2
@@ -88,8 +164,9 @@ countable algebraic exceptional set bound for simultaneous P-recursiveness
 of the normalized series. This does not classify rational launches or
 bound the cost of nonlinear summation. [ClockPole.Pole.independent](ThreeBody/ClockPole.lean)
 checks the abstract derivative-pair obstruction of §3.1, not the PV
-extension or the full theorem. [R4](research/R4.md) isolates the
-remaining block problem. No efficient direct scalar evaluator yet.
+extension or the full theorem. [R4](research/R4.md) records the
+subsequent nonlinear construction. No efficient general physical-date
+scalar evaluator yet.
 
 ## TB-55 · One distance as a function of launch
 
