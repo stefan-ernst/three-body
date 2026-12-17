@@ -30,12 +30,20 @@ import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
 import ThreeBody.SpatialCertificate
 import ThreeBody.SquareRoots
+import ThreeBody.TurnIndex
 import ThreeBody.UniformError
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms TurnIndex.earlier
+#print axioms TurnIndex.budget
+#print axioms TurnIndex.rounds
+#print axioms TurnIndex.verify
+#print axioms TurnIndex.gauge
+#print axioms TurnIndex.torque
 
 #print axioms CappedDate.rates
 #print axioms CappedDate.target

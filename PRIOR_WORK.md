@@ -18,6 +18,90 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · One solve over the turn indices
+
+**Question before implementation, 17 December 2026.** Can a single
+coefficient equation, without fitted cycle samples or a chain of block
+initial conditions, supply the fixed-date jet in [R7](research/R7.md)?
+Can the same argument cover the chart and meter needed by R6 even
+without a uniform inner clearance?
+
+- Rechecked flyryan `421224c2`, branches, issues, PRs and visible fork.
+  The pin's [AA9–13](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  already gives the spatial oscillator, a uniform complex one-turn
+  bound and geometric Newton tails. It actually computes first cycles
+  for differences and carries states between long steps.
+  [AL3](foundation/three-body-lean/docs/drafts/intrinsic_length.md)
+  already prices physical positions and extrema in escaping systems.
+  [OrbitPrediction](foundation/three-body-lean/ThreeBody/SpaceFlyoutCoulombOrbitPrediction.lean)
+  gives a limiting periodic displacement, including a radial case;
+  it does not supply finite-date launch derivatives.
+  [SpaceClifford](foundation/three-body-lean/ThreeBody/SpaceClifford.lean)
+  and [EscapeLift](foundation/EscapeLift.lean) fix the gauge conventions.
+- [Calvo et al., (18)–(19), (30)–(31)](https://beta.sanzserna.org/wp-content/uploads/2011/01/285_APNUM2512.pdf)
+  normalize the Kepler period and use multirevolution maps.
+  [Gelfreich–Vieiro, (1.1)–(1.4)](https://arxiv.org/pdf/1711.01983)
+  interpolate actual iterates, distinguishing formal from analytic
+  embedding. [High-order mapping, §5](https://doi.org/10.1007/s10569-018-9859-z)
+  differentiates return times and reuses a local map within its accuracy
+  domain. Compared [MCPI dissertation](https://hdl.handle.net/1969.1/155745)
+  and rechecked [OrbitAR7](https://github.com/OrbitAR7/PicardChebyshevNRHO.jl/blob/cbd5bbdf857a6fc9d9c522b3a6249ffe0372863f/src/mcpi.jl)
+  (main, no visible issues, PRs or forks): restricted, segmented,
+  carrying state and multiplying transition matrices. Searched GitHub
+  for multirevolution and stroboscopic averaging software.
+- [Kwapisz, pp. 162–164](https://ftp.icm.edu.pl/packages/EMIS/journals/HOA/JAMSA/Volume4_2/164.pdf)
+  uses weighted integral norms to contract Volterra maps. Here try
+  discrete block RMS with geometric weights, so orthogonal projection
+  is harmless and the weight loss costs logarithmically many bits.
+  Aim for an analytic turn displacement of order `1/n` on a full
+  neighborhood including the scaled jet. Use AA13 for approximation
+  existence only, power sums for construction and an independent
+  residual for acceptance. Check outer lift cancellation and the
+  physical-clock inverse separately. No experiments or priority claim.
+
+**Endpoint gap comparison.** Rechecked [Chazy 1922, p. 86](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=59)
+on instantaneous perihelion, and the pin's
+[linear escape tests](foundation/three-body-lean/docs/LongRange.md),
+`Sixth.lower`, `Frame.eighth`, `Frame.rigid` and `Frame.recurring_iff`.
+These give a lower floor of order `(1+t)^(-8)` on an ordinary
+positive-speed escape with bounded pair: the alternatives with no
+positive coefficient force repeated collisions. In contrast
+[SlowPair](foundation/three-body-lean/docs/SlowPair.md) and
+`SpaceFlyoutCoulombOrbitPrediction` give a timed displacement at
+zero terminal speed with a cusp error. That error does not bound the
+true gap below. Searched for parabolic–elliptic minimum separation,
+radial limits, angular momentum and collision estimates. Restricted
+parabolic escape assumes a different inner dynamics. Try the exact
+tidal torque, the eccentricity vector and conservation of total spin:
+the first outer direction correction is of order `t^(-1/3)` and the
+mass correction of order `t^(-2/3)` in the normalized torque, unlike
+the coinciding orders in linear escape. Check symmetry by an integral
+inequality on the remaining defect.
+
+**Result, for review.** [Turn index](paper/turn-index.pdf) gives a
+simultaneous polynomial coefficient solve with a separate unprojected
+residual. On each of the two escaping-binary classes this prices the
+state and order-seven jet in polynomial work in date length and
+precision for a fixed rational launch. A turn history is compressed,
+not eliminated. The outer root's larger partial variation cancels to
+first order on a full turn. Removing the singular momentum term and
+canceling the inner gap in the meter gives all 26 R6 entries to arbitrary
+precision for nonzero spin. The [Lean components](ThreeBody/TurnIndex.lean)
+check error budgets, the residual implication and two algebraic
+cancellations. The analytic and bit bounds are paper arguments.
+
+For slow escape the exact difference of inverse cubes factors through
+`2 e·x + (β−α) r²/ρ`. Integrate the first surviving directed torque,
+using the virial integral on `[t,2t]`; if no term survives, a tail
+contraction forces radial motion, incompatible with an ordinary ray.
+This gives `r ≥ c(1+t)^(-10/3)` (not a sharpness claim). The pin's
+[BE draft](foundation/three-body-lean/docs/drafts/prediction.md) already
+charges inverse gap only at velocity readouts, but also charges regularized
+elapsed time. The remaining question is the gap's bit length at rational
+dates on bounded and oscillatory ordinary futures. Energy controls
+the output size directly; the upper estimate for one orbit is separate
+from varying-input hardness.
+
 ## TB-56 · A coefficient formula at the requested date
 
 **Question before implementation, 17 December 2026.** Can the
