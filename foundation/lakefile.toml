@@ -1,5 +1,5 @@
 name = "threebody_foundation"
-defaultTargets = ["Bridge", "WholeArc", "EulerClock", "EulerTail"]
+defaultTargets = ["Bridge", "WholeArc", "EulerClock", "EulerTail", "Survivor", "AxialCorrection"]
 # The two projects pin the same Mathlib revision. Share its checkout and cache.
 packagesDir = "../.lake/packages"
 
@@ -26,3 +26,10 @@ roots = ["ReturnGap", "EulerClock", "KeplerForms", "KeplerJet", "KeplerRate", "K
 [[lean_lib]]
 name = "EulerTail"
 roots = ["FutureIntegral", "EulerMode", "EulerTail", "EulerShape", "EulerBack", "EulerPrecision"]
+
+[[lean_lib]]
+name = "Survivor"
+roots = ["LaunchClock", "TidalBudget", "Survivor", "SurvivorExample"]
+
+[[lean_lib]]
+name = "AxialCorrection"

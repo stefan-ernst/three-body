@@ -12,6 +12,8 @@ on the maximal collision-free interval](#what-if-the-launch-fails-both-tests).
 The Lean proof uses exact arithmetic and covers both time directions.
 For complete hyperbolic escape, one finite test on the launch suffices
 for all future horizons. The general construction is very expensive.
+When one body escapes and two keep orbiting, [one scalar clock](#when-two-bodies-keep-orbiting)
+can certify their separation even billions of revolutions later.
 
 **Can one exact closed form work for every launch?** [No for finite
 Liouvillian formulas](#which-exact-formulas-are-impossible), even for
@@ -62,6 +64,30 @@ lake exe orbit             # circular triangle with and without a vertical kick
 
 The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installed,
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
+
+## When two bodies keep orbiting
+
+Take three unit masses. Put the inner pair at `x=±1/2` with
+`z`-velocities `±3/5` respectively. The third starts at `x=2³²+2`
+with `x`-velocity `5`. All other components are zero.
+
+| Physical time | Certified inner distance |
+| ---: | ---: |
+| 15,339,865,081 | `1 ± 1/2048` |
+| 15,340,227,734 | `9/16 ± 1/2048` |
+
+[Lean verifies](foundation/SurvivorExample.lean) both jumps for the same
+launch without stepping through the intervening motion. The reference
+ellipse completes about five billion turns. These dates are close enough
+to opposite extremes of its radius that integer multiples of π suffice
+as angle estimates.
+
+The [general bound](COST.md#surviving-binary-tb-51) uses the initial
+relative state and a scalar Kepler solve, including its residual. The
+large initial gap is important: it suppresses tidal perturbations.
+For a fixed launch the error allowance grows with time. This is a
+finite-horizon distance result; a fully confined triple and full-state
+prediction remain separate targets.
 
 ## Can repeated returns be skipped?
 

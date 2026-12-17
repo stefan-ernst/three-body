@@ -5,8 +5,37 @@ import KeplerInverse
 import EulerShape
 import EulerBack
 import EulerPrecision
+import SurvivorExample
+import AxialCorrection
 
 open ThreeBody ThreeBody.Foundation
+
+section
+open Survivor
+#print axioms Clock.axes
+#print axioms Clock.read
+#print axioms Box.energy
+#print axioms Box.frequency
+#print axioms Box.clock
+#print axioms Launch.certify
+#print axioms Launch.forecast
+#print axioms Demo.launch
+#print axioms Demo.jump
+#print axioms Axial.corrected_rates
+#print axioms Axial.quartic_defect
+#print axioms Axial.corrected_launch
+
+-- The enclosures distinguish genuine large excursions of one pair.
+example : ∃ D f, Space.MaximalFlight Space.Tidal.Example.equal Demo.Q Demo.V D f ∧
+    ‖Space.Burrau.pair (f 15340227734)‖ + 43/100 < ‖Space.Burrau.pair (f 15339865081)‖ := by
+  obtain ⟨D,f,H,_,a,b⟩ := Demo.jump
+  exact ⟨D,f,H,by linarith [(abs_le.mp a).1,(abs_le.mp b).2]⟩
+
+-- At launch the axial quadratic term cancels the initial radial offset.
+example (b : ℝ) : 1 + Axial.Y 1 0 b + 18*b^2/49 = 1 := by
+  rw [(Axial.corrected_launch b).1]
+  ring
+end
 
 -- Use the upstream center-of-mass theorem on our componentwise accelerations.
 example (M : Masses) (p : Body → Vec 3) :

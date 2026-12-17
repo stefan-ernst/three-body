@@ -18,6 +18,85 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-51 · A surviving binary from launch
+
+**Before implementation, 17 December 2026.** Look for a persistent
+oscillation beyond our total-escape regime. GitHub searches on relative
+periodicity, verified choreographies, hierarchical triples, Kepler
+error bounds and Lean included source and samples of branches, issues,
+pull requests and visible forks. [ldct/choreography](https://github.com/ldct/choreography/tree/e45bb65)
+already proves a figure eight and a Fourier approximation for a
+constructed periodic solution. [kozai](https://github.com/joe-antognini/kozai/tree/6a133e0)
+integrates secular equations and [TRES](https://github.com/amusecode/TRES/tree/7b8a147)
+models hierarchical stellar systems. [Naoz §2](https://arxiv.org/pdf/1601.07175)
+explains averaging over orbital phase. We need the phase at a specified
+physical time. [Moeckel Prop. 10 and Cor. 4](https://arxiv.org/pdf/2602.17506)
+discuss hyperbolic–elliptic escape in the isosceles setting, including
+regularized motion. Classification does not give a launch-only error bar.
+
+**Closest result.** [flyryan's pinned Kepler proof](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/Kepler.md)
+already proves synchronization to a unique limiting binary, with
+eventual `O(t⁻²)` error in relative position and velocity. The limiting
+elements and error constants are not provided as numerical launch data.
+`SpatialTidalEscape` gives global separation from a launch test;
+`SpatialTidalTransfer` bounds total work. `SpatialKeplerRates`, `Axes`,
+`Alignment` and `Mean` give the rotating coordinates and clock inversion.
+
+**Decision.** Use the instantaneous launch ellipse. Bound its finite-date
+phase slip from the work budget, rotate the eccentricity coordinates
+back by the launch frequency times time plus their sine-coordinate
+change, then invert one monotone scalar equation. Charge the residual
+of numerical inversion separately. Seek a long finite interval for
+rational inputs, not an estimate that silently assumes a limiting phase.
+
+**Result and recheck.** [Launch.certify](foundation/Survivor.lean)
+gives the initial-ellipse distance with error `(8+55296t)/d²+16ρ`
+for the [stated launch box](COST.md#surviving-binary-tb-51), gap `d`
+and mean residual `ρ`. The two integer dates in
+[Demo.jump](foundation/SurvivorExample.lean) give disjoint intervals of
+width `2⁻¹⁰` after about five billion reference turns. This exploits
+an initially remote escaper (`d=2³²`). In contrast to the pin's limiting
+ellipse, this estimate deteriorates at fixed launch as time grows.
+The Kepler formula itself is standard (see PyKEP below); the verified
+comparison here is to the perturbed Newtonian separation at a finite
+date, without fitting. No priority or benchmark claim.
+
+## Parallel constructive leads (TB-52–54)
+
+**Preliminary reviews, 17 December 2026.** These are proposed tests,
+not proved estimates. Recheck the relevant source and constants before
+extending the method.
+
+- **TB-52 · confined axial motion.** [Shibayama–Yagasaki](https://doi.org/10.1007/s10569-011-9338-2),
+  [Grotta-Ragazzo et al. §5](https://arxiv.org/abs/2503.03226) and
+  [Hu et al.](https://arxiv.org/abs/2602.24025) study related periodic
+  families, stability and normal forms. [KAM-dev](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Theorems/AposterioriKam.lean)
+  needs an approximate torus; existence nearby does not identify a
+  rational launch. The pin's `SpatialAxisConservation` and `SpatialLifetime`
+  address symmetry and continuation. Test a finite-time quadratic
+  distance formula directly for independently chosen axial speed `b`
+  and masses `(6,4,4)/7`. First check cancellation in
+  `Y=r−1−(27z²+18ż²)/49`, `V=ṙ+18zż/49`. A useful error must resolve
+  the `b²` signal; confinement, reconstruction and recurrence are separate.
+  **First check:** [AxialCorrection](foundation/AxialCorrection.lean)
+  verifies the cancellation and the conditional defect bound
+  `(A+54B/49)b⁴` under `|z|,|ż|≤b` and raw radial and axial remainder
+  bounds `Ab⁴,Bb³`. Those raw bounds and the bridge from the launch
+  remain to be proved; this step is not a forecast.
+- **TB-53 · longer phase horizon.** [Chazy pp. 80–82](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=53)
+  and the pin's `SpatialKeplerCorrection` and `Departure.energy` use
+  the disturbing potential. [AIRBALL](https://github.com/zyrxvo/airball/blob/50a8258/src/airball/analytic.py)
+  and [Heggie §2](https://arxiv.org/pdf/astro-ph/0512504) give perturbative
+  estimates. Seek an explicit inverse-cubic work budget with controlled
+  remainders from the launch, then reuse the finite clock comparison.
+- **TB-54 · certified evaluation.** [PyKEP](https://github.com/esa/pykep/blob/d7ed41b791c6d1cca099e74392bee1f3d001db73/src/core_astro/propagate_lagrangian.cpp#L51-L100)
+  already uses this anomaly and radius, [heyoka](https://github.com/bluescarni/heyoka/blob/5aefa82e08c495c28d1c378b549b4e71889c1bbd/src/detail/llvm_helpers_celmec.cpp#L850-L1137)
+  implements safeguarded iteration and [JPL KPSOLV](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/spicelib/kpsolv.html)
+  uses a bounded correction. Compare [KeplerInversion](https://github.com/sajadcosmos/KeplerInversion/blob/a54f1c5d80fdf4f0dd80f582a3608cad5a3d68b6/KeplerOperatorInversion.lean#L2534-L2560)
+  and [Johansson](https://arxiv.org/abs/1410.7176) on residuals and
+  rigorous elementary functions. Target outward-rounded launch and
+  phase evaluation, charging argument reduction and the tidal error.
+
 ## TB-6 · Ten measurements and the entire distance history
 
 Moeckel and Montgomery explicitly credit Lagrange with **ten** invariant

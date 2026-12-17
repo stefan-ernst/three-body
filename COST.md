@@ -47,6 +47,63 @@ a particular window or precision is charged to that batch, including
 extensions. No free advice about future states. Distinguish the mathematical
 checker from startup, parsing and elaboration by a particular proof assistant.
 
+## Surviving binary (TB-51)
+
+**Inputs.** Use the pin's labeling: A is the escaping body, B and C are
+the measured pair (relabel for the 01 convention). Require the five
+launch inequalities of
+[Bounds.Check](foundation/three-body-lean/ThreeBody/SpatialTidalBounds.lean)
+with supplied `L,w,v,j`, including the work and spin margins. In
+[Box](foundation/TidalBudget.lean) require `1≤μ=G(mB+mC)≤2`,
+`GmA≤1`, `L≤2`, minimum inner radius allowance `≥1/64` and outward
+speed floor `v≥1`. Let `d` be A's initial distance to the pair's
+barycenter minus `wL`. Require `d≥1`. All data are spatial; the test
+does not impose a common orbital plane or equal masses.
+
+From the initial relative position `x=C−B` and velocity `y`, form
+
+```
+K = sqrt(2μ/‖x‖ − ‖y‖²)      ν = K³/μ
+p = K⟨x,y⟩/μ                 q = 1 − K²‖x‖/μ
+```
+
+Require `p²+q²≤9/16`. For `t≥0`, use one scalar candidate `u`:
+
+```
+ρ = |u − p cos u − q sin u − (νt − p)|
+r̂ = (μ/K²)(1 + p sin u − q cos u)
+|rBC(t) − r̂| ≤ (8 + 55296 t)/d² + 16ρ .
+```
+
+[Launch.certify](foundation/Survivor.lean) works for **every** such
+candidate. `Launch.forecast` uses the exact inverse (`ρ=0`) and
+proves existence throughout the future. It does not need the unknown
+asymptotic ellipse. The [clock proof](foundation/LaunchClock.lean)
+subtracts a rotation through `νt+p(t)−p(0)` from the instantaneous
+eccentricity coordinates. The tidal work budget bounds the change
+in `K²` by `4/d²` and in frequency by `256/d²`. The rotated coordinates
+drift at most `1536/d²` per unit time. The derivative of the launch
+mean is at least `1/4`; inversion eliminates the unknown `p(t)`.
+
+**Cost and failure.** The mean equation is monotone with its root
+within `3/4` of `νt−p`. A numerical implementation must pay for
+computing the launch constants, reducing the angle, solving and
+checking the residual, and rounding the output. Frequency error is
+multiplied by `t`; unbounded dates do not permit fixed working precision.
+If twice the tidal term alone exceeds `2⁻ᵖ` (precision index `p`),
+this symmetric enclosure fails even with exact inversion. No general
+bit-cost theorem or speedup is inferred from two symbolic certificates.
+
+**Rational test.** [Demo.jump](foundation/SurvivorExample.lean)
+uses equal unit masses, `d=2³²`, `K=8/5`, `p=0`, `q=−7/25`,
+`ν=256/125`. For `(t,n)=(15339865081,10000037290)` and
+`(15340227734,10000273703)` the candidate `u=nπ` has residual
+at most `1/50000`, using Mathlib's 20-place π bounds. Parity evaluates
+the readout exactly. The verified intervals are `[2047,2049]/2048`
+and `[1151,1153]/2048` respectively, each of width `2⁻¹⁰`. The
+integers `n` certify just the scalar equation; they contain no sampled
+trajectory data. These are specially selected dates, not a timing study.
+
 ## What existing results count
 
 [Doron-Arad and Mossel, v1](https://arxiv.org/abs/2612.22767v1), Definition 1,
