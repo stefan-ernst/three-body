@@ -23,6 +23,71 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-56 · A distance torus without frequency separation
+
+**Question before implementation, 17 December 2026.** Can the
+divisor-free [R16a](research/R16a.md) argument use only an analytic
+torus of squared distances, even if the full flow is not known to
+be quasiperiodic? [R14b](research/R14b.md) divides by base frequencies
+twice. Neither division is licensed under mere rational independence.
+
+- [Albouy §1, (5)](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf)
+  gives the skew variable in the derivatives of the speed products
+  and its own rate from distances. [Dullin–Montgomery §§2,6](https://arxiv.org/abs/2504.01272)
+  give the matrix equations. [Foundation `SpatialSideTransport`](foundation/three-body-lean/ThreeBody/SpatialSideTransport.lean)
+  compares exact initial data including the skew. Recover the skew
+  analytically on an open set where the force matrix is nonscalar,
+  then translate that germ using its known rate. Handle an identically
+  scalar force separately. No quantitative bound on visit times
+  should enter an existence proof for the atlas.
+- [Budanur et al. (6)–(8)](https://arxiv.org/abs/1405.1096v2)
+  project the vector field along a group tangent and integrate its
+  speed, with a possible slice border. [Fassò et al. §§1,3](https://arxiv.org/abs/1411.7976v3)
+  distinguish relative tori from quasiperiodicity upstairs. Use
+  R14b's nonvanishing marker in place of a Fourier mode, keep
+  physical time, and add an inverse marker coordinate. Fix *all*
+  angular momentum components on the slice: the additional term in
+  the linearization should then disappear from symplectic pairings.
+  Compare [Figueras–Haro Prop. 2.9](https://arxiv.org/abs/2304.10205);
+  here the slice field is not ambient Hamiltonian.
+- [R16 §§2–5](research/R16.md) constructs cell polynomials from
+  actual starts. R16a §§3–6 gets a common approximation by extending
+  phase jets. Apply it on the slice, not to the exponential of the
+  integrated angle. [TT-Toolbox `sum.m`](https://github.com/oseledets/TT-Toolbox/blob/a8a27cca54a7dc8090d1395575c2f74d3004ea38/%40tt_tensor/sum.m)
+  contracts an existing tensor against ones. Use that elementary
+  contraction with a prefix mask after fixed-degree multiplication;
+  charge the phase error through the full horizon. The toolbox
+  branches, sum change and visible forks provide no launch certificate.
+- [Avila–Fayad–Krikorian Prop. 3.1](https://arxiv.org/abs/1001.2878)
+  controls analytic circle sums at selected denominator scales.
+  [Date metric §7](paper/date-metric.pdf) uses Fourier division for
+  a real invariant line. Instead interpolate the *logarithm of
+  length* from a real bound to the crude complex bound at arbitrary
+  horizons, using [ReturnBoxes.thin_strip](ThreeBody/ReturnBoxes.lean).
+  Check nonorientable lines and the return from the quotient.
+- Targeted Lean and software searches: [formal-papers-2024, JacobiCoordinates](https://github.com/google-deepmind/formal-papers-2024/blob/ddfd8d4fc6153b3db68d4d48a269a10cba85e6a3/arxiv/2405.05233/Papers/arxiv_2405_05233/JacobiCoordinates.lean)
+  treats the kinetic split and Jacobi coordinates. Flyryan main
+  remains `421224c2`, Euler ejection branch, one visible fork and
+  the commutation pull. No matching signed slice algorithm found.
+  Reuse [TorusBlocks](ThreeBody/TorusBlocks.lean) for the affine
+  bound, [BitBlocks](ThreeBody/BitBlocks.lean) for the checker and
+  [ShapeDrift](ThreeBody/ShapeDrift.lean) for the marker.
+
+**Result after comparison.** [R14c](research/R14c.md) and the
+[draft](paper/slice-blocks.pdf) replace both Fourier divisions.
+The local observation in Albouy's system extends by translation;
+the slice equations have polynomial cofactors and their linearization
+preserves the pairing on fixed momentum variations. This supplies
+R16a's estimates at maximal distance rank. For the spatial normal
+pair with an invariant real line, three-lines on integrated log
+stretch at relative depth `1/(m+1)` suffices through `2ᵐ`, assuming
+uniform real polynomial growth. The fixed-degree speed is summed
+on the checked compressed history before the final rotation.
+There is no inference of reducibility, a short product for the
+rotated outputs at all addresses, or a bound for an arbitrary
+rotating normal pair. Ten [Lean components](ThreeBody/SliceBlocks.lean)
+support the paper proof.
+
 ## TB-56 · Count the distance frequencies first
 
 **Question and decision, 17 December 2026.** In [R14a](research/R14a.md),

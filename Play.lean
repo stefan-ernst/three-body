@@ -35,6 +35,7 @@ import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.Scatter
 import ThreeBody.ShapeDrift
+import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
 import ThreeBody.SpatialCertificate
@@ -104,6 +105,17 @@ open ThreeBody
 #print axioms ShapeDrift.strip_margin
 #print axioms ShapeDrift.translated
 #print axioms ShapeDrift.reverse_product
+
+#print axioms SliceBlocks.kinetic
+#print axioms SliceBlocks.observe
+#print axioms SliceBlocks.slice_rows
+#print axioms SliceBlocks.slice_nondegenerate
+#print axioms SliceBlocks.pairing
+#print axioms SliceBlocks.reconstruct
+#print axioms SliceBlocks.sum_paths
+#print axioms SliceBlocks.sum_before
+#print axioms SliceBlocks.angle_error
+#print axioms SliceBlocks.log_strip
 
 #print axioms RestartTube.projected
 #print axioms RestartTube.inward
