@@ -18,6 +18,71 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
 gives our formulas and reproduction commands.
 
+## TB-56 · Finite check of the Euler separation mechanism
+
+**Protocol before running, 17 December 2026.** The requested supporting
+simulation tests [launch relations §§6–7](paper/launch-rows.pdf)
+and [restartable tubes §9](paper/restart-tube.pdf). In the compact
+massive problem, does one linear return predict when exact same-level
+perturbations reach a fixed vertical size in the nonlinear equations?
+
+- Re-read [Hu et al. (7.9)–(7.12), §7.4](https://arxiv.org/abs/2308.00338)
+  and [Misquero](https://www.ugr.es/~ecuadif/files/ResonanceMisquero.pdf):
+  use the negative-hyperbolic band, not a general inference from
+  eccentricity. [Santos (1)–(6)](https://arxiv.org/abs/2501.03517)
+  supplies the physical embedding. The [pin AA](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  treats oracle accuracy; [Lean](ThreeBody/LaunchRows.lean) checks
+  the conic and cone implications, not a numerical return.
+- Rechecked flyryan HEAD `421224c2` and the [software comparison](#tb-56--exact-launch-relations-versus-rounded-windows)
+  below. The cited C++ model prescribes Kepler primaries, whereas
+  here every mass responds. Compare the Python force sum and local
+  `cmd/keplercert` rational bounds. Use separate equations for the
+  two checks: rationalize (7.12) by quadrant half-angles, bound each
+  polynomial transfer by its exact defect, and independently evolve
+  all three bodies in Cartesian coordinates for a finite comparison.
+
+**Limits and rejection criteria.** Fix eccentricity 4/5 and launch
+at true anomaly π/2. Screen only β=b/1000, b=40,…,320, minimizing
+one-turn trace (1024 RK4 steps). Require an exact-arithmetic trace
+upper bound below −2 and nonzero upper-right entry for the winner;
+use the smallest absolute screened trace as an elliptic comparison,
+requiring a trace enclosure inside (−2,2). Stop if either fails.
+Use only the launch conic `s=2^−n`, n=16,24,…,64. Compare at integer
+reference periods, measuring `hypot(z/k,ż)` with `k=1/β`. Stop each
+trajectory on first reaching 0.001 or at 512 periods, RK4 with
+16384 and 32768 steps/period. Reject agreement if a hyperbolic
+crossing is missing or differs from the linear prediction by more
+than one period, if step halving changes its period, if the endpoint
+vertical vector differs from linear by over 1%, or if normalized
+energy or spin drifts by over 10^−7. Run the elliptic control only
+at n=16 through the longest observed horizon; a crossing or excessive
+drift also fails the check. No parameter retries. This tests a local
+mechanism, not the full-ideal hypothesis or direct evaluation cost.
+
+**Failed run and correction, before replay.** The [first output](cmd/eulercheck/failed-fma.txt)
+fails even the elliptic control at the coarse step. An independent
+force test on mirrored positions `(±1,±1/2,0)` exposed a nonzero
+in-plane acceleration of the axial body, about `−7.07e−18` in x.
+The arm64 build used FMADDD: one opposing contribution was rounded
+before subtraction and the other was not. [Go specification](https://go.dev/ref/spec#Floating-point_operators)
+allows this and specifies how to require product rounding. Repeat
+the identical protocol **once** with both products explicitly rounded
+and check symmetry throughout. Preserve both outputs; no extension
+of the horizon. The trace already predicts that the two smallest
+perturbations will miss the cutoff. Keep those as failures to
+demonstrate crossing even if their terminal vectors agree.
+
+**Result.** The [integer calculation and Cartesian replay](cmd/eulercheck/README.md)
+instantiate the negative-hyperbolic return of Hu et al. at
+`β=59/500`, `e=4/5`, including transversality of the specified speed
+perturbation. This is an explicit instance of the existing mechanism.
+Both step sizes and the linear return agree on all five observed
+crossing periods: 75, 176, 277, 378, 479. The two smallest launches
+did not cross by 512, so the all-seven criterion failed. The elliptic
+control stayed below threshold. [Raw results](cmd/eulercheck/results.txt).
+No further runs. The exact ellipse has Kepler identities; it does
+not witness the full-ideal hypothesis of R13.
+
 ## TB-56 · A surviving hyperbolic pair
 
 **Before implementation, 17 December 2026.** In R12, can the
