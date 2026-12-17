@@ -11,6 +11,10 @@ The Lean proof uses exact arithmetic and covers both time directions.
 For complete hyperbolic escape, one finite test on the launch suffices
 for all future horizons. The general construction is very expensive.
 
+**Can one exact closed form work for every launch?** [No for finite
+Liouvillian formulas](#which-exact-formulas-are-impossible), even for
+one distance. This leaves open the cost of direct approximation.
+
 [Read the research draft](paper/whole-curve.pdf) ·
 [Source and reproduction instructions](paper/README.md)
 
@@ -136,6 +140,30 @@ absolute error `2^−88` from these answers must ask for more than `3n`
 places. This is [a lower bound on input precision](COST.md#an-unavoidable-precision-cost-tb-48)
 even with unlimited arithmetic. It does not force a given number of
 integration steps or apply to a launch supplied as exact fractions.
+
+## Which exact formulas are impossible?
+
+Take three masses of `4/5`. Put them at `x = −2/5, 0, 2/5` on the
+x-axis and give them y-velocities `−2, 0, 2`. The middle body stays
+at rest. The other two follow opposite ellipses without collisions.
+
+[Lean proves](foundation/KeplerInverse.lean) that **no finite
+Liouvillian expression in physical time** gives the middle-to-outer
+distance on any nonempty open interval. The same holds for its square
+and for the two positions together. The expression can be chosen for
+this launch alone, with arbitrary complex constants. It can use field
+arithmetic, algebraic functions, antiderivatives and exponentials of
+antiderivatives. This covers ordinary local elementary formulas,
+including logarithms and trigonometric functions.
+
+Why can't the distance be simpler than the orbital clock? Its square
+and first derivative recover both the sine and cosine of the eccentric
+anomaly. [The proof](COST.md#finite-exact-formulas-tb-49) rules out
+that phase by differential algebra. The underlying inverse problem
+goes back to [Liouville in 1837](PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded).
+An inverse Kepler function, a convergent series or a numerical root
+finder is outside this restriction. In fact the clock here is monotone
+and easy to invert numerically.
 
 ## How many terms for a spatial launch?
 
@@ -690,7 +718,8 @@ Both libraries define modules named `ThreeBody`, `ThreeBody.Clock` and
 `LocalNewton.lean` links to our actual `ThreeBody.lean` under a different module
 name. `ReturnGap.lean` likewise links to the shared phase argument.
 This workspace shares the root Mathlib cache. The default check builds
-the bridge, Euler clock and signed whole-arc checker below. For additional checks,
+the bridge, Euler clock, Liouvillian obstruction, Euler tail and signed
+whole-arc checker below. For additional checks,
 build the specific module there (for example `lake build ThreeBody.SpatialSideInputs`)
 and import it alongside `Bridge`. Collision continuation and bounds on series
 evaluation require their own hypotheses.

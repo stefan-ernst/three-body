@@ -1,6 +1,7 @@
 import Bridge
 import WholeArc
 import EulerClock
+import KeplerInverse
 import EulerShape
 import EulerBack
 import EulerPrecision
@@ -54,6 +55,41 @@ example {α : Type} [Finite α] {c : ℕ → α} (hc : BinaryStates c)
       1/4 < |read (c n) u - first.radius (n+u)| := by
   simpa only [Rat.cast_one,mul_one,show (1:ℝ)/2/2 = 1/4 by norm_num]
     using (rationalGap 1 one_pos).noReadout hc read
+end
+
+section
+open EulerClock EulerClock.Inverse KeplerForms Filter Topology
+#print axioms residue
+#print axioms no_log
+#print axioms Rate.primitive
+#print axioms Rate.exponential
+#print axioms Rate.descend
+#print axioms Rate.transcendental
+#print axioms square_rate
+#print axioms recover
+#print axioms law
+#print axioms Model.no_square
+#print axioms Model.no_positions
+#print axioms constants
+#print axioms obstruction
+
+-- The circular control is in the class at every date.
+example (t : ℝ) : LiouvillianAt t (fun u =>
+    (EulerTail.Precision.gap EulerTail.Precision.orbit u : ℂ)) := by
+  simp only [EulerTail.Precision.constant,Complex.ofReal_one]
+  exact constants t 1
+
+-- Even agreement on a short open interval is impossible.
+example (a b : ℝ) (hb : a < b) (f : ℝ → ℂ) (hf : LiouvillianAt a f) :
+    ¬ Set.EqOn f (fun u => (first.radius u : ℂ)) (Set.Ioo a b) := by
+  intro eq
+  obtain ⟨E,_,_,_,_,M,F,tower,r,hr,h⟩ := hf
+  apply M.no_distance tower hr
+  rw [h,Germ.coe_eq]
+  change ∀ᶠ u in 𝓝[>] a, f u = (first.radius u : ℂ)
+  apply eventually_of_mem (Ioo_mem_nhdsGT hb)
+  intro u hu
+  exact eq hu
 end
 
 section

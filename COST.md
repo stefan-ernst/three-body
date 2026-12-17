@@ -2538,3 +2538,78 @@ It gives no such lower bound with unit-cost arbitrary precision, an
 exact rational encoding, or a promise of the circular solution.
 The second input is real, not proved rational or bounded beyond `n`.
 This is independent of the large sufficient mesh count in TB-46.
+
+## Finite exact formulas (TB-49)
+
+**Model.** Fix the launch. Allow any complex constants and a finite
+tower of differential fields in real physical time. At each step
+adjoin an element `x` algebraic over the preceding field, or with `x′`
+or `x′/x` in that field. Field arithmetic is available throughout.
+Time is itself a primitive of 1. This includes exponentials, logarithms,
+sines and cosines on regular branches: for example `exp(i f)` has
+logarithmic derivative `i f′`, and `log f` has derivative `f′/f`.
+Integration means a primitive in the same variable; arbitrary integrals
+with a free parameter are not such an operation.
+
+[Tower](foundation/KeplerTower.lean) starts with all constants of the
+ambient field. [LiouvillianAt](foundation/KeplerInverse.lean) quantifies
+over complex differential fields represented by function germs on a
+right neighborhood of `t`. Each element and its derivative have
+representatives obeying the ordinary derivative rule there. Equality of
+germs means agreement on some `(t,t+δ)`, `δ>0`; a pole at the endpoint is
+allowed. The tower, constants and interval may all depend on the launch
+and date. There is no length or preprocessing budget. This is a semantic
+definition of formulas, not a parser or a cost bound.
+
+**Physical reduction.** `Inverse.obstruction` gives a witness in three
+dimensions with `G=1`, masses `(4/5,4/5,4/5)`, x-coordinates
+`(−2/5,0,2/5)`, y-velocities `(−2,0,2)` and all other components zero.
+This planar Euler motion is ordinary for all real times. The 12 distance
+is `r=1−(3/5)cos E`, where `E−(3/5)sin E=t`. In particular `r≥2/5`
+and `E′=1/r`. For `s=r²`, direct differentiation and the circle identity
+give
+
+```
+s′ = (6/5) sin E
+z  = exp(i E) = (5/6) (34/25 − s − (s′)²/4 + i s′)
+(a z² + b z + a) z′ = z²,    a = 3i/10,  b = −i.
+```
+
+Every tower stage is closed under differentiation, including algebraic
+extensions by separability. Thus a readout of `s` would supply `z`.
+Either `r` or the two position vectors would supply `s` by arithmetic.
+
+**Why the phase is impossible.** `Rate.transcendental` proves the
+stronger algebraic statement for `(a z²+b z+c)z′=z²` with `z≠0`
+and constant coefficients `a,b,c` satisfying `a b≠0` in characteristic
+zero. Suppose `z` is transcendental over the current stage `F`.
+
+1. On `F(z)`, [freeze the coefficients](foundation/KeplerJet.lean)
+   and differentiate with `δz=z′`. This commutes with physical
+   differentiation since the rate is autonomous with constant
+   coefficients. The kernel of `δ` is `F`.
+2. For a primitive `y` over `F` in `F(z)`, `δy` is constant. If nonzero,
+   the rational derivative `dy/dz` would be a nonzero constant times
+   `a+b/z+c/z²`. Subtracting the derivative of a multiple of `az−c/z`
+   leaves a nonzero multiple of `1/z`, impossible by coefficient
+   comparison. For an exponential step `δy/y` is constant; a nonzero
+   value would force a rational logarithmic derivative with nonzero
+   constant part at infinity, impossible by degree. Hence in both
+   cases [the element already belongs to F](foundation/KeplerRate.lean).
+3. An algebraic step preserves transcendence. If a transcendental
+   generator `x` made `z` algebraic over `F(x)`, exchange makes `x`
+   algebraic over `F(z)`. Differentiate its monic minimal polynomial.
+   In the primitive case the negative next-to-leading coefficient divided
+   by the degree `n` gives `y` with `y′=x′`. In the exponential case
+   the constant coefficient gives `y` with `y′/y=(xⁿ)′/xⁿ`. Step 2
+   puts `y` in `F`. Since `x−y` or `xⁿ/y` is constant, `x` would
+   already be algebraic over `F`, a contradiction.
+
+**Interpretation.** This excludes universal finite Liouvillian readouts,
+even tailored to the launch and even locally. It does not exclude other
+special functions, implicit inversion, precision-dependent algorithms,
+or a rule required only at isolated dates. For this witness `E` lies
+between `t−3/5` and `t+3/5` with strictly increasing mean anomaly;
+ordinary bisection illustrates why nonexpressibility does not imply
+computational hardness. See the [prior-work comparison](PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded)
+for the classical results and the scope of the formal proof.

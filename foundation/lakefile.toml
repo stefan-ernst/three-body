@@ -21,7 +21,7 @@ roots = ["Envelope", "WholeArc"]
 
 [[lean_lib]]
 name = "EulerClock"
-roots = ["ReturnGap", "EulerClock"]
+roots = ["ReturnGap", "EulerClock", "KeplerForms", "KeplerJet", "KeplerRate", "KeplerTower", "KeplerInverse"]
 
 [[lean_lib]]
 name = "EulerTail"

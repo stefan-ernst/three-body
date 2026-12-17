@@ -1927,6 +1927,68 @@ Unlike Doron-Arad–Mossel, it permits real alternative inputs and denies
 the algorithm the exact launch string. Exact fixed-launch bit complexity
 does not follow from either argument.
 
+## TB-49 · Which general formulas can be excluded?
+
+**Before implementation, 17 December 2026.** Instead of extrapolating
+TB-48's measurement obstruction, test a fixed rational launch against
+**exact finite Liouvillian expressions in physical time**. These allow
+algebraic extensions, primitives and exponential primitives, not
+arbitrary inverse functions, limits or precision-dependent programs.
+
+**Direct prior art.** [Liouville's 1837 memoir](https://www.numdam.org/item/JMPA_1837_1_2__56_0.pdf)
+explicitly addresses the eccentric anomaly as a function of mean
+anomaly. [Jaoui–Kirby §5.4](https://arxiv.org/pdf/2510.26248) discuss
+the equation `w−sin w=z`, credit Liouville and prove an independence
+result. We need eccentricity `3/5` and the physical distance itself.
+[Srinivasan Prop. 3.1](https://arxiv.org/pdf/1512.03615)
+([journal](https://doi.org/10.1016/j.jpaa.2016.07.001)) gives an iff for
+nonconstant Liouvillian solutions of `z′=R(z)` over algebraically closed
+constants of characteristic zero: `1/R` must be a rational derivative
+or a constant multiple of a rational logarithmic derivative.
+[Kumbhakar–Roy–Srinivasan Remark 7.5](https://arxiv.org/pdf/2302.07083)
+revisit this criterion in their classification. This is established
+differential algebra, not a new nonintegrability claim.
+
+**Software and proofs.** GitHub searches for Kepler, Rosenlicht,
+Liouvillian autonomous equations and Lean included default sources,
+branches, open issues/PRs and a sample of visible forks. The pinned
+`SpatialKeplerInverse` and `SpatialKeplerLaw` supply the inverse clock
+and its derivative. `EulerClock.first` already realizes it for rational
+three-body data. [ATLAS](https://github.com/facebookresearch/atlas-lean/blob/eca069b77/MathlibExt/FieldTheory/Differential/ElementaryExtension.lean)
+defines elementary towers and antiderivatives; Mathlib's
+`FieldTheory.Differential.Liouville` concerns integration, not this
+inverse problem. [ppt-lean](https://github.com/jayyswan/ppt-lean/blob/7dddeb5ec/notes/generalization/SHEARED-SINES.md)
+studies geometric constructibility with Kepler-type implicit roots.
+The reviewed results do not substitute for proving a tower obstruction
+for this distance.
+
+**Decision.** Use `r=1−(3/5)cos E` and `r E′=1`. From `r,r′` recover
+`z=cos E+i sin E`. Its reciprocal rate is proportional to
+`−3+10/z−3/z²`: the simple pole obstructs exactness and the constant
+term obstructs a logarithmic derivative. Check both formally and
+distinguish any use of a published theorem from Lean coverage.
+
+**Result and recheck.** The rational criterion in Srinivasan Prop. 3.1
+indeed applies to this phase, over `ℂ`. [KeplerTower](foundation/KeplerTower.lean)
+proves the needed special case independently, including finite tower
+descent, without assuming the classification or algebraic closure of
+the constant field. [KeplerInverse](foundation/KeplerInverse.lean)
+strengthens the reduction to `s=r²`: `s′=(6/5)sin E` and
+`exp(iE)=(5/6)(34/25−s−(s′)²/4+i s′)`. Thus `Inverse.obstruction`
+gives a globally ordinary rational launch for which **no right germ**
+of the distance is Liouvillian. `Model.no_positions` excludes simultaneous
+position readout for bodies 1 and 2. The comparison is with finite
+expressions in physical time; it does not settle parameterized definite
+integrals, arbitrary implicit functions or efficient approximation.
+
+Rechecked the public heads of `flyryan/three-body-lean` (`421224c2`),
+`senamakel/three-body-problem` (`24eee6bd`) and `scottnarmstrong/KAM-dev`
+(`b6af80d7`), including branch and fork samples and open issues/PRs.
+The indexed code search for Liouvillian or Rosenlicht in these three
+repositories returned no matches. Their orbital clock, rational
+itinerary and KAM work respectively answer different questions.
+These checks do not establish priority or exclude parallel work.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
