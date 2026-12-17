@@ -7,6 +7,7 @@ an explicit way to recover all 18 coordinates from its derivatives at
 one point. [R7](research/R7.md) gives a conditioned series. Even a
 simple rotation can make the derivative list too large to write.
 [R10](research/R10.md) isolates the combinations we actually need.
+[R11](research/R11.md) asks when a short window certifies a distant date.
 
 | ID | Question for contributors | What we have |
 | --- | --- | --- |
@@ -19,7 +20,8 @@ simple rotation can make the derivative list too large to write.
 | [R7](research/R7.md) | Can a coefficient certificate at one date avoid paying for fast binary rotation? | [Conditioned general jet](paper/capped-date.pdf) and [escaping binary extension](paper/turn-index.pdf) on paper. The coefficients still encode a history. |
 | [R8](research/R8.md) | How many bits does the smallest separation at a rational date cost? | [§§10–11](paper/turn-index.pdf) give power bounds in escape. A superpolynomial bit cost on one ordinary future would obstruct explicit velocity output. |
 | [R9](research/R9.md) | Can we find the frequencies through a specified launch without sampling its orbit? | [§§1–8](paper/pinned-torus.pdf) give a conditional Fourier solve and independent finite-date check. No rational five-frequency witness yet. |
-| [R10](research/R10.md) | Can the scalar decoder cancel large derivatives before expansion? | [§§9–10](paper/pinned-torus.pdf) give a fixed rational obstruction and a smaller list equivalent in cost to the state up to endpoint guard bits. |
+| [R10](research/R10.md) | Can the scalar decoder cancel large derivatives before expansion? | [§§9–10](paper/pinned-torus.pdf) give a fixed rational obstruction. [Pre-contraction](paper/cluster-window.pdf) works on every ordinary germ; efficient evaluation is conditional. |
+| [R11](research/R11.md) | What certifies extrapolation beyond a short window? | [§§3–8](paper/cluster-window.pdf) handle bounded clusters with no internal gap. A promised return up to rotation with known time bound suffices. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,

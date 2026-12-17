@@ -1,5 +1,19 @@
 # Research drafts
 
+## R9–R11 · Predicting a frequency cluster without resolving it
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/0818a2e232b6dd2cf5da356b50801e2ffba7531c/paper/cluster-window.pdf) · [Typst source](cluster-window.typ) · [Lean components](../ThreeBody/ClusterWindow.lean)
+
+Cancel the scalar decoder's brackets in the formal launch series.
+Evaluate gamma windows by coefficient blocks and predict clusters as
+a whole. The bit bound requires a quantitative spectral promise.
+Sections 5 and 8 give a local sharpness test and the relative-return
+corollary. Paper proofs for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/cluster-window.typ", output="paper/cluster-window.pdf")'
+```
+
 ## R1, R6, R9–R10 · Finding the frequencies through a specified launch
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/441b10b6278c8184e02dffb818176e4c20309aac/paper/pinned-torus.pdf) · [Typst source](pinned-torus.typ) · [Lean components](../ThreeBody/PinnedTorus.lean)

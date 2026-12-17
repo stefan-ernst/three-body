@@ -15,7 +15,14 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Finding the frequencies through a specified launch](paper/pinned-torus.pdf).
+**Latest research:** [Predicting a frequency cluster without resolving it](paper/cluster-window.pdf).
+The draft cancels the large launch derivatives before expanding the
+series. It then computes the combined contribution of close frequencies
+without separating them. A promised return up to rotation with a known
+upper time bound suffices, even with unstable nearby motion.
+[R11](research/R11.md) describes the remaining certification problem.
+
+**Bounded motion:** [Finding the frequencies through a specified launch](paper/pinned-torus.pdf).
 The draft gives a conditional calculation for bounded quasiperiodic
 motion. It solves for frequencies and the torus together from the
 initial point, without orbit samples. [R9](research/R9.md) lists the

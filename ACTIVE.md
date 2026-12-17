@@ -16,6 +16,17 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-56 · Current result.** [R10](research/R10.md) now cancels the
+brackets before expanding the launch series. [R11](research/R11.md)
+evaluates the result under quantitative compactness and spectral
+bounds. [Cluster window](paper/cluster-window.pdf) handles arbitrarily
+close frequencies in clusters of bounded size. A promised return up
+to rotation with an upper period bound suffices, as do analytic
+Diophantine tori with quantitative bounds. Neither needs transverse
+stability. The coefficients encode a window. A finite fit alone cannot
+certify the promise. [Lean](ThreeBody/ClusterWindow.lean) ·
+[Comparison](PRIOR_WORK.md#tb-56--contractions-before-spectral-extrapolation).
+
 **TB-56 · Bounded motion.** [R9](research/R9.md) solves for a torus
 and its frequencies together through launch, with no trajectory samples.
 [§§1–8](paper/pinned-torus.pdf) price the state, variations and R6
@@ -50,9 +61,9 @@ work in date length and precision for each fixed rational launch in
 the five expanding classes with ordinary future. [Lean](ThreeBody/TurnIndex.lean)
 checks six components; [comparison](PRIOR_WORK.md#tb-56--one-solve-over-the-turn-indices).
 
-**Next questions.** Can one certify just the state in the presence
-of transverse instability, or compute R10 contractions before
-expanding derivatives? Can one obtain the [R6](research/R6.md) prefix bits
+**Next questions.** Can one replace R11's spectral promise by a
+launch-derived certificate through the requested date despite
+transverse instability? Can one obtain the [R6](research/R6.md) prefix bits
 for a fixed rational launch despite repeated returns? Even given fast
 positions, [R8](research/R8.md) asks whether the explicit velocity
 output always fits a polynomial bit budget at rational dates.
