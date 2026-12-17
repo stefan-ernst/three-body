@@ -15,7 +15,16 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [A three-body series for a specified date](paper/capped-date.pdf).
+**Latest research:** [A single coefficient solve for an escaping binary](paper/turn-index.pdf).
+When two bodies keep orbiting and the third escapes, the draft derives
+a way to account for many turns at once. Combined with the previous
+paper, the bit bound for positions, velocities and launch derivatives
+is polynomial in date length and precision for each fixed rational
+launch with an ordinary future in the five expanding classes. The
+coefficients still encode a history. Bounded and oscillatory motion
+remain open. [R8](research/R8.md) isolates the cost of close approaches.
+
+**General construction:** [A three-body series for a specified date](paper/capped-date.pdf).
 [R7](research/R7.md) gives a series for the state and the scalar's
 launch derivatives on any signed collision-free arc. It solves for
 blocks of coefficients without sampling intermediate dates. The cost

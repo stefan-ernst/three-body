@@ -7,7 +7,7 @@ containing launch. Seek a representation that can be evaluated efficiently
 without reconstructing the intervening orbit. Treat positions at binary
 contact and triple collision separately.
 
-## Current question: can we separate fast rotation from the cost?
+## Current question: what happens when the bodies keep returning?
 
 Start with the [public problem register](RESEARCH.md). The leading
 target is [R1](research/R1.md): a differentiable expression for one
@@ -26,12 +26,22 @@ split and first-exit estimate. The cost is polynomial in input length,
 precision and the **value** of the largest scaled state and mass.
 That last quantity stays bounded on each fixed complete escape.
 
-**Next step.** When a pair keeps orbiting, even a change of time and
-positive scalar rescaling cannot shorten the path of its unit direction.
-Can fast phase be evaluated separately at the endpoint while retaining
-a small coefficient certificate for the launch derivatives? Start with
-[R7's surviving-pair question](research/R7.md#the-open-extension-separating-a-fast-binary)
-and the [AA/AL comparison](PRIOR_WORK.md#tb-56--a-coefficient-formula-at-the-requested-date).
+**TB-56 · Surviving binary.** [R7 v2](research/R7.md#separating-a-fast-binary)
+uses a single coefficient solve over turn indices. The full regularized
+turn is `Id+O(1/n)` on a complex neighborhood. [§§1–9](paper/turn-index.pdf)
+give a compressed history and residual test, including launch jets and
+the R6 lift. [§§10–11](paper/turn-index.pdf) bound the endpoint gap
+loss even in the radial limit. Together the drafts give polynomial
+work in date length and precision for each fixed rational launch in
+the five expanding classes with ordinary future. [Lean](ThreeBody/TurnIndex.lean)
+checks six components; [comparison](PRIOR_WORK.md#tb-56--one-solve-over-the-turn-indices).
+
+**Next questions.** Bounded and oscillatory motion lack the small
+turn increment. Can one obtain the [R6](research/R6.md) prefix bits
+for a fixed rational launch despite repeated returns? Even given fast
+positions, [R8](research/R8.md) asks whether the explicit velocity
+output always fits a polynomial bit budget at rational dates.
+Keep fixed-date state cost separate from the size of launch derivatives.
 
 **TB-56 constructive result.** [R4](research/R4.md) now gives a
 [paper proof](paper/coefficient-blocks.pdf) of polynomial bit work in
@@ -52,8 +62,8 @@ launch, the sum is PSPACE-hard by reduction from Doron-Arad–Mossel.
 **Fixed-launch alternative.** [R6](research/R6.md) now needs only ten
 entries of one sum with leading precision multiplier `2/5` for fixed
 accuracy positions at integer dates. [§§7–10](paper/capped-date.pdf)
-remove the growth assumption and give all precisions for complete
-escape. Access in the four remaining classes is open.
+remove the growth assumption. [Turn index §7](paper/turn-index.pdf)
+extends arbitrary-precision access to the two surviving-binary classes.
 
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),

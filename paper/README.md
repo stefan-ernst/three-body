@@ -1,5 +1,19 @@
 # Research drafts
 
+## R6–R8 · A single coefficient solve for an escaping binary
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/08d0dd5a99253a99588660eea5aeed5dfd469a80/paper/turn-index.pdf) · [Typst source](turn-index.typ) · [Lean components](../ThreeBody/TurnIndex.lean)
+
+Sections 1–9 derive an all-index coefficient certificate for both kinds
+of escape with a surviving pair, including fixed-date launch derivatives
+and the normalized prefix query. Sections 10–11 give the separation
+bounds needed for velocities. Paper proof for review; the formal part
+checks the weighted error bounds, residual implication and algebra.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/turn-index.typ", output="paper/turn-index.pdf")'
+```
+
 ## R1–R2, R6–R7 · A three-body series for a specified date
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/2e08d2308abc954708f0c212d01b5e5573046d2a/paper/capped-date.pdf) · [Typst source](capped-date.typ) ·

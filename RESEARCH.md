@@ -14,8 +14,9 @@ and a cost bound. Its dependence on the motion is the outstanding issue.
 | [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
 | [R4](research/R4.md) | Can we sum a block of the nonlinear series without listing the prefix? | [Resolved on paper](paper/coefficient-blocks.pdf) for a supplied dyadic disk argument. Lean checks the Newton tail and affine coefficient law. |
 | [R5](research/R5.md) | Can we obtain signed prefix moments without visiting every scale? | [Paper reduction](paper/prefix-state.pdf): one unweighted sum suffices at deep levels. Even that query is PSPACE-hard for varying rational launches. |
-| [R6](research/R6.md) | For one fixed rational launch, can we compute ten entries of each sum? | [§§7–10](paper/capped-date.pdf) give all precisions for complete escape and a reduced precision target for the other four classes. |
-| [R7](research/R7.md) | Can a coefficient certificate at one date avoid paying for fast binary rotation? | [§§1–6](paper/capped-date.pdf) give a conditioned construction of the R1–R2 scalar jet on all ordinary arcs and a limit on scalar rescaling. |
+| [R6](research/R6.md) | For one fixed rational launch, can we compute ten entries of each sum? | All 26 to arbitrary precision for the five expanding classes on paper. Bounded and oscillatory motion remain open. |
+| [R7](research/R7.md) | Can a coefficient certificate at one date avoid paying for fast binary rotation? | [Conditioned general jet](paper/capped-date.pdf) and [escaping binary extension](paper/turn-index.pdf) on paper. The coefficients still encode a history. |
+| [R8](research/R8.md) | How many bits does the smallest separation at a rational date cost? | [§§10–11](paper/turn-index.pdf) give power bounds in escape. A superpolynomial bit cost on one ordinary future would obstruct explicit velocity output. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,
