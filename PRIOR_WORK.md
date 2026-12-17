@@ -53,6 +53,28 @@ exist beyond the requested date.
   experiment. The global strip and the condition bound are for proving
   termination, not premises given to the checker.
 
+**Result and comparison.** [R7, §§1–6](paper/capped-date.pdf) gives the
+conditioned construction on paper. It solves for coefficient cells
+without interior state probes, but still represents the arc. A derivative
+loses the last low coefficient: test the residual below `N−1`, not
+below `N`, and reject oversized cells before reuse. The first-exit
+test and clock identities are [checked in Lean](ThreeBody/CappedDate.lean).
+The bound charges the **value** of the largest scaled state and mass.
+It is polynomial in date length and precision for each fixed complete
+escape launch. As with the earlier polynomial-IVP baseline there is
+no bound in input length alone over varying launches.
+
+**Remaining obstruction.** The length of an edge's unit direction
+survives every positive rescaling. Compare the pin's
+`SpaceFlyoutCoulombSight.sight_deriv` (tangential projection for the
+outer direction), [AA6–8](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+and [AL2–3](foundation/three-body-lean/docs/drafts/intrinsic_length.md).
+AL already proposes a polynomial cost for escaping systems with a
+surviving binary via the outer size integral, for positions and extrema.
+Its use of multirevolution steps is consistent with the scalar-scaling
+obstruction. [R7](research/R7.md) isolates the additional demand for
+a coefficient certificate with a full local launch jet.
+
 ## TB-56 · Which bits of one fixed prefix carry motion?
 
 **R6 intake, 17 December 2026.** For one nonzero-spin launch with an
@@ -121,6 +143,17 @@ momentum shift using `SpaceData`, `SpaceRadii`, `SpaceClifford` and
 would remove the completely escaping classes from R6 at arbitrary
 precision. Count sequential log-time continuation as such: it would
 prove a bit bound, not a nonsequential formula for R2.
+
+**Result.** [§§7–10](paper/capped-date.pdf) establish this reduction
+for complete escape and derive the seven pole rates. The true envelope
+uses a virial integral, not minimum clearance. For the other four
+classes a bounded shortest edge forces at least quintic meter growth.
+Two observed roots and the two clock entries with leading precision
+multiplier `2/5` and a logarithmic guard suffice for fixed-accuracy
+positions. The contour displacement bound uses the actual field speed;
+the clock, lift and pole files in `foundation/` cover the parts listed
+in §10. The anonymous asymptotic constants are not advice to a decoder.
+Prefix access on these four classes remains open.
 
 ## TB-56 · What does an unweighted prefix encode?
 

@@ -4,7 +4,8 @@
 The most concrete new target here is **one Cartesian coordinate as a
 function of the launch**. The calculation in [R1](research/R1.md) gives
 an explicit way to recover all 18 coordinates from its derivatives at
-one point. We do not know how to obtain that function efficiently.
+one point. [R7](research/R7.md) gives a series for this function
+and a cost bound. Its dependence on the motion is the outstanding issue.
 
 | ID | Question for contributors | What we have |
 | --- | --- | --- |
@@ -13,7 +14,8 @@ one point. We do not know how to obtain that function efficiently.
 | [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
 | [R4](research/R4.md) | Can we sum a block of the nonlinear series without listing the prefix? | [Resolved on paper](paper/coefficient-blocks.pdf) for a supplied dyadic disk argument. Lean checks the Newton tail and affine coefficient law. |
 | [R5](research/R5.md) | Can we obtain signed prefix moments without visiting every scale? | [Paper reduction](paper/prefix-state.pdf): one unweighted sum suffices at deep levels. Even that query is PSPACE-hard for varying rational launches. |
-| [R6](research/R6.md) | For one fixed rational launch, can we compute one prescribed precision of each sum? | [§7](paper/prefix-state.pdf) shows why logarithmic precision suffices for fixed-accuracy positions at integer dates under spin and growth hypotheses. |
+| [R6](research/R6.md) | For one fixed rational launch, can we compute ten entries of each sum? | [§§7–10](paper/capped-date.pdf) give all precisions for complete escape and a reduced precision target for the other four classes. |
+| [R7](research/R7.md) | Can a coefficient certificate at one date avoid paying for fast binary rotation? | [§§1–6](paper/capped-date.pdf) give a conditioned construction of the R1–R2 scalar jet on all ordinary arcs and a limit on scalar rescaling. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,
