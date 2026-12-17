@@ -2156,3 +2156,74 @@ observed three-body speedup. The theorem neither produces the coding
 for a given rational launch nor proves that its motion has small
 variation. Orientation recovery and full-state prediction would also
 require more than this one rotation-invariant observable.
+
+## Uniform sampling obstruction (TB-43)
+
+Can one choose a step `h > 0` once and let each launch choose its own
+finite code for the segments `[nh,(n+1)h]`? **No**, if the code must
+meet TB-42's uniform locality premise to arbitrary accuracy. This already
+fails for two periodic ordinary orbits.
+
+### Exact launches and clocks
+
+In [EulerClock](foundation/EulerClock.lean), `G=1`, each mass is `4/5`,
+and the middle body is stationary at the origin. The outer bodies start
+at `±(r,0,0)` with velocities `±(0,2,0)` respectively. Opposite positions
+give an effective Kepler parameter `4/5 + (4/5)/4 = 1`. Using the pinned
+`Ellipse.binary` and `Foundation.solves_iff`, `Scale.solves` proves the
+three-body equations on all real dates. For `1 ≤ K` and `K² ≤ 2`,
+`Scale.launch` gives `r = 2/(4+K²)`. The endpoint radius stays in `[r,2]`;
+every velocity component has absolute value at most 4.
+
+| `K` | `r` | eccentricity `e` | period `P` | tested discrepancy `δ` |
+|---|---|---|---|---|
+| `1` | `2/5` | `3/5` | `2π` | `1/2` |
+| `√2` | `1/3` | `1/3` | `2π/(2√2)` | `1/8` |
+
+At physical time `t` the radius is `(1−e cos E)/K²`, where
+`E−e sin E = K³t`. During the middle half of the period `cos E ≤ 0`,
+so the change from launch is at least `e/K²`. `Scale.criterion` holds
+for every `0 ≤ δ < e/K²`, not just the two thresholds shown.
+
+### What a finite state can remember
+
+Let `c(n)` take finitely many values and require that appending the
+same binary digit to equal states preserves equality. The readout sees
+`c(n)` and fractional phase `u`, not `n` or the absolute date.
+`Rule.Fixed.binaryStates` and `windowGap` in
+[ReturnWindow](ThreeBody/ReturnWindow.lean) apply the shared
+[ReturnGap](ThreeBody/ReturnGap.lean) argument to all TB-42 windows.
+For each orbit and positive real `h`:
+
+* If `h/P` is irrational, **every** such state map has equal states at
+  two indices where the distances at the same rational `u ∈ [0,1]`
+  differ by more than `δ`. Even an arbitrary real-valued readout must
+  err by more than `δ/2` somewhere (`Gap.noReadout`). In particular
+  every positive rational mesh fails for the first launch.
+* If `h/P = m/q` in lowest terms, `n mod q` suffices: the full segment
+  repeats after `q` steps. `residue` proves equality at all real phases.
+  One period per step needs just one state. The two periods have
+  irrational ratio, so no common positive real step works for both.
+
+**Proof mechanism.** Choose equal states at distinct indices. Appending
+all suffixes of a given length produces two blocks with identical states
+at corresponding offsets. Start with blocks longer than a period. Their
+relative phase in cycles is irrational. Subtract the nearest integer,
+then double until the absolute remainder first reaches `1/4`; it is
+at most `1/2` at that point. One block contains a periapsis while the
+other is in its middle half-cycle at the same offset. Continuity gives
+a rational offset still witnessing the strict gap. No orbit fitting,
+distribution hypothesis on digits of π or simulated returns enter.
+
+**Costs and limits.** The witness indices are unbounded. This does not
+exclude codes built for a finite horizon, variable return times or
+methods carrying a continuous phase. A `q`-state table can be exponential
+in the bit length of `q`. For this family the exact launch determines
+`K² = 2/r−4`, hence the period; no future measurements are needed.
+The positive case proves agreement, not rounded evaluation. A practical
+period clock must charge the precision of `P`, phase reduction and
+inversion of Kepler time. TB-42 permits rational approximations of
+**true** periods with error shrinking with the horizon; treating a
+rounded period as the exact mesh forever is a different hypothesis.
+Neither a bounded nonperiodic launch nor general fixed-launch hardness
+follows from these controls.

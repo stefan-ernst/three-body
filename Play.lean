@@ -36,6 +36,11 @@ open ReturnClock
 #print axioms Code.Tracks.locate
 #print axioms Code.Tracks.distance
 #print axioms Rule.Fixed.decode
+#print axioms phaseGap
+#print axioms phaseGap_iff
+#print axioms residue
+#print axioms Gap.noReadout
+#print axioms Rule.Fixed.windowGap
 #print axioms Rule.Fixed.tracks
 #print axioms Rule.size
 #print axioms Rule.Fixed.forecast

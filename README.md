@@ -72,6 +72,15 @@ with `2^100` segments. We have not identified a nonperiodic rational
 Newtonian launch with the required coding and error bounds. See
 [what the reduction costs and assumes](COST.md#compressed-return-clock-tb-42).
 
+**The choice of clock matters.** [Two exact rational launches](foundation/EulerClock.lean)
+show why. The masses and velocities agree, but changing the initial
+endpoint radius from `2/5` to `1/3` changes the period from `2π` to
+`2π/(2√2)`. Sampling each orbit once per period gives perfect repetition.
+For **any** common positive time step, at least one orbit defeats every
+finite binary code of this kind, even with arbitrarily large fixed
+windows. This is a [limit on uniform sampling](COST.md#uniform-sampling-obstruction-tb-43),
+not a lower bound on prediction with an explicit orbital phase.
+
 ## How many terms for a spatial launch?
 
 Let `P` and `V` be the nine initial position and velocity coordinates.
@@ -623,8 +632,9 @@ with distinct bodies. The local weights are `G` times the upstream masses.
 Both libraries define modules named `ThreeBody`, `ThreeBody.Clock` and
 `ThreeBody.Equilateral`. In `foundation/`, `ThreeBody.*` refers to upstream;
 `LocalNewton.lean` links to our actual `ThreeBody.lean` under a different module
-name. This workspace shares the root Mathlib cache. The default check builds
-the bridge and the signed whole-arc checker below. For additional checks,
+name. `ReturnGap.lean` likewise links to the shared phase argument.
+This workspace shares the root Mathlib cache. The default check builds
+the bridge, Euler clock and signed whole-arc checker below. For additional checks,
 build the specific module there (for example `lake build ThreeBody.SpatialSideInputs`)
 and import it alongside `Bridge`. Collision continuation and bounds on series
 evaluation require their own hypotheses.

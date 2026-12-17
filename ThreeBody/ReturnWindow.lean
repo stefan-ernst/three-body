@@ -1,6 +1,7 @@
 module
 
 public import ThreeBody.ReturnClock
+public import ThreeBody.ReturnGap
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -137,6 +138,22 @@ theorem decode (k i : ℕ) :
   have ht : (t.val:ℤ) < 2*2^k+1 := by exact_mod_cast t.isLt
   split_ifs <;> rw [h.block k _ _ (by omega) (by omega)] <;>
     congr 1 <;> linarith only [hd]
+
+theorem binaryStates (k : ℕ) : BinaryStates (state k s ∘ Nat.cast) := by
+  intro i j e b hb
+  simp only [Function.comp_apply,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at e ⊢
+  rw [h.transition k _ b (by omega) (by omega),h.transition k _ b (by omega) (by omega),e]
+
+/-- A phase gap defeats every fixed window, even if the rule and its
+alphabet are allowed to change with the requested precision. -/
+theorem windowGap {f : ℝ → ℝ} {step δ : ℝ} (gap : Gap f step δ) (k : ℕ) :
+    ∃ i j : ℕ, around k s i = around k s j ∧ ∃ u ∈ Set.Icc (0:ℚ) 1,
+      δ < |f (((i:ℝ)+u)*step) - f (((j:ℝ)+u)*step)| := by
+  obtain ⟨i,j,e,hu⟩ := gap _ _ (h.binaryStates k)
+  refine ⟨i,j,?_,hu⟩
+  rw [← h.decode,← h.decode]
+  simp only [Function.comp_apply] at e
+  simp only [labels,e]
 
 theorem tracks (k : ℕ) (duration : Window a k → ℚ) (hp : ∀ u, 0 < duration u)
     {τ : ℕ → ℝ} {ε : ℝ} (hz : τ 0 = 0) (hm : StrictMono τ)

@@ -1616,6 +1616,71 @@ obstruction to obtaining the coding **from the launch**, before any
 performance engineering. Do not infer the infinite word by fitting
 an observed finite prefix.
 
+## TB-43 · Can a rational launch supply the code?
+
+**Before implementation, 17 December 2026.** Rechecked GitHub first:
+`flyryan/three-body-lean` main `421224c2`, branches, issues including
+PRs, visible forks and the pinned AW/AZ drafts above. Searched syzygies,
+Sitnikov, automatic sequences, irrational phases and Lean Kepler orbits.
+[Moth-I^13](https://github.com/Rexyysilent/three-body-moth13-cap) certifies
+a periodic shooting box; [three-body-waist](https://github.com/Ratatosk32/three-body-waist)
+uses inverse-square **potential**; [Beasley's Lean project](https://github.com/dicipler-pixel/three-body-lean)
+studies shape geometry. None of these checks identifies a nonperiodic
+rational launch with AW's symbolic itinerary. AW starts with the word.
+
+* [Moeckel, Prop. 7.13](https://www-users.cse.umn.edu/~rmoeckel/notes/Math8520Notes.Latest.pdf)
+  reduces planar homographic motion to Kepler motion of a central
+  configuration. Compare [LeanPool](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/PoincareThreeBody/RotatingEllipse.lean)
+  on rotating coordinates and [Physlib](https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/KeplerClock.lean)
+  on inverse Kepler time. Reuse the pin's `SpatialKeplerInverse`,
+  `SpatialKeplerOrbit` and `SpatialKeplerLaw`: `Ellipse.binary` gives
+  global relative dynamics and period, not the three positive masses,
+  rational initial state or a rounded time inversion algorithm.
+* [Eisner–Konieczny, Cor. 5.2](https://arxiv.org/pdf/1710.08643)
+  proves zero limiting correlation of automatic sequences with irrational
+  polynomial phases. In particular an irrational rotation cannot be
+  tracked to arbitrary uniform accuracy by automatic outputs: a nonzero
+  Fourier mode of a continuous nonconstant signal would survive.
+  This is an established obstruction; it is not a lower bound for
+  algorithms retaining a real phase or for variable return times.
+
+**Decision.** Formalize a quantitative, elementary version for TB-42.
+Build the symmetric Euler ellipse from rational data. On a fixed
+positive rational time step, identical binary states force identical
+descendants while doubling expands a nonzero phase mismatch. Seek a
+distance gap independent of window size and alphabet, and compare the
+same launch on its exact period clock. This tests one candidate clock;
+it cannot establish priority or rule out nonperiodic coded orbits.
+
+**Converse check.** [Rule30PrizeKit, Automatic.lean](https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/equivalents/Rule30Equivalents/Automatic.lean)
+already proves eventual periodicity implies automaticity. Mathlib
+`Function.Periodic.int_mul` supplies integer multiples of a period.
+Use the denominator of the exact step/period ratio as the modulus
+when rational. Count those states; this is an existence criterion,
+not a procedure for deciding irrationality of an input real.
+
+**Two-launch test.** Rechecked the same sources and searched GitHub
+Lean and the pin for incommensurate Kepler periods. At fixed gravity
+parameter 1 the pin gives frequency `K³`. Keep the three masses and
+all velocities fixed; vary only the initial radius to give `K=1`
+and `K=√2`. This lets us test a universal real grid without assuming
+nonperiodicity of either continuous orbit.
+
+**Result.** [EulerClock.noCommon](foundation/EulerClock.lean) rules out a
+single positive real mesh for the uniform finite-state locality premise,
+even for two rational Euler launches with separately chosen codes.
+`Scale.criterion` characterizes the obstruction for each orbit. This
+agrees with irrational-phase cancellation above; the Lean argument uses
+dyadic expansion and produces a discrepancy at equal rational phases
+without appealing to asymptotic correlation. Classical Kepler motion
+is the control, not a new solution family. Exact period sampling works
+on each orbit; the obstruction concerns the clock, not prediction per se.
+See [cost and quantifiers](COST.md#uniform-sampling-obstruction-tb-43).
+We still lack a bounded nonperiodic rational example. Next test whether
+the launch determines a continuous phase or return section with effective
+error bounds. A fitted frequency or a torus supplied independently of
+the launch is insufficient.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

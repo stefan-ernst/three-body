@@ -1,5 +1,6 @@
 import Bridge
 import WholeArc
+import EulerClock
 
 open ThreeBody ThreeBody.Foundation
 
@@ -30,3 +31,24 @@ open ThreeBody.Foundation.WholeArc
 #print axioms clearance_ceiling
 #print axioms Trial.diameter
 #print axioms sound
+
+section
+open EulerClock ReturnClock
+#print axioms Scale.solves
+#print axioms Scale.launch
+#print axioms Scale.bounds
+#print axioms Scale.speed
+#print axioms Scale.aligned
+#print axioms Scale.criterion
+#print axioms radii
+#print axioms rationalGap
+#print axioms noCommon
+
+-- Even an exact real-valued readout fails on a unit mesh.
+example {α : Type} [Finite α] {c : ℕ → α} (hc : BinaryStates c)
+    (read : α → ℚ → ℝ) :
+    ∃ n : ℕ, ∃ u ∈ Set.Icc (0:ℚ) 1,
+      1/4 < |read (c n) u - first.radius (n+u)| := by
+  simpa only [Rat.cast_one,mul_one,show (1:ℝ)/2/2 = 1/4 by norm_num]
+    using (rationalGap 1 one_pos).noReadout hc read
+end
