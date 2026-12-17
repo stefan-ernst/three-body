@@ -18,7 +18,8 @@ def short (t : ℝ) := ‖(gaps (X t)).1‖
 def long (t : ℝ) := ‖(gaps (X t)).2.1‖
 def ratio (t : ℝ) := long t / short t
 
-theorem unequal {t : ℝ} (ht : 0 ≤ t) : short t < 1 ∧ 1 < long t := by
+theorem margin {t : ℝ} (ht : 0 ≤ t) :
+    short t < 1-amp t/2 ∧ 1+amp t/2 < long t := by
   have ha := amp_pos t
   have hu := amp_le ht
   have left : (gaps (trial t)).1 = e t - (21:ℝ) • q t := by
@@ -41,6 +42,9 @@ theorem unequal {t : ℝ} (ht : 0 ≤ t) : short t < 1 ∧ 1 < long t := by
   have y := (abs_norm_sub_norm_le (gaps (X t)).2.1 (gaps (trial t)).2.1).trans b
   unfold short long
   constructor <;> linarith [(abs_le.mp x).2,(abs_le.mp y).1,small_error ht]
+
+theorem unequal {t : ℝ} (ht : 0 ≤ t) : short t < 1 ∧ 1 < long t := by
+  constructor <;> linarith [(margin ht).1,(margin ht).2,amp_pos t]
 
 theorem above {t : ℝ} (ht : 0 ≤ t) : 1 < ratio t := by
   have p : 19/20 ≤ short t := (clearance root ht).1

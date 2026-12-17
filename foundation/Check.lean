@@ -3,6 +3,7 @@ import WholeArc
 import EulerClock
 import EulerShape
 import EulerBack
+import EulerPrecision
 
 open ThreeBody ThreeBody.Foundation
 
@@ -105,4 +106,21 @@ example (P : ℝ) (h : 0 < P) :
     ∃ t ≥ (2:ℝ)^100, ratio (t+P) ≠ ratio t := by
   by_contra! repeats
   exact nonperiodic (by positivity) h repeats
+end
+
+section
+open EulerTail.Precision
+#print axioms reference
+#print axioms circular_ok
+#print axioms EulerTail.Precision.constant
+#print axioms reverse_ok
+#print axioms common
+#print axioms separated
+#print axioms required
+
+-- Identical rational answers to all queries up to this cap cannot suffice.
+example (a : ℝ) : ¬ Sound (2^100) (Set.Iic (3*2^100)) a := by
+  intro h
+  obtain ⟨_,hk,lt⟩ := required h
+  exact (not_lt_of_ge hk) lt
 end

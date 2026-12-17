@@ -25,4 +25,4 @@ roots = ["ReturnGap", "EulerClock"]
 
 [[lean_lib]]
 name = "EulerTail"
-roots = ["FutureIntegral", "EulerMode", "EulerTail", "EulerShape", "EulerBack"]
+roots = ["FutureIntegral", "EulerMode", "EulerTail", "EulerShape", "EulerBack", "EulerPrecision"]

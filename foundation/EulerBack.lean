@@ -220,11 +220,7 @@ theorem mesh (p D : ℕ) : Mesh p D (count p D) (stride p D) := by
   have pos : (0:ℝ) < density p D := by unfold density; positivity
   refine ⟨inv_pos.mpr pos,?_,?_⟩
   · rw [count,Nat.cast_mul,stride,mul_assoc,mul_inv_cancel₀ pos.ne',mul_one]
-  · have e : exp 1 ≤ 4 := by
-      have a := exp_bound_div_one_sub_of_interval (x:=1/2) (by norm_num) (by norm_num)
-      rw [show (1:ℝ) = 1/2+1/2 by norm_num,exp_add]
-      nlinarith [exp_pos (1/2)]
-    have b := pow_le_pow_left₀ (exp_pos 1).le e (p+5*D)
+  · have b := pow_le_pow_left₀ (exp_pos 1).le exp_unit (p+5*D)
     rw [← exp_nat_mul,mul_one,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at b
     rw [stride,density,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,Nat.cast_ofNat,
       show -(p:ℝ)-5*D = -(p+5*(D:ℝ)) by ring,exp_neg,div_eq_mul_inv,← mul_inv_rev]

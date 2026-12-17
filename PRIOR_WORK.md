@@ -1891,6 +1891,42 @@ the required distant section. Our result for one incoming branch with
 different masses answers neither their escape question nor rational
 membership. The searches establish overlap, not exclusivity.
 
+## TB-48 · What is unavoidably expensive?
+
+**Before implementation, 17 December 2026.** Rechecked GitHub searches
+for three-body oracle precision and PSPACE, including flyryan `421224c29`
+and the senamakel overlap above. The pinned [AA final section](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+already proposes the indistinguishable-input proof using the real
+unstable Euler mode; [AF](foundation/three-body-lean/docs/drafts/linear_precision.md)
+also considers another clock. [Kawamura–Cook](https://arxiv.org/pdf/1305.0453)
+distinguish names, queries and machine cost. [Sunaemon's Lean development](https://github.com/sunaemon/math/blob/main/polish-space/lean/PolishSpaceBook/ComputablePolishSpacesTTE.lean)
+addresses represented spaces and oracle programs. Our target is the
+information content of a transcript, independent of a machine implementation.
+[Doron-Arad–Mossel p. 7](https://arxiv.org/pdf/2612.22767v1) explicitly
+separate their varying rational launches from fixed input with varying
+time. PSPACE-hardness would exclude a uniform polynomial-time solver
+under `P ≠ PSPACE`, not establish mandatory high cost on every instance.
+
+**Decision.** Specialize AA using TB-45. Reverse at the next whole turn
+at or after integer `n`, so the reference launch is fixed and rational
+while the remaining phase lies in `[0,2π)`. Bound the gap difference
+uniformly there. Test whether every sound transcript along the exact
+reference answers needs a query beyond `3n` bits. An exact rational
+input string, a promise identifying the launch, and a real approximation
+oracle have different semantics. Only the last admits this argument.
+
+**Result and recheck.** [Precision.required](foundation/EulerPrecision.lean)
+proves the transcript bound for fixed masses and integer physical times
+at absolute output error `2^−88`. The [cost interpretation](COST.md#an-unavoidable-precision-cost-tb-48)
+requires charging for precision. This verifies a concrete instance of
+AA's argument, not a priority claim or a formalization of the whole
+draft. The whole-turn choice holds the rational reference fixed without
+rotating the nonlinear solution. Unlike TB-44's compact decoder bound,
+this applies to any sound answer from the specified information.
+Unlike Doron-Arad–Mossel, it permits real alternative inputs and denies
+the algorithm the exact launch string. Exact fixed-launch bit complexity
+does not follow from either argument.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

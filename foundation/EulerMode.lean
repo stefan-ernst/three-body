@@ -23,6 +23,11 @@ def c := 2*L/(L^2+5)
 def amp (t : ℝ) := exp (-L*t)/1000000
 def R : ℝ := 1/10000000
 
+theorem exp_unit : exp 1 ≤ 4 := by
+  have h := exp_bound_div_one_sub_of_interval (x:=1/2) (by norm_num) (by norm_num)
+  rw [show (1:ℝ) = 1/2+1/2 by norm_num,exp_add]
+  nlinarith [exp_pos (1/2)]
+
 theorem limits : 3 < L ∧ L < 4 := by
   have h : 7 < √(69:ℝ) := (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
   have u : √(69:ℝ) < 14 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)

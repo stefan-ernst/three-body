@@ -121,6 +121,22 @@ improper integrals, but [the step count](COST.md#finite-backward-recovery-tb-46)
 is exponential in precision. At `t=0`, the sufficient count for
 64 bits is about `10^239`. A practical high-order method remains open.
 
+## Does every predictor have to pay a high cost?
+
+**How the launch is given matters.** For a particular rational circular
+launch, the distance between bodies 0 and 1 is exactly 1 forever. Now
+suppose the only launch information is measurements: a request for
+`k` places gives each vector within `2^−k`. The very same answers as
+for that circle are consistent through `3n` places with a second
+launch whose distance at integer time `n` differs by more than `2·2^−88`.
+Both motions stay bounded and clear of collisions through that date.
+
+[Lean proves](foundation/EulerPrecision.lean) that any method guaranteeing
+absolute error `2^−88` from these answers must ask for more than `3n`
+places. This is [a lower bound on input precision](COST.md#an-unavoidable-precision-cost-tb-48)
+even with unlimited arithmetic. It does not force a given number of
+integration steps or apply to a launch supplied as exact fractions.
+
 ## How many terms for a spatial launch?
 
 Let `P` and `V` be the nine initial position and velocity coordinates.

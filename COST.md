@@ -2492,3 +2492,49 @@ bound for this choice of mesh, not a lower bound on prediction.
 and zero-step `t=2^100,p=256` cases symbolically. The count rules out
 this mesh for practical launch recovery. A high-order expansion in the
 decaying amplitude is the next candidate.
+
+## An unavoidable precision cost (TB-48)
+
+**Input model.** Fix the exact masses `(20,2,20)/7` and an integer
+date `n ≥ 0`. The initial position and velocity vectors are supplied
+only through an approximation oracle. A query `k` returns an estimate
+of each vector with Euclidean error at most `2^−k`. Any answer meeting
+that tolerance is legal; no exact equality flag or correctly rounded
+digit convention is assumed. The promise is an ordinary solution on
+`[0,n]`, individual position and velocity norms at most 2, and pair
+distances at least `19/20`. The output is just the 01 distance at `n`.
+
+**Two indistinguishable inputs.** For the whole transcript, return
+positions `(−A,0,A)` and velocities `(B,0,−B)` with `A=(1,0,0)` and
+`B=(0,1,0)`. These integer answers are exact on a clockwise Euler
+circle; `Precision.constant` proves the requested distance is 1.
+Let `u=2π⌈n/(2π)⌉`. For the second input use the solution
+`x(t)=X(u−t), v(t)=−V(u−t)` from TB-45. This input depends on `n`.
+Time reversal preserves the equations and `0 ≤ u−n < 2π`. At `u`
+the reference axes align exactly. Since `λ>3`, both initial errors
+are bounded by `201·10^−6 exp(−λu) ≤ 2^(−3n)`. Thus the integer
+answers remain legal for the second input at every `k ≤ 3n`.
+
+The output on the second input is the short edge at `s=u−n`.
+`EulerTail.margin` puts it below `1−10^−6 exp(−λs)/2`. Since
+`s<8`, `λ<4` and `exp(1)≤4`, the discrepancy exceeds `2·2^−88`.
+The same answer cannot have absolute error at most `2^−88` for both.
+
+**Quantifiers.** [Precision.required](foundation/EulerPrecision.lean)
+formalizes the stopping condition: for any set of requested precisions
+and any proposed answer correct for every promised launch consistent
+with those integer replies, the set contains a `k>3n`. This covers
+adaptive deterministic queries because identical replies cause the
+same next query and stopping decision. A finite prefix of legal replies
+can be extended by finer approximations for either input. The Lean
+statement concerns compatible inputs, not an implementation of an
+oracle machine.
+
+If requesting `k` places costs at least `k` bit operations (for example
+unary precision requests), the cost on this transcript is `Ω(n)`,
+exponential in the binary length of `n`. This does **not** require
+`Ω(n)` separate calls, operations on the dynamics, or stored states.
+It gives no such lower bound with unit-cost arbitrary precision, an
+exact rational encoding, or a promise of the circular solution.
+The second input is real, not proved rational or bounded beyond `n`.
+This is independent of the large sufficient mesh count in TB-46.
