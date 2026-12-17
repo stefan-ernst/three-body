@@ -58,9 +58,7 @@ func (r row) emit(out io.Writer) {
 	fmt.Fprintln(out)
 }
 
-// B=40+5*tick, C=5*span. Integrate
-// (B+Cz)Y'=span*(V-5Y), (B+Cz)^2 V'=40*span*F(Y).
-func localStep(a *launch, y, v grid, Q, B, span *big.Int, degree int, out io.Writer) error {
+func localPairs(degree int) []localPair {
 	pairs := []localPair{{i: 0, j: 1}, {i: 0, j: 2}, {i: 1, j: 2}}
 	for l := range pairs {
 		p := &pairs[l]
@@ -69,6 +67,31 @@ func localStep(a *launch, y, v grid, Q, B, span *big.Int, degree int, out io.Wri
 		}
 		p.s, p.w = make(row, degree), make(row, degree)
 	}
+	return pairs
+}
+
+// n-th coefficient, scaled by Q² times the common mass denominator.
+func localForce(a *launch, y grid, pairs []localPair, Q *big.Int, n int) ([3][3]big.Int, error) {
+	var f [3][3]big.Int
+	var tmp big.Int
+	for l := range pairs {
+		p := &pairs[l]
+		if err := p.update(y, n, Q); err != nil {
+			return f, err
+		}
+		for k := range p.e {
+			r := convolution(p.e[k], p.w, n)
+			f[p.i][k].Add(&f[p.i][k], tmp.Mul(r, &a.m[p.j]))
+			f[p.j][k].Sub(&f[p.j][k], tmp.Mul(r, &a.m[p.i]))
+		}
+	}
+	return f, nil
+}
+
+// B=40+5*tick, C=5*span. Integrate
+// (B+Cz)Y'=span*(V-5Y), (B+Cz)^2 V'=40*span*F(Y).
+func localStep(a *launch, y, v grid, Q, B, span *big.Int, degree int, out io.Writer) error {
+	pairs := localPairs(degree)
 	C := new(big.Int).Mul(big.NewInt(5), span)
 	bb := new(big.Int).Mul(B, B)
 	bc := new(big.Int).Lsh(new(big.Int).Mul(B, C), 1)
@@ -76,19 +99,11 @@ func localStep(a *launch, y, v grid, Q, B, span *big.Int, degree int, out io.Wri
 	den := new(big.Int).Mul(Q, &a.den)
 	num := new(big.Int).Mul(span, big.NewInt(40))
 	for n := 0; n < degree; n++ {
-		var f [3][3]big.Int
-		var tmp big.Int
-		for l := range pairs {
-			p := &pairs[l]
-			if err := p.update(y, n, Q); err != nil {
-				return err
-			}
-			for k := range p.e {
-				r := convolution(p.e[k], p.w, n)
-				f[p.i][k].Add(&f[p.i][k], tmp.Mul(r, &a.m[p.j]))
-				f[p.j][k].Sub(&f[p.j][k], tmp.Mul(r, &a.m[p.i]))
-			}
+		f, err := localForce(a, y, pairs, Q, n)
+		if err != nil {
+			return err
 		}
+		var tmp big.Int
 		h := big.NewInt(int64(n + 1))
 		dy := new(big.Int).Mul(h, B)
 		dv := new(big.Int).Mul(h, bb)

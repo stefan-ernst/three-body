@@ -1439,6 +1439,100 @@ certify a stored inverse model. [ReadingTransfer.certificate](https://github.com
 still needs derivative enclosures for the physical encounter map.
 Our state error bounds alone do not supply them.
 
+## TB-39 · One residual certificate for a signed interval
+
+**Before implementation, 17 December 2026.** Rechecked upstream main
+`421224c2` and the primary sources in TB-41. The basic panel and quartic
+tests constrain the scaled response even at arbitrarily small defect.
+The [Escape paper](https://github.com/flyryan/three-body-lean/blob/421224c29672263f69e7c91c346b84d564590b78/papers/reading/Escape.pdf)
+uses local comparisons and passes a box between intervals. GitHub
+searches for validated Chebyshev residuals and Lean acceleration barriers
+also led us back to [OrbitAR7](https://github.com/OrbitAR7/PicardChebyshevNRHO.jl/blob/HEAD/src/mcpi.jl)
+(segmented propagation of the restricted problem), and
+[Woollands](https://github.com/woollands/picard-chebyshev-low-thrust)
+targets low-thrust transfers. [Lessard–Reinhardt, §1.1 and Theorem 2.3](https://doi.org/10.1137/13090883X)
+validate finite approximations by a contraction and tail bounds in
+coefficient space. Mathlib `Analysis/ODE/Gronwall` already gives
+exponential stability of approximate solutions, subject to field
+control. No novelty claim for residual validation or comparison.
+
+**Decision.** Use the pinned `Newton` integer residual, force response,
+and filled maximal flight directly in `foundation/`. For physical time
+`hu`, `0 ≤ u ≤ 1`, try `B = δ(1+u)^(n+2)`. With scaled force sensitivity
+`C`, scaled defect at most `δ`, require `(n+2)(n+1) ≥ 4(C+1)` so
+`B″ ≥ δ + C B`. This trades the fixed limit on `C` for exponential
+amplification in `n`, with rational tests. Check launch error, clearance
+and both state widths using a single polynomial. First try ordinary
+Taylor coefficients from launch via the inverse-cube derivative identity
+already used for TB-29, with a bounded rotating example. A successful
+check must not depend on convergence of the producer. Launch Taylor
+series need not reach the requested time; completeness and practical
+cost on general arcs require separate evidence.
+
+**Matched baseline.** Use the pinned [Newton.walk and walk_ok](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonChain.lean#L27-L75)
+for the rotating case. This reinitializes from `Panel.after`, checking
+the start errors and full interval at each step. Use a common signed
+step, with doubled outgoing position radius and scaled velocity radius
+15/32 of that radius. At step 1/8 and gap 7/8 the basic panel has
+`h²K ≈ 0.224 < 15/64`, leaving room for a small nonzero residual.
+Charge generation, full certificates, checking and all 18 outputs.
+
+**After the first checks.** Both methods accepted the rotating example.
+The single polynomial also worked backwards on TB-16 at `−1/64`, but
+failed at `+1`. Rechecked `SpaceNewtonPath.low_ok`, `SpaceNewtonPairs.clearance`
+and the [Cartesian step notes](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/cartesian_steps.md).
+The lower test subtracts the absolute coefficient tail from the
+constant term of a squared edge. Thus a passing trial cannot even
+double that squared edge, regardless of the order or arithmetic.
+Prove this limitation and transfer it to actual distances before
+changing the verifier. Local steps restart the test at each new center.
+
+**Before the second method.** `clearance_ceiling` and `Trial.diameter`
+now prove the obstruction. GitHub searches for Picard/Chebyshev code
+and radii-polynomial IVPs turned up an especially close formal precedent:
+[Gameiro's Ch. 14](https://github.com/marciogameiro/Leanearized_ODE_Book/blob/1e5adad3e5467e0c04c525c9c0044f7965650d86/lean/LeanearizedODEs/Ch14.lean)
+already checks Chebyshev IVP certificates in Lean, including a Lorenz
+endpoint. Its polynomial-field checker takes a finite approximate
+inverse and checks radii bounds. [Van den Berg–Sheombarsing](https://doi.org/10.3934/jcd.2021015)
+validate coupled Chebyshev series on subdomains with a Newton-like
+operator; Tables 5–6 compare validated integrators on Lorenz IVPs.
+[OrbitAR7's Picard iteration](https://github.com/OrbitAR7/PicardChebyshevNRHO.jl/blob/main/src/picard.jl)
+applies a Lobatto integration matrix to the first-order field and
+transfers states between segments. Woollands' [C++ driver](https://github.com/woollands/picard-chebyshev-low-thrust/blob/HEAD/c/src/main_simulation.cpp)
+actually uses Boost Bulirsch–Stoer. None of these inspected examples
+establishes the signed full-state result here. This is a comparison of
+implementations, not evidence of exclusive priority.
+
+**Proposed, then deferred.** Use Lobatto interpolation as an untrusted producer: iterate on the
+whole interval, integrating acceleration twice from launch. Check exact
+affine restrictions of a single rational polynomial and its **global**
+second derivative independently on a uniform cover. This preserves one
+comparison and one endpoint evaluation. The costs include all sweeps,
+basis conversion, coefficient growth and all cells; numerical convergence
+of collocation alone would not imply acceptance.
+
+**Decision gate.** Before implementing that change, test whether
+subdivision could remove the amplification cost at all. As in TB-41,
+inspect the comparison inequalities themselves. `Tight.Separated.transfer`
+at launch bounds all three floors by actual launch distances. Thus even
+perfect clearance checks leave a lower bound on comparison order in
+terms of launch data alone. Check the corresponding constraint on the
+allowed defect, separately from any lower bound on computation.
+
+**Result: pause this route.** `Tube.budget` proves the order and
+defect constraints at the level of arbitrary twice-differentiable
+trials. With `K₀` the upstream response evaluated on the actual launch
+distances, `(n+2)(n+1) ≥ 4(1+h²K₀)` and `δ ≤ 2^−(p+n+3)`.
+Hence a fixed launch with positive masses costs at least linearly
+many extra bits in the **defect tolerance** as `|h|` grows, even if
+the motion is periodic. This is a limitation of this envelope, not
+a conditioning theorem or a time bound for all solvers. An independent
+cover could fix the diameter test but would retain this cost. The
+[bounded benchmark](COST.md#single-arc-full-state-check-tb-39) shows
+usefulness for a particular query, not a general stopping rule.
+Retain TB-38 as the general ordinary-domain result; defer further
+producer tuning pending a different long-time error argument.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

@@ -609,10 +609,28 @@ Both libraries define modules named `ThreeBody`, `ThreeBody.Clock` and
 `ThreeBody.Equilateral`. In `foundation/`, `ThreeBody.*` refers to upstream;
 `LocalNewton.lean` links to our actual `ThreeBody.lean` under a different module
 name. This workspace shares the root Mathlib cache. The default check builds
-only the upstream dependencies used by the bridge. For additional checks,
+the bridge and the signed whole-arc checker below. For additional checks,
 build the specific module there (for example `lake build ThreeBody.SpatialSideInputs`)
 and import it alongside `Bridge`. Collision continuation and bounds on series
 evaluation require their own hypotheses.
+
+### Full-state polynomial certificates
+
+[`WholeArc.sound`](foundation/WholeArc.lean) turns an accepted rational
+certificate into an ordinary solution from launch to the signed horizon
+and enclosures of all 18 final coordinates. Try this from the repository root
+after the foundation build:
+
+```sh
+go run ./cmd/powercert -spatial cmd/powercert/testdata/rotating.txt \
+  -arc 8 -accuracy 64 -degree 84 -work 200 > /tmp/rotation.arc
+cd foundation
+lake env lean --run CheckArc.lean ../cmd/powercert/testdata/rotating.txt 8 64 /tmp/rotation.arc
+```
+
+Each output row gives a common radius followed by nine rational centers
+in body order. Rejection is inconclusive. The [benchmark and limitations](COST.md#single-arc-full-state-check-tb-39)
+explain why this faster special-case check cannot replace the general construction.
 
 ## Can a finite linear system predict positions?
 

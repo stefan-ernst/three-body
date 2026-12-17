@@ -1,5 +1,5 @@
-// Command powercert proposes rounded power-log curves. Only the independent
-// integer tests in checkPower or checkSpatial certify a distance.
+// Command powercert proposes rounded curves. Independent Lean checks
+// certify the requested distance or state.
 package main
 
 import (
@@ -256,7 +256,9 @@ func main() {
 	time := flag.String("time", "", "optional natural time for unverified estimates on stderr")
 	spatial := flag.String("spatial", "", "rational spatial launch file (deform only)")
 	chain := flag.String("chain", "", "propose sequential Taylor steps through natural T for -spatial")
-	accuracy := flag.Int("accuracy", 96, "spatial residual target in bits")
+	arc := flag.String("arc", "", "one physical-time polynomial through signed rational T for -spatial")
+	steps := flag.Int("steps", 0, "sequential Newton.walk comparison for -arc (0 = direct)")
+	accuracy := flag.Int("accuracy", 96, "spatial residual target, or full state width for -arc, in bits")
 	flag.Parse()
 	if *spatial != "" {
 		set := map[string]bool{}
@@ -265,11 +267,24 @@ func main() {
 			*degree = 12
 			if *chain != "" {
 				*degree = (*accuracy + 18) / 3
+			} else if *arc != "" {
+				*degree = 96
 			}
 		}
 		if !set["work"] {
 			*work = 144
+			if *arc != "" {
+				*work = 320
+			}
 		}
+	}
+	if *steps < 0 || *steps > 4096 || (*steps != 0 && *arc == "") {
+		fmt.Fprintln(os.Stderr, "-steps requires -arc and a count in 0..4096")
+		os.Exit(2)
+	}
+	if *arc != "" && (*spatial == "" || *time != "" || *chain != "") {
+		fmt.Fprintln(os.Stderr, "-arc requires -spatial and excludes -time and -chain")
+		os.Exit(2)
 	}
 	if *chain != "" && (*spatial == "" || *time != "") {
 		fmt.Fprintln(os.Stderr, "-chain requires -spatial and no -time")
@@ -294,7 +309,9 @@ func main() {
 			t = nil
 		}
 		var err error
-		if *chain != "" {
+		if *arc != "" {
+			err = generateArc(*spatial, out, *degree, *work, *accuracy, *arc, *steps)
+		} else if *chain != "" {
 			err = generateChain(*spatial, out, *degree, *work, *accuracy, *chain)
 		} else {
 			err = generateSpatial(*spatial, out, os.Stderr, *degree, *work, *accuracy, t)

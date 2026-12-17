@@ -1,4 +1,5 @@
 import Bridge
+import WholeArc
 
 open ThreeBody ThreeBody.Foundation
 
@@ -17,3 +18,15 @@ example (M : Masses) (T : Set ℝ) (q v : ℝ → Bodies (Point 3))
 
 #print axioms ThreeBody.Foundation.solves_iff
 #print axioms ThreeBody.Masses.center_accel
+
+open ThreeBody.Foundation.WholeArc
+#check sound
+#print axioms Envelope.order_exists
+#print axioms Envelope.compare
+#print axioms Tube.budget
+#print axioms Tube.enclose
+#print axioms Tube.solves
+#print axioms Trial.tube
+#print axioms clearance_ceiling
+#print axioms Trial.diameter
+#print axioms sound

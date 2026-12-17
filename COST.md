@@ -1994,3 +1994,77 @@ These results apply to the stated launch, horizons, orders and
 implementations. They give no lower bound on validated integration,
 general complexity upper bound for rounded generation, or comparison
 with an optimized external solver.
+
+## Single-arc full-state check (TB-39)
+
+For rational launch data and nonzero signed rational `h`, the
+[producer](cmd/powercert/arc.go) expands positions `P` in `u=t/h`
+directly from launch. It uses fixed-point convolutions and the identity
+`2s w′ = −3s′ w` for `s` a squared distance and `w=s^(−3/2)`.
+The scale is `launch denominator × denominator(h) × 2^work`. At degree
+`D` this takes `O(D²)` integer operations for a fixed number of bodies;
+operand lengths, square roots, encoding and checking still matter.
+The `-spatial` file's radius field is unused. The `-arc` argument takes
+a reduced integer or fraction. Time zero needs only the launch.
+
+The [checker](foundation/CheckArc.lean) reads the launch, horizon and
+target bits separately. It tests nine position and three inverse-cube
+integer polynomials via the pinned `Newton` checker, including clearance
+and `‖h² A(P) − P″‖ ≤ δ` throughout the interval. No sampled residual
+or assumption about the series tail enters the theorem. For gap floors
+`dᵢⱼ`, put `K = maxᵢ 4G Σⱼ≠ᵢ mⱼ/dᵢⱼ³`. The [comparison](foundation/Envelope.lean)
+uses `B(u) = δ(1+u)^(n+2)` and `(n+2)(n+1) ≥ 4(1+h²K)`.
+The launch position error must be strictly below `δ`. The bounds on
+position and physical velocity are `δ2^(n+2)` and `δ(n+2)2^(n+1)/|h|`,
+respectively, in the maximum of three Euclidean norms. Each radius must
+be at most `2^(−p−1)`. [WholeArc.sound](foundation/WholeArc.lean) proves
+the implication from Boolean acceptance; file parsing, Lean runtime
+execution and display are outside the proof.
+
+### Bounded comparison
+
+Unit angular speed, three masses `4/5`, positions `−1,0,1` on the x-axis
+with velocities given by a quarter turn. The motion has fixed shape.
+At `h=8`, `p=64` both methods enclosed all 18 coordinates with rational
+overlap on every run. The sequential baseline uses upstream `Newton.walk`
+with 64 steps of `1/8`, gap `7/8`, position radius doubling each step
+and `|step| dv = 15 dq/32`. It feeds each outgoing state to the next
+step. The single polynomial has no intermediate states.
+
+| Method | Degree | Work | Bytes | Generate ms | Check ms | Total s [min, max] |
+|---|---:|---:|---:|---:|---:|---:|
+| Single | 84 | 200 | 10,137 | 1.40 | 48.04 | 2.558 [2.413, 6.219] |
+| Walk | 26 | 160 | 244,013 | 17.34 | 777.93 | 3.304 [3.165, 3.874] |
+
+[Five alternating runs](cmd/powercert/arc.csv), medians, Apple M4 Pro,
+Go 1.24.1, Lean 4.36.0. Generation includes reading launch and writing
+the certificate; checker timing includes parsing and rational output.
+Total includes Lake/Lean startup, elaboration and parsing answers in Go.
+Builds, parameter selection and cross-method overlap tests are outside
+the totals. The orders were selected by hand: a single degree 32 trial
+at work 320 failed, and 96/320 also passed. This is not a measured
+end-to-end search advantage. Reproduce after building `foundation/`:
+
+```sh
+GOMAXPROCS=1 TB_ARC_RUNS=5 go test -count=1 -run '^TestArcCertificate$' -v ./cmd/powercert
+```
+
+The unequal-mass spatial input passed at `−1/64` with 44/320. The
+regression rejects the wrong sign, a corrupted inverse-cube coefficient
+and a trial for `+1`. At `+1`, even 96/320 failed on this known escape.
+
+### Why stop here?
+
+* `clearance_ceiling` proves each trial squared separation must stay
+  below twice its initial value. `Trial.diameter` bounds the **actual**
+  diameter by `1.5 × launch diameter + 5 dq`. Increasing degree or
+  changing the producer cannot make this checker complete.
+* Even with a different clearance test, `Tube.budget` proves
+  `(n+2)(n+1) ≥ 4(1+h²K₀)` and `δ ≤ 2^(−p−n−3)` with `K₀` computed
+  from the actual launch distances. For this rotation `K₀=32/5`, so
+  `h=8` requires `n≥40` and `δ≤2^−107` for 64-bit output. The chosen
+  floors give `n=48`. At fixed launch the required tolerance shrinks
+  exponentially in `|h|`. This argument needs no assumption of orbital
+  stability. It applies to this comparison, not to all prediction or
+  even all residual methods. It does not lower-bound the working
+  precision needed to generate a particular trial.
