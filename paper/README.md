@@ -1,5 +1,18 @@
 # Research drafts
 
+## R14d · Short extensions with a fresh launch condition
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/954c5720557dfbe22605d78f560ac0310d6ecac9/paper/interval-reset.pdf) · [Typst source](interval-reset.typ) · [Lean components](../ThreeBody/IntervalReset.lean)
+
+Sections 3–6 recover a candidate using polynomial real growth without
+a frequency gap. Sections 7–9 certify the state when the normal pair
+preserves an analytic metric. Section 10 gives an abstract Hamiltonian
+comparison with the earlier complex transport test. Paper proofs for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/interval-reset.typ", output="paper/interval-reset.pdf")'
+```
+
 ## R14c · Predicting from a distance torus without a frequency gap
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/07edd1131483d82e44db2767f3ddd9622ced3cf1/paper/slice-blocks.pdf) · [Typst source](slice-blocks.typ) · [Lean components](../ThreeBody/SliceBlocks.lean)

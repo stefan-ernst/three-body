@@ -16,13 +16,24 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-56 · Current result.** [R14c](research/R14c.md) uses
+**TB-56 · Current result.** [R14d](research/R14d.md) fits the
+time interval with coarse frequencies and corrects each short
+extension against the original launch. For three independent spatial
+distance frequencies, a preserved analytic metric on the remaining
+pair suffices without a real invariant line. Real polynomial growth
+alone gives eventual recovery. What certifies the requested date
+when there is neither a line nor a metric?
+[Ten-page draft](paper/interval-reset.pdf) ·
+[Lean](ThreeBody/IntervalReset.lean) ·
+[Comparison](PRIOR_WORK.md#tb-56--correcting-short-extensions-on-the-time-interval).
+
+**TB-56 · Rotation slice.** [R14c](research/R14c.md) uses
 [R16a](research/R16a.md) on a rotation slice. At maximal distance
 rank (three planar or four spatial frequencies) the fixed-launch
 state result now requires no quantitative frequency separation.
 For three spatial distance frequencies an analytic invariant real
 line plus uniform real polynomial growth of the remaining pair
-suffices. Can we remove the line hypothesis?
+suffices.
 [Seven-page draft](paper/slice-blocks.pdf) ·
 [Lean](ThreeBody/SliceBlocks.lean) ·
 [Comparison](PRIOR_WORK.md#tb-56--a-distance-torus-without-frequency-separation).

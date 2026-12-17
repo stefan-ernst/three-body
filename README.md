@@ -15,7 +15,13 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Predicting from a distance torus without a frequency gap](paper/slice-blocks.pdf).
+**Latest research:** [Short extensions with a fresh launch condition](paper/interval-reset.pdf).
+For motion with three independent distance frequencies in space,
+[R14d](research/R14d.md) shows how to check a prediction when the
+remaining pair of variations rotates in a preserved analytic metric.
+The algorithm needs no observations of the orbit or minimum frequency gap.
+
+**Rotation slice:** [Predicting from a distance torus without a frequency gap](paper/slice-blocks.pdf).
 The draft recovers the rotation by summing its speed in compressed
 form and rotating once at the requested date. [R14c](research/R14c.md)
 removes the frequency-gap assumption for three planar or four spatial
