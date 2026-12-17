@@ -8,9 +8,9 @@ one point. We do not know how to obtain that function efficiently.
 
 | ID | Question for contributors | What we have |
 | --- | --- | --- |
-| [R1](research/R1.md) | Can a scalar formula supply the derivatives that reveal the other bodies? | A fixed order (seven) suffices on paper, including equal masses. Lean checks the two-source inversion algebra. |
-| [R2](research/R2.md) | How can we construct and certify a fixed-date map without following its characteristics? | An endpoint identity checked in Lean for tangent fields, and a paper uniqueness test with a boundary condition at large scale. |
-| [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
+| [R1](research/R1.md) | Can a scalar formula supply the derivatives that reveal the other bodies? [Discuss R1](https://github.com/stefan-ernst/three-body/issues/3) | A fixed order (seven) suffices on paper, including equal masses. Lean checks the two-source inversion algebra. |
+| [R2](research/R2.md) | How can we construct and certify a fixed-date map without following its characteristics? [Discuss R2](https://github.com/stefan-ernst/three-body/issues/1) | An endpoint identity checked in Lean for tangent fields, and a paper uniqueness test with a boundary condition at large scale. |
+| [R3](research/R3.md) | If the scalar is a distance, how can we restore the missing rotation? [Discuss R3](https://github.com/stefan-ernst/three-body/issues/2) | A finite derivative reduction to triangle shape and a local ambiguity that survives canonical checks. |
 
 These are alternative routes. R1 avoids the phase problem in R3; R2 can
 test a proposed map from either route. The IDs denote research questions,
