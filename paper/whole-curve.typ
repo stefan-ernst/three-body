@@ -3,7 +3,7 @@
 #let muted = rgb("#596a76")
 #let title = [Finite power-log prediction for the spatial Newtonian three-body problem]
 #let repo = "https://github.com/stefan-ernst/three-body"
-#let rev = "080f0ec7e217c72f4c93f1fd1a7bd70bec97c37c"
+#let rev = "c46f74a6f6ddbd2b40a361de8fcb27a6bad10048"
 #set document(title: title, date: datetime(year: 2026, month: 12, day: 17))
 #set page(paper: "a4", margin: (x: 24mm, top: 24mm, bottom: 23mm),
   header: context if counter(page).get().first() > 1 {
@@ -30,38 +30,37 @@
 #v(6pt)
 #text(size: 10pt, fill: accent)[RESEARCH DRAFT #h(1em) / #h(1em) LEAN 4 FORMALIZATION]
 #v(8pt)
-*Abstract.* We construct finite approximations to pair distances at a specified
-physical time from a spatial Newtonian launch. We assume an ordinary solution
-exists on the interval of interest. A polynomial replacement for the force
+*Abstract.* We approximate all positions and velocities at a specified
+physical time from a spatial Newtonian launch. A polynomial force
 allows Picard iterations on entire curves, including trials that pass through
 collisions. A finite set of independent evaluations of one trial expression
-certifies a separation bound by continuous induction. Every collision-free
-compact arc admits such a certificate. For a global ordinary solution, a
-single reusable certificate exists if and only if every pair distance divided
-by time tends to a finite, strictly positive limit. We give explicit order
-and degree bounds. Even the smallest admissible integer scale forces a
+certifies existence and separation. The admissible times form exactly
+the maximal ordinary interval about launch. On each compact arc from
+launch the approximations converge uniformly as precision increases.
+A single finite test covers the entire future precisely for complete
+hyperbolic escape. Even the smallest admissible integer scale forces a
 prohibitive Bernstein order under these tests. We contrast this result
 with a rounded computation on a restricted launch. The main theorems
 are formalized in Lean.
 
-= The question and the promise
+= The physical-time question
 
 Let $m_i > 0$, $i in {0,1,2}$, and set $G=1$. Our input consists of the
 masses, positions $P_i in RR^3$ and velocities $V_i in RR^3$ at time zero.
 An ordinary solution satisfies
 $ dot.double(x)_i = A_i (x) := sum_(j != i) m_j frac(x_j - x_i, norm(x_j-x_i)^3),
   quad x(0)=P, quad x'(0)=V $
-with no coincident bodies. Write $r_(i j) (t)=norm(x_j (t)-x_i (t))$. Given
-$T>=0$ and an integer $p>=0$, we seek one distance at $T$ in an interval
-of full width at most $2^(-p)$.
+with no coincident bodies. Assume distinct initial positions. Write
+$r_(i j) (t)=norm(x_j (t)-x_i (t))$ and let $J_T$ join zero and $T$,
+including both endpoints. We seek absolute enclosures at precision $p in NN$.
 
 #result[
-*Theorem 1 (finite horizon).* Suppose an ordinary solution exists on
-$[0,T]$. There are integer parameters passing the finite tests in §4
-such that, for each pair, the expression $R_(i j)$ of §2 satisfies
-$ 2 abs(r_(i j) (T)-R_(i j) (T)) <= 2^(-p). $
-The tests use the launch, parameters, horizon and precision. The bound
-holds for every ordinary solution with this launch on the interval.
+*Theorem 1 (signed state prediction).* For every real $T$ and precision
+$p$, some tuple $(H,N,d,n,M)$ of natural numbers passes the tests of §§2–5 if and only
+if there is an ordinary solution on $J_T$. Every passing table gives,
+simultaneously for all $t in J_T$,
+$ 2 max(norm(x(t)-X_n(t))_infinity, norm(x'(t)-Z_n(t))_infinity) <= 2^(-p). $
+Each pair distance also has an enclosure of width at most $2^(-p)$.
 ]
 
 By *whole-curve* we mean that each round takes a finite expression for a
@@ -71,8 +70,8 @@ the expression at other arguments. These evaluations are independent;
 their cost must be counted. The claim is about the form of the computation,
 not a bound on its parallel depth or bit complexity.
 
-The existence promise matters. We do not infer global continuation from
-the tests, nor do we prescribe a rule for passing through a collision.
+We first treat $T>=0$. Section 5 proves existence and gives the sign
+convention for earlier times. No continuation through collision is used.
 
 #pagebreak()
 = A finite expression from the launch
@@ -119,7 +118,8 @@ The coefficients use arithmetic on the inputs and square roots at the
 Bernstein nodes. The choice in each maximum is determined by comparing
 the squared arguments. Evaluation shares a single real logarithm across
 coordinates and uses a square root for the requested distance. There
-is no quadrature in the finite expression.
+is no quadrature. For $Z_n$ use the last velocity row, without the
+outside factor $U$, with the same degree bound.
 
 #pagebreak()
 = Error on an interval with separation
@@ -172,7 +172,7 @@ $rho<=1/H$ and choose an integer $M>=4H^4$. Define
 $ tau(t)=1-1/sqrt(U(t)), quad t_j=((1-j/M)^(-2)-1)/5,
   quad 0<=j<M. $
 Thus $tau(t_j)=j/M$. For a single table serving the interval $[0,T]$
-at precision $p$, also require $2 T rho<=2^(-p)$. For each node at or
+at precision $p$, also require $(2T+1) rho<=2^(-p)$. For each node at or
 before $T$, check all three
 trial distances:
 #result[
@@ -191,49 +191,98 @@ $abs(J)<=2H^3 sqrt(U)$. The normalized coordinate has derivative
 $J/U^2$, of magnitude at most $H^3 tau'$. Taking an edge length
 costs at most a factor four.
 
-*Soundness.* Suppose the band holds through time $t$. Take the node
+*No first exit.* Suppose the band holds through time $t$. Take the node
 with index $floor(M tau(t))$. At this node Lemma 2 bounds normalized
 distance error by $rho<=1/H$. From the node to $t$ the true normalized
 distance changes by at most $4H^3/M<=1/H$ by Lemma 3. The strict
 node tests therefore put every true normalized length strictly inside
 the band at $t$. Continuity precludes a first exit, starting from the
-checked launch. This argument applies on every compact interval on
-which an ordinary solution is given.
+checked launch. We used the equations only on prefixes in the band.
 
-*Completeness on a compact interval.* All normalized lengths are
+*Completeness given an ordinary arc.* All normalized lengths are
 continuous and positive there. Choose a sufficiently large integer $H$
 that the launch tests hold and all true normalized lengths lie in
 $[5/H,H-4/H]$. Choose $N$ as in §2, then $n$ large enough that
-$rho<=1/H$ and $2 T rho<=2^(-p)$, then $d$ and $M$ as specified.
+$rho<=1/H$ and $(2T+1) rho<=2^(-p)$, then $d$ and $M$ as specified.
 Lemma 2 puts all the trial values strictly within the node thresholds.
-This proves Theorem 1. The true extrema justify the existence of
+The true extrema justify the existence of
 successful parameters; no extremum enters the tests.
 
 *Readout.* For any $t in [0,T]$, report
 $ [R_(a b) (t)-t rho, R_(a b) (t)+t rho]. $
-The band just proved makes Lemma 2 applicable on the entire interval.
-The node check depends only on the trial table and the node argument;
-the table itself never depends on the results of earlier checks.
+The corresponding coordinate radii for $X_n,Z_n$ are $t rho/4$ and
+$rho/4$ by Lemma 2. All full widths therefore meet the budget,
+including the velocity widths at $T=0$.
+
+#pagebreak()
+= Existence and the maximal interval
+
+*From tests to solutions.* The preceding argument does not yet supply
+an orbit. Use an auxiliary differential equation on the entire phase
+space, independent of the polynomial trials. Write $v$ for its velocity
+variable. Replace each distance in the acceleration denominators by
+$ D_(i j) = max(norm(x_j-x_i), max(1,U)/H). $
+In $x'=v$, clip each component on the right to $[-L,L]$ with
+$L=norm(V)_infinity+H^3$. This field is locally Lipschitz in time and
+state: norms and clipping are Lipschitz, and all denominators stay
+away from zero. Each acceleration component is bounded by
+$sum_j m_j H^2/max(1,U)^2 <= H^3$. The bounded field has a solution
+on the whole real line by Picard–Lindelöf and continuation. Equivalently,
+solve on arbitrarily large boxes with radius controlled by the field
+bound and glue by uniqueness.
+
+For $t>=0$ we have
+$ norm(v(t)-V)_infinity <= integral_0^t H^3/U(s)^2 dif s = H^3 t/U(t). $
+Hence the speed cap is inactive. On any prefix in the band we have
+$r_(i j)>=U/H$, so the distance cutoff is also inactive there. Apply
+the no-first-exit argument of §4 to this auxiliary path. It stays in
+the band and thus solves the original problem on the certified interval,
+with ordinary derivatives even at its endpoints. The path is used
+only in the proof. For uniqueness, approximate any two solutions with
+the same launch by a common table at each precision. Their difference
+vanishes by the bounds of §4.
+
+*Time reversal.* For $T<0$ replace $V$ by $-V$ and test $-T$.
+Read position at $-t$ and negate the velocity read there. Acceleration
+depends only on position, so the chain rule gives the equivalence of
+the two ordinary problems. This completes Theorem 1. #h(1fr) $square$
+
+*Maximality.* A launch with distinct positions admits a zero-length arc: use the
+values and first derivatives prescribed at zero. An accepted separation
+test extends a little beyond its endpoint because there are only finitely
+many nodes. Choose the extension before the first omitted node, if any.
+The precision budget may need refinement. Thus the admissible times form
+an open interval about zero, since restriction gives all earlier points
+along each arc. Glue the unique states on overlaps. At zero both sides
+have derivatives $V,A(P)$, giving ordinary derivatives there. Any other
+ordinary motion from launch on an interval containing zero restricts to
+these same states and cannot extend farther.
+
+At each signed horizon in this interval, any sequence of passing tables
+for $p=0,1,dots$ converges uniformly on $J_T$ to the full state. A global
+ordinary motion exists exactly when tests pass at every $plus.minus n$,
+$n in NN$, even at one fixed precision. This is an infinite condition.
 
 #pagebreak()
 = A reusable test for complete hyperbolic escape
 
 #result[
-*Theorem 2.* Assume an ordinary solution on $[0,infinity)$. There exist
-finite integer parameters passing the all-forward test of §4 if and
-only if, for every distinct pair $i,j$,
+*Theorem 2.* The all-forward test of §4 admits a passing tuple if and
+only if there is an ordinary solution on $[0,infinity)$ such that every
+distinct pair $i,j$ satisfies
 $ lim_(t -> infinity) frac(r_(i j) (t),t) in (0,infinity). $
 Once a test passes, retain $H$. For each nonnegative integer $k$ and
-precision $p$, a new table constructed by §2 with $2 dot 2^k rho <= 2^(-p)$
-suffices for every time $0<=t<=2^k$, without repeating the node checks.
+precision $p$, a new table with $2 dot 2^k rho <= 2^(-p)$ suffices for
+distance queries on $[0,2^k]$, without repeating the node checks.
 ]
 
 *Proof.* If the three limits exist and are positive and finite, the
 normalized lengths tend to one fifth of those limits. A common
 positive lower bound and finite upper bound now follow by compactness
 on the remaining initial interval. Use the completeness argument of
-§4, checking every node. Conversely, the all-forward test implies the
-band on every compact interval. By Lemma 3 each normalized length is
+§4, checking every node. Conversely, the same auxiliary path of §5
+solves the equations in band on every compact forward interval.
+By Lemma 3 each normalized length is
 Cauchy as $tau$ tends to one. Its limit is in $[1/H,H]$; multiplying
 by $U/t$ gives the required limit. Soundness fixes the true band
 independently of the trial polynomial used to verify it. Thus Lemma 2
@@ -253,7 +302,7 @@ strict comparisons of computable reals. Enumerate integer tuples and
 dovetail interval evaluation at increasing precision; accept a tuple
 only when every strict test has been confirmed. A candidate at equality
 must not block progress on the others. The existence proofs guarantee
-success under the stated promises. Reserve an extra bit for outward
+success at ordinary times. Reserve an extra bit for outward
 rounding at readout. This is a paper algorithm: Lean verifies the finite
 predicates and their completeness, not an executable interval search.
 
@@ -282,7 +331,11 @@ Here the time argument at readout is physical. The hyperbolic expansions
 of Duignan et al. [3] describe a neighborhood of infinity. The explicit
 power-log construction in [4, HC4–5] uses limiting velocities and offsets.
 The present expression instead starts at finite launch and is valid
-through the initial transient under the stated promise.
+through the initial transient. The same repository's
+#link("https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialForecast.lean")[`SpatialForecast`]
+already characterizes position certificates by time membership and
+includes binary collisions for nonzero angular momentum. We bound the
+full ordinary state without bracketing a transformed event.
 
 Féjoz, Knauf and Montgomery [5, Thm. 2.2] already give a forward-invariant
 free region eventually entered by free trajectories. The distinction is
@@ -298,7 +351,7 @@ constructive procedure of Benhadj-Djilali [9, §7] uses interval Taylor
 steps, restarts and time inversion. These comparisons delimit the claims;
 they do not establish priority.
 
-== Two sufficient conditions that also give existence
+== Two sufficient conditions for escape
 
 Two restricted constructions in the same repository prove global
 existence from launch. In the first, fix $R>0$ and require total mass below $R^3/64$,
@@ -334,7 +387,7 @@ test fails at every positive change of clock rate.
 #pagebreak()
 = A checked comparison on one expanding launch
 
-The first restricted condition of §6 holds for the following data with
+The first restricted condition of §7 holds for the following data with
 $R=8$. The masses are $(1,2,3)$ and the query concerns edge $0,1$:
 $ P=((0,0,0),(10,0,0),(0,12,0)), $
 $ V=((0,0,0),(50,0,0),(0,1201/20,1/20)). $
@@ -376,7 +429,7 @@ limit in all five runs. A separate extended replay succeeded for both
 methods with overlapping intervals; it is excluded from the timings.
 
 The measurements [7] concern these implementations on this launch.
-For example, at the far horizon the analytic width estimate of §6
+For example, at the far horizon the analytic width estimate of §7
 allows $n=87$ terms, but a rounded proposal of degree 13 passed the
 independent check. These are different guarantees. The rounded producer
 has no general stopping rule. Neither the flyby construction nor the
@@ -391,7 +444,7 @@ are ordinary derivatives. The table relates to the physical solution
 through exact-real identities and inequalities. In namespace
 `ThreeBody.Spatial.Clip` the correspondence is:
 
-#set table(inset: (x: 6pt, y: 5pt), stroke: (x, y) => (bottom: 0.4pt + rgb("#cdd8d8")))
+#set table(inset: (x: 5pt, y: 3pt), stroke: (x, y) => (bottom: 0.4pt + rgb("#cdd8d8")))
 #table(columns: (1fr, 1.35fr), align: left,
   [*Source*], [*Principal declarations*],
   [#src("ClippedWeight"), #src("ClippedForce")], [`approx`, `Band.error`],
@@ -399,6 +452,9 @@ through exact-real identities and inequalities. In namespace
   [#src("ClippedRows"), #src("ClippedPrediction")], [`generated`, `Plan.exact`, `Flight.truncation`],
   [#src("ClippedClock"), #src("ClippedGuard")], [`Flight.variation`, `Guard.sound`, `Guard.query`, `Guard.order_floor`],
   [#src("ClippedComplete")], [`Flight.complete`, `hyperbolic_iff`, `AllGuard.forecast`],
+  [#src("ClippedExistence")], [`Guard.exists_flight`, `Flight.unique`, `escape_iff`],
+  [#src("ClippedState")], [`Ticket.accepts_iff`, `Ticket.Accept.bound`],
+  [#src("ClippedDomain")], [`general_prediction`, `global_iff`],
 )
 
 Run `lake build` and `lake env lean Play.lean` from the root at the
