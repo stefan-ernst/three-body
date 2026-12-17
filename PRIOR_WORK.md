@@ -63,9 +63,9 @@ date, without fitting. No priority or benchmark claim.
 
 ## Parallel constructive leads (TB-52–54)
 
-**Preliminary reviews, 17 December 2026.** These are proposed tests,
-not proved estimates. Recheck the relevant source and constants before
-extending the method.
+**Reviews and results, 17 December 2026.** The initial checks included
+GitHub source, visible development branches, issues, pull requests and
+sampled forks. The comparisons below concern guarantees, not priority.
 
 - **TB-52 · confined axial motion.** [Shibayama–Yagasaki](https://doi.org/10.1007/s10569-011-9338-2),
   [Grotta-Ragazzo et al. §5](https://arxiv.org/abs/2503.03226) and
@@ -81,14 +81,31 @@ extending the method.
   **First check:** [AxialCorrection](foundation/AxialCorrection.lean)
   verifies the cancellation and the conditional defect bound
   `(A+54B/49)b⁴` under `|z|,|ż|≤b` and raw radial and axial remainder
-  bounds `Ab⁴,Bb³`. Those raw bounds and the bridge from the launch
-  remain to be proved; this step is not a forecast.
+  bounds `Ab⁴,Bb³`.
+  **Result:** [Axial.predict](foundation/Axial.lean) now discharges
+  the hypotheses from the launch with `A=128,B=24` inside the proved
+  radial tube. Unlike a selected periodic or nearby invariant solution,
+  the theorem accepts every `b ∈ (0, 1/256]` in this fixed family. It uses
+  the pin's angular momentum, symmetry and conserved spin. All three
+  distances are confined for all real times and shape changes recur.
+  The forecast is finite: `512(1+|t|)b⁴` error for `|t|b²≤2⁻¹⁶`.
+  [Two integer dates](foundation/AxialExample.lean) resolve a change
+  exceeding 26 interval widths. No conclusion about exact
+  quasiperiodicity or a uniform lower bound on late excursions.
 - **TB-53 · longer phase horizon.** [Chazy pp. 80–82](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=53)
   and the pin's `SpatialKeplerCorrection` and `Departure.energy` use
   the disturbing potential. [AIRBALL](https://github.com/zyrxvo/airball/blob/50a8258/src/airball/analytic.py)
   and [Heggie §2](https://arxiv.org/pdf/astro-ph/0512504) give perturbative
   estimates. Seek an explicit inverse-cubic work budget with controlled
   remainders from the launch, then reuse the finite clock comparison.
+  **Result:** [Cubic.certify](foundation/CorrectedTide.lean) uses the
+  pin's exact `corrected_rate` and remainder inequalities. It bounds
+  the actual velocity of the outer relative coordinate and charges the
+  potential correction at both endpoints. This gives computable
+  finite-date coefficients rather than requiring a limiting frequency
+  or a truncated multipole model. At gap `2²⁰`, [two radius errors](foundation/CorrectedTideExample.lean)
+  are at most `0.0014` where the earlier allowance exceeds `2800`.
+  The bound still grows with time.
 - **TB-54 · certified evaluation.** [PyKEP](https://github.com/esa/pykep/blob/d7ed41b791c6d1cca099e74392bee1f3d001db73/src/core_astro/propagate_lagrangian.cpp#L51-L100)
   already uses this anomaly and radius, [heyoka](https://github.com/bluescarni/heyoka/blob/5aefa82e08c495c28d1c378b549b4e71889c1bbd/src/detail/llvm_helpers_celmec.cpp#L850-L1137)
   implements safeguarded iteration and [JPL KPSOLV](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/spicelib/kpsolv.html)
@@ -96,6 +113,14 @@ extending the method.
   and [Johansson](https://arxiv.org/abs/1410.7176) on residuals and
   rigorous elementary functions. Target outward-rounded launch and
   phase evaluation, charging argument reduction and the tidal error.
+  **Result:** [keplercert](cmd/keplercert/README.md) encloses the
+  numerical trial residual and the physical separation for the tagged
+  equal-mass family. A fresh check uses the same arithmetic primitives
+  without the search. At both TB-51 dates, changing only the physical
+  allowance and requested precision permits 44 bits versus 13. Lean
+  verifies [the guards and allowance](foundation/CorrectedTideReplay.lean);
+  the Go arithmetic still needs separate trust. The comparison concerns
+  certified widths, not performance against existing Kepler solvers.
 
 ## TB-6 · Ten measurements and the entire distance history
 

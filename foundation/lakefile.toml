@@ -29,7 +29,11 @@ roots = ["FutureIntegral", "EulerMode", "EulerTail", "EulerShape", "EulerBack", 
 
 [[lean_lib]]
 name = "Survivor"
-roots = ["LaunchClock", "TidalBudget", "Survivor", "SurvivorExample"]
+roots = ["LaunchClock", "TidalBudget", "Survivor", "SurvivorExample",
+  "CorrectedTideEnergy", "CorrectedTideClock", "CorrectedTide", "CorrectedTideExample",
+  "CorrectedTideReplay"]
 
 [[lean_lib]]
 name = "AxialCorrection"
+roots = ["AxialCorrection", "AxialSystem", "AxialFlight", "AxialEnergy", "AxialRemainder",
+  "AxialForecast", "AxialCrossing", "Axial", "AxialExample"]

@@ -12,6 +12,8 @@ on the maximal collision-free interval](#what-if-the-launch-fails-both-tests).
 The Lean proof uses exact arithmetic and covers both time directions.
 For complete hyperbolic escape, one finite test on the launch suffices
 for all future horizons. The general construction is very expensive.
+For a [confined family](#when-all-three-stay-together), two cosines
+predict a changing distance over a launch-dependent time window.
 When one body escapes and two keep orbiting, [one scalar clock](#when-two-bodies-keep-orbiting)
 can certify their separation even billions of revolutions later.
 
@@ -65,6 +67,33 @@ lake exe orbit             # circular triangle with and without a vertical kick
 The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installed,
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
 
+## When all three stay together
+
+Take masses `(6,4,4)/7`, with the first body at the origin and the others
+at `±e_y`. Give the first body velocity `(4b/7)e_x` and the others
+`−(3b/7)e_x ± e_z`, matching the position signs. For any `0 < b ≤ 1/256`,
+[Lean proves](foundation/Axial.lean) that all three distances stay
+between `0.9` and `2.2` for all real time. Beyond every future date
+the bodies are sometimes collinear and sometimes form a triangle.
+
+For either equal side, use
+
+```text
+d̂(t) = 1 + (b²/392) (175 − 144 cos t − 31 cos(2√2 t)).
+```
+
+When `|t| b² ≤ 2⁻¹⁶`, the absolute error is at most `512(1+|t|) b⁴`.
+At `b=2⁻¹⁸` the change is tiny but [resolved in Lean](foundation/AxialExample.lean):
+
+| Physical time | Certified side length |
+| ---: | ---: |
+| 1,045,387 | `1 + [112,116] / 2⁴³` |
+| 1,048,576 | `1 + [1,5] / 2⁴³` |
+
+Both intervals include argument reduction and rounding. The frequencies
+describe the approximation. Whether this exact orbit is nonperiodic
+remains open here. See [launch, proof and cost](COST.md#confined-axial-motion-tb-52).
+
 ## When two bodies keep orbiting
 
 Take three unit masses. Put the inner pair at `x=±1/2` with
@@ -85,9 +114,17 @@ as angle estimates.
 The [general bound](COST.md#surviving-binary-tb-51) uses the initial
 relative state and a scalar Kepler solve, including its residual. The
 large initial gap is important: it suppresses tidal perturbations.
-For a fixed launch the error allowance grows with time. This is a
-finite-horizon distance result; a fully confined triple and full-state
-prediction remain separate targets.
+For a fixed launch the error allowance grows with time. A
+[corrected energy estimate](COST.md#corrected-tides-and-replay-tb-53-and-tb-54)
+reduces the gap dependence from `1/d²` to `1/d³` with controlled
+coefficients. On the two dates above, the [Go evaluator](cmd/keplercert/)
+passes 44 bits of full-width accuracy with the correction, versus 13
+with the original bound. For example:
+
+```sh
+go run ./cmd/keplercert -cubic -bits 44 -time 15339865081 |
+  go run ./cmd/keplercert -check -cubic -bits 44 -time 15339865081
+```
 
 ## Can repeated returns be skipped?
 

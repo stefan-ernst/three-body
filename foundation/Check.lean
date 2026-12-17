@@ -6,7 +6,9 @@ import EulerShape
 import EulerBack
 import EulerPrecision
 import SurvivorExample
-import AxialCorrection
+import AxialExample
+import CorrectedTideExample
+import CorrectedTideReplay
 
 open ThreeBody ThreeBody.Foundation
 
@@ -24,6 +26,41 @@ open Survivor
 #print axioms Axial.corrected_rates
 #print axioms Axial.quartic_defect
 #print axioms Axial.corrected_launch
+#print axioms Axial.global
+#print axioms Axial.reduced
+#print axioms Axial.Reduced.energy
+#print axioms Axial.Reduced.bounds
+#print axioms Axial.raw
+#print axioms Axial.Reduced.forecast
+#print axioms Axial.Reduced.crossing
+#print axioms Axial.Reduced.persistence
+#print axioms Axial.predict
+#print axioms Axial.Demo.jump
+#print axioms Cubic.energy
+#print axioms Cubic.clock
+#print axioms Cubic.certify
+#print axioms Cubic.forecast
+#print axioms Cubic.budget_le
+#print axioms Cubic.Demo.jump
+#print axioms Cubic.Demo.quadratic
+#print axioms Cubic.replay_launch
+#print axioms Cubic.replay_budget
+
+example : Cubic.Guards (2^32) (6/5) := by norm_num [Cubic.Guards]
+example : ¬ Cubic.Guards 1 (6/5) := by norm_num [Cubic.Guards]
+
+-- The signal in the confined example exceeds 26 full interval widths.
+example : ∃ f, Space.MaximalFlight Axial.masses Axial.sites (Axial.launch Axial.Demo.b) Set.univ f ∧
+    Axial.distance (f 1048576) + 26/2^41 < Axial.distance (f 1045387) := by
+  obtain ⟨f,H,_,_,x,y⟩ := Axial.Demo.jump
+  exact ⟨f,H,by linarith only [x.1,y.2]⟩
+
+-- The same direct formula also works at the negative edge of the window.
+example : ∃ f, Space.MaximalFlight Axial.masses Axial.sites (Axial.launch Axial.Demo.b) Set.univ f ∧
+    |Axial.distance (f (-1048576)) - Axial.prediction Axial.Demo.b (-1048576)| ≤ 1/2^42 := by
+  obtain ⟨f,H,_,_,h⟩ := Axial.predict (b:=Axial.Demo.b)
+    (by norm_num [Axial.Demo.b]) (by norm_num [Axial.Demo.b])
+  exact ⟨f,H,(h _ (by norm_num [Axial.Demo.b])).trans (by norm_num [Axial.Demo.b])⟩
 
 -- The enclosures distinguish genuine large excursions of one pair.
 example : ∃ D f, Space.MaximalFlight Space.Tidal.Example.equal Demo.Q Demo.V D f ∧

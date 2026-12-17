@@ -104,6 +104,98 @@ and `[1151,1153]/2048` respectively, each of width `2⁻¹⁰`. The
 integers `n` certify just the scalar equation; they contain no sampled
 trajectory data. These are specially selected dates, not a timing study.
 
+## Confined axial motion (TB-52)
+
+**One-parameter input.** With `G=1`, let the masses of A,B,C be
+`(6,4,4)/7`. Positions are `0,−e_y,e_y` and velocities are
+`(4b/7)e_x,−(3b/7)e_x−e_z,−(3b/7)e_x+e_z`. Require `0<b≤1/256`.
+Rational `b` gives a rational Cartesian launch. For any **signed**
+date with `|t| b² ≤ 1/65536`, [Axial.predict](foundation/Axial.lean)
+gives either side `d=AC=AB` from
+
+```
+d̂ = 1 + b²(175 − 144 cos t − 31 cos(2√2 t))/392
+|d − d̂| ≤ 512(1+|t|) b⁴ .
+```
+
+**Why the approximation holds.** [AxialFlight](foundation/AxialFlight.lean)
+uses the pin's nonzero angular momentum, rotation–exchange symmetry and
+pair spin to get an ordinary solution for every real time. Write `r=BC/2`
+and `z` for A's signed axial displacement from the midpoint. Then
+`d²=r²+z²`, `z″=−2z/d³`, `r″=1/r³−1/(7r²)−6r/(7d³)`. The
+[energy identity](foundation/AxialEnergy.lean)
+
+```
+ṙ² + 3ż²/7 + (1/r−1)² + (12/7)(1/r−1/d) = 3b²/7
+```
+
+implies `0.9≤r≤d≤1.1` and `|z|,|ż|≤b` globally. Testing the axial
+equation against a sine half-wave gives [a zero in every closed interval
+of length π](foundation/AxialCrossing.lean). A weighted energy prevents
+the axial motion from becoming identically zero. This proves repeated
+shape change, without a uniform lower bound on the future amplitude.
+
+Inside `|r−1|≤2b²`, [the force estimates](foundation/AxialRemainder.lean)
+give `|r″+r−1−9z²/7|≤128b⁴`, `|z″+2z|≤24b³` and
+`|d−r−z²/2|≤4b⁴`. Subtract `(27z²+18ż²)/49` from `r−1` and add
+`18zż/49` to `ṙ`. The corrected pair is a unit-frequency oscillator
+with total defect at most `160b⁴`. [Rotating projections](foundation/AxialForecast.lean)
+accumulate defect linearly, close the assumed region by continuity and
+give the two-cosine readout. Time reflection with the axial sign reversed
+covers negative dates. The forecast error is at most `b²/64` on this
+window; the exact motion need not lie on a known invariant torus.
+
+**Cost.** Two cosine evaluations and rational operations replace time
+stepping. Pay for `√2`, π, argument reduction and outward rounding.
+For an absolute phase allowance `η`, errors in `√2` and π must be
+budgeted on the scale `η/(1+|t|)` when reducing by a nearby multiple
+of π. [Demo.jump](foundation/AxialExample.lean) uses `b=2⁻¹⁸`,
+20-place bounds on π, rational bounds on `√2`, parity and a local cosine
+polynomial with remainder. At `1045387` and `1048576`, the intervals
+for `2⁴³(d−1)` are `[112,116]` and `[1,5]`. The full distance widths
+are `2⁻⁴¹`. This verifies two specific rounded queries. The analytic
+error grows at fixed `b`; increasing the horizon by decreasing `b` also
+shrinks the signal and changes the launch.
+
+## Corrected tides and replay (TB-53 and TB-54)
+
+Use the TB-51 hypotheses, ellipse and residual `ρ`. Let `α,β` denote
+the two inner mass fractions, and let `Vout` be A's initial velocity
+relative to their barycenter. Set
+
+```
+U = ‖Vout‖ + G(mA+mB+mC)/(v d)
+C = GmA (wL)² (1/α + 1/β)
+E = C (2 + 3U/(2v)) / d³
+S = max(1/d³, (K+E)E/64)
+|rBC(t) − r̂| ≤ 4E + μ 27648 S t + 8μρ .
+```
+
+The [corrected energy](foundation/CorrectedTideEnergy.lean) differs
+from the specific energy by at most `C/g³` at current gap `g`. Its
+derivative has magnitude at most `3CU/g⁴`. Using `g≥d` once and
+integrating the remaining inverse cube bounds the specific energy
+change by `E`. [Cubic.certify](foundation/CorrectedTide.lean) uses
+this in the same clock; `budget_le` makes explicit which coefficients
+must be bounded as the gap varies.
+
+**Comparison.** For [a spatial launch](foundation/CorrectedTideExample.lean)
+with masses `(1,1/2,1/2)` and `d=2²⁰`, the new error is at most
+`(92+27648t)/d³+8ρ`. Integer dates `56615883152` and `56617990479`
+give `289/961` and `1`, respectively, each within `7/5000`.
+The earlier quadratic allowance alone exceeds `2800` at both dates.
+
+**Executable check.** [keplercert](cmd/keplercert/README.md) handles
+the separate equal-mass TB-51 family. Lean verifies the [rational
+launch guards and cubic specialization](foundation/CorrectedTideReplay.lean).
+At the same two TB-51 dates and gap `2³²`, the original budget passes
+13 bits and rejects 14; `-cubic` passes 44 and rejects 45. Rejection is
+failure of that enclosure, not a computational lower bound. The Go
+checker recomputes the bounds from one trial without repeating Newton
+iteration. It shares interval primitives with the producer; those
+primitives are tested, not verified by Lean. See the CLI notes for
+precision, storage and work estimates including the cost of replay.
+
 ## What existing results count
 
 [Doron-Arad and Mossel, v1](https://arxiv.org/abs/2612.22767v1), Definition 1,
