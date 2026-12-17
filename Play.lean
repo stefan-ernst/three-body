@@ -1,6 +1,7 @@
 module
 
 import ThreeBody.BitBlocks
+import ThreeBody.BlockStart
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
@@ -58,6 +59,20 @@ open ThreeBody
 #print axioms BitBlocks.exchanges
 #print axioms BitBlocks.predict
 #print axioms BitBlocks.verify
+
+#check BlockCheck.check
+#check BlockCheck.sound
+#check BlockCheck.accepts
+#check BlockCheck.local_acceptance
+#print axioms BlockArc.continuation
+#print axioms BlockArc.sound
+#print axioms BlockTrain.Net.contract_eq
+#print axioms BlockTrain.Poly.certified
+#print axioms BlockColumns.Arrays.residual
+#print axioms BlockCheck.check
+#print axioms BlockCheck.sound
+#print axioms BlockCheck.accepts
+#print axioms BlockCheck.local_acceptance
 
 #print axioms TorusBlocks.fiber_iff
 #print axioms TorusBlocks.finite_fiber

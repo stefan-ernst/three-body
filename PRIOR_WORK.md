@@ -23,6 +23,54 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-69 · From a compressed residual to an ordinary arc
+
+**Before implementation, 17 December 2026.** Can the undamped signed
+test of [R16 §§1–2,5](research/R16.md) imply ordinary existence,
+uniqueness and an 18-coordinate Euclidean bound even if the date is
+outside the interval on which existence was initially known?
+[Dolgov §3.4](https://arxiv.org/abs/1403.8085) uses residuals in
+tensor-train sweeps. [CAPD `OdeSolver`](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/dynsys/OdeSolver.hpp)
+encloses one step. The pin's [SpatialFormula.spatial_series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+gives a clock and conditional ordinary velocity readout. These do not
+check an arbitrary pair of compressed arrays on the physical interval.
+[BitBlocks.verify](ThreeBody/BitBlocks.lean) needs an existing error
+path. [ClippedDomain](ThreeBody/ClippedDomain.lean) supplies a maximal
+ordinary interval; its openness alone cannot include a finite endpoint.
+
+**Decision.** Use [distance_deriv](ThreeBody/Dynamics.lean) to lift
+each ordinary prefix exactly. The first-exit inequality bounds positions
+and reciprocal lengths there. Choose a loose scaled separation band
+and use [Auxiliary.Bounds.flow](ThreeBody/ClippedExistence.lean) and
+strict improvement on prefixes to prove continuation. Then apply
+[Arc.reverse and Arc.unique](ThreeBody/ClippedState.lean). Use the
+TB-70 interface: true physical velocity, both time signs, rational
+MSB-first products for state and paired kernel, repaired joins and
+component budgets `1/(10·2^p)` each for tracking and rounding. The
+finite check must derive the residual bounds by contractions, without
+visiting the mesh. Its cost is a separate obligation.
+
+For the finite format, the constructor can supply the **repaired**
+columns and an arbitrary candidate linearization `A`. Check joins
+exactly on neighboring sources, and bound the coefficients of
+`σf(Y+rX)−Y′−rAX` for `‖X‖∞≤1`. The terms of degree at least two
+in `X` give the polynomial remainder majorant directly. All terms,
+including constant and linear errors, must pass. This also requires
+checking `K′+KA` for that same `A`. See TB-70 comments 6481 and 6484.
+
+**Result, 18 December 2026.** [R16-check](research/R16-check.md)
+links the complete Lean implication [BlockCheck.sound](ThreeBody/BlockCheck.lean).
+Acceptance is its sole premise. The [KAM-dev square-root checker](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Certificate/Model/SqrtWitness.lean)
+uses an anchor and residual on a complex strip. Here, for a real
+launch, two squared inequalities and a sign check enclose each
+reciprocal. The new check validates supplied rational products by
+square contractions and exact joins, independently of how they were
+found. [BlockCheck.accepts](ThreeBody/BlockSlack.lean) gives sufficient
+coefficient bounds, and [local_acceptance](ThreeBody/BlockStart.lean)
+gives successful inputs of both signs for every ordinary rational
+launch and precision. Neither proves the long-time construction or
+bit cost. Those are TB-70.
+
 ## TB-65 · Exact mesh launches near planetary tori
 
 **Question before implementation, 17 December 2026.** For some fixed
