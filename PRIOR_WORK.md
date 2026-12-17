@@ -71,7 +71,7 @@ launch radicals and both signs, and count intersected mesh cells.
 The nearby torus will be neither the answer nor an algorithm input.
 
 **Result.** [R16c](research/R16c.md) proves the positive-fraction
-claim on paper for every fixed `0<c<1/4`. CP Thm 11.2 supplies the
+claim on paper for every fixed `0 < c < 1/4`. CP Thm 11.2 supplies the
 real family, not rational tori. Countable budgets and outer measure
 give uniform witnesses; the actual rounded solution stays in restart
 range. Cauchy in the scalar displacement parameter gives error

@@ -15,12 +15,14 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Exact rational launches:** [R16c](research/R16c.md) gives a paper
-proof for some fixed rational planetary masses and a spatial box.
-On a positive fraction of each fine `2⁻ᴮ` grid, one algorithm certifies
-the state through time `±2^(B/5)` in polynomial work in grid depth,
-date length and precision. The proof uses nearby real invariant tori;
-the algorithm needs only the launch and query.
+**Exact rational launches:** [After the rounded orbit changes frequency](paper/recenter.pdf).
+For some fixed rational planetary masses and a spatial box,
+[R16d](research/R16d.md) extends [R16c](research/R16c.md)'s date
+range from `2^(B/5)` to `exp(c 2^(B/m))` for fixed `c>0, m≥5`.
+On a positive fraction of each fine `2⁻ᴮ` grid, the paper proof
+gives one algorithm certifying the state in either time direction
+in polynomial work in grid depth, date length and precision.
+The algorithm needs only the launch and query.
 
 **Rotating variations:** [Short extensions with a fresh launch condition](paper/interval-reset.pdf).
 For motion with three independent distance frequencies in space,

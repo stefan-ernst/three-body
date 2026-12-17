@@ -1,5 +1,18 @@
 # Research drafts
 
+## R16d · After the rounded orbit changes frequency
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/452f3fd0f11a964dab992449c86e9ea60ac63326/paper/recenter.pdf) · [Typst source](recenter.typ) · [Lean components](../ThreeBody/Recenter.lean)
+
+For exact rational launches near planetary tori, the proof uses the
+new action of the input to avoid secular phase error. Sections 4–7
+transfer a complex bound to the original flow and a uniform bit
+bound on fine meshes. Paper proof for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/recenter.typ", output="paper/recenter.pdf")'
+```
+
 ## R14d · Short extensions with a fresh launch condition
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/954c5720557dfbe22605d78f560ac0310d6ecac9/paper/interval-reset.pdf) · [Typst source](interval-reset.typ) · [Lean components](../ThreeBody/IntervalReset.lean)
