@@ -16,7 +16,18 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-56 · Current result.** [R10](research/R10.md) now cancels the
+**TB-56 · Current result.** [R12](research/R12.md) uses exact
+polynomial identities of the lifted orbit. On an ordinary analytic
+`d`-torus with subexponential divisor loss, Poisson rank `12−2d` at
+launch suffices on paper for the state and, at nonzero spin, R6.
+[Launch relations](paper/launch-rows.pdf) certifies a finite date
+without transverse stability or supplied spectral bounds. A compact
+family of rational alternatives to one unstable ellipse forces the R11
+window scale to grow linearly at accuracy `1/T`. The alternatives
+vary; no fixed-launch lower bound follows. [Lean](ThreeBody/LaunchRows.lean)
+· [Comparison](PRIOR_WORK.md#tb-56--exact-launch-relations-versus-rounded-windows).
+
+**TB-56 · Spectral windows.** [R10](research/R10.md) cancels the
 brackets before expanding the launch series. [R11](research/R11.md)
 evaluates the result under quantitative compactness and spectral
 bounds. [Cluster window](paper/cluster-window.pdf) handles arbitrarily
@@ -61,9 +72,9 @@ work in date length and precision for each fixed rational launch in
 the five expanding classes with ordinary future. [Lean](ThreeBody/TurnIndex.lean)
 checks six components; [comparison](PRIOR_WORK.md#tb-56--one-solve-over-the-turn-indices).
 
-**Next questions.** Can one replace R11's spectral promise by a
-launch-derived certificate through the requested date despite
-transverse instability? Can one obtain the [R6](research/R6.md) prefix bits
+**Next questions.** When the R12 rank falls short, can a finite check
+control the remaining transverse directions, starting with one
+hyperbolic pair? Can one obtain the [R6](research/R6.md) prefix bits
 for a fixed rational launch despite repeated returns? Even given fast
 positions, [R8](research/R8.md) asks whether the explicit velocity
 output always fits a polynomial bit budget at rational dates.

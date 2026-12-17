@@ -15,7 +15,14 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Latest research:** [Predicting a frequency cluster without resolving it](paper/cluster-window.pdf).
+**Latest research:** [What exact launch data can certify](paper/launch-rows.pdf).
+Exact polynomial relations at launch can exclude unstable directions
+from the error calculation. The draft gives a sufficient test on
+analytic tori and proves a limit on prediction from rounded windows
+even for bounded, collision-free motion. [R12](research/R12.md)
+identifies the directions the test misses.
+
+**Spectral windows:** [Predicting a frequency cluster without resolving it](paper/cluster-window.pdf).
 The draft cancels the large launch derivatives before expanding the
 series. It then computes the combined contribution of close frequencies
 without separating them. A promised return up to rotation with a known

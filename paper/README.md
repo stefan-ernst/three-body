@@ -1,5 +1,18 @@
 # Research drafts
 
+## R6, R9, R11–R12 · What exact launch data can certify
+
+[Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/c444be78e7309b1d9077acff0c5a87e36977612e/paper/launch-rows.pdf) · [Typst source](launch-rows.typ) · [Lean components](../ThreeBody/LaunchRows.lean)
+
+Sections 2–5 give a launch-only Poisson rank condition and a finite
+date check for the state on analytic tori. Sections 6–8 give rational
+alternatives on a compact energy level, a rounded information bound
+and a lower bound on the spectral scale. Paper proofs for review.
+
+```sh
+uv run --no-project --with typst==0.15.2 python -c 'import typst; typst.compile("paper/launch-rows.typ", output="paper/launch-rows.pdf")'
+```
+
 ## R9–R11 · Predicting a frequency cluster without resolving it
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/0818a2e232b6dd2cf5da356b50801e2ffba7531c/paper/cluster-window.pdf) · [Typst source](cluster-window.typ) · [Lean components](../ThreeBody/ClusterWindow.lean)
