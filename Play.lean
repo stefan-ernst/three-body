@@ -2,7 +2,7 @@ module
 
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
-import ThreeBody.ClippedExistence
+import ThreeBody.ClippedDomain
 import ThreeBody.Collinear
 import ThreeBody.CouplingImpulse
 import ThreeBody.DeformReadout
@@ -53,6 +53,18 @@ open Spatial.Clip
 #print axioms Flight.unique
 #print axioms ordinary_iff
 #print axioms escape_iff
+#check Ticket.Accept.bound
+#check general_prediction
+#check global_iff
+#print axioms Plan.velocity_eq
+#print axioms Arc.reverse
+#print axioms Ticket.accepts_iff
+#print axioms Ticket.Accept.bound
+#print axioms Guard.beyond
+#print axioms open_domain
+#print axioms maximal
+#print axioms general_prediction
+#print axioms global_iff
 end
 
 section

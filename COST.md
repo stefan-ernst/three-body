@@ -1701,6 +1701,32 @@ same positions and velocities. The auxiliary flow never enters the
 certificate or the readout. Failure of one candidate proves nothing
 about existence.
 
+### Signed full-state query (TB-38)
+
+[Ticket](ThreeBody/ClippedState.lean) stores `H,N,d,n,M` as naturals.
+For `T < 0`, negate the launch velocities, test the horizon `|T|`,
+read at `−t` and negate the output velocities. For either orientation
+use the stronger budget `(2|T|+1)ρ ≤ 2⁻ᵖ`. The final velocity array
+is the launch velocity plus the last integrated force row, before
+the position integral. It uses the same degree bound but no outside
+factor `U`. No differentiation of approximate position data is needed.
+Lemma `Ticket.Accept.bound` gives absolute error at most `2⁻ᵖ/2` in
+every coordinate of both arrays for every `t` between zero and `T`.
+This is a simultaneous componentwise guarantee, not a bound of that
+size on the Euclidean norm of the 18-dimensional error.
+
+[ClippedDomain](ThreeBody/ClippedDomain.lean) proves that the set of
+admissible horizons is the maximal ordinary interval. A guard remains
+valid until the next unchecked node, so every admitted endpoint has
+room for extension; the precision budget may need refinement. Uniqueness
+on overlaps glues the solutions. At launch the two one-sided derivatives
+agree, giving ordinary derivatives there too. `general_prediction`
+identifies the exact trajectory with the uniform limit of any family of
+successful tables indexed by precision on each arc. `global_iff` needs
+certificates at all signed integer horizons, not a single certificate
+for an arbitrary bounded orbit. The benchmark below still charges for
+one distance on the restricted spatial launch.
+
 ### Cost boundary
 
 At fixed `H,N` take `n` growing as `p+log₂(1+T)` plus a launch-dependent

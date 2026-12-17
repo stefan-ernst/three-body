@@ -35,7 +35,7 @@ theorem Good.slot_mem (hp : p.Good F 0 n) (j k : ℕ) : p.slot j k ∈ F := by
   | add _ _ a b => exact F.add_mem (a hp.1) (b hp.2)
   | scale _ _ a => exact F.mul_mem hp.1 (a hp.2)
 
-theorem Good.collect (hp : p.Good F 0 n) (t : ℝ) : p.read n (U t) (S t) = p.eval t := by
+theorem Good.collect {d : ℕ} (hp : p.Good F d n) (t : ℝ) : p.read n (U t) (S t) = p.eval t := by
   induction p with
   | term r s =>
     simp only [Good] at hp

@@ -52,21 +52,28 @@ theorem free (d : ℕ) (i k : Body) :
   push_cast
   ring
 
+omit c in
+theorem kick_rep {d : ℕ} {q : Poly} {u : Curve} {f : Path 3} (i k : Body)
+    (row : Poly.Rep F 0 d q (fun t => ↑(f t i k)))
+    (reg : ContinuousOn (fun t => (Power.U t^2)⁻¹ • lift (f t)) ray)
+    (eq : ∀ t ≥ 0, u t = prim (fun t => (Power.U t^2)⁻¹ • lift (f t)) t) :
+    Poly.Rep F 1 (d+1) q.kick (fun t => axis i k (u t)) := by
+  apply row.kick.congr
+  intro s hs
+  rw [eq _ hs,prim,prim,← (axis i k).intervalIntegral_comp_comm (onArc reg le_rfl hs)]
+  apply intervalIntegral.integral_congr
+  intro r _
+  change ↑(f r i k) / Deform.U r^2 = (Power.U r^2)⁻¹ • (f r i k:ℂ)
+  rw [Complex.real_smul,Complex.ofReal_inv,Complex.ofReal_pow,div_eq_inv_mul]
+  rfl
+
 theorem propagate {d : ℕ} {q : Poly} {u : Curve} {f : Path 3} (i k : Body)
     (row : Poly.Rep F 0 d q (fun t => ↑(f t i k)))
     (reg : ContinuousOn (fun t => (Power.U t^2)⁻¹ • lift (f t)) ray)
     (eq : ∀ t ≥ 0, u t = prim (fun t => (Power.U t^2)⁻¹ • lift (f t)) t)
     (cu : ContinuousOn u ray) (ru : ∀ t ≥ 0, lift (part (u t)) = u t) :
     Poly.Rep F 0 (d+1) ((freeRow a i k).add q.kick.drift) (fun t => ↑(point a u t i k)) := by
-  have v : Poly.Rep F 1 (d+1) q.kick (fun t => axis i k (u t)) := by
-    apply row.kick.congr
-    intro s hs
-    rw [eq _ hs,prim,prim,← (axis i k).intervalIntegral_comp_comm (onArc reg le_rfl hs)]
-    apply intervalIntegral.integral_congr
-    intro r _
-    change ↑(f r i k) / Deform.U r^2 = (Power.U r^2)⁻¹ • (f r i k:ℂ)
-    rw [Complex.real_smul,Complex.ofReal_inv,Complex.ofReal_pow,div_eq_inv_mul]
-    rfl
+  have v := kick_rep (f:=f) i k row reg eq
   apply ((c.free _ i k).add v.drift).congr
   intro s hs
   rw [point,Complex.ofReal_add,Complex.ofReal_div]

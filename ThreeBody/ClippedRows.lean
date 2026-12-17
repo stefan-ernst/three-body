@@ -97,4 +97,20 @@ theorem generated (a : Input) (hw : w.natDegree ≤ d) (n : ℕ) :
       (force_rep hw ih a i k) (regular a w (cont a w n))
       (fun _ ht => integral_eq _ ht) (cont a w (n+1)) (fun _ hr => real_loop a w (n+1) hr)
 
+/-- The last kick is already computed when forming the position row. -/
+def impulseRow (a : Input) (w : Polynomial ℝ) (d : ℕ) : ℕ → Frame
+  | 0 => fun _ _ => Poly.C 0
+  | n+1 => fun i k => (forces a w d (table a w d n) i k).kick
+
+theorem impulse_rep (a : Input) (hw : w.natDegree ≤ d) (n : ℕ) (i k : Body) :
+    Poly.Rep ⊤ 1 (degree d n) (impulseRow a w d n i k)
+      (fun t => axis i k (loop a w n t)) := by
+  cases n with
+  | zero => simpa [loop,impulseRow] using
+      (Poly.Rep.const (F:=⊤) (d:=1) (n:=degree d 0) 0 (by simp))
+  | succ n =>
+    exact Contains.kick_rep (f:=fun t => model a w (point a (loop a w n) t)) i k
+      (force_rep hw (generated a hw n) a i k) (regular a w (cont a w n))
+      (fun _ ht => integral_eq _ ht)
+
 end ThreeBody.Spatial.Clip

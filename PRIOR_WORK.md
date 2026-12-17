@@ -1353,6 +1353,25 @@ Target simultaneous position and velocity errors in physical time
 without clock inversion. This is not a claim of first general
 prediction, a computable collision decision, or efficiency.
 
+**Result and comparison.** [ClippedState](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/ClippedState.lean)
+and [ClippedDomain](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/ClippedDomain.lean)
+give a five-integer certificate for any signed ordinary horizon, with
+simultaneous bounds for 18 coordinates throughout the interval. The
+finite node set leaves a gap beyond each endpoint. Extend the guard
+into that gap and glue the overlapping arcs by uniqueness. The exact
+motion is the uniform limit of any sequence of accepted tables at
+precisions `p = 0,1,…`. Global ordinary motion is equivalent to passing
+at all `±n` at any one fixed precision. No uniform scale is required.
+
+Rechecked `flyryan` main `421224c2`, its visible fork list and the
+pinned `SpatialForecast.arbitrary_time`. For nonzero angular momentum
+that theorem covers **positions even at binary collisions**; our
+physical-time state theorem stops at the first collision in either
+direction. The distinction is the direct power-log representation and
+the common state guarantee, not maximality or certification alone.
+The sufficient order remains prohibitive. No rounded search or general
+runtime comparison follows from uniform convergence.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks

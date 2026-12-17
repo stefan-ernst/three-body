@@ -74,9 +74,9 @@ theorem Flight.accept (s : Flight a x v T) (ht : 0 ≤ T)
 
 /-- The unknown orbit is used to prove termination, not to define any
 predicate in the search. The output plan itself meets the query budget. -/
-theorem Flight.complete (s : Flight a x v T) (ht : 0 ≤ T) (p : ℕ) :
+theorem Flight.complete_state (s : Flight a x v T) (ht : 0 ≤ T) (p : ℕ) :
     ∃ (h : ℕ) (c : Plan) (M : ℕ), c.H = h ∧ Ready a c.H ∧ Guard a c M T ∧
-      2*T*c.rate ≤ 1/2^p := by
+      (2*T+1)*c.rate ≤ 1/2^p := by
   obtain ⟨h,r,b⟩ := ((ready a).and (s.room ht)).exists
   have hp : 0 < (h:ℝ) := by linarith [r.1]
   obtain ⟨c,hc,ok,e⟩ := Plan.refine_order r.1
@@ -84,8 +84,14 @@ theorem Flight.complete (s : Flight a x v T) (ht : 0 ≤ T) (p : ℕ) :
   obtain ⟨f,z⟩ := le_min_iff.mp e
   obtain ⟨M,m⟩ := exists_nat_gt (4*c.H^4)
   refine ⟨h,c,M,hc,hc.symm ▸ r,s.accept ht (hc.symm ▸ r) ok (by rwa [hc]) m.le (hc.symm ▸ b),?_⟩
+  rwa [le_div_iff₀ (by positivity),mul_comm] at z
+
+theorem Flight.complete (s : Flight a x v T) (ht : 0 ≤ T) (p : ℕ) :
+    ∃ (h : ℕ) (c : Plan) (M : ℕ), c.H = h ∧ Ready a c.H ∧ Guard a c M T ∧
+      2*T*c.rate ≤ 1/2^p := by
+  obtain ⟨h,c,M,hc,r,g,z⟩ := s.complete_state ht p
+  refine ⟨h,c,M,hc,r,g,?_⟩
   have cp : 0 ≤ c.rate := by unfold Plan.rate; rw [hc]; positivity
-  rw [le_div_iff₀ (by positivity)] at z
   linarith
 
 def Hyperbolic (x : Path 3) :=

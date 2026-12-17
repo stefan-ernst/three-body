@@ -4,13 +4,14 @@ Newtonian gravity in three dimensions, with positive masses, `G = 1`, and
 labeled bodies 0, 1 and 2. The proofs use real numbers. `Orbit.lean` is a
 separate floating-point simulation.
 
-**Can we predict one quantity at a distant physical time without tracing
-the intervening orbit?** [Yes, in exact arithmetic on any
-collision-free interval](#what-if-the-launch-fails-both-tests).
+**Can we predict all positions and velocities at a distant physical time
+without tracing the intervening orbit?** [Yes, to any prescribed accuracy
+on the maximal collision-free interval](#what-if-the-launch-fails-both-tests).
+The Lean proof uses exact arithmetic and covers both time directions.
 For complete hyperbolic escape, one finite test on the launch suffices
 for all future horizons. The general construction is very expensive.
 
-[Read the eight-page research draft](paper/whole-curve.pdf) ·
+[Read the research draft](paper/whole-curve.pdf) ·
 [Source and reproduction instructions](paper/README.md)
 
 For every positive mass triple we give an orbit
@@ -133,18 +134,24 @@ the earlier, rapidly expanding launch.
 
 ## What if the launch fails both tests?
 
-The [general construction](ThreeBody/ClippedExistence.lean) certifies
+The [general construction](ThreeBody/ClippedDomain.lean) certifies
 existence along with the prediction. It needs no given minimum
-separation, direction of launch, energy sign or
-time of escape. It constructs a finite expression from positions,
+separation, direction of launch, energy sign or time of escape.
+It constructs a finite expression from positions,
 velocities and masses and checks that expression at a finite set of
 independent arguments. No computed state becomes another initial state.
 
-* **Any finite horizon.** `Spatial.Clip.ordinary_iff` proves that
-  an ordinary solution exists on `[0,T]` exactly when a finite test
-  passes at the requested precision. `Flight.unique` proves agreement
-  on all positions and velocities. `Guard.query` gives the distance
-  bound, including on bounded motion and slower escape.
+* **Any signed time.** `Spatial.Clip.general_prediction` gives a unique
+  motion on the maximal open interval around zero for every launch
+  with distinct positions. A [five-integer certificate](ThreeBody/ClippedState.lean)
+  exists at precision `p` exactly when `T` lies in that interval.
+  One table encloses each of the 18 state coordinates to width `2⁻ᵖ`
+  everywhere between zero and `T`. Any sequence of passing tables at
+  increasing precisions converges uniformly there to the same motion.
+* **All real times.** `global_iff` characterizes global ordinary motion by
+  certificates at every `±n` for natural `n`, even at one fixed precision.
+  This requires infinitely many conditions. It includes bounded and
+  chaotic orbits if they stay collision-free.
 * **One reusable test.** `escape_iff` says that a single finite
   `AllGuard` exists exactly when there is a global forward ordinary
   solution on which every distance divided by time tends to a strictly positive
