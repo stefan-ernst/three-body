@@ -57,6 +57,21 @@ lake exe orbit             # circular triangle with and without a vertical kick
 The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installed,
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
 
+## Can repeated returns be skipped?
+
+[Yes under an extra coding hypothesis](ThreeBody/ReturnPrefix.lean).
+Suppose a fixed orbit's returns follow a rule replacing each symbol by
+two symbols. If matching neighborhoods give nearly equal durations and
+pair distances at equal fractional phases, early segments can stand in
+for distant ones. The [clock](ThreeBody/ReturnClock.lean) adds durations
+by doubling and follows one branch to the requested physical time.
+Its error bound allows picking the wrong side of a return boundary.
+
+[`Play.lean`](Play.lean) exercises the algorithm on a synthetic sequence
+with `2^100` segments. We have not identified a nonperiodic rational
+Newtonian launch with the required coding and error bounds. See
+[what the reduction costs and assumes](COST.md#compressed-return-clock-tb-42).
+
 ## How many terms for a spatial launch?
 
 Let `P` and `V` be the nine initial position and velocity coordinates.

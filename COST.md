@@ -2068,3 +2068,91 @@ and a trial for `+1`. At `+1`, even 96/320 failed on this known escape.
   stability. It applies to this comparison, not to all prediction or
   even all residual methods. It does not lower-bound the working
   precision needed to generate a particular trial.
+
+## Compressed return clock (TB-42)
+
+**Question.** For one fixed launch, can we access a distant physical
+date without computing the states at all earlier returns? The following
+is a conditional reduction. The launch is not an arbitrary real oracle.
+Any algorithm claiming a result under TB-10 must derive the code and
+its guarantees from the stated input, or explicitly charge additional
+data. The [prior-work comparison](PRIOR_WORK.md#tb-42--a-fixed-launch-a-binary-date-and-a-variable-return-clock)
+distinguishes this question from varying the rational launch and from
+placing a hard language in a computable real velocity.
+
+### What is proved
+
+* Take a forward ordinary spatial solution, with every Cartesian velocity
+  component bounded in absolute value by `2^b/4`. Let the true section
+  dates `τ₀=0 < τ₁ < …` divide its future into segments. At phase
+  `u ∈ [0,1]` in segment `n`, the date is
+  `τₙ + u(τₙ₊₁−τₙ)`. Only rational phases are read.
+* The symbolic sequence is a two-sided fixed point of a length-two
+  substitution: `s(2n)=left(s(n))`, `s(2n+1)=right(s(n))`.
+  There are `a` symbols; the three symbols around zero seed the query.
+  One step doubles the number of segments, not their physical duration.
+* [ReturnWindow](ThreeBody/ReturnWindow.lean) encodes the radius-`L`
+  context at each segment using `a³ L` possible types for `L=2^k`.
+  Three ancestor symbols cover the previous, current and next blocks;
+  the offset selects the center. [ReturnPrefix](ThreeBody/ReturnPrefix.lean)
+  shows how to certify a constant `B` for this word: every triple at a
+  center in `[0,2B)` already occurs in `[0,B)`. Such a `B` exists by
+  finiteness. Doubling preserves coverage; every relevant window has
+  a representative centered in `[0,B L)`. The symbolic halo extends
+  `L` places on either side. No negative-time dynamics is required.
+* Supply approximate positive rational durations and a rational
+  phase-to-distance evaluator **only for the first `B L` segments**.
+  Let `μ>0` bound the approximate durations below. For rational
+  `0 ≤ t ≤ μ 2^d`, set `e = 2^−(p+d+b+3)`. Require each initial
+  duration and distance error to be at most `e`. Require that any
+  two matching windows have true durations within `e` and true
+  distances within `e` at equal phases. The last condition is about
+  the dynamics, not just the word.
+* The rational lookup therefore errs by at most `2e` per segment.
+  [ReturnClock](ThreeBody/ReturnClock.lean) stores exact sums of
+  approximate durations in a vector at each level. It visits one
+  child per level, subtracting the left total when moving right.
+  `Tracks.locate` finds a true instant at the selected phase within
+  `2^d · 2e` of the target, even when rounding changes the selected
+  segment. The pair distance changes at rate at most `2^b` by the
+  Cartesian speed bound. `Rule.Fixed.fromPrefix` proves a rational
+  answer with absolute error at most `2^−(p+1)`, hence interval width
+  at most `2^−p`. For dyadic output one can request one extra bit,
+  then round the two endpoints outwards on the `2^−(p+2)` grid.
+  The theorem ends at the rational error bound.
+
+### Cost and scope
+
+For fixed `μ`, choose `d = O(1+log(1+t))`, charging the input time
+denominator too. **If** a radius `n = O(p+d+b+1)` suffices for the
+variation test (for instance, uniform exponential decay with known
+constants), `Rule.size` allows `n < L ≤ 2n`. Thus only `O(B n)`
+initial segments are needed. This uses previous dynamics over a short
+prefix, not a whole-orbit approximation on the requested horizon.
+There is no such cost conclusion for arbitrary slow decay.
+
+With `w=a³L`, table setup uses `wd` rational additions and storage for
+`w(d+1)` rational totals. Descent takes `d` comparisons, at most `d`
+subtractions and one phase division. If all initial durations have
+`q`-bit numerators and a common `q`-bit denominator, totals need
+`O(q+d)` bits; subtraction and final division also pay the input
+time length. Unrelated denominators can instead require `O(B L q)`
+bits for a common scale. The simple lookup scans at most `B L`
+contexts per type, each of `2L+1` symbols with `O(k+1)` transitions
+per generated symbol. These are algorithm counts, not a formal
+bit-complexity theorem. Charge the finite triple test, prefix generation,
+local evaluator, precision refinements and proofs of coding and variation
+separately. An arbitrary supplied phase function could itself hide the
+prediction cost.
+
+**Regression.** The artificial rule `A→AB, B→AA`, with a third symbol
+padding the left, has approximate lengths 1 and 2. At even depth 100
+the total is `(4·2^100−1)/3`. Tests in [Play.lean](Play.lean) query
+the final quarter-offset, the endpoint, an out-of-bounds date and a tie.
+With `B=7`, `L=2` the lookup selects early center 3 for the final
+window `BAAAB`. The deliberately index-dependent readout checks which
+representative was used. These are exact arithmetic tests, not an
+observed three-body speedup. The theorem neither produces the coding
+for a given rational launch nor proves that its motion has small
+variation. Orientation recovery and full-state prediction would also
+require more than this one rotation-invariant observable.

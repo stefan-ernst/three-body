@@ -17,6 +17,8 @@ import ThreeBody.LogClock
 import ThreeBody.Prediction
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
+import ThreeBody.ReturnPrefix
+meta import ThreeBody.ReturnPrefix
 import ThreeBody.Scatter
 import ThreeBody.SpatialBoundary
 import ThreeBody.SpatialCertificate
@@ -27,6 +29,48 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+section
+open ReturnClock
+#check Rule.Fixed.forecast
+#print axioms Code.Tracks.locate
+#print axioms Code.Tracks.distance
+#print axioms Rule.Fixed.decode
+#print axioms Rule.Fixed.tracks
+#print axioms Rule.size
+#print axioms Rule.Fixed.forecast
+#print axioms Rule.covers_exists
+#print axioms Rule.Fixed.cover
+#print axioms Rule.Fixed.representative
+#print axioms Rule.Fixed.fromPrefix
+
+-- Period doubling: A → AB, B → AA. The terminal A at even depth
+-- has duration 1, B has duration 2. Skip across 2^100 leaves.
+private def periods : Code 2 := ⟨0,fun _ => 0,fun i => 1-i,#v[1,2]⟩
+private def lastDate : ℚ := (4 * 2^100 - 1)/3
+#guard periods.jump 100 (lastDate-1/4) (fun i u => i.val + u) == some (3/4)
+#guard periods.jump 100 lastDate (fun i u => i.val + u) == some 1
+#guard periods.jump 100 (lastDate+1/4) (fun _ u => u) == none
+#guard periods.jump 100 1 (fun i u => 2*i.val + u) == some 1
+
+-- Compile the radius-two windows of the same word (symbol 2 pads
+-- negative indices). The final centered window is BAAAB.
+private def substitution : Rule 3 :=
+  ⟨fun i => if i = 2 then 2 else 0, fun i => if i = 2 then 2 else 1-i⟩
+#guard substitution.query 1 100 (2,0,1) (fun z => 1 + (z 2).val)
+  (fun z u => (z 0).val + 2*(z 2).val + 4*(z 4).val + u) (lastDate-1/4) == some (23/4)
+
+-- Seven ancestor triples suffice (some repeat). Use just 14 early
+-- centers and a two-letter halo; query the same remote phase.
+private def early (n : ℤ) : Fin 3 :=
+  if n < 0 then 2 else substitution.descend 4 0 n
+private def contexts (i : Fin 14) := Rule.around 1 early i.val
+#guard ∀ i : Fin 14, ∃ j : Fin 7, Rule.triple early j.val = Rule.triple early i.val
+#guard substitution.query 1 100 (2,0,1)
+  (Rule.lookup contexts (fun i => 1 + (early i.val).val) 1)
+  (Rule.lookup contexts (fun i u => (i.val:ℚ) + u) (fun _ => 0))
+  (lastDate-1/4) == some (15/4)
+end
 
 section
 open Spatial.Clip

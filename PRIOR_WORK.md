@@ -1533,6 +1533,89 @@ usefulness for a particular query, not a general stopping rule.
 Retain TB-38 as the general ordinary-domain result; defer further
 producer tuning pending a different long-time error argument.
 
+## TB-42 · A fixed launch, a binary date and a variable return clock
+
+**Before implementation, 17 December 2026.** Rechecked GitHub first:
+`flyryan/three-body-lean` main `421224c2`, the Euler branch, issues/PRs
+and public forks. Compared the pinned texts below. Searches included
+three-body PSPACE, fast-forward, symbolic dynamics, Thue–Morse, automatic
+sequences and compressed random access, including Lean. Examples found:
+[Shadowhusky](https://github.com/Shadowhusky/three-body) studies periodic
+solutions, [Bešević](https://github.com/ivan-fr/three-body-choreographies-kam)
+checks conditional twist data, and [KAM-dev](https://github.com/scottnarmstrong/KAM-dev)
+addresses invariant tori. Neither a torus near a supplied embedding nor
+existence of a coding identifies the code of a specified rational launch.
+This sample cannot establish priority.
+
+* [Doron-Arad–Mossel v1, discussion p. 7](https://arxiv.org/pdf/2612.22767v1#page=7)
+  explicitly leaves the **fixed** initial system open. Their hard
+  rational inputs vary even at a fixed date. [Vasiliev–Pavlov](https://arxiv.org/pdf/1704.08762)
+  use initial-value oracles and a massless Sitnikov body.
+* The pinned research drafts [AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  and [AS](foundation/three-body-lean/docs/drafts/arbitrary_records.md)
+  already address fixed systems with **polynomial-time computable real**
+  velocities. AJ proposes an EXPTIME-complete height test even with
+  uniform clearance, by encoding a language in the velocity. That is
+  neither a rational launch nor a Lean proof of fixed-launch hardness.
+  [AW, especially (AW7)](foundation/three-body-lean/docs/drafts/exact_words_check.md)
+  and [AZ](foundation/three-body-lean/docs/drafts/word_clearance.md)
+  propose coding bounded reduced orbits by lineups. Agreement in a
+  radius `r` has exponentially small influence from outside; local
+  data can in principle be recovered without following the earlier
+  orbit. AW goes from word to launch, not arbitrary launch to word.
+  The physical duration varies from return to return.
+* [Bille et al.](https://arxiv.org/abs/1001.1565) and [FRAS](https://github.com/alancleary/FRAS)
+  already access compressed strings by subtree lengths. [Heuberger et al.,
+  Lemma 12](https://arxiv.org/html/2403.06589) give linear representations
+  for summatory functions of regular sequences. Exact counts by digit
+  recursion are established. Approximate return durations are not exact
+  character counts: even the identity of the current return can be wrong.
+
+**Decision.** Test an explicit, restricted representation: a binary
+substitution on finitely many types with rational approximate durations
+and local readout by fractional phase. Compute all type totals by
+doubling and descend a single branch at the requested date. Prove a
+physical error bound allowing wrong-side choices near boundaries. Charge
+the construction of the types and local data, which may depend on the
+accuracy and horizon. A useful Newtonian application still requires
+launch identification, effective local bounds and, for Cartesian
+coordinates in a rotating frame, orientation recovery. Do not assume
+the draft dynamics as an axiom or infer a fast algorithm for all launches.
+
+**Window cost.** The regular-sequence result above applies to each
+fixed finite window but does not itself give the cost as the window
+grows with precision. Rechecked AW's locality estimate and FRAS's
+`src/fras/cfg/random_access.cpp`. For a length-two substitution, use
+the previous, current and next ancestor symbols plus an offset in
+a block of length `L=2^k`. These determine a radius-`L` window. Prove
+the transition and readout identities rather than tabulating every
+possible length-`2L+1` word. This is a use of standard substitution
+structure, not a claim that automatic sequences are new.
+
+**Avoid future advice.** [Charlier–Rampersad–Shallit §9](https://arxiv.org/html/1102.3698v2)
+study the first appearance of every factor; [Goč, Theorem 89](https://hdl.handle.net/10012/7884)
+already gives a linear bound. Use a direct finite certificate here:
+check that doubling the first `B` ancestor triples introduces no new
+triple. Then any needed radius-`L` context at a nonnegative index has
+a representative in the first `B L` segments. Aim to replace the local
+decoder for all occurrences by values on just those initial segments
+plus a variation estimate between matching contexts.
+
+**Result and decision.** [Fixed.fromPrefix](ThreeBody/ReturnPrefix.lean)
+proves that reduction for a labeled pair distance, conditional on a
+two-sided substitution coding and estimates on matching windows. A
+boundary decision on the approximate clock need not identify the true
+return. `Tracks.locate` controls the physical instant instead. See the
+[precise hypotheses and accounting](COST.md#compressed-return-clock-tb-42).
+The synthetic period-doubling test is a regression of the algorithm.
+It does not realize AW or AZ. The result is compatible with AJ: an
+arbitrary language encoded by AJ need not have this substitution or
+locality. It does not resolve the fixed rational problem on p. 7 of
+Doron-Arad–Mossel. Next require a physical example or a specific
+obstruction to obtaining the coding **from the launch**, before any
+performance engineering. Do not infer the infinite word by fitting
+an observed finite prefix.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1) asks
