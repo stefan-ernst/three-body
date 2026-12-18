@@ -42,6 +42,15 @@ prediction radius. On paper the same exact grid gets within
 range through `2^(4B/3)`. [Lean transfer](scripts/contracts/RotationGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-128--submesh-proximity-by-physical-rotations).
 
+**TB-129 · Bound outer returns.** [R7-return](research/R7-return.md)
+recovers spin from energy and angular momentum. Two rotations skip
+order `R^(3/2)` outer turns with joint error `O(1/R)` through `R³`
+on initially circular coplanar Jacobi orbits. [Lean](ThreeBody/ReturningClock.lean)
+checks the mode, spin and phase estimates from explicit hypotheses;
+the Newtonian inputs and [replay](cmd/tidalclock/) error are on paper.
+Can an evolving eccentricity and mutual tilt supply the missing
+integral of spin without visiting the turns?
+
 **TB-126 · Resolve the third body's effect.** [R7-tide](research/R7-tide.md)
 derives a physical clock and an outer impulse directly from a spatial
 departure at separation `R`. The [evaluator](cmd/tidalclock/) gives
@@ -49,9 +58,7 @@ all 18 entries through `R³`; at `R=2²⁰` the oblique example resolves
 a `1.44` radian shift with joint state radius `1/256`. The
 [Lean contract](scripts/contracts/TidalClock.lean) checks the phase
 estimate from scalar inequalities. The Newtonian and arithmetic
-bounds are on paper. For repeated returns, can a launch correction
-control signed action drift **and its integral** without a list of
-encounters? The absolute decay estimates here use escape.
+bounds are on paper. The absolute decay estimates here use escape.
 
 **TB-116 · Mixed derivatives at every ordinary date.** [R19h](research/R19h.md)
 combines one rational safety check and four value searches. The

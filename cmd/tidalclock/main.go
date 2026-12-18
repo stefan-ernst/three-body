@@ -1,4 +1,4 @@
-// Command tidalclock evaluates R7-tide at one signed rational date.
+// Command tidalclock evaluates R7-tide or R7-return at one signed rational date.
 package main
 
 import (
@@ -37,7 +37,7 @@ func join(inner, outer, center vec) [3]vec {
 	return [3]vec{mid.plus(inner.scale(half)), mid.minus(inner.scale(half)), center.plus(outer.scale(half))}
 }
 
-func forecast(l blockrecord.Launch, date number) (blockrecord.Forecast, error) {
+func forecast(l blockrecord.Launch, date number, bound bool) (blockrecord.Forecast, error) {
 	f := blockrecord.Forecast{Launch: l, Time: date}
 	if l.Mass[0].Cmp(half) != 0 || l.Mass[1].Cmp(half) != 0 || l.Mass[2].Cmp(q(1)) != 0 {
 		return f, errors.New("expected masses 1/2 1/2 1")
@@ -59,31 +59,43 @@ func forecast(l blockrecord.Launch, date number) (blockrecord.Forecast, error) {
 		return f, errors.New("outer radius must be rational and at least 2^20")
 	}
 	n := y.scale(div(q(1), r))
-	w := n.dot(u)
-	if w.Cmp(q(1)) < 0 || w.Cmp(q(2)) > 0 || u.dot(u).Cmp(sq(w)) != 0 {
-		return f, errors.New("expected radial departure at speed 1 to 2 in the query direction")
-	}
 	r3 := mul(r, r2)
 	if t.Cmp(r3) > 0 {
 		return f, errors.New("date exceeds R^3")
 	}
 	bits := integer(r).BitLen()
-	f.P = bits - 13
 	a, b := n.dot(e), n.dot(v)
 	g := sub(sq(a), sq(b))
-	phi := add(t, div(mul(q(9), mul(g, t)), mul(q(4), r3)))
+	shift := mul(big.NewRat(9, 4), g)
+	var z, zd vec
+	if bound {
+		if bits < 102 {
+			return f, errors.New("bound return requires R >= 2^101")
+		}
+		jn := v.scale(a).minus(e.scale(b))
+		speed := u.dot(jn)
+		if add(sq(a), sq(b)).Cmp(q(1)) != 0 || speed.Sign() <= 0 ||
+			sq(speed).Cmp(div(q(2), r)) != 0 || u.dot(u).Cmp(sq(speed)) != 0 {
+			return f, errors.New("expected a coplanar prograde circular outer launch")
+		}
+		f.P = bits - 93
+		shift = sub(shift, q(1))
+		outer := mul(div(mul(t, speed), r), add(q(1), div(big.NewRat(3, 8), r2)))
+		c, s := rotate(outer, bits)
+		z = n.scale(c).plus(jn.scale(s)).scale(r)
+		zd = jn.scale(c).minus(n.scale(s)).scale(speed)
+	} else {
+		w := n.dot(u)
+		if w.Cmp(q(1)) < 0 || w.Cmp(q(2)) > 0 || u.dot(u).Cmp(sq(w)) != 0 {
+			return f, errors.New("expected radial departure at speed 1 to 2 in the query direction")
+		}
+		f.P = bits - 13
+		z, zd = departure(e.scale(a).plus(v.scale(b)), n, r, r3, w, t, bits)
+	}
+	phi := add(t, mul(shift, div(t, r3)))
 	c, s := rotate(phi, bits)
 	x := e.scale(c).plus(v.scale(s))
 	xd := v.scale(c).minus(e.scale(s))
-
-	proj := e.scale(a).plus(v.scale(b))
-	coeff := sub(q(1), mul(big.NewRat(5, 2), proj.dot(proj)))
-	impulse := proj.plus(n.scale(coeff)).scale(div(q(1), mul(q(4), mul(w, r3))))
-	h := div(q(1), mul(sq(w), r))
-	speed := mul(w, sub(q(1), mul(h, add(q(2), mul(h, add(q(2), mul(q(4), h)))))))
-	zd := n.scale(speed).plus(impulse)
-	log := logarithm(add(q(1), div(mul(speed, t), r)), bits)
-	z := n.scale(add(r, div(mul(q(2), log), sq(speed)))).plus(zd.scale(t))
 
 	pos := join(x, z, center.plus(drift.scale(date)))
 	vel := join(xd.scale(sign), zd.scale(sign), drift)
@@ -94,7 +106,18 @@ func forecast(l blockrecord.Launch, date number) (blockrecord.Forecast, error) {
 	return f, nil
 }
 
-func run(launch, date string, check bool, in io.Reader, out io.Writer) error {
+func departure(proj, n vec, r, r3, w, t number, bits int) (vec, vec) {
+	coeff := sub(q(1), mul(big.NewRat(5, 2), proj.dot(proj)))
+	impulse := proj.plus(n.scale(coeff)).scale(div(q(1), mul(q(4), mul(w, r3))))
+	h := div(q(1), mul(sq(w), r))
+	speed := mul(w, sub(q(1), mul(h, add(q(2), mul(h, add(q(2), mul(q(4), h)))))))
+	zd := n.scale(speed).plus(impulse)
+	log := logarithm(add(q(1), div(mul(speed, t), r)), bits)
+	z := n.scale(add(r, div(mul(q(2), log), sq(speed)))).plus(zd.scale(t))
+	return z, zd
+}
+
+func run(launch, date string, bound, check bool, in io.Reader, out io.Writer) error {
 	l, err := blockrecord.ParseLaunch(launch)
 	if err != nil {
 		return err
@@ -103,11 +126,15 @@ func run(launch, date string, check bool, in io.Reader, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	f, err := forecast(l, t)
+	f, err := forecast(l, t, bound)
 	if err != nil {
 		return err
 	}
-	record := f.TideString() + "\n"
+	name, format := "Tide.1", f.TideString
+	if bound {
+		name, format = "Return.1", f.ReturnString
+	}
+	record := format() + "\n"
 	if check {
 		got, err := io.ReadAll(io.LimitReader(in, int64(len(record)+1)))
 		if err != nil {
@@ -116,7 +143,7 @@ func run(launch, date string, check bool, in io.Reader, out io.Writer) error {
 		if string(got) != record {
 			return errors.New("forecast does not match replay")
 		}
-		_, err = fmt.Fprintf(out, "Tide.1 replay matched; joint radius 2^-%d\n", f.P)
+		_, err = fmt.Fprintf(out, "%s replay matched; joint radius 2^-%d\n", name, f.P)
 		return err
 	}
 	_, err = io.WriteString(out, record)
@@ -127,8 +154,9 @@ func main() {
 	launch := flag.String("launch", "", "exact TB1L launch record")
 	date := flag.String("time", "", "signed rational physical date")
 	check := flag.Bool("check", false, "compare stdin with exact replay")
+	bound := flag.Bool("bound", false, "use the two returning clocks instead of radial departure")
 	flag.Parse()
-	if err := run(*launch, *date, *check, os.Stdin, os.Stdout); err != nil {
+	if err := run(*launch, *date, *bound, *check, os.Stdin, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

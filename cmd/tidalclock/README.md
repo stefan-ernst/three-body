@@ -1,4 +1,31 @@
-# tidalclock · TB-126
+# tidalclock · direct prediction for a hierarchical triple
+
+## Bound outer returns (TB-129)
+
+`-bound` evaluates [R7-return](../../research/R7-return.md). Both
+Jacobi orbits start circular in the same plane and direction. The
+outer velocity relative to the inner midpoint must be `√(2/R) Jn`,
+where `n` is the launch direction from that midpoint and `J` is a
+quarter turn from the inner relative position to its velocity.
+Require rational `R≥2^101`, `|T|≤R³`. The common mass, frame and
+record conventions are below. `TB1S Return.1` uses
+`p=⌊log₂ R⌋−92` for the joint Euclidean radius `2^−p`.
+
+Example: at `R=2^101`, `T=2^303`, the predicted inner shift is
+`5/4` radians and the joint radius is `1/512`.
+
+```sh
+launch='TB1L G1 0 1/2 1/2 1 1/2 0 0 -1/2 0 0 2535301200456458802993406410752 0 0 0 1/2 0 0 -1/2 0 0 1/1125899906842624 0'
+date=16296287810675888690147565507275025288411747149327490005089123594835050398106693649467179008
+go run ./cmd/tidalclock -bound -launch "$launch" -time "$date" |
+  go run ./cmd/tidalclock -bound -check -launch "$launch" -time "$date"
+```
+
+The [Lean reductions](../../ThreeBody/ReturningClock.lean) check the
+mode, spin and angle calculations from explicit hypotheses. The full
+physical error proof and bit analysis are on paper.
+
+## Radial departure (TB-126)
 
 Predict all three positions and velocities from one rational launch and
 a physical date. Example: `R=2²⁰`, `t=R³`, departure direction
