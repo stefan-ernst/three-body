@@ -69,6 +69,10 @@ polynomial-in-`n` real tangent growth at **all mesh lengths**,
 implied by uniform state width across rational dates, not given
 by multiplying the individual ladder bounds. It retains the
 dyadic residual fits even when there is no paired reduction.
+The scalar guard of [R20d](research/R20d.md) controls distance
+without resolving the direction of a normal perturbation. Its
+size estimate alone cannot be substituted for the four narrow
+endpoint enclosures here; see the rotating example in its §1.
 [Lean](ThreeBody/EndpointArea.lean) covers mixed area, pairing
 and normal propagation with given subproduct bounds. The complex
 extension, physical application and cost analysis are on paper.
@@ -241,6 +245,68 @@ and the inverse-frame estimate. Synthesis, Newtonian specialization,
 analytic margins and bit work are paper proofs. [R16f](research/R16f.md)
 gives a shared approximation under different hypotheses, not the
 probe-domain discovery needed beyond these cells.
+
+## TB-107 · Bounding distance instead of fitting the response
+
+**Before implementation, 18 December 2026.** [R20c](research/R20c.md)
+uses fits to the residual derivative. Does a real norm bound buy
+these fits, or can the state be certified by another argument?
+
+* [R14d §10](paper/interval-reset.typ) rules out a complex strip
+  for a rotating analytic Hamiltonian pair. Check a **real** level
+  set obstruction using the range of the integrated angle, also
+  for narrow endpoint relations. [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+  bounds sign complexity after eliminating fixed-dimensional witnesses.
+  That example is not Newtonian.
+* [Bochi–Navas Thm 1.1](https://arxiv.org/pdf/1301.5464) gives
+  almost isometric continuous metrics for uniform two-sided
+  subexponential growth. It supplies neither a polynomial description
+  at tolerance inverse in the date nor a search on an unknown carrier.
+  [R14 §6](paper/date-metric.typ) uses separating cuts on a trial
+  torus. Pinned [BJ](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+  at `dcfa48c` prices rational rounding of ellipsoids.
+* [JuliaReach TMJets](https://github.com/JuliaReach/ReachabilityAnalysis.jl/blob/00760867ac82bbf3aa448e34b9d2e5f4c998aa4c/src/Algorithms/TMJets/TMJets21a/post.jl#L29-L50)
+  calls validated integration on the supplied set. Pinned
+  [SpatialFamilyCases.replay](foundation/three-body-lean/ThreeBody/SpatialFamilyCases.lean)
+  folds a list of panels. [EndpointLeaf](ThreeBody/EndpointLeaf.lean)
+  permits a different kind of test: bound a scalar at the two ends
+  of a short physical cell, then double the inequality with the
+  endpoint relation. TB-98 is testing derivatives on paired quotients;
+  TB-104 addresses algebraic laws and TB-105 recovers tangent probes.
+
+**Decision.** On a compact analytic carrier use R20c state width
+alone for fitting values. Enclose *all* near starts in a common
+thin tube, filtering their endpoints by one scalar with a small
+per-cell loss. Try to synthesize it by linear cuts given only static
+tube approximations; derive its existence from a metric on the
+normal quotient. Price separately certificate size, finding a
+certificate, and what is missing under a real norm bound alone.
+
+**Before the state construction.** Use the same separating cuts
+for the state coefficients as for the scalar. Compare with every
+old middle within a small radius of the old fit, inside the static
+tube. The old coefficients are frozen, so the new inequalities
+are linear. [R16h §§2–4](research/R16h.md) now controls the paired
+quotient before testing the residual. Use a discounted sum there
+and rescale a metric on the residual to accommodate coupling.
+The [R20b v2](research/R20b.md) law extension is independent of
+this change; use rational laws here.
+
+**Result.** [R20d](research/R20d.md) proves exponential real sign
+complexity on R14d's abstract rotation. Even an arbitrarily narrow
+input fibre family exhibits the obstruction if the required error
+is smaller than half its radius. This does not decide the Newtonian
+case. The positive direction uses a scalar on the normal quotient
+and a state fit with **larger** error than the input thickness.
+It gives short physical certificates under a metric hypothesis
+including rotating residuals. The separating-cut search needs
+efficient static tube descriptions, unlike R20c; the existence
+of short certificates does not. [R19e](research/R19e.md)'s finer
+probe accuracy does not follow from these bands. [Lean](ThreeBody/EndpointGuard.lean)
+checks the scalar and state composition, secant reduction and
+real root count; analytic transfer and complexity are on paper.
+Growth alone still does not give a proved scalar budget for a
+general Newtonian residual.
 
 ## TB-103 · Only the doubling dates
 

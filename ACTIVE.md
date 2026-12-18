@@ -25,6 +25,15 @@ directions without that extra hypothesis?
 [Lean reductions](ThreeBody/EndpointArea.lean) ·
 [Comparison](PRIOR_WORK.md#tb-110--second-derivatives-from-a-thin-endpoint-fit).
 
+**TB-107 · Bound distance without fitting a rotation.** [R20d](research/R20d.md)
+shows that a unit response can require exponential real sign complexity
+in analytic Hamiltonian dynamics. For Newtonian motion a scalar guard
+can replace direction fits under a normal metric hypothesis. Can
+real growth give such guards, and can the search discover the static
+neighbourhoods it needs?
+[Lean composition](ThreeBody/EndpointGuard.lean) ·
+[Comparison](PRIOR_WORK.md#tb-107--bounding-distance-instead-of-fitting-the-response).
+
 **TB-105 · Room for local probes.** [R19e](research/R19e.md)
 thickens the coarse endpoint domains before restriction to the leaf.
 Both halves start inside the next buffer. R20b tubes give two
