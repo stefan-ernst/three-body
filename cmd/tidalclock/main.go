@@ -1,4 +1,4 @@
-// Command tidalclock evaluates R7-tide or R7-return at one signed rational date.
+// Command tidalclock evaluates a hierarchical clock at one signed rational date.
 package main
 
 import (
@@ -155,8 +155,19 @@ func main() {
 	date := flag.String("time", "", "signed rational physical date")
 	check := flag.Bool("check", false, "compare stdin with exact replay")
 	bound := flag.Bool("bound", false, "use the two returning clocks instead of radial departure")
+	k := flag.Int64("spatial", 0, "positive k for the asymptotic spatial formula at R=2k²")
+	order := flag.Int("order", 10, "degree of the spatial slow-time Taylor polynomial")
 	flag.Parse()
-	if err := run(*launch, *date, *bound, *check, os.Stdin, os.Stdout); err != nil {
+	var err error
+	switch {
+	case *k != 0 && (*bound || *check):
+		err = errors.New("spatial output is an asymptotic estimate, not a replay record")
+	case *k != 0:
+		err = spatial(*launch, *date, *k, *order, os.Stdout)
+	default:
+		err = run(*launch, *date, *bound, *check, os.Stdin, os.Stdout)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

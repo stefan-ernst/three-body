@@ -1,5 +1,6 @@
 import ThreeBody.TidalClock
 import ThreeBody.ReturningClock
+import ThreeBody.SecularClock
 
 namespace Review
 open Set
@@ -55,5 +56,39 @@ theorem returns {θ d h C S : ℝ → ℝ} {a β γ T U V W : ℝ}
     |θ T - θ 0 - (1 - β + 3*a*C 0)*T| ≤ 2*|d T| +
       |3*a+γ| * |S T - S 0| + (3*U + V + |3*a+γ| * W)*T :=
   ThreeBody.ReturningClock.phase time origin smooth energy radial beat
+
+-- The mean action may drift. Neither its values after launch nor
+-- the phase error are bounded in the premises.
+theorem action {T ω c A D : ℝ} {φ z u : ℝ → ℝ}
+    (time : 0 ≤ T) (start : |z 0 - c| ≤ A) (drift : 0 ≤ D)
+    (small : |c| + (A+D*T) ≤ 1/2)
+    (dz : ∀ t ∈ Icc 0 T, HasDerivAt z (u t) t)
+    (bound : ∀ t ∈ Icc 0 T, |u t| ≤ D)
+    (rate : ∀ t ∈ Icc 0 T, HasDerivAt φ (ω / (1+z t)^3) t) :
+    |φ T - φ 0 - ω*(1-3*c)*T| ≤
+      |ω| * (3*(A+D*T) + 96*(|c| + (A+D*T))^2)*T :=
+  ThreeBody.SecularClock.action time start drift small dz bound rate
+
+theorem recoil {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x u : ℝ → E} {y v : ℝ → F} {T d K b M : ℝ}
+    (time : 0 ≤ T) (scale : 0 < d) (small : d ≤ 1) (lip : 0 ≤ K)
+    (initial : ‖x 0‖ ≤ M ∧ ‖y 0‖ ≤ d*M)
+    (dx : ∀ t ∈ Icc 0 T, HasDerivAt x (u t) t)
+    (dy : ∀ t ∈ Icc 0 T, HasDerivAt y (v t) t)
+    (defect : ∀ t ∈ Icc 0 T, ‖u t‖ ≤ K*(‖x t‖+‖y t‖)+b ∧
+      ‖v t‖ ≤ d*(K*(‖x t‖+‖y t‖)+b)) :
+    ‖x T‖ ≤ gronwallBound M (2*K) b T ∧ ‖y T‖ ≤ d*gronwallBound M (2*K) b T :=
+  ThreeBody.SecularClock.recoil time scale small lip initial dx dy defect
+
+open scoped RealInnerProductSpace
+
+theorem nonradial {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {H H₀ h h₀ : E} {r B σ : ℝ} (pos : 0 < r)
+    (total : H + r • h = H₀ + r • h₀) (outer : ‖H‖ = ‖H₀‖)
+    (live : 0 < ‖H₀‖) (tilt : σ*‖H₀‖ ≤ |⟪H₀,h₀⟫|)
+    (launch : ‖h₀‖ ≤ B) (cap : ‖h‖ ≤ B) (small : r*B^2 ≤ σ*‖H₀‖) :
+    σ/2 ≤ ‖h‖ :=
+  ThreeBody.SecularClock.nonradial pos total outer live tilt launch cap small
 
 end Review

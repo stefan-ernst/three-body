@@ -61,7 +61,9 @@ transfer at the `3/2` exponent.
 coefficient from scalar differential inequalities, including the two
 oscillating moments. For returns it also checks the mode estimate with
 instantaneous rates, spin recovery from conserved quantities and the
-two-clock phase estimate. Newtonian inputs remain on paper.
+two-clock phase estimate. For R7-spatial it checks the phase shear
+from fractional action error, weighted stability and the nonradial
+bound from angular momentum. Newtonian inputs remain on paper.
 [Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also

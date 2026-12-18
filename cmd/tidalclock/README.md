@@ -1,5 +1,28 @@
 # tidalclock · direct prediction for a hierarchical triple
 
+## Moving orbital planes and eccentricity (TB-133)
+
+`-spatial k` evaluates the [R7-spatial](../../research/R7-spatial.md)
+formula for masses `(1/2,1/2,1)`, semimajor axes `1` and `R=2k²`
+and rational normalized outer angular momentum length. The program
+uses exact rational coefficients of one slow-time Taylor polynomial,
+then translates the two Kepler phases. The launch below has both
+eccentricities `3/5`, mutual inclination cosine `2/3`, `R=2³¹`,
+and `T=R³/1024`.
+
+```sh
+launch='TB1L G1 0 1/2 1/2 1 1/5 0 0 -1/5 0 0 8589934592/15 4294967296/15 -8589934592/15 0 1 0 0 -1 0 -1/24576 1/24576 -1/49152'
+go run ./cmd/tidalclock -spatial 32768 -launch "$launch" -time 9671406556917033397649408 -order 10
+```
+
+Output: nine rational position entries and nine velocity entries, in
+body order. **Estimate only.** There is no certified radius or `-check`
+mode for this branch. It accepts signed `|T|≤R³` and degrees 1–64,
+and rejects a Kepler correction outside the `4/5` contraction cap.
+The local polynomial may be inadequate even inside those limits.
+The asymptotic theorem has additional compactness hypotheses and
+uses a disk transformation for longer slow times.
+
 ## Bound outer returns (TB-129)
 
 `-bound` evaluates [R7-return](../../research/R7-return.md). Both

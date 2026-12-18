@@ -129,6 +129,7 @@ import ThreeBody.SquareRoots
 import ThreeBody.Survivor
 import ThreeBody.TidalClock
 import ThreeBody.ReturningClock
+import ThreeBody.SecularClock
 import ThreeBody.TorusBlocks
 import ThreeBody.TurnIndex
 import ThreeBody.UniformError
@@ -143,6 +144,9 @@ open ThreeBody
 #print axioms ReturningClock.spin
 #print axioms ReturningClock.radial
 #print axioms ReturningClock.phase
+#print axioms SecularClock.action
+#print axioms SecularClock.recoil
+#print axioms SecularClock.nonradial
 
 #print axioms PredictionTarget.wide_node_fraction
 #print axioms EndpointCell.reciprocal

@@ -23,6 +23,56 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-133 · Spatial clocks through secular change
+
+**Before implementation.** Can an eccentric, mutually inclined pair
+of ellipses change shape by a fixed amount while a launch-only formula
+retains *absolute* Cartesian accuracy through growing numbers of
+outer returns?
+
+* [Zhao §§2.3, 3, Prop. 3.1](https://arxiv.org/abs/1308.5529) already
+  eliminates the two rapid angles asynchronously to any fixed order.
+  His Delaunay chart stays away from circular and horizontal ellipses.
+  The near-identity estimate for the complete map is too coarse to
+  insert the initial actions unchanged into both Kepler frequencies.
+  [Avendaño Camacho et al. §3, Thm 5.2](https://doi.org/10.1088/1751-8113/46/39/395201)
+  give an intrinsic primitive for periodic Hamiltonian actions. Use
+  two such actions on the Cartesian pairs, without eliminating nodes.
+* [Tremaine (5),(22),(64)](https://arxiv.org/abs/2304.01257) and
+  [Luo, Katz and Dong §III](https://arxiv.org/abs/1601.04345)
+  explain the nonlinear quadrupole correction and errors made by
+  bare double averaging. [kozai](https://github.com/joe-antognini/kozai/blob/6a133e0/kozai/delaunay.py#L398)
+  integrates secular elements without both mean anomalies. The pin's
+  [ellipse solver](foundation/three-body-lean/ThreeBody/SpatialKeplerInverse.lean)
+  proves inverse properties by choice. [R7-return](research/R7-return.md)
+  keeps the launch correction but uses a planar spin identity.
+
+**Decision.** Put `d=R^(−1/2)`. Recover the inner and outer launch
+actions to leading orders `d⁶,d⁴` separately. Fold the resulting
+frequency changes into one Cartesian slow Hamiltonian. Check whether
+outer homogeneity cancels the double average in its phase coefficient.
+Require normalized errors `O(d²)` inside and `O(d³)` outside on a
+fixed slow interval, including the unequal-mass term and outer recoil.
+Check the phase transfer in Lean. Test the lift at an exact inclined
+launch with nonzero eccentricity derivative and against the circular
+coplanar coefficients: a missing mean, wrong sign or loss of an
+invariant falsifies the calculation. Stop after these and repository
+checks. No integration of a comparison orbit or priority claim.
+
+**Result.** [R7-spatial](research/R7-spatial.md) gives the action
+shifts separately and absorbs both into a lifted quadrupole field.
+Outer homogeneity leaves `−3A₀/P₀` in the explicit phase term
+(`A₀` is the inner average at the actual outer launch). The slow
+comparison keeps recoil and the outer position scale. The
+[classical strip map](https://arxiv.org/abs/2103.12839) is used
+only after removing both rapid clocks. The resulting polynomial
+bit cost through `log log R` secular units is on paper; increasing
+the series order alone does not remove the physical defect at fixed
+`R`. [Lean](ThreeBody/SecularClock.lean) checks the transfer estimates.
+[Exact tests](cmd/tidalclock/spatial_test.go) recover the coplanar
+coefficients, the inclined eccentricity slope and conservation through
+degree four. Signed finite readout passed; it is an estimate.
+
 ## TB-129 · Two physical clocks through repeated outer returns
 
 **Before implementation.** Replace departure in [R7-tide](research/R7-tide.md)

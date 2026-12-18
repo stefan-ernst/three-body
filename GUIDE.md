@@ -288,6 +288,12 @@ orbits. At `R=2^101` and `T=R³` the [bound example](cmd/tidalclock/README.md)
 has joint radius `1/512` after order `2^152` radians of outer motion.
 The paper proof uses the [Lean mode and phase estimates](ThreeBody/ReturningClock.lean).
 
+[R7-spatial](research/R7-spatial.md) allows both ellipses to be eccentric
+and mutually inclined. The initial action corrections are part of the
+slow generator. [Run the tilted example](cmd/tidalclock/README.md)
+for an estimate of all 18 entries. Its error theorem is asymptotic
+as the outer semimajor axis grows, with no certified finite radius.
+
 ## Can repeated returns be skipped?
 
 [Yes under an extra coding hypothesis](ThreeBody/ReturnPrefix.lean).
