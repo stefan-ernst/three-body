@@ -24,8 +24,9 @@ def bias {𝕜 : Type} [Field 𝕜] (x : Coord → 𝕜) (e : Body) :=
 private theorem frozen {q w b : ℝ → ℝ}
     (dq : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt q (2*b t) t)
     (dw : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt w (-(w t)^3*b t) t)
-    (cb : ContinuousOn b (Icc 0 1)) (hw : w 0 ≠ 0) :
-    w 1 ≠ 0 ∧ (w 1 ^ 2)⁻¹ - q 1 = (w 0 ^ 2)⁻¹ - q 0 := by
+    (cb : ContinuousOn b (Icc 0 1)) (hw : w 0 ≠ 0)
+    {T : ℝ} (ht : T ∈ Icc (0:ℝ) 1) :
+    w T ≠ 0 ∧ (w T ^ 2)⁻¹ - q T = (w 0 ^ 2)⁻¹ - q 0 := by
   let c := (w 0 ^ 2)⁻¹ - q 0
   let e := fun t => w t ^ 2 * (q t + c) - 1
   let A := fun t => -2*w t^2*b t
@@ -43,38 +44,44 @@ private theorem frozen {q w b : ℝ → ℝ}
     (K := L) (fun t ht => by
       rw [norm_mul]
       exact mul_le_mul_of_nonneg_right (hL _ (mem_image_of_mem _ (Ico_subset_Icc_self ht)))
-        (norm_nonneg _)) 1 (right_mem_Icc.mpr zero_le_one)
-  have eq : w 1^2*(q 1+c) = 1 := sub_eq_zero.mp last
-  have ne : w 1 ≠ 0 := by intro h; simp [h] at eq
+        (norm_nonneg _)) T ht
+  have eq : w T^2*(q T+c) = 1 := sub_eq_zero.mp last
+  have ne : w T ≠ 0 := by intro h; simp [h] at eq
   refine ⟨ne,?_⟩
-  have inv : (w 1^2)⁻¹ = q 1 + c := by
+  have inv : (w T^2)⁻¹ = q T + c := by
     apply mul_left_cancel₀ (pow_ne_zero 2 ne)
     rw [eq,mul_inv_cancel₀ (pow_ne_zero 2 ne)]
   rw [inv,add_sub_cancel_left]
 
-theorem cell_bias {m : Body → ℚ} {h : ℚ} {R : ℝ} {x y : Z}
-    (arc : Cell.Arc m h R x y) (e : Body) (hx : x (.inr e) ≠ 0) :
-    y (.inr e) ≠ 0 ∧ bias y e = bias x e := by
-  obtain ⟨z,rfl,rfl,dz⟩ := arc
+theorem path_bias {m : Body → ℚ} {h : ℚ} {R : ℝ} {z : ℝ → Z}
+    (dz : ∀ t ∈ Icc (0:ℝ) 1, ‖z t‖ ≤ R ∧ HasDerivAt z (vector m h (z t)) t)
+    (e : Body) (hx : z 0 (.inr e) ≠ 0) {T : ℝ} (ht : T ∈ Icc (0:ℝ) 1) :
+    z T (.inr e) ≠ 0 ∧ bias (z T) e = bias (z 0) e := by
   let p := fun j t => pos (z t) (right e) j - pos (z t) (left e) j
   let v := fun j t => vel (z t) (right e) j - vel (z t) (left e) j
   let b := fun t => (h:ℝ) * ∑ j, p j t * v j t
   have cont : ContinuousOn z (Icc 0 1) := fun t ht => (dz t ht).2.continuousAt.continuousWithinAt
   have cb : ContinuousOn b (Icc 0 1) := by unfold b p v pos vel; fun_prop
   refine frozen (q := fun t => squareGap (z t) e) (w := fun t => z t (.inr e))
-    ?_ ?_ cb hx
+    ?_ ?_ cb hx ht
   · intro t ht
     have dp (j) : HasDerivAt (p j) ((h:ℝ)*v j t) t := by
       have d := hasDerivAt_pi.mp (dz t ht).2
       apply ((d (.inl (.inl (right e,j)))).sub (d (.inl (.inl (left e,j))))).congr_deriv
-      simp [v,field,mul_sub]
+      simp [v,vector,field,mul_sub]
     apply (HasDerivAt.fun_sum (u := Finset.univ) (fun j _ => (dp j).pow 2)).congr_deriv
     simp only [b,Finset.mul_sum]
     exact Finset.sum_congr rfl (fun j _ => by norm_num; ring)
   · intro t ht
     apply (hasDerivAt_pi.mp (dz t ht).2 (.inr e)).congr_deriv
-    simp only [field,Pi.smul_apply,smul_eq_mul,b,p,v]
+    simp only [vector,field,Pi.smul_apply,smul_eq_mul,b,p,v]
     ring
+
+theorem cell_bias {m : Body → ℚ} {h : ℚ} {R : ℝ} {x y : Z}
+    (arc : Cell.Arc m h R x y) (e : Body) (hx : x (.inr e) ≠ 0) :
+    y (.inr e) ≠ 0 ∧ bias y e = bias x e := by
+  obtain ⟨z,rfl,rfl,dz⟩ := arc
+  exact path_bias (m := m) (h := h) dz e hx (right_mem_Icc.mpr zero_le_one)
 
 theorem graph_bias (x v : Body → Vec 3) (e : Body) : bias (graph x v) e = 0 := by
   unfold bias squareGap pos

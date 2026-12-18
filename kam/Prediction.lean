@@ -1,7 +1,7 @@
 module
 
 public import SpatialKAM
-public import ThreeBody.PredictionGround
+public import ThreeBody.PredictionStamp
 import Mathlib.Tactic.FinCases
 
 /-! Optional TB-71 → TB-73 bridge. See research/R16-integration.md
@@ -124,5 +124,20 @@ theorem of_planetary_geometry (d : Secular) (A : SpatialKAM.Chart d)
 
 #check of_planetary_geometry
 #print axioms of_planetary_geometry
+
+/-- Version 6. The remaining coordinate condition is static: its rows
+refer only to the embedded torus, not to any step size or flow. -/
+theorem of_planetary_static (d : Secular) (A : SpatialKAM.Chart d)
+    (cols : BlockLearn.Binary.Trial.Columns) (out : BlockLearn.Binary.Trial.Readout)
+    (check : BlockLearn.Binary.Trial.Verifier)
+    {cap : ℝ} (hc : 0 < cap)
+    (geom : ∀ μ : ℚ, 0 < μ → (μ : ℝ) < cap →
+      ∀ w K, Physical μ w K → StaticGeometry μ K) : R16c := by
+  apply of_planetary_geometry d A cols out check hc
+  intro μ hm small w K phys
+  exact (geom μ hm small w K phys).geometry (physical_turns phys) (physical_image phys 0)
+
+#check of_planetary_static
+#print axioms of_planetary_static
 
 end ThreeBody.PredictionTarget

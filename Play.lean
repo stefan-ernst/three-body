@@ -33,7 +33,7 @@ import ThreeBody.PhaseExample
 import ThreeBody.PinnedTorus
 import ThreeBody.PlanetaryBlocks
 import ThreeBody.Prediction
-import ThreeBody.PredictionGround
+import ThreeBody.PredictionStamp
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
@@ -358,6 +358,21 @@ open ThreeBody
 #print axioms PredictionTarget.Atlas.last
 #print axioms PredictionTarget.Atlas.fixed
 #print axioms PredictionTarget.Geometry.frames
+#print PredictionTarget.StaticGeometry
+#print PredictionTarget.StaticRows
+#print axioms PredictionTarget.joint_hol
+#print axioms PredictionTarget.slice_smooth
+#print axioms PredictionTarget.slice_eq
+#print axioms PredictionTarget.path_graph
+#print axioms PredictionTarget.Room.variational
+#print axioms PredictionTarget.step_symplectic
+#print axioms PredictionTarget.cell_moment
+#print axioms PredictionTarget.step_moment
+#print axioms PredictionTarget.launch_span
+#print axioms PredictionTarget.sheet_stamp
+#print axioms PredictionTarget.StaticRows.pushed
+#print axioms PredictionTarget.Atlas.middle
+#print axioms PredictionTarget.StaticGeometry.geometry
 
 #print axioms TorusBlocks.fiber_iff
 #print axioms TorusBlocks.finite_fiber

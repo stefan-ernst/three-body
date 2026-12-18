@@ -373,6 +373,42 @@ derivative identity for the middle ten components. Prop. 2.9 is not
 itself a proof of this chart for the undamped Newtonian lift. See
 [the proof map](research/R16-integration.md#version-5-a-one-cell-test-for-both-long-estimates).
 
+**TB-73 v6 before implementation: the actual cell derivative.**
+[Chenciner–Féjoz §1.1 (VE)](https://arxiv.org/pdf/0807.0427)
+gives the spatial linearized force before the planar specialization.
+[`LaunchVariation.wronskian`](ThreeBody/LaunchVariation.lean) already
+proves preservation of the mass pairing for solutions of those
+equations. It still requires proving that the derivative of the
+signed series on the physical graph is such a solution. TB-75
+[`JetSeam.U_sum`](ThreeBody/JetSeam.lean) works at a mesh endpoint;
+the foundation `dcfa48c` `SpaceNewtonTransportEdge` bounds individual
+terms, and TaylorIntegration.jl `9f64c6a` recurses to finite order.
+To get the entire cell, insert a complex time variable in the series.
+On a unit ball around real cell times the order bound becomes
+`R/2^j`. Apply `analytic_series`, identify the real restriction at
+each partial time by the TB-74 telescoping remainder, then use
+Mathlib `fc4f59e5` `ContDiffAt.isSymmSndFDerivAt` to commute the
+launch and physical-time derivatives. The aim is an exact endpoint
+pairing, without a numerical sensitivity computation.
+
+**Middle rows before implementation.** [R16a §1](research/R16a.md)
+uses two components of spin in addition to the phase pairings.
+`Solves.angular_deriv` proves zero torque on physical solutions;
+foundation `dcfa48c` `SpaceTorque.Valid.angular_eq` identifies the
+lifted rotation generators in its own horizontal coordinates. Neither
+is an identity for our signed step with independent reciprocal inputs.
+Use the polynomial cancellation directly on `Cell.Arc` (the same
+reciprocal appears in both forces), then differentiate the resulting
+endpoint identity. For a variation at a translated torus point, record
+its mass pairings with all eight sliding directions and its spin
+differential. The first rows are carried by `step_symplectic` and
+translation, the others by zero torque. Require the chart middle
+coordinates on graph tangents to be a fixed readout of these data.
+Use the two-sided chart and the offset rows to pass from real graph
+tangents to all complex vectors with no offset. This is a static
+choice of coordinates, independent of the dyadic cell, and avoids a
+numerical frame transport or a commutation hypothesis on rotations.
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,
