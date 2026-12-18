@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-98 · Comparing nearby returns.** [R16f](research/R16f.md)
+uses the Newtonian clock and a one-step transverse metric estimate
+to compare different starts. At rank equality this gives one
+polynomial on the union without an assumed translation. Does real
+polynomial growth alone force enough regularity for prediction?
+[Lean product comparison](ThreeBody/ReturnConnection.lean) ·
+[Changing widths](ThreeBody/ReturnPromise.lean) ·
+[Comparison](PRIOR_WORK.md#tb-98--comparing-nearby-newtonian-returns).
+
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
 The paper proof gives polynomial work through `|T|≤2^⌊B/5⌋` on a
