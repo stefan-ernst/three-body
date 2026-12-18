@@ -245,8 +245,9 @@ cover the six test sites and readout even on failed trials.
 [Binary.written](ThreeBody/BlockOutput.lean) bounds the total encoded
 length of all candidates. The [TM2 programs](research/R16-learn.md#11-binary-arithmetic-and-the-scalar-tests)
 cover budget decoding, reduced rational arithmetic, the 22 starts,
+[exact sampling](research/R16-learn.md#12-exact-sampling-from-compact-arrays),
 final rounding and the scalar tests. Polynomial execution of
-[column construction, sampling and network tests](ThreeBody/BlockObserve.lean)
+[column construction and network tests](ThreeBody/BlockReadout.lean)
 remains open.
 
 **TB-69 · Soundness of the compressed check.** [R16-check](research/R16-check.md)

@@ -213,6 +213,33 @@ and failed trials. The source comparison above remains relevant:
 fixed products and `Fast` arithmetic alone do not justify contractions
 over input-dependent dimensions. See TB-70 comment 6582.
 
+**Variable dimensions, before implementation.** The pinned
+[List.ofFn](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/List/OfFn.lean)
+relates finite tables to lists, including empty tables. The
+[PTime codec](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTime/Encoding/List.lean)
+uses constructor tags and suffix cancellation. Its
+[fold rule](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTime/IL/Graph/ResourceFold.lean)
+uses an accumulator reserve and a callback invariant. Neither gives a
+TM2 transformation on our unary-length lists. The foundation pin
+`dcfa48c` supplies no such machine proof. Use `Fast.recur` on successive
+tails, storing the row results as lists. Establish a uniform bound for
+every suffix of a matrix product by clearing denominators and bounding
+the magnitude separately as in [Fold.suffix](ThreeBody/BlockFoldBits.lean).
+Compare with the actual [Net.fold](ThreeBody/BlockTrain.lean), including
+depth and width zero. A polynomial bound per matrix-vector operation
+alone would not give a polynomial bound through arbitrary depth.
+
+**Result.** [Dense.fold_fits](ThreeBody/BlockContract.lean) strengthens
+the planned grid argument: multiply denominators once per layer and
+use each layer's encoded length to bound the increase in both exponents.
+The vector bound is quadratic in the suffix input length even on ragged
+lists. [Reads](ThreeBody/BlockExpand.lean) expands the shared dimensions
+using only encoded counts. [Trial.roundedReadout](ThreeBody/BlockReadout.lean)
+now charges the full sampling path, including parsing. The contraction
+result for given matrices does not supply the verifier's matrix-building
+algorithm. See [§12](research/R16-learn.md#12-exact-sampling-from-compact-arrays)
+and TB-70 comment 6599.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed

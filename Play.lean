@@ -2,7 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockObserve
+import ThreeBody.BlockReadout
 import ThreeBody.CappedDate
 import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
@@ -267,6 +267,35 @@ open ThreeBody
 #print axioms BlockLearn.Binary.Report.agrees
 #print axioms BlockLearn.Binary.Report.gates
 #print axioms BlockLearn.Binary.Trial.array_reduction
+#check BlockLearn.Binary.Fast.lookup
+#check BlockLearn.Binary.Fast.mapWith
+#check BlockLearn.Binary.Fast.foldRight
+#check BlockLearn.Binary.Fast.generate
+#check BlockLearn.Binary.Dense.fold_fits
+#check BlockLearn.Binary.Dense.run_fast
+#check BlockLearn.Binary.Dense.fold_eq
+#check BlockLearn.Binary.Dense.contract
+#check BlockLearn.Binary.Dense.eval_eq
+#check BlockLearn.Binary.Dense.sample_fast
+#check BlockLearn.Binary.Dense.sample_eq
+#check BlockLearn.Binary.Pass.gather
+#check BlockLearn.Binary.Dense.readArrays
+#check BlockLearn.Binary.Dense.readSamples
+#check BlockLearn.Binary.Trial.samples
+#check BlockLearn.Binary.Trial.roundedReadout
+#print BlockLearn.Binary.Trial.Tests
+#check BlockLearn.Binary.Trial.remaining
+#print axioms BlockLearn.Binary.Fast.generate
+#print axioms BlockLearn.Binary.Dense.fold_fits
+#print axioms BlockLearn.Binary.Dense.run_fast
+#print axioms BlockLearn.Binary.Dense.contract
+#print axioms BlockLearn.Binary.Dense.eval_eq
+#print axioms BlockLearn.Binary.Dense.sample_eq
+#print axioms BlockLearn.Binary.Pass.gather
+#print axioms BlockLearn.Binary.Dense.readSamples
+#print axioms BlockLearn.Binary.Trial.samples
+#print axioms BlockLearn.Binary.Trial.roundedReadout
+#print axioms BlockLearn.Binary.Trial.remaining
 
 #check Chart.Tubes.mk
 #check Chart.common
