@@ -24,6 +24,7 @@ import ThreeBody.EndpointCell
 import ThreeBody.EndpointChart
 import ThreeBody.EndpointIndex
 import ThreeBody.EndpointRelation
+import ThreeBody.EndpointDomain
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
@@ -106,6 +107,15 @@ open ThreeBody
 #print axioms EndpointRelation.slack
 #print axioms EndpointRelation.spread
 #print axioms EndpointRelation.switches
+#print axioms EndpointDomain.Pass.cell
+#print axioms EndpointDomain.Pass.prefix
+#print axioms EndpointDomain.sound
+#print axioms EndpointDomain.dictionary
+#print axioms EndpointDomain.enclosure
+#print axioms EndpointDomain.power_guard
+#print axioms EndpointDomain.pilot
+#print axioms EndpointDomain.compose
+#print axioms EndpointDomain.descend
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise

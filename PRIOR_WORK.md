@@ -23,6 +23,65 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-97 · Discovering the domains of a doubling proof
+
+**Before implementation, 18 December 2026.** Does existence of
+short endpoint approximants near the right starts suffice to find
+and verify the domains too? Target the positive fraction in
+[R16c](research/R16c.md), with no membership test or trajectory arrays.
+
+* [R16-P](research/R16-P.md) proves simultaneous width on small
+  balls. [R16-learn §2](research/R16-learn.md#2-recursive-learner-and-replay)
+  pays for misses by determinant growth but compiles interval data.
+  [R20 §§1,3](research/R20.md) uses a separate barrier or a supplied
+  invariant set. Neither tells us where a new inclusion witness lies.
+  [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534) prices tests in
+  fixed real dimension, not quantification over a growing coefficient
+  vector. At the [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  `spatial_series` and `Formula.at_time` give the expansion and unique
+  clock inverse; [BJ](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+  rounds ellipsoids for convex constraints with univariate separation.
+  The 11 subsequent [commits through 421224c](https://github.com/flyryan/three-body-lean/compare/dcfa48c...421224c)
+  concern collision orders, readings and publication, not this search.
+* [CORA `reduce`](https://github.com/TUMcps/CORA/blob/904a4442e68b1dc149a34e917dd63a7d3fb49a3a/contSet/%40polyZonotope/reduce.m)
+  overapproximates discarded polynomial generators by a zonotope.
+  We need a quantitative bound on spurious inputs after repeated
+  compression. [Gao Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  charges a common linear time basis on sets of uniformly positive
+  volume; the domains here can shrink and depend on the launch and date.
+* [Figueras–Haro Prop 2.9](https://arxiv.org/pdf/2304.10205)
+  reduces transport along an invariant embedding to a shear.
+  Use [TB-73's symplectic and spin rows](ThreeBody/PredictionStamp.lean)
+  on the physical graph to measure transverse error, and its
+  [positive graph proof](ThreeBody/PredictionGraphFlow.lean) for
+  one cell. [The planetary input](research/R16-integration.md) supplies
+  real five-tori, not an algorithm to recognize one.
+
+**Decision.** Separate proposal and checking. Prove confinement on
+every existing prefix by splitting only at completed halves. Propose
+domains from large to small durations by determinant interpolation
+of just the half map and a fresh feature enclosure of the possible
+starts. Test the reverse inclusions on the actual polynomials.
+Try powers of analytic normal rows to make the enclosure loss close
+to one per level. Prove width and drift on the enlarged domains,
+including unattained points, before claiming polynomial cost.
+
+**Result.** [R20a](research/R20a.md) gives a paper construction on a
+positive fraction of the R16c grid for all signed dates through
+`2^⌊B/5⌋` and every precision. Rather than optimizing coefficients
+as in BJ, separate on the *weights* of a fixed dictionary. Cramer's
+rule bounds the precision for rounding an irrational violation.
+The same table gives an outer domain: every excluded point would
+need a polynomial small on the inserted features but too large at
+that point. Powers of transported normal rows supply this gap with
+polynomial degree. The normal rows are proof witnesses only.
+Unlike [R19b](research/R19b.md) this handles one launch and needs
+no all-time arrays; it does not compute a generating function.
+The [Lean proof](ThreeBody/EndpointDomain.lean) covers signed
+soundness, the dictionary bound, enclosure and local inequalities.
+The new bit theorem is on paper. Short separators and endpoint
+width for general recurrent launches remain open.
+
 ## TB-91 · Endpoint relations on the launch constraints
 
 **Before implementation, 18 December 2026.** Can a finite test bound

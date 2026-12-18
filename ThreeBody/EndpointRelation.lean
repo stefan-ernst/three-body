@@ -224,27 +224,31 @@ theorem Pass.endpoint (a : Pass q c) (d : Runs q z |(q.T:ℝ)|) (init : z 0 = st
   rw [init,e] at b
   exact a.last _ (stay _ (right_mem_Icc.mpr (abs_nonneg _))) b
 
-/-- No existence, separation in the future, or stability assumption. -/
-theorem sound (a : Pass q c) :
-    Correct q.input q.T q.p (fun i => (c.answer i : ℝ)) := by
+/-- Shared last step for both barrier and local-domain certificates. -/
+theorem of_prefix {R : ℝ} {answer : Answer} (positive : ∀ i, 0 < q.m i)
+    (distinct : ∀ i j, i ≠ j → 0 < q.square i j) (radius : 0 ≤ R)
+    (bound : ∀ {H z}, H ∈ Icc 0 |(q.T:ℝ)| → Runs q z H → z 0 = start q →
+      ‖z H‖ ≤ R ∧ (H = |(q.T:ℝ)| →
+        ∀ i, |z H (.inl i) - (answer i : ℝ)| ≤ 1/(10*2^q.p))) :
+    Correct q.input q.T q.p (fun i => (answer i : ℝ)) := by
   have mass (i) : 0 < (BlockArc.launch q.input (rev q)).m i := by
-    have m : 0 < (q.m i : ℝ) := by exact_mod_cast a.mass i
+    have m : 0 < (q.m i : ℝ) := by exact_mod_cast positive i
     cases rev q <;> exact m
   have apart (i j) (ne : i ≠ j) :
       0 < separation ((BlockArc.launch q.input (rev q)).p i)
         ((BlockArc.launch q.input (rev q)).p j) := by
     have b : 0 < separation (q.input.p i) (q.input.p j) := by
       rw [square_eq]
-      exact Real.sqrt_pos.mpr (by exact_mod_cast a.apart i j ne)
+      exact Real.sqrt_pos.mpr (by exact_mod_cast distinct i j ne)
     cases rev q <;> exact b
   obtain ⟨x,v,f⟩ := continuation mass apart (abs_nonneg (q.T:ℝ)) (rev q)
-    (zero_le_one.trans a.radius) (fun _ ht _ _ f =>
-      (a.confined (fun _ h => trace_deriv f h) (trace_start f) ht.2
-        (right_mem_Icc.mpr ht.1)).1)
-  have b := a.endpoint (fun _ h => trace_deriv f h) (trace_start f)
+    radius (fun _ ht _ _ f =>
+      (bound ht (fun _ h => trace_deriv f h) (trace_start f)).1)
+  have b := (bound (right_mem_Icc.mpr (abs_nonneg _))
+    (fun _ h => trace_deriv f h) (trace_start f)).2 rfl
   have arc := (arc_iff (abs_nonneg (q.T:ℝ))).mpr f
   have out (u w : Triple) (h : graph u w = trace (rev q) x v |(q.T:ℝ)|) :
-      distance u w (fun i => (c.answer i : ℝ)) ≤ 1/2^q.p := by
+      distance u w (fun i => (answer i : ℝ)) ≤ 1/2^q.p := by
     apply readout (y := graph u w) (r := 1/(10*2^q.p))
       (by rw [sub_self,norm_zero]; positivity) le_rfl
     rw [h]
@@ -258,6 +262,15 @@ theorem sound (a : Pass q c) :
       simpa [rev,BlockArc.launch,h,abs_of_nonneg (le_of_not_gt h)] using arc
     exact ⟨_,_,s,fun _ _ g _ hs => s.unique g hs,
       out _ _ (by simp [trace,rev,sign,h,abs_of_nonneg (le_of_not_gt h)])⟩
+
+/-- No existence, separation in the future, or stability assumption. -/
+theorem sound (a : Pass q c) :
+    Correct q.input q.T q.p (fun i => (c.answer i : ℝ)) := by
+  apply of_prefix a.mass a.apart (zero_le_one.trans a.radius)
+  intro H z ht d init
+  refine ⟨(a.confined d init ht.2 (right_mem_Icc.mpr ht.1)).1, ?_⟩
+  rintro rfl
+  exact a.endpoint d init
 
 section Synthesis
 variable {E : Type} [NormedAddCommGroup E] {r L η : ℝ}
