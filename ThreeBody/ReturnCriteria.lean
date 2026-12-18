@@ -132,4 +132,47 @@ theorem Constrained.returns [CompactSpace M] (a : Constrained p h S x)
     exact continuous_iff_continuousAt.mpr fun y =>
       ((sm i y).continuousAt_fderiv (by norm_num)).comp continuous_subtype_val.continuousAt
 
+/-- The exponent-zero case needs only qualitative forward density.
+No bound is imposed on other directions or on backward transport. -/
+def BoundedKernel (p : Body → ℚ) (h : ℚ) (S : M → M) (x : M) : Prop :=
+  DenseRange (fun i : ℕ => S^[i] x) ∧
+  ∃ (m : ℕ) (g : Z → Fin m → ℝ) (U : Z → (Fin m → ℝ) →L[ℝ] (Fin m → ℝ))
+    (L B : ℝ), Paths M L ∧ 1 ≤ L ∧ 1 ≤ B ∧ g x = 0 ∧ ContDiff ℝ 1 g ∧ Continuous U ∧
+    (∀ z : Z, fderiv ℝ g z (field (fun i => (p i:ℝ)) z) = U z (g z)) ∧
+    (∀ y z : M, finrank ℝ (fderiv ℝ g y).range = finrank ℝ (fderiv ℝ g z).range) ∧
+    ∀ i j : ℕ, ∀ u : Z, fderiv ℝ g (S^[j] x) u = 0 →
+      ‖fderiv ℝ (samples p h i) (S^[j] x) u‖ ≤ B * ‖u‖
+
+theorem BoundedKernel.action [CompactSpace M] (a : BoundedKernel p h S x)
+    (safe : Cell.Safe p h (2^k+1)) (step : ∀ y : M, realStep p h y = (S y).val)
+    (cap : ∀ y : M, ‖y.val‖ ≤ 2^k) (cs : Continuous S)
+    (along : ∀ i (y : M), samples p h i y = (S^[i] y).val) :
+    Nonempty (Rotation S x) ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (i : ℕ) (y z : M), dist (S^[i] y) (S^[i] z) ≤ C * dist y z := by
+  obtain ⟨dense,m,g,U,L,B,paths,hl,hb,hx,dg,cu,law,rank,bound⟩ := a
+  have zero (y : M) : g y = 0 := by
+    apply dense.induction_on y (p := fun z => g z = 0)
+      (isClosed_eq (dg.continuous.comp continuous_subtype_val) continuous_const)
+    intro i
+    induction i with
+    | zero => exact hx
+    | succ i ih =>
+      rw [Function.iterate_succ_apply',← step]
+      exact preserve safe (cap _) ih (dg.differentiable (by norm_num)) U cu law
+  have lip (i : ℕ) (y z : M) : dist (S^[i] y) (S^[i] z) ≤ B*L * dist y z := by
+    have sm := smooth safe step cap i
+    have cf : Continuous (fun w : M => fderiv ℝ (samples p h i) w) :=
+      continuous_iff_continuousAt.mpr fun w =>
+        ((sm w).continuousAt_fderiv (by norm_num)).comp continuous_subtype_val.continuousAt
+    have cg := (dg.continuous_fderiv (by norm_num)).comp
+      (continuous_subtype_val (p := fun w => w ∈ M))
+    have est := restricted paths g zero (fun _ => dg.differentiable (by norm_num) _)
+      (samples p h i) (fun w => (sm w).differentiableAt (by norm_num)) B (zero_le_one.trans hb)
+      (on_closure _ dense _ cg rank _ cf _ (bound i)) y z
+    rw [along,along] at est
+    exact est
+  refine ⟨of_modulus (onto paths cs dense) cs dense 0 (fun _ => B*L) ?_,B*L,
+    zero_le_one.trans (one_le_mul_of_one_le_of_one_le hb hl),lip⟩
+  exact fun _ _ i y z => (lip i y z).trans (le_add_of_nonneg_right (by positivity))
+
 end ThreeBody.ReturnCell

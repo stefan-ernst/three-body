@@ -64,10 +64,6 @@ private theorem offsets :
 
 theorem window (m : Mesh p h S k) : ∃ a, Window p h S x U N g a := by
   obtain ⟨a,loc⟩ := b.offsets
-  have orbit (y : M) (j : ℕ) : (realStep p h)^[j] y.val = (S^[j] y).val := by
-    induction j with
-    | zero => rfl
-    | succ j ih => rw [Function.iterate_succ_apply',ih,m.step,Function.iterate_succ_apply']
   refine ⟨a,b.opened,b.start,b.inj (ball_subset_closedBall (loc x b.start).1)
     (mem_closedBall_self b.pos.le) ((loc x b.start).2.1.trans b.zero.symm),
     b.reach,fun y hy => (loc y hy).2.2,fun y hy => (loc y hy).2.1,
@@ -82,7 +78,7 @@ theorem window (m : Mesh p h S k) : ∃ a, Window p h S x U N g a := by
   have atY := law c hc _ inDom
   have eq : a (S^[j] y) = a y + c.shift := by
     apply b.inj (ball_subset_closedBall (loc _ hz).1) atY.2.1
-    rw [← atY.2.2,(loc y hy).2.1,orbit,(loc _ hz).2.1]
+    rw [← atY.2.2,(loc y hy).2.1,m.along,(loc _ hz).2.1]
   have small : Tendsto (fun u => a y + u) (𝓝 0) (𝓝 (a y)) := by
     simpa using (show Continuous (fun u => a y + u) by fun_prop).tendsto 0
   filter_upwards [small.eventually (isOpen_ball.mem_nhds inDom)] with u hu

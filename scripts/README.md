@@ -67,6 +67,10 @@ the signed machine are checked from those inputs.
 disk and finitely many bounded-lag translation formulas. It checks the
 converse from R16m, the consecutive-visit equivalence, the shared
 polynomial and the timed inertial answer.
+`VariationInput` tests R16o from first derivatives at launch in a
+five-dimensional chart. It checks both growth with quantitative visits
+and bounded transport with qualitative density, through the finite
+rules, shared fit and signed machine.
 [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly

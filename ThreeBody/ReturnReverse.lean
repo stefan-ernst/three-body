@@ -49,6 +49,11 @@ theorem small (y : M) : ‖y.val‖ < 2^k := by
 theorem back (y : M) : realStep p (-h) (S y).val = y.val := by
   rw [← m.step,undo m.safe (m.small y).le]
 
+theorem along (j : ℕ) (y : M) : (realStep p h)^[j] y.val = (S^[j] y).val := by
+  induction j with
+  | zero => rfl
+  | succ j ih => rw [Function.iterate_succ_apply',ih,m.step,Function.iterate_succ_apply']
+
 theorem cont : Continuous S := by
   apply continuous_induced_rng.mpr
   rw [show Subtype.val ∘ S = realStep p h ∘ Subtype.val from funext fun y => (m.step y).symm]
