@@ -185,6 +185,54 @@ for fixed `h`; `paid_search` uses TB-70's first accepted binary output.
 The required `Engine.Trial` witness, physical tubes, `JetLaw` and
 TB-71 data are still missing. See [the proof map](research/R16-integration.md).
 
+**Version 3 plan before implementation.** Can bounded *discrete*
+iterates of the undamped divided-Lie series replace both long-flow
+analyticity and real IVP existence in `RealTubes`? [Pouly–Graça,
+Thms. 5 and 7](https://arxiv.org/pdf/1409.0451) give a local time
+tail for an existing solution and complexity of computing a truncation.
+[TaylorIntegration.jl `jetcoeffs!`](https://github.com/PerezHz/TaylorIntegration.jl/blob/9f64c6a057096f74dff2df40d5aa94deeb6d3fc9/src/integrator/jetcoeffs.jl)
+feeds lower time orders back into the RHS. The pinned foundation
+[`SpaceLocalCartesian`](foundation/three-body-lean/ThreeBody/SpaceLocalCartesian.lean)
+reads a validated segmented path. None gives the same holomorphic
+ambient map on all starts from a bounded-iterate hypothesis.
+
+Use [TB-74's weighted estimates](ThreeBody/CellBound.lean) on the
+complex box with one unit of extra room. Mathlib `fc4f59e5`
+[`LocallyUniformLimit`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/LocallyUniformLimit.lean)
+handles a scalar complex source. In 21 variables sum the actual
+multilinear coefficients instead: spend `1/(j+1)` per differentiation,
+use `Chart.derivative_bound` and `x^j/j! ≤ exp x`, then commute the
+two absolutely convergent sums via `Chart.radial_coeff`. Compose at
+each bounded iterate. On real starts use Mathlib
+[`IsPicardLindelof`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/ODE/ExistUnique.lean)
+on a slightly longer interval, `unit_bound`, `Small.tail` and uniqueness
+of limits to identify the same endpoint, then paste the cells at their
+common derivatives. This is a mathematical witness only. The open
+dynamics are still to bound the complex iterates, find retractions
+and show tracking on physical starts; linear growth of the damped
+lift in R16c cannot be assumed for the undamped off-graph field.
+
+**Tracking refinement before implementation.** [R16c §§2–3](research/R16c.md)
+uses linear growth of the damped transport. Instead use a first
+variation estimate only in the physical launch direction and a
+second-order [scalar Cauchy tail](ThreeBody/PlanetaryBlocks.lean)
+for the actual undamped iterates. The ratio of displacement to the
+complex radius is `O(H³/2ᴮ)`. Its square is `O(H/2ᴮ)` precisely
+because `H⁵ ≤ 2ᴮ`; this pays for the whole nonlinear remainder.
+Increase the chart exponent only *after* using the original disk.
+Obtain chart displacement and Lipschitz constants from the zeroth
+iterate on twice the patch and `Chart.derivative_bound`. No extension
+of the physical linear estimate to arbitrary reciprocal perturbations
+is justified.
+
+For the tangent approximation, reinsert the three reciprocal distances
+from `BlockArc.pos` and keep `BlockArc.vel` before scaling. This map
+fixes both graph endpoints. Away from zero gaps it is `C²`; Mathlib's
+`ContDiffAt.exists_lipschitzOnWith` for its derivative and
+`Convex.norm_image_sub_le_of_norm_fderiv_le'` on the closed chord
+ball give the required quadratic defect. Thus the planetary estimate
+can be stated at a single reference, without mesh or launch parameters.
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,
