@@ -13,10 +13,12 @@ import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
 import ThreeBody.EndpointRobustSize
+import ThreeBody.EndpointBufferPeak
 import ThreeBody.EndpointPatternCount
 import ThreeBody.EndpointHullLocal
 import ThreeBody.EndpointRelative
 import ThreeBody.EndpointRestrictedScan
+import ThreeBody.EndpointEllipse
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -540,6 +542,81 @@ theorem from_separators :
   obtain ⟨n,le,miss,tree,d,hit,len,pass,_⟩ := first truth witness
   exact ⟨n,le,miss,tree,d,hit,len,pass,domains _ _ pass⟩
 
+-- The same radius is spent independently at every premise. In
+-- particular the two link centers can disagree at the midpoint.
+theorem joint_buffer {q : Query} {d : Data} (ok : Pass q d) :
+    let L := (query.put q).length +
+      sInf {k | ∃ c, Pass q c ∧ (Storage.recordWire.put c).length = k}
+    ∃ m ≤ L+15, ∃ r ≤ L+2, ∃ t ≤ 32769*L+262146, ∃ z : Answer,
+      (∀ i, height L (z i)) ∧
+      ∃ A E : ℕ × Bool → Z → Z → Prop,
+      BlockLearn.Cell.Safe q.m (q.T/2^m) ((2:ℝ)^r) ∧
+      (∀ l x y, A l x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r) ∧
+      (∀ l x y u v, A l u v → dist x u ≤ 1/2^(t+m+2) → dist y v ≤ 1/2^(t+m+2) → E l x y) ∧
+      (∀ l x y, valid y → (l.2 = false → x = y) → ¬ E l x y →
+        ∃ P : MvPolynomial (Coord ⊕ Coord) ℝ, P.totalDegree ≤ 2 ∧
+          (∑ e ∈ P.support, |P.coeff e|) ≤ 4 ∧
+          (∀ u v, A l u v → |value r u v P| ≤ 1) ∧
+          1+1/(2:ℝ)^(2*(t+m+2+r)+10) < |value r x y P|) ∧
+      A (m,false) (EndpointRelation.start q) (EndpointRelation.start q) ∧
+      (∀ x, valid x → E (0,false) x x → ‖x‖+1 ≤ 2^r) ∧
+      (∀ j < m, ∀ x, valid x → E (j+1,false) x x → A (j,false) x x) ∧
+      (∀ j < m, ∀ x y, valid x → valid y → E (j+1,false) x x → E (j,true) x y →
+        A (j,false) y y) ∧
+      (∀ j < m, ∀ x y w, valid x → valid y → valid w → E (j+1,false) x x →
+        E (j,true) x y → E (j,true) y w → A (j+1,true) x w) ∧
+      (∀ x y, valid x → E (0,false) x x → valid y →
+        (∀ i, |(∑ l ∈ Finset.range (t+1), MvPolynomial.eval x
+          (BlockLearn.Cell.poly q.m (q.T/2^m) l i)) - y i| ≤ (2:ℝ)^r * (1/2^t)) →
+        A (0,true) x y) ∧
+      (∀ y, valid y → E (m,true) (EndpointRelation.start q) y →
+        ∀ i, |y (.inl i) - (z i:ℝ)| ≤ 1/(10*2^q.p)) := by
+  obtain ⟨m,hm,r,hr,t,ht,z,bits,A,B,a⟩ := Buffer.shortest_joint ok
+  let U := Buffer.targets A B
+  let V := Buffer.allowed A B (BlockLearn.ulp (t+m+2))
+  have box : ∀ l x y, U l x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r := by
+    rintro ⟨j,_|_⟩ x y
+    · rintro ⟨hx,rfl⟩
+      exact ⟨a.boxD j x hx,a.boxD j x hx⟩
+    · exact a.boxS j x y
+  have extend : ∀ l x y u v, U l u v → dist x u ≤ BlockLearn.ulp (t+m+2) →
+      dist y v ≤ BlockLearn.ulp (t+m+2) → V l x y := by
+    rintro ⟨j,_|_⟩ x y u v huv dx dy
+    · exact ⟨u,huv.1,dx⟩
+    · exact ⟨u,v,huv,dx,dy⟩
+  refine ⟨m,hm,r,hr,t,ht,z,fun i => ⟨(bits i).num,(bits i).den⟩,U,V,a.safe,box,extend,?_,
+    ⟨a.launch,rfl⟩,a.room,fun j hj x vx hx => ⟨a.nest j hj x vx hx,rfl⟩,
+    fun j hj x y vx vy hx hy => ⟨a.middle j hj x y vx vy hx hy,rfl⟩,a.join,a.base,a.last⟩
+  intro l x y vy diag miss
+  obtain ⟨P,deg,cost,bound,gap⟩ := Buffer.separate box extend l x y vy diag miss
+  refine ⟨P,deg,cost.trans (by norm_num),bound,?_⟩
+  unfold Buffer.inverseGap at gap
+  push_cast at gap
+  exact gap
+
+theorem buffer_scan :
+    ∃ W C S : Polynomial ℕ, ∀ (q : Query) (o : Tape → Bool),
+      (∀ f, o (Signs.wire.put f) = true ↔ ∃ z, eval z f) →
+      (∃ d, Pass q d) →
+      let L := (query.put q).length +
+        sInf {k | ∃ c, Pass q c ∧ (Storage.recordWire.put c).length = k}
+      ∃ m ≤ L+15, ∃ r ≤ L+2, ∃ t ≤ 32769*L+262146,
+        let N := 2^(2*(t+m+2+r)+10)
+        let k := N*(1024*(2+N+1))
+        let b := m+r+t+k*2+2*k+L
+        let u := (query.put q).length+b
+        ∃ n ≤ b, (∀ i < n, Hull.scan q i o = none) ∧
+          Patterns.Reads (W.eval u) (C.eval u) (Hull.scan q n) ∧
+          ∃ d, Hull.scan q n o = some d ∧ (Storage.recordWire.put d).length ≤ S.eval u ∧
+            Pass q d ∧ predicts q d.answer := by
+  obtain ⟨W,C,S,first⟩ := Hull.first_acceptance
+  refine ⟨W,C,S,?_⟩
+  rintro q o ok ⟨d,pass⟩
+  obtain ⟨m,hm,r,hr,t,ht,w⟩ := Buffer.shortest_witness pass
+  have truth : Signs.Answers o := fun a => (ok a).trans (agrees a)
+  obtain ⟨n,le,miss,tree,e,hit,len,good,_⟩ := first truth w
+  exact ⟨m,hm,r,hr,t,ht,n,le,miss,tree,e,hit,len,good,domains _ _ good⟩
+
 theorem hull_local (q : Query) (mass : ∀ i, 0 < q.m i)
     (apart : ∀ i j, i ≠ j → 0 < q.square i j) (m : ℕ) :
     ∃ (r a : ℕ) (δ : ℝ), 0 < δ ∧ ∀ T : ℚ, |(T:ℝ)| < δ →
@@ -688,6 +765,80 @@ theorem relative_local (q : Query) (mass : ∀ i, 0 < q.m i)
   rw [Nat.zero_max] at win
   obtain ⟨_,_,_,_,x,v,sol,unique,err⟩ := Restricted.accepted truth win
   exact ⟨e,win,x,v,(arc ..).mp sol,fun y u a => unique y u ((arc ..).mpr a),(readout ..).mp err⟩
+
+-- A single-cell clock and an inverse bound, with no long-time endpoint,
+-- membership oracle, readout witness or separation assumption.
+noncomputable def eccentric (x : Z) : ℂ :=
+  ⟨x (.inl (.inl (2,0))) + 3/5,5/4 * x (.inl (.inl (2,1)))⟩
+
+noncomputable def meanPhase (x : Z) :=
+  eccentric x * Complex.exp (Complex.I * ((-(3/5) * (eccentric x).im : ℝ) : ℂ))
+
+theorem four_features (q : Query) (d m : ℕ) (K : Z → Prop) (U : ℕ → ℂ)
+    (sub : ∀ x, Restricted.zone q d x → K x)
+    (mass : ∀ i, 0 < q.m i) (apart : ∀ i j, i ≠ j → 0 < q.square i j)
+    (safe : BlockLearn.Cell.Safe q.m (q.T/2^m) 4)
+    (init : valid (EndpointRelation.start q))
+    (room : ∀ x, valid x ∧ K x → ‖x‖+1 ≤ 4)
+    (circle : ∀ x, valid x ∧ K x → ‖eccentric x‖ = 1)
+    (unit : ∀ j, ‖U j‖ = 1) (sq : ∀ j < m, U (j+1) = U j ^ 2)
+    (cell : ∀ x, valid x ∧ K x → ∃ y, (valid y ∧ K y) ∧ meanPhase y = U 0 * meanPhase x ∧
+      BlockLearn.Cell.Arc q.m (q.T/2^m) 4 x y)
+    (decode : ∀ x y, valid x ∧ K x → valid y ∧ K y → ∀ i : Physical,
+      |x (.inl i) - y (.inl i)| ≤ 8 * ‖eccentric x - eccentric y‖)
+    (o : Tape → Bool) (ok : ∀ a, o (Signs.wire.put a) = true ↔ ∃ v, eval v a) :
+    let t := q.p+8*m+32
+    let c : Hull.Job 4 := ⟨m,4,t,t,Phase.Eccentric.features t⟩
+    ∃ e, Hull.trial c q (q.p+8) (Restricted.restrict (Restricted.mask q d) o) = some e ∧
+      (¬ ∃ v, eval v ((Restricted.mask q d).both (Signs.violation q e))) ∧
+      predicts q e.answer := by
+  have truth : Signs.Answers o := fun a => (ok a).trans (agrees a)
+  obtain ⟨e,hit,pass,x,v,sol,unique,err⟩ := Phase.Eccentric.recover sub mass apart safe
+    ⟨init,sub _ (Restricted.initial q d)⟩ room circle unit sq cell decode truth
+  refine ⟨e,hit,?_,x,v,(arc ..).mp sol,fun y u a => unique y u ((arc ..).mpr a),(readout ..).mp err⟩
+  rw [agrees]
+  exact (Equations.check_iff _ _ (Restricted.basis q d).spec (Restricted.initial q d)).mpr pass
+
+def ellipseLaunch (T : ℚ) (p : ℕ) : Query :=
+  ⟨![20/7,2/7,20/7],![![-2/5,0,0],![0,0,0],![2/5,0,0]],
+    ![![0,-2,0],![0,0,0],![0,2,0]],T,p⟩
+
+theorem ellipse_trial (T : ℚ) (p l d : ℕ) (ht : |T| ≤ 2^l)
+    (sub : ∀ x, Restricted.zone (ellipseLaunch T p) d x → ∃ a, Phase.Eccentric.orbit a = x)
+    (o : Tape → Bool) (ok : ∀ f, o (Signs.wire.put f) = true ↔ ∃ v, eval v f) :
+    let q := ellipseLaunch T p
+    let t := p+8*(l+24)+32
+    let c : Hull.Job 4 := ⟨l+24,4,t,t,Phase.Eccentric.features t⟩
+    ∃ e, Hull.trial c q (p+8) (Restricted.restrict (Restricted.mask q d) o) = some e ∧
+      predicts q e.answer := by
+  have truth : Signs.Answers o := fun f => (ok f).trans (agrees f)
+  obtain ⟨e,hit,_,x,v,sol,unique,err⟩ := Phase.Eccentric.predict ht sub truth
+  exact ⟨e,hit,x,v,(arc ..).mp sol,fun y u a => unique y u ((arc ..).mpr a),(readout ..).mp err⟩
+
+-- Only short arithmetic error bounds. No guard, solver, triangle
+-- equations, exact long rotation or physical motion premise.
+open Complex in
+theorem ellipse_replay (T : ℚ) (p m : ℕ) (A : ℕ → ℂ) (s : ℝ) (z : ℂ)
+    (base : ‖A 0 - exp (((T:ℝ)/2^m:ℝ) * I)‖ ≤ 7 * (1/2^(p+10*m+48)))
+    (step : ∀ j < m, ‖A (j+1) - A j ^ 2‖ ≤ 2 * (1/2^(p+10*m+48)))
+    (eval : ‖z - A m * exp (I * ((3/5*s : ℝ) : ℂ))‖ ≤ 31 * (1/2^(p+32)))
+    (test : |s-z.im| ≤ 4096 * (1/2^(p+32))) :
+    let q := ellipseLaunch T p
+    let X := ![z.re-3/5,4/5*z.im,0]
+    let V := ![-z.im/(1-3/5*z.re),4/5*z.re/(1-3/5*z.re),0]
+    let ans : Physical → ℝ := Sum.elim (fun (i,k) => ![-1,0,1] i * X k)
+      (fun (i,k) => ![-1,0,1] i * V k)
+    let moves := motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) T
+    ∃ x v, moves x v ∧
+      (∀ y u, moves y u → ∀ t ∈ Set.uIcc 0 (T:ℝ), x t = y t ∧ v t = u t) ∧
+      Real.sqrt (∑ i, (BlockArc.physical (x T) (v T) i - ans i)^2) ≤ 1/2^p := by
+  intro q X V ans moves
+  have eq : ans = Phase.Eccentric.state z := by
+    funext i
+    rcases i with ⟨_,_⟩|⟨_,_⟩ <;> rfl
+  rw [eq]
+  obtain ⟨x,v,sol,unique,err⟩ := Phase.Eccentric.direct T p m A s z base step eval test
+  exact ⟨x,v,(arc ..).mp sol,fun y u a => unique y u ((arc ..).mpr a),err⟩
 
 -- A list has length r+1. Its last row must really close, even if
 -- several consecutive derivative evaluations happen to vanish.

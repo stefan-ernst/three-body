@@ -160,7 +160,11 @@ lengths without a row-count assumption. `prefix_source` recovers the
 cover and numerical bounds from any hit on the same list sequence.
 `from_separators` requires a query-only prefix with a polynomial
 decision bound from pointwise real polynomial separation, with no
-supplied sign list. `hull_local` requires both the prescribed depth
+supplied sign list. `joint_buffer` requires simultaneous metric
+thickening of every premise from an arbitrary passing record, with
+linear bit bounds relative to the unrestricted minimum and explicit
+quadratic separators. `buffer_scan` checks first acceptance at the
+resulting exponential cap. `hull_local` requires both the prescribed depth
 and the unrestricted prefix to succeed on a signed interval.
 `relative` fixes the equation family before considering any table
 at the specified signed step. It checks the round and rank bounds,
@@ -175,6 +179,14 @@ heights, relative rules and pointwise separation. It requires polynomial
 decision and guard lengths through first acceptance, the guarded
 integer check, full invariant support and physical prediction.
 `relative_local` checks nonvacuity on a signed interval.
+`four_features` fixes the eccentric clock, the four polynomial slots,
+the depth, the radius, the order and the answer budget. It requires
+acceptance and physical prediction from the leaf and one-cell law
+without supplying a long-time answer or higher links.
+`ellipse_trial` specializes this to fixed masses and launch, leaving
+the algebraic coverage premise. `ellipse_replay` goes directly from
+local rounding bounds and one scalar residual to the signed Newtonian
+motion and joint error, without the guard or a decision oracle.
 `seed_prediction` requires only evaluated launch zeros and polynomial
 recurrences before checking a table with the seeds alone. `seed_kernel`
 adds finite span coverage and requires all-order kernel equality and

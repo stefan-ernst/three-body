@@ -70,6 +70,81 @@ and clock reductions. Signed [formula and replay checks](cmd/tidalclock/main_tes
 passed at `R=2^101`. The proof uses coplanarity and small eccentricity,
 not general secular stability or a fixed launch at unbounded dates.
 
+## TB-125 · Four features on an eccentric Euler ellipse
+
+**Before implementation, 18 December 2026.** TB-108 review 6985 asks
+for compact features at growing dates. [The symmetric reduction, §2
+eq. (1)](https://arxiv.org/html/2501.03517v2#S2) gives the effective
+central mass `m_middle+m_outer/4`. [Zhou–Long](https://arxiv.org/abs/1510.06822)
+study linear stability of elliptic Euler orbits. Here the three masses
+stay positive; the launch is exact and every join is on its invariant
+ellipse. The pin's [Kepler inverse](foundation/three-body-lean/ThreeBody/SpatialKeplerInverse.lean)
+proves a continuous inverse with the correct derivative by classical
+choice. [REBOUND](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/tools.c)
+uses floating Newton steps in `reb_M_to_E`. [keplercert](cmd/keplercert/README.md)
+replays a scalar distance bound; [EulerCircle](foundation/EulerCircle.lean)
+uses an affine decoder. [R21](research/R21.md) precludes exact linear
+evolution with polynomial readout of all squared distances here.
+
+**Decision.** Use two real polynomial approximations of mean phase
+at each end, and invert nonlinearly. Prove the actual `6·4+1` outer
+test, join arbitrary enlarged links and budget the readout via inverse
+chord distance. Generate a separate rational rotation ladder and
+check a final scalar fixed-point residual. Verify the discrete
+identities on both signs and zero and reject a corrupted ladder or
+inverse; stop there. This tests the general constrained phase criterion
+at a varying radius and speed, without assuming stability off the leaf.
+
+**Result.** [R20a-ellipse](research/R20a-ellipse.md) uses four real
+polynomial features at every depth. Lean checks signed Newtonian
+motion and the actual trial given algebraic coverage and truthful
+decisions. Direct readout from local rounding bounds and a scalar
+residual bypasses both assumptions. The paper verifies coverage,
+integer error budgets and costs and gives an isolated-pair comparison:
+removing the middle mass changes a bounded ellipse to escape. The
+Go checker replays rational rotations and one residual for the full
+state. Increasing eccentricity needs a different inversion budget;
+changing shape remains open. No binary cost theorem for the generic
+masked trainer follows from the specialized replay. Unlike the
+departing third body in [R7-tide](research/R7-tide.md), this comparison
+uses the same recurrent launch at arbitrarily large dates and precision,
+at the cost of exact symmetry.
+
+## TB-121 · Simultaneous margins for endpoint rules
+
+**Before implementation, 18 December 2026.** Does a short arbitrary
+passing record force the separations of [R20a §14](research/R20a.md#14-r20a-h--discovering-inequalities-from-rule-failures)?
+[Atserias–Müller §1](https://arxiv.org/abs/1904.02991) motivate
+measuring search against the shortest proof; their hardness result
+is for Resolution. [Awerbuch–Kleinberg Prop. 2.5](https://www.cs.cornell.edu/courses/cs683/2007sp/papers/OLSP.pdf)
+uses optimization over a fixed compact set. [Kafle–Gallagher §3](https://arxiv.org/abs/1412.1154)
+use widening thresholds, and [Eldarica](https://github.com/uuverifiers/eldarica/blob/9c3addbebf8f7f201f7bf6d65d77e43d97122201/src/main/scala/lazabs/refine/RefineTemplate.scala#L38-L60)
+refines spurious paths with interpolants. They do not price a uniform
+buffer for all positive rules of a dyadic ladder.
+
+[Maghenem–Ghanbarpour Theorem 2](https://arxiv.org/abs/2208.11364)
+construct a differentiable barrier under robust safety and separation
+of the closures; [Fantuzzi–Goluskin Theorem 2.1](https://arxiv.org/abs/1907.10997)
+use finite-time auxiliary functions with continuation assumptions.
+The pin's [survival neighborhood](foundation/three-body-lean/docs/drafts/condition_distance.md)
+concerns physical starts. Here even two **unreachable** successive
+links must compose. [EndpointRobust](ThreeBody/EndpointRobust.lean)
+gives a ball after every admitted cell, whereas [Hull.witness](ThreeBody/EndpointHullPower.lean)
+needs a gap in polynomial values on all targets.
+
+**Decision.** First isolate the metric question. Thicken domains
+existentially and require links universally for nearby old starts
+and nearby valid ends. Spend a decreasing reserve with each join.
+Use a fixed refinement of the old cell to handle equality in room
+or safety at a new dyadic radius. Test separately whether a metric
+buffer of polynomial *bit length* pays an inverse-polynomial *value*
+gap. These are different requirements even in one dimension.
+
+**Result.** [Joint metric buffers](research/R20a-buffer.md) work at
+linear bit cost. Quadratic separation and first acceptance follow with
+exponential inverse gap. The Chebyshev comparison there rules out
+generic amplification from metric room alone, not alternative ladders.
+
 ## TB-126 · A resolved tidal phase from finite separation
 
 **Before derivation.** Reviews TB-108/6985 and TB-1/6983 ask for a
