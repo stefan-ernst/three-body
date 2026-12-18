@@ -697,15 +697,18 @@ arithmetic, storage, and the cost of answering any one question.
 
 **Result v2.** [The construction](ThreeBody/EndpointConstruction.lean)
 derives the selector, labels and fitted sign record from the geometric
-promise. [Finite completeness](ThreeBody/EndpointComplete.lean) uses
-a fixed tuple of mesh parameters for all ordinary signed rational
-queries, with classical truth for intersection. The concurrent
+promise. [Finite completeness](ThreeBody/EndpointComplete.lean) finds
+some tuple of eight natural numbers and one rational for **each**
+ordinary signed rational query, with classical truth for intersection.
+The concurrent
 [R20f](research/R20f.md) search is executable but uses repeated
 polynomial substitution, not the exchange construction. The new
 [query bound](ThreeBody/EndpointQueryBound.lean) does not assume
 successful discovery. Bit lengths of the constructed signs, storage,
 implementation of real tests and timed failed trials remain separate
-from the count. Basu's paper theorem does not itself supply Lean code.
+from the count. [R20h](research/R20h.md) bounds serialized tensor
+tables at a fixed date, not these adaptive sign records. Basu's paper
+theorem does not itself supply Lean code.
 
 ## TB-97 · Discovering the domains of a doubling proof
 
