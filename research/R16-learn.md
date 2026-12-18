@@ -9,6 +9,15 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
+**[Version 8, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/cc1697d0bcb5ec07ea4f8e6c46c706445d36053d/research/R16-learn.md).** [Section 12](#12-exact-sampling-from-compact-arrays)
+proves polynomial execution of sampling and rounded readout on the
+actual certificate prefix. Construction and network tests remain open.
+
+**[Version 7, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/e83ec232cc378359bb6dcce582489b3819fb104e/research/R16-learn.md).** [Section 11](#11-binary-arithmetic-and-the-scalar-tests)
+charges normalized rational arithmetic, initialization of the 22
+starts, final rounding and the scalar checker on TM2. The remaining
+programs operate on arrays of variable size.
+
 **[Version 6, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/0e1a2875069ac60b0dd86f71279634d490c7cd78/research/R16-learn.md).** [Section 10](#10-running-the-trial-on-six-bit-stacks)
 proves costs on the finite binary machine for the trial control,
 budget decoding and scalar fields. The three execution proofs in
@@ -430,19 +439,128 @@ halting on success. With `L` query bits plus counter marks and a
 prefix-program time bound `p`, `Trial.compile` charges
 `p(L+1)+4L+7` steps, including the return instruction.
 
+## 11. Binary arithmetic and the scalar tests
+
+The [recursion rule](../ThreeBody/BlockRecur.lean) compiles a
+size-decreasing call followed by a return operation. Write two copies
+of the unary depth. Descend with the current word on top, replacing
+`x` by `lower(x),x` at each step. Apply the base map once. On ascent
+replace `f(lower(x)),x` by `f(x)`. Arbitrary stack suffixes in `Acts`
+allow each call to leave older frames untouched. If the initial
+length is `L`, no argument exceeds `L`, and all results have length
+at most `q(L)`, the return program runs on at most `q(L)+L` bits.
+Thus a polynomial bound `m` for all three operations suffices. For
+depth `n`, after setup the two loops and base cost at most
+`12n+16+2n(1+m)+m`. No call stack is built into the machine model.
+
+* [Digit operations](../ThreeBody/BlockDigit.lean) split and rebuild
+  the actual length-prefixed `Nat.bits` words. Zero has no digits.
+  [Carry and borrow](../ThreeBody/BlockCarry.lean) include both
+  truncated differences of the high parts, since a zero forward
+  difference alone cannot distinguish equality from a strict deficit.
+  Multiplication recurses on bits of one factor and doubles the
+  partial product before adding the low-bit contribution.
+* [Division](../ThreeBody/BlockDivide.lean) takes a quotient and
+  remainder for the high part. For positive divisor `b`, doubling
+  the remainder and appending the next bit gives a value below `2b`;
+  one subtraction suffices. At `b=0` it returns `(0,a)` as in Lean.
+  For GCD, two guarded Euclidean steps take the first operand `a` to
+  at most `⌊a/2⌋`: if `r=b mod a` is nonzero, `a mod r` is both
+  below `r` and at most `a−r`. Thus `a.size` double steps suffice.
+* [Signed floor division](../ThreeBody/BlockSigned.lean) uses
+  `⌊−(m+1)/d⌋=−(⌊m/d⌋+1)` for positive `d`. The
+  [rational operations](../ThreeBody/BlockReduce.lean) normalize
+  via GCD and exact division and return reduced `Wire.rat` words,
+  including the zero cases. [Integer square root](../ThreeBody/BlockRoot.lean)
+  carries the roots of `a` and `⌊a/2⌋` together. For
+  `k=⌊√⌊a/4⌋⌋`, compare `a` to `(2k+1)²` to choose between `2k`
+  and `2k+1`. The resulting programs implement `radical` and `chop`
+  exactly. Rational powers use **unary** exponents and charge the
+  intermediate height `h·i` at every iteration `i`.
+
+[Fixed tables](../ThreeBody/BlockFixed.lean) support the three bodies,
+21 lifted coordinates and 18 physical outputs. The
+[launch program](../ThreeBody/BlockQuery.lean) computes all squared
+distances and rounded coordinates. [Trial.stencil](../ThreeBody/BlockStencil.lean)
+writes the center and all 21 shifted starts used in `Setup.batch`;
+`Trial.clip` handles the scaled box on failed trials too.
+
+For readout, the [snapshot](../ThreeBody/BlockSnapshot.lean) contains
+the query, depth parameters and two exact 21-vectors from
+`Candidate.sample` at `0` and `|T|`. Its `read` program writes the 18
+components rounded to `p+4` bits. [Report.gates](../ThreeBody/BlockGates.lean)
+executes the budget, launch and rounding tests and combines them with
+the network test bit. `Report.agrees` proves equality with the success
+bit of `BlockCheck.check` for **every** query and candidate. These
+intermediate sample vectors and the network bit must be computed by
+the machine. They are not additional inputs. `Trial.snap_size` and
+`Trial.facts_size` bound their encoded lengths before acceptance.
+
+## 12. Exact sampling from compact arrays
+
+[Dense.readSamples](../ThreeBody/BlockUnpack.lean) takes the original
+query, two unary header fields `n,d` and the original `arrays n` word.
+It returns the snapshot of §11 for every query and candidate. The
+polynomial bounds both execution steps and output length in the length
+of that prefix. In particular there is no trajectory, external address
+list or array-shape input.
+
+**Parsing.** A row has no length field of its own. The depth `n`
+applies to all columns; the width at the start of each column applies
+to both boundaries and every step matrix. [Pass](../ThreeBody/BlockPass.lean)
+proves one program works on an indexed family of prefixes. The index
+is absent at run time. [Pass.gather](../ThreeBody/BlockGather.lean)
+reads a counted sequence using a shared parameter, keeping the expanded
+records in reverse order before the unread suffix, then restoring their
+order. If `q(L)` bounds each expanded record at input length `L`, the
+accumulator fits in `1+L(1+q(L))` bits, so each pass over it costs
+polynomial time. [Reads.table](../ThreeBody/BlockExpand.lean) supplies
+the count by a proved program on the parameter. Nesting these operations
+expands the three arrays into length-prefixed lists, with the fixed
+coordinate order preserved.
+
+**Contraction.** [List access](../ThreeBody/BlockSpine.lean),
+[mapping and folds](../ThreeBody/BlockTraverse.lean) and
+[enumeration](../ThreeBody/BlockIndex.lean) charge scans and copies.
+For a list of matrices and a right boundary with combined length `L`,
+[Dense.fold_fits](../ThreeBody/BlockContract.lean) bounds the result
+by `L` entries on one grid with denominator at most `2^L` and
+magnitudes at most `2^(2L)`. The same statement applies to every suffix.
+Indeed, for a [matrix](../ThreeBody/BlockVector.lean) of length `a`,
+the product of all entry denominators is at most `2^a`. Each dot
+product uses this denominator times the suffix denominator **once**.
+The magnitude exponent increases by at most `a` for multiplication
+and `a` for summation. Thus each reduced entry fits in `12L+7` bits,
+and the entire vector in `L+1+L(12L+7)`. This proves the accumulator
+bound for the two-pass recursion independent of depth. `Dense.fold_eq`
+identifies the resulting list with `Net.fold` in any specified finite
+index order. `Dense.contract` covers an already materialized sequence
+of digit-summed matrices. Building those matrices is a separate cost.
+
+**Evaluation.** [Dense.eval_eq](../ThreeBody/BlockSelect.lean) selects
+one matrix per layer, using bit `i` of the binary cell address with
+zero extension, step `n−1−i` and a transpose. The two boundary roles
+are exchanged. This works at depth or width zero. [Dense.sample_eq](../ThreeBody/BlockSampling.lean)
+proves the sum of the resulting values times the local powers agrees
+with `Candidate.sample`. In particular the local argument remains
+`s−min(⌊s⌋₊,2^n−1)` even on a rejected short horizon. No loop counts
+up to the value of the binary address. [Trial.samples and
+Trial.roundedReadout](../ThreeBody/BlockReadout.lean) then use the
+candidate size bound to charge both evaluations and the final rounding
+in the original trial input length.
+
 ## Remaining implication
 
-`Trial.assemble` still needs three programs, each with a polynomial
-step bound in the length of the query and nine unary budgets:
+[Trial.remaining](../ThreeBody/BlockReadout.lean) reduces
+`Engine.Trial` to two programs:
 
-1. `Trial.Columns`: from those inputs write the actual `Y,A,K` arrays,
-   including radical initialization, the adaptive learner, exact
-   solves, rounding, cache management and dense trace compilation.
-2. `Trial.Readout`: from the query, cell count exponent, depth and
-   arrays, write the 18 rounded physical components.
-3. `Trial.Verifier`: from just the query and built certificate return
-   the success bit of `BlockCheck.check`, including on failed attempts.
+1. `Trial.Columns`: from the query and nine unary budgets write the actual `Y,A,K` arrays,
+   including the adaptive learner, exact solves, cache management
+   and dense trace compilation.
+2. `Trial.Tests`: compute the actual `Arrays.passes` bit in polynomial
+   time from the expanded query and candidate. This includes building
+   the networks for the six sites, collecting coefficients, forming
+   the contraction inputs and comparing the resulting energies.
 
-The operand bounds of §7 do not pay for general rational arithmetic,
-indexing or execution of these algorithms. Until all three proofs
-are supplied, polynomial bit time remains open.
+`Trial.verifier` can now reuse the parsed fields for sampling and tests.
+The two missing programs must cover unsuccessful attempts too.

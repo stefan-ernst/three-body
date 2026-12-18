@@ -46,16 +46,18 @@ theorem fields (q : Query) : InputBits q (query.len q) ∧ q.p ≤ query.len q :
   · intro i j
     exact ratBits (((field rat (q.v i) j).trans (field (rat.table 3) q.v i)).trans (by omega))
 
+theorem within (c : Setup) (k : ℕ) :
+    Search.Within c k ((Budget.setup.pair unary).len (c,k)) := by
+  simp only [Search.Within,Budget.setup,Budget.eight,Budget.four,Budget.two,
+    pair_len,via_len,unary_len]
+  omega
+
 /-- No promise or scheduling hypothesis, even on malformed physical data. -/
 theorem size : ∃ p : ℕ[X], ∀ x : Data, candidate.len (build x) ≤ p.eval (data.len x) := by
   obtain ⟨p,h⟩ := Short.total
   refine ⟨p,fun ⟨⟨c,k⟩,q⟩ => ?_⟩
   obtain ⟨b,r⟩ := fields q
-  have w : Search.Within c k ((Budget.setup.pair unary).len (c,k)) := by
-    simp only [Search.Within,Budget.setup,Budget.eight,Budget.four,Budget.two,
-      pair_len,via_len,unary_len]
-    omega
-  have a := h ⟨c,query.len q,k,q.p,_,w,r⟩
+  have a := h ⟨c,query.len q,k,q.p,_,within c k,r⟩
   dsimp only at a
   rw [add_comm] at a
   rw [data,pair_len]

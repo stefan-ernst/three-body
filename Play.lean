@@ -2,7 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockPack
+import ThreeBody.BlockReadout
 import ThreeBody.CappedDate
 import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
@@ -232,6 +232,71 @@ open ThreeBody
 #print axioms BlockLearn.Binary.Budget.emit
 #print axioms BlockLearn.Binary.Trial.size
 #print axioms BlockLearn.Binary.Trial.assemble
+#check BlockLearn.Binary.Fast.recur
+#check BlockLearn.Binary.Mag.plus
+#check BlockLearn.Binary.Mag.minus
+#check BlockLearn.Binary.Mag.times
+#check BlockLearn.Binary.Mag.divide
+#check BlockLearn.Binary.Mag.gcd
+#check BlockLearn.Binary.Mag.root
+#check BlockLearn.Binary.Signed.floorDiv
+#check BlockLearn.Binary.Fraction.normalize
+#check BlockLearn.Binary.Fraction.plus
+#check BlockLearn.Binary.Fraction.times
+#check BlockLearn.Binary.Fraction.divide
+#check BlockLearn.Binary.Fraction.power
+#check BlockLearn.Binary.Fraction.chopped
+#check BlockLearn.Binary.Fraction.inverseRoot
+#check BlockLearn.Binary.Input.launch_fast
+#check BlockLearn.Binary.Trial.stencil
+#check BlockLearn.Binary.Trial.clip
+#check BlockLearn.Binary.Snapshot.read
+#check BlockLearn.Binary.Report.agrees
+#check BlockLearn.Binary.Report.gates
+#print BlockLearn.Binary.Trial.Samples
+#print BlockLearn.Binary.Trial.Networks
+#check BlockLearn.Binary.Trial.array_reduction
+#print axioms BlockLearn.Binary.Fast.recur
+#print axioms BlockLearn.Binary.Mag.divide
+#print axioms BlockLearn.Binary.Mag.gcd
+#print axioms BlockLearn.Binary.Fraction.normalize
+#print axioms BlockLearn.Binary.Fraction.power
+#print axioms BlockLearn.Binary.Fraction.chopped
+#print axioms BlockLearn.Binary.Fraction.inverseRoot
+#print axioms BlockLearn.Binary.Trial.stencil
+#print axioms BlockLearn.Binary.Trial.clip
+#print axioms BlockLearn.Binary.Report.agrees
+#print axioms BlockLearn.Binary.Report.gates
+#print axioms BlockLearn.Binary.Trial.array_reduction
+#check BlockLearn.Binary.Fast.lookup
+#check BlockLearn.Binary.Fast.mapWith
+#check BlockLearn.Binary.Fast.foldRight
+#check BlockLearn.Binary.Fast.generate
+#check BlockLearn.Binary.Dense.fold_fits
+#check BlockLearn.Binary.Dense.run_fast
+#check BlockLearn.Binary.Dense.fold_eq
+#check BlockLearn.Binary.Dense.contract
+#check BlockLearn.Binary.Dense.eval_eq
+#check BlockLearn.Binary.Dense.sample_fast
+#check BlockLearn.Binary.Dense.sample_eq
+#check BlockLearn.Binary.Pass.gather
+#check BlockLearn.Binary.Dense.readArrays
+#check BlockLearn.Binary.Dense.readSamples
+#check BlockLearn.Binary.Trial.samples
+#check BlockLearn.Binary.Trial.roundedReadout
+#print BlockLearn.Binary.Trial.Tests
+#check BlockLearn.Binary.Trial.remaining
+#print axioms BlockLearn.Binary.Fast.generate
+#print axioms BlockLearn.Binary.Dense.fold_fits
+#print axioms BlockLearn.Binary.Dense.run_fast
+#print axioms BlockLearn.Binary.Dense.contract
+#print axioms BlockLearn.Binary.Dense.eval_eq
+#print axioms BlockLearn.Binary.Dense.sample_eq
+#print axioms BlockLearn.Binary.Pass.gather
+#print axioms BlockLearn.Binary.Dense.readSamples
+#print axioms BlockLearn.Binary.Trial.samples
+#print axioms BlockLearn.Binary.Trial.roundedReadout
+#print axioms BlockLearn.Binary.Trial.remaining
 
 #check Chart.Tubes.mk
 #check Chart.common
