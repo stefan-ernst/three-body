@@ -437,6 +437,72 @@ gives successful inputs of both signs for every ordinary rational
 launch and precision. Neither proves the long-time construction or
 bit cost. Those are TB-70.
 
+## TB-79 · Realizing the spatial quartic generator
+
+**Before implementation, 18 December 2026.** Does the homological
+equation at the level of a scalar generator suffice for the actual
+analytic canonical map required in [R16-kam](research/R16-kam.md)?
+
+- [CP](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  (7.17) divides the balanced non-action monomials and takes a time-one
+  flow. (B.31–32) separate the mixed and pure inclination terms;
+  (8.6–7) predict nonzero spatial torsion for separated axes. They do
+  not give a Lean identity for the unit-Kepler `Ray.coeff` at μ=0.
+- [LeanPool](https://github.com/LeanPool/lean-pool/tree/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Planetary/PlanarTorsion)
+  `homological`, `flow` and `NormalForm.lie` use `Phase 2`, four real
+  polynomial variables, two-index divisors and a Lie remainder along
+  the flow. The pinned foundation `dcfa48c` has a flyout homological
+  recurrence for proposals, not this spatial secular construction.
+- [Hairer, Lecture 2](https://www.unige.ch/~hairer/poly_geoint/week2.pdf),
+  Thms 3 and 5: implicit midpoint is symplectic and preserves quadratic
+  first integrals. Here we need an **exact change of coordinates**,
+  not an approximation to the time-one flow. Use the equations
+  `z = m − X(I,m)/2`, `z' = m + X(I,m)/2` with cubic slow field
+  `X`, and add the action gradient of the generator at `(I,m)` to
+  the two fast angles. Prove the differential identity by Hessian
+  symmetry and deficit conservation by polarization. Mathlib
+  `ContDiffAt.to_localInverse` at order ω applies at a single separated
+  action and zero slow variables. Restrict both signs to local injectivity
+  domains and shrink to a closed box and discs, keeping angles free.
+  The third derivative on a ray must be `6 X(I,z)` by homogeneity.
+  This avoids any integration or flow evaluation cost. It leaves
+  construction of the scalar polynomial and the determinant test.
+
+**Homological reduction before implementation.** CP Remark B.2 and
+(B.33) use rotation, reflection and the inclination degrees. LeanPool's
+`Characters/Defs.p11cNR4` requires *all* nonzero two-index divisors,
+which would fail for three indices by Herman's relation. Its `Beta`
+computes the rotated planar quartic as a Gram polynomial. For three
+pairs write `A,B,C` for squared norms and `D,E,F` for dots `01,02,12`.
+Test the spatial correction against the seven terms `AC,BC,CD,E²,F²,EF,C²`
+in the rotated frame. Together with the six planar coefficients these
+give six action terms and seven real parts of balanced monomials
+`uᵢ conj(uⱼ) uₖ conj(uₗ)`, `u=p+iq`. Differentiate the corresponding
+imaginary parts directly, divide only by the seven checked divisors
+and read off the symmetric matrix. The coefficient identity for the
+Newtonian integral and the determinant at one action must still be
+proved; this algebra does not assume the symmetry argument suffices.
+
+**Determinant plan.** LeanPool `PlanarTorsion.Asymptotics.asymptotics`
+gives relative `O(α²)` for the three entries of `p11cBeta` at axes
+`(α,1)` and the **planar** determinant `−117/16` after scaling. Match
+the Gram matrix's upper block via `p11c_projector_eq_frame`. At unit
+masses take actions `(√α,1)`. Divide the spatial matrix on both sides
+by `diag(√α,α,√α)`. CP (8.6–7) suggest last-column limits `3,9/4,−3/4`.
+Check by determinant continuity that these three limits suffice, with
+the full scaled determinant `−27/16`. This would leave three limits
+for the actual integral, without assuming any relative error rate.
+
+**Version 6 result.** [Generator.realization](kam/SpatialKAM/Generator.lean)
+constructs the actual canonical change, including the fast angles, on
+a smaller closed tube. [Modes](kam/SpatialKAM/Modes.lean) solves the
+seven balanced harmonics and [Gram](kam/SpatialKAM/Gram.lean) recovers
+the horizontal coefficients and the symmetric matrix. Lean checks
+the three horizontal limits, and [SpatialLimit](kam/SpatialKAM/SpatialLimit.lean)
+proves the determinant implication with `α=t²`. The third column
+limits and the analytic Gram expansion of the inclination integral
+are still hypotheses. See [R16-kam](research/R16-kam.md).
+
 ## TB-71 · From the cylinder theorem to spatial five-tori
 
 **Before implementation, 18 December 2026.** Which part of the
