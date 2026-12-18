@@ -64,6 +64,7 @@ import ThreeBody.ReturnChain
 import ThreeBody.ReturnConnection
 import ThreeBody.ReturnPromise
 import ThreeBody.ReturnSampling
+import ThreeBody.ReturnRigidity
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -536,6 +537,14 @@ open ThreeBody
 #print axioms ReturnSampling.norming
 #print axioms ReturnSampling.uniform_return
 #print axioms ReturnSampling.average
+#print axioms ReturnRigidity.shorter
+#print axioms ReturnRigidity.slope
+#print axioms ReturnRigidity.descend
+#print axioms ReturnRigidity.modulus
+#print axioms ReturnRigidity.jets
+#print axioms ReturnRigidity.divisor
+#print axioms ReturnRigidity.boundary
+#print axioms ReturnRigidity.improve
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common

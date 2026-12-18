@@ -488,6 +488,79 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Does rapid filling force translation?
+
+**Before implementation, 18 December 2026.** [R16g §§4–5](research/R16g.md)
+gives inverse-polynomial complex width and approximate metrics under
+(P) and fast filling. [R16h](research/R16h.md) only needs the state
+part at rank equality. Must the state then be analytically conjugate
+to a translation in the *original* analytic structure?
+
+- [Borichev's theorem](https://arxiv.org/pdf/math/0304199) constructs
+  analytic torus shears with arbitrarily slow unbounded derivative
+  growth. [Watanabe Thm 2](https://arxiv.org/pdf/math/0602447)
+  realizes prescribed subquadratic upper growth with matching limsup
+  on the circle. These are not implications from rapid mesh filling.
+  Slow growth by itself is not the uniform bound needed here.
+- [Pediconi §4, Thm 4.1](https://arxiv.org/pdf/1906.02988) recalls
+  the Bochner–Montgomery theorem on locally compact effective groups
+  of differentiable transformations. A compact transitive abelian
+  group would supply torus coordinates once compactness in the
+  differentiable topology is proved. Changing the analytic structure
+  as in Thm 4.4 is insufficient for approximating Cartesian states.
+- [Bounemoura–Féjoz Thm E](https://arxiv.org/pdf/1705.06909)
+  normalizes near-constant torus fields under a Bruno–Rüssmann
+  condition with a constant counterterm. We need the actual field
+  on shrinking strips, with no counterterm or time change.
+  [Figueras–Haro Prop. 2.9](https://arxiv.org/pdf/2304.10205)
+  starts with the embedding we seek. [Gao Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  prices common time curves on sets of positive launch volume.
+- [ChaosTools local growth](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+  evolves supplied finite perturbations. [Pinned AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  uses a real-coded velocity. [SpatialKAM](kam/SpatialKAM.lean)
+  with pinned LeanPool uses Diophantine frequencies for a positive
+  measure family, not this launch. [ReturnSampling](ThreeBody/ReturnSampling.lean)
+  transfers samples and finds a uniform return; it does not bound
+  the full family of derivatives independently of the horizon.
+
+**Plan.** Approximate each iterate through `2ⁿ` by one through
+`2^(n−1)` on the whole manifold using commutation and the launch net.
+Transfer to first derivatives by real differences. Sum the losses to
+get compactness, then use near returns for inverses. In analytic torus
+coordinates close to the resulting differentiable ones, average
+lifted displacements through `2ⁿ` to get exponentially small defect
+on a strip of inverse-polynomial width. Use filling to bound the
+logarithms of small divisors by every positive power, and prove
+convergence of a Fourier correction with the mean controlled by
+the invariant rotation vector. Compare the outcome with R16a and
+separate the remaining normal response from this state question.
+
+**Finite-order variant before implementation.** With fill distance
+`O(H^−c)` through `H` steps the divisor bound should be Diophantine.
+Compare [Bounemoura, analytic approximation discussion](https://arxiv.org/pdf/2006.05673)
+and the small-field theorem above. Interpolate a real order `r`
+state estimate `O(H^b)` against bounded values to get a Lipschitz
+bound, then against the shorter-prefix error to get summable `C^q`
+differences if `(c−b/r)(r−q)>bq`. Try Fourier truncation of the
+resulting `C^q` torus coordinates to start the same analytic iteration
+for `q>2d+2+1/c`. This would replace the growing derivative order
+and (T) by one fixed order at all durations on faster filled carriers.
+
+**Result and recheck.** [R16i §§2–6](research/R16i.md) proves the
+analytic implication on paper. Under (T) alone the forward closure
+is already a topological torus and Haar projection gives Hölder
+phases, but no analytic upgrade is claimed at that regularity.
+Pediconi Thm 4.1 supplies the joint differentiability once the
+derivative nets are available. Compare especially Bounemoura–Féjoz
+**Thm G** for maps: the averaging identity and invariant displacement
+mean here let us normalize the unchanged map on shrinking strips.
+The fixed-order criterion improves to `c(r−q)>bq` by first obtaining
+a uniform Lipschitz bound and repeating the comparison. This replaces
+R16a's given analytic embedding under the stated power filling and
+derivative assumptions. Neither the slow-growth examples nor AJ
+settles those assumptions at a fixed rational Newtonian launch.
+The complex residual response away from rank equality remains separate.
+
 ## TB-98 · Which response derivatives survive reduction?
 
 **Before implementation, 18 December 2026.** Can [R16g](research/R16g.md)
