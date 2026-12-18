@@ -3,12 +3,14 @@
 [Register](../RESEARCH.md) · [R16c](R16c.md) · [R16d v2](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem)
 
-**TB-73, version 6, 18 December 2026** · [Version 5](https://github.com/stefan-ernst/three-body/blob/1599604af44f3eaa54a012c4807e5dc52cbd83c9/research/R16-integration.md) · [Version 4](https://github.com/stefan-ernst/three-body/blob/1c224dd8e1635e9527a0d0fa9945f2872938866c/research/R16-integration.md) · [Version 3](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/research/R16-integration.md) · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
+**TB-73, version 7, 18 December 2026** · [Version 6](https://github.com/stefan-ernst/three-body/blob/da001cb4f5db892def0309504d959cdaa9d3a31a/research/R16-integration.md) · [Version 5](https://github.com/stefan-ernst/three-body/blob/1599604af44f3eaa54a012c4807e5dc52cbd83c9/research/R16-integration.md) · [Version 4](https://github.com/stefan-ernst/three-body/blob/1c224dd8e1635e9527a0d0fa9945f2872938866c/research/R16-integration.md) · [Version 3](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/research/R16-integration.md) · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
 Can the real planetary family,
 uniform local approximation and a finite verifier yield an unconditional
 Lean theorem for exact rational launches? The closed proposition is
 [`PredictionTarget.R16c`](../ThreeBody/PredictionTarget.lean).
 **The reduction is checked. The proposition is still open.**
+The two inputs left in `of_normalization` are the planetary
+`RPS.Normalization` and binary array construction `Trial.Columns`.
 
 ## What the machine must do
 
@@ -266,8 +268,53 @@ date or frequency in `StaticGeometry`.
    only reciprocal entries. If the offset derivative kills it, each
    entry vanishes because `wₑ ≠ 0`. [Atlas.middle](../ThreeBody/PredictionStamp.lean)
    uses the calibrated inverse and this span to prove `MiddleTest`.
-   No reality of the middle basis is assumed. The remaining question
-   is existence of static analytic coordinates with the stated rows.
+    No reality of the middle basis is assumed.
+
+## Version 7: deriving the coordinates from physical motion
+
+[`Turns.static`](../ThreeBody/PredictionIntrinsic.lean) proves
+`StaticGeometry`. It needs only positive mass scale, an analytic
+period-one embedded five-torus carrying the Newtonian motion,
+nonresonance and positive axial spin at one point. All are consequences
+of the `Physical` conclusion of TB-71.
+
+1. **Invariance.** Apply `Solves.conserved` to angular momentum and
+   `step_symplectic` to each pairing of torus derivatives. For the
+   latter, differentiate the equality of the physical step on the
+   graph with translation in phase. Every sufficiently small positive
+   dyadic step works. For each nonzero Fourier mode `k` choose one such
+   step with `0 < |2⁻ⁿ k·w| < 1`. Translation preserves Haar measure and
+   multiplies the coefficient by a nontrivial character. Thus the
+   coefficient vanishes. [Fourier inversion](../ThreeBody/PredictionModes.lean)
+   now uses a series supported at zero. No quantitative orbit density
+   bound or minimum divisor goes into the cost.
+2. **Exactness.** Let `g` be the graph parametrization and `A` the
+   constant pullback of `Ω`. The one-form
+   `Ω(g(t),Dg(t)·) − A(t,·)` has symmetric derivative. Integrate it
+   [on the real cover](../ThreeBody/PredictionExact.lean). The potential
+   difference across an integer translation `j` is a constant minus
+   `A(j,t)`. Commuting two integer differences makes `A` symmetric on
+   basis vectors, so skew symmetry gives zero. The [three translations](../ThreeBody/PredictionCenter.lean)
+   preserve isotropy, rank and constant spin by the centered sums.
+3. **Rank.** The [two infinitesimal rotations](../ThreeBody/PredictionPlane.lean)
+   pair to the positive axial momentum. Pairing with them isolates
+   their coefficients in any relation among the ten rows. The other
+   eight are independent because the radical consists of reciprocal
+   directions and no nonzero sheet tangent is vertical. The [common
+   kernel](../ThreeBody/PredictionKernel.lean) has dimension eleven:
+   eight sliding directions and three reciprocal directions. The actual
+   [bias derivative](../ThreeBody/PredictionIsotropy.lean) removes the
+   latter. [One readout](../ThreeBody/PredictionAxes.lean) works at all phases.
+4. **Analytic atlas.** For a sheet `G`, local analytic phase readout
+   `q` and ten rows `B(a)`, take the [middle coordinate](../ThreeBody/PredictionNormal.lean)
+   `B(q(x))(x−G(q(x)))`. Its derivative along the sheet is exactly
+   `B` since the displacement vanishes and `B DG=0`. Together with
+   `q` and the actual biases, this gives a square invertible derivative.
+   [Complexification](../ThreeBody/PredictionInverse.lean) preserves
+   rank. Invert the [local germ](../ThreeBody/PredictionLocal.lean),
+   [translate both maps](../ThreeBody/PredictionSection.lean) to nearby
+   centers and take a [common radius](../ThreeBody/PredictionUniform.lean)
+   on the real phase cube. The maps need not form one global inverse.
 
 ## From discrete bounds to signed flows
 
@@ -381,23 +428,21 @@ the body of a trial.
 ## What would finish the proof?
 
 [The optional bridge](../kam/Prediction.lean) applies the actual
-[TB-71 `spatial_five_tori`](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/kam/SpatialKAM.lean).
+[TB-71 `spatial_five_tori`](https://github.com/stefan-ernst/three-body/blob/a7f724994a24867128aaa0a77af48834bd93ec8e/kam/SpatialKAM.lean).
 `of_normalization` uses `Physical.motion` for ordinariness and
 translation, and its analytic immersion and fiber conditions for the
 complex patches. The theorem chooses the
 rational mass scale and the positive-volume family. Its inputs are:
 
-- **Planetary data.** [TB-71 v2](https://github.com/stefan-ernst/three-body/blob/dd942a85af3aa6295bd32f3eb2b74d20b76d4faa/research/R16-kam.md#the-missing-spatial-lemma)
+- **Planetary data.** [TB-71 v4](https://github.com/stefan-ernst/three-body/blob/a7f724994a24867128aaa0a77af48834bd93ec8e/research/R16-kam.md#the-missing-spatial-lemma)
   constructs matching `Secular` and `Chart` from `RPS.Normalization`.
-  The canonical change, averaged jet and nonvanishing torsion for the
-  specified perturbation remain to be proved.
-- **`StaticGeometry`.** For every sufficiently small positive rational
-  mass scale and every physical torus, construct the uniform calibrated
-  chart with the prescribed sliding layer and `StaticRows`.
-- **Two binary programs.** [TB-70 v8](R16-learn.md#remaining-implication)
-  proves [`Trial.roundedReadout` and `Trial.verifier`](../ThreeBody/BlockReadout.lean)
-  with the latter taking `Tests`. Supply `Columns` and `Tests` with
-  polynomial bit cost, including the unsuccessful trials.
+  The remaining work includes the quartic canonical normalization
+  and nonsingular spatial torsion.
+- **One binary program.** [TB-70 v9](R16-learn.md#remaining-implication)
+  proves [`Trial.roundedReadout`](../ThreeBody/BlockReadout.lean) and
+  [`Trial.checked_program`](../ThreeBody/BlockNetworks.lean). Supply
+  `Trial.Columns` for the actual three arrays with polynomial bit
+  cost, including unsuccessful trials.
 
 The conditional horizon here is `2^⌊B/5⌋`. Neither this horizon nor
 the longer R16d bound has an unconditional Lean prediction proof.
@@ -412,7 +457,7 @@ Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`):
 
 ```sh
 git fetch origin tb-71
-git archive dd942a85af3aa6295bd32f3eb2b74d20b76d4faa lakefile.kam.toml kam/SpatialKAM.lean kam/SpatialKAM kam/fetch.sh | tar -x
+git archive a7f724994a24867128aaa0a77af48834bd93ec8e lakefile.kam.toml kam/SpatialKAM.lean kam/SpatialKAM kam/fetch.sh | tar -x
 sh kam/fetch.sh
 lake -f lakefile.kam.toml build
 lake -f lakefile.kam.toml env lean kam/Prediction.lean

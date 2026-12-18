@@ -1,7 +1,7 @@
 module
 
 public import SpatialKAM.Assembly
-public import ThreeBody.BlockReadout
+public import ThreeBody.BlockNetworks
 public import ThreeBody.PredictionIntrinsic
 import Mathlib.Tactic.FinCases
 
@@ -159,10 +159,9 @@ theorem physical_static {μ : ℚ} (hm : 0 < μ) {w : Five} {K : Five → Relati
 
 /-- Version 7. All analytic, geometric, tracking and grid-transfer
 conditions follow from the upstream physical family. -/
-theorem of_normalization (n : RPS.Normalization)
-    (cols : BlockLearn.Binary.Trial.Columns) (tests : BlockLearn.Binary.Trial.Tests) : R16c :=
+theorem of_normalization (n : RPS.Normalization) (cols : BlockLearn.Binary.Trial.Columns) : R16c :=
   of_planetary_static n.secular n.chart cols BlockLearn.Binary.Trial.roundedReadout
-    (BlockLearn.Binary.Trial.verifier tests) (cap := 1) zero_lt_one
+    BlockLearn.Binary.Trial.checked_program (cap := 1) zero_lt_one
     fun _ hm _ _ _ phys => physical_static hm phys
 
 #check physical_static

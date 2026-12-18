@@ -549,6 +549,23 @@ the physical immersion, not the planar or reduced chart; the pinned
 foundation's `SpaceNewtonMultiply` uses Kronecker substitution for
 arithmetic, not torus density or invariant forms.
 
+**Version 7 result.** [Nonresonant.constant](ThreeBody/PredictionModes.lean)
+and [isotropic_of_constant](ThreeBody/PredictionExact.lean) prove both
+steps with only qualitative nonresonance. [Translations](ThreeBody/PredictionCenter.lean)
+add three independent directions because both centered sums and their
+derivatives vanish. [Turns.static](ThreeBody/PredictionIntrinsic.lean)
+now constructs the atlas. In particular `Physical` suffices without a
+new hypothesis on TB-71 or a prescribed symplectic frame. No higher
+order normal form for R16d is inferred.
+
+**Integration comparison.** [TB-71 v4](https://github.com/stefan-ernst/three-body/blob/a7f724994a24867128aaa0a77af48834bd93ec8e/research/R16-kam.md)
+proves the quadratic jet and bounds quartic divisors. `Normalization`
+still needs a canonical change and the required even jet and torsion.
+[TB-70 v9](ThreeBody/BlockNetworks.lean) proves `Trial.checked_program`
+using the six network tests even on unsuccessful attempts. Apply this
+verifier directly with `Trial.roundedReadout`: only `Trial.Columns`
+remains on the machine side, with a cost bound on every input.
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,

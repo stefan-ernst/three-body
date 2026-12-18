@@ -259,11 +259,10 @@ to prove long-time acceptance. [Verifier](ThreeBody/BlockCheck.lean) ·
 
 **TB-73 · Integration.** [R16-integration](research/R16-integration.md)
 fixes the [closed Lean target](ThreeBody/PredictionTarget.lean).
-[Version 6](ThreeBody/PredictionStamp.lean) proves signed symplectic
-transport and zero torque, reducing the geometric input to a static
-chart with specified rows. For the `2^⌊B/5⌋` horizon the [TB-71 bridge](kam/Prediction.lean)
-still needs `RPS.Normalization`, `StaticGeometry` on the tori,
-and TB-70's `Columns` and `Tests`.
+[Version 7](ThreeBody/PredictionIntrinsic.lean) constructs the uniform
+analytic atlas from the physical tori. For the `2^⌊B/5⌋` horizon the
+[bridge](kam/Prediction.lean) now needs only TB-71's `RPS.Normalization`
+and TB-70's `Trial.Columns`. The binary verifier is proved.
 [Comparison](PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem).
 
 **TB-66 · After frequency drift.** [R16d](research/R16d.md) extends
