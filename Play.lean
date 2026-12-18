@@ -2,9 +2,12 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
+import ThreeBody.BlockNetworks
 import ThreeBody.CappedDate
+import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
+import ThreeBody.ChartPromise
 import ThreeBody.ClippedDomain
 import ThreeBody.ClusterWindow
 import ThreeBody.ClockPole
@@ -20,6 +23,7 @@ import ThreeBody.FixedTape
 import ThreeBody.FlightCertificate
 import ThreeBody.FlybyExample
 import ThreeBody.IntervalReset
+import ThreeBody.JetUniform
 import ThreeBody.Koopman
 import ThreeBody.LaunchRows
 import ThreeBody.LaunchVariation
@@ -74,6 +78,279 @@ open ThreeBody
 #print axioms BlockCheck.sound
 #print axioms BlockCheck.accepts
 #print axioms BlockCheck.local_acceptance
+
+#check BlockLearn.Promise
+#check BlockLearn.Plan.call_bound
+#check BlockLearn.Model.certified
+#check BlockLearn.Promise.fit
+#print axioms BlockLearn.Table.cramer
+#print axioms BlockLearn.Plan.accounting
+#print axioms BlockLearn.Plan.call_bound
+#print axioms BlockLearn.Model.certified
+#print axioms BlockLearn.Promise.fit
+#print axioms BlockLearn.Slack.hit
+#print axioms BlockLearn.Slack.tube
+#print axioms BlockLearn.launch_error
+#print axioms BlockLearn.Cell.endpoint_error
+#check BlockLearn.Cell.Motion.mk
+#check BlockLearn.Cell.depth
+#check BlockLearn.Cell.Safe.expansion
+#check BlockLearn.Cell.variation
+#check BlockLearn.Cell.learner
+#print axioms CellLie.lie_mass
+#print axioms CellLie.lie_degree
+#print axioms CellLie.eval_lip
+#print axioms CellLie.diff
+#print axioms CellLie.series_mul
+#print axioms CellLie.Small.weighted
+#print axioms CellLie.remaining
+#print axioms CellLie.Small.tail
+#print axioms BlockLearn.Cell.depth
+#print axioms BlockLearn.Cell.Safe.budget
+#print axioms BlockLearn.Cell.formal_ode
+#print axioms BlockLearn.Cell.Safe.expansion
+#print axioms Chart.Tubes.complex_lip
+#print axioms Chart.Tubes.flow_lip
+#print axioms BlockLearn.Cell.Motion.at_mesh
+#print axioms BlockLearn.Cell.from_tubes
+#print axioms BlockLearn.Cell.Disk.slope
+#print axioms BlockLearn.Cell.line_disk
+#print axioms BlockLearn.Cell.label_disk
+#print axioms BlockLearn.Cell.variation
+#print axioms BlockLearn.Cell.learner
+#check BlockLearn.Reference.Cells.mk
+#check BlockLearn.Reference.Cells.inverse
+#check BlockLearn.Reference.Cells.transport_cancel
+#check BlockLearn.Cell.local_jets
+#print axioms BlockLearn.JetLinear.formal_ode
+#print axioms BlockLearn.JetSeam.U_sum
+#print axioms BlockLearn.JetSeam.U_tail
+#print axioms BlockLearn.JetInv.graph
+#print axioms BlockLearn.JetInv.volume
+#print axioms BlockLearn.JetInv.inverse
+#print axioms BlockLearn.JetInv.transport
+#print axioms BlockLearn.JetTail.Agree.tail
+#print axioms BlockLearn.JetTail.jet_dbl_series
+#print axioms BlockLearn.JetQuadratic.quadratic
+#print axioms BlockLearn.Reference.Cells.valid
+#print axioms BlockLearn.Reference.ode_cancel
+#print axioms BlockLearn.Reference.Cells.transport_cancel
+#print axioms BlockLearn.Reference.Cells.diagonal_cancel
+#print axioms BlockLearn.Reference.Cells.assemble
+#print axioms BlockLearn.Reference.uniform_budget
+#print axioms BlockLearn.Cell.local_jets
+#check BlockLearn.Setup.Data.Bounds.mk
+#check BlockLearn.Setup.state_column
+#check BlockLearn.Setup.Data.tangent
+#check BlockVolume.source_inverse
+#print axioms BlockLearn.Budget.compose
+#print axioms BlockLearn.Setup.Data.common
+#print axioms BlockLearn.Setup.Data.local_estimates
+#print axioms BlockLearn.Setup.batch_calls
+#print axioms BlockLearn.Setup.Data.tangent
+#print axioms BlockLearn.Setup.compile
+#print axioms BlockLearn.Setup.state_column
+#print axioms BlockVolume.graph_eq
+#print axioms BlockVolume.source_inverse
+#check BlockLearn.Setup.attempt
+#check BlockLearn.Size.verifier
+#check BlockLearn.Form.Local.mk
+#check BlockLearn.Form.Funding.mk
+#check BlockLearn.Form.success
+#print axioms BlockLearn.Flat.previous_eq
+#print axioms BlockLearn.Flat.Subst.inverse_eq
+#print axioms BlockLearn.Setup.matched
+#print axioms BlockLearn.Setup.Scale.launch
+#print axioms BlockLearn.Size.compiled
+#print axioms BlockLearn.Size.verifier
+#print axioms BlockLearn.Form.read_coeff
+#print axioms BlockLearn.Form.repaired
+#print axioms BlockLearn.Form.Near.adj
+#print axioms BlockLearn.Form.close
+#print axioms BlockLearn.Form.success
+#check BlockLearn.Search.run
+#check BlockLearn.Search.scheduled
+#print axioms BlockLearn.Setup.clip_bound
+#print axioms BlockLearn.Search.bounded
+#print axioms BlockLearn.Search.scheduled
+#check BlockLearn.InputBits.mk
+#check BlockLearn.Setup.solves
+#check BlockLearn.Setup.taylor_bits
+#check BlockLearn.Heights.arrays
+#check BlockLearn.Heights.Tests.mk
+#check BlockLearn.Heights.trial
+#print axioms BlockLearn.Bits.binary
+#print axioms BlockLearn.Setup.solves
+#print axioms BlockLearn.Setup.taylor_bits
+#print axioms BlockLearn.Setup.column_bits
+#print axioms BlockLearn.Fold.partial_dot
+#print axioms BlockLearn.InputBits.launch_bits
+#print axioms BlockLearn.Heights.arrays
+#print axioms BlockLearn.Heights.verifier
+#print axioms BlockLearn.Heights.readout
+#print axioms BlockLearn.Heights.trial
+#check BlockLearn.Setup.Data.Analytic.mk
+#check BlockLearn.Uniform.Range.mk
+#check BlockLearn.Uniform.Promised.mk
+#print BlockLearn.Uniform.Horizon
+#print BlockLearn.Uniform.Result
+#check BlockLearn.Uniform.scheduled
+#check BlockLearn.Uniform.search
+#print axioms BlockLearn.Uniform.threshold
+#print axioms BlockLearn.Uniform.bounds
+#print axioms BlockLearn.Uniform.small_error
+#print axioms BlockLearn.Uniform.funds
+#print axioms BlockLearn.Uniform.search
+#check BlockLearn.Binary.encoded
+#check BlockLearn.Binary.written
+#print axioms BlockLearn.Binary.written
+#check BlockLearn.Binary.Engine.machine
+#check BlockLearn.Binary.Engine.execute
+#print BlockLearn.Binary.Engine.Trial
+#check BlockLearn.Binary.Engine.compose
+#print axioms BlockLearn.Binary.result
+#print axioms BlockLearn.Binary.encoded
+#print axioms BlockLearn.Binary.Engine.execute
+#print axioms BlockLearn.Binary.Engine.compose
+#print BlockLearn.Binary.Code.Runs
+#print BlockLearn.Binary.Fast
+#check BlockLearn.Binary.Fast.iterate
+#check BlockLearn.Binary.Scan.query
+#check BlockLearn.Binary.Scan.list
+#check BlockLearn.Binary.Budget.decode
+#check BlockLearn.Binary.Budget.emit
+#check BlockLearn.Binary.Trial.size
+#print BlockLearn.Binary.Trial.Columns
+#print BlockLearn.Binary.Trial.Readout
+#print BlockLearn.Binary.Trial.Verifier
+#check BlockLearn.Binary.Trial.assemble
+#print axioms BlockLearn.Binary.Fast.iterate
+#print axioms BlockLearn.Binary.Scan.query
+#print axioms BlockLearn.Binary.Scan.list
+#print axioms BlockLearn.Binary.Budget.decode
+#print axioms BlockLearn.Binary.Budget.emit
+#print axioms BlockLearn.Binary.Trial.size
+#print axioms BlockLearn.Binary.Trial.assemble
+#check BlockLearn.Binary.Fast.recur
+#check BlockLearn.Binary.Mag.plus
+#check BlockLearn.Binary.Mag.minus
+#check BlockLearn.Binary.Mag.times
+#check BlockLearn.Binary.Mag.divide
+#check BlockLearn.Binary.Mag.gcd
+#check BlockLearn.Binary.Mag.root
+#check BlockLearn.Binary.Signed.floorDiv
+#check BlockLearn.Binary.Fraction.normalize
+#check BlockLearn.Binary.Fraction.plus
+#check BlockLearn.Binary.Fraction.times
+#check BlockLearn.Binary.Fraction.divide
+#check BlockLearn.Binary.Fraction.power
+#check BlockLearn.Binary.Fraction.chopped
+#check BlockLearn.Binary.Fraction.inverseRoot
+#check BlockLearn.Binary.Input.launch_fast
+#check BlockLearn.Binary.Trial.stencil
+#check BlockLearn.Binary.Trial.clip
+#check BlockLearn.Binary.Snapshot.read
+#check BlockLearn.Binary.Report.agrees
+#check BlockLearn.Binary.Report.gates
+#print BlockLearn.Binary.Trial.Samples
+#print BlockLearn.Binary.Trial.Networks
+#check BlockLearn.Binary.Trial.array_reduction
+#print axioms BlockLearn.Binary.Fast.recur
+#print axioms BlockLearn.Binary.Mag.divide
+#print axioms BlockLearn.Binary.Mag.gcd
+#print axioms BlockLearn.Binary.Fraction.normalize
+#print axioms BlockLearn.Binary.Fraction.power
+#print axioms BlockLearn.Binary.Fraction.chopped
+#print axioms BlockLearn.Binary.Fraction.inverseRoot
+#print axioms BlockLearn.Binary.Trial.stencil
+#print axioms BlockLearn.Binary.Trial.clip
+#print axioms BlockLearn.Binary.Report.agrees
+#print axioms BlockLearn.Binary.Report.gates
+#print axioms BlockLearn.Binary.Trial.array_reduction
+#check BlockLearn.Binary.Fast.lookup
+#check BlockLearn.Binary.Fast.mapWith
+#check BlockLearn.Binary.Fast.foldRight
+#check BlockLearn.Binary.Fast.generate
+#check BlockLearn.Binary.Dense.fold_fits
+#check BlockLearn.Binary.Dense.run_fast
+#check BlockLearn.Binary.Dense.fold_eq
+#check BlockLearn.Binary.Dense.contract
+#check BlockLearn.Binary.Dense.eval_eq
+#check BlockLearn.Binary.Dense.sample_fast
+#check BlockLearn.Binary.Dense.sample_eq
+#check BlockLearn.Binary.Pass.gather
+#check BlockLearn.Binary.Dense.readArrays
+#check BlockLearn.Binary.Dense.readSamples
+#check BlockLearn.Binary.Trial.samples
+#check BlockLearn.Binary.Trial.roundedReadout
+#print BlockLearn.Binary.Trial.Tests
+#check BlockLearn.Binary.Trial.remaining
+#print axioms BlockLearn.Binary.Fast.generate
+#print axioms BlockLearn.Binary.Dense.fold_fits
+#print axioms BlockLearn.Binary.Dense.run_fast
+#print axioms BlockLearn.Binary.Dense.contract
+#print axioms BlockLearn.Binary.Dense.eval_eq
+#print axioms BlockLearn.Binary.Dense.sample_eq
+#print axioms BlockLearn.Binary.Pass.gather
+#print axioms BlockLearn.Binary.Dense.readSamples
+#print axioms BlockLearn.Binary.Trial.samples
+#print axioms BlockLearn.Binary.Trial.roundedReadout
+#print axioms BlockLearn.Binary.Trial.remaining
+#check BlockLearn.Binary.Tensor.times_eq
+#check BlockLearn.Binary.Tensor.Represents.inner_eq
+#check BlockLearn.Binary.Tensor.Models.gram_eq
+#check BlockLearn.Binary.Tensor.Models.test_eq
+#check BlockLearn.Binary.Tensor.test_fast
+#check BlockLearn.Binary.Sites.passes
+#check BlockLearn.Binary.Sites.tests
+#check BlockLearn.Binary.Trial.checked_program
+#check BlockLearn.Binary.Trial.from_columns
+#print axioms BlockLearn.Binary.Tensor.times_eq
+#print axioms BlockLearn.Binary.Tensor.Represents.inner_eq
+#print axioms BlockLearn.Binary.Tensor.Models.test_eq
+#print axioms BlockLearn.Binary.Tensor.test_fast
+#print axioms BlockLearn.Binary.Sites.passes
+#print axioms BlockLearn.Binary.Trial.checked_program
+#print axioms BlockLearn.Binary.Trial.from_columns
+
+#check Chart.Tubes.mk
+#check Chart.common
+#check Chart.promise
+#check Chart.physical
+#check Chart.mesh_promise
+#check Chart.Tubes.fit
+#print axioms Chart.coeff_le_mass
+#print axioms Chart.mass_mul
+#print axioms Chart.mass_prod
+#print axioms Chart.eval_le_mass
+#print axioms Chart.Bits.concentration
+#print axioms Chart.weights
+#print axioms Chart.combine
+#print axioms Chart.assign
+#print axioms Chart.glue
+#print axioms Chart.analytic_normal_coeff
+#print axioms Chart.two_radius
+#print axioms Chart.derivative_bound
+#print axioms Chart.radial_coeff
+#print axioms Chart.ambient
+#print axioms Chart.disk_room
+#print axioms Chart.tracking_le
+#print axioms Chart.mesh_le
+#print axioms Chart.start_room
+#print axioms Chart.chart_room
+#print axioms Chart.growth_bound
+#print axioms Chart.tail_cost
+#print axioms Chart.cost_polynomial
+#print axioms Chart.Atlas.bounded
+#print axioms Chart.Atlas.truncate
+#print axioms Chart.common
+#print axioms Chart.Tubes.component
+#print axioms Chart.Tubes.ball
+#print axioms Chart.Tubes.box_bound
+#print axioms Chart.Tubes.fit
+#print axioms Chart.promise
+#print axioms Chart.physical
+#print axioms Chart.mesh_promise
 
 #print axioms TorusBlocks.fiber_iff
 #print axioms TorusBlocks.finite_fiber

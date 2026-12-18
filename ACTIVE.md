@@ -195,6 +195,29 @@ give this for Newtonian launches? A rational polynomial oscillator
 outside gravity needs exponential width despite linear growth.
 [Lean](ThreeBody/BitBlocks.lean) · [Comparison](PRIOR_WORK.md#tb-61--learning-blocks-from-their-starts).
 
+**TB-68 · From charts to common polynomials.** [R16-P](research/R16-P.md)
+proves the exact [constructor promise](ThreeBody/BlockPromise.lean)
+in Lean from uniform phase retractions, a bounded complex flow tube
+and tracking. One quadratic budget covers degree and log height.
+Use `Chart.mesh_promise` for R16c or `Chart.physical` for R16d.
+[Lean](ThreeBody/ChartPromise.lean) ·
+[Comparison](PRIOR_WORK.md#tb-68--from-two-analytic-radii-to-a-common-block-polynomial).
+
+**TB-74 · Local Taylor data and launch derivatives.** [R16-cell](research/R16-cell.md)
+derives both learner analytic premises from the same tubes, real flow
+identities and bounded solutions on single cells. `Cell.learner`
+uses one fixed step depth for either sign and every order.
+[Lean](ThreeBody/CellVariation.lean) ·
+[Comparison](PRIOR_WORK.md#tb-74--local-polynomial-data-for-the-undamped-lift).
+
+**TB-75 · Coefficient bounds for the source inverse.** [R16-jet](research/R16-jet.md)
+proves [Form.Local](ThreeBody/BlockReference.lean) for those same Taylor
+data and launch derivatives. `Cell.local_jets` gives a single exponent
+for both signs, every address and every order. The physical tube
+construction and the bit cost of executing a trial remain open.
+[Lean](ThreeBody/JetUniform.lean) ·
+[Comparison](PRIOR_WORK.md#tb-75--reference-residuals-in-coefficient-norm).
+
 **TB-63 · No frequency gap at full rank.** [R16a](research/R16a.md)
 proves the shared approximation on paper at R12 rank equality,
 including five frequencies with nonzero spin. Rational independence
@@ -222,6 +245,19 @@ finite divisors and isolates the quartic inclination correction.
 Normalize degree four and prove nonsingular spatial torsion.
 [Optional Lean build](research/R16-kam.md#reproduce) ·
 [Comparison](PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori).
+
+**TB-70 · Learning from launch.** [R16-learn](research/R16-learn.md)
+proves [uniform success](ThreeBody/BlockUniform.lean) under (P), flow
+and local analytic hypotheses. The program constructs the undamped
+source inverse from 22 runs in the same tube. The query-only search
+takes polynomially many attempts. [Operand bounds](ThreeBody/BlockReadBits.lean)
+cover the six test sites and readout even on failed trials.
+[Binary.written](ThreeBody/BlockOutput.lean) bounds the total encoded
+length of all candidates. The [TM2 programs](research/R16-learn.md#11-binary-arithmetic-and-the-scalar-tests)
+cover budget decoding, reduced rational arithmetic, the 22 starts,
+[exact sampling](research/R16-learn.md#12-exact-sampling-from-compact-arrays),
+final rounding and [the complete checker](research/R16-learn.md#13-verifying-the-six-network-tests).
+Polynomial execution of [column construction](ThreeBody/BlockNetworks.lean) remains open.
 
 **TB-69 · Soundness of the compressed check.** [R16-check](research/R16-check.md)
 proves in Lean that acceptance implies ordinary existence, uniqueness

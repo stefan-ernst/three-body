@@ -23,6 +23,303 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-77 · Last exit at a launch radius
+
+**Before implementation, 18 December 2026.** For an ordinary rational
+spatial launch inside a prescribed diameter `R`, can two certified
+physical dates bound the **last** visit to `D ≤ R` within a factor two?
+[Mushkin–Katz §§2–4, App. B](https://arxiv.org/pdf/2005.03669)
+estimate typical disruption times for hierarchical eccentric triples;
+their integrations stop on a distance/energy criterion or a step cap.
+[Manwadkar–Trani–Leigh §§2,5](https://arxiv.org/abs/2004.05475) find
+long hierarchical excursions in numerical lifetime distributions.
+Neither gives a deterministic no-return interval for one exact input.
+
+At the pin, [recognition](foundation/three-body-lean/docs/Detection.md)
+and the [rational search](foundation/three-body-lean/ThreeBody/SpaceFlyoutRational.lean)
+characterize linear escape with a separated bounded pair on a maximal
+regularized motion. Series probes can pass after earlier collisions,
+and eventual success has no deadline relative to last exit.
+[Burrau](foundation/three-body-lean/docs/Burrau.md) checks a finite
+prefix in 3,896 steps then proves an infinite tail. [TB-69](ThreeBody/BlockCheck.lean)
+instead certifies an ordinary segment and endpoint error from supplied
+rational arrays, without a search bound for repeated encounters.
+
+**Decision.** Compare squared distances on a lower box and the
+[six inequalities](foundation/three-body-lean/ThreeBody/SpaceFlyoutSix.lean)
+plus `ρ > R` on an upper box. Use ordinary uniqueness on the overlap,
+restart [tidal escape](foundation/three-body-lean/ThreeBody/SpatialTidalEscape.lean)
+at the upper endpoint and join position and velocity with matching
+derivatives. Convexity gives `D ≥ ρ`; compactness gives a last visit.
+Check separately whether a late detector can defeat this format even
+for exact endpoints. Price discovery separately from the finite test.
+
+**Delay test, before its proof.** [SpatialTidalWitness](foundation/three-body-lean/ThreeBody/SpatialTidalWitness.lean)
+already separates an adjustable test from fixed aspect tests at time
+zero. [SpaceFlyoutMargins.radius_obstruction](foundation/three-body-lean/ThreeBody/SpaceFlyoutMargins.lean)
+requires `ρ > 8r`. To compare with an actual last exit, put the outgoing
+axis perpendicular to the initial pair, retain the witness's scalar
+data and use [Bounds.confine](foundation/three-body-lean/ThreeBody/SpatialTidalEnergy.lean)
+to control the decrease of `r²`. The mean squared outer edge then
+forces immediate and permanent growth above the launch diameter.
+Compare shrinking rational radius excess with a fixed interval of
+aspect failure. This tests a verifier format, not hardness of prediction.
+
+**Control for the obstruction, before implementation.** Test whether
+the *same* radii admit direct windows. Combine the all-time squared
+diameter lower bound with [the pin's inverse-square estimate](foundation/three-body-lean/ThreeBody/SpatialBurrauForce.lean)
+`Newton.Tight.pull_size` and Mathlib's segment mean-value theorem
+`norm_image_sub_le_of_norm_deriv_le_segment'` twice. The tidal floor
+should give a short-time upper slope below 44 for the squared diameter,
+enough to distinguish detector delay from prediction cost.
+
+**Result.** [R18](research/R18.md) gives a Boolean verifier and a
+separation. [Window.sound](foundation/EscapeWindow.lean) proves the
+factor-two last-visit guarantee and an ordinary infinite future from
+acceptance alone. [Delay.delay](foundation/WindowDelay.lean) holds
+the rational launch fixed: for any factor, some rational radius defeats
+all six-sign observations through that factor times last exit, despite
+eventual success. `Delay.direct` gives rational factor-two dates on the
+same inputs. This is consistent with eventual recognition and says
+nothing about the distribution of long excursions. Fast discovery on
+an independently specified repeated-encounter family remains open.
+
+## TB-70 · From shared approximation to a launch-only program
+
+**Before implementation, 18 December 2026.** Does [R16 (P)](research/R16.md#1-field-and-precise-sufficient-condition)
+on a finite horizon, plus compactness, derivative and local analytic
+bounds, give a single algorithm producing [these certificates](research/R16-check.md)
+in polynomial bit time? The approximants are proof witnesses only.
+
+* [Awerbuch–Kleinberg Prop. 2.5 and Fig. 2](https://www.cs.cornell.edu/courses/cs683/2007sp/papers/OLSP.pdf)
+  use linear optimization over a spanning compact set. Here only the
+  current rounded start is available. [Dolgov's implementation](https://github.com/dolgov/tamen/blob/2179572837184fad0d1dfbb7f4837c011142e7e7/tamen.m)
+  has adaptive splitting and sweeps for discretized time systems,
+  without the requisite uniform count. The [pin at dcfa48c](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives a series, clock inversion and a disk tail, not bit bounds in the
+  physical date. [BitBlocks](ThreeBody/BitBlocks.lean) handles an
+  exchange sequence and one prediction, not their adaptive interleaving.
+* Mathlib's [TM2ComputableInPolyTime](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/TuringMachine/Computable.lean)
+  quantifies over all encoded inputs; `FinTM2` requires finiteness
+  of the input stack alphabet but we need all work alphabets finite.
+  [PTime's Certificate](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTime/TM/Certificate.lean)
+  uses a fixed finite multitape binary machine on every valid encoding.
+  [HornerLeft](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTimeTests/Frontend/Downstream/Followup/HornerLeft.lean)
+  handles natural coefficients. Signed rational arithmetic and a
+  uniform bounded attempt with unary precision still need justification.
+
+**Decision.** First isolate recursive control, exact rational dual
+updates (compare Mathlib `det_updateRow_sum` and `cramer_transpose_apply`),
+and one dictionary per height. Count calls by determinant growth;
+thread the split-label error invariant through both subcalls so that
+the left result certifies the next start before the right recursion.
+Then connect (P) to the label estimates, compile, verify and cost the
+actual program. The shared interface uses scaled ambient monomials,
+one polynomial per duration, per TB-68 comment 6501.
+
+**Undamped case, before specializing the learner.** [Teschl,
+Lemma 3.11 and (3.91)](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)
+gives the Wronskian from the trace. [PaperLib](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/ODE/Wronskian.lean)
+proves the two-sided propagator identities for a continuous generator;
+[SciMLSensitivity](https://github.com/SciML/SciMLSensitivity.jl/blob/cf0e18bc1728e34ed60f61fc67774ea9cbeb25f0/src/forward_sensitivity.jl)
+appends sensitivity equations to the IVP. Neither supplies compressed
+coefficients. For the undamped lift the trace is `3 Σ w′/w`, so the
+inverse determinant on the reciprocal graph is a fixed-degree polynomial
+in launch reciprocals and the current state. Try learning state Taylor
+columns directly (not high powers of a finished product), then running
+the same learner at 21 small launch perturbations. True second variation
+controls differencing, and Mathlib `Matrix.mul_adjugate` should give
+paired products from single-address columns. Need a quantitative
+coefficient proof before invoking the finite checker. Damping would
+change the trace. See TB-70 comment 6519.
+
+**Partial result.** [R16-learn](research/R16-learn.md) records the
+adaptive induction, actual signed Taylor learner, immutable references,
+MSB-first compilation, tangent estimate and polynomial source inverse.
+The real flow appears only in the proofs. Unlike the comparison with
+oracle exchange, the bound counts both recursive children and hits;
+it does not count binary machine transitions. The [TB-68 interface](research/R16-P.md)
+now agrees with `BlockLearn.Promise` on the same launch tubes.
+
+**Coefficient comparison, before quantitative verification.** The
+finite check expands three groups of exponents (target, source and
+error), aggregating equal keys. Use [TB-68's coefficient mass](ThreeBody/ChartMass.lean)
+after embedding these powers injectively in Mathlib `MvPolynomial`.
+`mass_mul` bounds convolutions and `coeff_le_mass` controls even an
+entry with many cancellations; the [formal partial derivative](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/MvPolynomial/PDeriv.lean)
+obeys Leibniz. A real-interval value estimate alone does not control
+coefficients at polynomial loss. Count *all* terms before collecting
+and pay for the three-address mask as in [R16-check](research/R16-check.md).
+This does not give a bound on rational heights or machine time.
+
+**Fixed-budget result.** [Form.success](ThreeBody/BlockSuccess.lean)
+now proves TB-69 acceptance via exactly those coefficient losses.
+The [local hypotheses](ThreeBody/BlockReference.lean) are on true
+truncations, including the source inverse and its variational tail.
+The learned state and tangent are repaired before taking cofactors.
+There is no division by a learned determinant. [Size.verifier](ThreeBody/BlockCheckWidth.lean)
+counts all keys and masked square dimensions, including matching tests.
+The uniform budget theorem and binary execution bounds remain separate.
+
+**Before scheduling.** [Mathlib's pairing](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Pairing.lean)
+uses integer square root and proves `unpair_pair`, coordinate bounds
+and `pair_lt_max_add_one_sq`. The nine integer parameters admit a
+balanced index below `(max+1)^16`. Use `partial_fixpoint` to stop at
+the first passing candidate. Unlike fixed-share dovetailing in R16 §5,
+sequential search needs cost bounds also on failed branches. Clip
+inputs before Taylor and monomial arithmetic to avoid iterating the
+polynomial recurrence outside the box. The successful branch is
+unchanged by `Data.Bounds.box`. See TB-70 comment 6537.
+
+**Arithmetic plan.** [Mathlib rational lemmas](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Rat/Lemmas.lean)
+give divisibility for reduced numerators and denominators, including
+`add_den_dvd_lcm` and `mul_den_dvd`. [Nat.size_le](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Size.lean)
+turns magnitude into binary length. For the dictionary, clear a
+common dyadic grid before applying Cramer. For contraction, clear
+the entries of a layer together: multiplying a worst-case denominator
+bound once per summand and then iterating would give a spurious
+exponential height. These results describe numbers, not the cost of
+normalization. See TB-70 comment 6538.
+
+**Result.** [R16-learn §7](research/R16-learn.md#7-operand-heights-on-every-attempt)
+now gives explicit heights. The grid for the fold can even cover
+all layers at once. The extra dyadic bit for the launch perturbation
+is necessary on the `u=0` branch. Neither the height lemmas nor the
+attempt count supplies a finite machine simulation.
+
+**Uniform budgets, before implementation.** [R16 §§1,3–5](research/R16.md)
+and [ChartBudget](ThreeBody/ChartBudget.lean) use a quadratic lower
+threshold on `s` and compare dyadic scales. Neither pays the actual
+`Size` and `Form` losses. For polynomial input scale `t` bounding
+mesh bits, depth, precision and logs of the analytic majorants, use
+`g=t²`, `k=4g`, `u=t⁴`. A fixed polynomial in `2^O(t)` is still
+bounded by `2^g` for all sufficiently large `t`. Use this for both
+integer widths and analytic perturbation factors, uniformly over
+the data. See TB-70 comment 6540.
+
+**Result.** [Uniform.search](ThreeBody/BlockUniform.lean) gives a
+polynomial attempt bound and the signed-date correctness conclusion
+for a uniform promise. [Uniform.scheduled](ThreeBody/BlockUniform.lean)
+needs only one sufficiently large finite horizon. The numerical
+inequalities follow from the growth hypotheses; no checker outcome
+is assumed. See [the exact quantifiers](research/R16-learn.md#8-polynomially-many-trials).
+The gap to the binary machine models above is now the cost of
+executing the trials, not finding a polynomially bounded good index.
+
+**Binary boundary, before implementation.** [Mathlib Encoding](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/Encoding.lean)
+gives left inverses, but `encodingProd` changes the alphabet. Use
+length-prefixed `Nat.bits` (`size_eq_bits_len`, `bits_append_bit`),
+a separate sign, unary precision and explicit finite tables. Encode
+the full `Candidate`, including all row, step and column entries.
+[PTime](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/README.md)
+matches Lean 4.36 but notes limited dependent-type support and its
+compiler targets total maps. Use [Mathlib's stack model](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/TuringMachine/StackTuringMachine.lean)
+with **all** alphabets `Bool` and `EvalsToInTime` on valid promised
+encodings. See TB-70 comment 6542.
+
+**Result.** [Binary.run](ThreeBody/BlockWire.lean) has a binary
+query and full candidate encoding. The finite stack scheduler
+[Engine.compose](ThreeBody/BlockMachine.lean) reduces the time bound
+to a trial subroutine, with one push and jump per failure. Realizing
+that subroutine in TM2 is an open requirement, not an assumption
+of the uniform success or serialization theorems.
+
+**Single trial, before implementation.** In the pinned
+[TM2.stepAux](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/TuringMachine/StackTuringMachine.lean#L159-L172)
+a pop returns `Option Bool` and consumes the head even when the bit
+is false. `goto` ends a step. `Reaches` alone loses the time bound;
+use `EvalsToInTime.trans` on arbitrary continuations, with finite sums
+of labels for sequencing and a back edge for iteration. Prove the
+wire operations on arbitrary stack suffixes so a nested call cannot
+destroy saved values. For the unary trial counter, the pinned
+[Nat.pair](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Pairing.lean#L35-L72)
+and `unpair_pair` permit a sequential walk through square shells,
+avoiding an unpriced square root. This argument only applies to a
+unary index. The binary arithmetic of the learner still needs its
+own bounds. The foundation pin has no TM2 execution proof.
+
+**Result.** [The six-stack program](research/R16-learn.md#10-running-the-trial-on-six-bit-stacks)
+uses `EvalsToInTime` directly, with finite labels, three local states
+and six binary alphabets. It charges prefix movement, iteration, the
+actual `Search.decode`, scalar serialization and scheduler returns.
+The square-shell proof uses the unary input length as planned. The
+remaining [Trial.assemble](ThreeBody/BlockPack.lean) premises are
+execution proofs for the columns, readout and verifier. In particular
+neither the linear scan of a rational nor the positive dyadic shift
+proves general normalized rational arithmetic. See TB-70 comment 6567.
+
+**Binary recursion, before implementation.** In the pinned
+[Bits](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Bits.lean#L219-L253)
+`bits_append_bit` requires that a zero high part cannot receive
+a leading false bit. `div2_bits_eq_tail` and
+[Size.size_bit](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Size.lean#L40-L41)
+give the reverse operation and depth. They give no machine cost.
+[PTime's Euclidean example](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTimeTests/Frontend/Downstream/Followup/EuclideanGcd.lean)
+uses recursion on the second natural and its own compiled encoding.
+The foundation pin has no corresponding `EvalsToInTime` result.
+Use two counted loops on the existing six stacks: descend through
+shrinking arguments, leaving each old word as a suffix; reconstruct
+from the base value in reverse order. Charge the full size of the
+argument and returned value at every level. Only iteration counts
+may be unary. This is intended for digit arithmetic, including the
+quotient and remainder needed by reduced rational operations.
+
+**Result.** [Fast.recur](ThreeBody/BlockRecur.lean) proves both
+loops using actual TM2 steps. The [GCD](ThreeBody/BlockDivide.lean)
+executes two guarded reductions per bit of the first operand.
+[Fraction.normalize](ThreeBody/BlockReduce.lean) returns canonical
+`Wire.rat` words. [R16-learn §11](research/R16-learn.md#11-binary-arithmetic-and-the-scalar-tests)
+covers the launch stencil and scalar tests, including negative dates
+and failed trials. The source comparison above remains relevant:
+fixed products and `Fast` arithmetic alone do not justify contractions
+over input-dependent dimensions. See TB-70 comment 6582.
+
+**Variable dimensions, before implementation.** The pinned
+[List.ofFn](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/List/OfFn.lean)
+relates finite tables to lists, including empty tables. The
+[PTime codec](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTime/Encoding/List.lean)
+uses constructor tags and suffix cancellation. Its
+[fold rule](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTime/IL/Graph/ResourceFold.lean)
+uses an accumulator reserve and a callback invariant. Neither gives a
+TM2 transformation on our unary-length lists. The foundation pin
+`dcfa48c` supplies no such machine proof. Use `Fast.recur` on successive
+tails, storing the row results as lists. Establish a uniform bound for
+every suffix of a matrix product by clearing denominators and bounding
+the magnitude separately as in [Fold.suffix](ThreeBody/BlockFoldBits.lean).
+Compare with the actual [Net.fold](ThreeBody/BlockTrain.lean), including
+depth and width zero. A polynomial bound per matrix-vector operation
+alone would not give a polynomial bound through arbitrary depth.
+
+**Result.** [Dense.fold_fits](ThreeBody/BlockContract.lean) strengthens
+the planned grid argument: multiply denominators once per layer and
+use each layer's encoded length to bound the increase in both exponents.
+The vector bound is quadratic in the suffix input length even on ragged
+lists. [Reads](ThreeBody/BlockExpand.lean) expands the shared dimensions
+using only encoded counts. [Trial.roundedReadout](ThreeBody/BlockReadout.lean)
+now charges the full sampling path, including parsing. The contraction
+result for given matrices does not supply the verifier's matrix-building
+algorithm. See [§12](research/R16-learn.md#12-exact-sampling-from-compact-arrays)
+and TB-70 comment 6599.
+
+**Network tests, before implementation.** [TT-Toolbox dot](https://github.com/oseledets/TT-Toolbox/blob/a8a27cca54a7dc8090d1395575c2f74d3004ea38/%40tt_tensor/dot.m)
+contracts two supplied trains, with optional QR; see also the Oseledets
+comparison below. [Net.contract_eq and Net.read_times](ThreeBody/BlockTrain.lean)
+identify the exact rational inner product. [Poly.test](ThreeBody/BlockPolynomial.lean)
+needs the square of a *sum* of equal-power terms. Expand this bilinearly
+over ordered term pairs, masking each factor. Keep all cross terms,
+even on failed trials. Use the pinned [ofFn_mul](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/List/OfFn.lean#L65-L77)
+for the product index order and [dedup_cons'](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/List/Dedup.lean#L45-L46)
+for the distinct-key count. These identities and the foundation pin
+provide no binary execution bound. Prove agreement with the existing
+checker and cost the construction of the digit sums before `Dense.run`.
+
+**Result.** [Models.test_eq](ThreeBody/BlockGram.lean) proves equality
+including the exact cardinality factor, repeated keys and cancellation.
+[Sites.passes](ThreeBody/BlockNetworks.lean) now charges all six sites
+on the parsed query and candidate. This is exact rational contraction;
+the optional QR of the numerical routine is unnecessary. The producer
+of the arrays is still required. See comment 6615.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
@@ -365,6 +662,189 @@ Eleven [Lean results](ThreeBody/PlanetaryBlocks.lean) include the
 grid implication and the two Taylor estimates. The assembly and
 cost proof remain on paper. This counts launches at each depth,
 without averaging the work or obtaining one infinite-time example.
+
+## TB-75 · Reference residuals in coefficient norm
+
+**Before implementation, 18 December 2026.** Target
+[`Form.Local`](ThreeBody/BlockReference.lean) for the actual
+`Cell.data` and `Cell.slope` of [R16-cell](research/R16-cell.md),
+with height at most `2^(a(n+1))` for fixed `a`, uniformly in the
+cell index, sign and all larger orders. Compare TB-73's
+[JetLaw](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/ThreeBody/PredictionPhysical.lean).
+
+- [Walawska–Wilczak, (1), Algorithm 1 and Lemma 2](https://arxiv.org/abs/1509.07388)
+  enclose state and variation on one step from a rough enclosure.
+  [CAPD `BasicOdeSolver`](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/dynsys/BasicOdeSolver.hpp)
+  computes state and matrix coefficients starting with a supplied
+  derivative. Sequential propagation or an endpoint enclosure does
+  not bound the collected coefficients of the source-inverse defect.
+- [Jaquette–Lessard–Takayasu, Taylor–Fourier product after (11)](https://arxiv.org/abs/2109.00159)
+  and [van den Berg–Breden–Lessard–Murray, Lemma 8](https://arxiv.org/abs/1702.07412)
+  give the algebra principle. Here the time variable is one-sided,
+  the weights are `2^j`, and a first derivative must be paid for.
+  [BlockVolume](ThreeBody/BlockVolume.lean) proves the graph inverse
+  along a differentiable fundamental matrix. [BlockNear](ThreeBody/BlockNear.lean)
+  handles polynomial perturbations but assumes a reference. Pinned
+  flyryan `dcfa48c` [SpaceJet](foundation/three-body-lean/ThreeBody/SpaceJet.lean)
+  covers scalar products of analytic germs. Checked upstream `421224c`,
+  branches, issues, PRs and visible forks alongside CAPD and this project.
+- Mathlib [SmoothSeries](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/SmoothSeries.lean)
+  permits differentiation on an open interval under summable derivative
+  bounds. Its [absolute Cauchy product](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Normed/Ring/InfiniteSum.lean)
+  transfers polynomial identities to endpoints. The [formal derivative](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/RingTheory/PowerSeries/Derivative.lean)
+  permits coefficient induction independently of convergence.
+
+**Plan.** Differentiate the actual one-cell coefficient recurrence
+on the launch line. Use the summable bounds from R16-cell to identify
+the tangent at the next start. Propagate the graph and volume identities
+in formal series and pass them across the seam by absolute convergence.
+Differentiate the inverse identity to obtain backward transport.
+Match the finite polynomials through order `D`, losing one order at
+differentiation. Apply a weight-two first-jet bound to the remaining
+terms, using the order-uniform `4⁻ʲ` state and variation bounds.
+Control the nonlinear remainder separately by the product rule.
+No orbit enumeration or numerical experiment is needed.
+
+**Result.** [R16-jet](research/R16-jet.md) proves the entire reference
+contract. [Cell.local_jets](ThreeBody/JetUniform.lean) chooses `a` before
+the launch, order and tube witnesses. The time derivative costs one
+order, and dilation by two converts the remaining cancellation to a
+`2⁻ᴰ` factor in the collected coefficient norm. The inverse uses the
+original launch and the undamped reciprocal graph. Neither a general
+matrix inverse bound nor a numerical enclosure of a tangent endpoint
+supplies this identity. Checked the specialization to TB-73's `JetLaw`
+against its compiled Lean interface. The physical tube construction and
+the machine cost of the algorithm remain separate. On checking the PDFs
+again, the Taylor–Fourier algebra is after (11), before Lemma 2.1;
+(18) concerns a trapping region.
+
+## TB-74 · Local polynomial data for the undamped lift
+
+**Before implementation, 18 December 2026.** Can one derive the
+local hypotheses of [Setup.Data.Analytic](ThreeBody/BlockState.lean)
+from a bounded real solution of the signed polynomial field on just
+one cell, uniformly in the order and in off-graph starts?
+
+- [Graça–Pouly, Props. 1, 4–5](https://arxiv.org/abs/1202.4407)
+  bound recursive derivative polynomials in the derivatives of the
+  field. [Pouly–Graça, §IV, Thms. 5, 7](https://arxiv.org/abs/1409.0451)
+  give a sharper local geometric tail and Taylor cost. Their global
+  stepping costs depend on elapsed time or curve length. Here the
+  learner needs actual polynomials in the **unscaled input**, bounds
+  on their coefficients and Lipschitz constants, and agreement with
+  the [formal recurrence](ThreeBody/BlockTaylor.lean).
+- [TaylorIntegration.jl `jetcoeffs!`](https://github.com/PerezHz/TaylorIntegration.jl/blob/9f64c6a057096f74dff2df40d5aa94deeb6d3fc9/src/integrator/jetcoeffs.jl)
+  computes increasing orders by feeding truncated series to the
+  field. At pinned flyryan `dcfa48c`, [SpaceJet](foundation/three-body-lean/ThreeBody/SpaceJet.lean)
+  proves the product convolution for analytic scalar germs, and
+  [SpaceTaylorUnique](foundation/three-body-lean/ThreeBody/SpaceTaylorUnique.lean)
+  identifies supplied disk expansions. These do not supply the
+  constructor's uniform launch-polynomial bounds. Checked upstream
+  `421224c`, visible branches, issues, PRs and forks alongside the
+  constructor and integration branches.
+- Mathlib [mkDerivation](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Algebra/MvPolynomial/Derivation.lean)
+  and [PowerSeries.derivative](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/RingTheory/PowerSeries/Derivative.lean)
+  provide the two Leibniz rules. Use the derivation `L` of the
+  step-scaled field. Form `P_j = L^j X / j!`. Prove the generating
+  series map preserves products by induction on the coefficient of
+  its formal derivative. Bound the one-norm of `L p` by degree times
+  field mass times polynomial mass. Division by `j+1` cancels the
+  linear growth in degree. Choose one dyadic step for the whole box.
+  Along a bounded solution `z`, differentiate the sum of
+  `(1-t)^j P_j(z(t))` through order `D`: every term but the last
+  cancels. Use the same derivation estimate along a straight segment
+  for the observation Lipschitz bound. No time stepping experiment.
+
+**Integration decision.** The long-flow Lipschitz constant also
+follows from TB-68: use [Chart.derivative_bound](ThreeBody/ChartDerivative.lean)
+at order one and Mathlib's [convex mean value inequality](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/MeanValue.lean)
+on the inner half of a complex ball. Both endpoints must use the
+same tracked graph center. This costs at most `2^(3n+2m+1)` in
+the chart notation, independent of the order of the local polynomials.
+For the launch stencil use the same inequality on complex inputs,
+then Cauchy twice and [HasDerivAt.real_of_complex](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/RealDeriv.lean).
+Requiring the cell box to contain the crude complex bound `2^m`
+would make the step choice circular (`depth ≤ m`). Instead shrink
+the launch disk so that flow values stay within one of the real
+mesh. The local box can be fixed before choosing the step.
+
+**Result.** [R16-cell](research/R16-cell.md) proves both
+`Setup.Data.Analytic` and `Setup.Data.Variation` in
+[Cell.learner](ThreeBody/CellVariation.lean) from bounded one-cell
+solutions, the real flow identities, TB-68 tubes and scalar margins.
+The local order-`j` polynomial has degree at most `5j+1` and coefficient
+one-norm at most one. A disk of radius `4δ`, `δ = 2^(-3n-2m-4)`,
+gives a true launch derivative bound `R 4⁻ʲ/δ`, including for
+off-graph perturbations. This fills the local and stencil premises
+of the existing program without adding a Taylor oracle. As in the
+comparison above, a local Taylor bound alone gives no fast long-time
+prediction theorem. [TB-75](research/R16-jet.md) subsequently proved
+[Form.Local](ThreeBody/BlockReference.lean). The physical source of the
+tubes and the bit cost of the trial program remain separate.
+
+## TB-68 · From two analytic radii to a common block polynomial
+
+**Before implementation, 18 December 2026.** Use the TB-70 interface:
+sup norm in `BlockArc.Z`, inputs divided by a fixed `2^box`, one
+vector of real multivariate polynomials per launch, sign, duration,
+horizon and precision, shared over the entire union of eligible balls.
+Only the bounds and coordinate scale are uniform across launches;
+[R17](research/R17.md) explains why that order matters.
+
+- [R16a §5](research/R16a.md), [R16c §4](research/R16c.md) and
+  [R16d §§5–6](paper/recenter.pdf) give the two-radius proof on paper.
+  [Recenter.normal_tail](ThreeBody/Recenter.lean) and
+  [PlanetaryBlocks.chart_bound](ThreeBody/PlanetaryBlocks.lean) treat
+  one line at a time. [TorusBlocks.glue](ThreeBody/TorusBlocks.lean)
+  assumes the weight tails. [Mathlib Bernstein](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecialFunctions/Bernstein.lean)
+  uses variance for qualitative convergence; inverse degree error
+  would not pay for exponentially large values far from a chart.
+- [On the rates of pointwise convergence for Bernstein polynomials,
+  Theorem 1](https://arxiv.org/abs/2411.10135) uses binomial tails
+  for functions constant on an interval. [Pelekis–Ramon–Wang](https://arxiv.org/abs/1503.02284)
+  develop the exponential moment method. Here the local data depend
+  on the evaluation point: evaluate each node's *polynomial* there.
+  Only uniform exponential concentration at a fixed radius is needed.
+- [TaylorModels.jl](https://github.com/JuliaIntervals/TaylorModels.jl/blob/master/src/constructors.jl)
+  stores `TaylorModelN` with a domain, center and interval remainder.
+  Reviewed visible branches, forks and recent PRs/issues for related
+  work. The [pin](foundation/three-body-lean) uses Bernstein bounds
+  on one interval (`checks/src/closed_window.py`). Lean code searches
+  for Bernstein/Hoeffding and Cauchy/MvPolynomial found concentration
+  and integration work, not this shared union theorem. Mathlib's
+  `Analysis/Calculus/FDeriv/Analytic`, `Analysis/Analytic/IteratedFDeriv`
+  and `Analysis/Complex/CauchyIntegral` supply the local calculus.
+
+**Decision.** First prove tensor concentration, polynomial degree
+and coefficient one-norm control and the local-to-global reduction.
+For each component use Taylor coefficients in the scalar normal
+direction: a small disk for analytic dependence and growth, radius
+two only at required arguments. Then truncate the analytic sum on
+the fixed ambient box, expanding multilinear forms in coordinates.
+Even a quadratic log-height loss from repeated Cauchy estimates is
+affordable. Compose explicit natural polynomial budgets and check
+the TB-70 promise. Deriving the input tubes from celestial mechanics
+is separate; no chart hypothesis should supply the approximants.
+
+**Sharpening.** Instead of spending only `r/2^D` per derivative
+and discarding the Taylor factorial, spend `r/(D+1)` and keep it.
+Mathlib's [`Real.sum_le_exp_of_nonneg`](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/Exponential.lean)
+then bounds the entire translated coefficient mass by
+`2^b exp((2 dim/r)(D+1))`.
+
+**Result.** [R16-P](research/R16-P.md) proves the implication in
+[Lean](ThreeBody/ChartPromise.lean), including `q.natDegree ≤ 2`
+for the common degree and log-height budget. Tensor localization
+uses a finite signed-bit exponential tilt; the bit strings may
+repeat a node. The normalized coefficients and all cube values
+are controlled by the same one-norm. `Chart.physical` covers
+recentered tracking; `Chart.mesh_promise` uses only the original
+`O(H 2⁻ᴮ)` tracking through `H = 2^floor(B/5)`. Both give the exact
+[TB-70 promise](ThreeBody/BlockPromise.lean), and the rational feature
+row box bound follows from the charts. The exponential sum is a
+proof of existence. Neither the constructor nor its bit complexity
+is inferred from enumerating those terms. The physical supply of
+uniform tubes remains an independent hypothesis.
 
 ## TB-72 · Shared time curves on the successful grid
 
