@@ -255,6 +255,58 @@ in every direction for the explicit averaged mutual potential after
 the canonical change. Neither the planar torsion theorem nor parity
 supplies those identities or nonsingular spatial torsion.
 
+**Eigenframe and divisors plan.** CP (7.17), (7.19)–(7.24) and n.48
+lift an action-dependent orthogonal frame by a compensating longitude
+shift. LeanPool `PlanarTorsion/Frame.p11c_rotationLift_chart` already
+checks the shifted map, but for two fast and **two** slow pairs.
+`SpectralAdapter` proves the literal fixed-Sun quadratic identity and
+the strict ordering of two negative eigenvalues; `Quartic.quartic_explicit`
+computes only the planar quartic. Neither that code nor the pinned
+foundation supplies the mixed inclination terms. Identify the restriction
+of our potential to zero mutual inclination pointwise before taking jets.
+Extend the planar lift by the identity on the third pair, split the
+symplectic form, and use the preserved sum of actions to bound the
+image of smaller discs. This gives a concrete first `Change`.
+
+In oscillator units the horizontal frequencies are twice the two
+eigenvalues `x/2 < y/2 < 0`. Test the predicted vertical frequency
+`−x−y` separately from its identification with the potential Hessian.
+For zero-sum indices of length at most four, reverse sign so `k₂ > 0`
+when possible. Then `k₀ ≤ k₂` and the divisor is
+`(k₂−k₀)(y−x)−3k₂y ≥ −3y`; when `k₂=0` use the spectral gap.
+Thus one explicit positive lower bound should work on each compact box
+by continuity. This uses no all-orders nonresonance assertion.
+
+**Inclination coefficient plan.** CP (B.31)–(B.32) expands the
+inverse distance before averaging. For two planets the exact relative
+block allows a divided difference instead: on a ray `s w` write
+`D = d² + 2 s² L`, where `d` is the planar distance at the same
+eccentricities. The potential difference is exactly
+`s² 2L / (√D d (√D+d))`. At zero the quotient is a projected product
+on two circles divided by the cube of their separation. LeanPool
+`SecularForm/CrossJet/Selection` proves `torus_reduce`, `quad_integral`,
+`inv_cube_sep2` and the *second* Fourier-mode integral for a planar
+cross Hessian. Use the same reduction with the **first** harmonic
+and match the negative trace in `PlanarTorsion/SpectralAdapter.p11cQ`.
+The planar code does not differentiate the inclination quotient. Use
+joint analyticity at zero over the compact cell, Mathlib's parametric
+integral and `iteratedDeriv_mul` to isolate its mean's second derivative
+as the entire remaining spatial contribution at degree four.
+
+**Version 4 result.** The [lift](kam/SpatialKAM/Frame.lean) and
+[horizontal restriction](kam/SpatialKAM/Horizontal.lean) check the
+planar comparison including the longitude shift. [Circle](kam/SpatialKAM/Circle.lean)
+and [PolarRay](kam/SpatialKAM/PolarRay.lean) give the first Laplace
+harmonic and identify the vertical frequency with `−2 trace(p11cQ)`.
+[SpatialJet](kam/SpatialKAM/SpatialJet.lean) proves CP (7.21) in the
+fixed chart in every direction, plus an exact quartic formula with
+the spatial correction equal to half the second derivative of the
+smooth quotient mean. [Spectrum](kam/SpatialKAM/Spectrum.lean) proves
+the uniform finite divisor estimate for these frequencies. This
+checks the denominators of (7.17), not the quartic transformation
+itself. The remaining coefficient extraction, canonical change and
+torsion estimate must include the inclination correction.
+
 ## TB-65 · Exact mesh launches near planetary tori
 
 **Question before implementation, 17 December 2026.** For some fixed

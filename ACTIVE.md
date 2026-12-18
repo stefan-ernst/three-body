@@ -216,10 +216,10 @@ actual launch. The proof needs no rational point on a torus.
 **TB-71 · Five-torus input.** [R16-kam](research/R16-kam.md) applies
 the checked cylinder theorem to two fast and three secular pairs.
 Lean checks the spatial RPS chart through zero inclination, including
-the canonical differential and moving-Sun field. The kinetic average,
-parity and sixth-order estimate are checked. Construct a canonical
-change matching the quadratic and quartic terms of the mutual potential
-with nonsingular spatial torsion.
+the canonical differential and moving-Sun field. The first canonical
+change diagonalizes the full spatial quadratic term. Lean checks the
+finite divisors and isolates the quartic inclination correction.
+Normalize degree four and prove nonsingular spatial torsion.
 [Optional Lean build](research/R16-kam.md#reproduce) ·
 [Comparison](PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori).
 

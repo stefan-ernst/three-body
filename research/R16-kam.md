@@ -3,16 +3,20 @@
 [Register](../RESEARCH.md) · [R16d v2](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori)
 
-**[Version 3, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/0e317fba6f1da22f4791ff1453ab20ddcc13387d/research/R16-kam.md) (TB-71).** Which part of the spatial
+**Version 4, 18 December 2026 (TB-71).** Which part of the spatial
 planetary existence theorem can we already check in Lean?
 
 **Conditional result.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
 needed matching `d : Secular` and `A : Chart d`.
 [Version 2](https://github.com/stefan-ernst/three-body/blob/dcd3b37803a9caf4a58dcd8b479a785d7603c641/research/R16-kam.md)
 constructed the unnormalized spatial chart, including its canonical
-differential and Newtonian vector field. We now reduce the required
-average to the mutual potential and derive the sixth-order bound
-from just two derivative orders at zero. Given `N : RPS.Normalization`,
+differential and Newtonian vector field.
+[Version 3](https://github.com/stefan-ernst/three-body/blob/0e317fba6f1da22f4791ff1453ab20ddcc13387d/research/R16-kam.md)
+reduced the average to the mutual potential and derived the sixth-order
+bound from two derivative orders at zero. We now diagonalize the actual
+spatial quadratic term, bound all required degree-four divisors and
+isolate the inclination contribution to the quartic.
+Given `N : RPS.Normalization`,
 [Normalization.five_tori](../kam/SpatialKAM/Assembly.lean) proves that for every
 real `cap > 0` there is a rational `0 < q < cap` such that the masses
 `(1,q,q)` admit a Borel set of positive twelve-dimensional volume in
@@ -131,6 +135,67 @@ longitudes by π negates both Kepler positions under eccentricity reversal,
 and `D` is unchanged when `u` is also negated. [Parity](../kam/SpatialKAM/Parity.lean)
 proves `V(I,s(I,−z))=V(I,s(I,z))` for all three slow pairs.
 
+## The first canonical change and the spatial jet
+
+[Window.frame](../kam/SpatialKAM/Frame.lean) extends LeanPool's
+[`p11cRotationLift`](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Planetary/PlanarTorsion/Frame.lean)
+by the identity on the mutual pair. It includes the longitude correction
+from differentiating the horizontal frame with respect to the actions.
+The symplectic form splits into the planar form and one extra pair.
+Preservation of the sum of the three squared pair lengths sends the
+discs of radius `R/2` into those of radius `R`. This gives a `Change`
+on **every** window above. Its slow map is linear at fixed `I`; write
+`w = rotated I z`. Let `F(z) = V(I,w)`.
+
+[Horizontal](../kam/SpatialKAM/Horizontal.lean) identifies the integrand
+at zero mutual inclination with LeanPool's `p11cHatFix` at unit masses.
+The rotated horizontal jet through order five follows from `p11cB_R_jetEq`.
+For an arbitrary ray `s w`, let `u` be the inclination pair of `w`,
+`d` the planar distance at the scaled eccentricities, and `D` the
+**squared** spatial distance. The two planar positions and the coefficient
+`c` above depend on `s`. Define
+
+```
+L = c (u·x₀)(u·x₁),      D = d² + 2 s² L,
+A(s) = ⟨2 L / (√D d (√D+d))⟩.
+```
+
+[Ray.split](../kam/SpatialKAM/PolarRay.lean) proves the exact germ
+`F(sz) = F_horizontal(sz) + s² A(s)` by rationalizing the potential
+difference. The quotient stays regular at zero. The proof of `C⁴`
+for `A` uses the compact longitude cell and the open set of scales
+for which the ray stays inside the discs.
+
+At zero, put `a = I₀²`, `b = I₁²` and `e(t) = (cos t, sin t)`.
+For `θ = t₀−t₁` the mean of `(u·e(t₀))(u·e(t₁))` over the common
+angle is `|u|² cos θ / 2`. [Circle](../kam/SpatialKAM/Circle.lean)
+integrates the first harmonic against the inverse cube of the
+separation. LeanPool's `laplaceDef` is the **mean** of the cosine
+times the kernel. This gives
+
+```
+A(0) = ((I₀+I₁)/(2 I₀ I₁)) a b⁻² laplaceDef(3/2,1,a/b) |u|²/2.
+```
+
+The coefficient of `|u|²/2` is exactly `−2 trace(p11cQ)`. Thus if
+`x < y < 0` are twice the ordered horizontal eigenvalues, the full
+frequency vector in oscillator units is `ω = (x,y,−x−y)`.
+For each interior action and **every** direction `z`,
+[Window.spatial_jet](../kam/SpatialKAM/SpatialJet.lean) proves
+
+```
+D²F(0)[z,z] / 2     = ω·J(z),
+D⁴F(0)[z,z,z,z] / 24 = p11cQuartic(coefficients, horizontal w) + A″(0)/2.
+```
+
+[Window.divisors](../kam/SpatialKAM/Spectrum.lean) gives one `δ > 0`
+on the compact action box for `|k·ω|` whenever `k ≠ 0`, `Σ kᵢ = 0`
+and `Σ |kᵢ| ≤ 4`, precisely the indices in CP (7.17). If `k₂=0`
+use `y−x`. Otherwise reverse the sign if necessary to get `k₂≥1`.
+Then `k₀≤k₂` and `k·ω = (k₂−k₀)(y−x)−3k₂y ≥ −3y`. Minimize
+`min(y−x,−3y)` by continuity. Herman's all-ones relation holds
+exactly and is outside this index set.
+
 ## The missing spatial lemma
 
 The sufficient Lean goal remains `Nonempty SpatialKAM.RPS.Normalization`.
@@ -162,11 +227,12 @@ Bound the sixth derivative on the closure and apply Taylor on `t ↦ tw`
 for `0 ≤ t ≤ 1`. This gives `|E(w)| ≤ C(I) ‖w‖⁶` throughout the discs.
 `Normalization.sixth` puts `K(I)` back into the constant coefficient.
 
-The next calculation is to diagonalize the quadratic part and normalize
-degree four. CP Prop. 7.3 uses only nonzero integral indices of length at
-most four **with sum zero**; Herman's all-ones relation is outside this
-set. Verify those divisors and the torsion in §8.1 (8.6)–(8.7) with the
-fixed masses. The first line of (8.7) suggests using separated axes
+The first change supplies the quadratic term. It still takes a second
+canonical change to remove the non-action terms of degree four and
+preserve that quadratic term. Evaluate the needed coefficients of
+`A″(0)/2`, solve the homological equation with the checked divisors,
+and prove the nonsingular spatial torsion in CP §8.1 (8.6)–(8.7) for
+the fixed masses. The first line of (8.7) suggests using separated axes
 where the relative error is less than one and the leading factor is
 nonzero. This needs estimates or an independent evaluation; Prop. 8.1
 for positive μ alone does not prove this at zero.
@@ -216,6 +282,6 @@ the imported sources directly. [Check](../kam/Check.lean) prints the
 hypotheses and conclusion and constructs a `Secular` witness with
 identity torsion and zero remainder. This checks consistency of the
 abstract application only. The audit also prints the actual spatial
-differential, pullback, push, average, parity, remainder and
-normalization interface. The checked
+differential, pullback, push, average, parity, remainder, eigenframe,
+divisors, spatial jet and normalization interface. The checked
 theorems report only `propext`, `Classical.choice`, `Quot.sound`.

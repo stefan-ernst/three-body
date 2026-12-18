@@ -1,6 +1,7 @@
 module
 
 import SpatialKAM.Assembly
+import SpatialKAM.SpatialJet
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -104,6 +105,20 @@ open SpatialKAM.RPS
 #print EvenJet
 #check Change.remainder
 #print axioms Change.remainder
+#check Window.frame
+#print axioms Window.frame
+#check Window.horizontal_jet
+#print axioms Window.horizontal_jet
+#check Window.divisors
+#print axioms Window.divisors
+#check Ray.split
+#print axioms Ray.split
+#check Ray.coeff_zero
+#print axioms Ray.coeff_zero
+#print frequencies
+#print quartic
+#check Window.spatial_jet
+#print axioms Window.spatial_jet
 #print Normalization
 #check Normalization.sixth
 #print axioms Normalization.sixth

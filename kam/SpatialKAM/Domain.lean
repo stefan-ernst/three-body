@@ -85,7 +85,7 @@ structure Window (l u : Fast) (R : ℝ) : Prop where
 namespace Window
 variable {l u : Fast} {R : ℝ} (h : Window l u R)
 
-private theorem bounds {z : Active} (hz : z ∈ closure (tube (box l u) R)) :
+theorem bounds {z : Active} (hz : z ∈ closure (tube (box l u) R)) :
     (∀ i, l i ≤ fast (b := 3) z.2 i ∧ fast (b := 3) z.2 i ≤ u i) ∧
     ∀ j, slow (a := 2) z.2 j ^ 2 + slow (a := 2) z.1 j ^ 2 ≤ R ^ 2 := by
   constructor
