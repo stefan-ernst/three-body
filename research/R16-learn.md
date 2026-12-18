@@ -9,7 +9,7 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
-**Version 8, 18 December 2026.** [Section 12](#12-exact-sampling-from-compact-arrays)
+**[Version 8, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/cc1697d0bcb5ec07ea4f8e6c46c706445d36053d/research/R16-learn.md).** [Section 12](#12-exact-sampling-from-compact-arrays)
 proves polynomial execution of sampling and rounded readout on the
 actual certificate prefix. Construction and network tests remain open.
 
