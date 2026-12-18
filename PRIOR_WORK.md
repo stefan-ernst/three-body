@@ -261,6 +261,15 @@ letter in the literal Newtonian `diffWord`: differentiating that letter
 reintroduces it in each of twelve signed products. This counts syntax
 before cancellations, not monomials in a collected polynomial.
 
+**Recheck.** [R20h](research/R20h.md) proves exact resampling, signed
+physical search and a polynomial in precision for the sum of serialized
+tables through a common stop on every fixed ordinary query. `smaller`
+compares those bits to the actual R20f Newtonian reciprocal leaf. The
+tensor identity is standard; the field-operation estimates above are
+not used to infer a bit bound. The proof prices the specific rational
+wire directly. Uniform cost in the date and binary execution time
+remain open.
+
 ## TB-114 · Signed polynomial search without a covering rate
 
 **Before implementation, 18 December 2026.** Can the scalar-guard
