@@ -113,9 +113,7 @@ theorem guards {test : Test} (ok : Exact test) :
     · exact fun z w iz iw d =>
         height.change (h.guardBox i) ((atTile z).mp iz) ((atTile w).mp iw) d g.fine
 
-theorem construct {test : Test} (ok : Exact test) {D : Mask}
-    (seeded : region D ⊆ C g.m) (launch : view (EndpointRelation.start q) ∈ region D) :
-    EndpointDomain.Pass q (g.record test q D) := by
+theorem widths : ∃ Q, g.Width A W Q := by
   classical
   have all : ∀ j, ∀ i k, ∃ Q : Functional b, j ≤ g.m →
       Height Q g.F ∧ ∀ x ∈ W j, (g.tile i).contains x →
@@ -126,7 +124,12 @@ theorem construct {test : Test} (ok : Exact test) {D : Mask}
       exact ⟨Q,fun _ => e⟩
     · exact ⟨0,fun e => (hj e).elim⟩
   choose Q witness using all
-  have width : g.Width A W Q := fun j hj i k => witness j i k hj
+  exact ⟨Q,fun j hj i k => witness j i k hj⟩
+
+theorem construct {test : Test} (ok : Exact test) {D : Mask}
+    (seeded : region D ⊆ C g.m) (launch : view (EndpointRelation.start q) ∈ region D) :
+    EndpointDomain.Pass q (g.record test q D) := by
+  obtain ⟨Q,width⟩ := h.widths
   exact Recipe.discover (a := g.recipe test) (p := g.learner q) (M := g.model A W L Q)
     le_rfl (h.margins test) (h.learner_spec width) (h.training ok width) (h.guards ok) seeded launch
 

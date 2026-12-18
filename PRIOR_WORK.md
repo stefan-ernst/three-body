@@ -974,6 +974,37 @@ change the separator threshold. Keep the exact 18-variable total-degree
 index set. Use `CellLie.eval_lip` on monomials of mass `K₀⁻ᵈ`, then
 expand finite support to carry the polynomial height into `Height`.
 
+**Record size, before implementation.** [BlockSolveBits](ThreeBody/BlockSolveBits.lean)
+prices a fixed dyadic grid. [R20h](research/R20h.md) serializes exact
+interpolation on fixed tensor nodes. R20a instead needs the expanded
+sign formulas after adaptive rational bisections. Basu 2.27 takes their
+sizes as inputs; the pinned trajectory comparison supplies no such
+budget. Bound dyadic subdivision *relative* to each rational tile,
+clear the denominators of the current rows together and recover the
+dual anew by determinants. Use cell room, doubling and output chopping
+to bound the labels on eligible samples. Count the signs, including
+seam copies, with the self-delimiting [binary wires](ThreeBody/BlockWire.lean).
+This concerns the accepted record under the promise, not the working
+memory or bit time of the search.
+
+**Through failures.** [BlockSchedule](ThreeBody/BlockSchedule.lean) counts
+attempts. TB-119's [Machine.paid](ThreeBody/EndpointScheduler.lean) requires bounded binary
+machine runs for the body of each attempt. Here a failed trial may lack
+even the room needed to bound its labels. Before retaining a record,
+test its length against the public cap, logging an empty slot on
+overflow. Prove that the promised mesh survives this test. Count every
+slot and payload through the first success of this modified search.
+This leaves the cost of *producing* the slots explicit.
+
+**Result v3.** [Storage.polynomial](ThreeBody/EndpointRecordPoly.lean)
+prices the serialized singleton-launch record uniformly in the public
+budgets under §2. [Mesh.capped_success](ThreeBody/EndpointRecordLog.lean)
+preserves completeness and charges the retained slots, including all
+failures. The bound is on a decodable mathematical representation. It
+does not provide the binary body runs needed by [R20i](research/R20i.md)
+or a Lean implementation of Basu's real decisions. See
+[R20a §6](research/R20a.md#6-scope) for the exact quantities.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of

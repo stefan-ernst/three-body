@@ -63,7 +63,9 @@ arguments or local sheet values with static tangent and momentum data.
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly
 on the signed ordinary domain. It also requires one record for a two-sided
-neighbourhood of every ordinary rational launch at any requested depth.
+neighbourhood of every ordinary rational launch at any requested depth,
+one polynomial for the serialized singleton-launch records under the
+geometric promise, and the retained log bound through first capped success.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

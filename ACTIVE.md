@@ -78,8 +78,10 @@ prediction avoid recovering the whole carrier when coverage is slow?
 tracks the proof used by R20b/c and R19c/e. The rational learner and
 exchange construction now reach acceptance from the geometric margins.
 [Finite completeness](ThreeBody/EndpointComplete.lean) covers every
-ordinary signed rational query with classical real tests. The binary
-cost proof is open. [Independent checks](scripts/contracts/Discovery.lean).
+ordinary signed rational query with classical real tests. One
+[polynomial](ThreeBody/EndpointRecordPoly.lean) bounds serialized
+records under the promise. Search time and working space remain open.
+[Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.
 

@@ -3,6 +3,7 @@ import ThreeBody.EndpointLabels
 import ThreeBody.EndpointLocal
 import ThreeBody.EndpointTrials
 import ThreeBody.EndpointMonomials
+import ThreeBody.EndpointRecordLog
 
 namespace Review
 open ThreeBody BlockCheck EndpointDomain EndpointDiscovery
@@ -71,6 +72,48 @@ theorem from_margins {b c n : ℕ} (g : Grid b c n) (q : Query)
     one,gain,scale,tail,final,reserve,mapBox,guardBox,cover,outer,width,sep⟩
   have pass := h.construct truthful root launch
   exact ⟨List.length_ofFn,pass,domains _ _ pass⟩
+
+-- One polynomial for all signed queries. Neither the derived guard precision
+-- nor the feature count nor any measure of the hidden sets is an argument.
+open EndpointForms Storage in
+open BlockLearn (Bits) in
+theorem record_size :
+    ∃ P : Polynomial ℕ, ∀ (b c n h : ℕ) (g : Grid b c n) (q : Query)
+      (f : Monomials b) (u : Monomials c) (C W : Carriers) (A : Maps) (L : ℝ) (test : Test),
+      g.Promise q C W A L → g.maps = f.features → g.guards = u.features →
+      Bits h f.K → Bits h u.K →
+      (∀ i k, Bits h ((g.tile i).center k)) → (∀ i, Bits h (g.tile i).radius) →
+      (∀ i x, (g.tile i).contains x → ‖x‖ ≤ (f.K:ℝ)) →
+      (∀ i x, (g.tile i).contains x → ‖x‖ ≤ (u.K:ℝ)) →
+      (∀ i, Bits h (launch q i)) → (∀ j ≤ g.m, Bits h (g.radius j)) →
+      Bits h g.R → Exact test → view (EndpointRelation.start q) ∈ C g.m →
+      let d := g.record test q (seed (launch q))
+      (recordWire.put d).length ≤ P.eval (h+f.D+u.D+n+g.m+g.order+g.B+g.bits+g.F+g.H) ∧
+      (∀ tail, recordWire.get (recordWire.put d ++ tail) = (d,tail)) ∧
+      Pass q d ∧ predicts q d.answer := by
+  obtain ⟨P,hP⟩ := Storage.polynomial
+  refine ⟨P,?_⟩
+  intro b c n h g q f u C W A L test pr maps guards fk uk center rad box outer input r R ok init
+  have sz : Layout g q f u h := ⟨maps,guards,fk,uk,fun i => ⟨center i,rad i⟩,box,outer,input,r,R⟩
+  obtain ⟨bound,parse,pass,_⟩ := hP pr sz ok init
+  exact ⟨bound,parse,pass,domains _ _ pass⟩
+
+-- All slots through the first capped hit. Retained payloads only:
+-- there is no assumption that an earlier trial met the geometric promise.
+open Storage in
+theorem retained_bits (q : Query) (verify : Data → Bool)
+    (checker : ∀ d, verify d = true ↔ Pass q d)
+    (x v : History)
+    (h : motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) :
+    ∃ i, Mesh.capped verify q i truth = none ∧
+      Mesh.capped verify q (i+1) truth = some (Mesh.trial truth q i) ∧
+      predicts q (Mesh.trial truth q i).answer ∧
+      Questions (∑ j ∈ Finset.range (i+1), Mesh.charge j) (Mesh.history q (i+1)) ∧
+      (recordWire.list.list.put (Mesh.history q (i+1) truth)).length ≤
+        i+1+1 + ∑ j ∈ Finset.range (i+1), (Mesh.limit q j + 2) := by
+  obtain ⟨i,miss,hit,pass,_⟩ :=
+    Mesh.capped_success q truth truth_exact verify checker ⟨x,v,(arc ..).mpr h⟩
+  exact ⟨i,miss,hit,domains _ _ pass,Mesh.history_queries ..,Mesh.history_bits ..⟩
 
 -- Even if there is no carrier, no gain bound and no truthful oracle.
 theorem real_queries {b c n : ℕ} (g : Grid b c n) (r j : ℕ)
