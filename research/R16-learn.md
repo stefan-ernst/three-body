@@ -9,7 +9,7 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
-**Version 10, 18 December 2026.** [Section 14](#14-the-launch-only-machine)
+**[Version 10, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/79fe84dc57c06a72a1be09b6d4363f655865a1b0/research/R16-learn.md).** [Section 14](#14-the-launch-only-machine)
 closes the implication. [Binary.launch_only](../ThreeBody/BlockComplete.lean)
 gives one finite binary machine, with a polynomial time bound for
 each fixed pair of growth exponents. The hypotheses concern the
