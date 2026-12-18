@@ -66,6 +66,9 @@ on the signed ordinary domain. It also requires one record for a two-sided
 neighbourhood of every ordinary rational launch at any requested depth,
 one polynomial for the serialized singleton-launch records under the
 geometric promise, and the retained log bound through first capped success.
+The same contract checks compilation of the adaptive real questions,
+uniform conditional solver and checker charges, and the signed result
+through failed slots. A hit requires only checker correctness.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

@@ -36,6 +36,7 @@ import ThreeBody.EndpointLabels
 import ThreeBody.EndpointTrials
 import ThreeBody.EndpointMonomials
 import ThreeBody.EndpointRecordLog
+import ThreeBody.EndpointRequestSearch
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
 import ThreeBody.EndpointPeak
@@ -176,6 +177,13 @@ open ThreeBody
 #print axioms EndpointDiscovery.Mesh.history_bits
 #print axioms EndpointDiscovery.Mesh.history_queries
 #print axioms EndpointDiscovery.Mesh.capped_success
+#print axioms EndpointDiscovery.Request.compile
+#print axioms EndpointDiscovery.Request.same
+#print axioms EndpointDiscovery.Request.Paid.transcript
+#print axioms EndpointDiscovery.Request.uniform
+#print axioms EndpointDiscovery.Request.sound
+#print axioms EndpointDiscovery.Request.success
+#print axioms EndpointDiscovery.Request.domain_iff
 #print axioms EndpointProbe.Pairs.locate
 #print axioms EndpointProbe.descend
 #print axioms EndpointProbe.field_gain

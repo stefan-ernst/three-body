@@ -4,6 +4,7 @@ import ThreeBody.EndpointLocal
 import ThreeBody.EndpointTrials
 import ThreeBody.EndpointMonomials
 import ThreeBody.EndpointRecordLog
+import ThreeBody.EndpointRequestSearch
 
 namespace Review
 open ThreeBody BlockCheck EndpointDomain EndpointDiscovery
@@ -114,6 +115,91 @@ theorem retained_bits (q : Query) (verify : Data → Bool)
   obtain ⟨i,miss,hit,pass,_⟩ :=
     Mesh.capped_success q truth truth_exact verify checker ⟨x,v,(arc ..).mpr h⟩
   exact ⟨i,miss,hit,domains _ _ pass,Mesh.history_queries ..,Mesh.history_bits ..⟩
+
+namespace Requests
+open Request Storage BlockLearn.Binary
+
+-- The real decision input has a fixed arity; strict violations are
+-- disjoined and the temporary middle is a union, including its source.
+theorem packet_meaning (V : Source) (w : Option EndpointForms.Row) (u : Tile) :
+    let r := packet V w u
+    (∀ tail, Request.wire.get (Request.wire.put r ++ tail) = (r,tail)) ∧
+    ((∃ x y : BlockArc.Z, (EndpointRelation.holds r.1.1 y y ∨ EndpointRelation.holds r.1.2 x y) ∧
+      (∀ p ∈ r.2.1, 0 ≤ atTarget p y) ∧ ∃ p ∈ r.2.2, 3 < |atTarget p y|) ↔
+      ∃ z ∈ V.wanted w, u.contains z) :=
+  ⟨Request.wire.parse _,Request.compile ..⟩
+
+-- A single polynomial before the trial data. No accuracy requirement
+-- outside the request cap. Check both the oracle tree and the actual
+-- list of wire messages sufficient to reproduce the result.
+theorem polynomial_services (P Q : Polynomial ℕ) :
+    ∃ R : Polynomial ℕ, ∀ (b c n h : ℕ) (g : Grid b c n) (q : Query)
+      (f : Monomials b) (u : Monomials c) (pay audit : Tape → ℕ),
+      Layout g q f u h →
+      (∀ r, pay (Request.wire.put r) ≤ P.eval (Request.wire.put r).length) →
+      (∀ q d, audit (checkWire.put (q,d)) ≤ Q.eval (checkWire.put (q,d)).length) →
+      let cap := ceiling g h f.D u.D
+      let bound := R.eval (query.len q + (h+f.D+u.D+n+g.m+g.order+g.B+g.bits+g.F+g.H))
+      cap ≤ bound ∧ Paid pay bound (build g q cap) ∧
+      ∀ (C W : Carriers) (A : Maps) (L : ℝ) (solve : Solver),
+        g.Promise q C W A L →
+        (∀ r, (Request.wire.put r).length ≤ cap → (solve (Request.wire.put r) = true ↔ Feasible r)) →
+        EndpointForms.view (EndpointRelation.start q) ∈ C g.m →
+        let d := build g q cap solve
+        d = g.record truth q (EndpointForms.seed (EndpointForms.launch q)) ∧
+        (checkWire.put (q,d)).length + 1 + audit (checkWire.put (q,d)) ≤ bound ∧
+        predicts q d.answer ∧
+        ∃ xs : List Packet,
+          (xs.map fun r => (Request.wire.put r).length + 1 + pay (Request.wire.put r)).sum ≤ bound ∧
+          ∀ other, (∀ r ∈ xs, other (Request.wire.put r) = solve (Request.wire.put r)) →
+            build g q cap other = d := by
+  obtain ⟨R,all⟩ := Request.uniform P Q
+  refine ⟨R,?_⟩
+  intro b c n h g q f u pay audit sz rate prices
+  obtain ⟨cap,tree,good⟩ := all (pay := pay) (audit := audit) sz rate prices
+  refine ⟨cap,tree,?_⟩
+  intro C W A L solve pr ok initial
+  obtain ⟨check,pass,_⟩ := good (solve := solve) pr ok initial
+  exact ⟨Request.same pr sz ok le_rfl initial,check,domains _ _ pass,tree.transcript solve⟩
+
+-- The physical conclusion on a hit needs no solver assumption.
+theorem checked (q : Query) (n : ℕ) (solve check : Solver) (d : Data)
+    (valid : ∀ a b, check (checkWire.put (a,b)) = true ↔ Pass a b)
+    (hit : Request.scan q n solve check = some d) : predicts q d.answer := by
+  have yes : Request.verify check q d = true := List.find?_some hit
+  exact domains _ _ ((valid _ _).mp yes)
+
+theorem search (q : Query) (x v : History)
+    (h : motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v)
+    (solve check : Solver) (pay audit : Tape → ℕ) (P Q : Polynomial ℕ)
+    (ok : ∀ i r, (Request.wire.put r).length ≤ capAt q i →
+      (solve (Request.wire.put r) = true ↔ Feasible r))
+    (valid : ∀ a b, check (checkWire.put (a,b)) = true ↔ Pass a b)
+    (rate : Rate pay P) (prices : CheckRate audit Q) :
+    ∃ i, Request.scan q i solve check = none ∧
+      Request.scan q (i+1) solve check = some (attempt q solve i) ∧
+      predicts q (attempt q solve i).answer ∧
+      Paid pay (∑ j ∈ Finset.range (i+1), Mesh.charge j *
+        (capAt q j + 1 + P.eval (capAt q j))) (Request.log q (i+1)) ∧
+      ((Request.log q (i+1) solve).flatten.map (checkFee audit q)).sum ≤
+        ∑ j ∈ Finset.range (i+1), allowance Q (query.len q + Mesh.limit q j) := by
+  obtain ⟨i,miss,hit,pass,_,tree,checks,_⟩ := Request.success q (solve := solve) (check := check)
+    ok valid rate prices ⟨x,v,(arc ..).mpr h⟩
+  exact ⟨i,miss,hit,domains _ _ pass,tree,checks⟩
+
+theorem classical_domain (q : Query) :
+    (∃ x v, motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) ↔
+      ∃ i, Request.scan q i classicalSolver classicalCheck = none ∧
+        Request.scan q (i+1) classicalSolver classicalCheck = some (attempt q classicalSolver i) ∧
+        predicts q (attempt q classicalSolver i).answer := by
+  constructor
+  · rintro ⟨x,v,h⟩
+    obtain ⟨i,miss,hit,pass⟩ := (Request.domain_iff q).mp ⟨x,v,(arc ..).mpr h⟩
+    exact ⟨i,miss,hit,domains _ _ pass⟩
+  · rintro ⟨_,_,_,x,v,h,_⟩
+    exact ⟨x,v,h⟩
+
+end Requests
 
 -- Even if there is no carrier, no gain bound and no truthful oracle.
 theorem real_queries {b c n : ℕ} (g : Grid b c n) (r j : ℕ)

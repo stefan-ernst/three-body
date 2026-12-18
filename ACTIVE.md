@@ -80,7 +80,9 @@ exchange construction now reach acceptance from the geometric margins.
 [Finite completeness](ThreeBody/EndpointComplete.lean) covers every
 ordinary signed rational query with classical real tests. One
 [polynomial](ThreeBody/EndpointRecordPoly.lean) bounds serialized
-records under the promise. Search time and working space remain open.
+records under the promise. [Adaptive requests](ThreeBody/EndpointRequestSearch.lean)
+have polynomial interaction bounds given polynomial solver and checker
+prices. Search time and working space remain open.
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.

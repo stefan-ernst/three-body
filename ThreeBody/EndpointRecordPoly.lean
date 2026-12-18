@@ -1,6 +1,6 @@
 module
 
-public import ThreeBody.EndpointRecordSize
+public import ThreeBody.EndpointRequestCost
 
 /-! TB-108. A single polynomial for every public grid, including the
 feature counts and the derived guard precision. The argument is the sum
@@ -57,18 +57,43 @@ private theorem list {v w : Case → ℕ} (a : Bound v) (b : Bound w) :
 private theorem rat {v : Case → ℕ} (a : Bound v) : Bound (fun i => 4*v i+7) :=
   ((fixed 4).mul a).add (fixed 7)
 
+private theorem depth {B A S H D : Case → ℕ}
+    (b : Bound B) (a : Bound A) (s : Bound S) (h : Bound H) (d : Bound D) :
+    Bound (fun i => Features.levels (B i) (A i) (S i) (H i) (D i)) :=
+  (h.add ((s.add (d.add ((b.add b).add ((b.mul b).add (a.mul b))))).add (fixed 1))).add (fixed 1)
+
 private theorem weights {B A S H D : Case → ℕ}
     (b : Bound B) (a : Bound A) (s : Bound S) (h : Bound H) (d : Bound D) :
     Bound (fun i => weightHeight (B i) (A i) (S i) (H i) (D i)) := by
-  have cap := (b.mul b).add (a.mul b)
-  have depth := (h.add ((s.add (d.add ((b.add b).add cap))).add (fixed 1))).add (fixed 1)
-  have sample := (h.add (fixed 1)).add ((h.add h).add depth)
+  have sample := (h.add (fixed 1)).add ((h.add h).add (depth b a s h d))
   have term := sample.mul d
   have row := a.add (term.add ((fixed 18).mul term))
   have det := (b.mul b).add ((row.mul (b.mul b)).mul b)
   exact b.mul (((h.mul d).add (det.add det)).add (fixed 1))
 
-private theorem cap : Bound (fun i => capacity i.g i.h i.f.D i.u.D) := by
+private theorem poly {D H : Case → ℕ} (d : Bound D) (h : Bound H) :
+    Bound (fun i => polyCost (D i) (H i)) :=
+  ((d.add (fixed 1)).pow 42).list (((fixed 42).mul (d.add (fixed 1))).add h.rat)
+
+private theorem panel {B A S H D : Case → ℕ}
+    (b : Bound B) (a : Bound A) (s : Bound S) (h : Bound H) (d : Bound D) :
+    Bound (fun i => Request.panel (B i) (A i) (S i) (H i) (D i)) := by
+  have l := depth b a s h d
+  have child := (h.add l).add (l.mul ((h.add l).add (fixed 2)))
+  have tile := (child.add (((fixed 0).add child).add (fixed 1))).add (fixed 1)
+  exact ((fixed 36).list (poly (fixed 1) tile)).add
+    ((b.add (fixed 1)).list (poly d ((fixed 2).add (weights b a s h d))))
+
+private theorem calls {B A S H D : Case → ℕ}
+    (b : Bound B) (a : Bound A) (s : Bound S) (h : Bound H) (d : Bound D) :
+    Bound (fun i => Features.panel (B i) (A i) (S i) (H i) (D i)) :=
+  (fixed 1).add (((b.mul b).add (a.mul b)).mul
+    ((fixed 1).add ((depth b a s h d).mul (fixed (2^18)))))
+
+private theorem cap :
+    Bound (fun i => capacity i.g i.h i.f.D i.u.D) ∧
+    Bound (fun i => Request.ceiling i.g i.h i.f.D i.u.D) ∧
+    Bound (fun i => i.g.cost i.h (i.f.D+i.u.D)) := by
   have h : Bound (fun i => i.h) := small (by intro i; unfold budget; omega)
   have d : Bound (fun i => i.f.D) := small (by intro i; unfold budget; omega)
   have e : Bound (fun i => i.u.D) := small (by intro i; unfold budget; omega)
@@ -93,13 +118,45 @@ private theorem cap : Bound (fun i => capacity i.g i.h i.f.D i.u.D) := by
   have deg := (d.add e).add (fixed 1)
   have axis := deg.add (fixed 1)
   have answer := (axis.pow 18).mul ((center.add ((fixed 18).mul (h.mul deg))).add (fixed 1))
-  have poly := (axis.pow 42).list (((fixed 42).mul axis).add height.rat)
-  have width := (((fixed 36).add (c.mul (fixed 2))).add (fixed 36)).add (fixed 36)
+  have sign := poly deg height
+  have domain := (fixed 36).add (c.mul (fixed 2))
+  have width := (domain.add (fixed 36)).add (fixed 36)
   have tiles := n.add (fixed 1)
-  have form := (tiles.mul tiles).list (width.list poly)
+  have form := (tiles.mul tiles).list (width.list sign)
   have stages := (m.add (fixed 1)).list (form.add form)
-  exact height.rat.add ((order.add (fixed 1)).add (stages.add ((fixed 18).mul answer.rat)))
+  have source := (tiles.list (domain.list sign)).add form
+  have maps := tiles.mul (calls b (F.add bits) bits h (d.add e))
+  have guards := tiles.mul (calls c H guard h (d.add e))
+  exact ⟨height.rat.add ((order.add (fixed 1)).add (stages.add ((fixed 18).mul answer.rat))),
+    (source.add (panel b (F.add bits) bits h d)).add (panel c H guard h e),
+    ((m.add (fixed 1)).mul ((m.mul (maps.add guards)).add maps)).add maps⟩
+
+private theorem solver (P : ℕ[X]) :
+    Bound (fun i => i.g.cost i.h (i.f.D+i.u.D) *
+      Request.allowance P (Request.ceiling i.g i.h i.f.D i.u.D)) := by
+  obtain ⟨_,size,count⟩ := cap
+  have price : Bound (fun i => P.eval (Request.ceiling i.g i.h i.f.D i.u.D)) := by
+    obtain ⟨Q,hQ⟩ := size
+    exact ⟨P.comp Q,fun i => by rw [eval_comp]; exact BlockLearn.Binary.Engine.monotone P (hQ i)⟩
+  exact count.mul ((size.add (fixed 1)).add price)
 end Bound
+
+theorem request_polynomial :
+    ∃ Q : ℕ[X], ∀ {b c n h : ℕ} {g : Grid b c n} {q : Query} {f : Monomials b}
+      {u : Monomials c}, Layout g q f u h →
+      Request.ceiling g h f.D u.D ≤ Q.eval (budget g h f.D u.D) := by
+  obtain ⟨Q,hQ⟩ := Bound.cap.2.1
+  exact ⟨Q,fun {b c n h g _ f u} sz => hQ ⟨b,c,n,g,h,f,u,sz.guards⟩⟩
+
+open Request BlockLearn.Binary in
+theorem solver_polynomial (P : ℕ[X]) :
+    ∃ Q : ℕ[X], ∀ {b c n h : ℕ} {g : Grid b c n} {q : Query} {f : Monomials b}
+      {u : Monomials c} {pay : Tape → ℕ}, Layout g q f u h → Rate pay P →
+      Paid pay (Q.eval (budget g h f.D u.D)) (build g q (ceiling g h f.D u.D)) := by
+  obtain ⟨Q,hQ⟩ := Bound.solver P
+  refine ⟨Q,?_⟩
+  intro b c n h g q f u pay sz rate
+  exact (paid sz rate _).mono (hQ ⟨b,c,n,g,h,f,u,sz.guards⟩)
 
 /-- The quantifier over the polynomial precedes even the choice of masses.
 The wire also parses with an arbitrary following record. -/
@@ -112,7 +169,7 @@ theorem polynomial :
       (recordWire.put data).length ≤ P.eval (budget g h f.D u.D) ∧
       (∀ tail, recordWire.get (recordWire.put data ++ tail) = (data,tail)) ∧
       EndpointDomain.Pass q data ∧ Correct q.input q.T q.p (fun k => (data.answer k : ℝ)) := by
-  obtain ⟨P,hP⟩ := Bound.cap
+  obtain ⟨P,hP⟩ := Bound.cap.1
   refine ⟨P,?_⟩
   intro b c n h g q f u C W A L test pr sz ok initial
   obtain ⟨small,pass,out⟩ := certified pr sz ok initial

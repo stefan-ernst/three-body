@@ -1005,6 +1005,38 @@ does not provide the binary body runs needed by [R20i](research/R20i.md)
 or a Lean implementation of Basu's real decisions. See
 [R20a §6](research/R20a.md#6-scope) for the exact quantities.
 
+**Adaptive requests, before implementation.** Rechecked
+[Basu Thm 2.27](https://arxiv.org/pdf/1409.1534): the algorithm prices
+ring operations for bounded degree, sign count and variable blocks;
+the intermediate integer size statement is for integer coefficients.
+Our inputs are rational. The [pinned BJ draft](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+uses cellwise univariate tests. Mathlib's model theory and the
+[R16 binary checker](ThreeBody/BlockMachine.lean) do not supply the
+needed quantitative real solver. The v3 bound on a final record alone
+does not price temporary bands, intermediate dual weights or queries
+on children not chosen by bisection.
+
+Compile requests to one existential block of two 21-coordinate states,
+including strict violations and the whole temporary union. Use the
+v3 rational wire. Cap the request length *before* calling a bit oracle.
+Compare the capped construction with truthful queries at every pivot,
+every child and every level under the geometric promise. Charge the
+bounded calls by a supplied cost function, including false trials.
+Leave rational-to-integer conversion, real decision and local arithmetic
+outside the solver-independent bound.
+
+**Result v4.** [Request.compile](ThreeBody/EndpointRequest.lean)
+turns the intersection problem into a fixed existential formula.
+[Request.same](ThreeBody/EndpointRequestBound.lean) transfers the
+whole record from unrestricted truth to a bounded solver. The
+[interaction theorem](ThreeBody/EndpointRequestSearch.lean) prices
+the two binary interfaces separately and includes failed slots.
+`Rate` and `CheckRate` are assumptions about supplied charges, not
+proofs of a solver, checker or implementation time. The comparison
+with Basu still requires integer coefficient conversion and an
+effective real procedure. The acceptance oracle consumes a query
+and record; it has not been reduced to the intersection oracle.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
