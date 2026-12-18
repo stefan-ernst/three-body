@@ -37,6 +37,7 @@ import ThreeBody.EndpointPeak
 import ThreeBody.EndpointLadder
 import ThreeBody.EndpointGuard
 import ThreeBody.EndpointAtlas
+import ThreeBody.EndpointTableSize
 import ThreeBody.EndpointSearch
 import ThreeBody.EndpointCompression
 import ThreeBody.EscapeCertificate
@@ -226,6 +227,17 @@ open ThreeBody
 #print axioms EndpointSquare.sound
 #print axioms EndpointSquare.complete
 #print axioms EndpointSquare.exact_domain
+#print axioms EndpointSquare.Plan.uniform
+#print axioms EndpointPolynomial.reciprocal_length
+#print axioms EndpointTensor.recover
+#print axioms EndpointTensor.compiled
+#print axioms EndpointTensor.serialized
+#print axioms EndpointTensor.trial_eq
+#print axioms EndpointTensor.sound
+#print axioms EndpointTensor.exact_domain
+#print axioms EndpointTensor.compressed
+#print axioms EndpointTensor.smaller
+#print axioms EndpointTensor.representation
 #print axioms EndpointSquare.representation
 #check EndpointCompression.build_length_ge_succ
 #print axioms EndpointCompression.build_length_ge_two
@@ -234,6 +246,14 @@ open ThreeBody
 #print axioms EndpointCompression.cost_length_ge_succ
 #check EndpointCompression.circuit_size_ge
 #print axioms EndpointCompression.circuit_size_ge
+#check EndpointCompression.circuit_size_ge_iterate
+#print axioms EndpointCompression.circuit_size_ge_iterate
+#check EndpointCompression.guardPol_natDegree_succ
+#print axioms EndpointCompression.guardPol_natDegree_succ
+#check EndpointCompression.circuit_size_ge_guard
+#print axioms EndpointCompression.circuit_size_ge_guard
+#check EndpointCompression.affine_circuit_size_five
+#print axioms EndpointCompression.affine_circuit_size_five
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise
