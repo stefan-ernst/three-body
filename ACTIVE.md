@@ -162,14 +162,14 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16q](research/R16q.md)
-derives [R16p](research/R16p.md)'s state tests and the shared
-fit from five rows preserved by one mesh step. With continuous rows
-and eventual joint rank, no long growth or filling rate is needed.
-Can constrained growth produce such rows or give a shared fit
-without analytic addition?
+**TB-98 · Comparing nearby returns.** [R16r](research/R16r.md)
+drops ambient closedness from [R16q](research/R16q.md)'s one-step
+row test. Commuting two moving returns forces symmetry in five
+projected coordinates. Can constrained growth give analytic dependence
+of first-order displacements at fixed visits, or a shared fit
+without local addition?
 [Lean contract](scripts/contracts/FixedLaunch.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--five-one-step-rows-and-a-local-primitive).
+[Comparison](PRIOR_WORK.md#tb-98--pointwise-shifts-and-the-mixed-return-difference).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
