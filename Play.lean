@@ -21,6 +21,9 @@ import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
+import ThreeBody.EndpointArea
+import ThreeBody.EndpointCompile
+import ThreeBody.EndpointStencil
 import ThreeBody.EndpointBuffer
 import ThreeBody.EndpointChart
 import ThreeBody.EndpointConstraint
@@ -172,6 +175,33 @@ open ThreeBody
 #print axioms EndpointConstraint.double
 #print axioms EndpointConstraint.mixed
 #print axioms EndpointConstraint.corners
+#print axioms EndpointConstraint.rectangle
+#print axioms EndpointArea.reach
+#print axioms EndpointArea.mixed
+#print axioms EndpointArea.paired
+#print axioms EndpointArea.tube
+#print axioms EndpointDisk.Disk.reset
+#print axioms EndpointDisk.Gates.prove
+#print axioms EndpointFlight.Pass.blocks
+#print axioms EndpointFlight.Pass.prefix
+#print axioms EndpointFlight.Pass.flight
+#print axioms EndpointReadout.estimate
+#print axioms EndpointReadout.sound
+#print axioms EndpointTicket.sound
+#print axioms EndpointWitness.local_check
+#print axioms EndpointCompile.local_ticket
+#print axioms EndpointCompile.certified_family
+#print axioms EndpointFlight.of_bound
+#print axioms EndpointPlane.Fits.hol
+#print axioms EndpointPlane.Fits.real
+#print axioms EndpointSquare.Plan.tube
+#print axioms EndpointSquare.Plan.endpoint
+#print axioms EndpointStencil.patch
+#print axioms EndpointStencil.sample_bits
+#print axioms EndpointStencil.readout
+#print axioms EndpointStencil.representation
+#print axioms EndpointStencil.exact_domain
+#print axioms EndpointStencil.sound
 #print axioms EndpointConstraint.tangent
 #print axioms EndpointConstraint.symmetric
 #print axioms EndpointConstraint.reproduce

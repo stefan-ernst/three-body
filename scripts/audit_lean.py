@@ -50,7 +50,7 @@ CORE = ["Newton", "Ordinary"]
 MAIN = CORE + ["Certificate", "Spectrum"]
 SUITES = {
     "core": CORE,
-    "main": MAIN + ["Machine", "Grid", "Endpoints", "Discovery", "Rigidity"],
+    "main": MAIN + ["Machine", "Grid", "Endpoints", "Discovery", "Rigidity", "ProbeArea"],
     "foundation": ["Exit"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "VerifiedGrid"],
     "grid": MAIN + ["Grid"],

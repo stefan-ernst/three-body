@@ -63,10 +63,10 @@ private theorem local_enclose (a : Answer) (m d : ℕ) (R ε : ℚ) (he : 0 < (�
     rw [mem_closedBall]
     linarith [dist_triangle y x (EndpointForms.cast a)]
 
-private theorem drift {m : Body → ℚ} {h : ℚ} {R η : ℝ}
+theorem lift_drift {m : Body → ℚ} {h : ℚ} {R η : ℝ}
     (safe : BlockLearn.Cell.Safe m h R) (bound : |(h:ℝ)| * BlockLearn.Cell.scale m * R^5 ≤ η)
     {x : Z} (room : ‖x‖+1 ≤ R) :
-    dist (view x) (view (realStep m h x)) ≤ η := by
+    dist x (realStep m h x) ≤ η := by
   obtain ⟨w,init,finish,dw⟩ := step_arc safe room
   have speedBound (s : ℝ) (hs : s ∈ Icc (0:ℝ) 1) : ‖vector m h (w s)‖ ≤ η := by
     have a := safe.small
@@ -83,6 +83,13 @@ private theorem drift {m : Body → ℚ} {h : ℚ} {R η : ℝ}
     (fun s hs => (dw s hs).2.hasDerivWithinAt) speedBound
     (left_mem_Icc.mpr zero_le_one) (right_mem_Icc.mpr zero_le_one)
   rw [sub_zero,norm_one,mul_one,init,finish,← dist_eq_norm,dist_comm] at move
+  exact move
+
+private theorem drift {m : Body → ℚ} {h : ℚ} {R η : ℝ}
+    (safe : BlockLearn.Cell.Safe m h R) (bound : |(h:ℝ)| * BlockLearn.Cell.scale m * R^5 ≤ η)
+    {x : Z} (room : ‖x‖+1 ≤ R) :
+    dist (view x) (view (realStep m h x)) ≤ η := by
+  have move := lift_drift safe bound room
   exact (dist_pi_le_iff ((dist_nonneg.trans move))).mpr fun i =>
     (dist_le_pi_dist x (realStep m h x) (Sum.inl i : Coord)).trans move
 
