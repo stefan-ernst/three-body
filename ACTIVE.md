@@ -143,14 +143,14 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16k](research/R16k.md)
-checks the chain from a controlled carrier, rapid visits and two
-local analytic hypotheses to one binary machine, including the
-inertial answer. Can constrained growth alone supply the visit rate,
-analytic evaluation of nearby symmetries and one-step error gauge,
-or replace them with weaker estimates?
+**TB-98 · Comparing nearby returns.** [R16l](research/R16l.md)
+checks a route to common polynomial fits and timed inertial answers
+without a visit rate. It needs uniform local coordinates and either
+two one-step rows or a static readout from tangent pairings and angular
+momentum. Does constrained growth imply enough local structure for
+these estimates or a weaker replacement?
 [Lean contract](scripts/contracts/FixedLaunch.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--from-one-cell-to-a-fixed-launch-binary-answer).
+[Comparison](PRIOR_WORK.md#tb-98--can-local-rows-replace-quantitative-visits).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
