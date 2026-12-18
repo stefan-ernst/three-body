@@ -87,7 +87,10 @@ parameters and requires success but superpolynomial counter growth
 under fixed-date rescaling. `LaunchCost` tests the sequential TM2
 lower bound, rational distance-gap readout, and the separate block
 machine's first acceptance, bit time and cumulative lengths under
-one admissible scale in the original query length.
+one admissible scale in the original query length. The fixed-mass
+`shortest_separation` contract checks the one-stage record, positive
+date, actual combined length, unrestricted minimum and existence of
+a passing trial despite the exponential first-index lower bound.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

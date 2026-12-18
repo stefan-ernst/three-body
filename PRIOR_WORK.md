@@ -1155,6 +1155,33 @@ wires in the actual query length at one admissible scale. The R20a
 implementation and clock remain open. A different schedule could
 avoid this particular obstruction; no general upper bound follows.
 
+**Shortest passing record, before implementation (TB-108 comment
+6893).** [Atserias–Müller §1](https://arxiv.org/pdf/1904.02991)
+measure search against input plus shortest refutation. Their hardness
+theorem concerns Resolution, not `EndpointDomain.Pass`. The pinned
+[SpatialForecast.certificate_iff](foundation/three-body-lean/ThreeBody/SpatialForecast.lean)
+gives existence for a different expansion, not a comparison with
+the minimum over these wires. v7 controls the mesh counter but did
+not show that any competing record is short. Test the proposed
+unit-mass launch with gaps `2⁻ⁿ`, `p=n`, `R=2^(n+1)`, order `2n+7`
+and positive date `1/(C·2ⁿ·R⁶)`. Instead of a fresh summation of
+[CellBound](ThreeBody/CellBound.lean), combine the already proved
+[lift_drift](ThreeBody/EndpointLocal.lean) with the true step's
+Taylor tail and the verifier's *second* independent tolerance.
+Use `box_iff`, `Storage.boxed` and `record_len` on a one-stage
+lifted domain and link. Minimize over **all** passing records; use
+the resulting upper bound on the minimum in the sequential lower
+bound. Leave the unrestricted search question separate.
+
+**Result v8.** [R20a-s](research/R20a.md#8-r20a-s--shortest-passing-record)
+proves the proposed fixed-mass separation against the actual shortest
+passing wire. `ShortStage.pass` uses two certified Taylor tolerances
+and the lift drift, so no sharpened geometric-series lemma is needed.
+`ShortStage.linear` includes both boxes, date, order and answer.
+`separation_cost` compares the unrestricted minimum with the literal
+counter and every halted sequential TM2 execution. It does not transfer
+the Resolution theorem or decide the general search problem.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of

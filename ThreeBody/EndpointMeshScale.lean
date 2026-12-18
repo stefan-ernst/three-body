@@ -76,7 +76,7 @@ theorem exponential {q : Query} {n i : ℕ} {oracle : Request.Solver} {d : Endpo
   have bound := scan_delay (Signs.checker ok) hit a b ne
   rwa [positions,scaled _ (by positivity),inv_div] at bound
 
-private theorem slower (P : ℕ[X]) :
+theorem slower (P : ℕ[X]) :
     Tendsto (fun n : ℕ => ((P.eval n : ℕ):ℝ) / 2^n) atTop (𝓝 0) := by
   induction P using Polynomial.induction_on' with
   | add _ _ a b =>

@@ -88,6 +88,8 @@ The [literal mesh counter](ThreeBody/EndpointMeshTime.lean) can cost
 exponential time at a fixed date. [R20a §7](research/R20a.md#7-what-the-first-acceptance-costs)
 compares the verified block bound at one admissible scale. The
 timed R20a construction and working space remain open.
+[R20a-s](research/R20a.md#8-r20a-s--shortest-passing-record) separates
+this counter from the shortest passing wire even at fixed masses.
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.

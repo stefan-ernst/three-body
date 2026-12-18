@@ -10,6 +10,7 @@ import ThreeBody.EndpointSignCost
 import ThreeBody.EndpointSignParameters
 import ThreeBody.EndpointMeshTime
 import ThreeBody.EndpointDistanceGap
+import ThreeBody.EndpointShortest
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -353,6 +354,32 @@ end IntegerSigns
 
 namespace LaunchCost
 open BlockLearn.Binary Turing StateTransition
+
+-- Fixed masses, positive dates. The minimum has no trial, grid or
+-- retention restriction. Require both a small witness and eventual
+-- success of the search that incurs the lower bound.
+def closeLaunch (c n : ℕ) : Query :=
+  ⟨fun _ => 1,fun i k => if k = 0 then (![-1,0,1] : Fin 3 → ℚ) i / 2^n else 0,
+    fun _ _ => 0,1/(c*2^n*(2^(n+1))^6),n⟩
+
+theorem shortest_separation :
+    ∃ c : ℕ, 0 < c ∧ ∀ P : Polynomial ℕ, ∀ᶠ n : ℕ in Filter.atTop,
+      let q := closeLaunch c n
+      let d := ShortStage.propose q
+      let L := (query.put q).length
+      let s := sInf {l | ∃ a, Pass q a ∧ (Storage.recordWire.put a).length = l}
+      0 < q.T ∧ d.R = 2^(n+1) ∧ d.order = 2*n+7 ∧ d.stages.length = 1 ∧
+      Pass q d ∧ predicts q d.answer ∧ L + (Storage.recordWire.put d).length ≤ 10^20*(c+n+1) ∧
+      (∃ a, Pass q a ∧ (Storage.recordWire.put a).length = s) ∧
+      P.eval (L+s) < 2^n ∧ (∃ i, Pass q (Mesh.trial truth q i)) ∧
+      ∀ i test, Pass q (Mesh.trial test q i) → 2^n < i := by
+  obtain ⟨c,hc,all⟩ := ShortStage.separation_cost
+  refine ⟨c,hc,fun P => ?_⟩
+  filter_upwards [all P] with n h
+  obtain ⟨pos,ok,minimum,cost,late,_⟩ := h
+  obtain ⟨x,v,moves,_⟩ := domains _ _ ok
+  obtain ⟨i,_,yes,_⟩ := (discovery_domain (closeLaunch c n)).mp ⟨x,v,moves⟩
+  exact ⟨pos,rfl,rfl,rfl,ok,domains _ _ ok,ShortStage.linear c n,minimum,cost,⟨i,yes⟩,late⟩
 
 -- Require the lower bound for *every* halted run. A timeout can
 -- discard a trial, but an impossible slot still has to advance.
