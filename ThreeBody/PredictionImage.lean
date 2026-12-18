@@ -52,10 +52,11 @@ private theorem recover_angles (μ : ℚ) (k : ℕ) (K : Five → Relative) :
     simp [recover,angles,reference,pos,vel,scaled,graph,physical,absolute] <;>
     field_simp <;> ring
 
-theorem angles_analytic (k : ℕ) {t : Five} (hol : AnalyticAt ℝ K t)
+theorem reference_analytic {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (k : ℕ) {K : E → Relative} {t : E} (hol : AnalyticAt ℝ K t)
     (apart : ∀ i j : Body, i ≠ j →
       0 < separation (absolute μ (K t 0) i) (absolute μ (K t 0) j)) :
-    AnalyticAt ℝ (angles μ k K) t := by
+    AnalyticAt ℝ (fun u => scaled k (reference μ (K u))) t := by
   have coord (b i j) : AnalyticAt ℝ (fun u => K u b i j) t :=
     analyticAt_pi_iff.mp (analyticAt_pi_iff.mp (analyticAt_pi_iff.mp hol b) i) j
   have raw (b i j) : AnalyticAt ℝ (fun u => absolute μ (K u b) i j) t := by
@@ -66,7 +67,7 @@ theorem angles_analytic (k : ℕ) {t : Five} (hol : AnalyticAt ℝ K t)
     · exact (coord b 0 j).add sun
     · exact (coord b 1 j).add sun
   refine analyticAt_pi_iff.mpr fun i => ?_
-  simp only [angles,scaled,reference]
+  simp only [scaled,reference]
   apply AnalyticAt.div_const
   rcases i with ((⟨i,j⟩|⟨i,j⟩)|e)
   · exact raw 0 i j
@@ -83,6 +84,12 @@ theorem angles_analytic (k : ℕ) {t : Five} (hol : AnalyticAt ℝ K t)
       exact ((raw 0 (right e) i).sub (raw 0 (left e) i)).pow 2
     exact (root_analytic (Real.sqrt_pos.mp gap)).comp (f := s) sum
   exact dist.inv gap.ne'
+
+theorem angles_analytic (k : ℕ) {t : Five} (hol : AnalyticAt ℝ K t)
+    (apart : ∀ i j : Body, i ≠ j →
+      0 < separation (absolute μ (K t 0) i) (absolute μ (K t 0) j)) :
+    AnalyticAt ℝ (angles μ k K) t :=
+  reference_analytic k hol apart
 
 theorem angles_periodic (k : ℕ) (hol : ∀ θ, AnalyticAt ℝ K θ)
     (apart : ∀ θ, ∀ i j : Body, i ≠ j →

@@ -82,30 +82,46 @@ def trial (q : Cell) (j : ℕ) : Certificate :=
   ⟨c.n,c.depth,fun rev => combine L (fun i => c.arrays (nodeQuery q rev L i)),
     1/R^4,1/(16*R^6),R,1/(16*R),1/(16*R^6),1/2^b⟩
 
-def scan (q : Cell) (oracleMode : Bool) (j : ℕ) : Option Certificate :=
-  let c := trial q j
-  if check q c && (!oracleMode || robust c) then some c else scan q oracleMode (j+1)
-partial_fixpoint
+def scan (q : Cell) (oracleMode : Bool) : ℕ → ℕ → Option Certificate
+  | 0,_ => none
+  | fuel+1,j =>
+    let c := trial q j
+    if check q c && (!oracleMode || robust c) then some c else scan q oracleMode fuel (j+1)
 
-def run (q : Cell) := scan q false 0
+def limit (q : Cell) := ((order q)^4+(order q)^9+1)^16
+def run (q : Cell) (mode : Bool := false) := scan q mode (limit q) 0
+
+theorem guarded {q : Cell} {mode : Bool} {c : Certificate} {fuel i : ℕ}
+    (out : scan q mode fuel i = some c) :
+    check q c = true ∧ (mode = true → robust c = true) := by
+  induction fuel generalizing i with
+  | zero => simp [scan] at out
+  | succ fuel ih =>
+    rw [scan] at out
+    split at out
+    · rename_i pass
+      cases out
+      cases mode <;> simp_all
+    · exact ih out
 
 theorem reaches {q : Cell} {mode : Bool} {stop : ℕ}
     (ok : check q (trial q stop) = true) (extra : mode = true → robust (trial q stop) = true)
-    (i : ℕ) (hi : i ≤ stop) :
-    ∃ j ≤ stop, scan q mode i = some (trial q j) ∧ check q (trial q j) = true ∧
+    (i fuel : ℕ) (hi : i ≤ stop) (enough : stop < i + fuel) :
+    ∃ j ≤ stop, scan q mode fuel i = some (trial q j) ∧ check q (trial q j) = true ∧
       (mode = true → robust (trial q j) = true) := by
-  rw [scan]
-  split
-  · rename_i pass
-    simp only [Bool.and_eq_true,Bool.or_eq_true,Bool.not_eq_true'] at pass
-    exact ⟨i,hi,rfl,pass.1,fun h => pass.2.resolve_left (by simp [h])⟩
-  · rename_i fail
-    have lt : i < stop := by
-      by_contra! h
-      have eq := le_antisymm hi h
-      subst i
-      cases mode <;> simp_all
-    exact reaches ok extra (i+1) lt
-termination_by stop-i
+  induction fuel generalizing i with
+  | zero => omega
+  | succ fuel ih =>
+    rw [scan]
+    split
+    · rename_i pass
+      simp only [Bool.and_eq_true,Bool.or_eq_true,Bool.not_eq_true'] at pass
+      exact ⟨i,hi,rfl,pass.1,fun h => pass.2.resolve_left (by simp [h])⟩
+    · have lt : i < stop := by
+        by_contra! h
+        have eq := le_antisymm hi h
+        subst i
+        cases mode <;> simp_all
+      exact ih (i+1) lt (by omega)
 
 end ThreeBody.BoxCheck.Build

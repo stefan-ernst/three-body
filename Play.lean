@@ -5,6 +5,8 @@ import ThreeBody.BlockStart
 import ThreeBody.BlockReplay
 import ThreeBody.BlockComplete
 import ThreeBody.BoxSchedule
+import ThreeBody.BoxTransform
+import ThreeBody.BoxDomain
 import ThreeBody.CappedDate
 import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
@@ -385,12 +387,21 @@ open ThreeBody
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common
+#print axioms PredictionTarget.launch_germ
+#print axioms PredictionTarget.LaunchGerm.disk
+#print axioms PredictionTarget.normalized_room
 #print axioms PredictionTarget.Stable.nodes
 #print axioms PredictionTarget.node_fraction
 #print axioms BoxInterpolation.row_bound
 #print axioms BoxInterpolation.exact_tensor
 #print axioms BoxInterpolation.stability
 #print axioms BoxCheck.Build.entry_eq
+#print axioms BoxCheck.Build.joined_combine
+#print axioms BoxCheck.Build.coefficients
+#print axioms BoxCheck.Build.budget
+#print axioms BoxCheck.Build.paid_bound
+#print axioms BoxCheck.Build.paid_oscillation
+#print axioms BoxCheck.Build.guarded
 #print axioms BoxCheck.Build.reaches
 #print axioms BoxCheck.Build.scheduled
 #print axioms BoxCheck.Build.kernel_accuracy
