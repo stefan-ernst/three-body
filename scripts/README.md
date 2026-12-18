@@ -57,6 +57,10 @@ one subset for all horizons under the local prediction implication.
 Its `scaledGrid` contract replaces the frequency bands with R22a's
 mixed overlap, first moments and two-match bounds, and checks the
 transfer at the `3/2` exponent.
+[Spectrum](contracts/Spectrum.lean) checks R22b's shared-rank
+inequality from finite spectral models, including repeated rounded
+bins and arbitrary complex fits. The grid bound on the sum of
+squared bin counts is on paper.
 [KickWindow](contracts/KickWindow.lean) checks the isosceles energy
 shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix
@@ -75,6 +79,10 @@ first jet. Newtonian inputs remain on paper.
 [KickClock](contracts/KickClock.lean) checks the two oscillator
 corrections, action freezing, signed angular shift and rounded join
 at arbitrary shared states. The energy and force bounds are on paper.
+[SplitClock](contracts/SplitClock.lean) requires action drift and
+phase error from the two local skew equations, and a rounded join
+whose second rotation uses the midpoint actions. The force remainders
+and physical readout are on paper.
 [Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also

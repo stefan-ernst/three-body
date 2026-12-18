@@ -35,12 +35,20 @@ variation left after subtracting the action-dependent phase shear is
 `O(H⁻¹⁷)` relative to identity in normal coordinates. Can real growth
 control the high-order test? [Comparison](PRIOR_WORK.md#tb-127--shape-variations-on-a-fixed-doubling-mesh).
 
+**TB-134 · Five directions of frequency curvature.** [R22b](research/R22b.md)
+compares predictions on overlapping launch balls. The time derivative
+of the frequency gradient supplies a fifth direction beyond rotations
+and scale. On paper, even one relative component needs `Ω(min(H,2^(5B/3)))`
+shared time curves on the fast R22a grids. Can that fifth direction
+also improve proximity to the witnesses?
+[Lean pair inequality](ThreeBody/FrequencyPairs.lean) ·
+[Comparison](PRIOR_WORK.md#tb-134--curvature-of-a-physical-frequency-on-the-similarity-grid).
+
 **TB-130 · Two short matches pin a similarity.** [R22a](research/R22a.md)
 reaches proximity `2^(−3B/2)` on the prescribed grid. The paper
 prediction horizon becomes `exp(c 2^(3B/(2m)))` on an arbitrarily
 high fraction in a chosen changing-shape cube, including R16w's
-fixed-mesh reader. The rank bound keeps the R22 exponent. Can
-bounded motion along the torus supply a fifth parameter?
+fixed-mesh reader. R22b improves the rank bound separately.
 [Lean](ThreeBody/SimilarityGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-130--two-near-coincidences-for-a-scaled-rotation).
 
@@ -58,8 +66,26 @@ kick `e`. Three rotations give joint error `O(e²)` through `14/e²`
 on paper, with six real features per state. [Lean](ThreeBody/KickClock.lean)
 checks the clocks from local bounds and arbitrary rounded joins.
 [Replay](cmd/kickclock/) · [Comparison](PRIOR_WORK.md#tb-131--shape-change-on-the-inverse-square-kick-time).
-Can several independent actions be transported with comparable accuracy
-when energy alone no longer fixes the frequency shifts?
+
+**TB-135 · Two actions at equal energy.** [R20a-split](research/R20a-split.md)
+answers the comparable-amplitude question for arbitrary initial phases.
+Energy still determines the mean longitude rate through cubic order,
+but the two small modes need separate actions. [Lean](ThreeBody/SplitClock.lean)
+checks the action and phase estimates and the cost of changing
+frequencies at a join. [Direct replay](cmd/kickclock/README.md#two-independent-actions)
+costs cubic bit work on paper. Can a similar join rule handle a
+leading-order exchange of action?
+
+**TB-136 · Fixed conjunction lengths, all signed dates.** [R7-lock](research/R7-lock.md)
+solves for the shape and two frequencies together on a relative-periodic
+branch. The [tag](cmd/tidalclock/README.md) determines the launch speeds
+by a convergent series; they need not be rational. At fixed `k=2^128`
+the same interacting launch is tested at `±2^771, ±2^2048`. The paper
+bound covers all dates and precisions. [Lean](ThreeBody/LockedClock.lean)
+checks the paired inverse and the contraction disk.
+[Comparison](PRIOR_WORK.md#tb-136--fixed-launch-two-unknown-frequencies).
+Can we free the initial velocities by solving the resonant first
+harmonic instead of excluding it?
 
 **TB-133 · Eccentric, inclined returns.** [R7-spatial](research/R7-spatial.md)
 restores two fast clocks from one slow series. On nonpolar hierarchical

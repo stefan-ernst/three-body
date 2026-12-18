@@ -121,6 +121,7 @@ import ThreeBody.Scatter
 import ThreeBody.ShapeBlocks
 import ThreeBody.ShapeDrift
 import ThreeBody.SharedCurves
+import ThreeBody.FrequencyPairs
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -133,6 +134,7 @@ import ThreeBody.SecularClock
 import ThreeBody.LockedClock
 import ThreeBody.KickWindow
 import ThreeBody.KickClock
+import ThreeBody.SplitClock
 import ThreeBody.TorusBlocks
 import ThreeBody.TurnIndex
 import ThreeBody.UniformError
@@ -166,6 +168,15 @@ open ThreeBody
 #print axioms Kick.freeze
 #print axioms Kick.clocks
 #print axioms Kick.join
+#print axioms Split.quadratic
+#print axioms Split.cubic
+#print axioms Split.partition
+#print axioms Split.drift
+#print axioms Split.predict
+#print axioms Split.longitude
+#print axioms Split.raw
+#print axioms Split.separate
+#print axioms Split.join
 
 #print axioms PredictionTarget.wide_node_fraction
 #print axioms EndpointCell.reciprocal
@@ -1376,6 +1387,7 @@ end
 #print axioms SharedCurves.distinct_bins
 #print axioms SharedCurves.Line.hit
 #print axioms SharedCurves.spectral
+#print axioms FrequencyPairs.samples
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer

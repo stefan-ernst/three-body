@@ -398,3 +398,8 @@ or control of the integrated remainder for unbounded dates at the
 same launch. The argument does not assume or prove convergence of the
 successive averaging transformations. Nor does it handle radial
 degeneration, comparable semimajor axes or close encounters.
+
+[R7-lock](R7-lock.md) removes the integrated defect on a different
+branch by solving for both clocks to every order. Its launch
+velocities are selected by the even-harmonic condition, which does
+not apply to the free eccentric and inclined data above.

@@ -310,6 +310,13 @@ at `e=2⁻³⁰` for joint radius `2⁻⁵¹`. The Newtonian estimates and
 arithmetic bounds supporting the [Lean clocks](ThreeBody/KickClock.lean)
 are on paper.
 
+Give the outer bodies radial speed as well. [R20a-split](research/R20a-split.md)
+shows why equal energy and spin do not give equal oscillation clocks.
+The [two-action evaluator](cmd/kickclock/README.md#two-independent-actions)
+accepts arbitrary initial phases at small amplitudes and uses three rotations.
+The [join proof](ThreeBody/SplitClock.lean) charges the frequency
+change at each shared midpoint.
+
 ## Can repeated returns be skipped?
 
 [Yes under an extra coding hypothesis](ThreeBody/ReturnPrefix.lean).

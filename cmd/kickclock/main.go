@@ -1,4 +1,4 @@
-// Command kickclock evaluates the three launch clocks of R20a-kick.
+// Command kickclock evaluates the three launch clocks of R20a-kick and R20a-split.
 package main
 
 import (
@@ -8,6 +8,7 @@ import (
 	"io"
 	"math/big"
 	"os"
+	"strings"
 
 	"github.com/stefan-ernst/three-body/internal/blockrecord"
 	"github.com/stefan-ernst/three-body/internal/exact"
@@ -42,14 +43,34 @@ func rotate(t rat, k int64, n int) (rat, rat) {
 	return new(big.Rat).SetFrac(x, scale), new(big.Rat).SetFrac(y, scale)
 }
 
-func launch(e rat) blockrecord.Launch {
-	one, zero := q(1, 1), q(0, 1)
-	w := mul(q(-1, 21), e)
+// Clockwise unit vector (c,-s); fixed spin gives tangential speed 1/r.
+func cartesian(c, s, r, dr, z, v rat) blockrecord.Launch {
+	px, py := mul(r, c), neg(mul(r, s))
+	vx := sub(mul(dr, c), new(big.Rat).Quo(s, r))
+	vy := neg(add(mul(dr, s), new(big.Rat).Quo(c, r)))
+	outer, middle, zero := q(-1, 21), q(20, 21), q(0, 1)
 	return blockrecord.Launch{
 		Mass: [3]rat{q(20, 7), q(2, 7), q(20, 7)},
-		X:    [9]rat{neg(one), zero, zero, zero, zero, zero, one, zero, zero},
-		V:    [9]rat{zero, one, w, zero, zero, mul(q(20, 21), e), zero, neg(one), w},
+		X:    [9]rat{neg(px), neg(py), mul(outer, z), zero, zero, mul(middle, z), px, py, mul(outer, z)},
+		V:    [9]rat{neg(vx), neg(vy), mul(outer, v), zero, zero, mul(middle, v), vx, vy, mul(outer, v)},
 	}
+}
+
+func (m motion) launch() blockrecord.Launch {
+	return cartesian(q(1, 1), q(0, 1), add(q(1, 1), m.x), m.y, m.z, m.v)
+}
+
+func finish(f blockrecord.Forecast, state blockrecord.Launch, n int) blockrecord.Forecast {
+	copy(f.Answer[:9], state.X[:])
+	copy(f.Answer[9:], state.V[:])
+	if f.Time.Sign() != 0 {
+		scale := grid(4*n + 16)
+		for j, u := range f.Answer {
+			num := new(big.Int).Mul(u.Num(), scale)
+			f.Answer[j] = new(big.Rat).SetFrac(num.Quo(num, u.Denom()), scale)
+		}
+	}
+	return f
 }
 
 func forecast(e, t rat) (blockrecord.Forecast, error) {
@@ -62,11 +83,9 @@ func forecast(e, t rat) (blockrecord.Forecast, error) {
 		return f, errors.New("require |time| * kick^2 <= 14")
 	}
 	n := new(big.Int).Quo(e.Denom(), e.Num()).BitLen() - 1
-	f.Launch, f.Time, f.P = launch(e), t, 2*n-9
+	f.Launch, f.Time, f.P = (motion{q(0, 1), q(0, 1), q(0, 1), e}).launch(), t, 2*n-9
 	if t.Sign() == 0 {
-		copy(f.Answer[:9], f.Launch.X[:])
-		copy(f.Answer[9:], f.Launch.V[:])
-		return f, nil
+		return finish(f, f.Launch, n), nil
 	}
 	clock := func(shift rat, k int64) (rat, rat) {
 		return rotate(mul(t, sub(q(1, 1), mul(shift, d))), k, n)
@@ -74,27 +93,12 @@ func forecast(e, t rat) (blockrecord.Forecast, error) {
 	c, s := clock(q(1, 14), 1)
 	cr, sr := clock(q(41, 644), 1)
 	v, z := clock(q(753, 5152), 6)
-	// Undo the quadratic radial response. Clockwise basis (c,-s),
-	// (-s,-c); the tangential speed is 1/r by angular momentum.
+	// Undo the quadratic radial response.
 	factor := q(6, 161)
 	x := add(mul(q(33, 161), mul(z, z)), mul(factor, sub(mul(v, v), cr)))
 	y := mul(factor, sub(sr, mul(z, v)))
 	r, dr := add(q(1, 1), mul(d, x)), mul(d, y)
-	px, py := mul(r, c), neg(mul(r, s))
-	vx := sub(mul(dr, c), new(big.Rat).Quo(s, r))
-	vy := neg(add(mul(dr, s), new(big.Rat).Quo(c, r)))
-	outer, middle := mul(q(-1, 21), e), mul(q(20, 21), e)
-	zero := q(0, 1)
-	f.Answer = [18]rat{
-		neg(px), neg(py), mul(outer, z), zero, zero, mul(middle, z), px, py, mul(outer, z),
-		neg(vx), neg(vy), mul(outer, v), zero, zero, mul(middle, v), vx, vy, mul(outer, v),
-	}
-	scale := grid(4*n + 16)
-	for j, u := range f.Answer {
-		num := new(big.Int).Mul(u.Num(), scale)
-		f.Answer[j] = new(big.Rat).SetFrac(num.Quo(num, u.Denom()), scale)
-	}
-	return f, nil
+	return finish(f, cartesian(c, s, r, dr, mul(e, z), mul(e, v)), n), nil
 }
 
 func run(kick, date string, check bool, in io.Reader, out io.Writer) error {
@@ -110,7 +114,11 @@ func run(kick, date string, check bool, in io.Reader, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	record := f.KickString() + "\n"
+	return replay(f.KickString(), f.P, check, in, out)
+}
+
+func replay(line string, p int, check bool, in io.Reader, out io.Writer) error {
+	record := line + "\n"
 	if check {
 		got, err := io.ReadAll(io.LimitReader(in, int64(len(record)+1)))
 		if err != nil {
@@ -119,19 +127,29 @@ func run(kick, date string, check bool, in io.Reader, out io.Writer) error {
 		if string(got) != record {
 			return errors.New("forecast does not match replay")
 		}
-		_, err = fmt.Fprintf(out, "Kick.1 replay matched; joint radius 2^-%d\n", f.P)
-	} else {
-		_, err = io.WriteString(out, record)
+		_, err = fmt.Fprintf(out, "%s replay matched; joint radius 2^-%d\n", strings.Fields(line)[1], p)
+		return err
 	}
+	_, err := io.WriteString(out, record)
 	return err
 }
 
 func main() {
 	kick := flag.String("kick", "", "signed rational relative vertical speed")
+	split := flag.String("split", "", "radius offset,radial speed,relative height,relative vertical speed")
 	date := flag.String("time", "", "signed rational physical time")
 	check := flag.Bool("check", false, "compare stdin with exact replay")
 	flag.Parse()
-	if err := run(*kick, *date, *check, os.Stdin, os.Stdout); err != nil {
+	var err error
+	switch {
+	case (*kick == "") == (*split == ""):
+		err = errors.New("specify exactly one of -kick or -split")
+	case *split != "":
+		err = runSplit(*split, *date, *check, os.Stdin, os.Stdout)
+	default:
+		err = run(*kick, *date, *check, os.Stdin, os.Stdout)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

@@ -225,6 +225,57 @@ counts remain paper proofs. This does not treat a fixed nonzero
 kick at unbounded dates or remove the need for an invariant
 reduction in general motion.
 
+## TB-135 · Two actions at fixed energy
+
+**Before implementation, 18 December 2026.** In the massive isosceles
+system of TB-131, allow *both* reduced oscillators to have arbitrary
+small initial phases and comparable amplitudes. Does a launch-only
+answer still have `O(e²)` joint error through `14/e²` when `e` is the
+largest initial displacement or speed? Can a join use the actual
+actions at its own starting state, rather than a frozen common split?
+
+* [Grotta-Ragazzo–Liu–Salomão §5 (5.1),(5.6)](https://arxiv.org/pdf/2503.03226)
+  already give the whole reduced quartic Hamiltonian, including the
+  mixed derivative. [Bambusi, Theorem 2.4](https://users.mat.unimi.it/users/bambusi/pedagogical.pdf)
+  gives finite normalization and near-identity changes. Here `1,√6`
+  are nonresonant; long action stability at sufficiently small radius
+  is expected. [Caracciolo–Locatelli](https://doi.org/10.3934/jcd.2020017)
+  give computer-assisted Lie-series bounds for stability in other
+  Hamiltonians. We need explicit full-state error including the
+  unreduced longitude, rational inputs and costs for arbitrary joins.
+* [KickClock](ThreeBody/KickClock.lean) and [Kick.1](cmd/kickclock/)
+  treat radial displacement of order `e²`; their axial action estimate
+  from energy fails at comparable amplitudes. [R16w](research/R16w.md)
+  compensates shear for variations, not an action-varying binary
+  relation. The [pinned axis estimates](foundation/three-body-lean/ThreeBody/SpatialAxisExpansion.lean)
+  concern separation, not two oscillatory actions.
+
+**Decision.** Solve the quadratic and cubic polynomial identities in
+physical variables. Use skew rotation to bound squared-norm drift
+before integrating the shear. Test a separate angular primitive against
+energy through cubic order. Require quartic rate residuals, a closed
+box and a doubling budget charging the changed midpoint frequencies.
+Check identities exactly and check the signed decoder on equal-energy
+splits, arbitrary phases, replay and domain rejection only. A surviving
+cubic angular drift or an order-`e` joint error would defeat the method.
+
+**Concurrent comparison.** [TB-132 §§1–2,6](research/R20a-window.md)
+already admits different splits on a whole energy shell. It uses
+opposite modes to prove complex width, then growing jet matrices
+for arbitrary precision. Here we can reuse its exact real energy
+and shell. We seek explicit start-dependent frequencies, a three-row
+shear bound and cubic-bit executable evaluation at the stated error.
+
+**Result.** [R20a-split](research/R20a-split.md) matches the two
+reduced frequency rows of (5.6). Equal-energy launches already give
+axial unit rotations separated by more than `3/2`. A cubic energy
+truncation and radial boundary term recover physical longitude.
+[Lean](ThreeBody/SplitClock.lean) checks transport and the change
+of angle at a join. Three rotations give `O(e²)` joint error at
+`O(N³)` bit cost on paper. The [signed checks](cmd/kickclock/split_test.go)
+include arbitrary displacements and the two energy splits. The
+coordinate count is fixed, the optional row test degrees grow.
+
 ## TB-131 · Shape change on the inverse-square kick time
 
 **Before implementation, 18 December 2026.** Keep TB-122's masses
@@ -9527,6 +9578,65 @@ The oracle precision bound does not apply to exact rational inputs. [Archived re
 ## TB-49 · Which general formulas can be excluded?
 
 Finite Liouvillian formulas fail; numerical Kepler inversion remains available. [Archived record](archive/PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded)
+
+## TB-134 · Curvature of a physical frequency on the similarity grid
+
+**Before formalization, 18 December 2026.** [R22a §5](research/R22a.md)
+loses the rotation-only second moment at `N^(−3/2)`. Can we instead
+bound **pairs of actual rows in the same frequency bin**, on the
+prescribed grid? This would test a shared linear representation on
+exactly the changing-shape inputs with inexpensive individual queries.
+
+* [Bounemoura–Farré, Thm 1 (3.1)–(3.3)](https://arxiv.org/pdf/2105.01297)
+  supplies a complex normal form at each small radius around one
+  analytic Diophantine torus. [R17 §3](paper/shared-curves.typ) uses
+  it for one shifted tone. Neither requires compatible charts across
+  witnesses. (3.3) alone is a finite-order statement about the
+  Hamiltonian, not smooth convergence of the physical frequency.
+* [Huang §§2,5](https://arxiv.org/pdf/1711.01390) uses Poisson
+  summation and stationary phase for rational points near curved
+  hypersurfaces, including a near-equality application to powers.
+  Here the denominator is fixed, the phase is not a monomial and
+  only **partial** curvature is available. Use a smooth upper count
+  on the full grid before restricting to successful rows. Mathlib's
+  [Poisson file](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Fourier/PoissonSummation.lean)
+  concerns periodization, not this uniform pair estimate.
+* [TB-72](#tb-72--shared-time-curves-on-the-successful-grid)
+  compares Gao's continuous-volume theorem and figure software.
+  [SharedCurves](ThreeBody/SharedCurves.lean) checks orthonormal
+  projection budgets, padded samples and injective incidence arrays.
+  Repeated bins require a different loss estimate. The
+  [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  supplies an ordinary series and unique time inverse, not a shared
+  frequency field or a time-rank guarantee.
+
+**Decision.** Compare two normal forms throughout an overlapping
+real ball, where they must both predict the same signal, then sum
+smooth cutoffs of differences between successive radii. Test the
+resulting Hessian on rotations and scale. A collinear gradient
+would lose a rotation; challenge this by transporting its canonical
+dual along a moving triangle. Four curved directions would give an
+integrable squared grid sum through `N^(8/5)`, provided the shifted
+line agrees to better than one such bin. Use the R22a costs unchanged;
+the field, witnesses and oscillatory sums are proof data only.
+
+**Result.** [R22b](research/R22b.md) goes further on paper. The
+time derivative gives a fifth direction somewhere on every short
+generic witness arc. The symplectic dual of the gradient obeys
+the [Newtonian variation](ThreeBody/LaunchVariation.lean). If its
+motion were only rotation and scaling, either its label ratios
+would be fixed or its acceleration harmonic. Separate the three
+complex branch loci in a high-speed, rescaled free limit to witness
+nonzero finite jet minors excluding both. [Mityagin, Prop. 0](https://arxiv.org/pdf/1512.07276)
+then discards their analytic zero sets. The fixed-denominator
+pair budget becomes `O(N²⁴/K)` through `K=N^(5/3)`, beyond the
+inverse proximity radius: the smooth line agrees with the shifted
+one to every algebraic order. [Lean](ThreeBody/FrequencyPairs.lean)
+and the [contract](scripts/contracts/Spectrum.lean) check the
+finite RMS loss inequality from repeated visible bins. The curvature
+and pair counts are on paper. This rules out smaller shared linear
+time libraries on the selected grids, with no improvement in the
+individual horizon or new regularity assumption on the witnesses.
 
 ## TB-130 · Two near coincidences for a scaled rotation
 
