@@ -50,6 +50,7 @@ import ThreeBody.ReturnBoxes
 import ThreeBody.ReturnChain
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
+import ThreeBody.ReturnSign
 import ThreeBody.ReturnStrip
 import ThreeBody.ReturnTrace
 import ThreeBody.Scatter
@@ -579,6 +580,12 @@ end
 #print axioms ReturnChain.product
 #print axioms ReturnChain.ramp_step
 #print axioms ReturnChain.fraction
+#print axioms ReturnSign.match_speed
+#print axioms ReturnSign.attenuation
+#print axioms ReturnSign.same
+#print axioms ReturnSign.resolve
+#print axioms ReturnSign.incompatible
+#print axioms ReturnSign.endpoint
 #print axioms Survivor.packing
 #print axioms Survivor.rates
 #print axioms Survivor.clock

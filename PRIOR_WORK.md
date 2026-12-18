@@ -23,6 +23,60 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-95 · The missing radial sign
+
+**Before implementation, 18 December 2026.** Can exact outer data,
+binary energy and spin, all positions and an interval of binary phase
+determine a factor-two last-visit window on rational spatial launches?
+
+* [Guardia–Martín–Paradela–Seara, Theorems 1.3–4](https://arxiv.org/pdf/2207.14351)
+  give mixed motions and a shift in the planar problem with unequal
+  primaries. Neither result pairs rational inputs with identical
+  observations. [The Sitnikov integrator](https://github.com/AlejandraTM/HamiltonianDynamicalSystems-SitnikovProblem/blob/b3e0631ac6928caa2d316bd81a16475be5188bd8/Cods/RungeKutta.cpp)
+  steps a test body against a prescribed Kepler radius. Here the
+  binary responds to the third mass.
+* At `dcfa48c`, [AI6–14](foundation/three-body-lean/docs/drafts/final_motions.md)
+  gives the transverse axial parabolic graphs and joins.
+  [Detection.integer_iff](foundation/three-body-lean/ThreeBody/SpaceFlyoutRecognition.lean)
+  requires a successful observation and has no deadline.
+  [WindowTail](foundation/WindowTail.lean) gives the permanent tail
+  and closed last visit; [TB-87](research/R18-window.md) supplies
+  state readings for a short diameter return.
+* [R18 v2 §§4,6–7](research/R18-strip.md) supplies an open guard patch
+  and a polynomial perturbation budget. [v3 §§1–5,7](research/R18-chain.md)
+  supplies the section derivatives and a growing join, with **fixed**
+  launch phase and a free terminal phase. [v4](research/R18-survivors.md)
+  and [v5](research/R18-counts.md) count survivors; [v6](research/R18-section.md)
+  and [v7](research/R18-capture.md) study incoming graph exceptions.
+  None of these counts distinguishes two points of one exact fibre.
+
+**Decision.** Couple two finite joins at a low outgoing section by a
+common outer speed and opposite binary mean anomalies. The nonzero
+parabolic slope should invert the new two-row launch block. Compare
+the joins through their common letters using the small cross derivatives
+in both directions. Round the shared Cartesian entries once. Check
+attenuation, observation ambiguity and the endpoint consequence in
+Lean; separate absolute phase accuracy from an exact sign test.
+
+**Result and recheck.** [R18-sign v1](research/R18-sign.md) pairs
+`n` and `3n` high flights at opposite launch anomalies by intersecting
+two speed graphs. The common launch block is invertible. The outward
+cross slope and the inverse incoming chart give a two-sided anomaly
+scale `H^(−5n/2) exp(O(n))`, without a small cumulative error assumption.
+Shared rounding preserves the exact observation and strict guards.
+At `20nH^(3/2)` the diameters differ by order the date. The
+[end of AI](foundation/three-body-lean/docs/drafts/final_motions.md#a-finite-time-lower-bound-with-only-the-velocity-varying)
+already separates bounded motions at fixed placement with a real
+velocity parameter; [AJ1](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+prices fixed-alphabet joins. [BD7–8](foundation/three-body-lean/docs/drafts/repeated_precision.md#necessary-velocity-precision-through-many-periods)
+already separates rational velocities at common energy and spin after
+repeated near-collapse. Here the full outer state and unsigned inner
+radial speed agree exactly, and both last visits are finite but
+incompatible. One exact sign resolves this fibre. [Lean](ThreeBody/ReturnSign.lean)
+checks the matching and gap reductions and observation consequences;
+the physical application is on paper. No exact-input cost lower bound
+or frequency of such pairs follows.
+
 ## TB-90 · One longer arc against direct propagation
 
 **Before implementation, 18 December 2026.** Can the original TB-88
