@@ -51,19 +51,23 @@ theorem cut_iff (ok : Answers o) (apart : ∀ i j, i ≠ j → 0 < q.square i j)
     | rintro ⟨v,hv,hy,h⟩; rw [hv] at hy; exact ⟨_,hy,h⟩
     | rintro ⟨y,hy,h⟩; exact ⟨![start q,y,0],rfl,hy,h⟩
 
-theorem select_ok (ok : Answers o) (pass : Pass q d) (small : ∀ i, Bits b (d.answer i)) :
-    Pass q {d with answer := select q d o b} := by
-  refine { pass with last := ?_ }
+theorem select_on {Y : Z → Prop}
+    (cuts : ∀ i high x, askBit o (cut q d i high x) = true ↔
+      ∃ y, Y y ∧ (if high then (x:ℝ) + 1/(10*2^q.p) < y (.inl i)
+        else y (.inl i) < (x:ℝ) - 1/(10*2^q.p)))
+    (last : ∀ y, Y y → ∀ i, |y (.inl i) - (d.answer i:ℝ)| ≤ 1/(10*2^q.p))
+    (small : ∀ i, Bits b (d.answer i)) :
+    ∀ y, Y y → ∀ i, |y (.inl i) - (select q d o b i:ℝ)| ≤ 1/(10*2^q.p) := by
   intro y hy i
-  have bit := cut_iff ok pass.apart d i
+  have bit := cuts i
   have hi (x) (h : askBit o (cut q d i true x) = true) : x < d.answer i := by
     obtain ⟨z,hz,lt⟩ := (bit true x).mp h
     simp only [↓reduceIte] at lt
-    exact_mod_cast (show (x:ℝ) < d.answer i by linarith [(abs_le.mp (pass.last z hz i)).2])
+    exact_mod_cast (show (x:ℝ) < d.answer i by linarith [(abs_le.mp (last z hz i)).2])
   have lo (x) (h : askBit o (cut q d i false x) = true) : d.answer i < x := by
     obtain ⟨z,hz,lt⟩ := (bit false x).mp h
     simp only [Bool.false_eq_true,↓reduceIte] at lt
-    exact_mod_cast (show (d.answer i:ℝ) < x by linarith [(abs_le.mp (pass.last z hz i)).1])
+    exact_mod_cast (show (d.answer i:ℝ) < x by linarith [(abs_le.mp (last z hz i)).1])
   obtain ⟨up,down⟩ := Rounding.recover_ok (small i) hi lo
   let a := select q d o b i
   have left : ¬ (a:ℝ) + 1/(10*2^q.p) < y (.inl i) := fun lt =>
@@ -72,6 +76,10 @@ theorem select_ok (ok : Answers o) (pass : Pass q d) (small : ∀ i, Bits b (d.a
     Bool.false_ne_true (down.symm.trans ((bit false a).mpr ⟨y,hy,lt⟩))
   change |y (.inl i) - (a:ℝ)| ≤ _
   exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+theorem select_ok (ok : Answers o) (pass : Pass q d) (small : ∀ i, Bits b (d.answer i)) :
+    Pass q {d with answer := select q d o b} :=
+  { pass with last := select_on (cut_iff ok pass.apart d) pass.last small }
 
 theorem success (ok : Answers o) (enough : budget c < fuel)
     (fit : Fits c e) (pass : Pass q e) (small : ∀ i, Bits b (e.answer i)) :

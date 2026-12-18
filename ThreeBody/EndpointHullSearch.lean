@@ -51,24 +51,31 @@ theorem GoodBank.limit (g : GoodBank c U s) : c.spent s ≤ c.limit := by
   rw [smul_eq_mul]
   exact Nat.mul_le_mul_right _ ((List.toFinset_card_le _).trans_eq c.plan.key_count)
 
-theorem advance (ok : Answers o) (m : Margin c U q z) (g : GoodBank c U s)
+variable {α : Type} {π : α → Point}
+
+structure Training (π : α → Point) (c : Job b) (U : Targets) (q : Query) : Prop where
+  unit : ∀ k x y, U k x y → ∀ i, |φ c.features x y i| ≤ 1
+  required : ∀ {s}, GoodBank c U s → ∀ k : Key, k.1 ≤ c.m → ∀ v,
+    meaning (π v) (need q (c.data s 0) k) → U k (π v 0) (π v (slot k))
+
+theorem advance_at (ok : AnswersAt π o) (m : Training π c U q) (g : GoodBank c U s)
     (found : find c q o s = some k) :
     let t := replace s k (sample c q o s k)
     GoodBank c U t ∧ c.spent t = c.spent s + 1 := by
   have mem : k ∈ c.plan.keys := List.mem_of_find?_eq_some found
   have le : k.1 ≤ c.m := (key_iff ..).mp mem
   have bit := List.find?_some found
-  have sat : Sat (gap q (c.data s 0) k) := (ok _).mp bit
+  have sat : SatAt π (gap q (c.data s 0) k) := (ok _).mp bit
   let p := fun i => pair 0 (slot k) (c.features i)
   have eq (v : Point) (i) : val v (p i) = φ c.features (v 0) (v (slot k)) i := pair_eq ..
-  have unit (v) (h : meaning v (gap q (c.data s 0) k)) : ∀ i, |val v (p i)| ≤ 1 := by
+  have unit (v) (h : meaning (π v) (gap q (c.data s 0) k)) : ∀ i, |val (π v) (p i)| ≤ 1 := by
     intro i
     rw [eq]
     exact m.unit _ _ _ (m.required g k le v h.1) i
-  obtain ⟨⟨v,hv⟩,small,rest⟩ := locate_spec ok p (precision b c.height) (List.finRange b) _ sat unit
+  obtain ⟨⟨v,hv⟩,small,rest⟩ := locate_at ok p (precision b c.height) (List.finRange b) _ sat unit
   obtain ⟨⟨req,no⟩,close⟩ := rest v hv
   let r := sample c q o s k
-  have near : ∀ i, |φ c.features (v 0) (v (slot k)) i - BlockLearn.realRow r i| ≤
+  have near : ∀ i, |φ c.features (π v 0) (π v (slot k)) i - BlockLearn.realRow r i| ≤
       BlockLearn.ulp (precision b c.height) := by
     intro i
     rw [← eq]
@@ -94,10 +101,10 @@ theorem advance (ok : Answers o) (m : Margin c U q z) (g : GoodBank c U s)
     simp only [Job.spent,inc,Finset.sum_add_distrib,Finset.sum_ite_eq',
       List.mem_toFinset,mem,↓reduceIte]
 
-theorem finish (ok : Answers o) (m : Margin c U q z) (g : GoodBank c U s)
+theorem finish_at (ok : AnswersAt π o) (m : Training π c U q) (g : GoodBank c U s)
     (n : ℕ) (enough : c.limit < c.spent s + n) :
     let t := loop c q o n s
-    GoodBank c U t ∧ Closed q (c.data t 0) := by
+    GoodBank c U t ∧ ∀ k : Key, k.1 ≤ top (c.data t 0) → ¬ SatAt π (gap q (c.data t 0) k) := by
   induction n generalizing s with
   | zero => exact (enough.not_ge g.limit).elim
   | succ n ih =>
@@ -108,8 +115,23 @@ theorem finish (ok : Answers o) (m : Margin c U q z) (g : GoodBank c U s)
       rw [Job.depth] at le
       exact List.find?_eq_none.mp h k ((key_iff ..).mpr le) ((ok _).mpr sat)
     | some k =>
-      obtain ⟨good,inc⟩ := advance ok m g h
+      obtain ⟨good,inc⟩ := advance_at ok m g h
       exact ih good (by rw [inc]; omega)
+
+theorem Margin.training (m : Margin c U q z) : Training id c U q :=
+  ⟨m.unit,fun g => m.required g⟩
+
+theorem advance (ok : Answers o) (m : Margin c U q z) (g : GoodBank c U s)
+    (found : find c q o s = some k) :
+    let t := replace s k (sample c q o s k)
+    GoodBank c U t ∧ c.spent t = c.spent s + 1 :=
+  advance_at ok m.training g found
+
+theorem finish (ok : Answers o) (m : Margin c U q z) (g : GoodBank c U s)
+    (n : ℕ) (enough : c.limit < c.spent s + n) :
+    let t := loop c q o n s
+    GoodBank c U t ∧ Closed q (c.data t 0) :=
+  finish_at ok m.training g n enough
 
 theorem generated (ok : Answers o) (m : Margin c U q z) :
     Pass q (c.data (train c q o) z) := by

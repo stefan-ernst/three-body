@@ -1537,6 +1537,39 @@ for arbitrary invariant template instances. The exact kernel, basis
 construction, bit bounds and relative inequality search still need
 an algorithmic proof.
 
+**Before implementation (TB-108, relative inequalities).** Can the
+§14 learner work assuming separation only on a hidden invariant set?
+[Platzer and Tan, dC](https://arxiv.org/abs/1802.01226) allow a proved
+invariant to strengthen the evolution domain; see also [KeYmaera X
+differential tactics](https://github.com/LS-Lab/KeYmaeraX-release/blob/master/keymaerax-core/src/main/scala/org/keymaerax/btactics/DifferentialTactics.scala).
+This does not give the learner its missing rule samples or a stopping
+bound. [R16-learn §14](research/R16-learn.md#14-the-launch-only-machine)
+uses a different scalar checker; the pinned foundation has no relative
+sign learner. [Basu 2.27](https://arxiv.org/pdf/1409.1534) still applies
+to the expanded integer signs in one fixed block, not to producing them.
+
+Decision: restrict **every** existential question to the §16 zero set
+in all slots. Its inclusion in the hidden set should suffice through
+the join, adaptive feature cuts, answer recovery and final check.
+Pull the decision tree back along this oracle transformation. Scan
+degree bounds, capping the actual encoded guard separately so that a
+failed trial cannot inflate the interaction bound. Keep guard selection
+noncomputable and its size explicit pending a rational basis algorithm.
+
+**Refinement before implementation.** Can the guard itself have a
+polynomial wire bound when the *hidden* generators have short rational
+coefficients? Mathlib's `Submodule.exists_fun_fin_finrank_span_eq`
+(`LinearAlgebra/Dimension/StrongRankCondition.lean`) selects independent
+rows from a spanning set without changing their heights. Compare the
+[bounded multiplier refinement](https://home.cs.colorado.edu/~srirams/papers/hscc10a.pdf)
+above: closing the short span under differentiation is not guaranteed.
+The pinned spatial dimension arguments do not supply such a closure.
+Use the full §16 invariant only for soundness. Between its zero set
+and the hidden one, insert the zeros of **all short members** of the
+full space. Apply `Relative.restrict` towards the full invariant after
+training. Price only the short subbasis with §6's sign bounds. Selecting
+it by abstract linear algebra gives no binary construction bound.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
