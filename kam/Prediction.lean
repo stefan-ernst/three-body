@@ -1,6 +1,7 @@
 module
 
 public import SpatialKAM.Assembly
+public import SpatialKAM.AnalyticTilt
 public import ThreeBody.BlockNetworks
 public import ThreeBody.PredictionIntrinsic
 import Mathlib.Tactic.FinCases
@@ -168,5 +169,15 @@ theorem of_normalization (n : RPS.Normalization) (cols : BlockLearn.Binary.Trial
 #print axioms physical_static
 #check of_normalization
 #print axioms of_normalization
+
+/-- Version 8. The physical-family input reduces to the two mixed
+entries of the Hessian of the Newtonian average. -/
+theorem of_mixed_limits (h : RPS.Projected.MixedLimits)
+    (cols : BlockLearn.Binary.Trial.Columns) : R16c := by
+  obtain ⟨n⟩ := RPS.Projected.normalization h
+  exact of_normalization n cols
+
+#check of_mixed_limits
+#print axioms of_mixed_limits
 
 end ThreeBody.PredictionTarget

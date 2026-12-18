@@ -1,8 +1,6 @@
 module
 
-import SpatialKAM.ProjectedAnalytic
-import SpatialKAM.VerticalLimit
-import SpatialKAM.SpatialLimit
+import SpatialKAM.AnalyticTilt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -141,6 +139,14 @@ open SpatialKAM.RPS
 #print axioms Ray.vertical_limit
 #print axioms Projected.projected_hessian
 #print axioms Projected.analytic_hessian
+#print axioms Projected.orient
+#print axioms Projected.split
+#check Projected.expansion
+#print axioms Projected.expansion
+#print axioms Projected.analytic_tilt
+#print axioms Projected.vertical
+#print Projected.MixedLimits
+#print axioms Projected.normalization
 #check Midpoint.canonical
 #print axioms Midpoint.canonical
 #print axioms Midpoint.inverse
