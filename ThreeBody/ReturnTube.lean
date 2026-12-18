@@ -27,7 +27,7 @@ def Weighted (p : Body → ℚ) (h : ℚ) (S : M → M) (k : ℕ) (r A : ℝ)
         let z := raw k (K y u)
         W (S y) (complexStep p h (z+e) - complexStep p h z) ≤ W y e + A*l^2)
 
-private theorem budget (hr : 0 < r) (ha : 1 ≤ A) (k d : ℕ) :
+theorem cubic_budget (hr : 0 < r) (ha : 1 ≤ A) (k d : ℕ) :
     ∃ b : ℕ, 4*(1/(2:ℝ)^b) < r ∧
       ∀ n : ℕ, ∃ l : ℝ, 0 < l ∧ l ≤ 1 ∧ 4*A*l ≤ 1 ∧
         2^n*(A*l^2) ≤ l/2 ∧ A*(2^k * Chart.radius b d n) ≤ l^3/2 := by
@@ -100,7 +100,7 @@ theorem Local.patches [CompactSpace M] (geom : Local p h S k)
     ∃ b, ∀ n, Patches p h k d n b (scaled k '' M) := by
   obtain ⟨rot⟩ := ret.rotation
   obtain ⟨r,A,hr,ha,charts⟩ := geom.charts
-  obtain ⟨b,hb,width⟩ := budget hr ha k d
+  obtain ⟨b,hb,width⟩ := cubic_budget hr ha k d
   refine ⟨b,fun n => ⟨?_,?_⟩⟩
   · rintro _ ⟨y,hy,rfl⟩
     exact geom.inside ⟨y,hy⟩

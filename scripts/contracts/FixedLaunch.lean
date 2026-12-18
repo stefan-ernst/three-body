@@ -1,4 +1,4 @@
-import ThreeBody.ReturnPredict
+import ThreeBody.ReturnPairings
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -62,7 +62,7 @@ theorem fixed_geometry (q : Query) (σ : ℚ) (d k : ℕ) {M : Set Z} [CompactSp
 
 -- The polynomial must precede the mesh index and all real ball
 -- perturbations. The real flow must use the very same samples.
-theorem common_fit (q : Query) (σ : ℚ) (h : Geometry q σ) :
+def CommonFit (q : Query) (σ : ℚ) : Prop :=
     ∃ d k N : ℕ, ∃ Q : Polynomial ℕ, Q.natDegree ≤ 2 ∧
       ∀ n ≥ N, ∀ s ≥ (n+1)^2, let f := PredictionTarget.samples q.m (σ/2^d)
         let z := fun j => f j (graph q.input.p q.input.v)
@@ -70,17 +70,19 @@ theorem common_fit (q : Query) (σ : ℚ) (h : Geometry q σ) :
         ∀ j ≤ 2^n, ∃ P : Coord → Polynomial21,
           (∀ u, (P u).totalDegree ≤ Q.eval (n+s) ∧ ∀ e, |(P u).coeff e| ≤ 2^Q.eval (n+s)) ∧
           ∀ i, i+j ≤ 2^n → ∀ y, ‖y-z i‖ ≤ 1/2^s →
-            ‖(fun u => MvPolynomial.eval (scaled k y) (P u)) - f j y‖ ≤ 1/2^(4*s) :=
+            ‖(fun u => MvPolynomial.eval (scaled k y) (P u)) - f j y‖ ≤ 1/2^(4*s)
+
+theorem common_fit (q : Query) (σ : ℚ) (h : Geometry q σ) : CommonFit q σ :=
   h.common
 
 -- The input and the arc use the unmodified launch, even for
 -- nonzero center velocity. The same bits that are timed supply
 -- all 18 entries inside the joint error bound.
-theorem inertial_prediction :
+def Inertial (H : Query → ℚ → Prop) : Prop :=
     ∃ e : Binary.Engine, ∀ (m : Body → ℚ) (x v : Points) (σ : ℚ),
       let q : Query := ⟨m,x,v,0,0⟩
       (∀ i, 0 < m i) → (∀ i j, i ≠ j → 0 < q.square i j) →
-      Geometry (center q) σ →
+      H (center q) σ →
       ∃ Q : Polynomial ℕ, ∀ (T : ℚ) (p : ℕ), let u : Query := ⟨m,x,v,T,p⟩
         (if T < 0 then -1 else 1 : ℚ) = σ → ∃ c : Candidate,
           check (center u) c = some c.answer ∧
@@ -90,7 +92,65 @@ theorem inertial_prediction :
           ∃ y w, Arc u.input y w T ∧
             (∀ z a, Arc u.input z a T → ∀ s ∈ uIcc 0 (T:ℝ), y s = z s ∧ w s = a s) ∧
             Real.sqrt (∑ i, (physical (y T) (w T) i - (restore u c.answer i:ℝ))^2) ≤
-              1/2^p :=
+              1/2^p
+
+theorem inertial_prediction : Inertial Geometry :=
   ReturnCell.predict
 
+namespace VisitFree
+open ReturnRows PredictionTarget
+
+-- No orbit closure, coverage, derivative of a long map, or
+-- assumed stability for perturbed trajectories. Test either
+-- the two real rows or only sheet values and static chart data.
+theorem local_choices (q : Query) (σ : ℚ) (hn : σ ≠ 0) (d k s m : ℕ) (hk : 1 ≤ k)
+    (M : Set Z) (S : M → M) (start : graph q.input.p q.input.v ∈ M)
+    (safe : Cell.Safe q.m (σ/2^d) (2^k+1))
+    (step : ∀ y : M, realStep q.m (σ/2^d) y = (S y).val)
+    (bd : ∀ y : M, ‖y.val‖ ≤ 2^k/2) (ne : ∀ y : M, ∀ e, y.val (.inr e) ≠ 0)
+    (D : M → Box s m → Chart.CZ) (P : M → Chart.CZ → Box s m) (ρ : ℝ) (hp : 0 < ρ)
+    (zero : ∀ y, D y 0 = Chart.embed y.val)
+    (hol : ∀ y, AnalyticOnNhd ℂ (D y) (closedBall 0 (2*ρ)))
+    (small : ∀ y x, ‖x‖ ≤ 2*ρ → ‖D y x - Chart.embed y.val‖ ≤ 1)
+    (inv : ∀ y, AnalyticOnNhd ℂ (P y) (closedBall (Chart.embed y.val) (2*ρ)))
+    (cap : ∀ y z, ‖z - Chart.embed y.val‖ ≤ 2*ρ → ‖P y z‖ ≤ 1)
+    (left : ∀ y x, ‖x‖ ≤ ρ → P y (D y x) = x)
+    (right : ∀ y z, ‖z - Chart.embed y.val‖ ≤ ρ → D y (P y z) = z)
+    (layer : ∀ y z : M, ‖z.val - y.val‖ ≤ ρ → (P y (Chart.embed z.val)).2 = 0)
+    (cal : ∀ y : M, ∀ᶠ z in 𝓝 y.val, (P y (Chart.embed z)).2.2 = Chart.embed (bias z))
+    (test :
+      (∀ y, ∃ (A : (Fin s → ℂ) →L[ℂ] (Fin s → ℂ)) (B : (Fin m → ℂ) →L[ℂ] (Fin m → ℂ)),
+        ‖A‖ ≤ 1 ∧ ‖B‖ ≤ 1 ∧
+        ∀ᶠ a : Fin s → ℝ in 𝓝 0,
+          let f := P (S y) ∘ complexStep q.m (σ/2^d) ∘ D y
+          f (Chart.embed a,0) = (A (Chart.embed a),0) ∧
+          ∀ b : Fin m → ℝ, (fderiv ℂ f (Chart.embed a,0) (0,Chart.embed b,0)).2.1 =
+            B (Chart.embed b)) ∨
+      (∃ (G : M → (Fin s → ℝ) → Z) (read : (((Fin s → ℝ) → ℝ) × Vec 3) → Fin m → ℂ),
+        ∀ y, ∀ᶠ a in 𝓝 0, D y (Chart.embed a,0) = Chart.embed (G y a) ∧
+          DifferentiableAt ℝ (G y) a ∧ Regular (G y a) ∧ liftState (G y a) = G y a ∧
+          realStep q.m (σ/2^d) (G y a) = G (S y) a ∧
+          ∀ v : Z, (fderiv ℂ (P y) (Chart.embed (G y a)) (launchD (G y a) v)).2.1 =
+            read (fun b => omega q.m (fderiv ℝ (G y) a b) v,
+              fderiv ℝ (moment q.m) (G y a) v))) :
+    Criterion q σ := by
+  have c : Charts q.m (σ/2^d) S k D P ρ :=
+    ⟨hp,step,bd,ne,zero,hol,small,inv,cap,left,right,layer,cal⟩
+  rcases test with rows | ⟨G,read,law⟩
+  · exact ⟨M,S,d,k,s,m,D,P,ρ,start,hk,safe,c,rows⟩
+  apply Static.criterion
+  refine ⟨M,S,d,k,s,m,D,P,ρ,G,start,hk,hn,safe,c,fun y => (law y).mono fun _ e => e.1,
+    fun y => (law y).mono fun _ e => ⟨e.2.1,e.2.2.1,e.2.2.2.1⟩,?_,
+    read,fun y => (law y).mono fun _ e => e.2.2.2.2.2⟩
+  intro y
+  filter_upwards [law y] with a e
+  rw [Function.comp_apply,graphStep,Function.comp_apply,e.2.2.2.1,e.2.2.2.2.1]
+
+theorem shared (q : Query) (σ : ℚ) (h : Criterion q σ) : CommonFit q σ :=
+  h.patched.common
+
+theorem binary : Inertial Criterion := ReturnRows.predict
+theorem from_sheets : Inertial Static := ReturnRows.static_predict
+
+end VisitFree
 end Review

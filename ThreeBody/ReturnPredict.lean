@@ -77,7 +77,7 @@ private theorem certify (e : Engine) (u : Query) (t : ℕ) (stop : Stopped e u t
 
 private theorem centered_promise {q : Query} {σ : ℚ}
     (pos : ∀ i, 0 < q.m i) (apart : ∀ i j, i ≠ j → 0 < q.square i j)
-    (geom : Geometry (center q) σ) :
+    (geom : Patched (center q) σ) :
     ∃ B, ∀ T p, (ask q T p).σ = σ → Uniform.Promised 9 2 B (center (ask q T p)) := by
   have dif : ∀ i j, i ≠ j → 0 < (center q).square i j :=
     fun i j h => by rw [square]; exact apart i j h
@@ -90,11 +90,11 @@ private theorem centered_promise {q : Query} {σ : ℚ}
 /-- One finite machine before the launch. The polynomial comes after
 the fixed launch and the choice of time direction, before both query
 parameters. At zero the checker uses the positive direction. -/
-theorem predict :
+def Prediction (P : Query → ℚ → Prop) : Prop :=
     ∃ e : Engine, ∀ (m : Body → ℚ) (x v : Points) (σ : ℚ),
       let q : Query := ⟨m,x,v,0,0⟩
       (∀ i, 0 < m i) → (∀ i j, i ≠ j → 0 < q.square i j) →
-      Geometry (center q) σ →
+       P (center q) σ →
       ∃ Q : ℕ[X], ∀ (T : ℚ) (p : ℕ), let u := ask q T p
         u.σ = σ → ∃ c : Candidate,
           check (center u) c = some c.answer ∧
@@ -103,14 +103,19 @@ theorem predict :
           ∃ y w, Arc u.input y w u.T ∧
             (∀ z a, Arc u.input z a u.T → ∀ s ∈ uIcc 0 (u.T:ℝ), y s = z s ∧ w s = a s) ∧
             Real.sqrt (∑ i, (physical (y u.T) (w u.T) i - (restore u c.answer i:ℝ))^2) ≤
-              1/2^u.p := by
+              1/2^u.p
+
+theorem predict_of {P : Query → ℚ → Prop} (patch : ∀ q σ, P q σ → Patched q σ) :
+    Prediction P := by
   obtain ⟨e,_,run⟩ := Program.compile
   refine ⟨e,?_⟩
   intro m x v σ q pos apart geom
-  obtain ⟨B,promise⟩ := centered_promise (q := q) pos apart geom
+  obtain ⟨B,promise⟩ := centered_promise (q := q) pos apart (patch _ _ geom)
   obtain ⟨Q,schedule⟩ := run.schedule q B
   refine ⟨Q,?_⟩
   intro T p u sign
   exact certify e u (Q.eval (size T p)) (schedule T p (promise T p sign))
+
+theorem predict : Prediction Geometry := predict_of fun _ _ => Geometry.patched
 
 end ThreeBody.ReturnCell

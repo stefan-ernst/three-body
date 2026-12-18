@@ -1033,6 +1033,67 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Can local rows replace quantitative visits?
+
+**Before implementation, 18 December 2026.** Can one certify a
+fixed launch even when the orbit does not fill its carrier rapidly?
+Rechecked [Figueras–Haro, Prop. 2.9](https://arxiv.org/pdf/2304.10205):
+on their given invariant embedding an ergodic frequency and
+Hamiltonian identities yield triangular reduction. This does not
+supply a general Newtonian embedding or an estimate on off-graph
+reciprocal errors. [Gao, Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+bounds shared temporal rank on sets of inputs, whereas here the
+launch is fixed. [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+measures finite perturbations numerically. [Pinned AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+uses a coded real velocity and asserts no rationality for it.
+
+The checked [TB-73 flag](ThreeBody/PredictionFlag.lean) and
+[moving charts](ThreeBody/PredictionRebase.lean) use `8+10+3`,
+identity diagonal rows and a given planetary phase parametrization.
+[`step_bias`](ThreeBody/PredictionInvariant.lean) works for general
+masses. [R16k](research/R16k.md) uses a visit rate to construct
+commuting maps and requires a weighted inequality on complex errors.
+Neither formal result supplies a one-cell criterion without visits
+for variable sliding dimension and nonidentity normal transport.
+
+**Plan.** Work directly over any forward-invariant set containing
+the launch. Require local analytic charts and inverses with uniform
+room, nearby carrier points on their sliding layer and one-cell
+identities on a real germ: nonexpanding linear motion of the layer
+and a nonexpanding physical normal derivative independent of the
+slide. Recover the last row from calibration and Newtonian reciprocal
+conservation. Extend identities by analytic uniqueness and expand at
+the current slide to keep errors of size `H⁻³` inside a fixed box.
+Use chart projection to derive [R16-P](research/R16-P.md)'s long
+tubes and reuse the checked signed machine. The chart and real row
+conditions are extra geometry, not inferred from growth alone.
+
+**Further reduction before implementation.** Rechecked the paired
+columns in Prop. 2.9 above against TB-73's checked
+[`step_symplectic`](ThreeBody/PredictionWronskian.lean),
+[`step_moment`](ThreeBody/PredictionTorque.lean),
+[`launch_span`](ThreeBody/PredictionSpan.lean) and
+[`StaticRows.pushed`](ThreeBody/PredictionStamp.lean). The first
+three apply to arbitrary masses on a regular physical graph; the
+last uses a given planetary embedding and angle velocity. For
+identity slide transport, instead use local real sheets indexed
+by mesh centers. Differentiate their one-step **value** identity,
+preserve the mass pairing and spin differential, then span the
+zero-bias tangents to deduce the middle row from one static readout
+of these data. This is an alternative sufficient test; it may lack
+enough independent rows in lower dimension. The above negative
+comparisons still apply. The machine will receive no charts or
+readout.
+
+**Result.** [R16l](research/R16l.md) checks both reductions through
+the same `Patched` interface and the signed binary answer, including
+arbitrary independent reciprocal perturbations. One-step values
+plus the static chart readout suffice in the identity case. As in
+the comparison with Prop. 2.9, the chart hypothesis remains real
+work. Neither restricted growth nor the R16j group law has been
+shown to give such charts. No return-frequency lower bound or
+long-product estimate is used as an input.
+
 ## TB-98 · From one cell to a fixed-launch binary answer
 
 **Before implementation, 18 December 2026.** Can the compact group

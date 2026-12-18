@@ -34,15 +34,28 @@ private theorem date (q : Query) (n d : ℕ) (le : d + Uniform.dateBits q ≤ n)
 def mesh (q : Query) (σ : ℚ) (d i : ℕ) :=
   samples q.m (σ/2^d) i (graph q.input.p q.input.v)
 
-theorem Geometry.tubes {q : Query} {σ : ℚ} (geom : Geometry q σ) :
+/-- A forward-invariant set suffices; it need not be the orbit
+closure or have a specified return rate. -/
+def Patched (q : Query) (σ : ℚ) : Prop :=
+  ∃ (M : Set Z) (d k b : ℕ), graph q.input.p q.input.v ∈ M ∧
+    Cell.Safe q.m (σ/2^d) (2^k+1) ∧ MapsTo (realStep q.m (σ/2^d)) M M ∧
+    ∀ n, Patches q.m (σ/2^d) k d n b (scaled k '' M)
+
+theorem Geometry.patched {q : Query} {σ : ℚ} (geom : Geometry q σ) : Patched q σ := by
+  obtain ⟨M,compact,x,S,d,k,start,safe,con,loc⟩ := geom
+  obtain ⟨b,patches⟩ := loc.patches (con.returns safe loc.inside) safe d
+  refine ⟨M,d,k,b,start ▸ x.property,safe,?_,patches⟩
+  intro y hy
+  rw [show realStep q.m (σ/2^d) y = _ from con.step ⟨y,hy⟩]
+  exact (S ⟨y,hy⟩).property
+
+theorem Patched.tubes {q : Query} {σ : ℚ} (geom : Patched q σ) :
     ∃ d k b m : ℕ, d ≤ m ∧ b ≤ m ∧ Cell.Safe q.m (σ/2^d) (2^k+1) ∧
       ∀ n ≥ 20*m+10, let h := σ/2^d
         RealFlow q.m h (graph q.input.p q.input.v) n (mesh q σ d) (samples q.m h) ∧
         ∃ G, Chart.Tubes m d k n (1/2^b) 0 (mesh q σ d) (samples q.m h) G
           (longMap q.m h k) := by
-  obtain ⟨M,compact,x,S,d,k,start,safe,con,loc⟩ := geom
-  have ret := con.returns safe loc.inside
-  obtain ⟨b,patches⟩ := loc.patches ret safe d
+  obtain ⟨M,d,k,b,start,safe,step,patches⟩ := geom
   let m := d+k+b+2
   have dm : d ≤ m := by unfold m; omega
   have bm : b ≤ m := by unfold m; omega
@@ -54,15 +67,14 @@ theorem Geometry.tubes {q : Query} {σ : ℚ} (geom : Geometry q σ) :
       (scaled k '' M) (longMap q.m h k) := by
     apply patch.tube safe bm km (by unfold m; omega)
     intro i _
-    refine ⟨scaled k (S^[i] x),⟨_,(S^[i] x).property,rfl⟩,?_⟩
-    simp [← start,ret.along]
+    exact ⟨_,mem_image_of_mem _ ((step.iterate i) start),by simp [samples]⟩
   have clearance : 0 ≤ Chart.clearance m d n :=
     div_nonneg (by positivity) (pow_nonneg (Chart.horizon_pos _ _).le _)
   exact ⟨patch.real safe bm dm hn clearance tube,_,tube⟩
 
 /-- In particular the polynomial witnesses are shared across all
 eligible starts, not selected after the start or the perturbation. -/
-theorem Geometry.common {q : Query} {σ : ℚ} (geom : Geometry q σ) :
+theorem Patched.common {q : Query} {σ : ℚ} (geom : Patched q σ) :
     ∃ d k N : ℕ, ∃ Q : Polynomial ℕ, Q.natDegree ≤ 2 ∧
       ∀ n ≥ N, ∀ s ≥ (n+1)^2, let h := σ/2^d
         RealFlow q.m h (graph q.input.p q.input.v) n (mesh q σ d) (samples q.m h) ∧
@@ -75,7 +87,7 @@ theorem Geometry.common {q : Query} {σ : ℚ} (geom : Geometry q σ) :
   exact ⟨motion,fit n hn s hs 0
     (div_nonneg (by positivity) (pow_nonneg (Chart.horizon_pos _ _).le _)) _ _ G _ tube⟩
 
-theorem Geometry.promised {q : Query} {σ : ℚ} (geom : Geometry q σ)
+theorem Patched.promised {q : Query} {σ : ℚ} (geom : Patched q σ)
     (pos : ∀ i, 0 < q.m i) (apart : ∀ i j, i ≠ j → 0 < q.square i j) :
     ∃ B, ∀ T j, (ask q T j).σ = σ → Uniform.Promised 9 2 B (ask q T j) := by
   obtain ⟨d,k,b,m,dm,bm,safe,tubes⟩ := geom.tubes
@@ -127,5 +139,9 @@ theorem Geometry.promised {q : Query} {σ : ℚ} (geom : Geometry q σ)
       le_rfl u z flow
   · exact jets c rfl dm hn le_rfl u rfl apart safe' z flow law _ (by positivity)
       0 clearance G φ tube _ _
+
+abbrev Geometry.tubes {q : Query} {σ : ℚ} (geom : Geometry q σ) := geom.patched.tubes
+abbrev Geometry.common {q : Query} {σ : ℚ} (geom : Geometry q σ) := geom.patched.common
+abbrev Geometry.promised {q : Query} {σ : ℚ} (geom : Geometry q σ) := geom.patched.promised
 
 end ThreeBody.ReturnCell
