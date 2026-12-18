@@ -4,6 +4,7 @@ import ThreeBody.EndpointGuard
 import ThreeBody.EndpointAtlas
 import ThreeBody.EndpointSearch
 import ThreeBody.EndpointTableSize
+import ThreeBody.EndpointCompression
 
 namespace Review
 open ThreeBody BlockCheck
@@ -124,5 +125,20 @@ theorem atlas {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (sample : ‖z‖ ≤ K*(‖w k‖+ε))
     (budget : 8*K^2*((k+1 : ℝ)*M*ε) ≤ δ) : ‖x‖ ≤ δ :=
   EndpointAtlas.refine k w B T hk hm he pin last chain cost step worst seam near sample budget
+
+
+-- R20g: shared-register circuit degree bound is independent of the tree syntax.
+theorem compression_dag_iterate (p : Polynomial ℚ) (hd : 2 ≤ p.natDegree)
+    (N : ℕ) {w : ℕ} (gs : List (EndpointCompression.Gate w))
+    (init : Fin w → Polynomial ℚ) (hinit : ∀ i, (init i).natDegree ≤ 1)
+    (out : Fin w)
+    (hout : EndpointCompression.runGates gs init out =
+      EndpointCompression.iteratePol p N) : N ≤ gs.length :=
+  EndpointCompression.dag_circuit_size_ge_iterate hd N gs init hinit out hout
+
+theorem compression_tree_iterate (p : Polynomial ℚ) (hd : 2 ≤ p.natDegree)
+    (N : ℕ) (e : EndpointCompression.Expr)
+    (h : e.poly = EndpointCompression.iteratePol p N) : N ≤ e.size :=
+  EndpointCompression.circuit_size_ge_iterate hd N e h
 
 end Review

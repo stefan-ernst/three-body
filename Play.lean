@@ -21,6 +21,9 @@ import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
+import ThreeBody.EndpointArea
+import ThreeBody.EndpointCompile
+import ThreeBody.EndpointStencil
 import ThreeBody.EndpointBuffer
 import ThreeBody.EndpointChart
 import ThreeBody.EndpointConstraint
@@ -66,6 +69,10 @@ import ThreeBody.PowerCertificate
 import ThreeBody.Recenter
 import ThreeBody.RestartTube
 import ThreeBody.ReturnBoxes
+import ThreeBody.ReturnMesh
+import ThreeBody.ReturnPower
+import ThreeBody.ReturnShear
+import ThreeBody.ReturnTarget
 import ThreeBody.ReturnChain
 import ThreeBody.ReturnConnection
 import ThreeBody.ReturnPromise
@@ -160,6 +167,33 @@ open ThreeBody
 #print axioms EndpointConstraint.double
 #print axioms EndpointConstraint.mixed
 #print axioms EndpointConstraint.corners
+#print axioms EndpointConstraint.rectangle
+#print axioms EndpointArea.reach
+#print axioms EndpointArea.mixed
+#print axioms EndpointArea.paired
+#print axioms EndpointArea.tube
+#print axioms EndpointDisk.Disk.reset
+#print axioms EndpointDisk.Gates.prove
+#print axioms EndpointFlight.Pass.blocks
+#print axioms EndpointFlight.Pass.prefix
+#print axioms EndpointFlight.Pass.flight
+#print axioms EndpointReadout.estimate
+#print axioms EndpointReadout.sound
+#print axioms EndpointTicket.sound
+#print axioms EndpointWitness.local_check
+#print axioms EndpointCompile.local_ticket
+#print axioms EndpointCompile.certified_family
+#print axioms EndpointFlight.of_bound
+#print axioms EndpointPlane.Fits.hol
+#print axioms EndpointPlane.Fits.real
+#print axioms EndpointSquare.Plan.tube
+#print axioms EndpointSquare.Plan.endpoint
+#print axioms EndpointStencil.patch
+#print axioms EndpointStencil.sample_bits
+#print axioms EndpointStencil.readout
+#print axioms EndpointStencil.representation
+#print axioms EndpointStencil.exact_domain
+#print axioms EndpointStencil.sound
 #print axioms EndpointConstraint.tangent
 #print axioms EndpointConstraint.symmetric
 #print axioms EndpointConstraint.reproduce
@@ -247,6 +281,10 @@ open ThreeBody
 #print axioms EndpointCompression.affine_circuit_size_five
 #check EndpointCompression.iterRat_num_ge
 #print axioms EndpointCompression.iterRat_num_ge
+#check EndpointCompression.dag_circuit_size_ge_iterate
+#print axioms EndpointCompression.dag_circuit_size_ge_iterate
+#check EndpointCompression.dag_circuit_size_ge_guard
+#print axioms EndpointCompression.dag_circuit_size_ge_guard
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise
@@ -859,6 +897,52 @@ end
 #print axioms ReturnBoxes.node
 #print axioms ReturnBoxes.boundary
 #print axioms ReturnBoxes.no_exit
+#print axioms ReturnString.transfer
+#print axioms ReturnString.frame_run
+#print axioms ReturnString.split_defect
+#print axioms ReturnString.cover
+#print axioms ReturnString.absorb
+#print axioms ReturnString.join
+#print axioms ReturnString.roof
+#print axioms ReturnString.seam
+#print axioms ReturnTower.cut
+#print axioms ReturnTower.assemble
+#print axioms ReturnTower.covered
+#print axioms ReturnTower.level
+#print axioms ReturnTower.Check.sound
+#print axioms ReturnTower.Box.sound
+#print axioms ReturnTower.Box.finish
+#print axioms ReturnTower.Box.finish_runs
+#print axioms ReturnMesh.finite_mesh
+#print axioms ReturnMesh.rational_nodes
+#print axioms ReturnMesh.digit_box
+#print axioms ReturnArc.discrete
+#print axioms ReturnArc.on_leaf
+#print axioms ReturnArc.local_error
+#print axioms ReturnArc.track
+#print axioms ReturnArc.sound
+#print axioms ReturnArc.signed
+#print axioms ReturnPower.dot_bits
+#print axioms ReturnPower.volume_le
+#print axioms ReturnPower.accuracy
+#print axioms ReturnPower.succeeds
+#print axioms ReturnPower.sound
+#print axioms ReturnPower.freeze
+#print axioms ReturnPower.succeeds_near
+#print axioms ReturnPower.certified
+#print axioms ReturnPower.polynomial_growth
+#print axioms ReturnPower.terminal
+#print axioms ReturnPower.periodic_signed
+#print axioms ReturnShear.analytic
+#print axioms ReturnShear.periodic
+#print axioms ReturnShear.growth
+#print axioms ReturnShear.separated
+#print axioms ReturnShear.obstruction
+#print axioms ReturnShear.gate_fails
+#print axioms ReturnTarget.Carrier.resonance
+#print axioms ReturnTarget.Torus.arc
+#print axioms ReturnTarget.finite_search
+#print ReturnTarget.R14e
 
 #print axioms SharedCurves.budget
 #print axioms SharedCurves.visible

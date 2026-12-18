@@ -16,6 +16,31 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-116 · Mixed derivatives at every ordinary date.** [R19h](research/R19h.md)
+combines one rational safety check and four value searches. The
+[program](ThreeBody/EndpointStencil.lean) works for any two rational
+launch directions at a fixed signed rational date, for every precision.
+Its radius loses a factor per short cell. Can this be reduced to a
+factor per doubling at controlled bit cost?
+[Contract](scripts/contracts/ProbeArea.lean) ·
+[Comparison](PRIOR_WORK.md#tb-116--arbitrary-affine-probes-after-fixing-the-date).
+
+**TB-113 · Physical mixed derivatives in Lean.** [R19g](research/R19g.md)
+proves signed existence, uniqueness, differentiability and accuracy
+from finite endpoint tests. A passing family works at every depth and
+precision on a two-sided interval that may shrink with precision.
+[Cartesian contract](scripts/contracts/ProbeArea.lean) ·
+[Proof](ThreeBody/EndpointTicket.lean).
+
+**TB-110 · Second derivatives in a shrinking tube.** [R19f](research/R19f.md)
+uses unequal probe lengths when one direction is tangent to the
+carrier. A polynomial tangent bound at every mesh duration gives
+the full Hessian; uniform state width across rational dates implies
+this bound. Can a single doubling ladder handle two transverse
+directions without that extra hypothesis?
+[Lean reductions](ThreeBody/EndpointArea.lean) ·
+[Comparison](PRIOR_WORK.md#tb-110--second-derivatives-from-a-thin-endpoint-fit).
+
 **TB-117 · Polynomial table bits in precision.** [R20h](research/R20h.md)
 replaces the two expanded maps by exact rational interpolation on a
 grid independent of the launch. At each fixed ordinary query, all
@@ -69,8 +94,7 @@ real growth give such guards?
 thickens the coarse endpoint domains before restriction to the leaf.
 Both halves start inside the next buffer. R20b tubes give two
 derivatives; the drifting spatial grid also gives local full phases.
-Can the weaker dyadic width in R20c §1 pay for a second derivative
-when the probe radius shrinks with accuracy?
+Under R20c §1 the buffer gives a first derivative.
 [Lean induction](ThreeBody/EndpointBuffer.lean) ·
 [Comparison](PRIOR_WORK.md#tb-105--local-probe-domains-from-a-coarse-endpoint-proof).
 
@@ -254,6 +278,15 @@ check? [Shape and drift §§9–11](paper/shape-drift.pdf) give a
 sufficient derivative test in one section direction for both signs.
 [Lean](ThreeBody/ShapeDrift.lean) ·
 [Comparison](PRIOR_WORK.md#tb-56--count-the-distance-frequencies-first).
+
+**TB-58 · Repeated returns.** [R14e](research/R14e.md) records the
+Lean proofs of the two-copy cover, finite mesh and signed physical
+certificate. The number of starts is bounded independently of the
+digit. [Guarded squaring](ThreeBody/ReturnPower.lean) covers a
+sufficiently small drift. [A shear](ThreeBody/ReturnShear.lean) shows
+why vanishing drift alone fails. General string checks and the
+launch-only constructor remain open. [Bit target](ThreeBody/ReturnTarget.lean) ·
+[Contracts](scripts/contracts/Returns.lean).
 
 **TB-56 · Local returns.** [R14a](research/R14a.md) checks each
 kind of return on a shrinking phase box. On analytic two-frequency

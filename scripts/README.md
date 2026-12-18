@@ -28,8 +28,14 @@ after testing. A failure stops the push. To run all suites while editing:
 python3 scripts/regression.py
 ```
 
-The main suite includes `Grid` and [Endpoints](contracts/Endpoints.lean).
-The latter requires all four endpoint verifiers, including the algebraic
+The main suite includes `Grid`, [Returns](contracts/Returns.lean)
+and [Endpoints](contracts/Endpoints.lean). The return contracts cover
+ordered products, the finite mesh bound, signed physical acceptance
+and termination of the separate rational endpoint search on tori.
+They also require guarded squaring with bounded table sizes and the
+analytic shear obstruction to replacing every run by one power.
+The polynomial running-time target is open.
+`Endpoints` requires all four endpoint verifiers, including the algebraic
 constraint check, to give existence, uniqueness and joint position/velocity
 accuracy on the signed interval. For R20f it also checks the executable
 search against the Cartesian equations in both directions, including
@@ -46,6 +52,15 @@ requires the R20a recursive call bound, acceptance of the constructed record
 under the named premises and a single record for a two-sided neighbourhood
 of every ordinary rational launch at any requested depth. The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
+The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery
+of a mixed derivative from four independent noisy samples, including a
+nonzero bilinear instance. `signed_mixed` checks the complete physical
+readout from rational signs and `actual_mixed` requires one passing
+certificate and a nonzero readout for both signs near every ordinary
+rational launch, at arbitrary precision and depth. `affine_domain`
+and `affine_all_bits` check R19h's executable program for arbitrary
+affine changes of all positions and velocities. They require the exact
+signed domain and a single physical map for every precision.
 The optional external PaperLib proof remains source-scanned only by default.
 
 **Protecting a new result.** Put an independent statement in `contracts/`
