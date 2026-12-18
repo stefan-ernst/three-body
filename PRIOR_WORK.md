@@ -988,7 +988,7 @@ This concerns the accepted record under the promise, not the working
 memory or bit time of the search.
 
 **Through failures.** [BlockSchedule](ThreeBody/BlockSchedule.lean) counts
-attempts. TB-119's `EndpointScheduler.paid` requires bounded binary
+attempts. TB-119's [Machine.paid](ThreeBody/EndpointScheduler.lean) requires bounded binary
 machine runs for the body of each attempt. Here a failed trial may lack
 even the room needed to bound its labels. Before retaining a record,
 test its length against the public cap, logging an empty slot on
