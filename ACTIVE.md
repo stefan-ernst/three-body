@@ -58,8 +58,15 @@ kick `e`. Three rotations give joint error `O(e²)` through `14/e²`
 on paper, with six real features per state. [Lean](ThreeBody/KickClock.lean)
 checks the clocks from local bounds and arbitrary rounded joins.
 [Replay](cmd/kickclock/) · [Comparison](PRIOR_WORK.md#tb-131--shape-change-on-the-inverse-square-kick-time).
-Can several independent actions be transported with comparable accuracy
-when energy alone no longer fixes the frequency shifts?
+
+**TB-135 · Two actions at equal energy.** [R20a-split](research/R20a-split.md)
+answers the comparable-amplitude question for arbitrary initial phases.
+Energy still determines the mean longitude rate through cubic order,
+but the two small modes need separate actions. [Lean](ThreeBody/SplitClock.lean)
+checks the action and phase estimates and the cost of changing
+frequencies at a join. [Direct replay](cmd/kickclock/README.md#two-independent-actions)
+costs cubic bit work on paper. Can a similar join rule handle a
+leading-order exchange of action?
 
 **TB-133 · Eccentric, inclined returns.** [R7-spatial](research/R7-spatial.md)
 restores two fast clocks from one slow series. On nonpolar hierarchical
