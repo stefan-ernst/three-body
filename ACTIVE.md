@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-95 · The missing radial sign.** [R18-sign](research/R18-sign.md)
+pairs rational launches that agree on positions, outer motion, energy
+and spin. Reversing the binary radial speed changes the last visit by
+more than a factor of two. One exact sign distinguishes them, even
+when absolute phase readings need `Θ(n log H)` bits for `n` returns
+of height `Θ(H)`. [Lean reductions](ThreeBody/ReturnSign.lean) ·
+[Comparison](PRIOR_WORK.md#tb-95--the-missing-radial-sign).
+
 **TB-87 · Replayable diameter return.** [R18-window](research/R18-window.md)
 uses one launch expansion at eight rational dates. The
 [joint checker](foundation/WindowReturn.lean) uses three of them

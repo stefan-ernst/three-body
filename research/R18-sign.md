@@ -1,6 +1,6 @@
 # R18-sign · One missing sign changes the last return
 
-**TB-95 · Version 1 · 18 December 2026** · [Register](../RESEARCH.md) ·
+**TB-95 · [Version 1](https://github.com/stefan-ernst/three-body/blob/3da606605018ec2e16a2533e77883db3ac148577/research/R18-sign.md) · 18 December 2026** · [Register](../RESEARCH.md) ·
 [Comparison](../PRIOR_WORK.md#tb-95--the-missing-radial-sign) ·
 [Lean reductions](../ThreeBody/ReturnSign.lean)
 
