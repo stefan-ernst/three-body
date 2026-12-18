@@ -122,6 +122,7 @@ import ThreeBody.ShapeBlocks
 import ThreeBody.ShapeDrift
 import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
+import ThreeBody.TimeShiftGrid
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -1388,6 +1389,8 @@ end
 #print axioms SharedCurves.Line.hit
 #print axioms SharedCurves.spectral
 #print axioms FrequencyPairs.samples
+#print axioms TimeShiftGrid.third
+#print axioms TimeShiftGrid.moment
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer

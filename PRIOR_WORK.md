@@ -9579,6 +9579,60 @@ The oracle precision bound does not apply to exact rational inputs. [Archived re
 
 Finite Liouvillian formulas fail; numerical Kepler inversion remains available. [Archived record](archive/PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded)
 
+## TB-138 · A shrinking time interval on the similarity grid
+
+**Before formalization, 18 December 2026.** Does advancement in
+physical time actually improve the [R22a](research/R22a.md) proximity
+exponent `3/2`? [R22b §4](research/R22b.md) finds five Hessian
+images. Those control pairs of *scalar* frequencies, not distance
+to a positive-volume family. Try the five directions in **state
+space** instead, where a changing distance ratio detects time.
+
+* [Srivastava §1, Thm 1.4](https://arxiv.org/pdf/2407.03078)
+  counts rational points up to a height, assuming curvature of
+  every nonzero combination of the defining functions. We need a
+  fixed denominator, a possibly irregular witness set, and no such
+  Hessian test. [Tointon Thm 1.2](https://arxiv.org/pdf/2303.07384)
+  bounds the lattice count in an individual symmetric body by
+  successive minima. Use the **third** minimum as well as the
+  first two in R22a; the old fourth moment alone grows when the
+  admissible mismatch is enlarged by time.
+* [SimilarityGrid](ThreeBody/SimilarityGrid.lean) checks the
+  critical moment reduction and [RotationGrid](ThreeBody/RotationGrid.lean)
+  transfers it to one set for every horizon. Mathlib's
+  [Poisson implementation](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Fourier/PoissonSummation.lean)
+  supplies one-dimensional periodization. The
+  [pinned series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  supplies an ordinary time inverse. Neither counts overlaps with
+  a nonlinear time shift. The predictor is still [R20b §5](research/R20b.md#5-after-frequency-drift),
+  using [Bounemoura–Farré Thm 1](https://arxiv.org/pdf/2105.01297)
+  as in [R16d](research/R16d.md).
+
+**Decision.** At `N=P^125` try distance `P^−188` and time width
+`P^−184`. Outside the three-short-match regions use Poisson and
+sum the remaining fourth moment by rank, including rank four.
+Within them return to physical space. A fixed pair of rows should
+cost only a five-dimensional ball divided by the time width.
+The missing estimate is a uniform sum of compatible row pairs over
+all the regions. Group triples by rational matrix and apply the old
+critical moment a second time on disjoint coarser parameter balls.
+Check that the two differently scaled groups need no independence.
+No advanced launch or membership test may be supplied to the search.
+
+**Result.** [R22c](research/R22c.md) reaches proximity `N^(−188/125)`
+and horizon `exp(c N^(188/(125m)))` on paper, at the same `m` and
+with the same date-dependent bit cost. The shift is only `N^(−184/125)`.
+Off the clusters the rank-four cost is `O(P^−4)` and the third
+minimum controls the rank-three tail. Within clusters, moving physical
+rows by a coarse parameter radius would lose the count. Smooth at
+the representative *first*, then move only the frequency mismatch.
+The critical fourth moments apply at cutoff `P^29` on disjoint
+parameter balls. The deletion test is sharp for the stated shrinking
+time width and arbitrary measurable families. A fixed time interval
+remains open. [Lean](ThreeBody/TimeShiftGrid.lean) and the
+[contract](scripts/contracts/RotationGrid.lean) check the moment
+reductions and common-horizon transfer under explicit premises.
+
 ## TB-134 · Curvature of a physical frequency on the similarity grid
 
 **Before formalization, 18 December 2026.** [R22a §5](research/R22a.md)

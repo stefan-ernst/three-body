@@ -57,6 +57,9 @@ one subset for all horizons under the local prediction implication.
 Its `scaledGrid` contract replaces the frequency bands with R22a's
 mixed overlap, first moments and two-match bounds, and checks the
 transfer at the `3/2` exponent.
+`shiftedGrid` checks R22c's `188/125` transfer with the three-length
+tail, coarse fourth moments, disjoint cluster balls and individual
+row-pair estimates. The geometric bounds are on paper.
 [Spectrum](contracts/Spectrum.lean) checks R22b's shared-rank
 inequality from finite spectral models, including repeated rounded
 bins and arbitrary complex fits. The grid bound on the sum of
