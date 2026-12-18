@@ -147,14 +147,14 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16l](research/R16l.md)
-checks a route to common polynomial fits and timed inertial answers
-without a visit rate. It needs uniform local coordinates and either
-two one-step rows or a static readout from tangent pairings and angular
-momentum. Does constrained growth imply enough local structure for
-these estimates or a weaker replacement?
+**TB-98 · Comparing nearby returns.** [R16m](research/R16m.md)
+derives uniform complex charts and timed inertial answers from
+compatible real sheets on the mesh closure. Check rank only at
+launch and isotropy and angular momentum on its germ. The shift and
+step identities force forward equicontinuity. Can constrained growth
+supply that structure or a weaker route to shared approximation?
 [Lean contract](scripts/contracts/FixedLaunch.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--can-local-rows-replace-quantitative-visits).
+[Comparison](PRIOR_WORK.md#tb-98--from-real-sheet-germs-to-a-uniform-chart).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
