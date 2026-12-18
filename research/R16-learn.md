@@ -9,7 +9,7 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
-**Version 9, 18 December 2026.** [Section 13](#13-verifying-the-six-network-tests)
+**[Version 9, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/90631ed4631efbf448a082d22d0a06321974282f/research/R16-learn.md).** [Section 13](#13-verifying-the-six-network-tests)
 proves polynomial execution of the complete checker. Only the array
 constructor remains in the machine reduction.
 
