@@ -74,6 +74,14 @@ prediction avoid recovering the whole carrier when coverage is slow?
 [Lean refinement](ThreeBody/EndpointAtlas.lean) ·
 [Comparison](PRIOR_WORK.md#tb-112--recovering-a-carrier-from-a-pinned-graph).
 
+**TB-122 · Keep exact constraints at every join.** [R20a-circle](research/R20a-circle.md)
+compares the same rational Euler launch at integer `N≥1`. At precision
+88 every unrestricted domain record exceeds `3N` bits, while a
+constrained rotation table takes `O((bits(N)+p+1)²)` bits for all `p`.
+For TB-98, tangent variation bounds alone cannot guarantee short
+unrestricted records. [Independent contracts](scripts/contracts/EulerOrder.lean) ·
+[Comparison](PRIOR_WORK.md#tb-122--the-same-launch-with-an-exact-circle-constraint).
+
 **TB-108 · Shared endpoint proofs.** [R20a §6](research/R20a.md#6-scope)
 tracks the proof used by R20b/c and R19c/e. The rational learner and
 exchange construction now reach acceptance from the geometric margins.

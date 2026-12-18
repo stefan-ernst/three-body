@@ -1537,6 +1537,52 @@ for arbitrary invariant template instances. The exact kernel, basis
 construction, bit bounds and relative inequality search still need
 an algorithmic proof.
 
+## TB-122 · The same launch with an exact circle constraint
+
+**Before formalization.** [AA](foundation/three-body-lean/docs/drafts/fast_forecast.md#an-input-precision-obstruction)
+at `dcfa48c` and [EulerPrecision](foundation/EulerPrecision.lean) compare
+two possible launches. [The first-cell switch](research/R20a.md#15-a-direct-rotation-with-no-short-domain-record)
+instead quantifies over all local records for one rational launch.
+Does retaining exact identities at **every** join actually save bits
+on those very inputs? [R20 §4](research/R20.md#4-a-launch-only-short-class)
+gives a paper construction for isolated analytic translations, with a
+different Euler example. Its Lean `EndpointRelation.join` checks the
+fit implication, not discovery of a cheap fit. [MPFR §§4–5](https://www.mpfr.org/mpfr-current/mpfr.html)
+provides rounded trigonometric values, not a proof about Newtonian
+trajectories or a transcript of rational doubling checks.
+
+Decision: specialize R20 to unit complex phases. Verify the clockwise
+embedding from `Precision.direct` (including uniqueness), not a supplied
+frequency. Use Mathlib `Complex.norm_exp_sub_one_sub_id_le` on one
+tiny angle and `BlockLearn.chop_error` on both coordinates of each
+square. Test the entire rational table. A unit **input** to each fit
+does not make its rounded multiplier unit: budget a factor 3 per
+doubling, prove the multiplier bound inductively and price every row
+with `Binary.Wire`. Check link composition for arbitrary unit triples,
+not just the true path. Separate this specialized format from the
+paper translation to the expanded polynomial tests and from time on
+a binary machine. Invariance alone supplies neither a small gain nor
+an efficient constructor.
+
+**Result.** [R20a-circle](research/R20a-circle.md) proves the
+separation on the identical launch. [EulerOrder](scripts/contracts/EulerOrder.lean)
+requires `3N` to be exceeded by the order and wire of *each* passing
+domain record at precision 88. [EulerCircle](foundation/EulerCircle.lean)
+checks a quadratic-length rational table for every natural date and
+precision. Its first link tolerates errors on the unit circle; all
+joins enforce that constraint. The multiplier bound is derived, and
+`Precision.direct` supplies the physical solution, not advice. The
+streaming constructor and checker each cost cubic schoolbook bit
+work on paper. The general R20 polynomial expansion is also on paper.
+Unlike AA, the lower bound holds with a single exact input; unlike a
+prediction lower bound, it disappears on changing the verifier. For
+TB-98 a bound on variations tangent to the equations cannot by itself
+pay for robustness outside them.
+The simultaneous [R20a §16](research/R20a.md#16-one-equation-space-for-all-nonzero-dates)
+selects a bounded-degree equation space abstractly. It does not
+provide these rotation rows; conversely this fixed launch does not
+require a general algorithm for finding a basis.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
