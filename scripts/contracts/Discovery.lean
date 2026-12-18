@@ -5,6 +5,7 @@ import ThreeBody.EndpointTrials
 import ThreeBody.EndpointMonomials
 import ThreeBody.EndpointRecordLog
 import ThreeBody.EndpointRequestSearch
+import ThreeBody.EndpointSignSearch
 
 namespace Review
 open ThreeBody BlockCheck EndpointDomain EndpointDiscovery
@@ -200,6 +201,65 @@ theorem classical_domain (q : Query) :
     exact ⟨x,v,h⟩
 
 end Requests
+
+namespace IntegerSigns
+open BlockArc BlockLearn.Binary
+
+-- Independently interpret the only allowed predicates over three states.
+-- There is no constructor for a hidden real predicate or a launch radical.
+def eval (v : Fin 3 → Coord → ℝ) : Signs.Formula → Prop
+  | .atom p => 0 ≤ MvPolynomial.eval (Function.uncurry v) (p.map (Int.castRingHom ℝ))
+  | .both a b => eval v a ∧ eval v b
+  | .neg a => ¬ eval v a
+
+private theorem agrees (a : Signs.Formula) :
+    (∃ v, eval v a) ↔ Signs.Sat a := by
+  apply exists_congr
+  intro v
+  induction a <;> simp_all [eval,Signs.meaning]
+
+theorem reductions (q : Query) (d : Data) (r : Request.Packet) :
+    (∀ a tail, Signs.wire.get (Signs.wire.put a ++ tail) = (a,tail)) ∧
+    ((∃ v, eval v (Signs.question r)) ↔ Request.Feasible r) ∧
+    ((∃ v, eval v (Signs.violation q d)) ↔ ¬ Pass q d) :=
+  ⟨Signs.wire.parse,(agrees _).trans (Signs.question_iff r),
+    (agrees _).trans (Signs.violation_iff q d)⟩
+
+theorem clear (p : MvPolynomial (Fin 3 × Coord) ℚ) (h D : ℕ) (deg : p.totalDegree ≤ D)
+    (size : ∀ e, (p.coeff e).num.natAbs ≤ 2^h ∧ (p.coeff e).den ≤ 2^h) :
+    let n := p.support.card
+    (Signs.clear p).support = p.support ∧
+    (∀ e, ((Signs.clear p).coeff e).natAbs ≤ 2^(h*n)) ∧
+    (Signs.wire.put (.atom (Signs.clear p))).length ≤ 4+(n+1+n*(63*(D+1)+(2*(h*n)+4))) := by
+  have height : ∀ e, BlockLearn.Bits h (p.coeff e) := fun e => ⟨(size e).1,(size e).2⟩
+  exact ⟨Signs.support_clear p,Signs.clear_size p height,
+    Signs.atom_size (p := p) ⟨deg,height⟩ le_rfl⟩
+
+theorem single (q : Query) (oracle : Tape → Bool)
+    (ok : ∀ a, oracle (Signs.wire.put a) = true ↔ ∃ v, eval v a) :
+    ((∃ i d, Signs.run q i oracle = some d) ↔
+      ∃ x v, motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) ∧
+    ∀ i d, Signs.run q i oracle = some d → predicts q d.answer := by
+  have truth : Signs.Answers oracle := fun a => (ok a).trans (agrees a)
+  rw [Signs.exists_iff q truth]
+  refine ⟨⟨fun ⟨x,v,h⟩ => ⟨x,v,(arc ..).mp h⟩,fun ⟨x,v,h⟩ => ⟨x,v,(arc ..).mpr h⟩⟩,?_⟩
+  intro i d hit
+  exact Requests.checked q i (Signs.ask oracle) (Signs.check oracle) d (Signs.checker truth) hit
+
+theorem replay (q : Query) (n : ℕ) (oracle : Tape → Bool) (pay : Tape → ℕ)
+    (P Q : Polynomial ℕ)
+    (disc : ∀ r, let xs := Signs.wire.put (Signs.question r)
+                 xs.length + 1 + pay xs ≤ P.eval (Request.wire.put r).length)
+    (check : ∀ a d, let xs := Signs.wire.put (Signs.violation a d)
+                    xs.length + 1 + pay xs ≤ Q.eval (Request.checkWire.put (a,d)).length) :
+    ∃ xs : List Signs.Formula,
+      (xs.map fun a => (Signs.wire.put a).length + 1 + pay (Signs.wire.put a)).sum ≤
+        Request.solverCost q P n + Request.checkCost q Q n ∧
+      ∀ other, (∀ a ∈ xs, other (Signs.wire.put a) = oracle (Signs.wire.put a)) →
+        Signs.run q n other = Signs.run q n oracle :=
+  Signs.transcript q n oracle (pay := pay) ⟨disc,check⟩
+
+end IntegerSigns
 
 -- Even if there is no carrier, no gain bound and no truthful oracle.
 theorem real_queries {b c n : ℕ} (g : Grid b c n) (r j : ℕ)

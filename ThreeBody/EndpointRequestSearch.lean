@@ -160,20 +160,25 @@ theorem success (q : Query) (ok : ∀ i, Accurate solve (capAt q i)) (checker : 
     Mesh.log_success q (attempt q solve) _ (checker q) (fits q ok ordinary)
   exact ⟨i,miss,hit,pass,out,log_paid q _ rate,check_paid q _ solve prices,Mesh.log_bits ..⟩
 
+theorem domain_for (q : Query) (ok : ∀ i, Accurate solve (capAt q i)) (checker : Checker check) :
+    (q.T:ℝ) ∈ Spatial.Clip.domain q.input ↔
+      ∃ i, scan q i solve check = none ∧
+        scan q (i+1) solve check = some (attempt q solve i) ∧ Pass q (attempt q solve i) := by
+  constructor
+  · intro ordinary
+    obtain ⟨i,miss,yes,pass,_⟩ := Mesh.log_success q _ _ (checker q) (fits q ok ordinary)
+    exact ⟨i,miss,yes,pass⟩
+  · rintro ⟨_,_,hit,_⟩
+    obtain ⟨x,v,arc,_⟩ := sound checker hit
+    exact ⟨x,v,arc⟩
+
 /-- Nonvacuity of both semantic interfaces, independently of any prices.
 This statement does not supply a real decision algorithm. -/
 theorem domain_iff (q : Query) :
     (q.T:ℝ) ∈ Spatial.Clip.domain q.input ↔
       ∃ i, scan q i classicalSolver classicalCheck = none ∧
         scan q (i+1) classicalSolver classicalCheck = some (attempt q classicalSolver i) ∧
-        Pass q (attempt q classicalSolver i) := by
-  constructor
-  · intro ordinary
-    have hit := fits q (solve := classicalSolver) (fun i => classical_accurate _) ordinary
-    obtain ⟨i,miss,yes,pass,_⟩ := Mesh.log_success q _ _ (classical_checker q) hit
-    exact ⟨i,miss,yes,pass⟩
-  · rintro ⟨_,_,hit,_⟩
-    obtain ⟨x,v,arc,_⟩ := sound classical_checker hit
-    exact ⟨x,v,arc⟩
+        Pass q (attempt q classicalSolver i) :=
+  domain_for q (fun _ => classical_accurate _) classical_checker
 
 end ThreeBody.EndpointDiscovery.Request

@@ -37,6 +37,7 @@ import ThreeBody.EndpointTrials
 import ThreeBody.EndpointMonomials
 import ThreeBody.EndpointRecordLog
 import ThreeBody.EndpointRequestSearch
+import ThreeBody.EndpointSignSearch
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
 import ThreeBody.EndpointPeak
@@ -184,6 +185,13 @@ open ThreeBody
 #print axioms EndpointDiscovery.Request.sound
 #print axioms EndpointDiscovery.Request.success
 #print axioms EndpointDiscovery.Request.domain_iff
+#print axioms EndpointDiscovery.Signs.clear_size
+#print axioms EndpointDiscovery.Signs.atom_size
+#print axioms EndpointDiscovery.Signs.question_iff
+#print axioms EndpointDiscovery.Signs.violation_iff
+#print axioms EndpointDiscovery.Signs.domain_iff
+#print axioms EndpointDiscovery.Signs.exists_iff
+#print axioms EndpointDiscovery.Signs.transcript
 #print axioms EndpointProbe.Pairs.locate
 #print axioms EndpointProbe.descend
 #print axioms EndpointProbe.field_gain

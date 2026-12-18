@@ -69,6 +69,9 @@ geometric promise, and the retained log bound through first capped success.
 The same contract checks compilation of the adaptive real questions,
 uniform conditional solver and checker charges, and the signed result
 through failed slots. A hit requires only checker correctness.
+`IntegerSigns` independently interprets the three-state formula language,
+checks the two reductions, denominator and atom-length bounds, and requires
+the physical domain and answer from a single sign oracle.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

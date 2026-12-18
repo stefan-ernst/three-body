@@ -1037,6 +1037,36 @@ with Basu still requires integer coefficient conversion and an
 effective real procedure. The acceptance oracle consumes a query
 and record; it has not been reduced to the intersection oracle.
 
+**Single sign interface, before implementation.** Can both v4 services
+be derived from one decision operation on Boolean combinations of
+integer signs in three 21-coordinate states? [R20a §1](research/R20a.md#1-the-local-test)
+suggests checking for a violating triple. [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+applies to one fixed block, with intermediate bit bounds for integer
+inputs. Neither the pinned [BJ cell tests](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+nor [R16-learn](research/R16-learn.md)'s scalar checker decides these
+multivariate formulas. [EndpointPolynomial](ThreeBody/EndpointPolynomial.lean)
+has a rational word jet, but its uncollected weight only bounds the
+coefficient mass; a sufficient test would not give `Checker` equivalence.
+Use Mathlib's `MvPolynomial` coefficient map, support under injections
+and derivation rules to transport the collected field, its exact mass
+and divided Lie recurrence. Pin the physical start on the positive
+reciprocal graph and use apartness to ensure existence. Clear each
+atom by a positive product of denominators, preserving weak and strict
+tests, and complement existential violation for verification. Target
+all records, without a geometric promise. Separate the reduction from
+the missing implementation and complexity of compilation and decision.
+
+**Result v5.** [Signs.violation_iff](ThreeBody/EndpointSignCheck.lean)
+proves exact rejection, including the rational small-step test and
+every doubling implication, as one existential integer-sign formula.
+[Signs.exists_iff](ThreeBody/EndpointSignSearch.lean) needs a single
+correct bit oracle for these and discovery questions. The inputs have
+the fixed block and integer coefficients in Basu's comparison.
+[Denominator clearing](ThreeBody/EndpointInteger.lean) preserves signs
+and support and gives a per-atom height and wire bound. It remains to
+derive the two full expansion rates (including the divided jet), implement
+real decision, and charge compilation time and temporary space.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
