@@ -11,7 +11,7 @@ open BlockArc PredictionTarget ReturnGroup Filter Topology Set Mixed
 variable {M : Set Z} {p : Body → ℚ} {h : ℚ} {S : M → M} {x : M} {k : ℕ}
   {P : Rows5} {B : Five → Matrix5} {i : Five → ℕ → ℕ} {V : Set M} {G : Five → Z}
   {L : ℝ} (b : Patch S x P B i G V) (m : Mesh p h S k) (R : Rotation S x)
-  (paths : Paths M L) (hl : 1 ≤ L)
+  (paths : ∀ y ∈ V, Links y L) (hl : 1 ≤ L)
 
 include b R
 
@@ -88,7 +88,7 @@ theorem decoder : ∃ H F, Decoder S x P H F := by
   have add := R.joint.tendsto (x,x)
   simp only [Function.uncurry_apply_pair,R.zero] at add
   obtain ⟨U,hu,W,hw,ok⟩ := mem_nhds_prod_iff.mp (add.eventually near)
-  filter_upwards [hu,short_paths paths hl (inter_mem hw near)] with y hy path
+  filter_upwards [hu,short_links (paths x b.start) hl (inter_mem hw near)] with y hy path
   rintro j rfl
   obtain ⟨γ,w,left,right,path⟩ := path
   let f (s : ℝ) := H (obs P x (S^[j] (γ s))) - H (obs P x (γ s))
@@ -130,16 +130,30 @@ theorem pairs : Pairs S x P := fun u v =>
 end ThreeBody.ReturnRows.ShiftTest.Patch
 
 namespace ThreeBody.ReturnRows
-open BlockArc PredictionTarget ReturnGroup
+open BlockArc PredictionTarget ReturnGroup Filter Topology
 
-theorem ShiftTest.localLaw {M : Set Z} [CompactSpace M] {p : Body → ℚ} {h : ℚ}
-    {S : M → M} {x : M} {k : ℕ} {P : Rows5} {B : Five → Matrix5} {i : Five → ℕ → ℕ}
-    {L : ℝ} (a : ShiftTest S x P B i) (m : Mesh p h S k) (R : Rotation S x)
-    (paths : Paths M L) (hl : 1 ≤ L) : ∃ K Q r, LocalLaw R K Q r := by
+variable {M : Set Z} [CompactSpace M] {p : Body → ℚ} {h : ℚ}
+  {S : M → M} {x : M} {k : ℕ} {P : Rows5} {B : Five → Matrix5} {i : Five → ℕ → ℕ}
+  {L : ℝ} (a : ShiftTest S x P B i) (m : Mesh p h S k) (R : Rotation S x)
+include a m
+
+theorem ShiftTest.of_links (links : ∀ᶠ y in 𝓝 x, Links y L) (hl : 1 ≤ L) :
+    ∃ K Q r, LocalLaw R K Q r := by
   obtain ⟨G,V,b⟩ := a.patch R
-  obtain ⟨H,F,d⟩ := b.decoder m R paths hl
+  obtain ⟨U,sub,op,hx⟩ := mem_nhds_iff.mp ((eventually_mem_set.mpr
+    (b.opened.mem_nhds b.start)).and links)
+  have e : ShiftTest.Patch S x P B i G U :=
+    ⟨a,op,hx,fun _ h => b.read _ (sub h).1,fun _ h => b.back _ (sub h).1,
+      fun _ h => b.field _ (sub h).1,fun _ h => b.inv _ (sub h).1,
+      fun _ h => b.unit _ (sub h).1,fun _ h => b.inc _ (sub h).1⟩
+  have paths : ∀ y ∈ U, Links y L := fun _ h => (sub h).2
+  obtain ⟨H,F,d⟩ := e.decoder m R paths hl
   obtain ⟨r,amp⟩ := d.amplifier R
-  obtain ⟨K,law⟩ := amp.localLaw d (b.pairs m R paths hl) R
+  obtain ⟨K,law⟩ := amp.localLaw d (e.pairs m R paths hl) R
   exact ⟨K,_,_,law⟩
+
+theorem ShiftTest.localLaw (paths : Paths M L) (hl : 1 ≤ L) :
+    ∃ K Q r, LocalLaw R K Q r :=
+  a.of_links m R (Eventually.of_forall fun y => Eventually.of_forall fun z => paths z y) hl
 
 end ThreeBody.ReturnRows

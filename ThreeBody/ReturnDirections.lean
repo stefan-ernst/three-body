@@ -12,7 +12,7 @@ variable {M : Set Z} {p : Body → ℚ} {h : ℚ} {S : M → M} {x y : M} {k : �
   {A : Z → Rows5} {D : Five → Matrix5} {V : Set M} {G : Five → Z} {L : ℝ}
   {P : Rows5} {u v : Five}
 
-private theorem sample (R : Rotation S x) (y : M) {z : ℕ → M} (t : Tendsto z atTop (𝓝 x))
+theorem sample (R : Rotation S x) (y : M) {z : ℕ → M} (t : Tendsto z atTop (𝓝 x))
     (lim : Tendsto (fun n => scale n • obs P x (z n)) atTop (𝓝 u)) :
     ∃ j : ℕ → ℕ, Tendsto (fun n => S^[j n] y) atTop (𝓝 x) ∧
       Tendsto (fun n => scale n • obs P x (S^[j n] y)) atTop (𝓝 u) := by

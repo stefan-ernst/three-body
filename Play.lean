@@ -97,7 +97,7 @@ import ThreeBody.ReturnFlight
 import ThreeBody.ReturnPredict
 import ThreeBody.ReturnPairings
 import ThreeBody.ReturnReal
-import ThreeBody.ReturnReadings
+import ThreeBody.ReturnInterpolation
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -898,6 +898,42 @@ open ThreeBody
 #print axioms ReturnRows.ShiftReturns.real
 #print axioms ReturnRows.ShiftReturns.finite
 #print axioms ReturnRows.shifts_predict
+#print axioms PredictionTarget.mixed_bound
+#print axioms ReturnRows.Series.pack
+#print axioms ReturnRows.Series.series_limit
+#print axioms ReturnRows.Series.coeff_bound
+#print axioms ReturnRows.Series.expand
+#print axioms ReturnRows.Series.Windows.states
+#print axioms ReturnRows.Series.States.extend
+#print axioms ReturnRows.Series.States.continuous
+#print axioms ReturnRows.Series.States.rotation
+#print axioms ReturnRows.Series.States.translate
+#print axioms ReturnRows.Series.States.frame
+#print axioms ReturnRows.Series.minimum
+#print axioms ReturnRows.Series.States.landing
+#print axioms ReturnRows.Landing.rays
+#print axioms ReturnRows.Landing.links
+#print axioms ReturnRows.Series.limitRead
+#print axioms ReturnRows.Series.moving
+#print axioms ReturnRows.Series.telescope
+#print axioms ReturnRows.Series.States.cut
+#print axioms ReturnRows.Series.States.variation
+#print axioms ReturnRows.Series.States.increment
+#print axioms ReturnRows.Series.States.near
+#print axioms ReturnRows.Series.States.progression
+#print axioms ReturnRows.Series.States.short
+#print axioms ReturnRows.Series.Along.unit
+#print axioms ReturnRows.Series.States.resolve
+#print axioms ReturnRows.Series.States.recover
+#print axioms ReturnRows.Series.States.analyticSlope
+#print axioms ReturnRows.Series.States.shifts
+#print axioms ReturnRows.ShiftTest.of_links
+#print axioms ReturnRows.Series.States.localLaw
+#print axioms ReturnRows.SeriesReturns.real
+#print axioms ReturnRows.SeriesReturns.finite
+#print axioms ReturnRows.series_predict
+#print axioms ReturnRows.WindowReturns.series
+#print axioms ReturnRows.windows_predict
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common

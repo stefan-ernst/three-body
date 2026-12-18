@@ -1468,6 +1468,101 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Recovering the shift law from uniform state series
+
+**Before implementation, 18 December 2026.** Does a single real
+analytic germ into the sup norm of forward **states**, tested just
+at nearby visits, supply the analytic dependence of R16r? Keep five
+linear observations and rescaled launch returns in every direction.
+No return Jacobians, additive coordinates or analytic limits of
+increments should be inputs. A uniform state series is stronger
+than individual analyticity or a polynomial first-variation bound.
+It gives no control a priori on transverse perturbations.
+
+* [Goldbring, Local H5](https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n2-p10-p.pdf)
+  obtains a compatible Lie structure under local Euclideanity. Here
+  no open chart in the carrier is known, and compatibility with the
+  particular state coordinates matters. [Cartan's theorem as reviewed
+  by Narasimhan](https://www.numdam.org/article/AST_1976__32-33__213_0.pdf)
+  concerns automorphisms of a common bounded complex domain.
+  A state series on visits need not respect composition away from
+  the visits or even take values in that domain.
+* [Gelfreich–Vieiro, Theorem 1](https://arxiv.org/pdf/2411.03188)
+  bounds the error of flow interpolation for a near-identity analytic
+  map on a complex neighborhood. Instead try to recover an exact
+  first variation by telescoping on one real orbit. Compare
+  [R16i](research/R16i.md)'s paper argument: shrinking widths and fast
+  filling on a manifold. Here the width is fixed, at launch only,
+  and the target is a checked sufficient condition.
+* Rechecked [Figueras–Haro 2.9](https://arxiv.org/pdf/2304.10205)
+  (prescribed embedding), [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+  (finite perturbations), [Gao 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  (varying inputs), [AJ at dcfa48c](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  (real velocity), Mathlib `BoundedContinuousFunction.evalCLM`,
+  `IsFoelner.mean` (ultrafilter limit of densities) and
+  [R16r](ThreeBody/ReturnReadings.lean). The needed operators here
+  are limits of vector averages and of the terminal evaluation on
+  the **same** sequence of finite progressions, not invariant means.
+
+**Plan.** Write `w=P(y−x)` and `F(w)=(S^j y)_j`. Evaluation at zero
+time gives the static cut. Use launch rays in the Banach derivative
+to control all shifts at once, hence show projected launch derivatives
+approach the identity at near returns. Repeat a small return of size
+`u/2^n` exactly `2^n` times. The whole progression stays near launch
+for small `u` by the sup norm estimate. Take a common ultralimit of
+the average `H` and terminal evaluation `E` on bounded state records.
+Telescoping should give `DH(w)` applied to the unknown shift equal
+to `E(w)−w`. Invert near zero, then assemble five small independent
+directions. Use R16r for the shared polynomial and signed inertial
+answer. Check qualitative minimality as an alternative to the usual
+transport inputs by propagating the local modulus along finite lags.
+
+**Further reduction, before implementation.** Can five one-sided
+secants at arbitrary scales replace all dyadic rays and global paths?
+[Rockafellar–Wets §§6.1, 6.11](https://sites.math.washington.edu/~rtr/papers/rtr169-VarAnalysis-RockWets.pdf)
+compare contingent directions and gradients at relative extrema;
+Mathlib `TangentCone.Seq` and `IsLocalMinOn.hasFDerivWithinAt_eq_zero`
+give the sequence test and the two-sign conclusion. Spanning
+one-sided directions at one point does not itself exclude a boundary.
+Neither these results nor the finite perturbation software above
+transport both signs to nearby centers. Use limits of evaluations on
+histories to obtain translated secants uniformly in the center. Take
+the inverse shift at a moving base to get the opposite direction.
+Minimize squared projected distance on a small compact patch; near
+launch the five transported columns are independent, forcing the
+minimum to be zero. Decode segments there and localize R16r's path
+argument. No connectedness of the entire mesh closure is implicit.
+
+**Finite tests, before implementation.** Can the uniform series
+itself be derived if for each lag and finite visit prefix separately,
+projected inputs admit bounded holomorphic state interpolation to
+vanishing tolerance? The unit complex ball (rescale observations)
+and value bound must be common. Compare the Montel step in Narasimhan
+above, Mathlib's `tendsto_tsum_of_dominated_convergence` and the
+checked `Chart.radial_coeff`, `Chart.derivative_bound` and
+`PredictionSeries.analytic_series`. Scalar summability in the lag
+is unavailable. Instead pack ultralimits in the prefix index of the
+real multilinear coefficients into the sup norm in the lag index.
+The factorial cancels the derivative loss, giving geometric domination
+on a smaller ball. Test only actual visits; a finite witness is not
+required to agree with a longer one, describe a dynamical system,
+or work on ambient start balls. No cost bound for finding witnesses
+is used. This tests a fixed width, not the shrinking-width argument
+of R16i.
+
+**Result.** [R16s](research/R16s.md) proves the finite-prefix
+implication through `WindowInput.shared` and `WindowInput.binary`.
+The translated secants use completeness of continuous functions on
+the carrier: density transfers the uniform Cauchy estimate from
+history differences. This gives both signs at the minimizer without
+assuming a manifold. The average and endpoint limits are bounded
+linear maps on histories, so no differentiability theorem for an
+abstract group action or approximate flow interpolation is used.
+The fixed complex bound is independent of both prefix and lag; the
+proof does not handle R16i's shrinking widths. Neither AJ's real
+velocity nor a varying-input rank estimate supplies an obstruction
+to the rational fixed-launch implication, which remains open.
+
 ## TB-98 · Pointwise shifts and the mixed return difference
 
 **Before implementation, 18 December 2026.** Can we force a closed

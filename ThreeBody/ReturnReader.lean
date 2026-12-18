@@ -17,14 +17,19 @@ variable {M : Set Z} {p : Body → ℚ} {h : ℚ} {S : M → M} {x : M} {k : ℕ
 def LocalSum (R : Rotation S x) (Q : Z → Five) : Prop :=
   ∀ᶠ z : M × M in 𝓝 (x,x), Q (R.add z.1 z.2) = Q z.1 + Q z.2
 
-theorem short_paths (paths : Paths M L) (hl : 1 ≤ L)
+def Links (x : M) (L : ℝ) : Prop :=
+  ∀ᶠ y in 𝓝 x, ∃ (γ : ℝ → M) (u : ℝ → Z), γ 0 = x ∧ γ 1 = y ∧
+    ∀ t ∈ Icc (0:ℝ) 1, HasDerivWithinAt (fun s => (γ s).val) (u t) (Icc 0 1) t ∧
+      ‖u t‖ ≤ L * dist y x
+
+theorem short_links (paths : Links x L) (hl : 1 ≤ L)
     {V : Set M} (near : V ∈ 𝓝 x) :
     ∀ᶠ y in 𝓝 x, ∃ (γ : ℝ → M) (u : ℝ → Z), γ 0 = x ∧ γ 1 = y ∧
       ∀ t ∈ Icc (0:ℝ) 1, γ t ∈ V ∧ HasDerivWithinAt (fun s => (γ s).val) (u t) (Icc 0 1) t := by
   obtain ⟨ε,he,sub⟩ := Metric.mem_nhds_iff.mp near
   have hp := zero_lt_one.trans_le hl
-  filter_upwards [ball_mem_nhds x (div_pos he hp)] with y hy
-  obtain ⟨γ,u,left,right,path⟩ := paths y x
+  filter_upwards [ball_mem_nhds x (div_pos he hp),paths] with y hy link
+  obtain ⟨γ,u,left,right,path⟩ := link
   refine ⟨γ,u,left,right,fun t ht => ⟨sub ?_,(path t ht).1⟩⟩
   have le := norm_image_sub_le_of_norm_deriv_le_segment'
     (f := fun t => (γ t).val) (f' := u) (fun s hs => (path s hs).1)
@@ -34,6 +39,12 @@ theorem short_paths (paths : Paths M L) (hl : 1 ≤ L)
   apply (mul_le_of_le_one_right (by positivity) ht.2).trans_lt
   rw [mul_comm]
   exact (lt_div_iff₀ hp).mp (mem_ball.mp hy)
+
+theorem short_paths (paths : Paths M L) (hl : 1 ≤ L)
+    {V : Set M} (near : V ∈ 𝓝 x) :
+    ∀ᶠ y in 𝓝 x, ∃ (γ : ℝ → M) (u : ℝ → Z), γ 0 = x ∧ γ 1 = y ∧
+      ∀ t ∈ Icc (0:ℝ) 1, γ t ∈ V ∧ HasDerivWithinAt (fun s => (γ s).val) (u t) (Icc 0 1) t :=
+  short_links (Eventually.of_forall fun y => paths y x) hl near
 
 theorem Carries.localSum (a : Carries p h S A) (m : Mesh p h S k) (R : Rotation S x)
     (paths : Paths M L) (hl : 1 ≤ L) (zero : Q x = 0)

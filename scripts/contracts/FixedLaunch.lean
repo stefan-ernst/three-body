@@ -1,4 +1,4 @@
-import ThreeBody.ReturnReadings
+import ThreeBody.ReturnInterpolation
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -535,4 +535,67 @@ theorem shared (pos : ∀ i, 0 < q.m i) (h : ShiftReturns q σ) : CommonFit q σ
 theorem binary : Inertial ShiftReturns := ReturnRows.shifts_predict
 
 end ShiftInput
+
+namespace WindowInput
+open ReturnRows PredictionTarget
+
+-- Only finitely many launch visits enter each interpolation test.
+-- The functions need not be coherent as the prefix grows.
+def Test {M : Set Z} (S : M → M) (x : M) (P : Z →L[ℝ] Five) : Prop :=
+  ∃ (V : Set M) (C : ℝ), V ∈ 𝓝 x ∧ 0 ≤ C ∧ ∀ l j : ℕ,
+    ∃ f : (Fin 5 → ℂ) → Coord → ℂ,
+      AnalyticOnNhd ℂ f (closedBall 0 1) ∧ (∀ z ∈ closedBall 0 1, ‖f z‖ ≤ C) ∧
+      ∀ i ≤ l, S^[i] x ∈ V →
+        dist (fun b => (f (fun a => (P ((S^[i] x).val - x.val) a : ℂ)) b).re)
+          (S^[j] (S^[i] x)).val ≤ 1/(l+1:ℝ)
+
+def Axes {M : Set Z} (S : M → M) (x : M) (P : Z →L[ℝ] Five) : Prop :=
+  ∀ b : Fin 5, ∃ (i : ℕ → ℕ) (s : ℕ → ℝ), (∀ n, 0 ≤ s n) ∧
+    Tendsto (fun n => S^[i n] x) atTop (𝓝 x) ∧
+    Tendsto (fun n => s n • P ((S^[i n] x).val - x.val)) atTop (𝓝 (Pi.single b 1))
+
+variable (q : Query) (σ : ℚ) (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+  {M : Set Z} [CompactSpace M] (S : M → M) (x : M)
+  (start : x.val = graph q.input.p q.input.v) (mesh : Mesh q.m (σ/2^d) S k)
+  (spin : moment q.m x.val 2 ≠ 0) (P : Z →L[ℝ] Five)
+
+omit [CompactSpace M] in
+theorem exact_states (h : Test S x P) :
+    ∃ F : Five → BoundedContinuousFunction ℕ Z, AnalyticAt ℝ F 0 ∧
+      ∀ᶠ y in 𝓝 x, ∀ i : ℕ, S^[i] x = y → ∀ j : ℕ, F (P (y.val-x.val)) j = (S^[j] y).val := by
+  obtain ⟨F,f⟩ := (show Series.Windows S x P from h).states
+  exact ⟨F,f.hol,f.matchAt⟩
+
+include mesh in
+theorem geometry (minimal : ∀ y : M, DenseRange (fun j : ℕ => S^[j] y))
+    (a : Axes S x P) (h : Test S x P) :
+    ShiftInput.Pointwise S x ∧ ∃ R : ReturnGroup.Rotation S x, ∃ K Q r, LocalLaw R K Q r := by
+  obtain ⟨F,f⟩ := (show Series.Windows S x P from h).states
+  obtain ⟨R⟩ := f.rotation mesh.cont minimal
+  obtain ⟨K,l⟩ := f.landing R a
+  obtain ⟨B,i,t⟩ := f.shifts mesh.cont (l.rays R)
+  exact ⟨⟨P,B,i,t.cut,t.hol,t.base,t.small,t.shifts⟩,R,f.localLaw mesh R a⟩
+
+include hn hk start mesh spin
+
+theorem from_prefixes (minimal : ∀ y : M, DenseRange (fun j : ℕ => S^[j] y))
+    (a : Axes S x P) (h : Test S x P) : WindowReturns q σ :=
+  ⟨M,inferInstance,S,x,d,k,start,hk,hn,mesh,spin,minimal,P,h,a⟩
+
+theorem from_transport (transport : Constrained q.m (σ/2^d) S x ∨ BoundedKernel q.m (σ/2^d) S x)
+    (a : Axes S x P) (h : Test S x P) : WindowReturns q σ := by
+  obtain ⟨R⟩ := mesh.rotation transport
+  exact ⟨M,inferInstance,S,x,d,k,start,hk,hn,mesh,spin,denseFrom R,P,h,a⟩
+
+omit hn hk start mesh spin
+
+theorem rules (pos : ∀ i, 0 < q.m i) (h : WindowReturns q σ) : FiniteRules q σ :=
+  h.series.finite pos
+
+theorem shared (pos : ∀ i, 0 < q.m i) (h : WindowReturns q σ) : CommonFit q σ :=
+  RealInput.shared q σ pos (h.series.real pos)
+
+theorem binary : Inertial WindowReturns := ReturnRows.windows_predict
+
+end WindowInput
 end Review
