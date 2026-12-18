@@ -1,6 +1,10 @@
 module
 
 import SpatialKAM.VerticalLimit
+import LeanPool.FixedSunPlanetaryKAM.Planetary.PGAssembly.ComplexGlue
+import LeanPool.FixedSunPlanetaryKAM.Planetary.PGAssembly.JetsAverage
+import LeanPool.FixedSunPlanetaryKAM.Planetary.SecularForm.Symmetry
+meta import Lean.Util.CollectAxioms
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -160,3 +164,32 @@ open SpatialKAM.RPS
 #print axioms Vertical.limit
 #check five_tori_of_mixed
 #print axioms five_tori_of_mixed
+
+-- The pinned source tree also contains an unsolved challenge statement.
+-- Reject it and check all visible declarations, including upstream lemmas
+-- not yet on the path to the final theorem. A printout alone never fails CI.
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut checked : Nat := 0
+  let mut modules : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if mod == `LeanPool.FixedSunPlanetaryKAM.Challenge then
+      throwError "LeanPool challenge statement imported"
+    if (`LeanPool).isPrefixOf mod || (`SpatialKAM).isPrefixOf mod then
+      modules := modules + 1
+      for decl in data.constNames do
+        if env.contains decl then
+          let extra := (← collectAxioms decl).filter fun ax => !allowed.contains ax
+          unless extra.isEmpty do
+            throwError "{decl} from {mod} depends on {extra}"
+          checked := checked + 1
+  logInfo m!"Checked {checked} declarations from {modules} LeanPool and SpatialKAM modules"
+
+#print axioms KAM.Planetary.compact_real_complexification
+#print axioms KAM.Planetary.holomorphic_parametric_integral_gen
+#print axioms KAM.Planetary.poincare_rotate
+#print axioms KAM.Planetary.poincare_reflect
+#print axioms KAM.Planetary.cell_integral_add
+#print axioms KAM.Planetary.cell_integral_neg

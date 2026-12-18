@@ -524,6 +524,34 @@ no hypothesis on a Gram representation. This agrees with the vertical
 entry of CP (8.6) at the fixed masses. `five_tori_of_mixed` now
 requires the analytic expansion and only the two mixed limits.
 
+**Analytic expansion plan.** CP Appendix B (B.32–39) expands both
+Kepler positions. For the existence and analyticity of the coefficients
+alone we can avoid that expansion. LeanPool at `44167a34`, `PGAssembly`
+[`ComplexGlue`](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Planetary/PGAssembly/ComplexGlue.lean)
+and `JetsParam`, supplies compact real complexification and holomorphic
+integration, but `JetsIdent.realAvg_analyticAt` itself assumes assembled
+PG data and fixes the actions. Apply the two underlying lemmas instead,
+translating a common complex parameter by each real longitude in a
+finite-dimensional linear chart. This gives joint real analyticity of
+the integral at separated circular inputs. LeanPool `SecularForm/Symmetry`
+proves the individual Poincaré rotation and reflection laws and cell
+invariance. Apply these to the projected Newtonian quotient; rotate the
+pole onto the first axis and extract its squared length. The remaining
+ray has a fixed projector and is a line in the four horizontal variables
+and signed pole length. Its second derivative is a quadratic form;
+reflection and pole parity remove the cross blocks. Two binary quadratic
+forms and one scalar then reconstruct the seven Gram coefficients.
+This argument concerns all directions and gives no mixed limits by itself.
+
+**Pinned proof audit.** The extracted `FixedSunPlanetaryKAM` subtree
+has a `sorry` in `Challenge.lean:26` (`problem_fixedSunPlanetaryKAM`).
+The frozen cylinder theorem instead calls its provider and `PGAssembly.Main`.
+Before using the new analytic and symmetry inputs, [Check](kam/Check.lean)
+verified the challenge module was absent and allowed only `propext`,
+`Classical.choice`, `Quot.sound` in the transitive dependencies of
+4,526 visible declarations across 293 imported LeanPool and SpatialKAM
+modules. This includes the six new inputs and `five_tori_of_mixed`.
+
 ## TB-71 · From the cylinder theorem to spatial five-tori
 
 **Before implementation, 18 December 2026.** Which part of the

@@ -423,3 +423,11 @@ differential, pullback, push, average, parity, remainder, eigenframe,
 divisors, spatial jet, midpoint map, seven-mode equation, torsion
 matrix, limit reduction and final implication. The checked
 theorems report only `propext`, `Classical.choice`, `Quot.sound`.
+
+The archive includes the [challenge statement](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Challenge.lean#L26)
+with a `sorry`. It is outside our imports. The cylinder theorem calls
+the [provider](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Provider/Planetary/ProperlyDegenerateKAM.lean),
+which invokes `KAM.Planetary.main`. `kam/Check.lean` rejects the challenge
+module and checks transitive axioms with `Lean.collectAxioms` for every
+visible declaration in the imported LeanPool and SpatialKAM modules.
+Any axiom outside the three above, including `sorryAx`, fails the check.
