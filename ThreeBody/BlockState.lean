@@ -138,12 +138,9 @@ def factor := 1 + 2*F.J*F.J
 
 /-- The flow and Taylor assumptions are uniform on the mesh tubes.
 No mention of a trace, computed approximation or certificate. -/
-structure Bounds (q : Query) : Prop where
+structure Analytic (q : Query) : Prop where
   initial : F.mesh 0 = graph q.input.p q.input.v
   promise : Promise F.mesh F.flow c.n (4*c.u) c.box c.d c.A
-  slack : Slack c.b c.n c.u F.g F.J F.factor F.M
-  padding : F.g ≤ c.u
-  tail : ulp c.D + F.H * ulp c.D ≤ ulp (6*(2*c.u))
   box : ∀ i ≤ 2^c.n, ∀ x, F.tube i x → ∀ j, |x j| ≤ 2^c.box
   origin : ∀ x, F.flow 0 x = x
   along : ∀ i k, i+k ≤ 2^c.n → F.flow k (F.mesh i) = F.mesh (i+k)
@@ -158,6 +155,11 @@ structure Bounds (q : Query) : Prop where
   observe_lip : ∀ i ≤ 2^c.n, ∀ s x y, F.zone i x → F.zone i y →
     ‖F.observe s x - F.observe s y‖ ≤ F.J * ‖x-y‖
   compact : ∀ i ≤ 2^c.n, ∀ s x, F.zone i x → ∀ j, |F.observe s x j| + 1 ≤ F.M
+
+structure Bounds (q : Query) : Prop extends F.Analytic q where
+  slack : Slack c.b c.n c.u F.g F.J F.factor F.M
+  padding : F.g ≤ c.u
+  tail : ulp c.D + F.H * ulp c.D ≤ ulp (6*(2*c.u))
 
 variable {F} {q : Query} (h : F.Bounds q)
 include h

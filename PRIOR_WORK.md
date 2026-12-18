@@ -126,6 +126,25 @@ all layers at once. The extra dyadic bit for the launch perturbation
 is necessary on the `u=0` branch. Neither the height lemmas nor the
 attempt count supplies a finite machine simulation.
 
+**Uniform budgets, before implementation.** [R16 §§1,3–5](research/R16.md)
+and [ChartBudget](ThreeBody/ChartBudget.lean) use a quadratic lower
+threshold on `s` and compare dyadic scales. Neither pays the actual
+`Size` and `Form` losses. For polynomial input scale `t` bounding
+mesh bits, depth, precision and logs of the analytic majorants, use
+`g=t²`, `k=4g`, `u=t⁴`. A fixed polynomial in `2^O(t)` is still
+bounded by `2^g` for all sufficiently large `t`. Use this for both
+integer widths and analytic perturbation factors, uniformly over
+the data. See TB-70 comment 6540.
+
+**Result.** [Uniform.search](ThreeBody/BlockUniform.lean) gives a
+polynomial attempt bound and the signed-date correctness conclusion
+for a uniform promise. [Uniform.scheduled](ThreeBody/BlockUniform.lean)
+needs only one sufficiently large finite horizon. The numerical
+inequalities follow from the growth hypotheses; no checker outcome
+is assumed. See [the exact quantifiers](research/R16-learn.md#8-polynomially-many-trials).
+The gap to the binary machine models above is now the cost of
+executing the trials, not finding a polynomially bounded good index.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed

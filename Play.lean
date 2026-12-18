@@ -2,7 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockReadBits
+import ThreeBody.BlockUniform
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
@@ -140,6 +140,18 @@ open ThreeBody
 #print axioms BlockLearn.Heights.verifier
 #print axioms BlockLearn.Heights.readout
 #print axioms BlockLearn.Heights.trial
+#check BlockLearn.Setup.Data.Analytic.mk
+#check BlockLearn.Uniform.Range.mk
+#check BlockLearn.Uniform.Promised.mk
+#print BlockLearn.Uniform.Horizon
+#print BlockLearn.Uniform.Result
+#check BlockLearn.Uniform.scheduled
+#check BlockLearn.Uniform.search
+#print axioms BlockLearn.Uniform.threshold
+#print axioms BlockLearn.Uniform.bounds
+#print axioms BlockLearn.Uniform.small_error
+#print axioms BlockLearn.Uniform.funds
+#print axioms BlockLearn.Uniform.search
 
 #check Chart.Tubes.mk
 #check Chart.common

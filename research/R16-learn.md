@@ -9,12 +9,18 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
+**Version 4, 18 December 2026.** [Uniform.search](../ThreeBody/BlockUniform.lean)
+proves that the query-only program returns a passing certificate in a
+polynomial number of attempts, uniformly over the family in §8. Its
+answer has Euclidean error at most `2^(−p)`. The binary execution cost
+of the attempts is still open.
+
 **[Version 2, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/ea71148fe699fd90ea43b2fd677f087423529453/research/R16-learn.md).** [Form.success](../ThreeBody/BlockSuccess.lean)
 proves acceptance for one fixed set of integer budgets. The hypotheses
 are (P), flow and Taylor estimates, bounds on the true variation,
 single-cell analytic majorants, and explicit scalar inequalities.
 Neither the constructor nor the hypotheses require a successful run
-as an input. Uniform budget selection and polynomial bit time remain open.
+as an input.
 
 `Setup.state_column` constructs a rational
 TB-69 `Column` for each Taylor coefficient of each of the 21 state
@@ -240,7 +246,7 @@ branch; the check is mandatory even on branches where clipping occurs.
 
 ## 7. Operand heights on every attempt
 
-**Version 3, 18 December 2026.** [Heights.trial](../ThreeBody/BlockReadBits.lean)
+**[Version 3, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/5f9c1003274bc2f98cebb31303132b8f4ed9f124/research/R16-learn.md).** [Heights.trial](../ThreeBody/BlockReadBits.lean)
 applies to **every** trial number. It uses just `InputBits q h`, a
 bound on the reduced numerators and denominators of the masses,
 positions, velocities and date. In [BlockBits](../ThreeBody/BlockBits.lean),
@@ -286,9 +292,48 @@ divide `d`. Addition on one grid needs no denominator enlargement.
   the two actual sample dates and the answer. A failed horizon may
   leave the sampling point outside the unit cell.
 
+## 8. Polynomially many trials
+
+The [finite theorem](../ThreeBody/BlockUniform.lean) `Uniform.scheduled`
+needs just **one** finite horizon at one sufficiently large scale `t`.
+The uniform version `Uniform.search` fixes two natural exponents `r,d`
+for the whole family. Put `N=B+bits(T)+p+1`, where `B` bounds launch
+heights and `bits(T)` counts the absolute numerator and denominator
+digits plus a sign. Assume positive masses and distinct initial
+positions. For each `t≥(N+4)^d`, require a horizon covering `|T|`
+with these bounds:
+
+* `t≥4`, `n,depth≤t`, `u=t⁴`, `g=t²`. The box exponent, (P) degree
+  and log height and the two corresponding local polynomial budgets
+  are at most `t^r`. The (P) precision is `s=4t⁴`, above `(n+1)²`.
+* [Data.Analytic](../ThreeBody/BlockState.lean) is exactly (P) and the
+  flow and cell hypotheses of §1, without the scalar slack inequalities.
+  Require [Data.Variation](../ThreeBody/BlockDifference.lean) and
+  `Form.Local` from §5. Bound `J,M`, the cell tail constant and the
+  local jet majorant by `2^t`. These are bounds on mathematical
+  witnesses; no estimate of any learned array is assumed.
+
+Here is the proof of simultaneous slack. [Modest](../ThreeBody/BlockGrowth.lean)
+means bounded between zero and `2^(Ct)` for a constant independent of
+all the witnesses. Addition, maximum, multiplication and fixed powers
+preserve this property. [Uniform.threshold](../ThreeBody/BlockThreshold.lean)
+therefore gives **one** `T₀` above which each price, propagation factor,
+repair factor and dictionary loss fits `S=2^(t²)`. It works for any
+putative error in `[0,1]`. First use zero to bound the repair losses,
+then substitute the true upper bound. [Uniform.small_error and funds](../ThreeBody/BlockFund.lean)
+give `E≤S⁻³²` and pay all four tests at `k=4t²`. In particular
+`radius²=S⁻³²` too; even three terms of size `S² S⁻³²` fit
+`1/(16 S²⁴)`. Neither `Funding` nor `Slack` is left as a premise.
+
+Take `t=T₀+(N+4)^d+N+4`. The successful tuple fits `t⁴+t^r`, hence
+the counter stops within `(t⁴+t^r+1)^16` attempts. `Uniform.Result`
+includes the rejection prefix, the actual accepted certificate, §7
+bounds on every trial through that index and the ordinary existence,
+uniqueness and accuracy conclusion of `BlockCheck.sound`. The counter
+receives none of the constants or the polynomial.
+
 ## Remaining implication
 
-Derive successful integer budgets uniformly over the promised family.
 Prove polynomial binary execution for construction, the actual verifier,
 readout and scheduling. The height bounds above describe mathematical
 operands. They do not count normalization, indexing, table materialization
