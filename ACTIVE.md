@@ -16,12 +16,20 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-110 · Second derivatives in a shrinking tube.** [R19f](research/R19f.md)
+uses unequal probe lengths when one direction is tangent to the
+carrier. A polynomial tangent bound at every mesh duration gives
+the full Hessian; uniform state width across rational dates implies
+this bound. Can a single doubling ladder handle two transverse
+directions without that extra hypothesis?
+[Lean reductions](ThreeBody/EndpointArea.lean) ·
+[Comparison](PRIOR_WORK.md#tb-110--second-derivatives-from-a-thin-endpoint-fit).
+
 **TB-105 · Room for local probes.** [R19e](research/R19e.md)
 thickens the coarse endpoint domains before restriction to the leaf.
 Both halves start inside the next buffer. R20b tubes give two
 derivatives; the drifting spatial grid also gives local full phases.
-Can the weaker dyadic width in R20c §1 pay for a second derivative
-when the probe radius shrinks with accuracy?
+Under R20c §1 the buffer gives a first derivative.
 [Lean induction](ThreeBody/EndpointBuffer.lean) ·
 [Comparison](PRIOR_WORK.md#tb-105--local-probe-domains-from-a-coarse-endpoint-proof).
 
