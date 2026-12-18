@@ -23,6 +23,63 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-86 · One affordable spatial block
+
+**Before implementation, 18 December 2026.** Can one launch supply a
+whole physical block and its backward kernel with enough coefficient
+slack to pay [the exact tests](research/R16-check.md#what-is-checked)?
+[Biscani & Izzo §2, (3)–(7)](https://arxiv.org/pdf/2105.00800)
+generate normalized derivatives from a smooth explicit ODE by arithmetic
+on a decomposition, avoiding symbolic differentiation. Their numerical
+step selection and energy tests do not enclose our endpoint.
+[Kapela et al.](https://arxiv.org/pdf/2010.07097) cover rigorous flow
+and derivative enclosures on sets for programmable smooth fields.
+CAPD's [OdeSolver::encloseC1Map](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/dynsys/OdeSolver.hpp)
+computes Taylor jets and approves a remainder for a step. Neither
+step cost prices a rational two-time kernel and its collected powers.
+
+At [dcfa48c](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialFormula.lean#L48-L70),
+`spatial_series` starts at distinct positions; `at_time` needs event
+membership and `tail` depends on the disk argument. This gives no
+physical-date coefficient budget here. [TB-73](research/R16-integration.md)
+gives no usable launch cutoff. [TB-70 §§5–6,14](research/R16-learn.md)
+pay for a sufficient search under analytic hypotheses. Instead specialize
+[TB-69](ThreeBody/BlockCheck.lean) to depth zero: one word, no joins,
+one scalar per power. Integrate the formal backward equation by total
+degree, fixing the pure target term by the diagonal. Decide the full
+residual after rounding, retaining even cancelled keys. No Taylor tail
+estimate, supplied trajectory or identification of a good grid point
+is needed if this passes.
+
+**One finite check, fixed in advance.** `G=1`, masses `(1/2,1/16,1/16)`,
+positions `(0,0,0),(1,0,0),(0,4,0)`, velocities
+`(0,0,0),(0,0,3/4),(-3/8,0,0)`, `T=+1,p=32` (inner circular
+reference angle 3/4 radian). Try once: `n=d=0`, width one, state 96,
+Jacobian 48, total kernel degree 36, floor to 112 fractional bits;
+`(r,δ,M,ε,B)=(2^-46,2^-112,2^17,1/8,2^-66)`. Claim: all rational
+tests pass, with inner relative endpoint z above 3/5. Allow 120 s
+production including checking and 300 s independent replay, 2 GiB
+peak per process, 32 MiB certificate. Stop at rejection, disagreement,
+cap or completion; report any failed inequality, no trajectory tuning
+or parameter sweep. Check by integer convolution and a separate residual
+calculation. TB-85/88 own portable Lean replay and Go measurements.
+
+**Result.** [R16-block v1](research/R16-block.md) and the
+[integer witness](research/r16_block.py) passed on the first and only
+proposal. The full coefficient tests, including the nonlinear box and
+the high-degree product tail, give defect `<2⁻⁷⁶`, backward `<2⁻⁵¹`,
+kernel `18981/16` and zero diagonal error after the respective key
+counts. The relative z is between 0.681 and 0.682. Proposal plus
+arithmetic check took 11.49 s, peak RSS 50,593,792 bytes, packed
+coefficients 5,338,992 bytes. This checks the singleton-word reduction
+on paper and in Python; the Lean theorem is the existing implication
+from `BlockCheck.check`. The literal expanded checker lists and TB-70
+cofactor wire exceed the caps (§6). The result relies on exact early
+collection, not on CAPD remainder control, numerical energy conservation,
+the pinned disk tail or a practical cutoff in the uniform theorem.
+The next verification step is to replay this shape in Lean with the
+same syntactic support, including zero coefficients.
+
 ## TB-84 · Exceptional sets on the incoming parabolic graph
 
 **Before implementation, 18 December 2026.** Which failure sets in

@@ -308,6 +308,12 @@ fine dyadic grid in a fixed cube, through `2^⌊B/5⌋` in both directions
 at all precisions. [Reproduce](research/R16-integration.md#reproduction).
 [Comparison](PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem).
 
+**TB-86 · One spatial prediction.** [R16-block](research/R16-block.md)
+gives a launch-only proposal for about 43° of inner orbital motion
+at `p=32`. The [integer check](research/r16_block.py) passes on one
+unit block. TB-85 needs singleton-word replay with early coefficient
+collection; TB-88 has the [Go budget](research/R16-block.md#5-resource-ledger-and-go-handoff).
+
 **TB-66 · After frequency drift.** [R16d](research/R16d.md) extends
 the date scale to `exp(c 2^(B/m))` on paper. A finite Birkhoff
 normal form at the actual transformed action supplies the reference
