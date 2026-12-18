@@ -155,6 +155,12 @@ physical soundness through the three-state integer formula.
 `one_family` requires the same equations for all nonzero signed dates,
 precisions and depths. `relative_domain` requires ordinary-domain
 completeness for every pair of degree caps.
+`short_mask` checks the encoded constraint on all three states against
+every short row of the full space. `relative_search` spells out the hidden cofactor law, generator
+heights, relative rules and pointwise separation. It requires polynomial
+decision and guard lengths through first acceptance, the guarded
+integer check, full invariant support and physical prediction.
+`relative_local` checks nonvacuity on a signed interval.
 The foundation [EulerOrder](contracts/EulerOrder.lean) contract fixes
 the exact rational launch, integer dates and precision 88. It requires
 existence, an order bound for every passing record, and superpolynomial

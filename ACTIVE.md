@@ -119,8 +119,11 @@ short passing record force this separation at affordable degree and height?
 proves that even a direct rotation forces `s>3N` at integer time `N`
 for the unrestricted base test. [§16](research/R20a.md#16-one-equation-space-for-all-nonzero-dates)
 selects one space of rational launch equations for all nonzero signed
-dates under generator and cofactor degree caps. Can we bound its bit
-cost and discover the remaining inequalities on its zero set?
+dates under generator and cofactor degree caps.
+[§17](research/R20a.md#17-learning-inequalities-on-a-hidden-invariant-set)
+learns the remaining inequalities under relative separation. Short
+equations suffice for polynomial decision interaction. Can we compute
+the required rows at bounded bit cost and derive separation from motion?
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.

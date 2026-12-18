@@ -49,6 +49,7 @@ import ThreeBody.EndpointPatternCount
 import ThreeBody.EndpointHullLocal
 import ThreeBody.EndpointSwitch
 import ThreeBody.EndpointRelative
+import ThreeBody.EndpointRestrictedScan
 import ThreeBody.BlockLaunchCost
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
@@ -247,6 +248,10 @@ open ThreeBody
 #print axioms EndpointDiscovery.Equations.uniform
 #print axioms EndpointDiscovery.Equations.all_dates
 #print axioms EndpointDiscovery.Equations.complete
+#print axioms EndpointDiscovery.Restricted.strengthen
+#print axioms EndpointDiscovery.Restricted.mask_size
+#print axioms EndpointDiscovery.Restricted.first_acceptance
+#print axioms EndpointDiscovery.Restricted.baseline
 #print axioms EndpointDiscovery.Patterns.complete
 #print axioms EndpointDiscovery.Rounding.recover_ok
 #print axioms EndpointDiscovery.Patterns.success

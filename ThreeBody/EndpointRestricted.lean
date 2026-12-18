@@ -97,14 +97,16 @@ structure BasisFor (q : Query) (d : ℕ) where
   rows : Fin n → LocalPoly
   count : n ≤ (d+1)^21
   short : ∀ i, Storage.Short d d (rows i)
+  span : Submodule.span ℚ (Set.range rows) = Submodule.span ℚ (shortRows q d)
+  independent : LinearIndependent ℚ rows
   spec : ∀ x, zone q d x ↔ ∀ i, MvPolynomial.aeval x (rows i) = 0
 
 def basis (q : Query) (d : ℕ) : BasisFor q d := Classical.choice (by
   have le : Submodule.span ℚ (shortRows q d) ≤ window d := by
     exact Submodule.span_le.mpr fun _ hp => ((fixed q q.T d d).1 hp.1).1
   have := Submodule.finiteDimensional_of_le le
-  obtain ⟨g,mem,span,_⟩ := Submodule.exists_fun_fin_finrank_span_eq ℚ (shortRows q d)
-  refine ⟨⟨_,g,(Submodule.finrank_mono le).trans (round_bound d),fun i => (mem i).2,?_⟩⟩
+  obtain ⟨g,mem,span,ind⟩ := Submodule.exists_fun_fin_finrank_span_eq ℚ (shortRows q d)
+  refine ⟨⟨_,g,(Submodule.finrank_mono le).trans (round_bound d),fun i => (mem i).2,span,ind,?_⟩⟩
   intro x
   refine ⟨fun h i => h _ (mem i),fun h p hp => ?_⟩
   have sub : Submodule.span ℚ (Set.range g) ≤

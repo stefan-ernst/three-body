@@ -1570,6 +1570,15 @@ full space. Apply `Relative.restrict` towards the full invariant after
 training. Price only the short subbasis with §6's sign bounds. Selecting
 it by abstract linear algebra gives no binary construction bound.
 
+**Result v17.** [§17](research/R20a.md#17-learning-inequalities-on-a-hidden-invariant-set)
+proves the two inclusions and polynomial decision interaction through
+first acceptance, including the masks at failed guesses. It suffices
+to bound generator heights; no cofactor height or row-count premise.
+The differential-cut comparison applies to the full space, not
+necessarily to the intermediate training set. Basu still concerns
+the expanded questions. Selecting short rows, intermediate bit costs,
+real decisions and deriving the relative geometric promise remain open.
+
 ## TB-122 · The same launch with an exact circle constraint
 
 **Before formalization.** [AA](foundation/three-body-lean/docs/drafts/fast_forecast.md#an-input-precision-obstruction)

@@ -16,6 +16,7 @@ import ThreeBody.EndpointRobustSize
 import ThreeBody.EndpointPatternCount
 import ThreeBody.EndpointHullLocal
 import ThreeBody.EndpointRelative
+import ThreeBody.EndpointRestrictedScan
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -598,6 +599,95 @@ theorem one_family (q : Query) (d b : ℕ) :
   intro T ne p c r
   rw [agrees]
   exact (ok T ne p c).1
+
+theorem short_mask (q : Query) (d : ℕ) (v : Fin 3 → Coord → ℝ) :
+    (Restricted.basis q d).n ≤ (d+1)^21 ∧
+    (eval v (Restricted.mask q d) ↔
+      ∀ a, ∀ p ∈ Equations.learn q q.T d d, p.totalDegree ≤ d →
+        (∀ e, height d (p.coeff e)) → MvPolynomial.aeval (v a) p = 0) := by
+  refine ⟨(Restricted.basis q d).count,?_⟩
+  have agreesAt (f : Signs.Formula) : eval v f ↔ Signs.meaning v f := by
+    induction f <;> simp_all [eval,Signs.meaning]
+  rw [agreesAt]
+  simp only [Restricted.mask,Signs.each_iff,Equations.equations_iff,← (Restricted.basis q d).spec]
+  exact ⟨fun h a p mem deg ht => h a p ⟨mem,deg,fun e => ⟨(ht e).1,(ht e).2⟩⟩,
+    fun h a p hp => h a p hp.1 hp.2.degree (fun e => ⟨(hp.2.coeff e).num,(hp.2.coeff e).den⟩)⟩
+
+-- No height on the cofactor matrix, bound on the number of rows,
+-- supplied equations or separators, or rule premise off the hidden set.
+theorem relative_search :
+    ∃ W C S G : Polynomial ℕ, ∀ (q : Query) (o : Tape → Bool),
+      (∀ f, o (Signs.wire.put f) = true ↔ ∃ v, eval v f) →
+      ∀ (d l m r t D H N h : ℕ) (g : Fin l → MvPolynomial Coord ℚ)
+        (U : Fin l → Fin l → MvPolynomial Coord ℚ)
+        (A E : ℕ × Bool → Z → Z → Prop) (z : Answer),
+      (∀ i, (g i).totalDegree ≤ d ∧ ∀ e, height d ((g i).coeff e)) →
+      (∀ i j, (U i j).totalDegree ≤ d) →
+      (∀ i, MvPolynomial.aeval (EndpointRelation.start q) (g i) = 0) →
+      (∀ i, MvPolynomial.mkDerivation ℚ (Signs.vector q.m q.T) (g i) = ∑ j, U i j * g j) →
+      let V := fun x : Z => valid x ∧ ∀ i, MvPolynomial.aeval x (g i) = 0
+      (∀ i, 0 < q.m i) → (∀ i j, i ≠ j → 0 < q.square i j) →
+      BlockLearn.Cell.Safe q.m (q.T/2^m) ((2:ℝ)^r) →
+      (∀ i, height h (z i)) → 0 < N →
+      (∀ k x y, A k x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r) →
+      (∀ k x y, V x → V y → (k.2 = false → x = y) → ¬ E k x y →
+        ∃ P : MvPolynomial (Coord ⊕ Coord) ℝ, P.totalDegree ≤ D ∧
+          (∑ e ∈ P.support, |P.coeff e|) ≤ 2^H ∧
+          (∀ u v, A k u v → |value r u v P| ≤ 1) ∧
+          1+1/(N:ℝ) < |value r x y P|) →
+      A (m,false) (EndpointRelation.start q) (EndpointRelation.start q) →
+      (∀ x, V x → E (0,false) x x → ‖x‖+1 ≤ 2^r) →
+      (∀ j < m, ∀ x, V x → E (j+1,false) x x → A (j,false) x x) →
+      (∀ j < m, ∀ x y, V x → V y → E (j+1,false) x x → E (j,true) x y → A (j,false) y y) →
+      (∀ j < m, ∀ x y w, V x → V y → V w → E (j+1,false) x x →
+        E (j,true) x y → E (j,true) y w → A (j+1,true) x w) →
+      (∀ x y, V x → E (0,false) x x → V y →
+        (∀ i, |(∑ l ∈ Finset.range (t+1), MvPolynomial.eval x
+          (BlockLearn.Cell.poly q.m (q.T/2^m) l i)) - y i| ≤ (2:ℝ)^r * (1/2^t)) →
+        A (0,true) x y) →
+      (∀ y, V y → E (m,true) (EndpointRelation.start q) y →
+        ∀ i, |y (.inl i) - (z i:ℝ)| ≤ 1/(10*2^q.p)) →
+      let boost := N*(1024*(D+N+1))
+      let b := max d (m+r+t+boost*D+H*boost+h)
+      let u := (query.put q).length+b
+      ∃ n ≤ b, (∀ i < n, Restricted.scan q i o = none) ∧
+        Patterns.Reads (W.eval u) (C.eval u) (Restricted.scan q n) ∧
+        ∃ e, Restricted.scan q n o = some e ∧ (Storage.recordWire.put e).length ≤ S.eval u ∧
+          ∃ j ≤ n, (Signs.wire.put (Restricted.mask q j)).length ≤ G.eval j ∧
+            (¬ ∃ v, eval v ((Restricted.mask q j).both (Signs.violation q e))) ∧
+            Equations.Supported q e j j ∧ predicts q e.answer := by
+  refine ⟨Restricted.widthCost,Restricted.countCost,Hull.dataCost.comp Hull.budget,
+    Restricted.maskCost,?_⟩
+  intro q o ok d l m r t D H N h g U A E z rows mult pin law V
+    mass apart safe ans pos cube sep launch room nest mid join base last
+  have truth : Signs.Answers o := fun f => (ok f).trans (agrees f)
+  have short : ∀ i, Storage.Short d d (g i) :=
+    fun i => ⟨(rows i).1,fun e => ⟨((rows i).2 e).1,((rows i).2 e).2⟩⟩
+  have small : ∀ i, BlockLearn.Bits h (z i) := fun i => ⟨(ans i).1,(ans i).2⟩
+  obtain ⟨n,le,miss,tree,e,win,size,j,hj,mask,pass,x,v,sol,unique,err⟩ :=
+    Restricted.first_acceptance (m := m) (t := t) (r := r) (D₀ := D) (H := H) (E := E)
+      truth g U short mult pin law ⟨mass,apart,safe,launch,room,nest,mid,join,base,last⟩
+      small pos cube sep
+  refine ⟨n,le,miss,tree,e,win,size,j,hj,mask,?_,
+    Equations.supported_iff.mpr (Restricted.strengthen pass),x,v,(arc ..).mp sol,
+    fun y u a => unique y u ((arc ..).mpr a),(readout ..).mp err⟩
+  rw [agrees]
+  exact (Equations.check_iff _ _ (Restricted.basis q j).spec (Restricted.initial q j)).mpr pass
+
+theorem relative_local (q : Query) (mass : ∀ i, 0 < q.m i)
+    (apart : ∀ i j, i ≠ j → 0 < q.square i j) (m : ℕ) :
+    ∃ (k : ℕ) (δ : ℝ), 0 < δ ∧ ∀ T : ℚ, |(T:ℝ)| < δ →
+      ∀ o : Tape → Bool, (∀ f, o (Signs.wire.put f) = true ↔ ∃ z, eval z f) →
+      let input := {q with T := T}
+      ∃ e, Restricted.scan input k o = some e ∧ predicts input e.answer := by
+  obtain ⟨B,δ,pos,locality⟩ := Hull.Affine.local_margin q mass apart m
+  refine ⟨Hull.Affine.order B m q.p,δ,pos,?_⟩
+  intro T small o ok input
+  have truth : Signs.Answers o := fun f => (ok f).trans (agrees f)
+  obtain ⟨e,win⟩ := Restricted.baseline truth (locality T small).2.2 0
+  rw [Nat.zero_max] at win
+  obtain ⟨_,_,_,_,x,v,sol,unique,err⟩ := Restricted.accepted truth win
+  exact ⟨e,win,x,v,(arc ..).mp sol,fun y u a => unique y u ((arc ..).mpr a),(readout ..).mp err⟩
 
 end IntegerSigns
 
