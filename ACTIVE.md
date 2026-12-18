@@ -246,6 +246,13 @@ sufficient derivative test in one section direction for both signs.
 [Lean](ThreeBody/ShapeDrift.lean) ·
 [Comparison](PRIOR_WORK.md#tb-56--count-the-distance-frequencies-first).
 
+**TB-58 · Repeated returns.** [R14e](research/R14e.md) records the
+Lean proofs of the two-copy cover, finite mesh and signed physical
+certificate. The number of starts is bounded independently of the
+digit. The cost of a string check at one start is open, as is the
+launch-only constructor. [Bit target](ThreeBody/ReturnTarget.lean) ·
+[Contracts](scripts/contracts/Returns.lean).
+
 **TB-56 · Local returns.** [R14a](research/R14a.md) checks each
 kind of return on a shrinking phase box. On analytic two-frequency
 tori with the stated lattice bound, real polynomial growth after
