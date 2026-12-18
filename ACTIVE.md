@@ -16,6 +16,16 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-132 · Below the leading phase error.** [R20a-window](research/R20a-window.md)
+gives all 18 coordinates to any requested precision through
+`|T|ε²≤14` for a rational vertical kick of the Euler circle.
+Opposite oscillations bound a complex neighborhood of every
+allowed start. One rational matrix then supplies the flow's
+Taylor polynomials by rounded squaring. [Lean](ThreeBody/KickWindow.lean)
+checks the mode, jet and join estimates; the physical construction
+and polynomial bit bound are on paper. Can a reference obtained
+from launch give the same control at unbounded dates for one kick?
+
 **TB-127 · Read one date without bounding every tangent.** [R16w](research/R16w.md)
 drops (T) from R16g for endpoint cost on paper. Keep the analytic
 closure, real growth and high-order dyadic test (J), with a shape-only

@@ -1,6 +1,6 @@
 # R20a-window · Arbitrary precision through the isosceles phase shift
 
-Version 1 · 18 December 2026 · TB-132 · [Comparison](../PRIOR_WORK.md#tb-132--arbitrary-precision-on-the-inverse-square-kick-window) ·
+[Version 1](https://github.com/stefan-ernst/three-body/blob/f2528028a2283b3642df86a72c52d60d098a7db3/research/R20a-window.md) · 18 December 2026 · TB-132 · [Comparison](../PRIOR_WORK.md#tb-132--arbitrary-precision-on-the-inverse-square-kick-window) ·
 [Lean](../ThreeBody/KickWindow.lean) · [Contract](../scripts/contracts/KickWindow.lean)
 
 **Question.** At the dates of TB-131, can the original equations
