@@ -33,14 +33,14 @@ constraint with exponential transverse growth?
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16f](research/R16f.md)
-uses the Newtonian clock and a one-step transverse metric estimate
-to compare different starts. At rank equality this gives one
-polynomial on the union without an assumed translation. Does real
-polynomial growth alone force enough regularity for prediction?
-[Lean product comparison](ThreeBody/ReturnConnection.lean) ·
-[Changing widths](ThreeBody/ReturnPromise.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--comparing-nearby-newtonian-returns).
+**TB-98 · Comparing nearby returns.** [R16g](research/R16g.md)
+derives shared approximation on analytic closures from polylogarithmic
+tangent growth and a real derivative estimate at doubling times.
+Fast mesh filling makes both necessary and recovers [R16f](research/R16f.md)'s
+metric at rank equality. What forces these bounds for a Newtonian ray?
+[Lean source estimates](ThreeBody/ReturnSource.lean) ·
+[Sampling](ThreeBody/ReturnSampling.lean) ·
+[Comparison](PRIOR_WORK.md#tb-98--testing-real-derivatives-at-dyadic-times).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
