@@ -9534,6 +9534,65 @@ The oracle precision bound does not apply to exact rational inputs. [Archived re
 
 Finite Liouvillian formulas fail; numerical Kepler inversion remains available. [Archived record](archive/PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded)
 
+## TB-134 · Curvature of a physical frequency on the similarity grid
+
+**Before formalization, 18 December 2026.** [R22a §5](research/R22a.md)
+loses the rotation-only second moment at `N^(−3/2)`. Can we instead
+bound **pairs of actual rows in the same frequency bin**, on the
+prescribed grid? This would test a shared linear representation on
+exactly the changing-shape inputs with inexpensive individual queries.
+
+* [Bounemoura–Farré, Thm 1 (3.1)–(3.3)](https://arxiv.org/pdf/2105.01297)
+  supplies a complex normal form at each small radius around one
+  analytic Diophantine torus. [R17 §3](paper/shared-curves.typ) uses
+  it for one shifted tone. Neither requires compatible charts across
+  witnesses. (3.3) alone is a finite-order statement about the
+  Hamiltonian, not smooth convergence of the physical frequency.
+* [Huang §§2,5](https://arxiv.org/pdf/1711.01390) uses Poisson
+  summation and stationary phase for rational points near curved
+  hypersurfaces, including a near-equality application to powers.
+  Here the denominator is fixed, the phase is not a monomial and
+  only **partial** curvature is available. Use a smooth upper count
+  on the full grid before restricting to successful rows. Mathlib's
+  [Poisson file](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Fourier/PoissonSummation.lean)
+  concerns periodization, not this uniform pair estimate.
+* [TB-72](#tb-72--shared-time-curves-on-the-successful-grid)
+  compares Gao's continuous-volume theorem and figure software.
+  [SharedCurves](ThreeBody/SharedCurves.lean) checks orthonormal
+  projection budgets, padded samples and injective incidence arrays.
+  Repeated bins require a different loss estimate. The
+  [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  supplies an ordinary series and unique time inverse, not a shared
+  frequency field or a time-rank guarantee.
+
+**Decision.** Compare two normal forms throughout an overlapping
+real ball, where they must both predict the same signal, then sum
+smooth cutoffs of differences between successive radii. Test the
+resulting Hessian on rotations and scale. A collinear gradient
+would lose a rotation; challenge this by transporting its canonical
+dual along a moving triangle. Four curved directions would give an
+integrable squared grid sum through `N^(8/5)`, provided the shifted
+line agrees to better than one such bin. Use the R22a costs unchanged;
+the field, witnesses and oscillatory sums are proof data only.
+
+**Result.** [R22b](research/R22b.md) goes further on paper. The
+time derivative gives a fifth direction somewhere on every short
+generic witness arc. The symplectic dual of the gradient obeys
+the [Newtonian variation](ThreeBody/LaunchVariation.lean). If its
+motion were only rotation and scaling, either its label ratios
+would be fixed or its acceleration harmonic. Separate the three
+complex branch loci in a high-speed, rescaled free limit to witness
+nonzero finite jet minors excluding both. [Mityagin, Prop. 0](https://arxiv.org/pdf/1512.07276)
+then discards their analytic zero sets. The fixed-denominator
+pair budget becomes `O(N²⁴/K)` through `K=N^(5/3)`, beyond the
+inverse proximity radius: the smooth line agrees with the shifted
+one to every algebraic order. [Lean](ThreeBody/FrequencyPairs.lean)
+and the [contract](scripts/contracts/Spectrum.lean) check the
+finite RMS loss inequality from repeated visible bins. The curvature
+and pair counts are on paper. This rules out smaller shared linear
+time libraries on the selected grids, with no improvement in the
+individual horizon or new regularity assumption on the witnesses.
+
 ## TB-130 · Two near coincidences for a scaled rotation
 
 **Before formalization, 18 December 2026.** Can the one physical

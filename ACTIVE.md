@@ -35,12 +35,20 @@ variation left after subtracting the action-dependent phase shear is
 `O(H⁻¹⁷)` relative to identity in normal coordinates. Can real growth
 control the high-order test? [Comparison](PRIOR_WORK.md#tb-127--shape-variations-on-a-fixed-doubling-mesh).
 
+**TB-134 · Five directions of frequency curvature.** [R22b](research/R22b.md)
+compares predictions on overlapping launch balls. The time derivative
+of the frequency gradient supplies a fifth direction beyond rotations
+and scale. On paper, even one relative component needs `Ω(min(H,2^(5B/3)))`
+shared time curves on the fast R22a grids. Can that fifth direction
+also improve proximity to the witnesses?
+[Lean pair inequality](ThreeBody/FrequencyPairs.lean) ·
+[Comparison](PRIOR_WORK.md#tb-134--curvature-of-a-physical-frequency-on-the-similarity-grid).
+
 **TB-130 · Two short matches pin a similarity.** [R22a](research/R22a.md)
 reaches proximity `2^(−3B/2)` on the prescribed grid. The paper
 prediction horizon becomes `exp(c 2^(3B/(2m)))` on an arbitrarily
 high fraction in a chosen changing-shape cube, including R16w's
-fixed-mesh reader. The rank bound keeps the R22 exponent. Can
-bounded motion along the torus supply a fifth parameter?
+fixed-mesh reader. R22b improves the rank bound separately.
 [Lean](ThreeBody/SimilarityGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-130--two-near-coincidences-for-a-scaled-rotation).
 

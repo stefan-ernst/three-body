@@ -121,6 +121,7 @@ import ThreeBody.Scatter
 import ThreeBody.ShapeBlocks
 import ThreeBody.ShapeDrift
 import ThreeBody.SharedCurves
+import ThreeBody.FrequencyPairs
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -1383,6 +1384,7 @@ end
 #print axioms SharedCurves.distinct_bins
 #print axioms SharedCurves.Line.hit
 #print axioms SharedCurves.spectral
+#print axioms FrequencyPairs.samples
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer
