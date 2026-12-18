@@ -48,6 +48,7 @@ import ThreeBody.EndpointRobustSize
 import ThreeBody.EndpointPatternCount
 import ThreeBody.EndpointHullLocal
 import ThreeBody.EndpointSwitch
+import ThreeBody.EndpointRelative
 import ThreeBody.BlockLaunchCost
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
@@ -242,6 +243,9 @@ open ThreeBody
 #print axioms EndpointDiscovery.robust_size
 #print axioms EndpointDiscovery.Switch.obstruction
 #print axioms EndpointDiscovery.Switch.superpolynomial
+#print axioms EndpointDiscovery.Equations.uniform
+#print axioms EndpointDiscovery.Equations.all_dates
+#print axioms EndpointDiscovery.Equations.complete
 #print axioms EndpointDiscovery.Patterns.complete
 #print axioms EndpointDiscovery.Rounding.recover_ok
 #print axioms EndpointDiscovery.Patterns.success

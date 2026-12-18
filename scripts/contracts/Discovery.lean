@@ -15,6 +15,7 @@ import ThreeBody.EndpointOneTime
 import ThreeBody.EndpointRobustSize
 import ThreeBody.EndpointPatternCount
 import ThreeBody.EndpointHullLocal
+import ThreeBody.EndpointRelative
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -556,6 +557,47 @@ theorem hull_local (q : Query) (mass : ∀ i, 0 < q.m i)
   have good := (Hull.accepted truth win).1
   exact ⟨⟨_,hit,by simp only [Hull.proposal,Hull.Job.data,Hull.grid,List.length_ofFn],
     pass,domains _ _ pass⟩,e,win,good,domains _ _ good⟩
+
+-- One generator family before choosing any tables. The comparison
+-- family can have any number of generators and a nonconstant matrix.
+theorem relative (q : Query) (h : ℚ) (d b : ℕ) :
+    Equations.rounds d ≤ (d+1)^21 ∧
+    ∃ n ≤ (d+1)^21, ∃ g : Fin n → MvPolynomial Coord ℚ,
+      (∀ i, (g i).totalDegree ≤ d) ∧
+      (∀ x, Equations.zeroSet (Equations.learn q h d b) x ↔
+        ∀ i, MvPolynomial.aeval x (g i) = 0) ∧
+      ∀ c : Data, step q c = h →
+        ((¬ ∃ v, eval v (Equations.check q c g)) ↔
+          ∃ k, ∃ (f : Fin k → MvPolynomial Coord ℚ) (U : Fin k → Fin k → MvPolynomial Coord ℚ),
+            (∀ i, (f i).totalDegree ≤ d) ∧ (∀ i j, (U i j).totalDegree ≤ b) ∧
+            (∀ i, MvPolynomial.mkDerivation ℚ (Signs.vector q.m h) (f i) =
+              ∑ j, U i j * f j) ∧
+            Equations.Relative q c (fun x => ∀ i, MvPolynomial.aeval x (f i) = 0)) ∧
+        ((¬ ∃ v, eval v (Equations.check q c g)) → predicts q c.answer) := by
+  obtain ⟨n,small,g,deg,eq,works⟩ := Equations.uniform q h d b
+  refine ⟨Equations.round_bound d,n,small,g,deg,eq,fun c e => ?_⟩
+  subst h
+  rw [agrees]
+  refine ⟨(works c rfl).1,fun ok => ?_⟩
+  obtain ⟨x,v,sol,unique,err⟩ := (works c rfl).2 ok
+  exact ⟨x,v,(arc ..).mp sol,fun y u a => unique y u ((arc ..).mpr a),(readout ..).mp err⟩
+
+theorem relative_domain (q : Query) (d b : ℕ) :
+    (∃ x v, motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) ↔
+      ∃ c, Equations.Relative q c (Equations.guard q c d b) := by
+  rw [← Equations.complete]
+  exact exists_congr fun x => exists_congr fun v => (arc q.input q.T x v).symm
+
+theorem one_family (q : Query) (d b : ℕ) :
+    ∃ n ≤ (d+1)^21, ∃ g : Fin n → MvPolynomial Coord ℚ,
+      (∀ i, (g i).totalDegree ≤ d) ∧
+      ∀ T : ℚ, T ≠ 0 → ∀ (p : ℕ) (c : Data), let r := {q with T := T,p := p}
+        (¬ ∃ v, eval v (Equations.check r c g)) ↔ Equations.Supported r c d b := by
+  obtain ⟨n,bound,g,deg,_,ok⟩ := Equations.all_dates q d b
+  refine ⟨n,bound,g,deg,?_⟩
+  intro T ne p c r
+  rw [agrees]
+  exact (ok T ne p c).1
 
 end IntegerSigns
 

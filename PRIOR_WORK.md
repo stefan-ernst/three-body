@@ -1504,6 +1504,39 @@ time in `L+s`. AA's real input theorem alone would not imply it.
 The signed [leaf test](ThreeBody/EndpointLeaf.lean) changes the base
 rule, so the obstruction need not transfer to it.
 
+**Before implementation (TB-108, R20a-i).** [Sankaranarayanan,
+§4, Def. 4.1 and Lemma 4.5](https://home.cs.colorado.edu/~srirams/papers/hscc10a.pdf)
+uses bounded multipliers and finite descending chains. In the displayed
+refinement `p ∈ I, Lp ∈ I`, the derivative must remain in the same
+space. [Boreale, Theorem 1](https://arxiv.org/abs/1708.05377) obtains
+all invariant template instances with ideal stabilization; the
+[Sage implementation](https://github.com/micheleatunifi/postconditions/blob/master/Post.py#L319-L354)
+checks ideal inclusion after linear stabilization, warning if the
+iteration cap intervenes. [Pegasus, §4.4](https://doi.org/10.1007/s10703-020-00355-z)
+contrasts first integrals with nonlinear simultaneous scalar Darboux
+and cofactor search. The foundation supplies exact solutions but no
+such generator for the lifted Newtonian equations.
+
+Decision: use two bounds. Keep degree `D` on the generator side,
+but test the Lie derivative in the span of products of the current
+space with polynomials of degree `B`. Start in the rational kernel
+of evaluation at the actual (possibly irrational) lifted launch.
+Prove a finite rank cutoff, maximality for bounded cofactor systems,
+and propagation on signed cells by the existing sum-of-squares and
+Gronwall proofs. Then restrict every relative table to the stronger
+equations without changing the record. The target is a mathematical
+reduction. Rank descent alone does not bound coefficient heights.
+
+**Result v16.** [§16](research/R20a.md#16-one-equation-space-for-all-nonzero-dates)
+proves the cutoff and equivalence for every table with any finite
+rational cofactor presentation within the two caps. `Equations.all_dates`
+uses one basis at unit step across both signs, every depth and
+precision; `uniform` also handles zero. The guarded violation question
+still uses three states. This does not claim Boreale's completeness
+for arbitrary invariant template instances. The exact kernel, basis
+construction, bit bounds and relative inequality search still need
+an algorithmic proof.
+
 ## TB-122 · The same launch with an exact circle constraint
 
 **Before formalization.** [AA](foundation/three-body-lean/docs/drafts/fast_forecast.md#an-input-precision-obstruction)
@@ -1545,6 +1578,10 @@ Unlike AA, the lower bound holds with a single exact input; unlike a
 prediction lower bound, it disappears on changing the verifier. For
 TB-98 a bound on variations tangent to the equations cannot by itself
 pay for robustness outside them.
+The simultaneous [R20a §16](research/R20a.md#16-one-equation-space-for-all-nonzero-dates)
+selects a bounded-degree equation space abstractly. It does not
+provide these rotation rows; conversely this fixed launch does not
+require a general algorithm for finding a basis.
 
 ## TB-97 · Discovering the domains of a doubling proof
 

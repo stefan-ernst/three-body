@@ -58,7 +58,7 @@ theorem output_iff : meaning v (output q d) ↔
     ∀ i, |v 1 (.inl i) - (d.answer i:ℝ)| ≤ 1/(10*2^q.p) := by
   simp [output,val,coord,Function.uncurry,Query.tolerance]
 
-private theorem tests_iff (ok : gate q d = true) :
+theorem tests_iff (ok : gate q d = true) :
     meaning v (tests q d) ↔
     (v 0 = start q → domain d (top d) (v 0) ∧
       (link d (top d) (v 0) (v 1) →

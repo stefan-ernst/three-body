@@ -144,6 +144,13 @@ cover and numerical bounds from any hit on the same list sequence.
 decision bound from pointwise real polynomial separation, with no
 supplied sign list. `hull_local` requires both the prescribed depth
 and the unrestricted prefix to succeed on a signed interval.
+`relative` fixes the equation family before considering any table
+at the specified signed step. It checks the round and rank bounds,
+equivalence with arbitrary bounded-degree cofactor families, and
+physical soundness through the three-state integer formula.
+`one_family` requires the same equations for all nonzero signed dates,
+precisions and depths. `relative_domain` requires ordinary-domain
+completeness for every pair of degree caps.
 The foundation [EulerOrder](contracts/EulerOrder.lean) contract fixes
 the exact rational launch, integer dates and precision 88. It requires
 existence, an order bound for every passing record, and superpolynomial
