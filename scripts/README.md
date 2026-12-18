@@ -75,6 +75,10 @@ rules, shared fit and signed machine.
 doubled indices and four simultaneous first-order limits. It allows
 the cofactor equations themselves to supply the static cut, checks
 equivalence with R16o and requires both prediction conclusions.
+`RowInput` tests R16q from a one-cell identity at visits and eventual
+joint rank, or from velocity transport with R16o's growth alternatives.
+It checks the state tests, minimality on the rank branch, the finite
+rules, the shared polynomial and the timed inertial answer.
 [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly

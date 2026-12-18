@@ -1347,6 +1347,70 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Five one-step rows and a local primitive
+
+**Before implementation, 18 December 2026.** Can we derive local
+addition from a test on a *single* mesh step, without interpolating
+doubled indices or matching sequences of pairs as in R16p?
+[Cardona–Miranda, Corollary 2.4 and Lemma 3.3](https://arxiv.org/pdf/1712.08156v3)
+use independent closed forms on a compact connected manifold and
+construct such forms on integrable fibers. A diffeomorphism type
+does not give an analytic, time-preserving translation formula.
+[Figueras–Haro 2.9](https://arxiv.org/pdf/2304.10205) starts with
+an invariant embedding. Here the input carrier need not be a
+manifold. The desired rows need only have a closed analytic extension
+near launch; away from launch test their transport on velocities.
+Compare [R16f](research/R16f.md)'s approximate metrics (paper) with
+these exact rows. [Mathlib's convex Poincaré lemma](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/CurveIntegral/Poincare.lean#L376-L384)
+gives a differentiable primitive; prove its analyticity by integrating
+the power series on radial segments. [ReturnPaths](ThreeBody/ReturnPaths.lean)
+controls path lengths and [R16p](research/R16p.md) supplies the
+rank and inversion pattern. Rechecked [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+(finite perturbation growth), [Gao 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+(varying inputs) and [AJ at dcfa48c](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+(a real velocity code). These neither construct invariant rows
+from growth nor rule out the fixed rational prediction target.
+
+**Plan.** Use the existing restricted-growth alternatives for a
+topological action. Also test whether a uniform comparison between
+velocity and row norms gives the action directly. Integrate only near
+launch. Propagate the row identity along each translated path, so
+the difference of primitive values is constant along it. Extend by
+density. Use a static cut and the span of individual launch velocities
+to fill the reader's image by repeated local addition and closedness.
+Connect to R16o's checked signed predictor and common polynomial.
+The existence of these rows is an additional hypothesis.
+For continuous rows, use the [constant-rank section](ThreeBody/ReturnKernel.lean)
+to extend the one-step kernel equality from the dense orbit. With
+joint rank everywhere, compactness on the unit sphere should give
+both norm comparisons without estimating any long iterate.
+
+**Rank refinement before implementation.** Can each center merely
+reach a point of joint rank? Compare [Good–Leek–Mitchell, §2](https://arxiv.org/pdf/1903.09060v1)
+on equicontinuity points in minimal systems, [Mathlib minimality](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Dynamics/Minimal.lean)
+and [ReturnMinimal](ThreeBody/ReturnMinimal.lean), which gets
+minimality *after* constructing sheets. None supplies a velocity
+bound from this rank test. Instead take the closed cone of scaled
+carrier velocities, transport it by continuity and use the checked
+[opposite signed step](ThreeBody/ReturnReverse.lean) to exclude loss
+of a nonzero vector. Then compactify only its unit slice. This
+would include minimality plus rank at launch, without any rate.
+
+**Result.** [R16q](research/R16q.md) proves both routes in Lean.
+The span can use curve velocities at different centers. On the
+continuous-row branch the [rank-hit condition](ThreeBody/ReturnRowRank.lean)
+is equivalent to minimality given the other dynamical inputs and
+joint rank at launch. Unlike Good–Leek–Mitchell 2.22, the forward
+argument uses no supplied equicontinuity point; it derives a uniform
+Lipschitz bound by comparison on the closed velocity cone. Unlike
+Cardona–Miranda 2.4, the conclusion includes an analytic local
+addition law for the specified physical step. This uses exact
+row transport and extra geometry, not just closed forms. The
+[contract](scripts/contracts/FixedLaunch.lean) reaches a single
+fit per duration and a signed binary predictor. No implication
+from growth to the required rows or span, or fixed rational
+counterexample, follows.
+
 ## TB-98 · A diagonal return germ and first-order state pairs
 
 **Before implementation, 18 December 2026.** Can one construct

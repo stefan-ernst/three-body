@@ -1,4 +1,4 @@
-import ThreeBody.ReturnDiagonal
+import ThreeBody.ReturnCoframe
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -391,4 +391,66 @@ theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
 theorem binary : Inertial StateReturns := ReturnRows.states_predict
 
 end StateInput
+
+namespace RowInput
+open ReturnRows PredictionTarget
+
+-- One signed cell at actual visits, qualitative density and a rank
+-- hit. No long transport bound, filling rate or return interpolation.
+theorem from_visits (q : Query) (σ : ℚ) (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+    {M : Set Z} [CompactSpace M] (S : M → M) (x : M)
+    (start : x.val = graph q.input.p q.input.v)
+    (safe : Cell.Safe q.m (σ/2^d) (2^k+1))
+    (bd : ∀ y : M, ‖y.val‖ ≤ 2^k/2) (reg : ∀ y : M, Regular y.val)
+    (step : ∀ y : M, realStep q.m (σ/2^d) y.val = (S y).val)
+    (spin : moment q.m x.val 2 ≠ 0)
+    (dense : DenseRange (fun i : ℕ => S^[i] x))
+    (L : ℝ) (hl : 1 ≤ L) (paths : ReturnGroup.Paths M L)
+    {m : ℕ} (g : Z → Fin m → ℝ) (dg : ContDiff ℝ 1 g) (fixed : g x = 0)
+    (U : Z → (Fin m → ℝ) →L[ℝ] (Fin m → ℝ)) (cu : Continuous U)
+    (law : ∀ z : Z, fderiv ℝ g z (field q.input.m z) = U z (g z))
+    (rank : ∀ y z : M, finrank ℝ (fderiv ℝ g y).range = finrank ℝ (fderiv ℝ g z).range)
+    (hg : AnalyticAt ℝ g x.val) (A : Z → Z →L[ℝ] Five)
+    (cont : Continuous (fun y : M => A y.val)) (hol : AnalyticAt ℝ A x.val)
+    (closed : ∀ᶠ z in 𝓝 x.val, ∀ u v, fderiv ℝ A z u v = fderiv ℝ A z v u)
+    (carry : ∀ i : ℕ, ∀ v : Z, fderiv ℝ g (S^[i] x) v = 0 →
+      A (S (S^[i] x)) (fderiv ℝ (realStep q.m (σ/2^d)) (S^[i] x) v) = A (S^[i] x) v)
+    (span : Submodule.span ℝ {u : Five | ∃ (γ : ℝ → M) (v : Z),
+      HasDerivAt (fun t => (γ t).val) v 0 ∧ A (γ 0) v = u} = ⊤)
+    (joint : ∀ v, A x v = 0 → fderiv ℝ g x v = 0 → v = 0)
+    (reach : ∀ y : M, ∃ i : ℕ, ∀ v, A (S^[i] y) v = 0 → fderiv ℝ g (S^[i] y) v = 0 → v = 0) :
+    RowReturns q σ ∧ StateTest S x ∧ (∀ y : M, DenseRange (fun i : ℕ => S^[i] y)) := by
+  have mesh : Mesh q.m (σ/2^d) S k := ⟨safe,bd,reg,step⟩
+  have rows : OrbitRows q.m (σ/2^d) S x A g :=
+    ⟨dense,cont,dg,fixed,⟨U,cu,law⟩,rank,carry⟩
+  have a := rows.coframe mesh hg hol closed span hl paths joint reach
+  exact ⟨⟨M,inferInstance,S,x,d,k,A,start,hk,hn,mesh,spin,a⟩,
+    a.stateTest mesh,(rows.reach_iff mesh paths joint).mp reach⟩
+
+-- Under either previous transport alternative the rows away from
+-- launch need only act correctly on velocities of carrier curves.
+theorem from_transport (q : Query) (σ : ℚ) (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+    {M : Set Z} [CompactSpace M] (S : M → M) (x : M)
+    (start : x.val = graph q.input.p q.input.v) (mesh : Mesh q.m (σ/2^d) S k)
+    (spin : moment q.m x.val 2 ≠ 0)
+    (transport : Constrained q.m (σ/2^d) S x ∨ BoundedKernel q.m (σ/2^d) S x)
+    (A : Z → Z →L[ℝ] Five) (hol : AnalyticAt ℝ A x.val)
+    (closed : ∀ᶠ z in 𝓝 x.val, ∀ u v, fderiv ℝ A z u v = fderiv ℝ A z v u)
+    (carry : ∀ (γ : ℝ → M) (t : ℝ) (v : Z), t ∈ Icc 0 1 →
+      HasDerivWithinAt (fun s => (γ s).val) v (Icc 0 1) t →
+      A (S (γ t)) (fderiv ℝ (realStep q.m (σ/2^d)) (γ t) v) = A (γ t) v)
+    (span : RowSpan M A) (cut : Cut S x (A x)) : RowReturns q σ := by
+  refine ⟨M,inferInstance,S,x,d,k,A,start,hk,hn,mesh,spin,hol,closed,cut,span,?_,Or.inl transport⟩
+  rintro _ v ⟨γ,t,ht,rfl,dv⟩
+  exact carry γ t v ht dv
+
+theorem rules (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
+    (h : RowReturns q σ) : FiniteRules q σ := h.finite pos
+
+theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
+    (h : RowReturns q σ) : CommonFit q σ := RealInput.shared q σ pos (h.real pos)
+
+theorem binary : Inertial RowReturns := ReturnRows.rows_predict
+
+end RowInput
 end Review

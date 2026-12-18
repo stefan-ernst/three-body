@@ -15,7 +15,7 @@ open Chart (CZ)
 
 variable {M : Set Z} {S : M → M} {p : Body → ℚ} {h : ℚ} {x : M} {k : ℕ}
 
-private theorem onto [CompactSpace M] {L : ℝ} (paths : Paths M L) (cs : Continuous S)
+theorem onto [CompactSpace M] {L : ℝ} (paths : Paths M L) (cs : Continuous S)
     (dense : DenseRange (fun i : ℕ => S^[i] x)) : Function.Surjective S := by
   have closed := (isCompact_range cs).isClosed
   have cover (y : M) : y ∈ ({x} ∪ range S : Set M) := by

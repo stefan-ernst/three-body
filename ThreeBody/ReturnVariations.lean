@@ -76,6 +76,15 @@ theorem Mesh.rotation [CompactSpace M] (m : Mesh p h S k)
     exact (a.returns m.safe inside).rotation
   exact (a.action m.safe m.step (fun y => (m.small y).le) m.cont m.along).1
 
+theorem LocalLaw.real [CompactSpace M] {q : Query} {σ : ℚ} {d : ℕ}
+    (a : LocalLaw R K Q r) (m : Mesh q.m (σ/2^d) S k)
+    (start : x.val = graph q.input.p q.input.v) (hk : 1 ≤ k) (hn : σ ≠ 0)
+    (spin : moment q.m x.val 2 ≠ 0) (hm : ∀ i, 0 < q.m i) : RealSheets q σ := by
+  have ne := div_ne_zero hn (show (2:ℚ)^d ≠ 0 by positivity)
+  have bal := m.balanced ne R.orbit (by rw [start]; rfl)
+  exact ⟨M,inferInstance,S,x,d,k,expanded R K,start,hk,hn,m.safe,R.orbit,a.pattern m bal,
+    a.rank m bal hm,spin,a.flat m bal ne⟩
+
 theorem Variations.real {q : Query} {σ : ℚ} (v : Variations q σ) (hm : ∀ i, 0 < q.m i) :
     RealSheets q σ := by
   obtain ⟨M,compact,S,x,d,k,K,Q,start,hk,hn,m,spin,l,test⟩ := v
@@ -85,10 +94,7 @@ theorem Variations.real {q : Query} {σ : ℚ} (v : Variations q σ) (hm : ∀ i
     · exact l.bounded m a thin
   obtain ⟨⟨R⟩,spec⟩ := both
   obtain ⟨r,a⟩ := (l.spectrum_iff m R).mp spec
-  have ne := div_ne_zero hn (show (2:ℚ)^d ≠ 0 by positivity)
-  have bal := m.balanced ne R.orbit (by rw [start]; rfl)
-  exact ⟨M,compact,S,x,d,k,expanded R K,start,hk,hn,m.safe,R.orbit,a.pattern m bal,
-    a.rank m bal hm,spin,a.flat m bal ne⟩
+  exact a.real m start hk hn spin hm
 
 theorem Variations.finite {q : Query} {σ : ℚ} (v : Variations q σ) (hm : ∀ i, 0 < q.m i) :
     FiniteRules q σ := finite_iff.mpr (v.real hm)

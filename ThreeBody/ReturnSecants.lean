@@ -96,10 +96,10 @@ structure Decoder (S : M → M) (x : M) (P : Z →L[ℝ] Five) (H : Five → Fiv
   scale : ∀ᶠ y in 𝓝 x, ∀ i : ℕ, S^[i] x = y →
     H (observe P x (S^[i+i] x).val) = (2:ℝ) • H (observe P x y.val)
 
-theorem Cut.decoder (cut : Cut S x P) (diag : Diagonal S x P d)
-    (pairs : Pairs S x P) (R : Rotation S x) : ∃ H G, Decoder S x P H G := by
+theorem Cut.inverse (cut : Cut S x P) (R : Rotation S x) {Q : Z → Five}
+    (h : AnalyticAt ℝ Q x.val) (h0 : Q x.val = 0) (dh : HasFDerivAt Q P x.val) :
+    ∃ G : Five → Z, AnalyticAt ℝ G 0 ∧ G 0 = x.val ∧ ∀ᶠ y in 𝓝 x, G (Q y.val) = y.val := by
   obtain ⟨m,c,hol,visit,rank⟩ := cut
-  obtain ⟨H,h,h0,dh,scale⟩ := diag.logarithm pairs R
   have fixed : ∀ᶠ y in 𝓝 x, c y.val = 0 := by
     filter_upwards [eventually_eventually_nhds.mpr visit,
       (continuous_subtype_val.tendsto x).eventually hol.eventually_analyticAt] with y near hc
@@ -108,26 +108,30 @@ theorem Cut.decoder (cut : Cut S x P) (diag : Diagonal S x P d)
       ((continuous_subtype_val.tendsto y).comp arrive)) tendsto_const_nhds
     filter_upwards [arrive.eventually near] with j hj
     exact hj _ rfl
-  let F (z : Z) := (H (observe P x z),c z)
-  have op := observe_hol P x
-  have ha : AnalyticAt ℝ H (observe P x x.val) := by rw [observe_zero]; exact h
-  have hf : AnalyticAt ℝ F x.val := (ha.comp op).prod hol
-  have dp := observe_deriv P x
-  have d0 : HasFDerivAt H (ContinuousLinearMap.id ℝ Five) (observe P x x.val) := by
-    rw [observe_zero]; exact dh
+  let F (z : Z) := (Q z,c z)
+  have hf : AnalyticAt ℝ F x.val := h.prod hol
   have inj : Function.Injective (fderiv ℝ F x.val) := by
     have e : fderiv ℝ F x.val = P.prod (fderiv ℝ c x.val) := by
-      simpa only [ContinuousLinearMap.id_comp] using!
-        ((d0.comp x.val dp).prodMk hol.differentiableAt.hasFDerivAt).fderiv
+      exact (dh.prodMk hol.differentiableAt.hasFDerivAt).fderiv
     rw [e]
     apply (injective_iff_map_eq_zero _).mpr
     exact fun v hv => rank v (congrArg Prod.fst hv) (congrArg Prod.snd hv)
   obtain ⟨G,back,left⟩ := immersion_readout hf inj
-  have base : F x.val = (0,0) := by simp [F,h0,observe_zero,fixed.self_of_nhds]
+  have base : F x.val = (0,0) := by simp [F,h0,fixed.self_of_nhds]
   rw [base] at back
-  refine ⟨H,fun u => G (u,0),h,h0,dh,back.comp (f := fun u : Five => (u,0))
-    (analyticAt_id.prod analyticAt_const),by rw [← base]; exact left.self_of_nhds,?_,scale⟩
+  refine ⟨fun u => G (u,0),back.comp (f := fun u : Five => (u,0))
+    (analyticAt_id.prod analyticAt_const),by simpa only [base] using left.self_of_nhds,?_⟩
   filter_upwards [fixed,(continuous_subtype_val.tendsto x).eventually left] with y e hy
   simpa only [F,e] using hy
+
+theorem Cut.decoder (cut : Cut S x P) (diag : Diagonal S x P d)
+    (pairs : Pairs S x P) (R : Rotation S x) : ∃ H G, Decoder S x P H G := by
+  obtain ⟨H,h,h0,dh,scale⟩ := diag.logarithm pairs R
+  have ha : AnalyticAt ℝ H (observe P x x.val) := by rw [observe_zero]; exact h
+  have d0 : HasFDerivAt H (ContinuousLinearMap.id ℝ Five) (observe P x x.val) := by
+    rw [observe_zero]; exact dh
+  obtain ⟨G,back,center,inv⟩ := cut.inverse R (ha.comp (observe_hol P x))
+    (by simp [observe_zero,h0]) (d0.comp x.val (observe_deriv P x))
+  exact ⟨H,G,h,h0,dh,back,center,inv,scale⟩
 
 end ThreeBody.ReturnRows

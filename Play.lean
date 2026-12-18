@@ -96,7 +96,7 @@ import ThreeBody.ReturnFlight
 import ThreeBody.ReturnPredict
 import ThreeBody.ReturnPairings
 import ThreeBody.ReturnReal
-import ThreeBody.ReturnDiagonal
+import ThreeBody.ReturnCoframe
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -830,6 +830,28 @@ open ThreeBody
 #print axioms ReturnRows.states_iff
 #print axioms ReturnRows.StateReturns.finite
 #print axioms ReturnRows.states_predict
+#print axioms ReturnRows.analytic_primitive
+#print axioms ReturnRows.Velocity.kernel
+#print axioms ReturnRows.Carries.along
+#print axioms ReturnRows.Carries.action
+#print axioms ReturnRows.ApproachControl.action
+#print axioms ReturnRows.Carries.localSum
+#print axioms ReturnRows.denseFrom
+#print axioms ReturnRows.Cut.inverse
+#print axioms ReturnRows.LocalSum.full
+#print axioms ReturnRows.LocalSum.localLaw
+#print axioms ReturnRows.OrbitRows.nearby
+#print axioms ReturnRows.OrbitRows.fixed
+#print axioms ReturnRows.OrbitRows.carries
+#print axioms ReturnRows.OrbitRows.comparable
+#print axioms ReturnRows.OrbitRows.reach_iff
+#print axioms ReturnRows.OrbitRows.coframe
+#print axioms ReturnRows.Coframe.localLaw
+#print axioms ReturnRows.Coframe.stateTest
+#print axioms ReturnRows.LocalLaw.real
+#print axioms ReturnRows.RowReturns.real
+#print axioms ReturnRows.RowReturns.finite
+#print axioms ReturnRows.rows_predict
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common
