@@ -414,7 +414,7 @@ See [derivation and costs](COST.md#spatial-truncation-tb-29) and
 ## Predict through a flyby
 
 The pair need not be moving apart at launch. For any positive masses
-choose `R > 0` with `∑ m < R³/64`. Here is a [proved spatial example](ThreeBody/FlybyExample.lean):
+choose `R > 0` with `∑ m < R³/64`. Here is a [proved spatial example](ThreeBody/Examples/FlybyExample.lean):
 
 ```text
 P = R × ((0,0,0), (  4, 0,0), (0, 4, 0))
@@ -1021,7 +1021,7 @@ angular momenta, and equal energy. The triangle has no defined unit normal;
 the Lean encoding returns zero for that field in both cases. Gravity gives
 the same instantaneous accelerations in both states. The different transverse
 speeds account for the entire difference in `(r²/2)″`.
-`ThreeBody/Collinear.lean` checks the values and the impossibility of predicting
+`ThreeBody/Examples/Collinear.lean` checks the values and the impossibility of predicting
 this derivative from those readings even with energy. `ThreeBody/Dynamics.lean`
 connects the derivative to Newton's equations and proves conservation of
 energy and both momenta on open connected collision-free intervals.

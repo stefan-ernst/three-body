@@ -16,12 +16,27 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-112 · Find the static neighbourhoods.** [R20e](research/R20e.md)
+refines a coarse graph using the launch and short steps. Rapid
+coverage with controlled normal growth turns these local tests into
+global accuracy. Only the proof uses the visits. Can a prediction
+avoid recovering the whole carrier when coverage is slow?
+[Lean refinement](ThreeBody/EndpointAtlas.lean) ·
+[Comparison](PRIOR_WORK.md#tb-112--recovering-a-carrier-from-a-pinned-graph).
+
+**TB-108 · Shared endpoint proofs.** [R20a §6](research/R20a.md#6-scope)
+tracks the proof used by R20b/c and R19c/e. The learner, outer tables and
+descent now imply signed acceptance under explicit local hypotheses.
+Next derive the selector, leaf and rounding guarantees from the numerical
+margins. [Independent checks](scripts/contracts/Discovery.lean).
+Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
+they still build and run through the audit.
+
 **TB-107 · Bound distance without fitting a rotation.** [R20d](research/R20d.md)
 shows that a unit response can require exponential real sign complexity
 in analytic Hamiltonian dynamics. For Newtonian motion a scalar guard
 can replace direction fits under a normal metric hypothesis. Can
-real growth give such guards, and can the search discover the static
-neighbourhoods it needs?
+real growth give such guards?
 [Lean composition](ThreeBody/EndpointGuard.lean) ·
 [Comparison](PRIOR_WORK.md#tb-107--bounding-distance-instead-of-fitting-the-response).
 
@@ -70,14 +85,13 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** Under fast mesh filling,
-[R16i](research/R16i.md) shows that [R16h](research/R16h.md)'s
-state tests are equivalent to analytic translation. With power
-filling a single fixed derivative order can suffice. Does Newtonian
-growth give the needed regularity, and what controls the unpaired
-response away from rank equality?
-[Lean return estimates](ThreeBody/ReturnRigidity.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--does-rapid-filling-force-translation).
+**TB-98 · Comparing nearby returns.** [R16j](research/R16j.md)
+checks a continuous group law for signed flights in Lean under
+explicit carrier, variation and coverage assumptions. Can one derive
+the extra premises or recover common polynomial fits from weaker
+data? [R16i](research/R16i.md)'s analytic upgrade remains unverified.
+[Signed contract](scripts/contracts/Rigidity.lean) ·
+[Comparison](PRIOR_WORK.md#tb-98--checked-orbit-addition-from-forward-bounds).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.

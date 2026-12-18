@@ -15,7 +15,7 @@ import ThreeBody.ChartPromise
 import ThreeBody.ClippedDomain
 import ThreeBody.ClusterWindow
 import ThreeBody.ClockPole
-import ThreeBody.Collinear
+import ThreeBody.Examples.Collinear
 import ThreeBody.CouplingImpulse
 import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
@@ -28,17 +28,20 @@ import ThreeBody.EndpointIndex
 import ThreeBody.EndpointRelation
 import ThreeBody.EndpointAlgebraic
 import ThreeBody.EndpointDomain
+import ThreeBody.EndpointLocal
+import ThreeBody.EndpointLabels
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
 import ThreeBody.EndpointPeak
 import ThreeBody.EndpointLadder
 import ThreeBody.EndpointGuard
+import ThreeBody.EndpointAtlas
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
 import ThreeBody.FixedTape
 import ThreeBody.FlightCertificate
-import ThreeBody.FlybyExample
+import ThreeBody.Examples.FlybyExample
 import ThreeBody.IntervalReset
 import ThreeBody.JetUniform
 import ThreeBody.Koopman
@@ -48,7 +51,7 @@ import ThreeBody.LogClock
 import ThreeBody.ParabolicSection
 import ThreeBody.CaptureTrace
 import ThreeBody.ParityBlock
-import ThreeBody.PhaseExample
+import ThreeBody.Examples.PhaseExample
 import ThreeBody.PinnedTorus
 import ThreeBody.PlanetaryBlocks
 import ThreeBody.Prediction
@@ -133,6 +136,15 @@ open ThreeBody
 #print axioms EndpointDomain.pilot
 #print axioms EndpointDomain.compose
 #print axioms EndpointDomain.descend
+#print axioms EndpointForms.relation_iff
+#print axioms EndpointDiscovery.Margins.accept
+#print axioms EndpointDiscovery.Margins.singleton
+#print axioms EndpointDiscovery.local_pass
+#print axioms EndpointDiscovery.Patch.finish
+#print axioms EndpointDiscovery.Patch.accuracy
+#print axioms EndpointDiscovery.Patch.enclosed
+#print axioms EndpointDiscovery.Learner.label
+#print axioms EndpointDiscovery.Recipe.discover
 #print axioms EndpointProbe.Pairs.locate
 #print axioms EndpointProbe.descend
 #print axioms EndpointProbe.field_gain
@@ -188,6 +200,12 @@ open ThreeBody
 #print axioms EndpointGuard.compose
 #print axioms EndpointGuard.quotient
 #print axioms EndpointGuard.oscillations
+#print axioms EndpointAtlas.chord
+#print axioms EndpointAtlas.match_step
+#print axioms EndpointAtlas.restore
+#print axioms EndpointAtlas.transport
+#print axioms EndpointAtlas.refine_bound
+#print axioms EndpointAtlas.refine
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise
