@@ -243,17 +243,18 @@ actual launch. The proof needs no rational point on a torus.
 [Lean](ThreeBody/PlanetaryBlocks.lean) ·
 [Comparison](PRIOR_WORK.md#tb-65--exact-mesh-launches-near-planetary-tori).
 
-**TB-71 · Five-torus input.** [R16-kam](research/R16-kam.md) applies
+**TB-71, TB-79 · Five-torus input.** [R16-kam](research/R16-kam.md) applies
 the checked cylinder theorem to two fast and three secular pairs.
 Lean checks the spatial RPS chart through zero inclination, including
 the canonical differential and moving-Sun field. The first canonical
 change diagonalizes the full spatial quadratic term. Lean checks the
 finite divisors and isolates the quartic inclination correction.
-[QuarticStep.five_tori](kam/SpatialKAM/QuarticStep.lean) reduces the
-physical conclusion to one canonical change and its cubic displacement
-equation with nonsingular spatial torsion. Construct these in TB-79.
+[InclinationJet.five_tori](kam/SpatialKAM/InclinationJet.lean) now
+constructs the canonical change using seven harmonics. Prove the
+inclination integral's Gram expansion and the [three scaled limits](kam/SpatialKAM/SpatialLimit.lean)
+for the last torsion column.
 [Optional Lean build](research/R16-kam.md#reproduce) ·
-[Comparison](PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori).
+[Comparison](PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator).
 
 **TB-70 · Learning from launch.** [R16-learn](research/R16-learn.md)
 proves [uniform success](ThreeBody/BlockUniform.lean) under (P), flow

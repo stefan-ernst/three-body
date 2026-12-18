@@ -1,7 +1,8 @@
 module
 
-import SpatialKAM.QuarticStep
-import SpatialKAM.SpatialDet
+import SpatialKAM.ProjectedAnalytic
+import SpatialKAM.VerticalLimit
+import SpatialKAM.SpatialLimit
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -138,7 +139,28 @@ open SpatialKAM.RPS
 #print axioms Ray.spatial_correction
 #check Ray.vertical_limit
 #print axioms Ray.vertical_limit
-#print axioms Inclination.planar_limits
-#check Inclination.determinant
-#print axioms Inclination.determinant
-#print axioms Inclination.separated
+#print axioms Projected.projected_hessian
+#print axioms Projected.analytic_hessian
+#check Midpoint.canonical
+#print axioms Midpoint.canonical
+#print axioms Midpoint.inverse
+#print axioms Midpoint.jet
+#print Generator
+#check Generator.realization
+#print axioms Generator.realization
+#print axioms Modes.safe
+#check Modes.solve
+#print axioms Modes.solve
+#print Gram.matrix
+#print axioms Gram.split
+#print axioms Gram.horizontal_eq
+#print InclinationJet
+#print axioms InclinationJet.generator
+#check InclinationJet.five_tori
+#print axioms InclinationJet.five_tori
+#print axioms Gram.planar_limits
+#print Gram.Limits
+#check Gram.Limits.determinant
+#print axioms Gram.Limits.determinant
+#check Gram.Limits.realization
+#print axioms Gram.Limits.realization

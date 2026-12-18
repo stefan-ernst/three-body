@@ -1,9 +1,10 @@
 # R16-kam · From the secular jet to physical five-tori
 
 [Register](../RESEARCH.md) · [R16d v2](R16d.md) ·
-[Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori)
+[Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori) ·
+[Generator comparison](../PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator)
 
-**[Version 5, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/808eba7bdfe4bd6f1cc2a6a4be6dcc49d8ad2619/research/R16-kam.md) (TB-71).** Which part of the spatial
+**[Version 6, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md) (TB-79).** Which part of the spatial
 planetary existence theorem can we already check in Lean?
 
 **Conditional result.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
@@ -16,11 +17,14 @@ reduced the average to the mutual potential and derived the sixth-order
 bound from two derivative orders at zero.
 [Version 4](https://github.com/stefan-ernst/three-body/blob/82bc2891bdd110be4c65f4fd0683113fab3e6c35/research/R16-kam.md)
 diagonalized the spatial quadratic term, bounded the degree-four divisors
-and isolated the inclination contribution to the quartic. We now prove
-that a cubic displacement satisfying [one quartic equation](#the-missing-spatial-lemma)
-for a near-identity canonical change gives both required derivative tests.
-Given `N : RPS.QuarticStep`,
-[QuarticStep.five_tori](../kam/SpatialKAM/QuarticStep.lean) proves that for every
+and isolated the inclination contribution to the quartic.
+[Version 5](https://github.com/stefan-ernst/three-body/blob/808eba7bdfe4bd6f1cc2a6a4be6dcc49d8ad2619/research/R16-kam.md)
+reduced the two derivative tests to a canonical change and a cubic
+displacement equation. We now construct that change from the
+[inclination coefficients](#the-missing-spatial-lemma), solve the
+homological equation and compute the torsion matrix.
+Given `A : RPS.InclinationJet`,
+[InclinationJet.five_tori](../kam/SpatialKAM/InclinationJet.lean) proves that for every
 real `cap > 0` there is a rational `0 < q < cap` such that the masses
 `(1,q,q)` admit a Borel set of positive twelve-dimensional volume in
 relative position and velocity space. Every point belongs to a whole
@@ -201,15 +205,87 @@ exactly and is outside this index set.
 
 ## The missing spatial lemma
 
-**Open (TB-79): `Nonempty SpatialKAM.RPS.QuarticStep`.** Write
+**Open (TB-79): `Nonempty SpatialKAM.RPS.InclinationJet`.** Take one
+`I*` with `0 < I*₀` and `4 I*₀ < I*₁`. In the diagonal frame write
+`A,B,C` for the squared norms of the three slow pairs and `D,E,F`
+for their dot products `01,02,12`. The horizontal term is
+`c₀A²+c₁B²+c₂AB+c₃D²+c₄AD+c₅BD` with known analytic `c(I)`.
+Find seven functions `dᵢ(I)` analytic at `I*` and prove, for all
+nearby actions and all directions `z`,
+
+```
+½ (d/ds)² Ray.coeff I (rotated I z) 0
+  = d₀AC + d₁BC + d₂CD + d₃E² + d₄F² + d₅EF + d₆C².
+```
+
+The second test is `det β(I*) ≠ 0` for the explicit symmetric matrix
+
+```
+    [ 8c₀        4c₂ + 2c₃   4d₀ + 2d₃ ]
+β = [ 4c₂ + 2c₃  8c₁         4d₁ + 2d₄ ].
+    [ 4d₀ + 2d₃  4d₁ + 2d₄   8d₆        ]
+```
+
+**Separated-axis route.** Set `I=(t,1)` and let `t → 0⁺`. Divide
+on both sides by `diag(t,t²,t)`. [PlanarLimit](../kam/SpatialKAM/PlanarLimit.lean)
+identifies the upper block with LeanPool's `p11cBeta` via the spectral
+projector. The imported relative error theorem at axes `(t²,1)` gives
+scaled entries `3/4, −9/4, −3` in the limit. It now suffices to show
+
+```
+(4d₀+2d₃)/t² → 3,    (4d₁+2d₄)/t³ → 9/4,    8d₆/t² → −3/4.
+```
+
+[SpatialLimit](../kam/SpatialKAM/SpatialLimit.lean) proves these
+three limits imply `det β/t⁸ → −27/16`, hence eventual nonvanishing.
+With the analytic expansion near each sufficiently small positive `t`,
+`Gram.Limits.realization` selects an `InclinationJet`. The limits are
+suggested by CP (8.6–7); their verification for the unit-Kepler
+integral is open. Prop. 8.1 for positive μ alone does not give this.
+
+## From the coefficients to a canonical change
+
+[Gram](../kam/SpatialKAM/Gram.lean) recovers `c` by evaluating
+LeanPool's rotated quadratic polynomial in `A,B,D` on the three
+basis vectors and their pairwise sums. Write `u=p+iq`. The terms
+left after subtracting `JᵀβJ/2` are the real parts of
+`uᵢ conj(uⱼ) uₖ conj(uₗ)` with indices and amplitudes
+
+```
+0100   0111   0101   0122       0202   1212   0212
+c₄     c₅     c₃/2   d₂+d₅/2    d₃/2   d₄/2   d₅/2.
+```
+
+[Modes](../kam/SpatialKAM/Modes.lean) constructs `G` by replacing
+each real part by the imaginary part divided by `ωᵢ−ωⱼ+ωₖ−ωₗ`.
+The indices pass `Window.divisors`. Differentiation along the
+frequency rotation recovers exactly the oscillating part, and
+simultaneous rotation differentiates to zero.
+
+[Midpoint](../kam/SpatialKAM/Midpoint.lean) takes the full Hamiltonian
+vector of `G(I,z)`, with slow component `X`. For an input `(I,λ,z)`
+solve `z=m−X(I,m)/2` and return
+`(I,λ+∂ᵢG(I,m),m+X(I,m)/2)` where `∂ᵢ` denotes the fast-action gradient.
+The two endpoint differentials have the same symplectic product by
+Hessian symmetry. The quadratic deficit difference vanishes by the
+rotation identity. [Cubic](../kam/SpatialKAM/Cubic.lean) proves the
+joint differential of either signed endpoint in `(I,m)` is the
+identity at `(I*,0)`, so both have analytic local inverses.
+[Generator.realization](../kam/SpatialKAM/Generator.lean) shrinks to
+a closed action box and discs inside the inverse domains. The fast
+angles are unrestricted. [MidpointJet](../kam/SpatialKAM/MidpointJet.lean)
+gives the third derivative `6X(I,z)` on each slow ray. This exact
+coordinate construction does not require a time-one flow.
+
+**Intermediate `QuarticStep`.** Write
 `Q(z)=ω·J(z)` and `H₄(z)=quartic I z` for the two terms just
-computed, with `Jᵢ=(pᵢ²+qᵢ²)/2`. On some window, construct:
+computed, with `Jᵢ=(pᵢ²+qᵢ²)/2`. The construction supplies:
 
 1. A second `Change` with outer radius `R` small enough that
    `(2R)² < l₀`. Its slow map on the ray `tz` is `g(t)`, at fixed `I`.
-   Require `g′(0)=z`.
+   It satisfies `g′(0)=z`.
 2. A symmetric torsion `β(I)` with continuous nonzero determinant on
-   the compact action box. For every interior `I` and every `z` prove
+   the compact action box. For every interior `I` and every `z` we have
 
    ```
    H₄(z) + [Q(z + g‴(0)) − Q(z) − Q(g‴(0))]/6 = Jᵀβ(I)J/2.
@@ -263,14 +339,6 @@ Bound the sixth derivative on the closure and apply Taylor on `t ↦ tw`
 for `0 ≤ t ≤ 1`. This gives `|E(w)| ≤ C(I) ‖w‖⁶` throughout the discs.
 `Normalization.sixth` puts `K(I)` back into the constant coefficient.
 
-To construct a `QuarticStep`, evaluate the needed coefficients of
-`A″(0)/2`, solve the homological equation with the checked divisors,
-and prove the nonsingular spatial torsion in CP §8.1 (8.6)–(8.7) for
-the fixed masses. The first line of (8.7) suggests using separated axes
-where the relative error is less than one and the leading factor is
-nonzero. This needs estimates or an independent evaluation; Prop. 8.1
-for positive μ alone does not prove this at zero.
-
 ## What Lean discharges
 
 - [Secular](../kam/SpatialKAM/Secular.lean) uses the fixed Kepler
@@ -317,5 +385,6 @@ hypotheses and conclusion and constructs a `Secular` witness with
 identity torsion and zero remainder. This checks consistency of the
 abstract application only. The audit also prints the actual spatial
 differential, pullback, push, average, parity, remainder, eigenframe,
-divisors, spatial jet, quartic equation and final implication. The checked
+divisors, spatial jet, midpoint map, seven-mode equation, torsion
+matrix, limit reduction and final implication. The checked
 theorems report only `propext`, `Classical.choice`, `Quot.sound`.
