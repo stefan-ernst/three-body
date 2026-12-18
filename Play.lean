@@ -34,6 +34,7 @@ import ThreeBody.PinnedTorus
 import ThreeBody.PlanetaryBlocks
 import ThreeBody.Prediction
 import ThreeBody.PredictionIntrinsic
+import ThreeBody.PredictionFeatures
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
@@ -471,6 +472,25 @@ open ThreeBody
 #print axioms PredictionTarget.Turns.isotropic
 #check PredictionTarget.Turns.static
 #print axioms PredictionTarget.Turns.static
+section
+open BlockLearn.Binary.Dictionary
+#print axioms solve_fast
+#print axioms solve_eq
+#print axioms select_fast
+#print axioms select_eq
+#print axioms exchange_fast
+#print axioms exchange_eq
+#print axioms first_store
+#print axioms probe_fast
+#print axioms probe_eq
+#print axioms save_fast
+#print axioms save_eq
+#print axioms hit_fast
+#print axioms hit_eq
+#print axioms cap_fast
+#check row_fast
+#print axioms row_fast
+end
 
 #print axioms TorusBlocks.fiber_iff
 #print axioms TorusBlocks.finite_fiber

@@ -566,6 +566,35 @@ using the six network tests even on unsuccessful attempts. Apply this
 verifier directly with `Trial.roundedReadout`: only `Trial.Columns`
 remains on the machine side, with a cost bound on every input.
 
+**TB-73 before implementing the binary dictionary.** The algorithm is
+fixed by [TB-70 §2](research/R16-learn.md#2-recursive-learner-and-replay).
+[`Table.exact_solve`](ThreeBody/BlockBasis.lean) and `pivot_eq` are
+algebraic. `Table.solve_bits`, `dual_bits` and `pivot_bits` bound
+intermediate heights on the clipped grid, not TM2 time. Mathlib's
+`Matrix.det_updateRow_sum` justifies the determinant argument but
+expanding determinants is not a polynomial-time implementation.
+Foundation `dcfa48c` `SpaceRarityDrive.pivot` is an orbit estimate.
+Use TB-70 `Dense.apply_fast` after `transpose_fast` on the stored
+dual, then `Fast.filterWith` in `List.finRange` order and first
+element to select the **same** strict pivot, returning zero on a hit
+and successor on a miss. Use `Fast.generate` and `Fraction.divide`
+to implement each row of the new dual. Require uniform programs on
+all list inputs, including ragged ones; specialize to the exact
+`Table` and rows using `List.ofFn`. This pays for each operation
+separately. A recursive trace program still needs the global height
+and call-count arguments.
+
+**Features before implementation.** Mathlib `finFunctionFinEquiv`
+uses little-endian base `d+1` digits; TB-70 `BlockPromise.index`
+permutes the coordinates first. `BlockSolveBits.feature_grid` bounds
+heights but does not extract exponents. Unlike binary division in
+`BlockDivide`, row indices run only through the explicit
+`(d+1)^21` entries. Use `Nat.div_mod_unique` to justify a unary loop
+on these indices, then `Fraction.power` and a fixed product over
+`Coord`. The pinned foundation's Newton multiplication has no such
+dictionary input. Clip both the start and row as in `Plan.row`;
+no promise is required to run the machine.
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,
