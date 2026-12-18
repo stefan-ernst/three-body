@@ -52,6 +52,7 @@ import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
 import ThreeBody.SpatialCertificate
 import ThreeBody.SquareRoots
+import ThreeBody.Survivor
 import ThreeBody.TorusBlocks
 import ThreeBody.TurnIndex
 import ThreeBody.UniformError
@@ -383,6 +384,9 @@ open ThreeBody
 #print axioms ReturnChain.product
 #print axioms ReturnChain.ramp_step
 #print axioms ReturnChain.fraction
+#print axioms Survivor.packing
+#print axioms Survivor.rates
+#print axioms Survivor.clock
 
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy

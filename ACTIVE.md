@@ -16,12 +16,18 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-81 · Fixed-law survivors.** [R18 v4](research/R18-survivors.md)
+gives a paper `Θ(T^(-2/3))` bound for both late visits and fast
+certification under one fixed spatial scattering law. No itinerary
+is imposed. [Lean](ThreeBody/Survivor.lean) checks the packing,
+clock and rate reductions. What if the required encounter count
+grows with the horizon? Can the raw rational point grid be priced?
+
 **TB-80 · Growing chains.** [R18 v3](research/R18-chain.md) gives a
 paper bound of ≥1/64 on every grid conditioned on a word of prior
 returns. It prices the prefix distortion and computes its total
 initial-speed length. [Lean](ThreeBody/ReturnChain.lean) checks
-the product and phase-count reductions. Can we count survivors
-under a fixed law without imposing a prefix?
+the product and phase-count reductions.
 
 **TB-78 · One long return.** [R18 v2](research/R18-strip.md) gives
 a paper argument for finding a factor-two last-exit window on at

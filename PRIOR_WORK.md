@@ -23,6 +23,59 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-81 · Physical-time survivors without an itinerary
+
+**Before implementation, 18 December 2026.** For a fixed open
+negative-energy scattering ensemble, can the fraction returning inside
+diameter 3 at some time `≥T` be bounded above and below at the same
+order, with a comparable mass of fast last-exit reports? Count every
+ordinary late visit, not just launches known to escape. Distinguish
+elapsed time, encounter count, and point versus cell sampling.
+
+* [Shevchenko, § on the Kepler map](https://arxiv.org/html/0907.1773v4)
+  discusses the cumulative `T^(-2/3)` law, smooth-energy and tail
+  assumptions and independent-phase models. [Orlov et al., Table 2](https://academic.oup.com/mnras/article/408/3/1623/1074285)
+  fit simulated equal-mass ensembles. [Urminsky–Heggie §2](https://arxiv.org/abs/0810.5461)
+  use a restricted model and sufficient energy test. Neither fitting
+  an exponent nor imposing a random return phase gives a uniform
+  bound on the full deterministic survivor denominator.
+* [Lewenkopf–Vallejos, §§II.1–2](https://arxiv.org/pdf/quant-ph/0406056)
+  relate first-entry dwell times to accessible volume by disjoint
+  iterates. [Stoyanov, Thm 1.1](https://arxiv.org/abs/1601.03828)
+  gives a Santaló formula with trapping for billiards. Here the
+  interaction is singular and the returning region grows with time.
+  At pin `dcfa48c`, [AI1](foundation/three-body-lean/docs/drafts/final_motions.md)
+  gives radial concavity, [AT](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  uses stopped-flow density and flux, and [CH](foundation/three-body-lean/docs/drafts/phase_law.md)
+  treats one observation. [verify_flux_budget.py](foundation/three-body-lean/checks/research/verify_flux_budget.py)
+  checks constants for other bounds. [R18 v3](research/R18-chain.md)
+  and [ReturnChain](ThreeBody/ReturnChain.lean) require narrow prescribed
+  prefixes. No survivor cost bound follows from those counts.
+
+**Decision.** Pack fixed-time translates of the entire survivor set.
+In the far field integrate the angular momentum cap and the two-sided
+turn-speed bound, and in the core integrate a bounded energy shell.
+For a matching lower bound use the **apocenter** as a flux section.
+Compare both half-flights with the Kepler orbit tangent there, with
+integrable phase error. Vary apocenter height and binary phase to hit
+an incoming scattering patch and an outgoing guard simultaneously.
+Use the v2 block bound for whole rational input cells. Check disjoint
+packing, the radial time comparison and rate conversion in Lean.
+
+**Result and comparison.** [R18 v4](research/R18-survivors.md)
+gets two-sided order `T^(-2/3)` for a fixed open spatial scattering
+ensemble. The exponent agrees with the statistical precedents above.
+Unlike a renewal argument, the packing bound includes every itinerary;
+the two endpoint phases are counted by a deterministic apex clock.
+The probability of fast certification has the same order. The
+[Fleischer–Knauf collision null theorem, 2.5](https://arxiv.org/pdf/1802.08564)
+is used only for a fixed-horizon fine-grid corollary. The effective
+logarithmic-bit statement is for the continuous law and robust cells.
+[Survivor](ThreeBody/Survivor.lean) checks the packing inequality,
+cubic-scale conversion and integrated clock error. The dynamics and
+bit algorithm are paper proofs. No universality across launch laws,
+asymptotic coefficient or growing-encounter conditional rate follows.
+
 ## TB-80 · Many long returns before the last exit
 
 **Before implementation, 18 December 2026.** Can one retain at least
