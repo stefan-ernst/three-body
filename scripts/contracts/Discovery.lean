@@ -1,8 +1,7 @@
 import Endpoints
 import ThreeBody.EndpointLabels
 import ThreeBody.EndpointLocal
-import ThreeBody.EndpointComplete
-import ThreeBody.EndpointQueryBound
+import ThreeBody.EndpointTrials
 
 namespace Review
 open ThreeBody BlockCheck EndpointDomain EndpointDiscovery
@@ -77,6 +76,20 @@ theorem real_queries {b c n : ℕ} (g : Grid b c n) (r j : ℕ)
     let G := cost c g.H g.guardBits
     Questions ((g.m+1) * (g.m*(M+G)+M)+M) (fun test => g.record test q D) :=
   g.questions box maps guards mapUnit guardUnit q D
+
+-- Count the failed attempts too, with a separate Boolean acceptance
+-- function. The bound counts intersections, not acceptance or bit work.
+theorem failed_trials (q : Query) (verify : Data → Bool)
+    (checker : ∀ d, verify d = true ↔ Pass q d)
+    (x v : History)
+    (h : motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) :
+    ∃ i, Mesh.scan verify q i truth = none ∧
+      Mesh.scan verify q (i+1) truth = some (Mesh.trial truth q i) ∧
+      predicts q (Mesh.trial truth q i).answer ∧
+      Questions (∑ j ∈ Finset.range (i+1), Mesh.charge j) (Mesh.scan verify q (i+1)) := by
+  obtain ⟨i,miss,hit,pass,_⟩ :=
+    Mesh.success q truth truth_exact verify checker ⟨x,v,(arc ..).mpr h⟩
+  exact ⟨i,miss,hit,domains _ _ pass,Mesh.scan_queries ..⟩
 
 -- A label is the result of the recursion, including its rounded second
 -- start. Count calls even at hits, without assuming a successful record.

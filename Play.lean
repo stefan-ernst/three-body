@@ -30,8 +30,7 @@ import ThreeBody.EndpointAlgebraic
 import ThreeBody.EndpointDomain
 import ThreeBody.EndpointLocal
 import ThreeBody.EndpointLabels
-import ThreeBody.EndpointComplete
-import ThreeBody.EndpointQueryBound
+import ThreeBody.EndpointTrials
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
 import ThreeBody.EndpointPeak
@@ -155,6 +154,8 @@ open ThreeBody
 #print axioms EndpointDiscovery.Grid.Promise.physical
 #print axioms EndpointDiscovery.Mesh.first
 #print axioms EndpointDiscovery.Grid.questions
+#print axioms EndpointDiscovery.Mesh.scan_queries
+#print axioms EndpointDiscovery.Mesh.success
 #print axioms EndpointProbe.Pairs.locate
 #print axioms EndpointProbe.descend
 #print axioms EndpointProbe.field_gain
