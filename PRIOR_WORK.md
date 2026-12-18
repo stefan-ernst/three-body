@@ -68,6 +68,9 @@ The subsequent [R20h](research/R20h.md) bounds serialized table
 length for each fixed launch and date. R19h uses R20f directly;
 the four shifted launches vary with precision. A table-size
 transfer would require a common bound for that family.
+`EndpointStencil.sample_bits` checks one part of the comparison:
+the four calls request at most `b₀+4p` bits for a fixed center
+plan and pair of directions, by scaling the area and the tolerance.
 
 ## TB-113 · From signed endpoint tests to an actual mixed derivative
 

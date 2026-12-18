@@ -185,6 +185,7 @@ open ThreeBody
 #print axioms EndpointSquare.Plan.tube
 #print axioms EndpointSquare.Plan.endpoint
 #print axioms EndpointStencil.patch
+#print axioms EndpointStencil.sample_bits
 #print axioms EndpointStencil.readout
 #print axioms EndpointStencil.representation
 #print axioms EndpointStencil.exact_domain

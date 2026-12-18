@@ -60,6 +60,24 @@ theorem enough {r : ℚ} (hr : 0 < r) (p : ℕ) : ∃ b, Fine r p b := by
     rw [← mul_div_assoc,mul_one,div_le_iff₀ (by positivity),mul_comm]
     exact ((div_lt_iff₀ h).mp hb).le⟩
 
+/-- For a fixed center plan the radius scales as `2⁻ᵖ`, hence the
+area costs three bits per extra output bit. This bounds the actual
+precision requested of the value searches, not their work. -/
+theorem sample_bits (ok : a.Test q) (fits : Fits q u v D) (p : ℕ) :
+    Nat.find (enough (scales ok fits p).1 p) ≤
+      Nat.find (enough (scales ok fits 0).1 0) + 4*p := by
+  let b := Nat.find (enough (scales ok fits 0).1 0)
+  have h : 4*(1/(2:ℚ)^b) ≤ (length a D 0)^3 * half 0 :=
+    Nat.find_spec (enough (scales ok fits 0).1 0)
+  apply Nat.find_min'
+  change 4*(1/(2:ℚ)^(b+4*p)) ≤ (length a D p)^3 * half p
+  have eq : half p = half 0 / 2^p := by rw [half,half,pow_zero,mul_one,div_div]
+  have len : length a D p = length a D 0 / 2^p := by
+    rw [length,length,eq,mul_div_assoc]
+  rw [pow_add,mul_comm 4 p,pow_mul,len,eq,div_pow,div_mul_div_comm,
+    ← pow_succ,← div_div,← mul_div_assoc]
+  exact div_le_div_of_nonneg_right h (by positivity)
+
 def diff (r : ℚ) (x y z w : Answer) : Answer :=
   fun i => ((x i-y i)-(z i-w i))/r^3
 
