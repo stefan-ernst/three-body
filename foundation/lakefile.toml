@@ -15,6 +15,16 @@ name = "LocalNewton"
 [[lean_lib]]
 name = "Bridge"
 
+# Optional combined proof. Run `python3 window_sources.py` first.
+[[lean_lib]]
+name = "WindowLocal"
+srcDir = ".lake/window"
+globs = ["WindowLocal.+"]
+
+[[lean_lib]]
+name = "EscapeWindow"
+roots = ["WindowTail", "WindowBoxes", "WindowDelay", "EscapeWindow"]
+
 [[lean_lib]]
 name = "PrefixClock"
 roots = ["PrefixClock", "VirialClock", "PrefixPole", "EscapeLift"]

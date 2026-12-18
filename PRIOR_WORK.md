@@ -23,6 +23,67 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-77 · Last exit at a launch radius
+
+**Before implementation, 18 December 2026.** For an ordinary rational
+spatial launch inside a prescribed diameter `R`, can two certified
+physical dates bound the **last** visit to `D ≤ R` within a factor two?
+[Mushkin–Katz §§2–4, App. B](https://arxiv.org/pdf/2005.03669)
+estimate typical disruption times for hierarchical eccentric triples;
+their integrations stop on a distance/energy criterion or a step cap.
+[Manwadkar–Trani–Leigh §§2,5](https://arxiv.org/abs/2004.05475) find
+long hierarchical excursions in numerical lifetime distributions.
+Neither gives a deterministic no-return interval for one exact input.
+
+At the pin, [recognition](foundation/three-body-lean/docs/Detection.md)
+and the [rational search](foundation/three-body-lean/ThreeBody/SpaceFlyoutRational.lean)
+characterize linear escape with a separated bounded pair on a maximal
+regularized motion. Series probes can pass after earlier collisions,
+and eventual success has no deadline relative to last exit.
+[Burrau](foundation/three-body-lean/docs/Burrau.md) checks a finite
+prefix in 3,896 steps then proves an infinite tail. [TB-69](ThreeBody/BlockCheck.lean)
+instead certifies an ordinary segment and endpoint error from supplied
+rational arrays, without a search bound for repeated encounters.
+
+**Decision.** Compare squared distances on a lower box and the
+[six inequalities](foundation/three-body-lean/ThreeBody/SpaceFlyoutSix.lean)
+plus `ρ > R` on an upper box. Use ordinary uniqueness on the overlap,
+restart [tidal escape](foundation/three-body-lean/ThreeBody/SpatialTidalEscape.lean)
+at the upper endpoint and join position and velocity with matching
+derivatives. Convexity gives `D ≥ ρ`; compactness gives a last visit.
+Check separately whether a late detector can defeat this format even
+for exact endpoints. Price discovery separately from the finite test.
+
+**Delay test, before its proof.** [SpatialTidalWitness](foundation/three-body-lean/ThreeBody/SpatialTidalWitness.lean)
+already separates an adjustable test from fixed aspect tests at time
+zero. [SpaceFlyoutMargins.radius_obstruction](foundation/three-body-lean/ThreeBody/SpaceFlyoutMargins.lean)
+requires `ρ > 8r`. To compare with an actual last exit, put the outgoing
+axis perpendicular to the initial pair, retain the witness's scalar
+data and use [Bounds.confine](foundation/three-body-lean/ThreeBody/SpatialTidalEnergy.lean)
+to control the decrease of `r²`. The mean squared outer edge then
+forces immediate and permanent growth above the launch diameter.
+Compare shrinking rational radius excess with a fixed interval of
+aspect failure. This tests a verifier format, not hardness of prediction.
+
+**Control for the obstruction, before implementation.** Test whether
+the *same* radii admit direct windows. Combine the all-time squared
+diameter lower bound with [the pin's inverse-square estimate](foundation/three-body-lean/ThreeBody/SpatialBurrauForce.lean)
+`Newton.Tight.pull_size` and Mathlib's segment mean-value theorem
+`norm_image_sub_le_of_norm_deriv_le_segment'` twice. The tidal floor
+should give a short-time upper slope below 44 for the squared diameter,
+enough to distinguish detector delay from prediction cost.
+
+**Result.** [R18](research/R18.md) gives a Boolean verifier and a
+separation. [Window.sound](foundation/EscapeWindow.lean) proves the
+factor-two last-visit guarantee and an ordinary infinite future from
+acceptance alone. [Delay.delay](foundation/WindowDelay.lean) holds
+the rational launch fixed: for any factor, some rational radius defeats
+all six-sign observations through that factor times last exit, despite
+eventual success. `Delay.direct` gives rational factor-two dates on the
+same inputs. This is consistent with eventual recognition and says
+nothing about the distribution of long excursions. Fast discovery on
+an independently specified repeated-encounter family remains open.
+
 ## TB-70 · From shared approximation to a launch-only program
 
 **Before implementation, 18 December 2026.** Does [R16 (P)](research/R16.md#1-field-and-precise-sufficient-condition)
