@@ -1,0 +1,131 @@
+# Auditing the Lean claims
+
+Run `audit_lean.py` **in the checkout being evaluated**. The script and
+reference statements can live in a separate checkout. For example, set
+`AUDIT="$PWD/scripts/audit_lean.py"` here before changing directories.
+Use a fixed revision rather than a worktree being edited during a build.
+
+```sh
+# Core motion and maximal interval, including older revisions.
+python3 "$AUDIT" --review core.jsonl --claims core
+
+# Main with BlockNetworks (d253180). For the optional PaperLib proof, set
+# PAPER_PATH as in ../research/proof-reuse.md and include --extra as below.
+LEAN_PATH="$PAPER_PATH" python3 "$AUDIT" --extra CheckPaperLib.lean --review main.jsonl --claims main
+
+# From foundation/ at the same revision, with the pinned submodule initialized.
+python3 "$AUDIT" --review foundation.jsonl --claims foundation
+
+# TB-71 in its own checkout after sh kam/fetch.sh.
+python3 "$AUDIT" --lakefile lakefile.kam.toml --root kam --review kam.jsonl --claims kam
+
+# TB-73 in its own checkout. For the optional bridge, additionally follow
+# research/R16-integration.md, then run the kam command in that checkout.
+python3 "$AUDIT" --review grid.jsonl --claims grid
+```
+
+The main command also works without `LEAN_PATH` and `--extra` if the
+PaperLib file is to receive only the source scan. The foundation and KAM
+builds have separate module paths. Do not combine their totals with those
+of overlapping branches. For each run use a fresh output path: the report
+is written only after the checks finish.
+
+## What fails the command
+
+* Suspicious source tokens, including suppressed `warn.sorry`, fail the
+  conservative text scan. Comments may also trigger it. This includes
+  anonymous examples that may disappear after elaboration.
+* Lean checks the transitive axioms of **every compiled declaration** in
+  the selected modules (including private declarations), plus the selected
+  contract modules. Any project axiom or dependency outside `propext`,
+  `Classical.choice` and `Quot.sound` fails.
+* `--claims` compiles the named suite with warnings treated as errors.
+  Each file in [contracts](contracts/) states a specific obligation in
+  Lean. A missing dependency or a proof that no longer establishes the
+  obligation fails the run. Keep these reference statements independent
+  when changing definitions in the implementation.
+
+## What requires review
+
+`--review` writes one JSON object per theorem, sorted by module and name.
+[Review.lean](Review.lean) inspects elaborated types. It looks for direct
+repetitions of the conclusion, conjuncts, contradictory premises, strict
+self-comparisons and trivial conclusions. It also unfolds one layer of
+named predicates and checks direct proof fields of structure arguments.
+`premises` counts proposition-valued binders, not assumptions embedded in
+data. For example, an `Algorithm` argument carries an `implements` proof.
+Inspect `proof_fields` and the original definitions, including inherited
+fields, before calling a result unconditional.
+
+```sh
+jq -r 'select(.flags != []) | [.name, .flags, .statement]' main.jsonl
+jq 'select(.name | endswith("BlockCheck.sound"))' main.jsonl
+git diff --no-index old.jsonl new.jsonl
+```
+
+`REVIEW` is advisory. Some perfectly valid lemmas prove contradictions
+or extract a field. Conversely, absence of flags cannot establish that
+premises are consistent. The inventory is pretty-printed, not a canonical
+representation of proof terms. Changes behind the same named predicate
+can leave a statement unchanged. The independent contracts check selected
+consequences; they are not an exhaustive comparison with the manuscripts.
+
+## Reviewed snapshots, 18 December 2026
+
+| Revision and scope | Theorem declarations | Flagged |
+|---|---:|---:|
+| `d253180` root, including PaperLib | 5,675 | 16 |
+| `d253180` foundation, including escape window | 833 | 0 |
+| `05f59aa` additional ApsidalBudget module | 11 | 0 |
+| `a7f7249` spatial KAM modules and Check | 679 | 0 |
+| `57d14ed` integration root, excluding optional PaperLib | 5,992 | 16 |
+| `57d14ed` optional bridge with `dd942a8` spatial modules | 407 | 0 |
+
+The same 16 names recur on the integration branch. Ten are reflexive
+equalities generated for simplification, arithmetic or encoding. One
+extracts continuity from a conjunction (`Arrays.residual`); one extracts
+`Fin.isLt` (`Book.time`). Four prove impossible branches: two `0 < 0`
+cases (`Rows.read`, `Rows.drift`), `i ≤ x` together with `x < i`
+(`Search.reaches`), and an out-of-range `Fin` index (`Book.time`).
+None is a main theorem assuming the result it advertises.
+
+### Findings by claim
+
+* [Newton](contracts/Newton.lean) checks equivalence to three-dimensional
+  Cartesian equations with positive masses, distinct positions, ordinary
+  time derivatives, and the sum over the other two bodies at `G = 1`.
+  [Ordinary](contracts/Ordinary.lean) checks the whole-curve ticket in
+  both directions and a positive time neighborhood at every valid launch.
+* [Certificate](contracts/Certificate.lean) derives existence, uniqueness
+  on the signed closed segment and the joint Euclidean error bound on nine
+  positions and nine velocities from the checker return alone. It checks
+  nonzero dates of both signs for every valid rational launch at every
+  precision, including an explicit unequal-mass spatial example. The time
+  may shrink with precision. The separate search bound assumes `Promised`.
+* [Machine](contracts/Machine.lean) supplies an actual caller for the
+  polynomial checker subroutine, removing the possibility of an impossible
+  linking premise. The input is the query and **generated** candidate;
+  the bound is in the length of the generating data. The one-machine
+  construction still takes `Trial.Columns` and the analytic promise.
+* [Spectrum](contracts/Spectrum.lean) instantiates the finite bound for
+  arbitrarily many separated unit-amplitude signals and exhibits an exact
+  dictionary. These signals do not prove the Newtonian population argument.
+* [Exit](contracts/Exit.lean) checks that acceptance yields a last visit
+  of the actual three-pair diameter, a bounded pair and a receding third
+  body. `Delay.delay` supplies a different existence result. No witness
+  that `Window.check` returns true was established by this audit.
+* [Planetary](contracts/Planetary.lean) instantiates the spatial chart at
+  zero eccentricity and inclination for arbitrary longitudes. The positive
+  volume result still requires `Normalization`, including torsion and
+  potential-jet conditions. The rational parameter is a mass.
+* [Grid](contracts/Grid.lean) checks that distinct grid launches encode
+  distinctly and that the **proposed** `R16c` would give one machine and
+  polynomial before the grid depth, a fixed positive fraction, and one
+  motion per launch before all signed rational dates through `2^⌊B/5⌋`
+  and all precisions. It assumes `R16c` to inspect its meaning. It does
+  not prove `R16c` or the longer paper horizon.
+
+Negative controls on temporary copies: Lean rejected reversing the
+force, dropping the velocity contribution to the norm, and enlarging the
+grid horizon to `2^B`. The inventory flagged direct and packaged assumptions,
+opposite hypotheses, a false premise, and a predicate defined as `True`.

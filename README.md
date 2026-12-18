@@ -186,6 +186,17 @@ lake exe orbit             # circular triangle with and without a vertical kick
 The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installed,
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
 
+For a proof audit, run `python3 scripts/audit_lean.py` here and
+`python3 ../scripts/audit_lean.py` inside `foundation/` with its submodule
+initialized. The script scans sources for proof placeholders and warning
+suppression, then checks the transitive axioms of compiled declarations,
+including private ones. It allows only `propext`, `Classical.choice` and
+`Quot.sound`. With `PAPER_PATH` from the [PaperLib setup](research/proof-reuse.md),
+run `LEAN_PATH="$PAPER_PATH" python3 scripts/audit_lean.py --extra CheckPaperLib.lean`
+to include that optional proof. Add `--review statements.jsonl` to inspect
+hypotheses and `--claims core` to check the equations and signed time domain.
+See [the claim audit](scripts/README.md) for the other suites and findings.
+
 ## When all three stay together
 
 Take masses `(6,4,4)/7`, with the first body at the origin and the others
