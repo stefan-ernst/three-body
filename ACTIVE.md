@@ -87,13 +87,14 @@ with [polynomial message lengths](ThreeBody/EndpointSignCost.lean).
 The [literal mesh counter](ThreeBody/EndpointMeshTime.lean) can cost
 exponential time at a fixed date. [R20a §7](research/R20a.md#7-what-the-first-acceptance-costs)
 compares the verified block bound at one admissible scale. The
-timed R20a construction and working space remain open.
+multistage R20a construction still lacks a time and space bound in `L`.
 [R20a-s](research/R20a.md#8-r20a-s--shortest-passing-record) separates
 this counter from the shortest passing wire even at fixed masses.
 [One-stage recovery](research/R20a.md#9-direct-recovery-for-one-stage)
 computes a linear-size record whenever any one-stage record passes,
-including the exact safety boundary. It covers the first cell of
-every passing ladder at any precision.
+including the exact safety boundary. [One binary machine](research/R20a.md#10-one-stage-time-and-space)
+writes that record or rejects in polynomial time and space. It covers
+the first cell of every passing ladder at any precision.
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.

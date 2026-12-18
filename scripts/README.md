@@ -103,7 +103,10 @@ a passing trial despite the exponential first-index lower bound.
 weak safety threshold, equivalence with arbitrary one-stage records,
 physical correctness and linear expanded size. `first_cell` requires
 that program to recover the first cell at any precision for every
-passing record of arbitrary depth.
+passing record of arbitrary depth. `one_stage_machine` requires one
+polynomial-time binary machine emitting the full expanded record or
+a correct rejection, and a bound on the sum of stack lengths at
+every reachable configuration.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

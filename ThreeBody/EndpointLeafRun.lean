@@ -38,15 +38,13 @@ theorem jets_len (m : Body → ℚ) {h : ℚ} {n d e : ℕ} (unit : |h| ≤ 1)
 variable {ι : Type} {s : Scope ι} {d e b : ι → ℕ} {q : ι → Query} {h : ι → ℚ}
   {j : ∀ i, Node (order (d i) (e i) 0)}
 
-theorem jets_run (a : s.Has query q) (u : s.Has rat h) (k : s.Has unary d)
-    (x : s.Has state (fun i => site (j i))) (unit : ∀ i, |h i| ≤ 1)
-    (cap : s.Has unary b) (room : ∀ i, meter (scale (q i).m (h i)) (d i) (e i) 0 ≤ b i) :
-    s.Has state.list (fun i => jets (q i).m (h i) (site (j i)) (d i)) := by
-  let f (i : ι) := jets (q i).m (h i) (site (j i))
-  have r := (s.constant unary 21).mul (((s.constant unary 4).mul cap).add (s.constant unary 7))
-  have w := k.map Fast.succ
-  obtain ⟨P,p⟩ := ((w.map Fast.succ).add (w.mul r)).cost
-  refine Scope.Has.iterate state_scan.list f k ?_ ?_ P ?_
+theorem jets_bounded {seed : ι → Start} (a : s.Has query q) (u : s.Has rat h)
+    (k : s.Has unary d) (x : s.Has state seed) (P : ℕ[X])
+    (room : ∀ i n, n ≤ d i →
+      state.list.len (jets (q i).m (h i) (seed i) n) ≤ P.eval (s.word i).length) :
+    s.Has state.list (fun i => jets (q i).m (h i) (seed i) (d i)) := by
+  let f (i : ι) := jets (q i).m (h i) (seed i)
+  refine Scope.Has.iterate state_scan.list f k ?_ ?_ P room
   · exact (x.singleton state_scan).congr fun i => by simp [f,jets,Cell.table]
   · let t := s.stage d state_scan.list f
     have ctx := t.start.head s.scan (Scan.unary.pair state_scan.list)
@@ -56,17 +54,26 @@ theorem jets_run (a : s.Has query q) (u : s.Has rat h) (k : s.Has unary d)
     have data := (t.constant (Budget.setup.pair unary) (Search.decode 0)).pair
       (a.pull (a := Sigma.fst) ctx)
     have coeff : t.Has state (fun p => fun i => h p.1 * Cell.rhs (q p.1).m
-        (fun r k => Cell.table (q p.1).m (h p.1) (site (j p.1)) p.2.val k r) i p.2.val /
+        (fun r k => Cell.table (q p.1).m (h p.1) (seed p.1) p.2.val k r) i p.2.val /
         (p.2.val+1)) := by
       refine Scope.Has.index (w := rat) number ?_
       intro i
       have v := Scope.rhs (s := t) (x := fun p => (Search.decode 0,q p.1))
         (n := fun p => p.2.val)
-        (z := fun p => Cell.table (q p.1).m (h p.1) (site (j p.1)) p.2.val) data z l i
+        (z := fun p => Cell.table (q p.1).m (h p.1) (seed p.1) p.2.val) data z l i
       exact ((u.pull (a := Sigma.fst) ctx).qmul v).qdiv
         ((z.map Fast.castUnary).qadd (t.constant rat 1))
     exact (l.apply₂ (coeff.singleton state_scan) (Fast.joinList state_scan)).congr
       fun _ => (append_jet ..).symm
+
+theorem jets_run (a : s.Has query q) (u : s.Has rat h) (k : s.Has unary d)
+    (x : s.Has state (fun i => site (j i))) (unit : ∀ i, |h i| ≤ 1)
+    (cap : s.Has unary b) (room : ∀ i, meter (scale (q i).m (h i)) (d i) (e i) 0 ≤ b i) :
+    s.Has state.list (fun i => jets (q i).m (h i) (site (j i)) (d i)) := by
+  have r := (s.constant unary 21).mul (((s.constant unary 4).mul cap).add (s.constant unary 7))
+  have w := k.map Fast.succ
+  obtain ⟨P,p⟩ := ((w.map Fast.succ).add (w.mul r)).cost
+  refine jets_bounded a u k x P ?_
   · intro i n hn
     have le : baseBits (scale (q i).m (h i)) (d i) (e i) ≤ b i :=
       (Nat.le_add_left ..).trans (room i)

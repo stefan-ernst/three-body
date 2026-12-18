@@ -11,7 +11,7 @@ import ThreeBody.EndpointSignParameters
 import ThreeBody.EndpointMeshTime
 import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
-import ThreeBody.EndpointOneRun
+import ThreeBody.EndpointOneTime
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -383,6 +383,33 @@ theorem one_stage (q : Query) :
     have phys := domains q (OneStage.Packet.expand q v) ok
     change predicts q v.y at phys
     exact ⟨rfl,ok,phys,short⟩
+
+-- A single machine on all queries. Count every stack in every reachable
+-- configuration. Both outcomes must halt, with the actual expanded wire.
+theorem one_stage_machine :
+    ∃ (e : Engine) (P S : Polynomial ℕ), ∀ q : Query,
+      let input := query.put q
+      let writes := fun out => Nonempty (TM2OutputsInTime e.machine input
+        (some out) (P.eval input.length))
+      (∀ z : e.machine.Cfg, EvalsTo e.machine.step (initList e.machine input) (some z) →
+        ∑ k : e.K, (z.stk k).length ≤ S.eval input.length) ∧
+      ((¬ ∃ d, Pass q d ∧ d.stages.length = 1) ∧ writes [false] ∨
+       ∃ d, Pass q d ∧ d.stages.length = 1 ∧ predicts q d.answer ∧
+         (Storage.recordWire.put d).length ≤ 10^22*(input.length+1) ∧
+         writes (true :: Storage.recordWire.put d)) := by
+  obtain ⟨e,P,S,cost⟩ := OneStage.Clock.resources
+  refine ⟨e,P,S,fun q => ?_⟩
+  obtain ⟨time,space⟩ := cost q
+  refine ⟨space,?_⟩
+  rw [OneStage.Clock.reply_eq] at time
+  cases h : OneStage.run q with
+  | none =>
+    rw [h] at time
+    exact Or.inl ⟨fun hit => by simpa [recover,h] using (one_stage q).2.1.mpr hit,time⟩
+  | some v =>
+    rw [h] at time
+    obtain ⟨one,ok,phys,size⟩ := (one_stage q).2.2 v h
+    exact Or.inr ⟨v.expand q,ok,one,phys,size,time⟩
 
 theorem first_cell (q : Query) (d : Data) (ok : Pass q d) (p : ℕ) :
     let r := {q with T := q.T / 2^(d.stages.length-1), p := p}

@@ -64,7 +64,7 @@ theorem paid (a : BodyRuns f e P) (stop : ℕ) (hit : f q stop ≠ none) :
   rw [eval_add,eval_mul,eval_X,eval_add,eval_one]
   exact Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega)) _
 
-private theorem before {σ : Type} {step : σ → Option σ} {x y z : σ}
+theorem before {σ : Type} {step : σ → Option σ} {x y z : σ}
     (a : EvalsTo step x (some y)) (b : EvalsTo step x (some z)) (stop : step y = none) :
     b.steps ≤ a.steps := by
   by_contra! h

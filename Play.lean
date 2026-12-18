@@ -43,7 +43,7 @@ import ThreeBody.EndpointSignParameters
 import ThreeBody.EndpointMeshTime
 import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
-import ThreeBody.EndpointOneRun
+import ThreeBody.EndpointOneTime
 import ThreeBody.BlockLaunchCost
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
@@ -227,6 +227,9 @@ open ThreeBody
 #print axioms EndpointDiscovery.OneStage.first_cell
 #print axioms EndpointDiscovery.OneStage.success
 #print axioms EndpointDiscovery.OneStage.verified
+#print axioms EndpointDiscovery.RationalRows.compute
+#print axioms EndpointDiscovery.OneStage.Clock.reply_eq
+#print axioms EndpointDiscovery.OneStage.Clock.resources
 #print axioms BlockLearn.Binary.launch_cost
 #print axioms EndpointProbe.Pairs.locate
 #print axioms EndpointProbe.descend

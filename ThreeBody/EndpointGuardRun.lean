@@ -9,7 +9,7 @@ projection. The safety comparison uses the reconstructed charge. -/
 namespace ThreeBody.EndpointTensor.Machine
 open BlockArc BlockLearn BlockLearn.Binary Wire BlockCheck EndpointSquare
 
-private theorem size_eq (m : Body → ℚ) :
+theorem size_eq (m : Body → ℚ) :
     EndpointPolynomial.size m = 45 + 12*(|m 0|+|m 1|+|m 2|) := by
   open EndpointPolynomial in
     simp [EndpointPolynomial.size,Fintype.sum_sum_type,Fintype.sum_prod_type,

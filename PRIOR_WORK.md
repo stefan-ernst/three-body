@@ -1218,6 +1218,46 @@ Unlike the analytic-name theorem no name is supplied; this local
 result relies on the verifier's fifth-power condition. Higher-level
 coverage and an end-to-end binary clock remain separate.
 
+**One-stage time, before implementation (TB-108, R20a-s v10).**
+Can one fixed machine return the v9 data or reject within a single
+polynomial in `query.len`, uniformly in the launch? The analytic
+name result above does not price constructing the Taylor data. The
+pinned `SpatialForecast.certificate_iff` gives attainability, not this
+clock. Mathlib `TM2OutputsInTime` counts steps through the final
+configuration. [TB-119](ThreeBody/EndpointLeafRun.lean) runs jets on
+integer tensor sites; [TB-70](ThreeBody/BlockTaylorBits.lean) supplies
+the factorial denominator for arbitrary rational starts given a common
+grid. Generalize the bounded loop to encoded seeds. Multiply all input
+denominators (fixed dimension); derive a polynomial for every prefix.
+Run only after the exact scalar gate, which forces `|T| ≤ 1`.
+Charge the rational readout, binary serialization and a halting
+negative reply through `Scope.Has`, `Link` and the same TM2 semantics.
+Distinguish the compact packet from the expanded sign wire.
+
+For the full `recordWire`, `polyWire` uses the collected support's
+`Finset.toList`. For each affine sign test its constant coefficient
+for zero and use the correct one of two fixed exponent lists. Their
+order and the coordinate bijections are input-independent. Charge
+both lists and the conditional through `Scope.Has.ifThen`; emit the
+two actual rows, not a padded substitute.
+
+For workspace, Mathlib's [TM2.stepAux](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/TuringMachine/StackTuringMachine.lean#L159-L171)
+can push multiple times before a jump. Bound growth by induction on
+the statement, maximize over labels and apply the deterministic
+halt-prefix lemma in `EndpointScheduler` to every reachable configuration.
+Use `Engine` so the **entire** stack alphabet is binary.
+
+**Result v10.** [Clock.resources](ThreeBody/EndpointOneTime.lean)
+bounds TM2 steps and all reachable stack lengths on every query.
+`reply_eq` identifies the exact expanded wire or negative bit. Unlike
+the analytic-name and integer-site results, this includes generating
+the rational seed and the whole certificate from the raw spatial query.
+The [independent contract](scripts/contracts/Discovery.lean) links
+the output to signed motion. No elimination assumption is used. The
+one-stage criterion excludes the fixed-date shrinking-clearance
+family; neither multistage coverage nor unrestricted search time
+follows. See [R20a §10](research/R20a.md#10-one-stage-time-and-space).
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
