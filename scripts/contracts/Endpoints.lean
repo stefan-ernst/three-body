@@ -1,6 +1,7 @@
 import Certificate
 import ThreeBody.EndpointAlgebraic
 import ThreeBody.EndpointGuard
+import ThreeBody.EndpointAtlas
 
 namespace Review
 open ThreeBody BlockCheck
@@ -55,5 +56,20 @@ theorem alternation (p : Polynomial ℝ) (n : ℕ) (a b : Fin n → ℝ)
     (order : ∀ i, a i < b i) (sep : ∀ i j, i < j → b i ≤ a j)
     (sign : ∀ i, p.eval (a i) * p.eval (b i) < 0) : n ≤ p.natDegree :=
   EndpointGuard.oscillations p a b order sep sign
+
+-- R20e: the proof may choose one path for the worst patch. Its
+-- cost is a single suffix bound times length, not a power of the bound.
+theorem atlas {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (k : ℕ) (w : ℕ → E) (B T : ℕ → E →L[ℝ] E)
+    (x y z u : E) (ε K M δ : ℝ) (hk : 1 ≤ K) (hm : 1 ≤ M) (he : 0 ≤ ε)
+    (pin : ‖w 0‖ ≤ ε) (last : T k (w k) = w k)
+    (chain : ∀ i < k, T (i+1) (B i (w i)) = T i (w i))
+    (cost : ∀ i ≤ k, ‖T i‖ ≤ M)
+    (step : ∀ i < k, ‖w (i+1)-B i (w i)‖ ≤ ε)
+    (worst : ‖x‖ ≤ K*(‖u‖+ε)) (seam : ‖u‖ ≤ ‖y‖+ε)
+    (near : δ < ‖x‖ → 2*K*‖y-z‖ ≤ ‖x‖)
+    (sample : ‖z‖ ≤ K*(‖w k‖+ε))
+    (budget : 8*K^2*((k+1 : ℝ)*M*ε) ≤ δ) : ‖x‖ ≤ δ :=
+  EndpointAtlas.refine k w B T hk hm he pin last chain cost step worst seam near sample budget
 
 end Review

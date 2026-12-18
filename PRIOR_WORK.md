@@ -192,6 +192,59 @@ analytic margins and bit work are paper proofs. [R16f](research/R16f.md)
 gives a shared approximation under different hypotheses, not the
 probe-domain discovery needed beyond these cells.
 
+## TB-112 · Recovering a carrier from a pinned graph
+
+**Before implementation, 18 December 2026.** Can the static tubes
+in [R20d §2](research/R20d.md) be recovered from the launch without
+a program for the analytic embedding?
+
+* [Haro–Sandin Vidal Thm 3.4](https://arxiv.org/pdf/2403.18566)
+  corrects a graph over a specified rotation with a bounded inverse
+  for the hyperbolic linearized problem. [Figueras–Haro Prop 2.9](https://arxiv.org/pdf/2304.10205)
+  triangularizes along an ergodic parametrization. [KAM-dev G1](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Theorems/AposterioriKam.lean)
+  fixes a Diophantine frequency and assumes a primary embedding and
+  torsion bounds. Here neither a base map nor a frequency or inverse
+  linear solve is given. [ChaosTools local growth](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+  evolves perturbations at supplied points; it does not give a
+  uniform norm or a carrier reconstruction.
+* [R14d](research/R14d.md) corrects time expansions on an interval.
+  [R16g §2](research/R16g.md) and [ReturnSampling](ThreeBody/ReturnSampling.lean)
+  control analytic functions from a net, not the embedding itself.
+  Concurrent TB-98 (R16i, local draft `ab5f84d3`)
+  derives translation from mesh filling and state regularity; it does
+  not give bit access to the conjugacy. TB-108 formalizes the R20a
+  learner, TB-110 studies second derivatives of the endpoint.
+* At `dcfa48c` [SpatialForecast.predict](foundation/three-body-lean/ThreeBody/SpatialForecast.lean)
+  gives finite clock witnesses. [BJ](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+  prices rounded ellipsoids. [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+  gives polynomial bit work with a fixed number of real *indices*,
+  not for directly quantifying a growing coefficient vector.
+
+**Decision.** Refine a fixed coarse rational atlas by linear cuts.
+Compare all nearby pairs of old graph points across a single short
+flow (including time zero); project out the old target tangent.
+Pin the new graph at launch and linearize the exact constraints.
+Prove a quadratic defect for the new graph error on the true normal
+quotient. Use the orbit only to prove stability of that defect and
+then use analytic norming in the interiors. Price the finite seed
+by enumeration for fixed launches; distinguish a correct branch
+from the independently checked physical output.
+
+**Result and recheck.** [R20e](research/R20e.md) obtains the
+static tube generator with `o(1/s)` coverage by paths whose
+length plus one times maximum normal suffix gain is `≤2^(θs)`,
+`θ<1`. The graph fit goes from `s` bits to `⌊λs⌋` for any fixed
+rational `1<λ<2−θ`. A zero-time row moves the worst error to an
+interior chart, where R16g's relative estimate applies. No
+hyperbolic solve, computed rotation or long list of visits enters
+the cuts. Uniform R20d energy gives the growth budget under
+superpolynomial-in-log-time filling, including continuous filling.
+The endpoint verifier, not the linearized graph solve, authorizes
+output from enumerated seeds. [Lean](ThreeBody/EndpointAtlas.lean)
+checks the projection, suffix and refinement estimates; the analytic
+and search theorems are on paper. Qualitative density alone remains
+outside the proof.
+
 ## TB-107 · Bounding distance instead of fitting the response
 
 **Before implementation, 18 December 2026.** [R20c](research/R20c.md)
