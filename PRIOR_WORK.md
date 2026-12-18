@@ -194,7 +194,9 @@ arithmetic expression computing its `N`-fold composition has at least
 uniform polynomial list-size and symbolic arithmetic-circuit
 compression for the scalar map and its guard, but not launch-specific
 evaluation, analytic compression, or the Newtonian endpoint search
-itself. [Lean](ThreeBody/EndpointCompression.lean) ·
+itself. The degree-two threshold is sharp in node count: affine maps
+have a fixed five-node expression for every iterate (coefficient bit
+lengths are not charged in that count). [Lean](ThreeBody/EndpointCompression.lean) ·
 [R20g](research/R20g.md).
 
 ## TB-105 · Local probe domains from a coarse endpoint proof
