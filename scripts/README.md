@@ -71,6 +71,10 @@ polynomial and the timed inertial answer.
 five-dimensional chart. It checks both growth with quantitative visits
 and bounded transport with qualitative density, through the finite
 rules, shared fit and signed machine.
+`StateInput` tests R16p on actual visits, with an analytic relation for
+doubled indices and four simultaneous first-order limits. It allows
+the cofactor equations themselves to supply the static cut, checks
+equivalence with R16o and requires both prediction conclusions.
 [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly

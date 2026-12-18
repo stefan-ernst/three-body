@@ -1,4 +1,4 @@
-import ThreeBody.ReturnVariations
+import ThreeBody.ReturnDiagonal
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -318,4 +318,77 @@ theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
 theorem binary : Inertial Variations := ReturnRows.variations_predict
 
 end VariationInput
+
+namespace StateInput
+open ReturnRows PredictionTarget
+
+-- Observe displacements of actual mesh states. No chart, inverse,
+-- return matrix, derivative of the interpolant or visit rate for
+-- the rays is part of the input.
+def Along {M : Set Z} (S : M → M) (x : M) (P : Z →L[ℝ] Five)
+    (i : ℕ → ℕ) (u : Five) : Prop :=
+  Tendsto (fun n => S^[i n] x) atTop (𝓝 x) ∧
+  Tendsto (fun n => (2:ℝ)^n • P ((S^[i n] x).val - x.val)) atTop (𝓝 u)
+
+theorem from_transport (q : Query) (σ : ℚ) (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+    {M : Set Z} [CompactSpace M] (S : M → M) (x : M)
+    (start : x.val = graph q.input.p q.input.v)
+    (safe : Cell.Safe q.m (σ/2^d) (2^k+1))
+    (bd : ∀ y : M, ‖y.val‖ ≤ 2^k/2) (reg : ∀ y : M, Regular y.val)
+    (step : ∀ y : M, realStep q.m (σ/2^d) y.val = (S y).val)
+    (spin : moment q.m x.val 2 ≠ 0)
+    (P : Z →L[ℝ] Five) (D : Five → Five) (hol : AnalyticAt ℝ D 0)
+    (double : ∀ᶠ y in 𝓝 x, ∀ i : ℕ, S^[i] x = y →
+      D (P ((S^[i+i] x).val - x.val)) = P (y.val - x.val))
+    (pairs : ∀ u v : Five, ∃ i j, Along S x P i u ∧ Along S x P j v ∧
+      Along S x P (fun n => i n + j n) (u+v) ∧ Along S x P (fun n => i n + i n) (u+u))
+    (L : ℝ) (hl : 1 ≤ L) (paths : ReturnGroup.Paths M L)
+    {m : ℕ} (g : Z → Fin m → ℝ) (dg : ContDiff ℝ 1 g) (fixed : g x = 0)
+    (U : Z → (Fin m → ℝ) →L[ℝ] (Fin m → ℝ)) (cu : Continuous U)
+    (law : ∀ z : Z, fderiv ℝ g z (field q.input.m z) = U z (g z))
+    (rank : ∀ y z : M, finrank ℝ (fderiv ℝ g y).range = finrank ℝ (fderiv ℝ g z).range)
+    (cut : (AnalyticAt ℝ g x.val ∧ (∀ v, P v = 0 → fderiv ℝ g x.val v = 0 → v = 0)) ∨
+      ∃ (a : ℕ) (c : Z → Fin a → ℝ), AnalyticAt ℝ c x.val ∧
+        (∀ᶠ y in 𝓝 x, ∀ i : ℕ, S^[i] x = y → c y.val = 0) ∧
+        (∀ v, P v = 0 → fderiv ℝ c x.val v = 0 → v = 0))
+    (C : ℝ) (hc : 1 ≤ C)
+    (test :
+      (DenseRange (fun i : ℕ => S^[i] x) ∧
+        ∀ i j : ℕ, ∀ v : Z, fderiv ℝ g (S^[j] x) v = 0 →
+          ‖fderiv ℝ (samples q.m (σ/2^d) i) (S^[j] x) v‖ ≤ C * ‖v‖) ∨
+      (∃ (N : ℕ) (b : ℝ), 0 ≤ b ∧
+        (∀ i j : ℕ, ∀ v : Z, fderiv ℝ g (S^[j] x) v = 0 →
+          ‖fderiv ℝ (samples q.m (σ/2^d) i) (S^[j] x) v‖ ≤ C*(1+i*(1/(2:ℝ)^d))^b * ‖v‖) ∧
+        ∀ n ≥ N, ∀ y : M, ∃ i ≤ 2^n,
+          3*(C*(1+(2:ℝ)^(n+1)*(1/2^d))^b*L)*(n+2:ℝ)^2 * dist (S^[i] x) y ≤ 1)) :
+    StateReturns q σ := by
+  have mesh : Mesh q.m (σ/2^d) S k := ⟨safe,bd,reg,step⟩
+  have eq : Cut S x P := cut.elim
+    (fun h => mesh.cut (dg.differentiable (by norm_num)) h.1 fixed cu law h.2) id
+  refine ⟨M,inferInstance,S,x,d,k,start,hk,hn,mesh,spin,?_,P,D,eq,⟨hol,double⟩,pairs⟩
+  rcases test with ⟨dense,growth⟩ | ⟨N,b,hb,growth,visits⟩
+  · exact Or.inr ⟨dense,m,g,U,L,C,paths,hl,hc,fixed,dg,cu,law,rank,growth⟩
+  let B (n : ℕ) := C*(1+(2:ℝ)^(n+1)*(1/2^d))^b
+  refine Or.inl ⟨step,m,g,U,L,N,B,paths,hl,fixed,dg,cu,law,rank,?_,?_,visits⟩
+  · exact fun _ _ => one_le_mul_of_one_le_of_one_le hc
+      (Real.one_le_rpow (le_add_of_nonneg_right (by positivity)) hb)
+  intro n _ i hi j v ker
+  apply (growth i j v ker).trans
+  have c := zero_le_one.trans hc
+  have cap : (i:ℝ) ≤ 2^(n+1) := by exact_mod_cast hi
+  unfold B
+  gcongr
+
+theorem equivalent (q : Query) (σ : ℚ) : StateReturns q σ ↔ Variations q σ := states_iff
+
+theorem rules (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
+    (h : StateReturns q σ) : FiniteRules q σ := h.finite pos
+
+theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
+    (h : StateReturns q σ) : CommonFit q σ :=
+  VariationInput.shared q σ pos (states_iff.mp h)
+
+theorem binary : Inertial StateReturns := ReturnRows.states_predict
+
+end StateInput
 end Review

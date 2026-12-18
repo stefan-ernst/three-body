@@ -69,7 +69,7 @@ private theorem smooth (safe : Cell.Safe p h (2^k+1))
   have real := Complex.reCLM.contDiff.contDiffAt.comp y.val (contDiffAt_pi.mp comp i)
   simpa [Function.comp_def,iterate_real,samples] using real
 
-private theorem preserve {m : ℕ} {g : Z → Fin m → ℝ}
+theorem preserve {m : ℕ} {g : Z → Fin m → ℝ}
     (safe : Cell.Safe p h (2^k+1)) {y : Z} (cap : ‖y‖ ≤ 2^k) (zero : g y = 0)
     (dg : Differentiable ℝ g) (U : Z → (Fin m → ℝ) →L[ℝ] (Fin m → ℝ))
     (cu : Continuous U)

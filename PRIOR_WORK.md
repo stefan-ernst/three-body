@@ -1277,6 +1277,58 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · A diagonal return germ and first-order state pairs
+
+**Before implementation, 18 December 2026.** Can one construct
+R16o's chart and local addition without *any* launch Jacobian
+cluster condition? Compare [Fauvet–Menous–Sauzin §1.1](https://arxiv.org/pdf/2507.13216)
+on nonresonant local linearization in the Poincaré domain and
+[the normalized Koenigs sequence](https://arxiv.org/pdf/2109.00284).
+The scalar multiplier `1/2` is attracting and nonresonant. The
+[PaperLib proof](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Dynamics/Complex/KoenigsLinearization.lean)
+uses one complex variable. We need five real variables, a germ
+specified only on near returns, control through every intermediate
+doubling, and a way to turn tangent data into an actual chart.
+[Mathlib's derivative limit](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/FDeriv/Basic.lean#L139-L142)
+handles moving directions. The local [series](ThreeBody/PredictionSeries.lean),
+[quadratic bound](ThreeBody/PredictionDrift.lean) and
+[analytic left inverse](ThreeBody/PredictionPhase.lean) supply the
+other ingredients. Rechecked [Figueras–Haro 2.9](https://arxiv.org/pdf/2304.10205)
+(given invariant embedding), [Gao 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+(varying starts), [pinned AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+(real velocity code), and [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+(growth of finite perturbations). None of these comparisons
+justifies assuming a return interpolation from a norm bound.
+
+**Plan.** In five linear observables of the launch displacement,
+suppose an analytic germ takes the doubled visit back to the single
+visit near launch. Assume analytic constraints on returns with joint
+injective differential together with the observables. Test scaled
+limits of actual visits and their sums at the tangent scale only.
+Derive the half derivative, linearize by the convergent normalized
+iteration, and invert the linearized reader together with the
+constraints. Use the topological action from R16o to keep successive
+doublings inside the chart until a prescribed small size. Amplify
+the pair limits to exact local addition, recovering a full analytic
+chart, then use the checked isotropy and prediction chain. Neither
+the germ nor the sequences should be given to the binary machine.
+
+**Result.** [R16p](research/R16p.md) proves both directions in Lean.
+[The five-variable iteration](ThreeBody/ReturnKoenigs.lean) uses the
+classical normalized sequence reviewed by Peran–Resman–Rolin–Servi,
+with increment ratio `18/25` here. Neither their Dulac theorem nor
+an external linearization theorem is a dependency. The scalar proof
+comparison stops at linearization: [amplification](ThreeBody/ReturnAmplify.lean)
+must still keep the intervening returns inside the germ and prove
+that the decoded points belong to the carrier. [The converse](ThreeBody/ReturnRays.lean)
+uses the linear part of the reader as the observables. Thus the
+state tests characterize the same local analytic addition, without
+showing more launches eligible. [Mesh.cut](ThreeBody/ReturnDiagonal.lean)
+lets analytic cofactor constraints supply the static equations under
+a joint rank hypothesis. The interpolation, simultaneous limits,
+paths, spin and any quantitative filling remain extra. The sources
+above do not bridge those implications from restricted growth.
+
 ## TB-98 · From launch variations to exact returns
 
 **Before implementation, 18 December 2026.** Can the return

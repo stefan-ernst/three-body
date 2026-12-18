@@ -15,9 +15,10 @@ abbrev Five := Fin 5 → ℝ
 abbrev CTrack := Fin 5 → ℂ
 
 theorem immersion_readout {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] {g : E → Z} {x : E}
+    [FiniteDimensional ℝ E] {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] {g : E → F} {x : E}
     (hg : AnalyticAt ℝ g x) (rank : Function.Injective (fderiv ℝ g x)) :
-    ∃ q : Z → E, AnalyticAt ℝ q (g x) ∧ ∀ᶠ y in 𝓝 x, q (g y) = y := by
+    ∃ q : F → E, AnalyticAt ℝ q (g x) ∧ ∀ᶠ y in 𝓝 x, q (g y) = y := by
   let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨l,hl⟩ := (fderiv ℝ g x).toLinearMap.exists_leftInverse_of_injective
     (LinearMap.ker_eq_bot.mpr rank)

@@ -64,18 +64,24 @@ def Variations (q : Query) (σ : ℚ) : Prop :=
     ((Constrained q.m (σ/2^d) S x ∧ Spectrum S x K Q) ∨
      (BoundedKernel q.m (σ/2^d) S x ∧ Thin S x K Q))
 
+theorem Mesh.rotation [CompactSpace M] (m : Mesh p h S k)
+    (a : Constrained p h S x ∨ BoundedKernel p h S x) : Nonempty (Rotation S x) := by
+  rcases a with a|a
+  · have inside (y : M) : ‖scaled k y‖ ≤ 1/2 := by
+      have eq := congrArg norm (raw_input k y)
+      rw [raw,norm_smul,norm_pow,Complex.norm_ofNat,inputPoint,Chart.norm_embed,Chart.norm_embed] at eq
+      apply (mul_le_mul_iff_right₀ (show (0:ℝ) < 2^k by positivity)).mp
+      rw [eq,mul_one_div]
+      exact m.inside y
+    exact (a.returns m.safe inside).rotation
+  exact (a.action m.safe m.step (fun y => (m.small y).le) m.cont m.along).1
+
 theorem Variations.real {q : Query} {σ : ℚ} (v : Variations q σ) (hm : ∀ i, 0 < q.m i) :
     RealSheets q σ := by
   obtain ⟨M,compact,S,x,d,k,K,Q,start,hk,hn,m,spin,l,test⟩ := v
   have both : Nonempty (Rotation S x) ∧ Spectrum S x K Q := by
     rcases test with ⟨a,spec⟩ | ⟨a,thin⟩
-    · have inside (y : M) : ‖scaled k y‖ ≤ 1/2 := by
-        have eq := congrArg norm (raw_input k y)
-        rw [raw,norm_smul,norm_pow,Complex.norm_ofNat,inputPoint,Chart.norm_embed,Chart.norm_embed] at eq
-        apply (mul_le_mul_iff_right₀ (show (0:ℝ) < 2^k by positivity)).mp
-        rw [eq,mul_one_div]
-        exact m.inside y
-      exact ⟨(a.returns m.safe inside).rotation,spec⟩
+    · exact ⟨m.rotation (.inl a),spec⟩
     · exact l.bounded m a thin
   obtain ⟨⟨R⟩,spec⟩ := both
   obtain ⟨r,a⟩ := (l.spectrum_iff m R).mp spec

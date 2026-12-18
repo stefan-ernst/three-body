@@ -95,7 +95,7 @@ import ThreeBody.ReturnFlight
 import ThreeBody.ReturnPredict
 import ThreeBody.ReturnPairings
 import ThreeBody.ReturnReal
-import ThreeBody.ReturnVariations
+import ThreeBody.ReturnDiagonal
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -801,6 +801,24 @@ open ThreeBody
 #print axioms ReturnRows.Variations.real
 #print axioms ReturnRows.Variations.finite
 #print axioms ReturnRows.variations_predict
+#print axioms ReturnRows.Mesh.rotation
+#print axioms ReturnRows.Mesh.cut
+#print axioms ReturnRows.Koenigs.Small.analytic
+#print axioms ReturnRows.Koenigs.Small.derivative
+#print axioms ReturnRows.Koenigs.Small.scale
+#print axioms ReturnRows.Koenigs.linearize
+#print axioms ReturnRows.Diagonal.logarithm
+#print axioms ReturnRows.Cut.decoder
+#print axioms ReturnRows.Decoder.amplifier
+#print axioms ReturnRows.Amplifier.limit
+#print axioms ReturnRows.Amplifier.localLaw
+#print axioms ReturnRows.Landing.cut
+#print axioms ReturnRows.LocalLaw.diagonal
+#print axioms ReturnRows.LocalLaw.pairs
+#print axioms ReturnRows.stateTest_iff
+#print axioms ReturnRows.states_iff
+#print axioms ReturnRows.StateReturns.finite
+#print axioms ReturnRows.states_predict
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common
