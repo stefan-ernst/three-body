@@ -221,6 +221,13 @@ TB-70 can use [the coefficient bounds](ThreeBody/BlockSlack.lean)
 to prove long-time acceptance. [Verifier](ThreeBody/BlockCheck.lean) ·
 [Comparison](PRIOR_WORK.md#tb-69--from-a-compressed-residual-to-an-ordinary-arc).
 
+**TB-73 · Integration.** [R16-integration](research/R16-integration.md)
+fixes the [closed Lean target](ThreeBody/PredictionTarget.lean).
+Local timed certificates near a positive-volume family suffice for
+one exact grid fraction through `2^⌊B/5⌋`. The [TB-71 bridge](kam/Prediction.lean)
+still needs matching spatial chart and secular data, and a costed
+constructor on the undamped tubes. [Comparison](PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem).
+
 **TB-66 · After frequency drift.** [R16d](research/R16d.md) extends
 the date scale to `exp(c 2^(B/m))` on paper. A finite Birkhoff
 normal form at the actual transformed action supplies the reference
