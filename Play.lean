@@ -2,8 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockProduct
-import ThreeBody.BlockVolume
+import ThreeBody.BlockSuccess
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
@@ -104,6 +103,22 @@ open ThreeBody
 #print axioms BlockLearn.Setup.state_column
 #print axioms BlockVolume.graph_eq
 #print axioms BlockVolume.source_inverse
+#check BlockLearn.Setup.attempt
+#check BlockLearn.Size.verifier
+#check BlockLearn.Form.Local.mk
+#check BlockLearn.Form.Funding.mk
+#check BlockLearn.Form.success
+#print axioms BlockLearn.Flat.previous_eq
+#print axioms BlockLearn.Flat.Subst.inverse_eq
+#print axioms BlockLearn.Setup.matched
+#print axioms BlockLearn.Setup.Scale.launch
+#print axioms BlockLearn.Size.compiled
+#print axioms BlockLearn.Size.verifier
+#print axioms BlockLearn.Form.read_coeff
+#print axioms BlockLearn.Form.repaired
+#print axioms BlockLearn.Form.Near.adj
+#print axioms BlockLearn.Form.close
+#print axioms BlockLearn.Form.success
 
 #check Chart.Tubes.mk
 #check Chart.common

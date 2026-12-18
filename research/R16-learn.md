@@ -9,16 +9,21 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
-**Partial Lean result.** `Setup.state_column` constructs a rational
+**Version 2, 18 December 2026.** [Form.success](../ThreeBody/BlockSuccess.lean)
+proves acceptance for one fixed set of integer budgets. The hypotheses
+are (P), flow and Taylor estimates, bounds on the true variation,
+single-cell analytic majorants, and explicit scalar inequalities.
+Neither the constructor nor the hypotheses require a successful run
+as an input. Uniform budget selection and polynomial bit time remain open.
+
+`Setup.state_column` constructs a rational
 TB-69 `Column` for each Taylor coefficient of each of the 21 state
 coordinates on **every** mesh cell. `Data.tangent` controls the
 differences of the same labels in the full ambient space. The programs
 use only rational launch data, the direction of time and integer
 budgets. The real flow, true mesh and approximants appear only in proofs.
 `BlockVolume.source_inverse` gives an exact polynomial formula for the
-inverse needed to form the two-time kernel. These are statements about
-columns, calls, and an exact identity. The bit bound and passage from
-the learned columns to all the finite tests remain to prove.
+inverse needed to form the two-time kernel.
 
 ## 1. Finite theorem and budgets
 
@@ -137,11 +142,91 @@ the graph identities, the ODE, the diagonal partials and the matrix
 variational equation. The identity is about exact arguments, not a
 claim that rounded columns invert one another.
 
+## 4. The actual candidate
+
+[Setup.candidate](../ThreeBody/BlockAttempt.lean) takes a `Query`,
+`Setup` and one further natural `k`. Write `R=2^k`. It sets
+
+```
+M=R,  r=R⁻⁴,  ε=1/(16R),  δ=B=1/(16R⁶).
+```
+
+`Scale` requires `|T|≤2^(n−depth)`, `k≥n`, `k≥p+4` and
+`6k+5≤10u`. These give the strict budget, the launch allowance and
+enough bits for the output. The answer is the actual checker sample
+at `|T|` rounded down at `p+4` fractional bits. The reciprocal bracket
+follows from `state_column` at word zero and the constant coefficient
+of the exact local series. The [predecessor](../ThreeBody/BlockFlat.lean)
+contracts out the auxiliary bit in each layer. It costs a factor two
+in width and gives zero at the first cell.
+
+For both the state and the tangent, [repair](../ThreeBody/BlockRepair.lean)
+adds `(1−v)(old(1)−current(0))` away from zero. Thus the source factor
+`V=multiplier·adj(U)` is continuous too: equal inputs to the same
+polynomial give equal outputs. The [cofactor](../ThreeBody/BlockCofactor.lean)
+uses row substitution and Laplace expansion in fixed dimension 21.
+The constant is very large. [Assembly](../ThreeBody/BlockAssemble.lean)
+forms `K=U(target)V(source)` by 21 outer products and computes the
+signed directional derivative of the field at the repaired state for
+each coordinate direction. Both matching tests are proved exactly.
+
+[BlockWidth](../ThreeBody/BlockWidth.lean) bounds the sum of
+`1+width` over every list of columns. For the state and tangent it
+is at most `W=9(D+1)(2·cap+1)+10`, `cap=b²+ab+1`. Adjugation costs
+at most `2·21!·(W+2)^21` per entry. The multiplier, paired kernel
+and Jacobian have fixed polynomial bounds. [Size.verifier](../ThreeBody/BlockCheckWidth.lean)
+then bounds all six verification sites without relying on sparsity
+after cancellation. For charge bound `L` there are at most `L` keys,
+and the actual masked tensor square has dimension at most `16(L+1)²`.
+These are dimensions, not operation counts.
+
+## 5. Finite quantitative theorem
+
+In [BlockForm](../ThreeBody/BlockForm.lean), embed power triples
+injectively into polynomials in target, source and 21 error coordinates.
+`read_coeff` identifies each *collected* coefficient with the checker's
+value. [BlockSubstitute](../ThreeBody/BlockSubstitute.lean) gives the
+four residuals including source differentiation and diagonal substitution.
+For each formal polynomial use the [TB-68 mass](../ThreeBody/ChartMass.lean)
+`m` and the [first-jet norm](../ThreeBody/BlockJetNorm.lean)
+`J(p)=m(p)+m(∂ᵥp)`. The product rule gives submultiplicativity.
+If raw coefficient errors are bounded by `e` and exact truncated
+endpoints disagree by at most `h`, the repaired error in `J` is at most
+
+```
+3(2(D+1)e+h)+(D+1)(D+2)e.
+```
+
+`E=Form.error F H` takes the maximum of the launch error and this
+quantity for states and tangents. For states the seam error follows
+from the local expansion. For tangents it is a true-series hypothesis.
+`Near E B x y` bounds both jet norms by `B` and their difference
+by `B E`. [Products](../ThreeBody/BlockNear.lean) take
+`B₁,B₂` to `2B₁B₂`, sums add, and the permutation formula controls
+adjugation. [BlockPropagate](../ThreeBody/BlockPropagate.lean) applies
+this through all four tests with `B=H+E`.
+
+Precisely, [Form.Local](../ThreeBody/BlockReference.lean) is about
+the **true degree-D Taylor polynomials** `Z,U` and their polynomial
+source factor `V` at a single cell. It needs `H≥3` bounding masses,
+launch components and the state and tangent jet norms. The tangent
+seam, signed ODE residual, `2^depth ∂ᵥV+VA` and `I−UV` each have
+entrywise absolute coefficient sum (absolute value at the seam)
+at most `H 2^(−D)`. It also needs the nonlinear remainder at `Z`
+bounded by `H r²` for every rational `|r|≤1` in the error variables.
+These local analytic estimates are hypotheses, not consequences of
+(P) proved here. `factor_backward` derives the pair estimate from
+the one-cell source residual; there is no pair oracle.
+
+`Funding` gives the four scalar inequalities, involving only `c,k,E,H`.
+Each estimate is multiplied by `4^n L` for the appropriate size bound
+`L`; squaring covers [the checker loss](R16-check.md#contraction-and-sufficient-slack)
+`8^n L²`. `Form.success` derives all the tests, so `BlockCheck.sound`
+applies to the result. This includes either sign and zero.
+
 ## Remaining implication
 
-For `K(t,s)=U(t)U(s)⁻¹`, propagate the errors through fixed-degree
-polynomial arithmetic, repair joins and prove [the checker slack](R16-check.md#contraction-and-sufficient-slack).
-Account for the `8^n` squared contraction loss. Prove polynomial
-height and binary execution bounds including the actual verifier,
-readout, and uniform choice or scheduling of budgets. A bound on
-calls or the existence of short products alone does not settle TB-70.
+Derive successful integer budgets uniformly over the promised family.
+Bound arithmetic heights, including unsuccessful branches or an explicit
+cutoff. Prove polynomial binary execution for construction, the actual
+verifier, readout and scheduling. A call or width bound does not suffice.

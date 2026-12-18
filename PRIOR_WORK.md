@@ -80,6 +80,26 @@ oracle exchange, the bound counts both recursive children and hits;
 it does not count binary machine transitions. The [TB-68 interface](research/R16-P.md)
 now agrees with `BlockLearn.Promise` on the same launch tubes.
 
+**Coefficient comparison, before quantitative verification.** The
+finite check expands three groups of exponents (target, source and
+error), aggregating equal keys. Use [TB-68's coefficient mass](ThreeBody/ChartMass.lean)
+after embedding these powers injectively in Mathlib `MvPolynomial`.
+`mass_mul` bounds convolutions and `coeff_le_mass` controls even an
+entry with many cancellations; the [formal partial derivative](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/MvPolynomial/PDeriv.lean)
+obeys Leibniz. A real-interval value estimate alone does not control
+coefficients at polynomial loss. Count *all* terms before collecting
+and pay for the three-address mask as in [R16-check](research/R16-check.md).
+This does not give a bound on rational heights or machine time.
+
+**Fixed-budget result.** [Form.success](ThreeBody/BlockSuccess.lean)
+now proves TB-69 acceptance via exactly those coefficient losses.
+The [local hypotheses](ThreeBody/BlockReference.lean) are on true
+truncations, including the source inverse and its variational tail.
+The learned state and tangent are repaired before taking cofactors.
+There is no division by a learned determinant. [Size.verifier](ThreeBody/BlockCheckWidth.lean)
+counts all keys and masked square dimensions, including matching tests.
+The uniform budget theorem and binary execution bounds remain separate.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
