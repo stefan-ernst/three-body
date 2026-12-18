@@ -107,6 +107,10 @@ fields alone. [R20a-h](research/R20a.md#14-r20a-h--discovering-inequalities-from
 generates the inequalities from missed rule conclusions, with polynomial
 decision interaction under pointwise polynomial separation. Does a
 short passing record force this separation at affordable degree and height?
+[§15](research/R20a.md#15-a-direct-rotation-with-no-short-domain-record)
+proves that even a direct rotation forces `s>3N` at integer time `N`
+for the unrestricted base test. Can discovery keep the exact equations
+that exclude the unstable direction?
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.

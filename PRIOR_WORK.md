@@ -1469,6 +1469,41 @@ instance works at every depth on a signed interval about launch.
 The implication from shortest length to these geometric budgets
 remains open, as do real elimination and local binary time and space.
 
+**Review 6941 before implementation (TB-108, v15).** Can an exact
+rational launch with a closed elementary answer force *every* local
+domain record to have order linear in physical time?
+[Moeckel](https://www-users.cse.umn.edu/~rmoeckel/research/Block5.pdf)
+studies instability of collinear relative equilibria and invariant
+manifolds. [Pinned AA](foundation/three-body-lean/docs/drafts/fast_forecast.md#an-input-precision-obstruction)
+uses indistinguishable real inputs; [AF](foundation/three-body-lean/docs/drafts/linear_precision.md)
+also discusses a clock change. The [TB-48 proof](foundation/EulerPrecision.lean)
+gives two actual solutions, integer dates, a whole-turn choice, and
+separation at precision 88. Its transcript theorem does not apply to
+exact rational data. [R20 §4](research/R20.md#4-a-launch-only-short-class)
+instead keeps polynomial identities that restrict all accepted states.
+
+Decision: test the **same** exact rational Euler launch. On the
+record's own first step use `EulerTail.approach` one step after the
+reference phase. Use `BlockArc.trace_deriv` on each physical motion
+from its own start, then `PredictionTarget.step_eq` on every cell,
+before assuming membership. Apply `Pass.disturbed` once with the
+circle and once with only the first endpoint replaced. The existing
+`Spatial.change_bound` (factor four) suffices both for bounding
+reciprocal errors and for ruling out one common final answer.
+Connect the pinned solution via `Bridge` and the joint `WindowLocal`
+source staging, with no new numerical solver.
+
+**Result v15.** [§15](research/R20a.md#15-a-direct-rotation-with-no-short-domain-record)
+confirms the switch at every depth. `Precision.direct` proves the unique
+rotation and strict violation of its unit first gap by the alternative.
+`required_order` gives existence and `d,s>3N` on the single rational
+launch; `expensive` uses the actual query wire. This is stronger than
+the sequential counter obstruction in its quantification over records,
+but uses growing dates and only refutes polynomial size in `L`, not
+time in `L+s`. AA's real input theorem alone would not imply it.
+The signed [leaf test](ThreeBody/EndpointLeaf.lean) changes the base
+rule, so the obstruction need not transfer to it.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of

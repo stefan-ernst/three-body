@@ -22,6 +22,9 @@ srcDir = ".lake/window"
 globs = ["WindowLocal.+"]
 
 [[lean_lib]]
+name = "EulerSwitch"
+
+[[lean_lib]]
 name = "EscapeWindow"
 roots = ["WindowTail", "WindowBoxes", "WindowDelay", "EscapeWindow", "WindowReturn"]
 

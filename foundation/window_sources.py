@@ -1,4 +1,4 @@
-"""Stage BlockReplay's import closure under disjoint Lean module names.
+"""Stage BlockReplay and EndpointSwitch under disjoint Lean module names.
 
 The pin and the root both have ThreeBody.SpatialNewton and SpatialReadout.
 Both also define ThreeBody.spin. Nest local namespaces one level deeper,
@@ -32,12 +32,14 @@ def stage(name):
                     source, flags=re.MULTILINE)
     # Dot notation on the shared Solves structure looks here.
     source = source.replace("theorem Solves.", "theorem _root_.ThreeBody.Solves.")
+    source = source.replace("ThreeBody.BlockLearn.Uniform", "ThreeBody.Local.BlockLearn.Uniform")
     target = out / f"{name}.lean"
     if not target.exists() or target.read_text() != source:
         target.write_text(source)
 
 
 stage("BlockReplay")
+stage("EndpointSwitch")
 
 # Reuse the exact TB-85 data decoder in the joint workspace. Keep the
 # original entry point out of the executable's root namespace.

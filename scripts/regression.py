@@ -83,7 +83,8 @@ def main():
         p.startswith(("scripts/", ".githooks/")) for p in changes
     )
     foundation = full or any(p.startswith("foundation/") for p in changes) or bool(
-        changes & local_imports(["CheckBlock.lean", "ThreeBody/BlockReplay.lean"])
+        changes & local_imports(["CheckBlock.lean", "ThreeBody/BlockReplay.lean",
+                                 "ThreeBody/EndpointSwitch.lean"])
     )
     kam = full or any(p.startswith(("kam/", "lakefile.kam.toml")) for p in changes) or bool(
         changes & local_imports(str(p) for p in Path("kam").rglob("*.lean"))

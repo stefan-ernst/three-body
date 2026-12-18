@@ -52,7 +52,7 @@ SUITES = {
     "core": CORE,
     "main": MAIN + ["Machine", "Grid", "Endpoints", "Direct", "Discovery", "Rigidity", "ProbeArea",
                     "Returns", "FixedLaunch"],
-    "foundation": ["Exit"],
+    "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid"],
     "grid": MAIN + ["Grid"],
 }
@@ -139,10 +139,10 @@ def main():
     if paper in files and paper not in args.extra:
         files.remove(paper)
         print("CheckPaperLib.lean: source only; use --extra to check its compiled declarations.")
-    # The escape-window proof combines two libraries under disjoint module names.
+    # Joint proofs combine two libraries under disjoint module names.
     if Path("CheckWindow.lean") in files:
         subprocess.run([sys.executable, "window_sources.py"], check=True)
-        subprocess.run([*lake, "build", "EscapeWindow", "CheckEscape"], check=True)
+        subprocess.run([*lake, "build", "EscapeWindow", "CheckEscape", "EulerSwitch"], check=True)
 
     group, executables = [], []
     standalone = {"Play.lean", "Check.lean", "CheckArc.lean", "CheckWindow.lean", "Prediction.lean"}

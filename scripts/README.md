@@ -144,6 +144,10 @@ cover and numerical bounds from any hit on the same list sequence.
 decision bound from pointwise real polynomial separation, with no
 supplied sign list. `hull_local` requires both the prescribed depth
 and the unrestricted prefix to succeed on a signed interval.
+The foundation [EulerOrder](contracts/EulerOrder.lean) contract fixes
+the exact rational launch, integer dates and precision 88. It requires
+existence, an order bound for every passing record, and superpolynomial
+growth of the minimum wire length in binary query length.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery
