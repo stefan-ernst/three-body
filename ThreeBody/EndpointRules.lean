@@ -104,15 +104,17 @@ theorem Closed.conclude (cl : Closed q d) (k : Key) (le : k.1 ≤ top d) (v : Po
   by_contra no
   exact cl k le ⟨v,h,fun ht => no ((table_iff ..).mp ht)⟩
 
-theorem Closed.pass (cl : Closed q d) (below : Below d e) (ht : top d = top e)
-    (hr : d.R = e.R) (ha : d.answer = e.answer) (ok : Pass q e) : Pass q d := by
-  refine { mass := ok.mass, apart := ok.apart
-           small := by rw [hr,step,ht]; exact ok.small
-           room := fun x hx => by rw [hr]; exact ok.room x (below.dom _ (Nat.zero_le _) x hx)
-           launch := ?_, nest := ?_, middle := ?_, double := ?_, last := ?_, base := ?_ }
-  · refine ⟨ok.launch.1,cl.conclude (top d,false) le_rfl ![start q,0,0] ?_⟩
+theorem Closed.of_bounds (cl : Closed q d) (gateOk : gate q d = true)
+    (space : ∀ x, domain d 0 x → ‖x‖ + 1 ≤ (d.R:ℝ))
+    (out : ∀ y, link d (top d) (start q) y →
+      ∀ i, |y (.inl i) - (d.answer i : ℝ)| ≤ 1/(10*2^q.p)) : Pass q d := by
+  obtain ⟨mass,apart,small⟩ := (gate_iff ..).mp gateOk
+  refine { mass, apart, small, room := space, last := out
+           launch := ?_, nest := ?_, middle := ?_, double := ?_, base := ?_ }
+  · have h := (pin_iff ![start q,0,0] apart).mpr rfl
+    refine ⟨(graphTest_iff ..).mp h.1,cl.conclude (top d,false) le_rfl ![start q,0,0] ?_⟩
     simp only [need,Bool.false_eq_true,↓reduceIte]
-    exact (pin_iff ![start q,0,0] ok.apart).mpr rfl
+    exact h
   · intro j lt x hx
     refine ⟨hx.1,cl.conclude (j,false) lt.le ![x,0,0] ?_⟩
     simp only [need,Bool.false_eq_true,↓reduceIte,lt.ne,either_iff,dom_iff]
@@ -125,14 +127,22 @@ theorem Closed.pass (cl : Closed q d) (below : Below d e) (ht : top d = top e)
     refine ⟨hz.1,cl.conclude (j+1,true) lt ![x,z,y] ?_⟩
     simp only [need,↓reduceIte,Nat.succ_ne_zero,Nat.add_sub_cancel,both_iff,dom_iff,rel_iff]
     exact ⟨hx,hy,hz⟩
+  · intro x y hx hy near
+    refine ⟨hy,cl.conclude (0,true) (Nat.zero_le _) ![x,y,0] ?_⟩
+    simp only [need,↓reduceIte,both_iff,dom_iff,graphTest_iff,near_iff]
+    exact ⟨hx,hy,near⟩
+
+theorem Closed.pass (cl : Closed q d) (below : Below d e) (ht : top d = top e)
+    (hr : d.R = e.R) (ha : d.answer = e.answer) (ok : Pass q e) : Pass q d := by
+  apply cl.of_bounds
+  · exact (gate_iff ..).mpr ⟨ok.mass,ok.apart,by rw [hr,step,ht]; exact ok.small⟩
+  · intro x hx
+    rw [hr]
+    exact ok.room x (below.dom _ (Nat.zero_le _) x hx)
   · intro y hy
     have h := below.rel _ le_rfl _ _ hy
     rw [ht] at h
     rw [ha]
     exact ok.last y h
-  · intro x y hx hy near
-    refine ⟨hy,cl.conclude (0,true) (Nat.zero_le _) ![x,y,0] ?_⟩
-    simp only [need,↓reduceIte,both_iff,dom_iff,graphTest_iff,near_iff]
-    exact ⟨hx,hy,near⟩
 
 end ThreeBody.EndpointDiscovery.Patterns

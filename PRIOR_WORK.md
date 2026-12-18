@@ -1409,6 +1409,66 @@ unboundedly many rows. The decision interaction now needs no
 external pattern theorem. Elimination and local machine costs are
 still separate from this implication.
 
+**Generating signs by simultaneous exchange, before implementation
+(TB-108, v14).** Can the query itself generate rational inequalities
+on pairs of lifted states, without any list of candidate inequalities,
+endpoint fits or witness coordinates? Target a sufficient geometric
+condition at arbitrary depth: each address has a hidden set of
+required conclusions. Even after enlarging each set to its bounded
+polynomial hull, all rule conclusions must still land in the required
+sets, and room and readout must hold on the enlarged sets.
+
+* [Awerbuch–Kleinberg, Prop. 2.5 and Lemma 2.6](https://doi.org/10.1016/j.jcss.2007.04.016)
+  find approximate barycentric spanners for a fixed compact spanning
+  set with a linear optimization oracle. [R16-learn §2](research/R16-learn.md#2-recursive-learner-and-replay)
+  and R20a §3 use dyadic dummy bases and determinant growth. Here
+  the set of missing conclusions changes after every replacement;
+  even a previously covered conclusion can become uncovered again.
+* [Kafle–Gallagher §3](https://arxiv.org/pdf/1412.1154) use convex
+  polyhedra and widening for Horn clauses. [Adjé–Magron](https://arxiv.org/pdf/1409.3941)
+  synthesize polynomial templates with SOS certificates for loop
+  invariants. [Eldarica](https://github.com/uuverifiers/eldarica/tree/12472f346e6ea9bf0933a048312b72f70d303658)
+  uses interpolation-based refinement. The missing step here is a
+  bound on *all* changes of domain and relation predicates with
+  only yes/no decisions in the same 63 real coordinates.
+* Pinned Mathlib has `Matrix.det_updateRow_sum`; local
+  `BlockBasis.Table.valid_replace`, `Features.dual_bound` and
+  `EndpointDomain.enclosure` supply the pivot, precision and hull
+  estimates. The pinned foundation's spatial series and inverse
+  clock do not supply a selector of pair predicates.
+
+Decision: bisect **feature values** keeping a common feasible
+conclusion. A rounded feature row need not be the feature vector
+of any point. Maintain a rational basis at each address. Use its
+dual to generate polynomial signs. Sum the determinant exchange
+budgets, without assuming monotone enclosures. Check the geometric
+implication through `Pass`, including exact answer selection and the
+rejection test. This is a conditional route to R20a-v; the new
+margin is not assumed to follow from a short passing record.
+
+**Power step before implementation.** Compare R20a §3 and
+`EndpointDomain.power_guard` (one already represented power),
+`EndpointPeak.bump_cost` (one explicit polynomial), `Chart.mass_pow`
+and Mathlib's `totalDegree_pow` and `one_add_mul_le_pow`. For any
+real polynomial of degree `D` and coefficient mass at most `2^H` on
+normalized pairs, try power `k = N·1024·(D+N+1)`, `N ≥ 1`. The
+factor `(1+1/N)^k` must pay the new feature count **after** powering,
+with degree `kD` and height `kH`. Aim to need just one such separating
+polynomial per excluded pair, with no uniform list or selector.
+
+**Result v14.** [R20a §14](research/R20a.md#14-r20a-h--discovering-inequalities-from-rule-failures)
+proves this transfer, including the effect of the power on the
+feature count. `Hull.witness` and `Hull.first_acceptance` give a
+query-only search under pointwise separation with fixed polynomial
+decision, tape and expanded output bounds. Unlike the fixed-set
+spanner, this uses no optimization oracle and tolerates changes in
+both directions in every predicate. Unlike widening or SOS synthesis,
+the sufficient condition is a bound on each individual exclusion
+and closure from allowed premises into smaller targets. The affine
+instance works at every depth on a signed interval about launch.
+The implication from shortest length to these geometric budgets
+remains open, as do real elimination and local binary time and space.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of

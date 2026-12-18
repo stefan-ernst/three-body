@@ -133,6 +133,10 @@ arbitrary dimension and on the actual 42-coordinate wire. `first_prefix`
 bounds the first accepting cap, decision calls, message and output
 lengths without a row-count assumption. `prefix_source` recovers the
 cover and numerical bounds from any hit on the same list sequence.
+`from_separators` requires a query-only prefix with a polynomial
+decision bound from pointwise real polynomial separation, with no
+supplied sign list. `hull_local` requires both the prescribed depth
+and the unrestricted prefix to succeed on a signed interval.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

@@ -14,6 +14,7 @@ import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
 import ThreeBody.EndpointRobustSize
 import ThreeBody.EndpointPatternCount
+import ThreeBody.EndpointHullLocal
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -488,6 +489,73 @@ theorem prefix_source (q : Query) (v : ℕ → List Storage.SignPoly) (o : Tape 
   obtain ⟨pass,j,le,c⟩ := Patterns.cover_of_hit truth hit
   exact ⟨pass,j,le,c.size,c.uses,c.depth,c.order,⟨c.radius.num,c.radius.den⟩,
     fun i => ⟨(c.answer i).num,(c.answer i).den⟩⟩
+
+-- No vocabulary, membership query, exact flow or separator selector.
+-- Even the geometric hypotheses use only the unpowered polynomials.
+noncomputable def value (r : ℕ) (x y : Z) (P : MvPolynomial (Coord ⊕ Coord) ℝ) :=
+  MvPolynomial.eval (fun j => Sum.elim x y j / 2^r) P
+
+theorem from_separators :
+    ∃ W C S : Polynomial ℕ, ∀ (q : Query) (o : Tape → Bool),
+      (∀ f, o (Signs.wire.put f) = true ↔ ∃ z, eval z f) →
+      ∀ (m r t D H N h : ℕ) (A E : ℕ × Bool → Z → Z → Prop) (z : Answer),
+      (∀ i, 0 < q.m i) → (∀ i j, i ≠ j → 0 < q.square i j) →
+      BlockLearn.Cell.Safe q.m (q.T/2^m) ((2:ℝ)^r) →
+      (∀ i, height h (z i)) → 0 < N →
+      (∀ l x y, A l x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r) →
+      (∀ l x y, valid y → (l.2 = false → x = y) → ¬ E l x y →
+        ∃ P : MvPolynomial (Coord ⊕ Coord) ℝ, P.totalDegree ≤ D ∧
+          (∑ e ∈ P.support, |P.coeff e|) ≤ 2^H ∧
+          (∀ u v, A l u v → |value r u v P| ≤ 1) ∧
+          1+1/(N:ℝ) < |value r x y P|) →
+      A (m,false) (EndpointRelation.start q) (EndpointRelation.start q) →
+      (∀ x, valid x → E (0,false) x x → ‖x‖+1 ≤ 2^r) →
+      (∀ j < m, ∀ x, valid x → E (j+1,false) x x → A (j,false) x x) →
+      (∀ j < m, ∀ x y, valid x → valid y → E (j+1,false) x x → E (j,true) x y →
+        A (j,false) y y) →
+      (∀ j < m, ∀ x y w, valid x → valid y → valid w → E (j+1,false) x x →
+        E (j,true) x y → E (j,true) y w → A (j+1,true) x w) →
+      (∀ x y, valid x → E (0,false) x x → valid y →
+        (∀ i, |(∑ l ∈ Finset.range (t+1), MvPolynomial.eval x
+          (BlockLearn.Cell.poly q.m (q.T/2^m) l i)) - y i| ≤ (2:ℝ)^r * (1/2^t)) →
+        A (0,true) x y) →
+      (∀ y, valid y → E (m,true) (EndpointRelation.start q) y →
+        ∀ i, |y (.inl i) - (z i:ℝ)| ≤ 1/(10*2^q.p)) →
+      let boost := N*(1024*(D+N+1))
+      let b := m+r+t+boost*D+H*boost+h
+      let u := (query.put q).length+b
+      ∃ n ≤ b, (∀ i < n, Hull.scan q i o = none) ∧
+        Patterns.Reads (W.eval u) (C.eval u) (Hull.scan q n) ∧
+        ∃ d, Hull.scan q n o = some d ∧ (Storage.recordWire.put d).length ≤ S.eval u ∧
+          Pass q d ∧ predicts q d.answer := by
+  obtain ⟨W,C,S,first⟩ := Hull.first_acceptance
+  refine ⟨W,C,S,?_⟩
+  intro q o ok m r t D H N h A E z mass apart safe ans pos cube sep launch room nest mid join base last
+  have truth : Signs.Answers o := fun a => (ok a).trans (agrees a)
+  have small : ∀ i, BlockLearn.Bits h (z i) := fun i => ⟨(ans i).1,(ans i).2⟩
+  have witness := Hull.witness (D₀ := D) (H := H) (E := E) mass apart safe small pos cube
+    sep launch room nest mid join base last
+  obtain ⟨n,le,miss,tree,d,hit,len,pass,_⟩ := first truth witness
+  exact ⟨n,le,miss,tree,d,hit,len,pass,domains _ _ pass⟩
+
+theorem hull_local (q : Query) (mass : ∀ i, 0 < q.m i)
+    (apart : ∀ i j, i ≠ j → 0 < q.square i j) (m : ℕ) :
+    ∃ (r a : ℕ) (δ : ℝ), 0 < δ ∧ ∀ T : ℚ, |(T:ℝ)| < δ →
+      ∀ o : Tape → Bool, (∀ f, o (Signs.wire.put f) = true ↔ ∃ z, eval z f) →
+      let input := {q with T := T}
+      (∃ d, Hull.run (Hull.grid m r a 0 a) input o a = some d ∧
+        d.stages.length = m+1 ∧ Pass input d ∧ predicts input d.answer) ∧
+      ∃ e, Hull.scan input a o = some e ∧ Pass input e ∧ predicts input e.answer := by
+  obtain ⟨B,δ,hδ,locality⟩ := Hull.Affine.local_margin q mass apart m
+  refine ⟨Hull.Affine.radius B m,Hull.Affine.order B m q.p,δ,hδ,?_⟩
+  intro T ht o ok input
+  have truth : Signs.Answers o := fun a => (ok a).trans (agrees a)
+  obtain ⟨margin,small,witness⟩ := locality T ht
+  obtain ⟨hit,pass,_⟩ := Hull.success truth margin small
+  obtain ⟨e,win⟩ := Hull.recover truth witness
+  have good := (Hull.accepted truth win).1
+  exact ⟨⟨_,hit,by simp only [Hull.proposal,Hull.Job.data,Hull.grid,List.length_ofFn],
+    pass,domains _ _ pass⟩,e,win,good,domains _ _ good⟩
 
 end IntegerSigns
 

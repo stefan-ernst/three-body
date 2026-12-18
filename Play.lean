@@ -46,6 +46,7 @@ import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
 import ThreeBody.EndpointRobustSize
 import ThreeBody.EndpointPatternCount
+import ThreeBody.EndpointHullLocal
 import ThreeBody.BlockLaunchCost
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
@@ -257,6 +258,14 @@ open ThreeBody
 #print axioms EndpointDiscovery.Patterns.bounded_recovery
 #print axioms EndpointDiscovery.Patterns.cover_of_hit
 #print axioms EndpointDiscovery.Patterns.first_acceptance
+#print axioms EndpointDiscovery.Hull.locate_spec
+#print axioms EndpointDiscovery.Hull.advance
+#print axioms EndpointDiscovery.Hull.success
+#print axioms EndpointDiscovery.Hull.uniform
+#print axioms EndpointDiscovery.Hull.first_acceptance
+#print axioms EndpointDiscovery.Hull.attenuate
+#print axioms EndpointDiscovery.Hull.witness
+#print axioms EndpointDiscovery.Hull.Affine.local_margin
 #print axioms EndpointDiscovery.noise_floor
 #print axioms BlockLearn.Binary.launch_cost
 #print axioms EndpointProbe.Pairs.locate

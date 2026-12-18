@@ -103,7 +103,10 @@ finds a passing record from a list covering a witness's signs.
 [§13](research/R20a.md#13-a-polynomial-bound-through-first-acceptance)
 proves the polynomial sign count and bounds decision interaction
 through first acceptance from list index, wire length and numerical
-fields alone. Generating the list from the query remains open.
+fields alone. [R20a-h](research/R20a.md#14-r20a-h--discovering-inequalities-from-rule-failures)
+generates the inequalities from missed rule conclusions, with polynomial
+decision interaction under pointwise polynomial separation. Does a
+short passing record force this separation at affordable degree and height?
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.
