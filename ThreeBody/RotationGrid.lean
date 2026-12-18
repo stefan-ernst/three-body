@@ -154,23 +154,25 @@ theorem rows {Y : Type*} {G : Finset Y} {w : Y → X → ℝ} {S : Set X}
   obtain ⟨hi, hp, hv⟩ := row g (Finset.mem_filter.mp hg).1
   exact (setIntegral_le_integral hi (Eventually.of_forall hp)).trans hv
 
-/-- Cubing the date budget avoids fractional exponents. -/
-theorem radius {d a H N : ℝ} {m : ℕ} (ha : 0 < a) (lo : 1 ≤ H)
-    (near : d^3 * N^4 ≤ 1) (hi : (1+Real.log H)^(3*m) ≤ a^3 * N^4) :
+/-- A proximity exponent `l/k` gives a date exponent `l/(km)`.
+Use integer powers for both R22 (4/3) and R22a (3/2). -/
+theorem radius {d a H N : ℝ} {m k l : ℕ} (hk : k ≠ 0) (ha : 0 < a) (lo : 1 ≤ H)
+    (near : d^k * N^l ≤ 1) (hi : (1+Real.log H)^(k*m) ≤ a^k * N^l) :
     d * (1+Real.log H)^m ≤ a := by
   have hp : 0 < 1+Real.log H := by linarith [Real.log_nonneg lo]
   by_contra! bad
   have hd := lt_of_lt_of_le ha bad.le
   have dp : 0 < d := pos_of_mul_pos_left hd (by positivity)
-  have h := mul_le_mul_of_nonneg_left hi (by positivity : 0 ≤ d^3)
-  rw [Nat.mul_comm 3, pow_mul, ← mul_pow, mul_left_comm] at h
-  exact (pow_lt_pow_left₀ bad ha.le (by decide : 3 ≠ 0)).not_ge
-    (h.trans (by simpa using mul_le_mul_of_nonneg_left near (by positivity : 0 ≤ a^3)))
+  have h := mul_le_mul_of_nonneg_left hi (by positivity : 0 ≤ d^k)
+  rw [Nat.mul_comm k, pow_mul, ← mul_pow, mul_left_comm] at h
+  exact (pow_lt_pow_left₀ bad ha.le hk).not_ge
+    (h.trans (by simpa using mul_le_mul_of_nonneg_left near (by positivity : 0 ≤ a^k)))
 
 /-- `S` is the measured patch; `W` contains actual physical witnesses.
 The support condition allows a different rotation at every incidence.
 One subset works simultaneously for every eligible horizon. -/
-theorem grid [Measure.OuterRegular μ] {S : Set X} (hS : MeasurableSet S)
+theorem grid [Measure.OuterRegular μ] {k l : ℕ} (hk : k ≠ 0)
+    {S : Set X} (hS : MeasurableSet S)
     {Y : Type*} [MetricSpace Y] {W : Set Y} {G : ℕ → Finset Y}
     {w : ℕ → Y → X → ℝ} {C b a : ℝ} {m : ℕ}
     (hc : 0 ≤ C) (hb : b < μ.real S) (ha : 0 < a)
@@ -182,12 +184,12 @@ theorem grid [Measure.OuterRegular μ] {S : Set X} (hS : MeasurableSet S)
     (row : ∀ᶠ B in atTop, ∀ g ∈ G B, Integrable (w B g) μ ∧
       (∀ x, 0 ≤ w B g x) ∧ ∫ x, w B g x ∂μ ≤ 1/((2:ℝ)^B)^12)
     (support : ∀ᶠ B in atTop, ∀ g ∈ G B, ∀ x ∈ S, 0 < w B g x →
-      ∃ z ∈ W, dist g z ^ 3 * ((2:ℝ)^B)^4 ≤ 1)
+      ∃ z ∈ W, dist g z ^ k * ((2:ℝ)^B)^l ≤ 1)
     (Good : Y → ℝ → Prop)
     (localStep : ∀ z ∈ W, ∀ y H, 1 ≤ H →
       dist y z * (1+Real.log H)^m ≤ a → Good y H) :
     ∀ᶠ B in atTop, ∃ A : Finset Y, A ⊆ G B ∧ b*((2:ℝ)^B)^12 < A.card ∧
-      ∀ g ∈ A, ∀ H : ℝ, 1 ≤ H → (1+Real.log H)^(3*m) ≤ a^3*((2:ℝ)^B)^4 → Good g H := by
+      ∀ g ∈ A, ∀ H : ℝ, 1 ≤ H → (1+Real.log H)^(k*m) ≤ a^k*((2:ℝ)^B)^l → Good g H := by
   have mass := capture hS hc hb sample (by
     filter_upwards [moment, row] with B hm hr
     exact ⟨integrable_finsetSum _ (fun g hg => (hr g hg).1), hm⟩)
@@ -197,6 +199,6 @@ theorem grid [Measure.OuterRegular μ] {S : Set X} (hS : MeasurableSet S)
   refine ⟨A, sub, size, fun g hg H lo hi => ?_⟩
   obtain ⟨x, hx, hw⟩ := hit g hg
   obtain ⟨z, hz, near⟩ := hs g (sub hg) x hx hw
-  exact localStep z hz g H lo (radius ha lo near hi)
+  exact localStep z hz g H lo (radius hk ha lo near hi)
 
 end ThreeBody.RotationGrid

@@ -9274,6 +9274,52 @@ The oracle precision bound does not apply to exact rational inputs. [Archived re
 
 Finite Liouvillian formulas fail; numerical Kepler inversion remains available. [Archived record](archive/PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded)
 
+## TB-130 · Two near coincidences for a scaled rotation
+
+**Before formalization, 18 December 2026.** Can the one physical
+similarity parameter improve [R22](research/R22.md)'s grid radius
+from `N^(−4/3)` to `N^(−3/2)`? Use no extra data in prediction.
+
+- [Baake, Prop. 3.2](https://arxiv.org/pdf/math/0605222) counts
+  exact rational orthogonal coincidences. At different dilations the
+  integral Gram equality in R22 is lost. [Tointon, Thm 1.2](https://arxiv.org/pdf/2303.07384)
+  bounds the number of lattice points in a symmetric convex body by
+  the reciprocal product of its active successive minima, up to a
+  dimension constant. We need a **fourth moment over the four physical
+  parameters**, beyond the count at one transformation. Compare
+  [fpylll `Enumeration`](https://github.com/fplll/fpylll/blob/516ea76afc59febea153c5b81e8ba50a06d842c7/src/fpylll/fplll/enumeration.pyx),
+  which enumerates short vectors for a given basis. Enumeration
+  at a supplied rotation would not give this estimate.
+- The [pin's AT](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  assumes initial measures with density bounds. [RotationGrid](ThreeBody/RotationGrid.lean)
+  transfers a sampling bound to thin sets but uses rotation-only
+  frequency bands. [Bounemoura–Farré, Thm 1](https://arxiv.org/pdf/2105.01297)
+  and [R20b §5](research/R20b.md#5-after-frequency-drift) supply the
+  same paper local radius and cost as before. A smaller prescribed-grid
+  radius improves the signed horizon at fixed `m`.
+
+**Decision.** In the Fourier overlap separate the differently scaled
+column pairs by Cauchy–Schwarz. For `K=√N` count integer graph pairs
+`|x|≤K`, `|uUx−y|≤C/K²`. Charge small counts to the first moment.
+Test large counts with the two shortest independent pairs: one fixes
+scale and a direction, the other fixes twist. The first missing
+estimate is summability over short and nearly parallel vectors. Check
+the unaveraged-scale moment separately before inferring any rank gain.
+No scale, lattice search or transformed launch may enter the algorithm.
+
+**Result.** [R22a](research/R22a.md) reaches the critical `N^(−3/2)`
+radius. In the unit cylinder about the first source direction only
+`O(b)` second sources can suffer the extra `b` loss in angular
+probability. Tointon's count and the resulting two-match bound give
+a uniform fourth moment. The R20b and [R16w §5](research/R16w.md#5-which-shear-occurs-on-changing-spatial-motion)
+paper horizons become `exp(c N^(3/(2m)))` on a high fraction of
+exact changing-shape launches. The rotation-only moment **diverges**
+at this radius; two different radii preserve R22's rank lower bound
+on the longer window. [Lean](ThreeBody/SimilarityGrid.lean) and
+the [independent contract](scripts/contracts/RotationGrid.lean)
+check the reduction given the geometric, sampling and local
+premises. No generic volume argument gives a prescribed smaller order.
+
 ## TB-128 · Submesh proximity by physical rotations
 
 **Before formalization, 18 December 2026.** For a fixed positive-volume
