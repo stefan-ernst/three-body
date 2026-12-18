@@ -186,13 +186,15 @@ uniform polynomial bound on expanded polynomial size or bit work?
 inside the same `Map`/`Poly` representation. Prove in Lean that
 `EndpointSquare.build` has at least `2^(2^(2^j))` syntactic terms
 after `j+1` squarings, and its safety observable with exponent `e`
-has at least `2^(e * 2^(2^j - 1))` terms. For the scalar quadratic
-subsystem, any univariate arithmetic expression over `ℚ` computing
-the `N`-fold composition as a polynomial has at least `N` nodes
-(`circuit_size_ge`). This rules out uniform polynomial list-size and
-symbolic arithmetic-circuit compression for this map, but not
-launch-specific evaluation, analytic compression, or the Newtonian
-endpoint search itself. [Lean](ThreeBody/EndpointCompression.lean) ·
+has at least `2^(e * 2^(2^j - 1))` terms. For any univariate polynomial over `ℚ` of degree at least two, any
+arithmetic expression computing its `N`-fold composition has at least
+`N` nodes, and the additive guard polynomial of degree
+`e * d^j` also needs at least `j` nodes (`circuit_size_ge_iterate`,
+`guardPol_natDegree_succ`, `circuit_size_ge_guard`). This rules out
+uniform polynomial list-size and symbolic arithmetic-circuit
+compression for the scalar map and its guard, but not launch-specific
+evaluation, analytic compression, or the Newtonian endpoint search
+itself. [Lean](ThreeBody/EndpointCompression.lean) ·
 [R20g](research/R20g.md).
 
 ## TB-105 · Local probe domains from a coarse endpoint proof
