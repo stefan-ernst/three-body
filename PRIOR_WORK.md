@@ -23,6 +23,75 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-105 · Local probe domains from a coarse endpoint proof
+
+**Before implementation, 18 December 2026.** Can [R19d](research/R19d.md)
+use [R20b](research/R20b.md) without isolating the entire launch
+constraint? Require real tests, precise costs for arbitrary requested
+accuracy, and a distinction between tangent upper and inverse bounds.
+
+* [Wilczak–Zgliczyński §§4–5](https://arxiv.org/pdf/0704.0720)
+  propagate higher variations by step enclosures and composition.
+  [CAPD TimeMap](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L185-L197)
+  moves a second-order jet. [Pinned BJ](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/polynomial_collapse.md)
+  fits functions on time cells. None of those steps supplies room
+  for chord tests on discovered endpoint domains.
+* [R20a §§2–4](research/R20a.md) proves margin around hidden sets
+  and learns values by a determinant table. [EndpointDomain](ThreeBody/EndpointDomain.lean)
+  checks nesting and admitted middles, **not** their interior.
+  [EndpointLeaf](ThreeBody/EndpointLeaf.lean) allows restriction
+  after learning. [R19d §2](ThreeBody/EndpointConstraint.lean)
+  resets on entire chart boxes. A singleton or a patch seam defeats
+  the direct inference. [R16f §4](research/R16f.md) controls a
+  damped ambient flow; the constraint kernel need not integrate to
+  a regular leaf. Its residual hypothesis is one-sided.
+* [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534) bounds both
+  degrees and bit heights after elimination in fixed dimension.
+  [Viterbo Thm 2.17](https://www.imo.universite-paris-saclay.fr/~claude.viterbo/Cours-M2-2021/Quanti-chapters.pdf)
+  and R19d give completion by a finite menu, but compactness alone
+  does not price a shrinking least gain.
+
+**Plan.** Keep a coarse ambient domain list. Dilate it by two radii
+per level decreasing toward the top. Refit independently to high
+precision. Require both children of the larger neighborhood to
+start in the smaller one, so curvature on the former suffices to
+reset on the latter. Use either regular exact charts or a separately
+checked auxiliary field. Bound menu margins by elimination, then
+shrink the phase chart. Use R20b's original tube hypotheses and
+rational laws; TB-103 and TB-104 are separate changes to those inputs.
+
+**New input during the work.** [R20c §§1–4](research/R20c.md)
+and [EndpointLadder](ThreeBody/EndpointLadder.lean) now project each
+short step by a rational correction before doubling. The map fixes
+the exact zeros; the derivative of the correction is identity on the
+kernel there. Its first-order fit is on a tube of radius proportional
+to `d`, to error `dη`. That does not support fixed-domain refits to
+arbitrary precision. Test the same collars with chord length a small
+multiple of `d`, shrinking `η` separately for a **first** jet. The
+action-drift application in §5 does supply arbitrary-order precision
+on fixed domains. Keep its quantifiers separate.
+
+**Result and recheck.** [R19e](research/R19e.md) obtains a buffer
+at radius `ρ/[8(4L)^m]` from the original ambient discovery reserve
+`ρ`, before leaf restriction. No new fine separators are needed.
+An auxiliary check gives the kernel response even at a singular
+zero. Regular local charts allow physical probes throughout. R20b's
+rational-law tube and the drifting R20c grid allow second derivatives
+and, with a lower tangent gain, phases on shrinking patches. At
+R16f rank equality the inverse estimate follows from the tangent
+and dual blocks. On R20c's invariant-carrier width alone the ratio
+argument pays for **one** derivative. It does not pay for the area
+in a mixed difference. [Lean](ThreeBody/EndpointBuffer.lean) checks
+the two-collar inequalities and induction given differentiability
+and chain-rule bounds; specialization, search and costs are on paper.
+
+**Recheck after TB-104.** [R20b v2 §6](research/R20b.md#6-exact-constraints-and-a-fixed-launch)
+now supplies the missing power-basis cost and single-root guards for
+the damped field. For the auxiliary interface the jet itself needs
+the field, unlike the physical-only base of `EndpointAlgebraic.sound`.
+Use the same divided Lie coefficients before evaluating at a start
+and specialize at the same isolated root in the collar tests.
+
 ## TB-102 · Admissible probes and a physical phase on a constraint
 
 **Before implementation, 18 December 2026.** Can [R19c](research/R19c.md)

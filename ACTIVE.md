@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-105 · Room for local probes.** [R19e](research/R19e.md)
+thickens the coarse endpoint domains before restriction to the leaf.
+Both halves start inside the next buffer. R20b tubes give two
+derivatives; the drifting spatial grid also gives local full phases.
+Can the weaker dyadic width in R20c §1 pay for a second derivative
+when the probe radius shrinks with accuracy?
+[Lean induction](ThreeBody/EndpointBuffer.lean) ·
+[Comparison](PRIOR_WORK.md#tb-105--local-probe-domains-from-a-coarse-endpoint-proof).
+
 **TB-103 · Only the doubling dates.** [R20c](research/R20c.md)
 removes R20b's other witness dates on invariant analytic manifolds
 and on the drifting R16d grid. On the manifold, state fits suffice
@@ -28,8 +37,8 @@ directions in the kernel, can a size bound replace response fits?
 uses only probes on the constraint to recover tangent derivatives
 and a generating phase for every physical output. For R20's isolated
 physical translations the cost is polynomial even with exponential
-transverse growth. Can R20b supply local charts with enough room
-for those probes without isolating the whole recurrent set?
+transverse growth. [R19e](research/R19e.md) gives a local version
+without isolating the whole recurrent set.
 [Lean reductions](ThreeBody/EndpointConstraint.lean) ·
 [Comparison](PRIOR_WORK.md#tb-102--admissible-probes-and-a-physical-phase-on-a-constraint).
 
