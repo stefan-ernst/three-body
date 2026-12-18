@@ -282,6 +282,12 @@ predicted inner phase differs from the isolated clock by `1.44` radians.
 The scalar phase estimate is checked in Lean; the Newtonian and
 arithmetic bounds are on paper.
 
+For a third body that **keeps returning**, [R7-return](research/R7-return.md)
+gives two corrected clocks for initially circular, coplanar Jacobi
+orbits. At `R=2^101` and `T=R³` the [bound example](cmd/tidalclock/README.md)
+has joint radius `1/512` after order `2^152` radians of outer motion.
+The paper proof uses the [Lean mode and phase estimates](ThreeBody/ReturningClock.lean).
+
 ## Can repeated returns be skipped?
 
 [Yes under an extra coding hypothesis](ThreeBody/ReturnPrefix.lean).

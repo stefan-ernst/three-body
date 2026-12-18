@@ -1,4 +1,5 @@
 import ThreeBody.TidalClock
+import ThreeBody.ReturningClock
 
 namespace Review
 open Set
@@ -20,5 +21,39 @@ theorem tide {T M : ℝ} {θ d h p g b A E : ℝ → ℝ}
     |θ T - (1 + 9/4*p 0*g 0)*T| ≤
       2*|d T| + A T + (3*M + 9/4*|deriv p 0*b 0|)*T :=
   ThreeBody.TidalClock.phase time angle radial spin smooth initial cap torque clock
+
+-- The true rotating modes need not track fixed Kepler phases.
+theorem modes {n : ℕ} {T K M b : ℝ} {f v : ℝ → ℂ} {z : Fin n → ℝ → ℂ}
+    {a : Fin n → ℂ} {w q : Fin n → ℝ → ℝ}
+    (time : 0 ≤ T) (initial : f 0 = 0) (rate : 0 ≤ K)
+    (df : ∀ t ∈ Icc 0 T, HasDerivAt f (v t) t)
+    (dz : ∀ i t, t ∈ Icc 0 T → HasDerivAt (z i) (Complex.I * w i t * z i t) t)
+    (unit : ∀ i t, t ∈ Icc 0 T → ‖z i t‖ = 1)
+    (size : ∑ i, ‖a i‖ ≤ M)
+    (res : ∀ t ∈ Icc 0 T, ‖v t - ∑ i, a i * q i t * z i t‖ +
+      ∑ i, ‖a i‖ * |q i t - w i t| ≤ K * ‖f t‖ + b) :
+    ‖f T‖ ≤ M + gronwallBound M K (K*M+b) T :=
+  ThreeBody.ReturningClock.modes time initial rate df dz unit size res
+
+theorem spin {h H l L ε ν U U₀ C C₀ B : ℝ}
+    (inner : 9/10 ≤ h) (outer : 9/10 ≤ H) (pos : 0 ≤ ε)
+    (momentum : 4*ε*(H-1) = -ν*(h-1))
+    (energy : (l^2-1)/(2*h^2) + 4*ε*((L^2-1)/(2*H^2)) + U = -1/2 - 2*ε + U₀)
+    (potential : |U - U₀ + 3/4*ε^3*(C-C₀)| ≤ B) :
+    |(1-ν)*(h-1) - 3/4*ε^3*(C-C₀)| ≤
+      l^2 + 2*(h-1)^2 + 4*ε*(L^2 + 2*(H-1)^2) + B :=
+  ThreeBody.ReturningClock.spin inner outer pos momentum energy potential
+
+theorem returns {θ d h C S : ℝ → ℝ} {a β γ T U V W : ℝ}
+    (time : 0 ≤ T) (origin : d 0 = 0)
+    (smooth : ∀ t ∈ Icc 0 T, DifferentiableAt ℝ θ t ∧ DifferentiableAt ℝ d t ∧
+      DifferentiableAt ℝ S t)
+    (energy : ∀ t ∈ Icc 0 T, |h t - 1 - a*(C t - C 0)| ≤ U)
+    (radial : ∀ t ∈ Icc 0 T,
+      |deriv θ t - 1 + 3*(h t - 1) - 2*deriv d t + β + γ*C t| ≤ V)
+    (beat : ∀ t ∈ Icc 0 T, |deriv S t - C t| ≤ W) :
+    |θ T - θ 0 - (1 - β + 3*a*C 0)*T| ≤ 2*|d T| +
+      |3*a+γ| * |S T - S 0| + (3*U + V + |3*a+γ| * W)*T :=
+  ThreeBody.ReturningClock.phase time origin smooth energy radial beat
 
 end Review

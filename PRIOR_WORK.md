@@ -23,6 +23,53 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-129 · Two physical clocks through repeated outer returns
+
+**Before implementation.** Replace departure in [R7-tide](research/R7-tide.md)
+by prograde coplanar circular Jacobi launch at the Kepler speeds.
+Can we skip `Θ(R^(3/2))` outer returns through `R³` and still give
+vanishing absolute error on all three bodies? This tests a mechanism
+for eliminating accumulated spin error without assuming decay.
+
+* [Georgakarakos §§2–3, (1)–(5),(24)–(26)](https://arxiv.org/pdf/1408.5462)
+  treats the same initially circular geometry. The short-period
+  eccentricities use fixed Kepler phases and the secular part uses
+  averaging. In our normalization the outer short-period coefficient
+  is `3/(16R²)`. [Borkovits et al. (19)–(35)](https://www.aanda.org/articles/aa/pdf/2003/06/aah4008.pdf)
+  derive eclipse timing corrections, highlighting that near-zero
+  eccentricity cannot simply be dropped from the clock. Neither
+  comparison supplies uniform Cartesian error at our physical date.
+* [kozai's Delaunay code](https://github.com/joe-antognini/kozai/blob/6a133e0/kozai/delaunay.py#L398)
+  evolves secular variables. The pinned
+  [reaction split](foundation/three-body-lean/ThreeBody/SpaceFlyoutCoulombReaction.lean)
+  is an exact vector identity, but its flyout estimates use escape.
+  [TidalClock](ThreeBody/TidalClock.lean) charges absolute residual
+  spin variation times the horizon. That estimate alone loses the
+  oscillatory cancellations needed here.
+
+**Decision.** Work at the true longitudes. Integrate the finite
+eccentricity modes with their nonzero unperturbed divisors, charging
+the difference of the two instantaneous rates. Use exact total energy
+and angular momentum to solve for the inner spin algebraically up to
+quadratic eccentricity error. Subtract the derivative of radial
+momentum and a bounded relative-angle primitive in both clocks.
+Check the launch coefficient, outer phase, signed dates and rejection
+at one exact rational scale; a missed correction or altered replay
+accepted falsifies the implementation. Stop after these checks and
+repository gates. No orbit samples. No priority claim.
+
+**Result.** [R7-return](research/R7-return.md) uses the actual
+longitudes in all six modes. The outer circular harmonic has the
+`3/16` coefficient above; the inner rate contains a launch term
+`9 cos(2Δ₀)/4` and a mean term `−1` in units of `R⁻³`. Two rotations
+give `O(1/R)` joint absolute error through `R³` on paper, with
+conservative `O(N⁴)` bit cost for `N` input bits. Unlike TB-126 the
+outer orbit returns; unlike the secular codes the output includes
+both phases. [Lean](ThreeBody/ReturningClock.lean) checks mode, spin
+and clock reductions. Signed [formula and replay checks](cmd/tidalclock/main_test.go)
+passed at `R=2^101`. The proof uses coplanarity and small eccentricity,
+not general secular stability or a fixed launch at unbounded dates.
+
 ## TB-126 · A resolved tidal phase from finite separation
 
 **Before derivation.** Reviews TB-108/6985 and TB-1/6983 ask for a

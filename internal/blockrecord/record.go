@@ -63,6 +63,9 @@ func (f Forecast) ArcString() string { return f.text("Cheb.1") }
 // TideString identifies a direct departing-binary formula, not a block proof.
 func (f Forecast) TideString() string { return f.text("Tide.1") }
 
+// ReturnString uses two physical clocks for a bound hierarchical triple.
+func (f Forecast) ReturnString() string { return f.text("Return.1") }
+
 func (f Forecast) text(formula string) string {
 	s := fmt.Sprintf("TB1S %s %s %d", formula, f.Time.RatString(), f.P)
 	return appendRats(s, f.Answer[:]...) + " " + f.Launch.String()

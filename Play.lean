@@ -126,6 +126,7 @@ import ThreeBody.SpatialCertificate
 import ThreeBody.SquareRoots
 import ThreeBody.Survivor
 import ThreeBody.TidalClock
+import ThreeBody.ReturningClock
 import ThreeBody.TorusBlocks
 import ThreeBody.TurnIndex
 import ThreeBody.UniformError
@@ -136,6 +137,10 @@ import Mathlib.Tactic.NormNum
 open ThreeBody
 
 #print axioms TidalClock.phase
+#print axioms ReturningClock.modes
+#print axioms ReturningClock.spin
+#print axioms ReturningClock.radial
+#print axioms ReturningClock.phase
 
 #print axioms PredictionTarget.wide_node_fraction
 #print axioms EndpointCell.reciprocal
