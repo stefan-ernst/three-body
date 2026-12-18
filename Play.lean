@@ -21,6 +21,7 @@ import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointIndex
+import ThreeBody.EndpointRelation
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
@@ -79,6 +80,16 @@ open ThreeBody
 #print axioms EndpointIndex.sheet
 #print axioms EndpointIndex.atlas
 #print axioms EndpointIndex.grid
+#print axioms EndpointRelation.Safety.exact
+#print axioms EndpointRelation.Safety.confined
+#print axioms EndpointRelation.Pass.short
+#print axioms EndpointRelation.Pass.cover
+#print axioms EndpointRelation.Pass.endpoint
+#print axioms EndpointRelation.sound
+#print axioms EndpointRelation.join
+#print axioms EndpointRelation.slack
+#print axioms EndpointRelation.spread
+#print axioms EndpointRelation.switches
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise

@@ -23,6 +23,66 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-91 · Endpoint relations on the launch constraints
+
+**Before implementation, 18 December 2026.** Can a finite test bound
+only the requested readout, with no path in its input, even when
+off-constraint perturbations grow exponentially?
+
+* [Kehlet–Logg (2–3), Thm 1](https://arxiv.org/pdf/1504.06765)
+  pair a defect with a terminal adjoint. Their averaged Jacobian uses
+  the exact solution as well as its approximation. [SciMLSensitivity](https://github.com/SciML/SciMLSensitivity.jl/blob/master/src/interpolating_adjoint.jl)
+  interpolates the forward solve or recomputes checkpoint intervals.
+  [Figueras–Haro Prop 2.9](https://arxiv.org/pdf/2304.10205) and
+  [our shear proof](ThreeBody/PredictionShear.lean) need the embedding
+  or cylinder. [KAM-dev G1](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Theorems/AposterioriKam.lean)
+  corrects a small defect under strip, rank, twist and Diophantine
+  hypotheses; closeness does not pin an initial point.
+* [Platzer–Tan §3](https://arxiv.org/pdf/1802.01226) propagate
+  Darboux equalities. [Fantuzzi–Goluskin (2.5), Thm 2.1](https://arxiv.org/pdf/1907.10997)
+  test auxiliary functions pointwise, with compact existence assumptions
+  for sharpness. Use a separate first-exit barrier for the reciprocal
+  graph. [Chen–Mover–Sankaranarayanan Def 2.1](https://home.cs.colorado.edu/~srirams/papers/compositional_emsoft_2017.pdf)
+  enclose transitions and compose system components.
+  [Brunton et al. (4–6)](https://arxiv.org/pdf/1510.03007) pull
+  observables back by composition. [ITK](https://github.com/InsightSoftwareConsortium/ITK/blob/main/Modules/Filtering/DisplacementField/include/itkExponentialDisplacementFieldImageFilter.hxx)
+  divides then self-warps a displacement field. Neither sampled warps
+  nor the Koopman identity certify a compressed nonlinear composition.
+* At `dcfa48c`, [spatial_series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  has a clock and disk tail; [BJ](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+  gives rounded ellipsoid search with univariate separation. Use
+  [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534) for fixed-dimensional
+  real tests instead. [R10](research/R10.md) separates raw sensitivity
+  from state cost; [R12](research/R12.md)–[R14d](research/R14d.md)
+  constrain variations about proposed tori. [TB-69](research/R16-check.md)
+  still bounds every prefix via a two-time kernel. The TB-90 whole-arc
+  Grönwall charge need not describe the endpoint.
+
+**Decision.** Use [the remaining-time Lie identity](ThreeBody/CellBound.lean)
+once at small scale. Double a two-end relation by universally testing
+three constrained states, retaining the full nonlinear difference
+before taking absolute values. Apply the thin final test only at launch.
+Prove a short synthesis theorem by fitting one level at a time with
+slack; distinguish constrained amplification from approximation width
+by testing a shearing family. Charge safety, search and separation.
+
+**Result.** [R20](research/R20.md) and
+[EndpointRelation.sound](ThreeBody/EndpointRelation.lean) replace the
+unknown averaged Jacobian by polynomial differences at *allowed*
+middle states. The independent barrier and exact equalities are
+checked on a box. The final fibre alone has to be narrow. Finite
+completeness is on paper and can be expensive. For an algebraically
+isolated analytic translation, real separation and rounded ellipsoids
+find the rows without the translation chart; the accuracy loss is
+logarithmic in the horizon. This includes R10 despite its exponential
+shape derivative. In contrast a shared thin polynomial sign relation
+on scaled copies costs linear total degree even with linear shear
+and bounded rescaled gains. Unlike [R17](research/R17.md) this tests
+nonlinear signs at one date. It leaves open short construction when
+only the selected launch needs a narrow answer. Lean checks the
+physical implication, fit inequalities and finite root count; the
+complexity and geometric arguments are paper proofs.
+
 ## TB-95 · The missing radial sign
 
 **Before implementation, 18 December 2026.** Can exact outer data,
