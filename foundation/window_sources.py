@@ -1,4 +1,4 @@
-"""Stage BlockCheck's import closure under disjoint Lean module names.
+"""Stage BlockReplay's import closure under disjoint Lean module names.
 
 The pin and the root both have ThreeBody.SpatialNewton and SpatialReadout.
 Both also define ThreeBody.spin. Nest local namespaces one level deeper,
@@ -37,4 +37,15 @@ def stage(name):
         target.write_text(source)
 
 
-stage("BlockCheck")
+stage("BlockReplay")
+
+# Reuse the exact TB-85 data decoder in the joint workspace. Keep the
+# original entry point out of the executable's root namespace.
+decoder = (here.parent / "CheckBlock.lean").read_text()
+decoder = decoder.replace("import ThreeBody.BlockReplay", "import WindowLocal.BlockReplay")
+decoder = decoder.replace("open ThreeBody ThreeBody.BlockCheck ThreeBody.BlockArc ThreeBody.BlockColumns",
+                          "open ThreeBody ThreeBody.Local BlockCheck BlockArc BlockColumns")
+decoder = decoder.replace("def main (args", "def BlockFile.main (args")
+target = out / "BlockFile.lean"
+if not target.exists() or target.read_text() != decoder:
+    target.write_text(decoder)

@@ -75,6 +75,47 @@ between launch and readout. This measures a longer physical interval
 than TB-88 but does not extend TB-85's formal checker or establish a
 speed advantage.
 
+## TB-87 · Last diameter exit from a launch block
+
+**Before implementation, 18 December 2026.** Can one explicit rational
+spatial launch certify `D(0)<R<D(E)`, `D(L)<R` and permanent escape
+from `U`, for `0<E<L<U≤2L`? Here `D` is the largest pairwise distance.
+[Manwadkar–Trani–Leigh](https://arxiv.org/abs/2004.05475) study
+hierarchy changes and lifetime distributions, not this closed visit
+set. [R18-strip](research/R18-strip.md) prices two encounters on a
+thin grid with unevaluated constants; [R18-survivors](research/R18-survivors.md)
+prices late visits under a fixed law. Neither supplies a practical
+instance. At [dcfa48c](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceFlyoutEquivalence.lean#L29-L64)
+the six polynomial signs imply the tidal guard, hence [ordinary
+escape and binary bounds](foundation/three-body-lean/ThreeBody/SpatialTidalEscape.lean#L45-L60).
+The [detector](foundation/three-body-lean/docs/Detector.md) searches
+series arguments without a physical deadline. [Window.sound](foundation/EscapeWindow.lean)
+adds `ρ(U)>R` and the earlier visit but does not find them.
+
+Use the [TB-88 constructor](internal/oneblock/forecast.go) and
+[TB-85 reuse theorem](ThreeBody/BlockReplay.lean) to address one
+polynomial at eighths of the unit horizon. Test exact boxes at `p=32`;
+check that the earlier excursion fails the barycenter cut and that
+the later visit is on the same ordinary solution by uniqueness.
+Keep one portable upper certificate, retarget it in Lean and check
+the signs in the pinned workspace. Audit the combined implication.
+
+**Selection and stop rule.** Pair mass `1/4`, light fraction `1/8`,
+relative position `(-5/16,61/64,0)`, velocity `(23/64,15/128,21/64)`,
+center `(-7,0,0)` at rest. Body zero has mass `1/256`, x position
+7 and x speed `81/256`, other coordinates zero. The light member
+initially recedes from body zero at about `0.008` in relative range,
+but its acceleration toward the heavy member bends that range down.
+The barycenter lag `D(0)-14 ≈ 0.298` is below the unit ballistic
+advance; `3·14·(81/256)² > 16·65/256` motivates the radial sign.
+Set `R=(1+ceil(8192 D(0)))/8192=117129/8192` before any probes.
+First unknown: do the small diameter margins survive together with
+the block residuals and all six signs? Try this launch once on the
+fixed grid, no integration. A failed budget, absent triple or failed
+independent replay falsifies this witness; stop at acceptance or
+identify the failed inequality. This tests diameter return, not a
+return of the outer Jacobi radius or a population rate.
+
 ## TB-88 · A launch-only Go forecast
 
 **Before implementation, 18 December 2026.** Can a bounded producer

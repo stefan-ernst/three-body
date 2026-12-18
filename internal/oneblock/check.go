@@ -214,19 +214,28 @@ func (c *candidate) check(ctx context.Context, q *query) error {
 			return fmt.Errorf("lower reciprocal bracket %d", e)
 		}
 	}
-	tol := new(big.Rat).SetFrac(unit, new(big.Int).Lsh(big.NewInt(10), q.p))
 	for l := range c.answer {
 		if z.Sub(&c.y[l][0], &q.state[l]).CmpAbs(one) > 0 {
 			return fmt.Errorf("launch coordinate %d", l)
 		}
+	}
+	if err := c.checkRounding(q); err != nil {
+		return err
+	}
+	if err := c.defect(q); err != nil {
+		return err
+	}
+	return c.checkKernel(ctx)
+}
+
+func (c *candidate) checkRounding(q *query) error {
+	tol := new(big.Rat).SetFrac(unit, new(big.Int).Lsh(big.NewInt(10), q.p))
+	for l := range c.answer {
 		d := sample(c.y[l], q.t)
 		d.Sub(d, new(big.Rat).SetInt(&c.answer[l]))
 		if d.Abs(d).Cmp(tol) > 0 {
 			return fmt.Errorf("rounding coordinate %d", l)
 		}
 	}
-	if err := c.defect(q); err != nil {
-		return err
-	}
-	return c.checkKernel(ctx)
+	return nil
 }

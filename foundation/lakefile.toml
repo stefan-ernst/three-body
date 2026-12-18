@@ -23,7 +23,11 @@ globs = ["WindowLocal.+"]
 
 [[lean_lib]]
 name = "EscapeWindow"
-roots = ["WindowTail", "WindowBoxes", "WindowDelay", "EscapeWindow"]
+roots = ["WindowTail", "WindowBoxes", "WindowDelay", "EscapeWindow", "WindowReturn"]
+
+[[lean_exe]]
+name = "checkEscape"
+root = "CheckEscape"
 
 [[lean_lib]]
 name = "PrefixClock"
