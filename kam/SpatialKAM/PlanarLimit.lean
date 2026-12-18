@@ -22,11 +22,9 @@ private theorem block_formula (c : Planar) (d : Tilt) (g s : ℝ) :
   · ring
   constructor <;> ring
 
-theorem block {I : Fast} (ha : unitPlanets.axes I ∈ p11cAxes) (d : Tilt) :
-    let B := matrix (planar I) d
-    let P := p11cBeta unitPlanets (unitPlanets.axes I)
-    B 0 0 = P 0 0 ∧ B 0 1 = P 0 1 ∧ B 1 1 = P 1 1 := by
-  let a := unitPlanets.axes I
+theorem projector {a : Fast} (ha : a ∈ p11cAxes) (i j : Fin 2) :
+    p11cProjector unitPlanets a i j =
+      p11cFrame unitPlanets a i 0 * p11cFrame unitPlanets a j 0 := by
   let U := p11cFrame unitPlanets a
   have hf := (global_planar_frame _ unit_valid).2 a ha
   have hu : U * U.transpose = 1 := mul_eq_one_comm.mp hf.1
@@ -43,12 +41,19 @@ theorem block {I : Fast} (ha : unitPlanets.axes I ∈ p11cAxes) (d : Tilt) :
     · exact p11c_sigma_lt _ unit_valid ha
     · exact absurd hij (by decide)
     · exact absurd hij (lt_irrefl _)
-  have hp := (p11c_projector_eq_frame _ unit_valid ha ⟨hf.1,hf.2.1⟩ hm hq).2
+  exact (p11c_projector_eq_frame _ unit_valid ha ⟨hf.1,hf.2.1⟩ hm hq).2 i j
+
+theorem block {I : Fast} (ha : unitPlanets.axes I ∈ p11cAxes) (d : Tilt) :
+    let B := matrix (planar I) d
+    let P := p11cBeta unitPlanets (unitPlanets.axes I)
+    B 0 0 = P 0 0 ∧ B 0 1 = P 0 1 ∧ B 1 1 = P 1 1 := by
+  let a := unitPlanets.axes I
+  let U := p11cFrame unitPlanets a
   have he : p11cProjector unitPlanets a =
       !![U 0 0 ^ 2, U 0 0 * U 1 0; U 0 0 * U 1 0, U 1 0 ^ 2] := by
     ext i j
-    rw [hp]
-    fin_cases i <;> fin_cases j <;> simp [U, pow_two, mul_comm]
+    rw [projector ha]
+    fin_cases i <;> fin_cases j <;> simp [U, a, pow_two, mul_comm]
   dsimp only [p11cBeta]
   rw [he]
   exact block_formula _ d _ _

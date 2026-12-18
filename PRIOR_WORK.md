@@ -559,6 +559,42 @@ invariant form used in CP without evaluating its mixed tensors.
 `Axial.realization` requires just the determinant at one action with
 `4 I₀ < I₁`; `Axial.five_tori` requires just two mixed trace limits.
 
+**Mixed trace plan before implementation.** CP (B.40–41) computes
+components by expanding the Kepler map through degree two. For the
+trace, rotate one of the two terms by π/2 first: the projector product
+becomes a dot product. At actions `(t,1)`, let `X,Y` be unit-axis
+positions at scaled eccentricity coordinates `x,y`, `K(x)=1−x²/2`.
+The outer acceleration has mean zero: in eccentric longitude use
+`SecularForm.integral_keplerLong_comp` and the periodic primitive
+`(sin F,−K cos F)/(1−e cos F)`. This cancels the dipole. With
+`a=t², d=|Y|, D=|Y−aX|`, continue
+
+```
+B(t,x,y) = (1/K(x)+t/K(y)) mean[(X·Y)(D⁻³−d⁻³)/a]
+```
+
+by rationalization, applying `analytic_mean` near zero. At `t=0`
+the kernel inside the mean is `3(X·Y)²/d⁵`. For each diagonal of
+the Hessian, `SecularForm.avg_two` separates the circular partner.
+The required scalar means are `mean |X|²` and `mean |Y|⁻³`, both
+with quadratic coefficient `3/2` by the same longitude substitution.
+The remaining `1/K(x)` gives the extra `3/4` in the inner entry.
+LeanPool `PlanarTorsion.AsymptoticEntries.Projector.as_pi` gives
+`P₀₁=O(t^(5/2)), P₁₁=O(t^5)` for the first eigenprojector. Thus
+the off-diagonal of the regular Hessian needs only continuity, and the
+two trace limits should follow by scaling the diagonal entries. This
+uses the fixed Kepler chart through zero mass, not a positive-mass
+uniformity assertion.
+
+**Version 9 result.** [Newtonian](kam/SpatialKAM/Newtonian.lean)
+proves the two mixed limits, the scaled determinant `−27/16`,
+`Nonempty QuarticStep` and `newtonian_five_tori`. [TB-73](https://github.com/stefan-ernst/three-body/blob/79396473da21b8311b3fd5a167657a8d1005259a/research/R16-integration.md#version-8-closing-the-proof)
+also completed the version 6 implication on main. The two proofs
+share the generator and the dipole cancellation argument. Here the
+analytic continued trace includes the spin factors, whereas TB-73
+treats their derivatives separately. Both give the same limits.
+The guarded audit passed for 4,715 visible declarations in 309 modules.
+
 ## TB-71 · From the cylinder theorem to spatial five-tori
 
 **Before implementation, 18 December 2026.** Which part of the

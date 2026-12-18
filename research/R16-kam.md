@@ -4,10 +4,17 @@
 [Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori) ·
 [Generator comparison](../PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator)
 
-**[Version 8, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/167631e3b648125c7dc741db5873565aed7371a8/research/R16-kam.md) (TB-79).** Which part of the spatial
-planetary existence theorem can we already check in Lean?
+**Version 9, 18 December 2026 (TB-79).** Can we prove the spatial
+planetary existence theorem for the fixed unit-Kepler chart in Lean?
 
-**Conditional result.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
+**Yes.** [newtonian_five_tori](../kam/SpatialKAM/Newtonian.lean)
+has only the positive mass cap as input. This version derives the two
+[mixed limits](#mixed-traces) by retaining both spin factors inside a
+jointly analytic mean. [TB-73](https://github.com/stefan-ernst/three-body/blob/79396473da21b8311b3fd5a167657a8d1005259a/research/R16-integration.md#version-8-closing-the-proof)
+also completes version 6, separating the spin drift and using a C²
+extension at zero ratio. That proof supplies the downstream theorem on main.
+
+**History.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
 needed matching `d : Secular` and `A : Chart d`.
 [Version 2](https://github.com/stefan-ernst/three-body/blob/dcd3b37803a9caf4a58dcd8b479a785d7603c641/research/R16-kam.md)
 constructed the unnormalized spatial chart, including its canonical
@@ -22,14 +29,15 @@ and isolated the inclination contribution to the quartic.
 reduced the two derivative tests to a canonical change and a cubic
 displacement equation.
 [Version 6](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md)
-constructed that change from the [inclination coefficients](#the-missing-spatial-lemma),
+constructed that change from the [inclination coefficients](#spatial-torsion),
 solved the homological equation and computed the torsion matrix.
 [Version 7](https://github.com/stefan-ernst/three-body/blob/f062695bd7a8d754aedb68fbf9b67a00f146d6eb/research/R16-kam.md)
 proved the [pure inclination limit](#pure-inclination) directly
-from the Newtonian integral. We now construct the seven analytic
-coefficients and prove the expansion for all slow directions.
-Given `A : RPS.InclinationJet`,
-[InclinationJet.five_tori](../kam/SpatialKAM/InclinationJet.lean) proves that for every
+from the Newtonian integral.
+[Version 8](https://github.com/stefan-ernst/three-body/blob/167631e3b648125c7dc741db5873565aed7371a8/research/R16-kam.md)
+constructed the seven analytic coefficients for all slow directions.
+
+**Statement.** For every
 real `cap > 0` there is a rational `0 < q < cap` such that the masses
 `(1,q,q)` admit a Borel set of positive twelve-dimensional volume in
 relative position and velocity space. Every point belongs to a whole
@@ -208,9 +216,9 @@ Then `k₀≤k₂` and `k·ω = (k₂−k₀)(y−x)−3k₂y ≥ −3y`. Minimi
 `min(y−x,−3y)` by continuity. Herman's all-ones relation holds
 exactly and is outside this index set.
 
-## The missing spatial lemma
+## Spatial torsion
 
-**Open (TB-79): `Nonempty SpatialKAM.RPS.InclinationJet`.** Take one
+**Proved: `Nonempty SpatialKAM.RPS.InclinationJet`.** Take one
 `I*` with `0 < I*₀` and `4 I*₀ < I*₁`. In the diagonal frame write
 `A,B,C` for the squared norms of the three slow pairs and `D,E,F`
 for their dot products `01,02,12`. The horizontal term is
@@ -245,10 +253,9 @@ scaled entries `3/4, −9/4, −3` in the limit. It now suffices to show
 
 [SpatialLimit](../kam/SpatialKAM/SpatialLimit.lean) proves these
 three limits imply `det β/t⁸ → −27/16`, hence eventual nonvanishing.
-With the analytic expansion near each sufficiently small positive `t`,
-`Gram.Limits.realization` selects an `InclinationJet`. Of the limits
-suggested by CP (8.6–7), only the first two remain open. Prop. 8.1
-for positive μ alone does not give these at zero.
+All three limits suggested by CP (8.6–7) are proved directly for
+the fixed chart. [inclination_jet](../kam/SpatialKAM/Newtonian.lean)
+selects an action and `quartic_step` constructs the normalization.
 
 ### Analytic Gram expansion
 
@@ -279,6 +286,50 @@ second form minus the first gives `d₃,d₄,d₅`; `J(0,0,1)` gives `d₆`.
 In particular each mixed column entry is
 `2(J(v,0,0)+J(0,v,0))` for the corresponding frame column `v`.
 `Axial.five_tori` needs just the two limits of these explicit traces.
+
+### Mixed traces
+
+Let `v` be either frame column. Rotate the first projected term by
+π/2 in both longitudes. Adding the two orthogonal projections produces
+the dot product. Set `x = s v₀/√t, y = s v₁`, let `X,Y` be the two
+unit-axis positions at `x,y`, and write `K(x)=1−x²/2`. The actual
+positions are `t²X,Y`. [Mixed.scale](../kam/SpatialKAM/MixedScale.lean)
+identifies the sum of the two axial means near `s=0` as `t³ B/2`, where
+
+```
+d = |Y|, D = |t²X−Y|, P = X·Y,
+B(t,x,y) = (1/K(x)+t/K(y)) mean[P (D⁻³−d⁻³)/t²].
+```
+
+The subtraction is exact. [UnitOrbit](../kam/SpatialKAM/UnitOrbit.lean)
+proves that `Y/d³` has mean zero: in eccentric longitude `F`, put
+`e=y√(1−y²/4)`, `J=1−e cos F`. Including the Jacobian, the integrand
+is the derivative of `(sin F,−K(y) cos F)/J`. The longitude means
+separate. [MixedKernel](../kam/SpatialKAM/MixedKernel.lean) rewrites
+the divided difference including `P` as
+
+```
+P (2P−t²|X|²) (D²+Dd+d²) / ((D+d) D³ d³).
+```
+
+This is analytic near the central cell even at `t=0`, where it gives
+`3P²/d⁵`. On each coordinate axis one orbit is circular. Integrate
+that partner to get `3/2` times the mean of `|X|²` or `|Y|⁻³`.
+[RadialMean](../kam/SpatialKAM/RadialMean.lean) transforms these to
+the eccentric-longitude means of `J³` or `J⁻²`. Both equal
+`1+u²g(u)` with `g` analytic and `g(0)=3/2`, where `u` is the
+varying coordinate. Thus half the Hessian of `B` at zero has
+[diagonal values](../kam/SpatialKAM/MixedDiagonal.lean) `3,9/4`:
+the factor `1/K(x)` contributes `3/4` only to the first.
+
+[MixedFrame](../kam/SpatialKAM/MixedFrame.lean) uses LeanPool's
+`as_pi` at ratio `t²`: the squared second component of the lower
+eigenvector is `O(t⁵)`. Its first component is nonpositive. Hence
+`√t (v₀/√t,v₁) → (−1,0)` for column zero, and
+`(v₀/√t,v₁) → (0,−1)` for column one. Apply the continuous half
+Hessian to these moving directions. [Mixed.trace_eq](../kam/SpatialKAM/Newtonian.lean)
+restores the factor `t³`, giving the limits `3,9/4` after division
+by `t²,t³` respectively. No estimate on the off-diagonal is needed.
 
 ### Pure inclination
 

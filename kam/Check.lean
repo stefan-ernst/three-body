@@ -1,9 +1,11 @@
 module
 
-import SpatialKAM.AxialGram
+import SpatialKAM.Newtonian
 import LeanPool.FixedSunPlanetaryKAM.Planetary.PGAssembly.ComplexGlue
 import LeanPool.FixedSunPlanetaryKAM.Planetary.PGAssembly.JetsAverage
 import LeanPool.FixedSunPlanetaryKAM.Planetary.SecularForm.Symmetry
+import LeanPool.FixedSunPlanetaryKAM.Planetary.SecularForm.DiagonalJet.Orbit
+import LeanPool.FixedSunPlanetaryKAM.Planetary.PlanarTorsion.AsymptoticEntries.Projector
 meta import Lean.Util.CollectAxioms
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
@@ -173,6 +175,26 @@ open SpatialKAM.RPS
 #print axioms Axial.realization
 #check Axial.five_tori
 #print axioms Axial.five_tori
+#print axioms Mixed.acceleration
+#print axioms Mixed.inner_radial
+#print axioms Mixed.outer_radial
+#print axioms Mixed.analytic
+#print axioms Mixed.scale
+#print axioms Mixed.inner
+#print axioms Mixed.outer
+#print axioms Mixed.inner_frame
+#print axioms Mixed.outer_frame
+#print axioms Mixed.trace_eq
+#print axioms Mixed.inner_limit
+#print axioms Mixed.outer_limit
+#check Mixed.determinant
+#print axioms Mixed.determinant
+#check inclination_jet
+#print axioms inclination_jet
+#check quartic_step
+#print axioms quartic_step
+#check newtonian_five_tori
+#print axioms newtonian_five_tori
 
 -- The pinned source tree also contains an unsolved challenge statement.
 -- Reject it and check all visible declarations, including upstream lemmas
@@ -202,3 +224,6 @@ run_cmd do
 #print axioms KAM.Planetary.poincare_reflect
 #print axioms KAM.Planetary.cell_integral_add
 #print axioms KAM.Planetary.cell_integral_neg
+#print axioms KAM.Planetary.SecularForm.integral_keplerLong_comp
+#print axioms KAM.Planetary.SecularForm.avg_two
+#print axioms KAM.Planetary.as_pi

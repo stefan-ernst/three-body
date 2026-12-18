@@ -252,8 +252,9 @@ finite divisors and isolates the quartic inclination correction.
 [InclinationJet.five_tori](kam/SpatialKAM/InclinationJet.lean) now
 constructs the canonical change using seven harmonics. Lean proves
 the [pure inclination limit](kam/SpatialKAM/VerticalLimit.lean) and
-[analytic Gram expansion](kam/SpatialKAM/AxialGram.lean). Prove the
-two mixed trace limits or nonvanishing at one separated action.
+[analytic Gram expansion](kam/SpatialKAM/AxialGram.lean). The
+[two mixed trace limits](kam/SpatialKAM/Newtonian.lean) give the
+scaled determinant `−27/16` and the unconditional physical family.
 [Optional Lean build](research/R16-kam.md#reproduce) ·
 [Comparison](PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator).
 

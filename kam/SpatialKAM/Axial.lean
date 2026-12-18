@@ -100,20 +100,27 @@ theorem jet_analytic (h : separated I) {v : Fast → W} (hv : AnalyticAt ℝ v I
   have hw' := hw.contDiffAt (n := ω)
   exact (((h'.clm_apply hw').clm_apply hw').div contDiffAt_const (by norm_num)).analyticAt
 
-theorem line (h : separated I) (w : W) :
-    iteratedDeriv 2 (fun s : ℝ => mean (I, s • w)) 0 / 2 = jet I w := by
-  let g := fun s : ℝ => (I, s • w)
+theorem second_line {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E × F → ℝ} {a : E}
+    (h : AnalyticAt ℝ f (a,0)) (w : F) :
+    iteratedDeriv 2 (fun s : ℝ => f (a, s • w)) 0 / 2 =
+      fderiv ℝ (fderiv ℝ f) (a,0) (0,w) (0,w) / 2 := by
+  let g := fun s : ℝ => (a, s • w)
   have hg (s : ℝ) : HasDerivAt g (0,w) s :=
-    (hasDerivAt_const s I).prodMk ((hasDerivAt_id' s).smul_const w |>.congr_deriv (one_smul _ _))
-  have h₀ : g 0 = (I,0) := by simp [g]
-  have he : deriv (mean ∘ g) =ᶠ[𝓝 0] fun s => fderiv ℝ mean (g s) (0,w) := by
-    have ha : AnalyticAt ℝ mean (g 0) := h₀.symm ▸ analytic h
+    (hasDerivAt_const s a).prodMk ((hasDerivAt_id' s).smul_const w |>.congr_deriv (one_smul _ _))
+  have h₀ : g 0 = (a,0) := by simp [g]
+  have he : deriv (f ∘ g) =ᶠ[𝓝 0] fun s => fderiv ℝ f (g s) (0,w) := by
+    have ha : AnalyticAt ℝ f (g 0) := h₀.symm ▸ h
     filter_upwards [(hg 0).continuousAt.eventually ha.eventually_analyticAt] with s hs
     exact (hs.differentiableAt.hasFDerivAt.comp_hasDerivAt s (hg s)).deriv
-  have hh := (analytic h).fderiv.differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq 0 (hg 0) h₀.symm
-  have hh' := hh.clm_apply (hasDerivAt_const 0 ((0 : Fast), w))
-  change iteratedDeriv 2 (mean ∘ g) 0 / 2 = _
+  have hh := h.fderiv.differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq 0 (hg 0) h₀.symm
+  have hh' := hh.clm_apply (hasDerivAt_const 0 ((0 : E), w))
+  change iteratedDeriv 2 (f ∘ g) 0 / 2 = _
   rw [iteratedDeriv_succ, iteratedDeriv_one, he.deriv_eq]
-  simpa [jet, H, Function.comp_def] using congrArg (fun a : ℝ => a / 2) hh'.deriv
+  simpa [Function.comp_def] using congrArg (fun a : ℝ => a / 2) hh'.deriv
+
+theorem line (h : separated I) (w : W) :
+    iteratedDeriv 2 (fun s : ℝ => mean (I, s • w)) 0 / 2 = jet I w :=
+  second_line (analytic h) w
 
 end SpatialKAM.RPS.Axial
