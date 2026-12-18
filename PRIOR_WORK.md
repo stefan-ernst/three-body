@@ -23,6 +23,60 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-102 · Admissible probes and a physical phase on a constraint
+
+**Before implementation, 18 December 2026.** Can [R19c](research/R19c.md)
+avoid its 18 independent launch shifts on an exact invariant manifold,
+even when the restricted form vanishes? Require a phase giving **all**
+physical coordinates on the manifold, with no promise about Newtonian
+derivatives normal to it.
+
+* [R20 §§3–4](research/R20.md) learns uniform *values* on an
+  isolated analytic translation by fitting on the constraint.
+  [R10](research/R10.md) has an exponentially large transverse
+  derivative on such a circle. [R12](research/R12.md) controls
+  constrained variations under a rank test but does not complete a
+  physical phase. [Pinned SpatialRun](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialRun.lean#L18-L32)
+  propagates four regularization identities, not derivatives of
+  arbitrary invariant leaves. [CAPD TimeMap](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L191-L239)
+  carries higher jets by integration.
+* [Viterbo Thms 2.14, 2.17](https://www.imo.universite-paris-saclay.fr/~claude.viterbo/Cours-M2-2021/Quanti-chapters.pdf)
+  gives Witt extension even for a degenerate restricted form.
+  [Weinstein](https://doi.org/10.4310/jdg/1214435995) concerns
+  isotropic neighborhoods and symplectic normal bundles. Neither
+  supplies a finite choice with certified conditioning from noisy
+  intrinsic jets. [R2](research/R2.md) supplies the action on the
+  graph. [Glau–Mahlstedt Thm 2.1](https://arxiv.org/pdf/1611.08706)
+  estimates tensor interpolation in value. Need simultaneous
+  two-derivative control and rational synthesis.
+
+**Plan.** At every doubling bound the next curvature by the chain
+rule in local graph coordinates, then reset the first derivative
+bound by a noisy chord test. Construct the scalar on a projected
+leaf by the action plus a linear normal term and a free quadratic.
+Use Witt extension only to prove some finite quadratic choice
+works. Certify and fit the scalar with real jet tests and the
+[R20a dictionary](ThreeBody/EndpointDomain.lean). Price the chart,
+preprocessing and readout separately from the ambient flow.
+
+**Result and recheck.** [R19d](research/R19d.md) uses only intrinsic
+chords. The reset keeps the next curvature scale at `3M²` times
+the old one; the third derivative fits its square. The R20 §4
+application requires an isolated **valid** manifold and uniform
+diameters on it at every level. For each fixed such analytic
+translation the cost is polynomial in date length and precision.
+Witt applies even to limits of the tangent frames, giving uniform
+conditioning by compactness without any ambient limit. The finite
+Hessian menu and exact primitive give a symplectic extension, not
+the transverse differential in R10. Smaller complex ellipses control
+two derivatives; the R20a dictionary fits derivative rows directly.
+[Lean](ThreeBody/EndpointConstraint.lean) checks the chord, curvature,
+mixed difference, completion and selection reductions. The geometric
+and cost theorems are on paper. [R16g](research/R16g.md) uses higher
+real derivatives on a possibly nonalgebraic closure; neither its
+width result nor [R20b §6](research/R20b.md#6-exact-constraints-and-a-fixed-launch)
+by itself certifies the buffered charts used here.
+
 ## TB-100 · Endpoint derivatives from real pairs
 
 **Before implementation, 18 December 2026.** Can the newly available

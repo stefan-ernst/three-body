@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-102 · Motion on an unstable constraint.** [R19d](research/R19d.md)
+uses only probes on the constraint to recover tangent derivatives
+and a generating phase for every physical output. For R20's isolated
+physical translations the cost is polynomial even with exponential
+transverse growth. Can R20b supply local charts with enough room
+for those probes without isolating the whole recurrent set?
+[Lean reductions](ThreeBody/EndpointConstraint.lean) ·
+[Comparison](PRIOR_WORK.md#tb-102--admissible-probes-and-a-physical-phase-on-a-constraint).
+
 **TB-101 · One future departure.** [R20b](research/R20b.md)
 uses a single violated polynomial test to exclude a start from a
 doubling domain. The paper proof gives endpoint-only construction
@@ -28,8 +37,8 @@ hypotheses of R16f. Can the proof dispense with non-dyadic witnesses?
 **TB-100 · Derivatives from real endpoint pairs.** [R19c](research/R19c.md)
 replaces R19b's time arrays with R20a relations. The launch and
 18 small shifts suffice for one certified Jacobian when the two-copy
-tests pass. Can admissible probes replace the full frame on a
-constraint with exponential transverse growth?
+tests pass. [R19d](research/R19d.md) replaces the full frame
+on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
