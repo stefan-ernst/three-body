@@ -9126,6 +9126,58 @@ The oracle precision bound does not apply to exact rational inputs. [Archived re
 
 Finite Liouvillian formulas fail; numerical Kepler inversion remains available. [Archived record](archive/PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded)
 
+## TB-128 · Submesh proximity by physical rotations
+
+**Before formalization, 18 December 2026.** For a fixed positive-volume
+family in four relative three-vectors, is one mesh `h` the best proximity
+guarantee on the prescribed grid? Try `h^(4/3)` after a common rotation.
+
+- [Baake, Prop. 3.2 and 3.3](https://arxiv.org/pdf/math/0605222)
+  counts cubic coincidence rotations via primitive quaternions. We need
+  the summability of the **fourth** inverse power of the index, with
+  separate bounds for planar and collinear integer quadruples.
+  [pymatgen `enum_sigma_cubic`](https://github.com/materialsproject/pymatgen/blob/v2025.6.14/src/pymatgen/core/interface.py)
+  enumerates indices and angles for a chosen axis and cutoff. Neither
+  the axes nor a lattice search should enter prediction.
+- [Brandolini–Hofmann–Iosevich, Thm 1.1](https://arxiv.org/pdf/math/0303188)
+  bounds spherical averages for convex sets. Our family can have empty
+  interior, and the action is diagonal `SO(3)`, not `SO(12)`. Average
+  the **sampling density** instead. The pin's [AT](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  uses a density cap on initial uncertainty, not a prescribed grid.
+- [Bounemoura–Farré, Thm 1](https://arxiv.org/pdf/2105.01297) (3.1–3)
+  gives the complex normal form. Use the local paper conclusions of
+  [R16d v2](research/R16d.md) and [R20b §5](research/R20b.md#5-after-frequency-drift)
+  with unchanged exponent `m`, replacing the cell step of
+  [`Recenter.closure_grid`](ThreeBody/Recenter.lean). The checked
+  [planetary family](kam/SpatialKAM/SpatialTorsion.lean) supplies volume.
+  [Gao, R4.2 Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  assumes volume, whereas [R17](research/R17.md) counts exact grid rows
+  but loses frequency resolution at `h`.
+
+**Decision.** Seek a local second-moment bound for a rotated smooth
+lattice comb at radius `h^(4/3)`. Test the dangerous thin frequency
+tuples separately; a divergent moment would break the proposed transfer.
+Use the bound again to limit the mass hitting a small set of Fourier
+bins under Newtonian scaling. Check the measure-to-grid implication
+in Lean. Treat the Fourier geometry and local prediction costs as
+paper dependencies. Test sharpness by deleting rotated neighborhoods
+along a sparse sequence of grids.
+
+**Result.** [R22 §§1–3](research/R22.md) gives the exact limiting
+fraction for compact rotation-invariant sets at every fixed positive
+multiple of `h^(4/3)`, and a counterexample for each prescribed
+smaller order. Integrality of the Gram matrices makes the overlap
+count exact; summing the thin tuples costs no logarithm. Unlike
+full spherical discrepancy this works with an arbitrary bounded
+density on the three physical rotation parameters. [§§4–5](research/R22.md#4-a-longer-prediction-on-the-prescribed-launches)
+extend the R20b horizon to `exp(c 2^(4B/(3m)))` at the same `m`
+and the R17 rank bound to `Ω(min(H,2^(4B/3)))` on the same rows.
+The original normal form and prediction search suffice. The rank
+argument uses no free terms. [Lean](ThreeBody/RotationGrid.lean)
+checks the summations and transfer given the band estimates, open
+tests, row and support bounds and local implication. The coincidence
+geometry and both physical applications remain paper proofs.
+
 ## Research priorities
 
 [Windshift epic TB-1](https://live.windshift.dev/workspace/TB/item/1)
