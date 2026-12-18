@@ -32,17 +32,20 @@ def link (j : ℕ) (x y : Z) :=
 def jet (x : Z) (i : Coord) :=
   ∑ k ∈ Finset.range (c.order+1), MvPolynomial.eval x (Cell.poly q.m (step q c) k i)
 
-structure Tests : Prop where
+/-- The continuation argument works for arbitrary start and link
+predicates. By default use the rational tables without restriction. -/
+structure Tests (D : ℕ → Z → Prop := domain c)
+    (S : ℕ → Z → Z → Prop := link c) : Prop where
   mass : ∀ i, 0 < q.m i
   apart : ∀ i j, i ≠ j → 0 < q.square i j
-  launch : domain c (top c) (start q)
+  launch : D (top c) (start q)
   small : Cell.Safe q.m (step q c) c.R
-  room : ∀ x, domain c 0 x → ‖x‖ + 1 ≤ (c.R:ℝ)
-  nest : ∀ j, j < top c → ∀ x, domain c (j+1) x → domain c j x
-  middle : ∀ j, j < top c → ∀ x y, domain c (j+1) x → link c j x y → domain c j y
-  double : ∀ j, j < top c → ∀ x y z, domain c (j+1) x →
-    link c j x y → link c j y z → link c (j+1) x z
-  last : ∀ y, link c (top c) (start q) y →
+  room : ∀ x, D 0 x → ‖x‖ + 1 ≤ (c.R:ℝ)
+  nest : ∀ j, j < top c → ∀ x, D (j+1) x → D j x
+  middle : ∀ j, j < top c → ∀ x y, D (j+1) x → S j x y → D j y
+  double : ∀ j, j < top c → ∀ x y z, D (j+1) x →
+    S j x y → S j y z → S (j+1) x z
+  last : ∀ y, S (top c) (start q) y →
     ∀ i, |y (.inl i) - (c.answer i : ℝ)| ≤ 1/(10*2^q.p)
 
 structure Pass : Prop extends Tests q c where
@@ -51,27 +54,32 @@ structure Pass : Prop extends Tests q c where
 
 /-- Common semantic consequence of the unrestricted and exact-leaf
 base tests. The real arc is constructed below, never a verifier input. -/
-structure Certified : Prop extends Tests q c where
-  base : ∀ x y, domain c 0 x → valid y → Cell.Arc q.m (step q c) c.R x y →
-    (∀ i, |jet q c x i - y i| ≤ (c.R:ℝ) * (1/2^c.order)) → link c 0 x y
+structure Certified (D : ℕ → Z → Prop := domain c)
+    (S : ℕ → Z → Z → Prop := link c) : Prop extends Tests q c D S where
+  initial : ∀ x, D 0 x → valid x
+  base : ∀ x y, D 0 x → valid y → Cell.Arc q.m (step q c) c.R x y →
+    (∀ i, |jet q c x i - y i| ≤ (c.R:ℝ) * (1/2^c.order)) → S 0 x y
 
 variable {q c}
 
 theorem Pass.certified (a : Pass q c) : Certified q c :=
-  ⟨a.toTests,fun x y hx hy _ => a.base x y hx hy⟩
+  ⟨a.toTests,fun _ hx => hx.1,fun x y hx hy _ => a.base x y hx hy⟩
+
+variable {D : ℕ → Z → Prop} {S : ℕ → Z → Z → Prop}
 
 /-- Actual existence, including the positive reciprocal branch at
 every real time in the cell, from every admitted base start. -/
-theorem Certified.cell (a : Certified q c) {x : Z} (hx : domain c 0 x) :
-    ∃ w : ℝ → Z, w 0 = x ∧ link c 0 x (w 1) ∧
+theorem Certified.cell (a : Certified q c D S) {x : Z} (hx : D 0 x) :
+    ∃ w : ℝ → Z, w 0 = x ∧ S 0 x (w 1) ∧
       ∀ t ∈ Icc (0:ℝ) 1, valid (w t) ∧ ‖w t‖ ≤ (c.R:ℝ) ∧
         HasDerivAt w (vector q.m (step q c) (w t)) t := by
   have arc := step_arc a.small (a.room x hx)
   have tail := (a.small.expansion arc).tail
   obtain ⟨w,init,finish,dw⟩ := arc
+  have vx := a.initial x hx
   have good (t) (ht : t ∈ Icc (0:ℝ) 1) : valid (w t) :=
-    (path_graph (m := q.m) (h := step q c) hx.1.1
-      (init.trans hx.1.2.symm) dw ht).symm
+    (path_graph (m := q.m) (h := step q c) vx.1
+      (init.trans vx.2.symm) dw ht).symm
   refine ⟨w,init,a.base _ _ hx (good 1 ⟨zero_le_one,le_rfl⟩) ⟨w,init,rfl,dw⟩ ?_,
     fun t ht => ⟨good t ht,dw t ht⟩⟩
   intro i
@@ -80,11 +88,11 @@ theorem Certified.cell (a : Certified q c) {x : Z} (hx : domain c 0 x) :
 
 /-- Time measured in cells. On a truncated block we still prove a
 bound; only a completed block has to meet its endpoint relation. -/
-theorem Certified.prefix (a : Certified q c) {z : ℝ → Z} {H : ℝ}
+theorem Certified.prefix (a : Certified q c D S) {z : ℝ → Z} {H : ℝ}
     (dz : ∀ t ∈ Icc 0 H, HasDerivAt z (vector q.m (step q c) (z t)) t)
     (j : ℕ) (hj : j ≤ top c) (s t : ℝ) (hs : 0 ≤ s)
-    (ht : t ∈ Icc (0:ℝ) (2^j)) (endpt : s+t ≤ H) (hx : domain c j (z s)) :
-    ‖z (s+t)‖ ≤ (c.R:ℝ) ∧ (t = 2^j → link c j (z s) (z (s+t))) := by
+    (ht : t ∈ Icc (0:ℝ) (2^j)) (endpt : s+t ≤ H) (hx : D j (z s)) :
+    ‖z (s+t)‖ ≤ (c.R:ℝ) ∧ (t = 2^j → S j (z s) (z (s+t))) := by
   induction j generalizing s t with
   | zero =>
     rw [pow_zero] at ht ⊢
@@ -115,7 +123,7 @@ theorem Certified.prefix (a : Certified q c) {z : ℝ → Z} {H : ℝ}
 
 /-- Confinement on actual prefixes gives ordinary continuation. This
 also covers zero date: use the full cell count at the stationary time. -/
-theorem Certified.sound (a : Certified q c) :
+theorem Certified.sound (a : Certified q c D S) :
     Correct q.input q.T q.p (fun i => (c.answer i : ℝ)) := by
   apply EndpointRelation.of_prefix a.mass a.apart (zero_le_one.trans a.small.1)
   intro H z ht d init
