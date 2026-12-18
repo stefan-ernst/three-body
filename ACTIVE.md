@@ -74,6 +74,18 @@ prediction avoid recovering the whole carrier when coverage is slow?
 [Lean refinement](ThreeBody/EndpointAtlas.lean) ·
 [Comparison](PRIOR_WORK.md#tb-112--recovering-a-carrier-from-a-pinned-graph).
 
+**TB-124 · Select equations before the date.** [R20a-jet](research/R20a-jet.md)
+gives a paper algorithm polynomial in launch length and degree for
+all rational orbit equations through that degree. Test the low-degree
+equations and prove propagation on a smaller set using derivative
+lists. Can Lean check that transfer directly? Do the equations leave
+enough separation for short relative inequalities?
+
+**TB-123 · Limits of the circle model.** [R21](research/R21.md) shows
+on paper that even a launch-specific finite linear flow with polynomial
+readout of all three squared gaps requires rigid motion. This leaves
+room for nonlinear phase maps and ranks growing with precision.
+
 **TB-122 · Keep exact constraints at every join.** [R20a-circle](research/R20a-circle.md)
 compares the same rational Euler launch at integer `N≥1`. At precision
 88 every unrestricted domain record exceeds `3N` bits, while a
