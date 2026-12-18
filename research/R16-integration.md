@@ -3,14 +3,21 @@
 [Register](../RESEARCH.md) · [R16c](R16c.md) · [R16d v2](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem)
 
-**TB-73, version 7, 18 December 2026** · [Version 6](https://github.com/stefan-ernst/three-body/blob/da001cb4f5db892def0309504d959cdaa9d3a31a/research/R16-integration.md) · [Version 5](https://github.com/stefan-ernst/three-body/blob/1599604af44f3eaa54a012c4807e5dc52cbd83c9/research/R16-integration.md) · [Version 4](https://github.com/stefan-ernst/three-body/blob/1c224dd8e1635e9527a0d0fa9945f2872938866c/research/R16-integration.md) · [Version 3](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/research/R16-integration.md) · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
+**TB-73, version 8, 18 December 2026** · [Version 7](https://github.com/stefan-ernst/three-body/blob/ba123ca3668447b06aaf22e3defd1f9c90bff3ad/research/R16-integration.md) · [Version 6](https://github.com/stefan-ernst/three-body/blob/da001cb4f5db892def0309504d959cdaa9d3a31a/research/R16-integration.md) · [Version 5](https://github.com/stefan-ernst/three-body/blob/1599604af44f3eaa54a012c4807e5dc52cbd83c9/research/R16-integration.md) · [Version 4](https://github.com/stefan-ernst/three-body/blob/1c224dd8e1635e9527a0d0fa9945f2872938866c/research/R16-integration.md) · [Version 3](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/research/R16-integration.md) · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
 Can the real planetary family,
 uniform local approximation and a finite verifier yield an unconditional
 Lean theorem for exact rational launches? The closed proposition is
 [`PredictionTarget.R16c`](../ThreeBody/PredictionTarget.lean).
-**The reduction is checked. The proposition is still open.**
-The two inputs left in `of_normalization` are the planetary
-`RPS.Normalization` and binary array construction `Trial.Columns`.
+**Proved in Lean.** [The exported theorem](https://github.com/stefan-ernst/three-body/blob/108193a3634a5c1b22dbb42c3e10bf343f10eaf4/kam/Prediction.lean#L183-L198)
+has no parameters:
+
+```lean
+ThreeBody.PredictionTarget.r16c : ThreeBody.PredictionTarget.R16c
+```
+
+The verified horizon is `2^⌊B/5⌋`. [Version 8](#version-8-closing-the-proof)
+constructs the Newtonian normalization and integrates the binary trial
+implementation. The longer R16d horizon remains a paper result.
 
 ## What the machine must do
 
@@ -90,7 +97,7 @@ denominator plus one. No intervening state array is a machine input.
 
 Version 4 proves the patch construction and the exact reference
 translation from [TB-71's `Physical`](../kam/Prediction.lean).
-The estimates still needed concern departures from that translation.
+The next estimates concern departures from that translation.
 Write `K` for the real five-angle parametrization, `w` for its frequency,
 and `g` for the reciprocal graph of its centered state divided by
 `M=2ᵏ`. All balls here use the maximum norm.
@@ -425,44 +432,97 @@ and substitutes `3X+5h+4` in their sum. The resulting single polynomial
 is fixed before `B`. The uniform search theorem does not implement
 the body of a trial.
 
-## What would finish the proof?
+## Version 8: closing the proof
 
 [The optional bridge](../kam/Prediction.lean) applies the actual
 [TB-71 `spatial_five_tori`](https://github.com/stefan-ernst/three-body/blob/a7f724994a24867128aaa0a77af48834bd93ec8e/kam/SpatialKAM.lean).
 `of_normalization` uses `Physical.motion` for ordinariness and
 translation, and its analytic immersion and fiber conditions for the
-complex patches. The theorem chooses the
-rational mass scale and the positive-volume family. Its inputs are:
+complex patches. The theorem chooses the rational mass scale and the
+positive-volume family. Two constructions discharge its inputs.
 
-- **Planetary data.** [TB-71 v4](https://github.com/stefan-ernst/three-body/blob/a7f724994a24867128aaa0a77af48834bd93ec8e/research/R16-kam.md#the-missing-spatial-lemma)
-  constructs matching `Secular` and `Chart` from `RPS.Normalization`.
-  The remaining work includes the quartic canonical normalization
-  and nonsingular spatial torsion.
-- **One binary program.** [TB-70 v9](R16-learn.md#remaining-implication)
-  proves [`Trial.roundedReadout`](../ThreeBody/BlockReadout.lean) and
-  [`Trial.checked_program`](../ThreeBody/BlockNetworks.lean). Supply
-  `Trial.Columns` for the actual three arrays with polynomial bit
-  cost, including unsuccessful trials.
+**Binary machine.** [TB-70 v10](https://github.com/stefan-ernst/three-body/blob/79fe84dc57c06a72a1be09b6d4363f655865a1b0/ThreeBody/BlockComplete.lean#L44-L58)
+proves `Trial.traces` by executing the adaptive construction from the
+centered launch and its 21 perturbations. `Trial.from_traces` supplies
+`Columns`. Together with `roundedReadout` and `checked_program` this
+gives the trial used by the first-acceptance search above. In particular
+`of_torsion_limits` has no machine, runtime or approximation hypothesis.
 
-The conditional horizon here is `2^⌊B/5⌋`. Neither this horizon nor
-the longer R16d bound has an unconditional Lean prediction proof.
+**Spatial normalization.** [TB-79's canonical change](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md#from-the-coefficients-to-a-canonical-change)
+requires seven analytic coefficients of the inclination correction
+and one nonsingular torsion matrix. The following argument computes
+them from the Newtonian potential, in the fixed unit Kepler convention
+of the pinned cylinder theorem. Compare [Chierchia–Pinzari](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+(7.17), (8.6–7), (B.31–32) and (B.41).
+
+1. [Divide the potential difference](../kam/SpatialKAM/ProjectedJet.lean)
+   twice along a slow ray. The fourth-order correction splits into an
+   eccentricity Hessian of a projected planar average, explicit drift
+   from the two orbital spins, and a pure inclination square. The
+   [last term](../kam/SpatialKAM/VerticalEntry.lean) uses only modes
+   zero and two of the fifth-power kernel and the known first harmonic
+   of the inverse cube. At actions `(r,1)` it gives `β₂₂/r² → −3/4`.
+2. [Complexify the projected mean](../kam/SpatialKAM/ProjectedAnalytic.lean)
+   on LeanPool's separated polydisc. Rotate the pole onto the first
+   axis and reflect the second coordinate. This splits the Hessian
+   into parallel and transverse quadratic forms. Polarization after
+   the canonical eigenframe gives [all seven Gram coefficients](../kam/SpatialKAM/ProjectedGram.lean)
+   for every slow direction. Their [analyticity](../kam/SpatialKAM/AnalyticTilt.lean)
+   is local at positive actions. It alone gives no limit at zero.
+3. For the two mixed entries, summing both projections replaces their
+   numerator by a dot product. Set `a=r²` and write the planar positions
+   as `a x,y` with unit-axis orbits. The [dipole](../kam/SpatialKAM/UnitOrbit.lean)
+   `(x·y)/|y|³` has zero mean: at fixed `x`, eccentric longitude
+   turns the weighted integrand into the derivative of a periodic
+   quotient. The [rationalized kernel](../kam/SpatialKAM/Quadrupole.lean)
+   `(x·y)(|a x−y|⁻³−|y|⁻³)/a` extends jointly `C²` to zero ratio,
+   with value `3(x·y)²/|y|⁵`. Compact integration gives a continuous
+   horizontal Hessian `B(a)`.
+4. At zero ratio, take one eccentricity direction at a time. Integrating
+   the circular orbit gives `3/2` times the mean of `|x|²` or `|y|⁻³`.
+   Kepler substitution changes the exponents to `3,−2` on the Jacobian
+   `1−e cos F`. Both have quadratic coefficient `3` in `e cos F`.
+   [RadialTrace](../kam/SpatialKAM/RadialTrace.lean) keeps the remainder
+   smooth and proves the unnormalized second derivatives are `6π`.
+   Thus [both diagonal values](../kam/SpatialKAM/TraceHessian.lean) of
+   `B(0)` are `9/2`.
+5. For each eigenframe column `v`, [restore the original scales](../kam/SpatialKAM/MixedTrace.lean).
+   Its mixed entry is
+
+   ```
+   (r+1)/(2r) · r⁴ B(r²)[(v₀/√r,v₁)] +
+   (v₀²/(2r²) + v₁²/2) · firstMode(r,1).
+   ```
+
+   [LeanPool's spectral projector estimates](../kam/SpatialKAM/FrameLimits.lean)
+   give `c² → 1`, `s²/r → 0`, `cs/√r → 0` for first column `(c,s)`;
+   `firstMode(r,1)/r⁴ → 3/2`. The unknown cross value drops out.
+   The two scaled entries tend to `9/4+3/4 = 3` and `9/4`.
+   With the planar block, [the determinant divided by `r⁸`](../kam/SpatialKAM/SpatialTorsion.lean)
+   tends to `−27/16`. Select a small positive action with nonzero
+   determinant. `Hierarchy.spatial_quartic` constructs `QuarticStep`,
+   and `Hierarchy.five_tori` supplies the physical family for arbitrarily
+   small positive rational planetary mass scales.
 
 ## Reproduction
 
-Run `lake build` and `lake env lean Play.lean`. The latter prints the
-closed proposition, its component contracts, the conditional type and
-axioms. For the optional comparison in a **fresh checkout** of this
-version, add just the pinned TB-71 build files (same Lean 4.36 and
+From this version with the ordinary Mathlib cache (Lean 4.36 and
 Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`):
 
 ```sh
-git fetch origin tb-71
-git archive a7f724994a24867128aaa0a77af48834bd93ec8e lakefile.kam.toml kam/SpatialKAM.lean kam/SpatialKAM kam/fetch.sh | tar -x
+lake build
+lake env lean Play.lean
 sh kam/fetch.sh
 lake -f lakefile.kam.toml build
+lake -f lakefile.kam.toml env lean kam/Check.lean
 lake -f lakefile.kam.toml env lean kam/Prediction.lean
 ```
 
 This uses the checksum-pinned LeanPool
 [`44167a34`](https://github.com/LeanPool/lean-pool/tree/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM).
-The root build has no LeanPool dependency.
+The root build has no LeanPool dependency. The optional build exports
+`import Prediction`. The last command prints `R16c`, `Predicts`, `Paid`
+and the theorem's type and axioms. [Check](../kam/Check.lean) rejects
+the upstream challenge module and audits the visible declarations of
+LeanPool, SpatialKAM and Prediction. The theorem depends only on
+`propext`, `Classical.choice` and `Quot.sound`.

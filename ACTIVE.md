@@ -269,9 +269,10 @@ the canonical differential and moving-Sun field. The first canonical
 change diagonalizes the full spatial quadratic term. Lean checks the
 finite divisors and isolates the quartic inclination correction.
 [InclinationJet.five_tori](kam/SpatialKAM/InclinationJet.lean) now
-constructs the canonical change using seven harmonics. Prove the
-inclination integral's Gram expansion and the [three scaled limits](kam/SpatialKAM/SpatialLimit.lean)
-for the last torsion column.
+constructs the canonical change using seven harmonics. TB-73 proves the
+[Gram expansion](kam/SpatialKAM/ProjectedGram.lean), the three scaled
+limits, and [physical five-tori](kam/SpatialKAM/SpatialTorsion.lean)
+for arbitrarily small positive rational planetary mass scales.
 [Optional Lean build](research/R16-kam.md#reproduce) ·
 [Comparison](PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator).
 
@@ -293,11 +294,11 @@ to prove long-time acceptance. [Verifier](ThreeBody/BlockCheck.lean) ·
 [Comparison](PRIOR_WORK.md#tb-69--from-a-compressed-residual-to-an-ordinary-arc).
 
 **TB-73 · Integration.** [R16-integration](research/R16-integration.md)
-fixes the [closed Lean target](ThreeBody/PredictionTarget.lean).
-[Version 7](ThreeBody/PredictionIntrinsic.lean) constructs the uniform
-analytic atlas from the physical tori. For the `2^⌊B/5⌋` horizon the
-[bridge](kam/Prediction.lean) now needs only TB-71's `RPS.Normalization`
-and TB-70's `Trial.Columns`. The binary verifier is proved.
+proves the [closed Lean target](ThreeBody/PredictionTarget.lean).
+[`PredictionTarget.r16c`](kam/Prediction.lean) gives one polynomial
+and one binary machine for a positive fraction of every sufficiently
+fine dyadic grid in a fixed cube, through `2^⌊B/5⌋` in both directions
+at all precisions. [Reproduce](research/R16-integration.md#reproduction).
 [Comparison](PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem).
 
 **TB-66 · After frequency drift.** [R16d](research/R16d.md) extends

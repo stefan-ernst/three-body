@@ -4,10 +4,13 @@
 [Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori) ·
 [Generator comparison](../PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator)
 
-**[Version 6, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md) (TB-79).** Which part of the spatial
-planetary existence theorem can we already check in Lean?
+**TB-73 completion of [TB-79 version 6](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md), 18 December 2026.**
+[Hierarchy.five_tori](../kam/SpatialKAM/SpatialTorsion.lean) proves the
+physical family theorem for every positive mass cap. The
+[integration proof](R16-integration.md#version-8-closing-the-proof)
+derives the required coefficients and nonsingular spatial torsion.
 
-**Conditional result.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
+**Proof history.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
 needed matching `d : Secular` and `A : Chart d`.
 [Version 2](https://github.com/stefan-ernst/three-body/blob/dcd3b37803a9caf4a58dcd8b479a785d7603c641/research/R16-kam.md)
 constructed the unnormalized spatial chart, including its canonical
@@ -205,7 +208,7 @@ exactly and is outside this index set.
 
 ## The missing spatial lemma
 
-**Open (TB-79): `Nonempty SpatialKAM.RPS.InclinationJet`.** Take one
+**Resolved: `Nonempty SpatialKAM.RPS.InclinationJet`.** Take one
 `I*` with `0 < I*₀` and `4 I*₀ < I*₁`. In the diagonal frame write
 `A,B,C` for the squared norms of the three slow pairs and `D,E,F`
 for their dot products `01,02,12`. The horizontal term is
@@ -239,9 +242,13 @@ scaled entries `3/4, −9/4, −3` in the limit. It now suffices to show
 [SpatialLimit](../kam/SpatialKAM/SpatialLimit.lean) proves these
 three limits imply `det β/t⁸ → −27/16`, hence eventual nonvanishing.
 With the analytic expansion near each sufficiently small positive `t`,
-`Gram.Limits.realization` selects an `InclinationJet`. The limits are
-suggested by CP (8.6–7); their verification for the unit-Kepler
-integral is open. Prop. 8.1 for positive μ alone does not give this.
+`Gram.Limits.realization` selects an `InclinationJet`.
+[Projected.expansion](../kam/SpatialKAM/ProjectedGram.lean) and
+[Projected.analytic_tilt](../kam/SpatialKAM/AnalyticTilt.lean) prove
+the local identities. `Projected.vertical` and `Hierarchy.mixed_limits`
+verify all three limits for the actual unit-Kepler integral. This is
+the fixed-unit calculation suggested by CP (8.6–7); Prop. 8.1 for
+positive μ alone does not give it.
 
 ## From the coefficients to a canonical change
 

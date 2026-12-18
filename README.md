@@ -15,14 +15,15 @@ separate floating-point simulation.
 > These are paper arguments with partial Lean proofs. Efficient general
 > evaluation remains open.
 
-**Exact rational launches:** [After the rounded orbit changes frequency](paper/recenter.pdf).
+**Exact rational launches:** [Lean proof](research/R16-integration.md) ·
+[Reproduce](research/R16-integration.md#reproduction).
 For some fixed rational planetary masses and a spatial box,
-[R16d](research/R16d.md) extends [R16c](research/R16c.md)'s date
-range from `2^(B/5)` to `exp(c 2^(B/m))` for fixed `c>0, m≥5`.
-On a positive fraction of each fine `2⁻ᴮ` grid, the paper proof
-gives one algorithm certifying the state in either time direction
-in polynomial work in grid depth, date length and precision.
-The algorithm needs only the launch and query.
+[`PredictionTarget.r16c`](kam/Prediction.lean) proves that one binary
+machine certifies all 18 state coordinates on a positive fraction of
+every sufficiently fine `2⁻ᴮ` grid. The same launches work for all
+rational dates `|T| ≤ 2^⌊B/5⌋` and all precisions, in polynomial time
+in grid depth, date length and precision. [R16d](research/R16d.md)
+extends the date range to `exp(c 2^(B/m))` on paper.
 
 **Rotating variations:** [Short extensions with a fresh launch condition](paper/interval-reset.pdf).
 For motion with three independent distance frequencies in space,

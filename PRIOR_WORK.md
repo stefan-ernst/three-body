@@ -1214,6 +1214,27 @@ the projector off-diagonal is `O(a^(5/4))`. Restore the inner
 limits should be `9/4 + 3/4` and `9/4`. All uses of periodic Kepler
 orbits here concern a coefficient of the general spatial normal form.
 
+**Verified, 18 December 2026.** [SpatialTorsion](https://github.com/stefan-ernst/three-body/blob/108193a3634a5c1b22dbb42c3e10bf343f10eaf4/kam/SpatialKAM/SpatialTorsion.lean)
+proves the two limits, the determinant limit `−27/16`, `Nonempty
+QuarticStep` and the physical five-torus conclusion. The calculation
+matches CP (8.6–7) after scaling; no asymptotic in the planetary mass
+is substituted for the required fixed-unit identity. The zero-ratio
+argument needs only a continuous Hessian. The analytic coefficients
+at the chosen separated action use the actual complex chart.
+
+[TB-70 `79fe84d`](https://github.com/stefan-ernst/three-body/blob/79fe84dc57c06a72a1be09b6d4363f655865a1b0/ThreeBody/BlockComplete.lean)
+now constructs `Trial.traces` at the existing wire types. Composing
+`Trial.from_traces` with the readout and verifier discharges the last
+program obligation, including search failures. Thus
+[`PredictionTarget.r16c`](https://github.com/stefan-ernst/three-body/blob/108193a3634a5c1b22dbb42c3e10bf343f10eaf4/kam/Prediction.lean#L183-L198)
+is closed through `2^⌊B/5⌋`. This is an existence theorem for one
+fixed mass triple, cube, fraction and polynomial. It does not give an
+explicit fraction, practical polynomial or the longer R16d horizon.
+The [audit](kam/Check.lean), adapted from TB-79 `2bd37a1`, rejects
+LeanPool's unproved `Challenge` module and checks the transitive axioms
+of 4,242 visible declarations from 274 modules, including `r16c`.
+Only `propext`, `Classical.choice`, `Quot.sound` are needed.
+
 ## TB-79 · Realizing the spatial quartic generator
 
 **Before implementation, 18 December 2026.** Does the homological
