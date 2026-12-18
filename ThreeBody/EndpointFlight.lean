@@ -136,9 +136,14 @@ theorem Pass.prefix (a : Pass c m T) {z : ℝ → Z} {H : ℝ}
 def input (m : Body → ℚ) (x : Z) : Input :=
   ⟨fun i => (m i:ℝ),pos x,BlockArc.vel x⟩
 
-theorem Pass.flight (a : Pass c m T) {z : Z} (hz : z ∈ c.outer n)
-    (valid : EndpointDomain.valid z) (pin : eval z c.law = 0) :
-    ∃ x v, Arc (input m z) x v T ∧ graph (x T) (v T) = block (c.A m T) n z := by
+/-- Shared signed continuation for corrected blocks and for a bounded
+solution of the lifted equation. Only the full prefix has a readout. -/
+theorem of_bound {z out : Z} {B : ℝ} (positive : ∀ i, 0 < m i)
+    (valid : EndpointDomain.valid z) (hb : 0 ≤ B)
+    (prefixes : ∀ (y : ℝ → Z) (u : ℝ), u ∈ Icc (0:ℝ) (2^n) →
+      (∀ t ∈ Icc 0 u, HasDerivAt y (vector m (step n T) (y t)) t) →
+      y 0 = z → ‖y u‖ ≤ B ∧ (u = 2^n → y u = out)) :
+    ∃ x v, Arc (input m z) x v T ∧ graph (x T) (v T) = out := by
   let b := input m z
   let rev := decide ((T:ℝ) < 0)
   let h := |(step n T:ℝ)|
@@ -156,7 +161,7 @@ theorem Pass.flight (a : Pass c m T) {z : Z} (hz : z ∈ c.outer n)
     · simp [rev,sign,neg,abs_of_nonneg (le_of_not_gt neg)]
   have known {H : ℝ} (ht : H ∈ Icc 0 |(T:ℝ)|) {x v : Path 3}
       (f : Flight (BlockArc.launch b rev) x v H) :
-      ‖trace rev x v H‖ ≤ (c.R:ℝ) ∧ (H = |(T:ℝ)| → trace rev x v H = block (c.A m T) n z) := by
+      ‖trace rev x v H‖ ≤ B ∧ (H = |(T:ℝ)| → trace rev x v H = out) := by
     obtain ⟨u,hu,eq,full⟩ : ∃ u ∈ Icc (0:ℝ) (2^n), h*u = H ∧
         (H = |(T:ℝ)| → u = 2^n) := by
       by_cases e : H = |(T:ℝ)|
@@ -173,17 +178,17 @@ theorem Pass.flight (a : Pass c m T) {z : Z} (hz : z ∈ c.outer n)
       have dt := trace_deriv f (t := h*t)
         ⟨mul_nonneg nn e.1,(mul_le_mul_of_nonneg_left e.2 nn).trans_eq eq⟩
       simpa only [y,mul_one,smul_smul,sg] using! dt.scomp t ((hasDerivAt_id' t).const_mul h)
-    have res := a.prefix dy n le_rfl 0 u le_rfl hu (by simp) (init.symm ▸ hz) (by rwa [init])
-    rw [zero_add,init,show y u = trace rev x v H by simp [y,eq]] at res
-    exact ⟨res.1,fun e => (res.2 (full e)).1⟩
+    have res := prefixes y u hu dy init
+    rw [show y u = trace rev x v H by simp [y,eq]] at res
+    exact ⟨res.1,fun e => res.2 (full e)⟩
   have mass (i) : 0 < (BlockArc.launch b rev).m i := by
-    have p : 0 < (m i:ℝ) := by exact_mod_cast a.mass i
+    have p : 0 < (m i:ℝ) := by exact_mod_cast positive i
     cases rev <;> exact p
   have apart (i j) (ne : i ≠ j) :
       0 < separation ((BlockArc.launch b rev).p i) ((BlockArc.launch b rev).p j) := by
     cases rev <;> exact valid.1 i j ne
   obtain ⟨x,v,f⟩ := continuation mass apart (abs_nonneg (T:ℝ)) rev
-    (zero_le_one.trans a.safe.1) (fun _ ht _ _ f => (known ht f).1)
+    hb (fun _ ht _ _ f => (known ht f).1)
   have out := (known (right_mem_Icc.mpr (abs_nonneg _)) f).2 rfl
   have arc := (arc_iff (abs_nonneg (T:ℝ))).mpr f
   by_cases neg : (T:ℝ) < 0
@@ -192,5 +197,14 @@ theorem Pass.flight (a : Pass c m T) {z : Z} (hz : z ∈ c.outer n)
     · simpa [trace,rev,sign,neg,abs_of_neg neg] using out
   · exact ⟨x,v,by simpa [rev,BlockArc.launch,neg,abs_of_nonneg (le_of_not_gt neg),b] using arc,
       by simpa [trace,rev,sign,neg,abs_of_nonneg (le_of_not_gt neg)] using out⟩
+
+theorem Pass.flight (a : Pass c m T) {z : Z} (hz : z ∈ c.outer n)
+    (valid : EndpointDomain.valid z) (pin : eval z c.law = 0) :
+    ∃ x v, Arc (input m z) x v T ∧ graph (x T) (v T) = block (c.A m T) n z := by
+  apply of_bound (n := n) a.mass valid (zero_le_one.trans a.safe.1)
+  intro y u hu dy init
+  have res := a.prefix dy n le_rfl 0 u le_rfl hu (by simp) (init.symm ▸ hz) (by rwa [init])
+  rw [zero_add,init] at res
+  exact ⟨res.1,fun e => (res.2 e).1⟩
 
 end ThreeBody.EndpointFlight

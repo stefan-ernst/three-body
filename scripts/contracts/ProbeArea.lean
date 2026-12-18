@@ -1,5 +1,6 @@
 import Ordinary
 import ThreeBody.EndpointCompile
+import ThreeBody.EndpointStencil
 
 namespace Review
 open Set ThreeBody
@@ -87,5 +88,40 @@ theorem actual_mixed (m : Fin 3 → ℚ) (x v : Fin 3 → Fin 3 → ℚ) (p n : 
   have small := ok.tests.small
   exact ⟨⟨x',v',(arc ..).mp h,fun y w other => u y w ((arc ..).mpr other),out⟩,
     diff s t hs (by nlinarith)⟩
+
+-- TB-116. Free affine directions, including repeated coordinates.
+-- Fix the signed query before all precision requests. No chart, test
+-- result, smoothness, separation scale or auxiliary orbit is input.
+theorem affine_domain (q : Query) (A B C D : Points) :
+    (∃ z, EndpointStencil.run q ⟨A,B⟩ ⟨C,D⟩ = some z) ↔
+    ∃ x v, motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v := by
+  rw [EndpointStencil.exact_domain]
+  exact exists_congr fun x => exists_congr fun v => arc _ _ x v
+
+theorem affine_all_bits (q : Query) (A B C D : Points)
+    (ordinary : ∃ x v, motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) :
+    ∃ (d : ℝ) (g : BlockArc.Physical → ℝ → ℝ → ℝ), 0 < d ∧
+      (∀ s t, |s| < d → |t| < d →
+        let moves := motion (fun i => q.m i)
+          (fun i k => (q.x i k:ℝ) + s*A i k + t*C i k)
+          (fun i k => (q.v i k:ℝ) + s*B i k + t*D i k) q.T
+        ∃ x v, moves x v ∧
+          (∀ y w, moves y w → ∀ τ ∈ Icc (min 0 (q.T:ℝ)) (max 0 (q.T:ℝ)),
+            x τ = y τ ∧ v τ = w τ) ∧
+          ∀ i, g i s t = Sum.elim (fun j : Fin 3 × Fin 3 => x q.T j.1 j.2)
+            (fun j : Fin 3 × Fin 3 => v q.T j.1 j.2) i ∧
+            DifferentiableAt ℝ (fun y => g i y t) s ∧
+            DifferentiableAt ℝ (fun w => deriv (fun y => g i y w) s) t) ∧
+      ∀ p, ∃ z, EndpointStencil.run {q with p := p} ⟨A,B⟩ ⟨C,D⟩ = some z ∧
+        ∀ i, |(z i:ℝ) - deriv (fun w => deriv (fun y => g i y w) 0) 0| ≤ 1/2^p := by
+  obtain ⟨x,v,h⟩ := ordinary
+  obtain ⟨d,g,hd,patch,smooth,all⟩ := EndpointStencil.representation q ⟨A,B⟩ ⟨C,D⟩
+    ⟨x,v,(arc ..).mpr h⟩
+  refine ⟨d,g,hd,?_,all⟩
+  intro s t hs ht
+  obtain ⟨y,w,f,out⟩ := patch s t hs.le ht.le
+  refine ⟨y,w,(arc ..).mp f,fun _ _ other _ hτ => f.unique ((arc ..).mpr other) hτ,
+    fun i => ⟨?_,smooth i s t hs ht⟩⟩
+  cases i <;> exact out _
 
 end Review

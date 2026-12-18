@@ -53,6 +53,18 @@ and four higher-precision R20f calls. Prove termination on the full
 ordinary domain and the physical error, without pricing this fallback
 as a solution of R19f's polynomial width problem.
 
+**Result and recheck.** [R19h](research/R19h.md) proves the exact
+domain, fixed-patch accuracy for all precisions and convergence in
+Lean. The guard yields `3/2` spare room at each exact start; using
+a half-unit ball rather than a unit ball leaves room for the
+short-map analyticity test. The executable rational program uses
+neither a Hessian jet nor the semantic tests of R19g. The four
+value searches terminate by R20f, after ordinary existence for
+their shifted launches is proved. No unproved coverage or search
+theorem enters the implication. The loss `(8R)^N` and R20f's
+expanded polynomials keep the efficiency question open. R20g's
+scalar list lower bound does not settle Newtonian bit complexity.
+
 ## TB-113 · From signed endpoint tests to an actual mixed derivative
 
 **Before implementation, 18 December 2026.** Does an accepted

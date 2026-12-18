@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-116 · Mixed derivatives at every ordinary date.** [R19h](research/R19h.md)
+combines one rational safety check and four value searches. The
+[program](ThreeBody/EndpointStencil.lean) works for any two rational
+launch directions at a fixed signed rational date, for every precision.
+Its radius loses a factor per short cell. Can this be reduced to a
+factor per doubling at controlled bit cost?
+[Contract](scripts/contracts/ProbeArea.lean) ·
+[Comparison](PRIOR_WORK.md#tb-116--arbitrary-affine-probes-after-fixing-the-date).
+
 **TB-113 · Physical mixed derivatives in Lean.** [R19g](research/R19g.md)
 proves signed existence, uniqueness, differentiability and accuracy
 from finite endpoint tests. A passing family works at every depth and

@@ -23,6 +23,7 @@ import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
+import ThreeBody.EndpointStencil
 import ThreeBody.EndpointBuffer
 import ThreeBody.EndpointChart
 import ThreeBody.EndpointConstraint
@@ -177,6 +178,16 @@ open ThreeBody
 #print axioms EndpointWitness.local_check
 #print axioms EndpointCompile.local_ticket
 #print axioms EndpointCompile.certified_family
+#print axioms EndpointFlight.of_bound
+#print axioms EndpointPlane.Fits.hol
+#print axioms EndpointPlane.Fits.real
+#print axioms EndpointSquare.Plan.tube
+#print axioms EndpointSquare.Plan.endpoint
+#print axioms EndpointStencil.patch
+#print axioms EndpointStencil.readout
+#print axioms EndpointStencil.representation
+#print axioms EndpointStencil.exact_domain
+#print axioms EndpointStencil.sound
 #print axioms EndpointConstraint.tangent
 #print axioms EndpointConstraint.symmetric
 #print axioms EndpointConstraint.reproduce

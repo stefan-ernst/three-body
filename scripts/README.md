@@ -48,7 +48,10 @@ of a mixed derivative from four independent noisy samples, including a
 nonzero bilinear instance. `signed_mixed` checks the complete physical
 readout from rational signs and `actual_mixed` requires one passing
 certificate and a nonzero readout for both signs near every ordinary
-rational launch, at arbitrary precision and depth.
+rational launch, at arbitrary precision and depth. `affine_domain`
+and `affine_all_bits` check R19h's executable program for arbitrary
+affine changes of all positions and velocities. They require the exact
+signed domain and a single physical map for every precision.
 The optional external PaperLib proof remains source-scanned only by default.
 
 **Protecting a new result.** Put an independent statement in `contracts/`
