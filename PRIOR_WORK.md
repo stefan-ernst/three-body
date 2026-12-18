@@ -23,6 +23,36 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-115 · Expanded endpoint lists cannot have a polynomial term bound
+
+**Question before implementation, 18 December 2026.** Can the
+symbolic endpoint search of [R20f](research/R20f.md) satisfy a
+uniform polynomial bound on expanded polynomial size or bit work?
+
+* [R20f](research/R20f.md) and [EndpointSquare](../ThreeBody/EndpointSquare.lean)
+  define the executable semidecision by repeated flat substitution
+  `replace` and additive even-power guards. They prove exact-domain
+  termination and physical correctness in Lean but explicitly leave
+  compression open.
+* [R20e](research/R20e.md) and [R20a](research/R20a.md) obtain
+  compression from analytic carriers/tubes; [R16e](research/R16e.md)
+  gives cell-wide intervals. Those descriptions are not inputs to
+  R20f's list arithmetic.
+* [R5](research/R5.md) and [R17](research/R17.md) bound different
+  queries/representations and do not directly bound R20f's expanded
+  `Map`.
+* The elementary composition degree fact is classical; the decision
+  here is to isolate the exact consequence for the actual Lean
+  representation before attempting a circuit/analytic replacement.
+
+**Decision and result.** Use the scalar quadratic map `x ↦ x + x²`
+inside the same `Map`/`Poly` representation. Prove in Lean that
+`EndpointSquare.build` has at least `2^(2^(2^j))` syntactic terms
+after `j+1` squarings. This rules out a uniform polynomial list-size
+bound for the expanded representation, but not for circuits,
+analytic compression, or the Newtonian endpoint search itself.
+[Lean](ThreeBody/EndpointCompression.lean) · [R20g](research/R20g.md).
+
 ## TB-105 · Local probe domains from a coarse endpoint proof
 
 **Before implementation, 18 December 2026.** Can [R19d](research/R19d.md)
