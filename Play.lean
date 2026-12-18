@@ -2,7 +2,8 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockTaylor
+import ThreeBody.BlockProduct
+import ThreeBody.BlockVolume
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
@@ -90,6 +91,19 @@ open ThreeBody
 #print axioms BlockLearn.Slack.tube
 #print axioms BlockLearn.launch_error
 #print axioms BlockLearn.Cell.endpoint_error
+#check BlockLearn.Setup.Data.Bounds.mk
+#check BlockLearn.Setup.state_column
+#check BlockLearn.Setup.Data.tangent
+#check BlockVolume.source_inverse
+#print axioms BlockLearn.Budget.compose
+#print axioms BlockLearn.Setup.Data.common
+#print axioms BlockLearn.Setup.Data.local_estimates
+#print axioms BlockLearn.Setup.batch_calls
+#print axioms BlockLearn.Setup.Data.tangent
+#print axioms BlockLearn.Setup.compile
+#print axioms BlockLearn.Setup.state_column
+#print axioms BlockVolume.graph_eq
+#print axioms BlockVolume.source_inverse
 
 #check Chart.Tubes.mk
 #check Chart.common

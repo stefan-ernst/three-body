@@ -70,10 +70,10 @@ theorem room (hk : k < n) :
   change _ + J * envelope u g j ≤ _
   linarith [mul_le_mul_of_nonneg_right h.starts (positive u g j).le]
 
-theorem hit (k : ℕ) :
-    hitCost b (16*u) (ulp (6*u)) (C * envelope u g k) M ≤ envelope u g (k+1) := by
+theorem hit (k bits : ℕ) (hp : 6*u ≤ bits) :
+    hitCost b bits (ulp (6*u)) (C * envelope u g k) M ≤ envelope u g (k+1) := by
   let e := envelope u g k
-  have lo : ulp (16*u) ≤ e := (ulp_anti (by omega : 6*u ≤ 16*u)).trans (base k)
+  have lo : ulp bits ≤ e := (ulp_anti hp).trans (base k)
   have bd : ulp (6*u) ≤ e := base k
   have hm := h.size
   rw [hitCost,step]

@@ -56,6 +56,30 @@ Then connect (P) to the label estimates, compile, verify and cost the
 actual program. The shared interface uses scaled ambient monomials,
 one polynomial per duration, per TB-68 comment 6501.
 
+**Undamped case, before specializing the learner.** [Teschl,
+Lemma 3.11 and (3.91)](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)
+gives the Wronskian from the trace. [PaperLib](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/ODE/Wronskian.lean)
+proves the two-sided propagator identities for a continuous generator;
+[SciMLSensitivity](https://github.com/SciML/SciMLSensitivity.jl/blob/cf0e18bc1728e34ed60f61fc67774ea9cbeb25f0/src/forward_sensitivity.jl)
+appends sensitivity equations to the IVP. Neither supplies compressed
+coefficients. For the undamped lift the trace is `3 Σ w′/w`, so the
+inverse determinant on the reciprocal graph is a fixed-degree polynomial
+in launch reciprocals and the current state. Try learning state Taylor
+columns directly (not high powers of a finished product), then running
+the same learner at 21 small launch perturbations. True second variation
+controls differencing, and Mathlib `Matrix.mul_adjugate` should give
+paired products from single-address columns. Need a quantitative
+coefficient proof before invoking the finite checker. Damping would
+change the trace. See TB-70 comment 6519.
+
+**Partial result.** [R16-learn](research/R16-learn.md) records the
+adaptive induction, actual signed Taylor learner, immutable references,
+MSB-first compilation, tangent estimate and polynomial source inverse.
+The real flow appears only in the proofs. Unlike the comparison with
+oracle exchange, the bound counts both recursive children and hits;
+it does not count binary machine transitions. The [TB-68 interface](research/R16-P.md)
+now agrees with `BlockLearn.Promise` on the same launch tubes.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
