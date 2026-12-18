@@ -72,6 +72,10 @@ bound from angular momentum. Newtonian inputs remain on paper.
 [KickClock](contracts/KickClock.lean) checks the two oscillator
 corrections, action freezing, signed angular shift and rounded join
 at arbitrary shared states. The energy and force bounds are on paper.
+[SplitClock](contracts/SplitClock.lean) requires action drift and
+phase error from the two local skew equations, and a rounded join
+whose second rotation uses the midpoint actions. The force remainders
+and physical readout are on paper.
 [Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also

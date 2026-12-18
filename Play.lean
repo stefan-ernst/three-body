@@ -132,6 +132,7 @@ import ThreeBody.ReturningClock
 import ThreeBody.SecularClock
 import ThreeBody.KickWindow
 import ThreeBody.KickClock
+import ThreeBody.SplitClock
 import ThreeBody.TorusBlocks
 import ThreeBody.TurnIndex
 import ThreeBody.UniformError
@@ -163,6 +164,15 @@ open ThreeBody
 #print axioms Kick.freeze
 #print axioms Kick.clocks
 #print axioms Kick.join
+#print axioms Split.quadratic
+#print axioms Split.cubic
+#print axioms Split.partition
+#print axioms Split.drift
+#print axioms Split.predict
+#print axioms Split.longitude
+#print axioms Split.raw
+#print axioms Split.separate
+#print axioms Split.join
 
 #print axioms PredictionTarget.wide_node_fraction
 #print axioms EndpointCell.reciprocal

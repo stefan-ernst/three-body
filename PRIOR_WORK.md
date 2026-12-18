@@ -180,6 +180,57 @@ counts remain paper proofs. This does not treat a fixed nonzero
 kick at unbounded dates or remove the need for an invariant
 reduction in general motion.
 
+## TB-135 · Two actions at fixed energy
+
+**Before implementation, 18 December 2026.** In the massive isosceles
+system of TB-131, allow *both* reduced oscillators to have arbitrary
+small initial phases and comparable amplitudes. Does a launch-only
+answer still have `O(e²)` joint error through `14/e²` when `e` is the
+largest initial displacement or speed? Can a join use the actual
+actions at its own starting state, rather than a frozen common split?
+
+* [Grotta-Ragazzo–Liu–Salomão §5 (5.1),(5.6)](https://arxiv.org/pdf/2503.03226)
+  already give the whole reduced quartic Hamiltonian, including the
+  mixed derivative. [Bambusi, Theorem 2.4](https://users.mat.unimi.it/users/bambusi/pedagogical.pdf)
+  gives finite normalization and near-identity changes. Here `1,√6`
+  are nonresonant; long action stability at sufficiently small radius
+  is expected. [Caracciolo–Locatelli](https://doi.org/10.3934/jcd.2020017)
+  give computer-assisted Lie-series bounds for stability in other
+  Hamiltonians. We need explicit full-state error including the
+  unreduced longitude, rational inputs and costs for arbitrary joins.
+* [KickClock](ThreeBody/KickClock.lean) and [Kick.1](cmd/kickclock/)
+  treat radial displacement of order `e²`; their axial action estimate
+  from energy fails at comparable amplitudes. [R16w](research/R16w.md)
+  compensates shear for variations, not an action-varying binary
+  relation. The [pinned axis estimates](foundation/three-body-lean/ThreeBody/SpatialAxisExpansion.lean)
+  concern separation, not two oscillatory actions.
+
+**Decision.** Solve the quadratic and cubic polynomial identities in
+physical variables. Use skew rotation to bound squared-norm drift
+before integrating the shear. Test a separate angular primitive against
+energy through cubic order. Require quartic rate residuals, a closed
+box and a doubling budget charging the changed midpoint frequencies.
+Check identities exactly and check the signed decoder on equal-energy
+splits, arbitrary phases, replay and domain rejection only. A surviving
+cubic angular drift or an order-`e` joint error would defeat the method.
+
+**Concurrent comparison.** [TB-132 §§1–2,6](research/R20a-window.md)
+already admits different splits on a whole energy shell. It uses
+opposite modes to prove complex width, then growing jet matrices
+for arbitrary precision. Here we can reuse its exact real energy
+and shell. We seek explicit start-dependent frequencies, a three-row
+shear bound and cubic-bit executable evaluation at the stated error.
+
+**Result.** [R20a-split](research/R20a-split.md) matches the two
+reduced frequency rows of (5.6). Equal-energy launches already give
+axial unit rotations separated by more than `3/2`. A cubic energy
+truncation and radial boundary term recover physical longitude.
+[Lean](ThreeBody/SplitClock.lean) checks transport and the change
+of angle at a join. Three rotations give `O(e²)` joint error at
+`O(N³)` bit cost on paper. The [signed checks](cmd/kickclock/split_test.go)
+include arbitrary displacements and the two energy splits. The
+coordinate count is fixed, the optional row test degrees grow.
+
 ## TB-131 · Shape change on the inverse-square kick time
 
 **Before implementation, 18 December 2026.** Keep TB-122's masses

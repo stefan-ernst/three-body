@@ -51,7 +51,8 @@ MAIN = CORE + ["Certificate", "Spectrum"]
 SUITES = {
     "core": CORE,
     "main": MAIN + ["Machine", "Grid", "Endpoints", "Direct", "Discovery", "Rigidity", "ProbeArea",
-                    "Returns", "FixedLaunch", "TidalClock", "KickClock", "KickWindow", "RotationGrid"],
+                    "Returns", "FixedLaunch", "TidalClock", "KickClock", "KickWindow",
+                    "SplitClock", "RotationGrid"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid"],
     "grid": MAIN + ["Grid"],

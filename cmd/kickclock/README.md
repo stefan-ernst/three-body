@@ -24,3 +24,26 @@ radius is `2⁻ᵖ`, here `2⁻⁵¹`. Negative dates work directly.
 bounds. The Newtonian derivation, arithmetic accuracy and bit costs
 are proved on paper. The rounded join table is optional in the proof;
 the program keeps just the current rotation for each calculation.
+
+## Two independent actions
+
+Use `-split x,y,z,v` instead of `-kick` for [Split.1](../../research/R20a-split.md).
+The four rational entries are radius minus one, radial speed, relative
+vertical position and relative vertical speed. The clockwise tangential
+speed is `1/(1+x)`. Let `e` be the maximum absolute input entry.
+Require `0<e≤2⁻⁸⁰`, `|time|·e²≤14`. Both oscillators may start at
+arbitrary phase. The joint radius is `2^(62−2⌊log₂(1/e)⌋)`.
+
+For opposite radial and axial speeds of magnitude `2⁻⁸⁰`, this returns
+radius `2⁻⁹⁸` at the positive horizon:
+
+```sh
+launch=0,1/1208925819614629174706176,0,-1/1208925819614629174706176
+date=20461022922632640854851587658027962275183055601664
+go run ./cmd/kickclock -split "$launch" -time "$date" |
+  go run ./cmd/kickclock -check -split "$launch" -time "$date"
+```
+
+Replay uses the same format with tag `Split.1`. The [two action
+estimates and midpoint rule](../../ThreeBody/SplitClock.lean) are
+checked in Lean; the force estimates and Cartesian error are on paper.
