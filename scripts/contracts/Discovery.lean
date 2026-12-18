@@ -6,6 +6,7 @@ import ThreeBody.EndpointMonomials
 import ThreeBody.EndpointRecordLog
 import ThreeBody.EndpointRequestSearch
 import ThreeBody.EndpointSignSearch
+import ThreeBody.EndpointSignCost
 
 namespace Review
 open ThreeBody BlockCheck EndpointDomain EndpointDiscovery
@@ -258,6 +259,64 @@ theorem replay (q : Query) (n : ℕ) (oracle : Tape → Bool) (pay : Tape → �
       ∀ other, (∀ a ∈ xs, other (Signs.wire.put a) = oracle (Signs.wire.put a)) →
         Signs.run q n other = Signs.run q n oracle :=
   Signs.transcript q n oracle (pay := pay) ⟨disc,check⟩
+
+-- One grid for the collected jet, with no small-step assumption.
+theorem common (q : Query) (d : Data) (i : Coord) :
+    let h := q.T / 2^(d.stages.length-1)
+    let b := h.den * ∏ j, (q.m j).den
+    ∀ e, ((Signs.series q d i).coeff e).den ∣ d.order.factorial * b^d.order :=
+  Signs.series_grid q d i
+
+-- Both expanded messages, with no promise, admission or solver hypothesis.
+theorem expansion :
+    ∃ S : Polynomial ℕ,
+      (∀ r, (Signs.wire.put (Signs.question r)).length ≤ S.eval (Request.wire.put r).length) ∧
+      ∀ q d, (Signs.wire.put (Signs.violation q d)).length ≤
+        S.eval (query.put q ++ Storage.recordWire.put d).length :=
+  Signs.expansion
+
+-- Charge only the solver in terms of its own integer input. All earlier
+-- attempts, both requests and replies, must fit the same two sums.
+theorem priced (P : Polynomial ℕ) :
+    ∃ Q : Polynomial ℕ, ∀ (pay : Tape → ℕ),
+      (∀ a, pay (Signs.wire.put a) ≤ P.eval (Signs.wire.put a).length) →
+      ∀ (q : Query) (n : ℕ) (oracle : Tape → Bool),
+        ∃ xs : List Signs.Formula,
+          (xs.map fun a => (Signs.wire.put a).length + 1 + pay (Signs.wire.put a)).sum ≤
+            (∑ j ∈ Finset.range n, Mesh.charge j *
+              (Request.capAt q j + 1 + Q.eval (Request.capAt q j))) +
+            ∑ j ∈ Finset.range n, (query.len q + Mesh.limit q j + 1 +
+              Q.eval (query.len q + Mesh.limit q j)) ∧
+          ∀ other, (∀ a ∈ xs, other (Signs.wire.put a) = oracle (Signs.wire.put a)) →
+            Signs.run q n other = Signs.run q n oracle := by
+  obtain ⟨Q,hQ⟩ := Signs.rates P
+  exact ⟨Q,fun pay rate q n oracle =>
+    Signs.transcript q n oracle (hQ (pay := pay) rate)⟩
+
+theorem promised :
+    ∃ R : Polynomial ℕ, ∀ (b c n h : ℕ) (g : Grid b c n) (q : Query)
+      (f : Monomials b) (u : Monomials c) (oracle : Tape → Bool),
+      Storage.Layout g q f u h →
+      let d := fun o => Request.build g q (Request.ceiling g h f.D u.D) (Signs.ask o)
+      let bound := R.eval (query.len q + (h+f.D+u.D+n+g.m+g.order+g.B+g.bits+g.F+g.H))
+      ∃ xs : List Signs.Formula,
+        let bits := (xs.map fun a => (Signs.wire.put a).length + 1).sum
+        bits ≤ bound ∧
+        (∀ other, (∀ a ∈ xs, other (Signs.wire.put a) = oracle (Signs.wire.put a)) →
+          d other = d oracle) ∧
+        ∀ (C W : Carriers) (A : Maps) (L : ℝ), g.Promise q C W A L →
+          (∀ a, oracle (Signs.wire.put a) = true ↔ ∃ v, eval v a) →
+          EndpointForms.view (EndpointRelation.start q) ∈ C g.m →
+          bits + ((Signs.wire.put (Signs.violation q (d oracle))).length + 1) ≤ bound ∧
+          predicts q (d oracle).answer := by
+  obtain ⟨R,hR⟩ := Signs.uniform 0
+  refine ⟨R,?_⟩
+  intro b c n h g q f u oracle sz
+  obtain ⟨xs,le,same,good⟩ := hR (pay := fun _ => 0) sz (fun _ => Nat.zero_le _) oracle
+  refine ⟨xs,le,same,?_⟩
+  intro C W A L pr ok start
+  obtain ⟨cost,pass,_⟩ := good pr (fun a => (ok a).trans (agrees a)) start
+  exact ⟨cost,domains _ _ pass⟩
 
 end IntegerSigns
 

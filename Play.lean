@@ -38,6 +38,7 @@ import ThreeBody.EndpointMonomials
 import ThreeBody.EndpointRecordLog
 import ThreeBody.EndpointRequestSearch
 import ThreeBody.EndpointSignSearch
+import ThreeBody.EndpointSignCost
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
 import ThreeBody.EndpointPeak
@@ -193,6 +194,12 @@ open ThreeBody
 #print axioms EndpointDiscovery.Signs.domain_iff
 #print axioms EndpointDiscovery.Signs.exists_iff
 #print axioms EndpointDiscovery.Signs.transcript
+#print axioms EndpointDiscovery.Signs.series_grid
+#print axioms EndpointDiscovery.Signs.series_short
+#print axioms EndpointDiscovery.Signs.expansion
+#print axioms EndpointDiscovery.Signs.rates
+#print axioms EndpointDiscovery.Signs.communication
+#print axioms EndpointDiscovery.Signs.uniform
 #print axioms EndpointProbe.Pairs.locate
 #print axioms EndpointProbe.descend
 #print axioms EndpointProbe.field_gain

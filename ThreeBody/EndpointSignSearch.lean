@@ -64,41 +64,60 @@ def Rates (pay : Tape → ℕ) (P Q : ℕ[X]) :=
   (∀ r, price pay (question r) ≤ P.eval (Request.wire.len r)) ∧
   (∀ q d, price pay (violation q d) ≤ Q.eval (Request.checkWire.len (q,d)))
 
+def askPrice (pay : Tape → ℕ) (xs : Tape) := price pay (question (Request.wire.get xs).1)
+def checkPrice (pay : Tape → ℕ) (xs : Tape) :=
+  price pay (Function.uncurry violation (Request.checkWire.get xs).1)
+
+variable {pay : Tape → ℕ} {P Q : ℕ[X]}
+
+theorem Rates.ask (rates : Rates pay P Q) : Request.Rate (askPrice pay) P := by
+  intro r
+  rw [askPrice,read]
+  exact rates.1 r
+
+theorem Rates.check (rates : Rates pay P Q) : Request.CheckRate (checkPrice pay) Q := by
+  intro q d
+  rw [checkPrice,read]
+  exact rates.2 q d
+
+theorem check_le (pay : Tape → ℕ) (q : Query) (d : Data) :
+    price pay (violation q d) ≤ Request.checkFee (checkPrice pay) q d := by
+  rw [Request.checkFee,checkPrice,read]
+  exact Nat.le_add_left ..
+
+theorem determining {α : Type} {k : ℕ} {f : Solver → α}
+    (tree : Request.Paid (askPrice pay) k f) (oracle : Solver) :
+    ∃ xs : List Formula, (xs.map (price pay)).sum ≤ k ∧
+      ∀ other, (∀ a ∈ xs, other (wire.put a) = oracle (wire.put a)) →
+        f (ask other) = f (ask oracle) := by
+  obtain ⟨xs,hx,same⟩ := tree.transcript (ask oracle)
+  refine ⟨xs.map question,?_,?_⟩
+  · rw [List.map_map]
+    refine (List.sum_le_sum ?_).trans hx
+    intro r _
+    rw [Request.fee,askPrice,read]
+    exact Nat.le_add_left ..
+  · intro other agree
+    apply same
+    intro r hr
+    simp only [ask,read]
+    exact agree _ (List.mem_map_of_mem hr)
+
 /-- One list of actual integer formulas suffices to replay the whole
 prefix. Costs include the one-bit replies and all retained checks. -/
-theorem transcript (q : Query) (n : ℕ) (oracle : Solver)
-    {pay : Tape → ℕ} {P Q : ℕ[X]} (rates : Rates pay P Q) :
+theorem transcript (q : Query) (n : ℕ) (oracle : Solver) (rates : Rates pay P Q) :
     ∃ xs : List Formula, (xs.map (price pay)).sum ≤
         Request.solverCost q P n + Request.checkCost q Q n ∧
       ∀ other, (∀ a ∈ xs, other (wire.put a) = oracle (wire.put a)) →
         run q n other = run q n oracle := by
-  let p := fun xs => price pay (question (Request.wire.get xs).1)
-  let u := fun xs => price pay (Function.uncurry violation (Request.checkWire.get xs).1)
-  have first : Request.Rate p P := by
-    intro r
-    simp only [p,read]
-    exact rates.1 r
-  have last : Request.CheckRate u Q := by
-    intro a d
-    simp only [u,read]
-    exact rates.2 a d
-  obtain ⟨xs,hx,same⟩ := (Request.log_paid q n first).transcript (ask oracle)
+  obtain ⟨xs,hx,same⟩ := determining (Request.log_paid q n rates.ask) oracle
   let ys := (Request.log q n (ask oracle)).flatten
-  have hy := Request.check_paid q n (ask oracle) last
-  refine ⟨xs.map question ++ ys.map (violation q),?_,?_⟩
-  · rw [List.map_append,List.sum_append,List.map_map,List.map_map]
-    refine Nat.add_le_add ((List.sum_le_sum ?_).trans hx) ((List.sum_le_sum ?_).trans hy)
-    · intro r _
-      simp only [Request.fee,p,read,Function.comp_apply]
-      exact Nat.le_add_left ..
-    · intro d _
-      simp only [Request.checkFee,u,read,Function.comp_apply,Function.uncurry]
-      exact Nat.le_add_left ..
+  have hy := Request.check_paid q n (ask oracle) rates.check
+  refine ⟨xs ++ ys.map (violation q),?_,?_⟩
+  · rw [List.map_append,List.sum_append,List.map_map]
+    exact Nat.add_le_add hx ((List.sum_le_sum (fun d _ => check_le pay q d)).trans hy)
   · intro other agree
-    have eq := same (ask other) (by
-      intro r hr
-      simp only [ask,read]
-      exact agree _ (List.mem_append_left _ (List.mem_map_of_mem hr)))
+    have eq := same other (fun r hr => agree _ (List.mem_append_left _ hr))
     unfold run Request.scan
     rw [eq]
     apply List.find?_congr

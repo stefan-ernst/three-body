@@ -75,7 +75,10 @@ uniform conditional solver and checker charges, and the signed result
 through failed slots. A hit requires only checker correctness.
 `IntegerSigns` independently interprets the three-state formula language,
 checks the two reductions, denominator and atom-length bounds, and requires
-the physical domain and answer from a single sign oracle.
+the physical domain and answer from a single sign oracle. It checks
+the collected jet's factorial denominator, both full encoded lengths,
+the price through failed trials and the public-budget bound on grid
+communication, including the final check.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

@@ -1067,6 +1067,36 @@ and support and gives a per-atom height and wire bound. It remains to
 derive the two full expansion rates (including the divided jet), implement
 real decision, and charge compilation time and temporary space.
 
+**Expansion rates, before implementation.** Can the v5 `Rates`
+assumptions be derived solely from a polynomial price in the *integer*
+oracle input length? [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+bounds ring operations and integer heights given the expanded formulas;
+it does not bound their expansion from a query and record.
+[R20 §1](research/R20.md#1-the-finite-test) proposes `d! b^d` for
+the jet. [CellBound](ThreeBody/CellBound.lean) supplies degree and
+mass on the successful small-step gate. The pinned foundation's
+[common denominator](foundation/three-body-lean/ThreeBody/SpaceFlyoutStepsScale.lean)
+is a real orbit scale, not a grid of rational coefficients.
+Use [R16-learn](research/R16-learn.md)'s divisibility arithmetic and
+Mathlib `mkDerivation_monomial` to propagate one denominator per order,
+then sum on the final grid. Extract degree, heights and counts from the
+original self-delimiting wires. Bound collisions under noninjective
+renaming when two slots coincide. Combine the atom bounds with the
+postfix connectives and count every repeated stage. Target one polynomial
+before the input, including gate failures. This prices the messages
+only; it does not implement polynomial-time arithmetic or elimination.
+
+**Result v6.** [EndpointJetGrid](ThreeBody/EndpointJetGrid.lean)
+proves the `d! b^d` grid and quadratic coefficient height after the
+small-step gate. [Signs.expansion](ThreeBody/EndpointSignCost.lean)
+bounds both complete integer input lengths by one polynomial, including
+the failing gate and repeated real variables. `Signs.communication`
+prices all determining bits for a prefix independently of correctness.
+The fixed block, unary exponents and integer coefficients now meet the
+size comparison with Basu. Polynomial solver price in that length
+implies the v5 rates. Neither the real algorithm nor the work of
+building the polynomial-size messages is thereby formalized.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
