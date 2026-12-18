@@ -203,6 +203,16 @@ Use `Chart.mesh_promise` for R16c or `Chart.physical` for R16d.
 [Lean](ThreeBody/ChartPromise.lean) ·
 [Comparison](PRIOR_WORK.md#tb-68--from-two-analytic-radii-to-a-common-block-polynomial).
 
+**TB-74 · Local Taylor data and launch derivatives.** [R16-cell](research/R16-cell.md)
+derives both learner analytic premises from the same tubes, real flow
+identities and bounded solutions on single cells. `Cell.learner`
+uses one fixed step depth for either sign and every order. The next
+analytic question is [Form.Local](ThreeBody/BlockReference.lean):
+can the state and tangent coefficient bounds control all the residuals
+and the source inverse in coefficient norm?
+[Lean](ThreeBody/CellVariation.lean) ·
+[Comparison](PRIOR_WORK.md#tb-74--local-polynomial-data-for-the-undamped-lift).
+
 **TB-63 · No frequency gap at full rank.** [R16a](research/R16a.md)
 proves the shared approximation on paper at R12 rank equality,
 including five frequencies with nonzero spin. Rational independence
