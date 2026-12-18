@@ -437,6 +437,270 @@ gives successful inputs of both signs for every ordinary rational
 launch and precision. Neither proves the long-time construction or
 bit cost. Those are TB-70.
 
+## TB-71 · From the cylinder theorem to spatial five-tori
+
+**Before implementation, 18 December 2026.** Which part of the
+planetary input to [R16d v2](research/R16d.md) follows from a checked
+KAM theorem without assuming a torus?
+
+- [Chierchia–Pinzari](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  (2.1), (4.3)–(4.7), (5.1)–(5.3) keep the same Hamiltonian on every
+  leaf, with one passive pair. At two planets (7.28)–(7.30) give three
+  oscillator actions and a sixth-order remainder; §8.1 and Prop. 8.1
+  give full torsion for separated axes and **positive** small μ.
+  Thms 11.1–2 give five frequencies; 11.3 after full reduction gives
+  four. The Kepler masses, action boxes and chart in this presentation
+  depend on μ. Pointwise nonvanishing alone is insufficient at μ=0.
+- [LeanPool `44167a34`](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Frozen/Planetary/Theorems/ProperlyDegenerateKAM.lean)
+  delegates via `Provider` to `Planetary.PGAssembly.Main`. Its type
+  needs fixed H₀, a fast inverse on a neighborhood, a boundary collar,
+  three **discs** inside the secular ball, joint analyticity through
+  zero, integrable fast average and little-o including zero, symmetric
+  torsion uniformly bounded away from singularity. `IsCylinderTorus`
+  uses period one over a 2π fast lattice, and differentiates in actual
+  time. `IsCylinderKolmogorovSet` gives a measurable union with
+  torus-dependent real Diophantine exponents and volume in one cell.
+- [KAM-dev `b6af80d7`, planar assembly](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Planetary/PlanarAssembly/Main.lean)
+  and `MovingKolmogorovSet` already reconstruct moving-Sun orbits in
+  the plane (Lean 4.35); that application has `b=2`. Use its fixed
+  Kepler split: with unit base masses, absorb `μ |y₁+y₂|²/2` in the
+  perturbation. Verify the extra self averages depend only on fast
+  actions and check the spatial jet in this fixed chart. Neither
+  numerical continuation (TB-65) nor
+  [the pin's spatial_series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  supplies such a chart: the latter gives a series and clock per launch.
+
+**Decision.** Isolate the 4.36 import, convert fixed analytic secular
+data to the actual theorem input, choose a radius before a positive
+rational scale, and transport via a periodic local coordinate map with
+the moving-Sun vector field identity. Vary both passive variables and
+use local inverse bounds for ambient volume. Check spin in the chart.
+No orbit or frequency is an input. TB-68/69/70 concern approximation,
+checking and cost downstream; the Bounemoura–Farré normal form around
+each resulting torus is a separate theorem.
+
+**Result.** [R16-kam](research/R16-kam.md) records the exact remaining
+input. [Secular.cylinders](kam/SpatialKAM/Secular.lean) reuses the
+fast inverse and collar from LeanPool's planar **boxes** (both concern
+only the two Kepler actions), proves the averaged estimate and uniform
+bound and applies the frozen theorem. The optional [check](kam/Check.lean)
+inhabits this secular interface with a polynomial; no physical chart
+for that example is claimed. [spatial_five_tori](kam/SpatialKAM.lean)
+proves the lift from one fixed chart with a pointwise differential
+identity. It uses the Jacobian on the half-open cell, recovers the
+moving Sun and proves `ThreeBody.Solves` in physical time. Still
+missing in Lean: a common spatial RPS chart and the actual normalized
+Newtonian jet. CP (8.7) controls the separated limit; its estimate
+must be justified in the fixed Kepler coordinates, including μ=0.
+
+**Next step before implementation, 18 December.** Can we recover the
+two inclination pairs analytically even at zero, without assuming
+the spatial chart has full rank? CP (4.3), (4.7)–(4.8), Remark 4.2
+and Appendix A (A.19)–(A.27) give the rotations and angular deficits.
+LeanPool's [Poincare](https://github.com/LeanPool/lean-pool/tree/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Planetary/Poincare)
+`Chart`, `Symplectic`, `Bijective` and `Product` already prove planar
+analyticity, the angular momentum `Λ−Γ`, the lattice fibers and
+nondegenerate differential through zero eccentricity. They take no
+inclinations. The foundation's `SpatialFormula` reads physical motion
+but has no such coordinate input. Use the planar map at fixed unit
+masses. Factor the inclination part through two planar physical
+states. With positive orbital momenta `a,b` and mutual action `r`,
+write `G=a+b−r`. Use a common transverse coefficient for the two
+opposite tilts so their spins sum to `G e₃` before the passive tilt.
+Recover `a,b,G` by norms, read the passive pair from total spin,
+undo that rotation and read the mutual pair from the first spin.
+Check the inverse and differentiate it on an open domain. No node
+angles, division by inclination or orbit samples are needed.
+
+For the domain and Hamiltonian, use `poincare_elements` rather than
+LeanPool's planar circular-tube comparison: the latter bounds planar
+distances, whereas each inclined radius is unchanged and the two
+rotations need not coincide. At unit masses the energy and determinant
+give `Gᵢ² ≤ 2rᵢ` and `rᵢ ≤ 2Iᵢ²` (Gram inequality and vis-viva).
+Thus `4u₀ < l₁` and `R² < l₀` suffice even on the closed cylinder.
+Apply the common rotation to the momentum sum and position difference
+in CP (2.1) to eliminate the passive pair exactly before averaging.
+
+**Differential plan.** CP §4(iii–iv) uses symplectic polar coordinates
+off the exceptional set and extension by regularity. LeanPool's
+`delaunay_liouville` and `delaunay_symplectic` calculate planar columns;
+`poincare_symplectic` handles the planar origin. None covers the
+inclination differential. Instead use the antisymmetric primitive
+`p·dq−q·dp`. For two frozen states with total spin `G e₃`, changing
+their common rotation from `T(w,c,s)` to `T(w',c',s')` contributes
+`G (cc' w·w' + ss') (w₂ w'₁ − w₁ w'₂)` to the polarized primitive.
+At coincidence its coefficient is `2Gc`. Apply this separately to
+the two inner rotations and jointly to the outer rotation. The inner
+coefficients add to one; the outer coefficient is one. Differentiate
+the primitive again and antisymmetrize using Mathlib's
+`ContDiffAt.isSymmSndFDerivAt_of_omega`. This avoids singular angles
+and a density argument; it is a proof of the raw-chart differential,
+not a normal-form computation.
+
+**Vector field.** LeanPool `hamiltonianVectorField_moving` uses
+two components per planet and `hasFDerivAt_inv_planeLength`. Adapt
+the inverse-radius differentiation to `ThreeBody.dot` in three
+components. Test `dH` on arbitrary directions against `canonicalField`
+using the actual `ThreeBody.accel`. Then use LeanPool's
+`symplecticForm_hamiltonianVectorField` on the five active pairs,
+the raw symplectic identity and equal finite dimensions to obtain
+the pointwise push. This calculation must precede the degree-four
+canonical normalization.
+
+**Version 2 result.** [R16-kam](research/R16-kam.md) now checks
+the unnormalized spatial construction through both zero nodes, the
+closed-window estimates, full canonical differential and exact
+Hamiltonian and field identities for every μ. The Cartesian proof
+recovers CP's passive independence without appealing to a singular
+chart. [Assembly](kam/SpatialKAM/Assembly.lean) uses LeanPool's
+`apply_linearField_comp_of_symplectic` to construct the normalized
+`Chart` from a ten-dimensional canonical change and matching averaged
+jet. Its `Normalization` requires the specific Newtonian `P ∘ ψ`;
+the polynomial check cannot supply it. CP §§7–8 still require a
+fixed-splitting average, normalization and torsion proof in Lean.
+
+**Average plan before implementation, 18 December.** Can the
+`Normalization.sixth` test be stated using just the Newtonian
+potential on two planar Kepler ellipses? CP §6 n.37 and Appendix B
+(B.18)–(B.26) use the relative rotation, whose upper left block
+is `1−c uuᵀ`, with `c=(2(a+b)−r)/(4ab)` for the two orbital
+momenta `a,b`, mutual pair `u`, `r=|u|²/2`. CP's split has no self
+terms. LeanPool `44167a34` (adapted from KAM-dev `b6af80d7`)
+[SecularForm/Momentum](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Planetary/SecularForm/Momentum.lean)
+proves Féjoz's Lemma 64 for the planar chart, including circles.
+`identification` deals with a single plane. Use `lemma64` for the
+planar squared sum, `integral_pmom` and `avg_two` for the extra
+projected product at unequal inclinations. Guard every sum of
+integrals by continuity on the compact angle cell. The foundation's
+`SpatialAverageSquare` concerns a radial collision profile, not these
+two longitude means. Prove the exact spatial relative block by
+composing our tilts; use it for both distances and momenta.
+
+For the change of variables CP (7.23)–(7.30) shifts the longitudes
+by a slow-dependent constant. LeanPool `SecularForm/Symmetry` has
+`cell_integral_add` for arbitrary lattice-periodic integrands. Derive
+continuous translation equivariance from the canonical differential
+and preservation of fast actions (`Hamiltonian/Algebra`, transport
+of a linear field), then use cell translation. Thus only the slow
+map at zero longitude enters the potential average, and the self
+correction changes only the constant coefficient. The intended test
+must still concern a three-pair spatial jet with nonzero torsion.
+
+**Remainder plan.** CP (7.24)–(7.30), especially n.49, uses
+commutation with the rotation flow, evenness and a sixth-order
+remainder. LeanPool `SecularForm/Symmetry` proves `poincare_antipode`
+and `iteratedFDeriv_odd_eq_zero`; its averaged symmetry is planar.
+Derive simultaneous slow sign reversal from the preserved oscillator
+sum: transport its linear Hamiltonian field, compare the two rotated
+solutions and evaluate at π. Combine both planar antipodes with the
+relative block and translation of the averaging cell.
+
+LeanPool `PlanarTorsion/NormalForm/Remainder.p11cN_remainder_bound`
+requires an analytic remainder in two slow pairs and a vanishing
+five-jet. Its line derivative lemma works in any dimension.
+Mathlib `ContDiffOn.parametric_integral` needs joint finite-order
+smoothness around a compact integration cell. Use it on the actual
+composed perturbation, with a tube around the **closed** slow domain
+for each fixed action. Bound the sixth derivative there and use
+`taylor_mean_remainder_bound` on each ray. Only equality of the
+constant, quadratic and quartic terms at zero should remain as input;
+the result must cover the full three-disc domain in `Secular.sixth`.
+
+**Version 3 result.** [RelativeTilt](kam/SpatialKAM/RelativeTilt.lean)
+and [Average](kam/SpatialKAM/Average.lean) check the spatial correction
+and its mean. CP §6 n.37 now holds with exactly the extra fast-only
+constant required by the fixed split. [Longitude](kam/SpatialKAM/Longitude.lean)
+and [Parity](kam/SpatialKAM/Parity.lean) derive the two symmetries
+from the preserved actions and deficit, including the real shift in
+CP n.49. [Remainder](kam/SpatialKAM/Remainder.lean) uses the generic
+line derivative result and a sixth derivative bound at each action.
+The adjusted [Normalization](kam/SpatialKAM/Assembly.lean) takes no
+periodicity, constant coefficient or error estimate as input. Its
+`EvenJet` still needs the diagonal quadratic and quartic identities
+in every direction for the explicit averaged mutual potential after
+the canonical change. Neither the planar torsion theorem nor parity
+supplies those identities or nonsingular spatial torsion.
+
+**Eigenframe and divisors plan.** CP (7.17), (7.19)–(7.24) and n.48
+lift an action-dependent orthogonal frame by a compensating longitude
+shift. LeanPool `PlanarTorsion/Frame.p11c_rotationLift_chart` already
+checks the shifted map, but for two fast and **two** slow pairs.
+`SpectralAdapter` proves the literal fixed-Sun quadratic identity and
+the strict ordering of two negative eigenvalues; `Quartic.quartic_explicit`
+computes only the planar quartic. Neither that code nor the pinned
+foundation supplies the mixed inclination terms. Identify the restriction
+of our potential to zero mutual inclination pointwise before taking jets.
+Extend the planar lift by the identity on the third pair, split the
+symplectic form, and use the preserved sum of actions to bound the
+image of smaller discs. This gives a concrete first `Change`.
+
+In oscillator units the horizontal frequencies are twice the two
+eigenvalues `x/2 < y/2 < 0`. Test the predicted vertical frequency
+`−x−y` separately from its identification with the potential Hessian.
+For zero-sum indices of length at most four, reverse sign so `k₂ > 0`
+when possible. Then `k₀ ≤ k₂` and the divisor is
+`(k₂−k₀)(y−x)−3k₂y ≥ −3y`; when `k₂=0` use the spectral gap.
+Thus one explicit positive lower bound should work on each compact box
+by continuity. This uses no all-orders nonresonance assertion.
+
+**Inclination coefficient plan.** CP (B.31)–(B.32) expands the
+inverse distance before averaging. For two planets the exact relative
+block allows a divided difference instead: on a ray `s w` write
+`D = d² + 2 s² L`, where `d` is the planar distance at the same
+eccentricities. The potential difference is exactly
+`s² 2L / (√D d (√D+d))`. At zero the quotient is a projected product
+on two circles divided by the cube of their separation. LeanPool
+`SecularForm/CrossJet/Selection` proves `torus_reduce`, `quad_integral`,
+`inv_cube_sep2` and the *second* Fourier-mode integral for a planar
+cross Hessian. Use the same reduction with the **first** harmonic
+and match the negative trace in `PlanarTorsion/SpectralAdapter.p11cQ`.
+The planar code does not differentiate the inclination quotient. Use
+joint analyticity at zero over the compact cell, Mathlib's parametric
+integral and `iteratedDeriv_mul` to isolate its mean's second derivative
+as the entire remaining spatial contribution at degree four.
+
+**Version 4 result.** The [lift](kam/SpatialKAM/Frame.lean) and
+[horizontal restriction](kam/SpatialKAM/Horizontal.lean) check the
+planar comparison including the longitude shift. [Circle](kam/SpatialKAM/Circle.lean)
+and [PolarRay](kam/SpatialKAM/PolarRay.lean) give the first Laplace
+harmonic and identify the vertical frequency with `−2 trace(p11cQ)`.
+[SpatialJet](kam/SpatialKAM/SpatialJet.lean) proves CP (7.21) in the
+fixed chart in every direction, plus an exact quartic formula with
+the spatial correction equal to half the second derivative of the
+smooth quotient mean. [Spectrum](kam/SpatialKAM/Spectrum.lean) proves
+the uniform finite divisor estimate for these frequencies. This
+checks the denominators of (7.17), not the quartic transformation
+itself. The remaining coefficient extraction, canonical change and
+torsion estimate must include the inclination correction.
+
+**Composition plan before integration.** CP (7.16)–(7.17) uses the
+time-one map of a quartic Hamiltonian. LeanPool's planar
+`PlanarTorsion/NormalForm.real_lie_taylor` assumes an analytic
+Hamiltonian, a two-pair flow and a second bracket integral. Our
+three-pair potential mean is proved C⁶ locally; only the cubic
+displacement of an odd near-identity change affects the fourth term.
+Use Mathlib `IteratedDeriv/FaaDiBruno.iteratedDeriv_vcomp_eq_sum_orderedFinpartition`
+and `OrderedFinpartition.extendEquiv` directly on each ray. For even
+`F` and odd `g` tangent to the identity, only the all-singletons
+partition and four `(3,1)` partitions survive. Polarize the Hessian
+using `ContDiffAt.isSymmSndFDerivAt`. Thus the final equation should
+be `H₄(z) + DQ(z)[g₃(z)] = JᵀβJ/2`, with `g₃` the third directional
+derivative divided by six. Compose the supplied second change with
+the checked frame on a larger window and deduce `Normalization`
+and the physical result. This will leave the construction of the
+second map and torsion, not a jet identity for an unknown composed
+Newtonian average, as the next research problem.
+
+**Version 5 result (TB-71).** [Fourth](kam/SpatialKAM/Fourth.lean)
+checks the fourth-order composition rule and
+[QuarticStep](kam/SpatialKAM/QuarticStep.lean) constructs the matching
+`Normalization`, proving the physical conclusion from an analytic
+canonical change tangent to the identity in the slow variables,
+its cubic displacement equation and symmetric nonsingular torsion.
+The conditional bridge needs neither an analytic flow for the
+generator nor the planar Lie remainder. Constructing the map and
+torsion for the actual spatial quartic is open as TB-79.
+
 ## TB-65 · Exact mesh launches near planetary tori
 
 **Question before implementation, 17 December 2026.** For some fixed
