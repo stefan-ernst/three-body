@@ -516,4 +516,60 @@ theorem affine_circuit_size_five (a b : ℚ) (n : ℕ) :
 end
 end CircuitDegree
 
+
+section ExactReadout
+
+/-- Exact rational iteration of `x ↦ x + x²`. -/
+def iterRat (x : ℚ) : ℕ → ℚ
+  | 0 => x
+  | n + 1 => let y := iterRat x n; y + y ^ 2
+
+theorem one_le_two_pow_q (k : ℕ) : (1 : ℚ) ≤ 2 ^ k := by
+  induction k with
+  | zero => norm_num
+  | succ k ih =>
+    rw [pow_succ]
+    nlinarith [pow_pos (by norm_num : (0:ℚ) < 2) k]
+
+/-- The scalar quadratic iterate at `1/2` grows at least like `2^k`. -/
+theorem iterRat_ge (k : ℕ) :
+    (2 : ℚ) ^ k ≤ iterRat (1/2) (k + 2) := by
+  induction k with
+  | zero => norm_num [iterRat]
+  | succ k ih =>
+    have hx1 : (1 : ℚ) ≤ iterRat (1/2) (k + 2) :=
+      (one_le_two_pow_q k).trans ih
+    have hx0 : (0 : ℚ) ≤ iterRat (1/2) (k + 2) := by linarith
+    have hsquare : iterRat (1/2) (k + 2) ≤ iterRat (1/2) (k + 2) ^ 2 := by
+      simpa [pow_two] using mul_le_mul_of_nonneg_right hx1 hx0
+    rw [show k + 1 + 2 = (k + 2) + 1 by omega]
+    change (2 : ℚ) ^ (k + 1) ≤
+      iterRat (1/2) (k + 2) + iterRat (1/2) (k + 2) ^ 2
+    rw [pow_succ]
+    nlinarith
+
+/-- The reduced numerator of the exact rational iterate has at least
+`N - 2` bits of magnitude. -/
+theorem iterRat_num_ge (N : ℕ) (hN : 2 ≤ N) :
+    (2 : ℤ) ^ (N - 2) ≤ (iterRat (1/2) N).num := by
+  let q := iterRat (1/2) N
+  have hq : (2 : ℚ) ^ (N - 2) ≤ q := by
+    have h := iterRat_ge (N - 2)
+    simpa [q, Nat.sub_add_cancel hN] using h
+  have hden1 : (1 : ℚ) ≤ (q.den : ℚ) := by
+    have := q.den_pos
+    exact_mod_cast (Nat.succ_le_of_lt this)
+  have hmul : (2 : ℚ) ^ (N - 2) ≤ (q.num : ℚ) := by
+    have h1 : (2 : ℚ) ^ (N - 2) * (q.den : ℚ) ≤ q * (q.den : ℚ) :=
+      mul_le_mul_of_nonneg_right hq (by positivity)
+    have h2 : (2 : ℚ) ^ (N - 2) ≤ (2 : ℚ) ^ (N - 2) * (q.den : ℚ) := by
+      simpa using mul_le_mul_of_nonneg_left hden1
+        (by positivity : (0 : ℚ) ≤ (2 : ℚ) ^ (N - 2))
+    have hnum := Rat.mul_den_eq_num q
+    rw [hnum] at h1
+    linarith
+  exact_mod_cast hmul
+
+end ExactReadout
+
 end ThreeBody.EndpointCompression
