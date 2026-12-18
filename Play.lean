@@ -107,6 +107,8 @@ import ThreeBody.ReturnNoPaths
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
+import ThreeBody.ReturnAddress
+import ThreeBody.ReturnPhaseLoss
 import ThreeBody.ReturnVolume
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
@@ -748,6 +750,15 @@ open ThreeBody
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change
+#print axioms ReturnPhaseLoss.axial
+#print axioms ReturnPhaseLoss.increment
+#print axioms ReturnPhaseLoss.shear
+#print axioms ReturnPhaseLoss.compensated
+#print axioms ReturnAddress.range
+#print axioms ReturnAddress.Read.descend
+#print axioms ReturnAddress.Pass.finish
+#print axioms ReturnAddress.sound
+#print axioms ReturnAddress.width
 #print axioms ReturnVolume.paired
 #print axioms ReturnVolume.product
 #print axioms ReturnVolume.entry

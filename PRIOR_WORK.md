@@ -1851,6 +1851,79 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-127 · Shape variations on a fixed doubling mesh
+
+**Before implementation, 18 December 2026.** In [R16g](research/R16g.md),
+can we delete (T) for a **single physical answer**, keeping the order
+test (J) only on shape output rows? Use one fixed signed mesh for
+all dates. Separate this from proving (T) on the closure.
+
+* [Figueras–Haro, Prop. 2.9, (2.10–11)](https://arxiv.org/pdf/2304.10205)
+  starts with an invariant parametrization with ergodic frequency and
+  the adapted symplectic frame. The remaining torsion is a function,
+  not necessarily a constant. [Bounemoura–Farré, (1.1), Thm 1,
+  (3.1–3)](https://arxiv.org/pdf/2105.01297) assumes analytic canonical
+  coordinates at a Diophantine torus. Its exponentially small remainder
+  underlies [R16d](research/R16d.md); neither theorem recovers a phase
+  or supplies bit costs from this launch. [REBOUND's example](https://rebound.hanno-rein.de/ipython_examples/VariationalEquations/)
+  integrates the orbit and two orders of variations to a chosen time.
+* At `dcfa48c` [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  supplies a clock inverse and series tail. Here [LaunchVariation.endpoint](ThreeBody/LaunchVariation.lean)
+  and [ReturnSpin.split](ThreeBody/ReturnSpin.lean) give one linear
+  clock row and axial pairing. [R16h §5](research/R16h.md#5-rotation-costs-two-endpoint-terms)
+  uses saturation for a state test on the quotient.
+  [R16v](research/R16v.md) gives a checked timed answer under a
+  return-frame criterion equivalent to analytic history with its
+  geometry. [TB-122](research/R20a-circle.md) uses a rigid circle.
+  None gives the proposed implication from a dyadic test.
+* [R20c §§1–4](research/R20c.md) learns a ladder **scaled to the query**.
+  [EndpointLadder](ThreeBody/EndpointLadder.lean) checks near-pair
+  gain, [EndpointDomain](ThreeBody/EndpointDomain.lean) checks
+  ordinary prefixes. [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+  prices elimination with fixed variable count, not a growing chain
+  of quantified endpoints.
+
+**Decision and adversarial checks.** Recover axial variations from
+physical position/velocity invariants and the energy row even without
+saturation. At precision `s` apply the test at horizon index `n+s`
+to the *same* powers. Fit dyadic states and constrained responses
+on real charts. Read the address down the table with fresh boxes
+intersected with the checked domains, then use one fractional cell.
+Failure modes: an invisible axial direction, needing a non-dyadic
+derivative, or losing the secant radius under all admitted joins.
+In particular do not multiply `poly(n)` gains and call the result
+polynomial. Price their logarithms; separately test additive shear
+on a quotient with invariant lengths. Compare with the changing
+spatial five-tori of [R16-kam](research/R16-kam.md); their existence
+does not imply a rational point. No numerical trial is needed.
+
+**Result and review.** [R16w](research/R16w.md) removes (T) from
+R16g for a physical endpoint, **not** for (P). Keep (J), or test
+only the axial shape response with nonzero spin and centered graph
+variations. One virial row fixes only one combination of two phases;
+the remaining time shear adds over binary cuts under an additional
+nonexpanding quotient norm. Without this, bound diameters instead.
+On a fixed mesh the higher precision test at `n+s` covers exactly
+the old powers. R20c supplies the larger table. Fresh intersections
+give worst-case diameter `≤(L+6)^l r_l≤d/64`, using the secant
+estimate about the true point, not a global Lipschitz claim.
+The [independent contract](scripts/contracts/Endpoints.lean)
+requires actual signed existence, uniqueness and joint accuracy
+at the **interior query**, and the `H⁻¹⁷` compensated derivative
+from `O(H⁻¹⁸)` complex drift on radius `c/H`.
+
+On R16d's changing spatial grids the normal form is used only in
+the proof. Subtract translation at each perturbed action before
+differentiating. This reduces R20c's sufficient gain from `H⁴` to
+`O(H)`; the remainder never substitutes for the requested accuracy.
+Unlike [R7-tide §6](research/R7-tide.md#6-what-can-transfer) the
+estimate needs no escape, but it uses proximity to a Diophantine
+torus at a horizon-dependent scale. It gives no fixed rational
+point on that torus. Analytic fits and polynomial costs including
+failed trials and the fractional readout are paper proofs. No
+deduction of (J), a smooth carrier or fast evaluation from real
+polynomial growth alone is established.
+
 ## TB-98 · Fixed width from a return frame
 
 **Before implementation, 18 December 2026.** Does R16u need any

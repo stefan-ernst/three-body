@@ -35,9 +35,11 @@ and termination of the separate rational endpoint search on tori.
 They also require guarded squaring with bounded table sizes and the
 analytic shear obstruction to replacing every run by one power.
 The polynomial running-time target is open.
-`Endpoints` requires all four endpoint verifiers, including the algebraic
+`Endpoints` requires the endpoint verifiers, including the algebraic
 constraint check, to give existence, uniqueness and joint position/velocity
-accuracy on the signed interval. For R20f it also checks the executable
+accuracy on the signed interval. For R16w it checks an interior signed
+date on a different horizon's ladder and the `H⁻¹⁷` compensated response
+from a complex drift bound. For R20f it also checks the executable
 search against the Cartesian equations in both directions, including
 the first passing trial and accuracy for one motion at every precision.
 For R20h the same signed output is required with one stop and one
