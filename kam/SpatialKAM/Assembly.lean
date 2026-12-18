@@ -1,8 +1,7 @@
 module
 
-public import SpatialKAM
+public import SpatialKAM.Remainder
 public import SpatialKAM.Push
-import LeanPool.FixedSunPlanetaryKAM.Planetary.PGAssembly.ExtensionTube
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -16,32 +15,15 @@ namespace SpatialKAM.RPS
 open KAM.Planetary Set MeasureTheory
 open scoped Topology
 
-structure Normalization where
-  l : Fast
-  u : Fast
-  R : ℝ
-  window : Window l u R
-  r : ℝ
-  pos : 0 < r
-  le : r ≤ R
-  ψ : Active → Active
-  analytic : AnalyticOnNhd ℝ ψ (closure (tube (box l u) r))
-  into : MapsTo ψ (closure (tube (box l u) r)) (closure (tube (box l u) R))
-  injective : InjOn ψ (tube (box l u) r)
-  equivariant : ∀ z ∈ tube (box l u) r, ∀ k, ψ (z + shift k) = ψ z + shift k
-  canonical : KAM.Kepler.IsSymplecticOn 1 ψ (tube (box l u) r)
-  actions : ∀ z ∈ tube (box l u) r, fast (b := 3) (ψ z).2 = fast (b := 3) z.2
-  moment : ∀ z ∈ tube (box l u) r, deficit (ψ z) 0 = deficit z 0
-  c : Fast → ℝ
+/-- Only the quadratic and quartic jets of the mutual potential are
+needed. The center value, odd orders and sixth-order bound follow. -/
+structure Normalization extends Change where
   ω : Fast → Slow
   β : Fast → Matrix (Fin 3) (Fin 3) ℝ
   symm : ∀ I ∈ box l u, (β I).IsSymm
   regular : ContinuousOn (fun I => (β I).det) (Icc l u)
   torsion : ∀ I ∈ Icc l u, (β I).det ≠ 0
-  sixth : ∀ I ∈ box l u, ∃ C : ℝ, 0 < C ∧ ∀ p q : Slow,
-    (∀ j, p j ^ 2 + q j ^ 2 < r ^ 2) →
-    |secularAverage (fun _ => perturbation ∘ ψ) 0 I p q - jet (c I) (ω I) (β I) p q| ≤
-      C * ‖(p, q)‖ ^ 6
+  potentialJet : ∀ I ∈ box l u, EvenJet (toChange.residual I (ω I) (β I))
 
 theorem admissible.spin {x : Input} (h : admissible x) :
     scaledAxial (raw x) = fast (b := 3) x.1.2 0 + fast (b := 3) x.1.2 1 - deficit x.1 x.2 := by
@@ -55,6 +37,20 @@ theorem admissible.spin {x : Input} (h : admissible x) :
 namespace Normalization
 variable (N : Normalization)
 
+def c (I : Fast) := N.normalizedPotential I 0 0
+
+theorem sixth (I : Fast) (hI : I ∈ box N.l N.u) :
+    ∃ C : ℝ, 0 < C ∧ ∀ p q : Slow, (∀ j, p j ^ 2 + q j ^ 2 < N.r ^ 2) →
+      |secularAverage (fun _ => perturbation ∘ N.ψ) 0 I p q -
+        jet (N.c I + recoilMean I) (N.ω I) (N.β I) p q| ≤ C * ‖(p, q)‖ ^ 6 := by
+  obtain ⟨C, hC, he⟩ := N.remainder hI _ _ (N.potentialJet I hI)
+  refine ⟨C, hC, fun p q hpq => ?_⟩
+  rw [N.toChange.average hI hpq]
+  have hj : jet (N.c I + recoilMean I) (N.ω I) (N.β I) p q =
+      jet (N.c I) (N.ω I) (N.β I) p q + recoilMean I := by unfold jet; ring
+  rw [hj, add_sub_add_right_eq_sub]
+  exact he (p, q) hpq
+
 def secular : Secular where
   l := N.l
   u := N.u
@@ -63,7 +59,7 @@ def secular : Secular where
   hlu := N.window.width
   hR := N.pos
   P := perturbation ∘ N.ψ
-  c := N.c
+  c := fun I => N.c I + recoilMean I
   ω := N.ω
   β := N.β
   analytic := fun z hz => (N.window.analytic _ (N.into hz)).comp (N.analytic z hz)
@@ -94,10 +90,8 @@ theorem conjugate {z : Active} (hz : z ∈ tube (box N.l N.u) N.r) (μ : ℝ) :
       KAM.hamiltonianVectorField (reduced μ) (N.ψ z) := by
   obtain ⟨ha, hp⟩ := N.window.safe (N.into (subset_closure hz)) (v := 0)
     (by simpa [sq] using sq_nonneg N.R)
-  have ho : IsOpen (tube (box N.l N.u) N.r) :=
-    isOpen_cylinder _ (isOpen_set_pi finite_univ fun _ _ => isOpen_Ioo) _
   have he : N.secular.H μ =ᶠ[𝓝 z] reduced μ ∘ N.ψ := by
-    refine (ho.eventually_mem hz).mono fun y hy => ?_
+    refine (N.opened.eventually_mem hz).mono fun y hy => ?_
     simp only [Secular.H, secular, reduced, degenerateHamiltonian, Function.comp_apply,
       N.actions y hy]
   have hd : DifferentiableAt ℝ (reduced μ) (N.ψ z) := ha.differentiable hp μ
@@ -107,12 +101,8 @@ theorem conjugate {z : Active} (hz : z ∈ tube (box N.l N.u) N.r) (μ : ℝ) :
   rfl
 
 theorem shift_mem {z : Active} (hz : z ∈ tube (box N.l N.u) N.r) (k : Fin 2 → ℤ) :
-    z + shift k ∈ tube (box N.l N.u) N.r := by
-  have hs : slow (a := 2) (z + shift k).1 = slow (a := 2) z.1 := by
-    funext i; simp [shift, fastShift, slow]
-  simp only [tube, cylinder, mem_ofPred_eq, hs, Prod.snd_add,
-    show (shift k).2 = 0 from rfl, add_zero]
-  exact hz
+    z + shift k ∈ tube (box N.l N.u) N.r :=
+  longitude_mem hz (fun i => 2 * Real.pi * k i)
 
 def chart : Chart N.secular where
   U := {v | sq v < N.R ^ 2}

@@ -193,6 +193,68 @@ jet. Its `Normalization` requires the specific Newtonian `P ∘ ψ`;
 the polynomial check cannot supply it. CP §§7–8 still require a
 fixed-splitting average, normalization and torsion proof in Lean.
 
+**Average plan before implementation, 18 December.** Can the
+`Normalization.sixth` test be stated using just the Newtonian
+potential on two planar Kepler ellipses? CP §6 n.37 and Appendix B
+(B.18)–(B.26) use the relative rotation, whose upper left block
+is `1−c uuᵀ`, with `c=(2(a+b)−r)/(4ab)` for the two orbital
+momenta `a,b`, mutual pair `u`, `r=|u|²/2`. CP's split has no self
+terms. LeanPool `44167a34` (adapted from KAM-dev `b6af80d7`)
+[SecularForm/Momentum](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Planetary/SecularForm/Momentum.lean)
+proves Féjoz's Lemma 64 for the planar chart, including circles.
+`identification` deals with a single plane. Use `lemma64` for the
+planar squared sum, `integral_pmom` and `avg_two` for the extra
+projected product at unequal inclinations. Guard every sum of
+integrals by continuity on the compact angle cell. The foundation's
+`SpatialAverageSquare` concerns a radial collision profile, not these
+two longitude means. Prove the exact spatial relative block by
+composing our tilts; use it for both distances and momenta.
+
+For the change of variables CP (7.23)–(7.30) shifts the longitudes
+by a slow-dependent constant. LeanPool `SecularForm/Symmetry` has
+`cell_integral_add` for arbitrary lattice-periodic integrands. Derive
+continuous translation equivariance from the canonical differential
+and preservation of fast actions (`Hamiltonian/Algebra`, transport
+of a linear field), then use cell translation. Thus only the slow
+map at zero longitude enters the potential average, and the self
+correction changes only the constant coefficient. The intended test
+must still concern a three-pair spatial jet with nonzero torsion.
+
+**Remainder plan.** CP (7.24)–(7.30), especially n.49, uses
+commutation with the rotation flow, evenness and a sixth-order
+remainder. LeanPool `SecularForm/Symmetry` proves `poincare_antipode`
+and `iteratedFDeriv_odd_eq_zero`; its averaged symmetry is planar.
+Derive simultaneous slow sign reversal from the preserved oscillator
+sum: transport its linear Hamiltonian field, compare the two rotated
+solutions and evaluate at π. Combine both planar antipodes with the
+relative block and translation of the averaging cell.
+
+LeanPool `PlanarTorsion/NormalForm/Remainder.p11cN_remainder_bound`
+requires an analytic remainder in two slow pairs and a vanishing
+five-jet. Its line derivative lemma works in any dimension.
+Mathlib `ContDiffOn.parametric_integral` needs joint finite-order
+smoothness around a compact integration cell. Use it on the actual
+composed perturbation, with a tube around the **closed** slow domain
+for each fixed action. Bound the sixth derivative there and use
+`taylor_mean_remainder_bound` on each ray. Only equality of the
+constant, quadratic and quartic terms at zero should remain as input;
+the result must cover the full three-disc domain in `Secular.sixth`.
+
+**Version 3 result.** [RelativeTilt](kam/SpatialKAM/RelativeTilt.lean)
+and [Average](kam/SpatialKAM/Average.lean) check the spatial correction
+and its mean. CP §6 n.37 now holds with exactly the extra fast-only
+constant required by the fixed split. [Longitude](kam/SpatialKAM/Longitude.lean)
+and [Parity](kam/SpatialKAM/Parity.lean) derive the two symmetries
+from the preserved actions and deficit, including the real shift in
+CP n.49. [Remainder](kam/SpatialKAM/Remainder.lean) uses the generic
+line derivative result and a sixth derivative bound at each action.
+The adjusted [Normalization](kam/SpatialKAM/Assembly.lean) takes no
+periodicity, constant coefficient or error estimate as input. Its
+`EvenJet` still needs the diagonal quadratic and quartic identities
+in every direction for the explicit averaged mutual potential after
+the canonical change. Neither the planar torsion theorem nor parity
+supplies those identities or nonsingular spatial torsion.
+
 ## TB-65 · Exact mesh launches near planetary tori
 
 **Question before implementation, 17 December 2026.** For some fixed

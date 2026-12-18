@@ -88,7 +88,25 @@ open SpatialKAM.RPS
 #print axioms admissible.pullback
 #check admissible.push
 #print axioms admissible.push
+#check Valid.relative
+#print axioms Valid.relative
+#check recoil_average
+#print axioms recoil_average
+#check Window.average
+#print axioms Window.average
+#print Change
+#check Change.translate
+#print axioms Change.translate
+#check Change.average
+#print axioms Change.average
+#check Change.even
+#print axioms Change.even
+#print EvenJet
+#check Change.remainder
+#print axioms Change.remainder
 #print Normalization
+#check Normalization.sixth
+#print axioms Normalization.sixth
 #print axioms Normalization.chart
 #check Normalization.five_tori
 #print axioms Normalization.five_tori
