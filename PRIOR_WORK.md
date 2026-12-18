@@ -604,6 +604,34 @@ checks the denominators of (7.17), not the quartic transformation
 itself. The remaining coefficient extraction, canonical change and
 torsion estimate must include the inclination correction.
 
+**Composition plan before integration.** CP (7.16)–(7.17) uses the
+time-one map of a quartic Hamiltonian. LeanPool's planar
+`PlanarTorsion/NormalForm.real_lie_taylor` assumes an analytic
+Hamiltonian, a two-pair flow and a second bracket integral. Our
+three-pair potential mean is proved C⁶ locally; only the cubic
+displacement of an odd near-identity change affects the fourth term.
+Use Mathlib `IteratedDeriv/FaaDiBruno.iteratedDeriv_vcomp_eq_sum_orderedFinpartition`
+and `OrderedFinpartition.extendEquiv` directly on each ray. For even
+`F` and odd `g` tangent to the identity, only the all-singletons
+partition and four `(3,1)` partitions survive. Polarize the Hessian
+using `ContDiffAt.isSymmSndFDerivAt`. Thus the final equation should
+be `H₄(z) + DQ(z)[g₃(z)] = JᵀβJ/2`, with `g₃` the third directional
+derivative divided by six. Compose the supplied second change with
+the checked frame on a larger window and deduce `Normalization`
+and the physical result. This will leave the construction of the
+second map and torsion, not a jet identity for an unknown composed
+Newtonian average, as the next research problem.
+
+**Version 5 result (TB-71).** [Fourth](kam/SpatialKAM/Fourth.lean)
+checks the fourth-order composition rule and
+[QuarticStep](kam/SpatialKAM/QuarticStep.lean) constructs the matching
+`Normalization`, proving the physical conclusion from an analytic
+canonical change tangent to the identity in the slow variables,
+its cubic displacement equation and symmetric nonsingular torsion.
+The conditional bridge needs neither an analytic flow for the
+generator nor the planar Lie remainder. Constructing the map and
+torsion for the actual spatial quartic is open as TB-79.
+
 ## TB-65 · Exact mesh launches near planetary tori
 
 **Question before implementation, 17 December 2026.** For some fixed

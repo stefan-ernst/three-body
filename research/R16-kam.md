@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [R16d v2](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori)
 
-**[Version 4, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/82bc2891bdd110be4c65f4fd0683113fab3e6c35/research/R16-kam.md) (TB-71).** Which part of the spatial
+**Version 5, 18 December 2026 (TB-71).** Which part of the spatial
 planetary existence theorem can we already check in Lean?
 
 **Conditional result.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
@@ -13,11 +13,14 @@ constructed the unnormalized spatial chart, including its canonical
 differential and Newtonian vector field.
 [Version 3](https://github.com/stefan-ernst/three-body/blob/0e317fba6f1da22f4791ff1453ab20ddcc13387d/research/R16-kam.md)
 reduced the average to the mutual potential and derived the sixth-order
-bound from two derivative orders at zero. We now diagonalize the actual
-spatial quadratic term, bound all required degree-four divisors and
-isolate the inclination contribution to the quartic.
-Given `N : RPS.Normalization`,
-[Normalization.five_tori](../kam/SpatialKAM/Assembly.lean) proves that for every
+bound from two derivative orders at zero.
+[Version 4](https://github.com/stefan-ernst/three-body/blob/82bc2891bdd110be4c65f4fd0683113fab3e6c35/research/R16-kam.md)
+diagonalized the spatial quadratic term, bounded the degree-four divisors
+and isolated the inclination contribution to the quartic. We now prove
+that a cubic displacement satisfying [one quartic equation](#the-missing-spatial-lemma)
+for a near-identity canonical change gives both required derivative tests.
+Given `N : RPS.QuarticStep`,
+[QuarticStep.five_tori](../kam/SpatialKAM/QuarticStep.lean) proves that for every
 real `cap > 0` there is a rational `0 < q < cap` such that the masses
 `(1,q,q)` admit a Borel set of positive twelve-dimensional volume in
 relative position and velocity space. Every point belongs to a whole
@@ -198,8 +201,41 @@ exactly and is outside this index set.
 
 ## The missing spatial lemma
 
-The sufficient Lean goal remains `Nonempty SpatialKAM.RPS.Normalization`.
-[Assembly](../kam/SpatialKAM/Assembly.lean) now needs:
+**Open (TB-79): `Nonempty SpatialKAM.RPS.QuarticStep`.** Write
+`Q(z)=ω·J(z)` and `H₄(z)=quartic I z` for the two terms just
+computed, with `Jᵢ=(pᵢ²+qᵢ²)/2`. On some window, construct:
+
+1. A second `Change` with outer radius `R` small enough that
+   `(2R)² < l₀`. Its slow map on the ray `tz` is `g(t)`, at fixed `I`.
+   Require `g′(0)=z`.
+2. A symmetric torsion `β(I)` with continuous nonzero determinant on
+   the compact action box. For every interior `I` and every `z` prove
+
+   ```
+   H₄(z) + [Q(z + g‴(0)) − Q(z) − Q(g‴(0))]/6 = Jᵀβ(I)J/2.
+   ```
+
+The bracket divided by six is the cross term of `Q` with the cubic
+displacement `g‴(0)/6`. The mean in `H₄` is evaluated **before** this
+second change. The equation involves no fourth derivative of the new
+map, no orbital solution and no unknown frequency vector.
+
+**Why this suffices.** [Fourth](../kam/SpatialKAM/Fourth.lean)
+specializes the ordered-partition chain rule to even `F` and odd `g`.
+Odd derivatives of `F` and `g″(0)` vanish. Four partitions of type
+`(3,1)` survive along with the all-singletons partition, giving
+
+```
+(F ∘ g)⁽⁴⁾(0) = D⁴F(0)[z,z,z,z] + 4 D²F(0)[z,g‴(0)].
+```
+
+[QuarticStep.normalization](../kam/SpatialKAM/QuarticStep.lean)
+applies the new map first, then the canonical frame on the doubled
+window. It proves the slow composition identity, derives oddness of
+`g` from preservation of the deficit, polarizes the known Hessian,
+and constructs `Normalization`. In particular the second change
+preserves the quadratic coefficient. The input to
+[Assembly](../kam/SpatialKAM/Assembly.lean) is now an intermediate result:
 
 1. A `Change` on a window as above: an injective symplectic `ψ` on the
    inner cylinder, analytic on a neighborhood of its closure and mapping
@@ -207,14 +243,14 @@ The sufficient Lean goal remains `Nonempty SpatialKAM.RPS.Normalization`.
    fast actions and the sum of the three slow actions.
 2. Frequencies `ω(I)` and a symmetric three-by-three torsion `β(I)`
    with continuous nonzero determinant on the compact action box.
-   For each interior `I`, write `Jᵢ=(pᵢ²+qᵢ²)/2`. Form
+   For each interior `I`, form
 
    ```
    E(z) = V(I,s(I,z)) − V(I,s(I,0)) − ω·J − (JᵀβJ)/2.
    ```
 
-   Prove `D²E(0)[w,w]=0` and `D⁴E(0)[w,w,w,w]=0` for every slow
-   direction `w`. These are the only derivative tests in `EvenJet`.
+   The proof gives `D²E(0)[w,w]=0` and `D⁴E(0)[w,w,w,w]=0` for every
+   slow direction `w`, the two tests in `EvenJet`.
 
 [Remainder](../kam/SpatialKAM/Remainder.lean) proves the error estimate.
 At each action, the analytic integrand of the literal average is smooth
@@ -227,9 +263,7 @@ Bound the sixth derivative on the closure and apply Taylor on `t ↦ tw`
 for `0 ≤ t ≤ 1`. This gives `|E(w)| ≤ C(I) ‖w‖⁶` throughout the discs.
 `Normalization.sixth` puts `K(I)` back into the constant coefficient.
 
-The first change supplies the quadratic term. It still takes a second
-canonical change to remove the non-action terms of degree four and
-preserve that quadratic term. Evaluate the needed coefficients of
+To construct a `QuarticStep`, evaluate the needed coefficients of
 `A″(0)/2`, solve the homological equation with the checked divisors,
 and prove the nonsingular spatial torsion in CP §8.1 (8.6)–(8.7) for
 the fixed masses. The first line of (8.7) suggests using separated axes
@@ -283,5 +317,5 @@ hypotheses and conclusion and constructs a `Secular` witness with
 identity torsion and zero remainder. This checks consistency of the
 abstract application only. The audit also prints the actual spatial
 differential, pullback, push, average, parity, remainder, eigenframe,
-divisors, spatial jet and normalization interface. The checked
+divisors, spatial jet, quartic equation and final implication. The checked
 theorems report only `propext`, `Classical.choice`, `Quot.sound`.

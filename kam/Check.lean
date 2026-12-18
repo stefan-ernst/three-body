@@ -1,7 +1,6 @@
 module
 
-import SpatialKAM.Assembly
-import SpatialKAM.SpatialJet
+import SpatialKAM.QuarticStep
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -125,3 +124,10 @@ open SpatialKAM.RPS
 #print axioms Normalization.chart
 #check Normalization.five_tori
 #print axioms Normalization.five_tori
+#check even_odd_chain
+#print axioms even_odd_chain
+#print QuarticStep
+#check QuarticStep.transformed
+#print axioms QuarticStep.normalization
+#check QuarticStep.five_tori
+#print axioms QuarticStep.five_tori

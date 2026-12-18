@@ -242,7 +242,9 @@ Lean checks the spatial RPS chart through zero inclination, including
 the canonical differential and moving-Sun field. The first canonical
 change diagonalizes the full spatial quadratic term. Lean checks the
 finite divisors and isolates the quartic inclination correction.
-Normalize degree four and prove nonsingular spatial torsion.
+[QuarticStep.five_tori](kam/SpatialKAM/QuarticStep.lean) reduces the
+physical conclusion to one canonical change and its cubic displacement
+equation with nonsingular spatial torsion. Construct these in TB-79.
 [Optional Lean build](research/R16-kam.md#reproduce) ·
 [Comparison](PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori).
 
