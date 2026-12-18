@@ -232,14 +232,9 @@ def Training (a : Recipe b c) (C : Carriers) (M : Learner.Model b n) :=
       u.Approx (EndpointForms.region D) (M.A j) ξ M.τ ∧
       b * (3 * (M.E j + M.τ)) + M.τ ≤ a.trial.r 0 / 8
 
-theorem discover {a : Recipe b c} {p : Learner b n} {M : Learner.Model b n}
-    {q : Query} {C : Carriers} {root : EndpointForms.Mask}
-    (depth : a.m ≤ M.m) (g : Margins q (a.trained p).trial C M.A M.L) (spec : p.Spec M)
-    (training : a.Training C M) (guards : a.GuardInputs C M.A)
-    (seeded : EndpointForms.region root ⊆ C a.m)
-    (initial : EndpointForms.view (EndpointRelation.start q) ∈ EndpointForms.region root) :
-    EndpointDomain.Pass q ((a.trained p).trial.build q root) := by
-  refine accepted (a := a.trained p) (C := C) (A := M.A) (L := M.L) g ?_ guards seeded initial
+theorem Training.inputs {a : Recipe b c} {p : Learner b n} {M : Learner.Model b n}
+    {C : Carriers} (training : a.Training C M) (depth : a.m ≤ M.m) (spec : p.Spec M) :
+    (a.trained p).MapInputs C M.A := by
   intro j hj D hd
   obtain ⟨all,each⟩ := training j hj D hd
   refine ⟨all,?_⟩
@@ -248,6 +243,15 @@ theorem discover {a : Recipe b c} {p : Learner b n} {M : Learner.Model b n}
   have le : j ≤ M.m := Nat.le_trans hj depth
   exact ⟨ξ,M.E j,M.τ,sel,⟨spec.pos j le,fun z hz =>
     (Learner.label spec le z (near z hz)).1,approx⟩,budget⟩
+
+theorem discover {a : Recipe b c} {p : Learner b n} {M : Learner.Model b n}
+    {q : Query} {C : Carriers} {root : EndpointForms.Mask}
+    (depth : a.m ≤ M.m) (g : Margins q (a.trained p).trial C M.A M.L) (spec : p.Spec M)
+    (training : a.Training C M) (guards : a.GuardInputs C M.A)
+    (seeded : EndpointForms.region root ⊆ C a.m)
+    (initial : EndpointForms.view (EndpointRelation.start q) ∈ EndpointForms.region root) :
+    EndpointDomain.Pass q ((a.trained p).trial.build q root) :=
+  accepted g (training.inputs depth spec) guards seeded initial
 
 end Recipe
 end ThreeBody.EndpointDiscovery

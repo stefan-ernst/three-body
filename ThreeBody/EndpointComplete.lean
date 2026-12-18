@@ -102,15 +102,19 @@ theorem good (t : Track q) (mass : ∀ i, 0 < q.m i)
   · rintro j hj i ⟨y,hy,iy⟩ x bad ix
     exact (bad (outer j hj y hy x (diameter ix iy))).elim
 
-theorem complete {test : Test} (ok : Exact test) {x v : Path 3}
-    (arc : Arc q.input x v q.T) : ∃ i, EndpointDomain.Pass q (trial test q i) := by
+theorem promised {x v : Path 3} (arc : Arc q.input x v q.T) :
+    ∃ t : Track q, ∃ B d e a p N l, (grid t.m t.R B d e a p N l).Promise q t.C t.W t.A t.L := by
   obtain ⟨t⟩ := Track.ofArc arc
   have mass (i) : 0 < q.m i := Rat.cast_pos.mp (arc.sol.positive i)
   have apart (i j) (ij : i ≠ j) : 0 < q.square i j := by
     have h := arc.sol.apart _ left_mem_uIcc i j ij
     rw [arc.pos,square_eq] at h
     exact Rat.cast_pos.mp (Real.sqrt_pos.mp h)
-  obtain ⟨B,d,e,a,p,N,l,h⟩ := good t mass apart
+  exact ⟨t,good t mass apart⟩
+
+theorem complete {test : Test} (ok : Exact test) {x v : Path 3}
+    (arc : Arc q.input x v q.T) : ∃ i, EndpointDomain.Pass q (trial test q i) := by
+  obtain ⟨t,B,d,e,a,p,N,l,h⟩ := promised arc
   let u : Params := (t.m,t.R,B,d,e,a,p,N,l)
   refine ⟨Encodable.encode u,?_⟩
   rw [trial,Encodable.encodek,Option.getD_some]
