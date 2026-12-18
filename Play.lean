@@ -39,6 +39,7 @@ import ThreeBody.EndpointLadder
 import ThreeBody.EndpointGuard
 import ThreeBody.EndpointAtlas
 import ThreeBody.EndpointSearch
+import ThreeBody.EndpointCompression
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
@@ -235,6 +236,9 @@ open ThreeBody
 #print axioms EndpointSquare.complete
 #print axioms EndpointSquare.exact_domain
 #print axioms EndpointSquare.representation
+#check EndpointCompression.build_length_ge_succ
+#print axioms EndpointCompression.build_length_ge_two
+#print axioms EndpointCompression.build_length_ge_succ
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise

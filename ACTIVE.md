@@ -56,6 +56,14 @@ margins. [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.
 
+**TB-115 · Expanded endpoint lists blow up.** [R20g](research/R20g.md)
+shows the literal flat-list `EndpointSquare.build` already has at least
+`2^(2^(2^j))` terms after `j+1` squarings on the scalar quadratic map
+`x ↦ x + x²`. A polynomial endpoint-search cost needs a different
+representation or additional structure.
+[Lean](ThreeBody/EndpointCompression.lean) ·
+[Comparison](PRIOR_WORK.md#tb-115--expanded-endpoint-lists-cannot-have-a-polynomial-term-bound).
+
 **TB-107 · Bound distance without fitting a rotation.** [R20d](research/R20d.md)
 shows that a unit response can require exponential real sign complexity
 in analytic Hamiltonian dynamics. For Newtonian motion a scalar guard
