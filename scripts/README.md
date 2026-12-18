@@ -38,7 +38,11 @@ the first passing trial and accuracy for one motion at every precision.
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also
 checks the signed physical translation law from a constrained
-forward-orbit bound and an explicit mesh rate. [Discovery](contracts/Discovery.lean)
+forward-orbit bound and an explicit mesh rate.
+[FixedLaunch](contracts/FixedLaunch.lean) checks the additional one-cell
+geometry needed for common polynomial fits and a single binary machine
+with signed Cartesian output, including free center drift.
+[Discovery](contracts/Discovery.lean)
 requires the R20a recursive call bound, acceptance of the constructed record
 under the named premises and a single record for a two-sided neighbourhood
 of every ordinary rational launch at any requested depth. The KAM suite
