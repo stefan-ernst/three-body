@@ -116,6 +116,16 @@ independent replay falsifies this witness; stop at acceptance or
 identify the failed inequality. This tests diameter return, not a
 return of the outer Jacobi radius or a population rate.
 
+**Result.** [R18-window v1](https://github.com/stefan-ernst/three-body/blob/b97f8bd2748b8957df7261f9a3cb5eeaebf56c5d/research/R18-window.md)
+gives `E=1/8`, `L=7/8`, `U=1`. The [joint checker](foundation/WindowReturn.lean)
+accepted the [saved forecast](cmd/lastvisit/testdata/return.window).
+The permanent tail follows from the pinned inequalities and the
+strict barycenter test, which fails at the genuine earlier excursion.
+The later return rules out permanence there. One residual suffices
+at all three times. The [timings](research/R18-window.md#saved-result)
+are for this launch only. The transitive axiom guard passed with
+`propext`, `Classical.choice` and `Quot.sound`.
+
 ## TB-88 · A launch-only Go forecast
 
 **Before implementation, 18 December 2026.** Can a bounded producer

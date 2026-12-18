@@ -30,6 +30,11 @@ Predict all 18 coordinates on one signed unit block. [Replay the
 certificate or reuse it across dates and nearby launches](research/R16-replay.md).
 This bounded trial can return inconclusive.
 
+**Predict a permanent exit:** [Go forecast and Lean replay](research/R18-window.md#reproduce).
+For one spatial launch the diameter exceeds the threshold at `1/8`,
+returns below it at `7/8` and stays above it from time `1` onward.
+Body 0 escapes and bodies 1 and 2 remain a separated binary.
+
 **Rotating variations:** [Short extensions with a fresh launch condition](paper/interval-reset.pdf).
 For motion with three independent distance frequencies in space,
 [R14d](research/R14d.md) shows how to check a prediction when the

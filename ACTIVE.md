@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-87 · Replayable diameter return.** [R18-window](research/R18-window.md)
+uses one launch expansion at eight rational dates. The
+[joint checker](foundation/WindowReturn.lean) uses three of them
+to certify a temporary excursion at `1/8`, return at `7/8` and
+permanent escape from `1`. This is a short diameter return due
+to the rotating pair. The long excursion of TB-78 remains a
+separate implementation question.
+
 **TB-89 · Capture from positive-speed arrivals.** [R18 v7](research/R18-capture.md)
 identifies R18-T with uniform tightness of core residence near the
 incoming graph. Can the averaged flux moments stay close to their

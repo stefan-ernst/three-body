@@ -1,6 +1,6 @@
 # R18-window · A temporary excursion and a permanent exit
 
-**TB-87 · Version 1 · 18 December 2026** · [Register](../RESEARCH.md) ·
+**TB-87 · [Version 1](https://github.com/stefan-ernst/three-body/blob/b97f8bd2748b8957df7261f9a3cb5eeaebf56c5d/research/R18-window.md) · 18 December 2026** · [Register](../RESEARCH.md) ·
 [Comparison and stop rule](../PRIOR_WORK.md#tb-87--last-diameter-exit-from-a-launch-block) ·
 [Go](../cmd/lastvisit/main.go) · [Lean](../foundation/WindowReturn.lean)
 
@@ -174,3 +174,19 @@ This is one supported input. [R18-strip](R18-strip.md) studies a
 different question with unbounded flights and two close encounters;
 [R18-survivors](R18-survivors.md) treats a distribution of launches.
 Neither rate is assigned to this program.
+
+## Saved result
+
+18 December 2026, macOS arm64, Go 1.27.5 and Lean 4.36.0.
+`/usr/bin/time -l` on the two commands above, excluding compilation:
+
+| Command | Wall time | Maximum RSS (bytes) | Result |
+|---|---:|---:|---|
+| `predict` | 2.37 s | 75,202,560 | [window](../cmd/lastvisit/testdata/return.window), 5,339,856-byte certificate |
+| `replay` | 163.30 s | 96,174,080 | `accepted` |
+
+The single trial includes the unused addresses. The original Go
+artifact was saved before Lean replay; its SHA-256 is
+`3bb1fbb4e77599d96dbc17db39f905a9068ea7a7eed35445fbd7b86d75ec3887`.
+The temporary-exit control passed, and replay with the changed
+threshold returned `inconclusive: event or launch mismatch`.
