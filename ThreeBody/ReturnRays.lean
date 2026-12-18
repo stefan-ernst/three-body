@@ -92,12 +92,12 @@ theorem diagonal : ∃ d, Diagonal S x (fderiv ℝ Q x.val) d := by
     inv_smul_smul₀ two_ne_zero]
   exact congrArg (fun y : M => observe P x y.val) inv
 
-private def Approach (S : M → M) (x : M) (K : Five → M) (i : ℕ → ℕ) (u : Five) : Prop :=
+def Approach (S : M → M) (x : M) (K : Five → M) (i : ℕ → ℕ) (u : Five) : Prop :=
   ∃ b : ℕ → Five, Tendsto b atTop (𝓝 0) ∧
     Tendsto (fun n => (2:ℝ)^n • b n) atTop (𝓝 u) ∧
     ∀ᶠ n in atTop, S^[i n] x = K (b n)
 
-private theorem approach (u : Five) : ∃ i, Approach S x K i u := by
+theorem approach (u : Five) : ∃ i, Approach S x K i u := by
   let b (n : ℕ) := ((2:ℝ)^n)⁻¹ • u
   have t : Tendsto b atTop (𝓝 0) := by
     simpa only [b,inv_pow,zero_smul] using!

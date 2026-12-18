@@ -1,4 +1,4 @@
-import ThreeBody.ReturnCoframe
+import ThreeBody.ReturnReadings
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -453,4 +453,86 @@ theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
 theorem binary : Inertial RowReturns := ReturnRows.rows_predict
 
 end RowInput
+
+namespace ShiftInput
+open ReturnRows PredictionTarget
+
+-- A separate limit for each fixed nearby visit. No simultaneous
+-- moving-base limit or finite-scale doubling identity is given.
+def Pointwise {M : Set Z} (S : M → M) (x : M) : Prop :=
+  ∃ (P : Z →L[ℝ] Five) (B : Five → Five →L[ℝ] Five) (i : Five → ℕ → ℕ),
+    Cut S x P ∧ AnalyticAt ℝ B 0 ∧ B 0 = 1 ∧
+    (∀ u, Tendsto (fun n => S^[i u n] x) atTop (𝓝 x)) ∧
+    ∀ᶠ y in 𝓝 x, ∀ j : ℕ, S^[j] x = y → ∀ u, Tendsto
+      (fun n => (2:ℝ)^n • (P ((S^[i u n] y).val - x.val) - P (y.val - x.val)))
+      atTop (𝓝 (B (P (y.val - x.val)) u))
+
+variable (q : Query) (σ : ℚ) (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+  {M : Set Z} [CompactSpace M] (S : M → M) (x : M)
+  (start : x.val = graph q.input.p q.input.v) (mesh : Mesh q.m (σ/2^d) S k)
+  (spin : moment q.m x.val 2 ≠ 0)
+
+theorem equivalent (R : ReturnGroup.Rotation S x) (L : ℝ) (hl : 1 ≤ L)
+    (paths : ReturnGroup.Paths M L) (m : Mesh q.m (σ/2^d) S k) :
+    Pointwise S x ↔ StateTest S x := by
+  rw [← shiftTest_iff m R paths hl]
+  constructor
+  · rintro ⟨P,B,i,h⟩
+    exact ⟨P,B,i,h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+  rintro ⟨P,B,i,a⟩
+  exact ⟨P,B,i,a.cut,a.hol,a.base,a.small,a.shifts⟩
+
+include hn hk start mesh spin
+
+theorem from_limits (transport : Constrained q.m (σ/2^d) S x ∨ BoundedKernel q.m (σ/2^d) S x)
+    (limits : Pointwise S x) : ShiftReturns q σ := by
+  obtain ⟨P,B,i,cut,hol,base,small,inc⟩ := limits
+  have t : ShiftTest S x P B i := ⟨cut,hol,base,small,inc⟩
+  exact ⟨M,inferInstance,S,x,d,k,start,hk,hn,mesh,spin,t.geometry mesh transport⟩
+
+-- Neither route has a symmetry assumption on the given readings.
+theorem from_visits (dense : DenseRange (fun i : ℕ => S^[i] x))
+    (L : ℝ) (hl : 1 ≤ L) (paths : ReturnGroup.Paths M L)
+    {m : ℕ} (g : Z → Fin m → ℝ) (dg : ContDiff ℝ 1 g) (fixed : g x = 0)
+    (U : Z → (Fin m → ℝ) →L[ℝ] (Fin m → ℝ)) (cu : Continuous U)
+    (law : ∀ z : Z, fderiv ℝ g z (field q.input.m z) = U z (g z))
+    (rank : ∀ y z : M, finrank ℝ (fderiv ℝ g y).range = finrank ℝ (fderiv ℝ g z).range)
+    (hg : AnalyticAt ℝ g x.val) (A : Z → Z →L[ℝ] Five)
+    (cont : Continuous (fun y : M => A y.val)) (hol : AnalyticAt ℝ A x.val)
+    (carry : ∀ i : ℕ, ∀ v : Z, fderiv ℝ g (S^[i] x) v = 0 →
+      A (S (S^[i] x)) (fderiv ℝ (realStep q.m (σ/2^d)) (S^[i] x) v) = A (S^[i] x) v)
+    (span : Submodule.span ℝ {u : Five | ∃ (γ : ℝ → M) (v : Z),
+      HasDerivAt (fun t => (γ t).val) v 0 ∧ A (γ 0) v = u} = ⊤)
+    (joint : ∀ v, A x v = 0 → fderiv ℝ g x v = 0 → v = 0)
+    (reach : ∀ y : M, ∃ i : ℕ, ∀ v, A (S^[i] y) v = 0 → fderiv ℝ g (S^[i] y) v = 0 → v = 0) :
+    ShiftReturns q σ ∧ Pointwise S x := by
+  have rows : OrbitRows q.m (σ/2^d) S x A g := ⟨dense,cont,dg,fixed,⟨U,cu,law⟩,rank,carry⟩
+  have h := (rows.readings mesh hg hol span hl paths joint reach).shifts mesh
+  obtain ⟨P,B,i,t⟩ := h.2.2
+  exact ⟨⟨M,inferInstance,S,x,d,k,start,hk,hn,mesh,spin,h⟩,
+    P,B,i,t.cut,t.hol,t.base,t.small,t.shifts⟩
+
+theorem from_transport (transport : Constrained q.m (σ/2^d) S x ∨ BoundedKernel q.m (σ/2^d) S x)
+    (A : Z → Z →L[ℝ] Five) (hol : AnalyticAt ℝ A x.val)
+    (carry : ∀ (γ : ℝ → M) (t : ℝ) (v : Z), t ∈ Icc 0 1 →
+      HasDerivWithinAt (fun s => (γ s).val) v (Icc 0 1) t →
+      A (S (γ t)) (fderiv ℝ (realStep q.m (σ/2^d)) (γ t) v) = A (γ t) v)
+    (span : RowSpan M A) (cut : Cut S x (A x)) : ShiftReturns q σ := by
+  have a : Readings q.m (σ/2^d) S x A := by
+    refine ⟨hol,cut,span,?_,Or.inl transport⟩
+    rintro _ v ⟨γ,t,ht,rfl,dv⟩
+    exact carry γ t v ht dv
+  exact ⟨M,inferInstance,S,x,d,k,start,hk,hn,mesh,spin,a.shifts mesh⟩
+
+omit hn hk start mesh spin
+
+theorem rules (pos : ∀ i, 0 < q.m i) (h : ShiftReturns q σ) : FiniteRules q σ :=
+  h.finite pos
+
+theorem shared (pos : ∀ i, 0 < q.m i) (h : ShiftReturns q σ) : CommonFit q σ :=
+  RealInput.shared q σ pos (h.real pos)
+
+theorem binary : Inertial ShiftReturns := ReturnRows.shifts_predict
+
+end ShiftInput
 end Review

@@ -1347,6 +1347,78 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Pointwise shifts and the mixed return difference
+
+**Before implementation, 18 December 2026.** Can we force a closed
+analytic reader from *pointwise state differences* alone, with the
+R16p cut and transport but neither doubled interpolation nor R16q's
+conserved rows? [Eskif–Rebelo, Lemma 2.5](https://arxiv.org/pdf/1507.03855)
+normalizes displacements of interval maps tending to identity in
+`C^m` under a relative norm bound, producing a nonzero field in the
+closure. [Gelfreich–Vieiro, Theorem 1](https://arxiv.org/pdf/2411.03188)
+approximates a near-identity analytic map by a flow on a smaller
+complex domain. Here we seek exact identities in five real variables
+from a single commuting orbit, without uniform convergence on an
+open set. [PaperLib's commuting-frame theorem](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Geometry/Manifold/CommutingFrameRectification.lean)
+starts with zero Lie brackets on an open set and gives a smooth
+rectification. We must derive symmetry, extend it off visits and
+retain analyticity. Use Mathlib's `HasFDerivWithinAt.lim`,
+strict differentiability, `HasFPowerSeriesOnBall.hasSum_iteratedFDeriv`
+and [R16q's primitive](ThreeBody/ReturnPrimitive.lean).
+
+Rechecked [Figueras–Haro 2.9](https://arxiv.org/pdf/2304.10205)
+(given embedding), [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+(finite perturbations), [Gao 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+(varying inputs) and [pinned AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+(real velocity, dcfa48c). None gives the required shift limits or a
+fixed rational obstruction.
+
+**Plan.** For each dyadic direction use a sequence of small returns
+whose rescaled increments at each fixed nearby visit converge to
+`B(w)u`, with a common analytic `B(0)=I` in projected coordinates.
+Commute a fixed lag through the limit to determine its derivative
+on the carrier. Compare two moving lags in opposite orders: integrate
+the derivative along a short carrier path twice, first at scale `2^n`,
+then `4^n`. The symmetric mixed difference should force the inverse
+frame to be closed on visits. Use the same rays to differentiate
+vanishing identities repeatedly, hence extend analytic identities
+to a full germ. Integrate, prove exact local addition along paths,
+and fill the disk by doubling. Check both prediction conclusions.
+The existence of such pointwise limits with analytic dependence on
+the base is an additional hypothesis.
+
+**Extension before implementation.** Can we now drop ambient
+closedness from R16q even for span witnesses at different bases?
+PaperLib above starts with commuting vector fields in coordinates;
+the R16q references below start with closed forms or a given
+embedding. The mixed estimate instead needs only a normalized
+invertible matrix near zero. With `P=A(x)` and the static decoder
+`G`, try `D(t)=I+(A(G(t))-P)DG(t)`. This equals the given readings
+on projected carrier velocities and is the identity at zero even
+before knowing the dimension of the carrier. Use the first segment
+estimate for moving endpoints to transport arbitrary rescaled
+secants, approximate group translations by visits, and use span
+to obtain all launch rays. This would give the pointwise test with
+`B=D⁻¹`. No conclusion about closedness of the original extension
+off the carrier is intended. The same software and fixed-launch
+comparisons apply.
+
+**Checked result.** [R16r](research/R16r.md) proves both implications
+in Lean. The symmetry derived by commuting exact lags is that of
+the **projected inverse** on an open germ, not a symmetry imposed on
+the ambient rows. Rescaled displacements need converge only at each
+fixed visit. The control of a moving base comes from two segment
+estimates, not from interchanging pointwise limits. With a mesh,
+rotation and controlled paths, this test is equivalent to R16p's;
+the weakened R16q hypotheses imply it by transport of secants.
+The [contract](scripts/contracts/FixedLaunch.lean) checks each
+input through the common fit and signed timed answer. Unlike
+approximate interpolation or rectification of an already commuting
+frame, the conclusion needs no flow approximation or prior smooth
+structure on the carrier. It still needs analytic dependence or
+analytic readings, and recurrence beyond the original norm bound.
+The fixed-launch comparisons above leave the growth question open.
+
 ## TB-98 · Five one-step rows and a local primitive
 
 **Before implementation, 18 December 2026.** Can we derive local

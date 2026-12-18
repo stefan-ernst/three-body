@@ -96,7 +96,7 @@ import ThreeBody.ReturnFlight
 import ThreeBody.ReturnPredict
 import ThreeBody.ReturnPairings
 import ThreeBody.ReturnReal
-import ThreeBody.ReturnCoframe
+import ThreeBody.ReturnReadings
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -852,6 +852,32 @@ open ThreeBody
 #print axioms ReturnRows.RowReturns.real
 #print axioms ReturnRows.RowReturns.finite
 #print axioms ReturnRows.rows_predict
+#print axioms ReturnRows.Mixed.strict
+#print axioms ReturnRows.Mixed.integrate
+#print axioms ReturnRows.Mixed.difference
+#print axioms ReturnRows.ShiftTest.patch
+#print axioms ReturnRows.ShiftTest.Patch.transfer
+#print axioms ReturnRows.ShiftTest.Patch.along
+#print axioms ReturnRows.ShiftTest.Patch.segment
+#print axioms ReturnRows.ShiftTest.Patch.mixed
+#print axioms ReturnRows.ShiftTest.Patch.symmetry
+#print axioms ReturnRows.ShiftTest.Patch.unique
+#print axioms ReturnRows.ShiftTest.Patch.closed
+#print axioms ReturnRows.ShiftTest.Patch.decoder
+#print axioms ReturnRows.ShiftTest.Patch.pairs
+#print axioms ReturnRows.ShiftTest.localLaw
+#print axioms ReturnRows.Cut.normalize
+#print axioms ReturnRows.NormalRows.send
+#print axioms ReturnRows.NormalRows.rays
+#print axioms ReturnRows.NormalRows.shifts
+#print axioms ReturnRows.LocalLaw.shifts
+#print axioms ReturnRows.shiftTest_iff
+#print axioms ReturnRows.OrbitRows.readings
+#print axioms ReturnRows.Readings.shifts
+#print axioms ReturnRows.ShiftTest.geometry
+#print axioms ReturnRows.ShiftReturns.real
+#print axioms ReturnRows.ShiftReturns.finite
+#print axioms ReturnRows.shifts_predict
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common

@@ -79,6 +79,10 @@ equivalence with R16o and requires both prediction conclusions.
 joint rank, or from velocity transport with R16o's growth alternatives.
 It checks the state tests, minimality on the rank branch, the finite
 rules, the shared polynomial and the timed inertial answer.
+`ShiftInput` checks both routes without ambient closedness, and
+R16r's alternative via pointwise state limits at fixed visits. It
+requires equivalence with the R16p state test under a rotation and
+controlled paths, finite rules, a shared fit and timed prediction.
 [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly

@@ -17,7 +17,7 @@ variable {M : Set Z} {p : Body → ℚ} {h : ℚ} {S : M → M} {x : M} {k : ℕ
 def LocalSum (R : Rotation S x) (Q : Z → Five) : Prop :=
   ∀ᶠ z : M × M in 𝓝 (x,x), Q (R.add z.1 z.2) = Q z.1 + Q z.2
 
-private theorem short_paths (paths : Paths M L) (hl : 1 ≤ L)
+theorem short_paths (paths : Paths M L) (hl : 1 ≤ L)
     {V : Set M} (near : V ∈ 𝓝 x) :
     ∀ᶠ y in 𝓝 x, ∃ (γ : ℝ → M) (u : ℝ → Z), γ 0 = x ∧ γ 1 = y ∧
       ∀ t ∈ Icc (0:ℝ) 1, γ t ∈ V ∧ HasDerivWithinAt (fun s => (γ s).val) (u t) (Icc 0 1) t := by
