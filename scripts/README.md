@@ -64,6 +64,9 @@ instantaneous rates, spin recovery from conserved quantities and the
 two-clock phase estimate. For R7-spatial it checks the phase shear
 from fractional action error, weighted stability and the nonradial
 bound from angular momentum. Newtonian inputs remain on paper.
+[KickClock](contracts/KickClock.lean) checks the two oscillator
+corrections, action freezing, signed angular shift and rounded join
+at arbitrary shared states. The energy and force bounds are on paper.
 [Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also

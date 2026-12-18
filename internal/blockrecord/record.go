@@ -60,6 +60,9 @@ func (f Forecast) String() string {
 // ArcString uses a separate formula tag. This is not a BlockCheck input.
 func (f Forecast) ArcString() string { return f.text("Cheb.1") }
 
+// KickString identifies the compensated vertical-kick formula.
+func (f Forecast) KickString() string { return f.text("Kick.1") }
+
 // TideString identifies a direct departing-binary formula, not a block proof.
 func (f Forecast) TideString() string { return f.text("Tide.1") }
 

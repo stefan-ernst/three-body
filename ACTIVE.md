@@ -42,14 +42,31 @@ prediction radius. On paper the same exact grid gets within
 range through `2^(4B/3)`. [Lean transfer](scripts/contracts/RotationGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-128--submesh-proximity-by-physical-rotations).
 
+**TB-131 · A changing triangle at comparable distances.** [R20a-kick](research/R20a-kick.md)
+uses energy to fix the leading vertical action after a compensated
+kick `e`. Three rotations give joint error `O(e²)` through `14/e²`
+on paper, with six real features per state. [Lean](ThreeBody/KickClock.lean)
+checks the clocks from local bounds and arbitrary rounded joins.
+[Replay](cmd/kickclock/) · [Comparison](PRIOR_WORK.md#tb-131--shape-change-on-the-inverse-square-kick-time).
+Can several independent actions be transported with comparable accuracy
+when energy alone no longer fixes the frequency shifts?
+
+**TB-133 · Eccentric, inclined returns.** [R7-spatial](research/R7-spatial.md)
+restores two fast clocks from one slow series. On nonpolar hierarchical
+launches the paper bound tends to zero even through `log log R` slow
+units as the outer semimajor axis `R` grows. [Lean](ThreeBody/SecularClock.lean)
+checks action shear, recoil and nonradial confinement from explicit
+hypotheses. [Finite estimate](cmd/tidalclock/) ·
+[Comparison](PRIOR_WORK.md#tb-133--spatial-clocks-through-secular-change).
+At fixed launch, how can we control the accumulated frequency error
+without following the returns?
+
 **TB-129 · Bound outer returns.** [R7-return](research/R7-return.md)
 recovers spin from energy and angular momentum. Two rotations skip
 order `R^(3/2)` outer turns with joint error `O(1/R)` through `R³`
 on initially circular coplanar Jacobi orbits. [Lean](ThreeBody/ReturningClock.lean)
 checks the mode, spin and phase estimates from explicit hypotheses;
 the Newtonian inputs and [replay](cmd/tidalclock/) error are on paper.
-Can an evolving eccentricity and mutual tilt supply the missing
-integral of spin without visiting the turns?
 
 **TB-126 · Resolve the third body's effect.** [R7-tide](research/R7-tide.md)
 derives a physical clock and an outer impulse directly from a spatial
