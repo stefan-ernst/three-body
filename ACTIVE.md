@@ -24,6 +24,14 @@ we avoid fitting every phase when their rates vary?
 [Lean soundness](ThreeBody/EndpointRelation.lean) ·
 [Comparison](PRIOR_WORK.md#tb-91--endpoint-relations-on-the-launch-constraints).
 
+**TB-99 · One phase for a whole launch cell.** [R19b](research/R19b.md)
+projects both ends together. On a positive fraction of R16e cells
+the paper proof obtains a uniform Hessian bound and polynomial work
+through `|T|≤2^⌊B/5⌋`. Can one certify the needed local data at one
+date without first learning a compressed history?
+[Lean reductions](ThreeBody/EndpointCell.lean) ·
+[Comparison](PRIOR_WORK.md#tb-99--a-common-endpoint-phase-on-a-launch-cell).
+
 **TB-96 · One endpoint branch.** [R19a](research/R19a.md) selects
 a regular germ from the launch, a guard scale and one of ten shears.
 The paper construction works on the ordinary domain, but the number
