@@ -25,6 +25,14 @@ directions without that extra hypothesis?
 [Lean reductions](ThreeBody/EndpointArea.lean) ·
 [Comparison](PRIOR_WORK.md#tb-110--second-derivatives-from-a-thin-endpoint-fit).
 
+**TB-108 · Shared endpoint proofs.** [R20a §6](research/R20a.md#6-scope)
+tracks the proof used by R20b/c and R19c/e. The learner, outer tables and
+descent now imply signed acceptance under explicit local hypotheses.
+Next derive the selector, leaf and rounding guarantees from the numerical
+margins. [Independent checks](scripts/contracts/Discovery.lean).
+Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
+they still build and run through the audit.
+
 **TB-107 · Bound distance without fitting a rotation.** [R20d](research/R20d.md)
 shows that a unit response can require exponential real sign complexity
 in analytic Hamiltonian dynamics. For Newtonian motion a scalar guard
