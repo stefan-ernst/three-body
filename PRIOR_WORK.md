@@ -426,6 +426,77 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Which response derivatives survive reduction?
+
+**Before implementation, 18 December 2026.** Can [R16g](research/R16g.md)
+omit the high derivatives on the paired directions without assuming
+fast filling, inverse tangent control or a connection? Can the state
+test itself be made after removing axial rotation?
+
+- [R16f §§2–4](research/R16f.md) uses the exact Newtonian clock and
+  inverse tangent bounds to control a symplectically paired quotient.
+  [Figueras–Haro Prop. 2.9](https://arxiv.org/pdf/2304.10205) gives
+  a triangularization on a supplied ergodic embedding. [R14c §4](paper/slice-blocks.typ)
+  applies three-lines to an additive **scalar** log stretch on a
+  translated torus with a real invariant normal line. The analogous
+  step for a higher-rank quotient needs both a determinant estimate
+  and control of the complementary minors. [R14d §10](paper/interval-reset.typ)
+  shows why bounding the determinant alone cannot handle a rotation.
+- [Montgomery (2), (3), §4](https://arxiv.org/pdf/dg-ga/9510005)
+  reconstructs rotation for similar triangles using dynamic and
+  geometric integrals. [Dullin–Montgomery Thm 3](https://arxiv.org/pdf/2504.01272)
+  distinguishes the planar stratum of the unoriented reduction.
+  [R16b §§2–4](research/R16b.md) uses a marker and sums the angle
+  on one requested prefix. We need a uniform bound on **changes**
+  of angle over nearby phase-space starts, even with local sections.
+- [Zung Thm 2.11](https://arxiv.org/pdf/math/0407455) lifts generalized
+  Liouville integrability from the quotient. [Fassò–García-Naranjo–Giacobbe
+  Thms 1, 3](https://arxiv.org/pdf/1411.7976) characterize reducibility
+  via commuting lifts for a free compact connected symmetry over a
+  nonresonant torus. [Chierchia–Pinzari, introduction](https://www.mat.uniroma3.it/users/chierchia/PREPRINTS/Chierchia_Pinzari_NBP_10.pdf)
+  discuss lifting reduced Diophantine planetary tori including resonant
+  drift. Here there may be just one invariant set, without a foliation
+  or a frequency inequality. None of these is a bit-cost bound.
+- [ChaosTools local growth](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+  evolves finite perturbations at given points. [Gao](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  treats shared time curves over positive-volume launch sets.
+  Pinned [AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  uses a real-coded velocity; [SpatialSideOrder](foundation/three-body-lean/ThreeBody/SpatialSideOrder.lean)
+  compares side jets. Local Lean covers [clock transport](ThreeBody/VirialClock.lean),
+  [a scalar strip](ThreeBody/SliceBlocks.lean) and [source estimates](ThreeBody/ReturnSource.lean).
+
+**Plan.** On an analytic carrier use R16g's state argument first.
+For `I=TM`, `K=V∩I^⊥Ω`, bound the **inverse** on `V/K` by the
+transpose of the forward tangent. Sum local signed log determinants
+on the true complex itinerary, transfer the real two-sided volume
+bound by three-lines, then recover the forward matrix by cofactors.
+Test only `K/(K∩I)` separately. At nonzero spin evaluate the
+Newtonian one-form on the axial generator and telescope angular
+variations in local sections. Check whether this also forces analytic
+constant drift over a translated quotient even when drift resonates.
+
+**Comparison on integration.** [R20c §§1,6](research/R20c.md) (merged
+at `713fc23`) asks whether on-carrier value fits and a real bound
+can replace the residual fits for `V` larger than `TM`. Its residual
+includes the paired directions. Test the **uniform all-rational-date**
+case by applying [R16g §2](research/R16g.md) to value-fit source
+defects on overlapping charts. This uses other dates in the proof;
+it does not justify substituting just the ladder of a single query.
+
+**Result and recheck.** [R16h §§2–4](research/R16h.md) uses the
+forward tangent for the inverse on `V/K`. Its cofactors close the
+higher-rank log argument; only `K/(I∩K)` remains. At isotropic rank
+equality this gives R16g's state-only test without filling and the
+uniform version of the R20c implication above. A rotating residual
+pair still lacks the cofactor bound. [§§5–6](research/R16h.md#5-rotation-costs-two-endpoint-terms)
+derive the commuting lifts over a translated quotient from the
+Newtonian form, not a normal form for a surrounding family. Changes
+in angle cost two endpoint terms even without translation. For R16b's
+nonzero-spin maximal ranks, the saturated torus gives Cartesian
+products for the entire horizon via R16's damped proof. The two
+new [volume](ThreeBody/ReturnVolume.lean) and [rotation](ThreeBody/ReturnSpin.lean)
+modules check estimates in these arguments, not the full bit theorem.
+
 ## TB-98 · Testing real derivatives at dyadic times
 
 **Before implementation, 18 December 2026.** [R16f](research/R16f.md)
