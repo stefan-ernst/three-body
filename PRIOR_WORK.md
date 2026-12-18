@@ -376,6 +376,70 @@ grid implication and the two Taylor estimates. The assembly and
 cost proof remain on paper. This counts launches at each depth,
 without averaging the work or obtaining one infinite-time example.
 
+## TB-74 · Local polynomial data for the undamped lift
+
+**Before implementation, 18 December 2026.** Can one derive the
+local hypotheses of [Setup.Data.Analytic](ThreeBody/BlockState.lean)
+from a bounded real solution of the signed polynomial field on just
+one cell, uniformly in the order and in off-graph starts?
+
+- [Graça–Pouly, Props. 1, 4–5](https://arxiv.org/abs/1202.4407)
+  bound recursive derivative polynomials in the derivatives of the
+  field. [Pouly–Graça, §IV, Thms. 5, 7](https://arxiv.org/abs/1409.0451)
+  give a sharper local geometric tail and Taylor cost. Their global
+  stepping costs depend on elapsed time or curve length. Here the
+  learner needs actual polynomials in the **unscaled input**, bounds
+  on their coefficients and Lipschitz constants, and agreement with
+  the [formal recurrence](ThreeBody/BlockTaylor.lean).
+- [TaylorIntegration.jl `jetcoeffs!`](https://github.com/PerezHz/TaylorIntegration.jl/blob/9f64c6a057096f74dff2df40d5aa94deeb6d3fc9/src/integrator/jetcoeffs.jl)
+  computes increasing orders by feeding truncated series to the
+  field. At pinned flyryan `dcfa48c`, [SpaceJet](foundation/three-body-lean/ThreeBody/SpaceJet.lean)
+  proves the product convolution for analytic scalar germs, and
+  [SpaceTaylorUnique](foundation/three-body-lean/ThreeBody/SpaceTaylorUnique.lean)
+  identifies supplied disk expansions. These do not supply the
+  constructor's uniform launch-polynomial bounds. Checked upstream
+  `421224c`, visible branches, issues, PRs and forks alongside the
+  constructor and integration branches.
+- Mathlib [mkDerivation](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Algebra/MvPolynomial/Derivation.lean)
+  and [PowerSeries.derivative](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/RingTheory/PowerSeries/Derivative.lean)
+  provide the two Leibniz rules. Use the derivation `L` of the
+  step-scaled field. Form `P_j = L^j X / j!`. Prove the generating
+  series map preserves products by induction on the coefficient of
+  its formal derivative. Bound the one-norm of `L p` by degree times
+  field mass times polynomial mass. Division by `j+1` cancels the
+  linear growth in degree. Choose one dyadic step for the whole box.
+  Along a bounded solution `z`, differentiate the sum of
+  `(1-t)^j P_j(z(t))` through order `D`: every term but the last
+  cancels. Use the same derivation estimate along a straight segment
+  for the observation Lipschitz bound. No time stepping experiment.
+
+**Integration decision.** The long-flow Lipschitz constant also
+follows from TB-68: use [Chart.derivative_bound](ThreeBody/ChartDerivative.lean)
+at order one and Mathlib's [convex mean value inequality](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/MeanValue.lean)
+on the inner half of a complex ball. Both endpoints must use the
+same tracked graph center. This costs at most `2^(3n+2m+1)` in
+the chart notation, independent of the order of the local polynomials.
+For the launch stencil use the same inequality on complex inputs,
+then Cauchy twice and [HasDerivAt.real_of_complex](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/RealDeriv.lean).
+Requiring the cell box to contain the crude complex bound `2^m`
+would make the step choice circular (`depth ≤ m`). Instead shrink
+the launch disk so that flow values stay within one of the real
+mesh. The local box can be fixed before choosing the step.
+
+**Result.** [R16-cell](research/R16-cell.md) proves both
+`Setup.Data.Analytic` and `Setup.Data.Variation` in
+[Cell.learner](ThreeBody/CellVariation.lean) from bounded one-cell
+solutions, the real flow identities, TB-68 tubes and scalar margins.
+The local order-`j` polynomial has degree at most `5j+1` and coefficient
+one-norm at most one. A disk of radius `4δ`, `δ = 2^(-3n-2m-4)`,
+gives a true launch derivative bound `R 4⁻ʲ/δ`, including for
+off-graph perturbations. This fills the local and stencil premises
+of the existing program without adding a Taylor oracle. As in the
+comparison above, a local Taylor bound alone gives no fast long-time
+prediction theorem. [Form.Local](ThreeBody/BlockReference.lean),
+the physical source of the tubes and the bit cost of the trial
+program remain separate.
+
 ## TB-68 · From two analytic radii to a common block polynomial
 
 **Before implementation, 18 December 2026.** Use the TB-70 interface:

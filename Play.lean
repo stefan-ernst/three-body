@@ -4,6 +4,7 @@ import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
 import ThreeBody.BlockOutput
 import ThreeBody.CappedDate
+import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
 import ThreeBody.ChartPromise
@@ -91,6 +92,32 @@ open ThreeBody
 #print axioms BlockLearn.Slack.tube
 #print axioms BlockLearn.launch_error
 #print axioms BlockLearn.Cell.endpoint_error
+#check BlockLearn.Cell.Motion.mk
+#check BlockLearn.Cell.depth
+#check BlockLearn.Cell.Safe.expansion
+#check BlockLearn.Cell.variation
+#check BlockLearn.Cell.learner
+#print axioms CellLie.lie_mass
+#print axioms CellLie.lie_degree
+#print axioms CellLie.eval_lip
+#print axioms CellLie.diff
+#print axioms CellLie.series_mul
+#print axioms CellLie.Small.weighted
+#print axioms CellLie.remaining
+#print axioms CellLie.Small.tail
+#print axioms BlockLearn.Cell.depth
+#print axioms BlockLearn.Cell.Safe.budget
+#print axioms BlockLearn.Cell.formal_ode
+#print axioms BlockLearn.Cell.Safe.expansion
+#print axioms Chart.Tubes.complex_lip
+#print axioms Chart.Tubes.flow_lip
+#print axioms BlockLearn.Cell.Motion.at_mesh
+#print axioms BlockLearn.Cell.from_tubes
+#print axioms BlockLearn.Cell.Disk.slope
+#print axioms BlockLearn.Cell.line_disk
+#print axioms BlockLearn.Cell.label_disk
+#print axioms BlockLearn.Cell.variation
+#print axioms BlockLearn.Cell.learner
 #check BlockLearn.Setup.Data.Bounds.mk
 #check BlockLearn.Setup.state_column
 #check BlockLearn.Setup.Data.tangent
