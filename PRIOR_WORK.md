@@ -2050,6 +2050,122 @@ The conditional bridge needs neither an analytic flow for the
 generator nor the planar Lie remainder. [TB-79 and TB-73](research/R16-kam.md)
 subsequently constructed the map and proved nonsingular torsion.
 
+## TB-1 · Publication priorities after the compressed check, 18 December 2026
+
+The [second review](paper/publication-review-2026-12-18.md) compares
+[main `058b9a8`](https://github.com/stefan-ernst/three-body/tree/058b9a85bb2b074906a8a340e8ae665d62681ae9)
+and the separate [integration reduction `849cd2d`](https://github.com/stefan-ernst/three-body/blob/849cd2d54f9d2ecbb1307d9aa37730a36a9a5d0c/kam/Prediction.lean).
+Lead the formal paper with the signed physical-time checker. [Birrell,
+Thm 6](https://arxiv.org/abs/1410.0785) already validates a piecewise
+polynomial Green operator; [Dolgov–Vejchodský](https://arxiv.org/abs/1905.08572)
+already bound errors in tensor trains for elliptic problems; [Immler](https://doi.org/10.1007/s10817-017-9448-y)
+already verifies ODE enclosures in a proof assistant. Compare the exact
+contractions over cell pairs and the passage from a rational test to
+ordinary Newtonian continuation. `BlockCheck.sound` quantifies over all
+candidates; `Trial.Verifier` prices the generated ones in trial input
+length. The branch reduces the shorter planetary theorem to normalization
+and binary column construction. It does not prove the longer horizon.
+
+Keep the finite rank bound separate from Gao's continuous theorem and
+the long-return fraction separate from the detector. For the short
+mechanics note, the review gives a conditional calculation of constants
+at minima from the pin's slow periodic profile and the draft torque
+orders. Realization of each geometry needs separate evidence. These are
+publication recommendations and source checks, not new Lean results.
+
+## TB-1 · GitHub follow-up for the integrated proof, 18 December 2026
+
+The [v3 reduction](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/kam/Prediction.lean#L62-L82)
+asks for stability on **every** physical torus. Is it enough to prove
+it only for the specific suspended cylinder tori? Armstrong and
+Komargodski's [IsCylinderTorus](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Frozen/Planetary/Defs/IsCylinderTorus.lean)
+already includes the zero symplectic pairing of the five tangent
+columns in the ten active coordinates. [Chart.lift](https://github.com/stefan-ernst/three-body/blob/b248089ba1f5a8fe4d86bb437de6d305e9fbe556/kam/SpatialKAM.lean#L102-L108)
+forgets it. Use `Chart.suspend` for positive volume, then recover
+the reduced witness at each preimage from the same Kolmogorov set.
+Test that this suffices for `of_stable` with the original `R16c`
+conclusion. It would let the linear transport proof work in the
+reduced chart with a constant passive pair. The active variational
+estimate, its transfer through the chart and the complex restart
+estimate still need proof. No change to the dynamics or the algorithm.
+
+* **TB-73.** Tau Ceti's [local extension and identity theorem](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Analysis/Analytic/Complexification/Basic.lean),
+  [chart and inverse](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Analysis/Analytic/Complexification/Chart.lean)
+  and [open-set gluing](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Analysis/Analytic/Complexification/Neighborhood.lean)
+  are available at the **exact** Lean 4.36.0 / Mathlib `fc4f59e5`
+  pins. Test these on the existing dependencies. The domains are
+  finite coordinate spaces; flatten products before using the lemmas.
+  Compactness and periodicity are needed for a uniform strip.
+* **TB-70.** CSLib Frontier at `7eac41b3` (Lean 4.36.0-rc2,
+  Mathlib `bbff2954`) has Reitwiessner and Schlesinger's
+  [normalized rational arithmetic](https://github.com/cslib-community/cslib-frontier/blob/7eac41b3aac7cc522411eccfd900b870b1174334/CslibFrontier/Computability/Machines/Turing/MultiTape/Complexity/PolyTime/Rat.lean),
+  Schlesinger's [polynomial-time elimination](https://github.com/cslib-community/cslib-frontier/blob/7eac41b3aac7cc522411eccfd900b870b1174334/CslibFrontier/Computability/PolyTime/LinearAlgebra/RationalElimination.lean)
+  with unary dimensions and Demaine's [transfer to TM2](https://github.com/cslib-community/cslib-frontier/blob/7eac41b3aac7cc522411eccfd900b870b1174334/CslibFrontier/Computability/Machines/Turing/TM2/Reverse/Transfer.lean).
+  Source comparison only. The [compiler](https://github.com/cslib-community/cslib-frontier/blob/7eac41b3aac7cc522411eccfd900b870b1174334/CslibFrontier/Computability/Machines/Turing/TM2/Reverse/Program.lean)
+  uses `Option Bool` work symbols and a whole-machine halt. First
+  price an operation with our rational framing, binary stacks and
+  arbitrary suffix restoration before considering a port. Solving a
+  system alone does not implement adaptive dual updates.
+
+**Checks and decision.** With the built TB-71 `b248089` and TB-73
+`82a203d` modules, `lake env lean --stdin` accepted `of_cylinder_bounds`
+with the original conclusion. [TB-73](https://live.windshift.dev/workspace/TB/item/73)
+comment 6587 contains the complete standalone proof. This reduces
+the scope of the bound, **not** the number of hypotheses discharged.
+[TB-76](https://live.windshift.dev/workspace/TB/item/76) targets the
+reduced physical transport estimate. In isolation the six Tau Ceti
+modules compiled unchanged, then imported alongside `SpatialKAM` and
+`PredictionOrbit`. Both `exists_complexification_pi` theorems,
+`eventuallyEq_of_eventually_real`, `exists_eqOn_of_forall_real`,
+`OpenPartialHomeomorph.exists_complexification` and the new reduction
+reported only `propext`, `Classical.choice`, `Quot.sound`.
+
+The [LeanPool changes since the KAM pin](https://github.com/LeanPool/lean-pool/compare/44167a341e1a72c107bf50790045832b41a12247...9504d6adfaeb62ecc14af523c53a188f58b55bd3)
+do not touch that application. The [additional HHT certificates](https://github.com/cosmooslee/three-body-hht6-kam/tree/3fc0aa4dfb3e6357bb83a2c3297772df9e3654f8)
+concern selected planar orbits. [RadiiPolynomial's Fourier system
+theorem](https://github.com/IlPreteRosso/RadiiPolynomial/blob/2968137118645d753c444c1bf726d4f9d7d0d97f/RadiiPolynomial/Certification/Fourier/System/Certify.lean)
+certifies a local zero of specified coefficient equations from a
+checked record. Neither supplies a spatial secular chart or a
+polynomial-cost Newtonian prediction algorithm on the dyadic grid.
+
+## TB-1 · GitHub comparison for the R16d proof, 17 December 2026
+
+Source inspection, not a local build of the other projects. Compare
+[R16d v2](https://github.com/stefan-ernst/three-body/blob/a0d5773c70a54090ef54f174f2c41b8f3cbb8564/research/R16d.md)
+on one rational launch and date, counting bits of the actual date and
+the requested precision. The [11 upstream changes since the pin](https://github.com/flyryan/three-body-lean/compare/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec...421224c29672263f69e7c91c346b84d564590b78)
+are the previously reviewed collision, encounter and publication changes.
+
+* **TB-71.** The October KAM-dev exploration cited below predates
+  [the moving-Sun theorem](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Planetary/Theorems/PlanarTwoPlanetKAM.lean#L47).
+  Its [conclusion](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Planetary/Defs/MovingKolmogorovSet.lean)
+  includes physical reconstruction, clearance and positive-measure
+  coverage by analytic Diophantine four-tori **in the plane**.
+  LeanPool's [properlyDegenerateKAM](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Frozen/Planetary/Theorems/ProperlyDegenerateKAM.lean)
+  is generic despite the folder name and matches Lean 4.36 and Mathlib
+  `fc4f59e5`. Test two fast and three slow pairs. Still needed: the
+  spatial Newtonian chart, joint analyticity, averaged expansion and
+  torsion hypotheses, physical lift and ambient measure. This is the
+  CP11 Theorem 11.1 step, not 11.2 or the later Bounemoura–Farré estimate.
+* **TB-69/70.** [PTime's certificate](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTime/TM/Certificate.lean)
+  matches both pins and bounds a machine on every valid encoding. Its
+  [Horner example](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTimeTests/Frontend/Downstream/Followup/HornerLeft.lean)
+  uses naturals. Try a bounded rational readout with explicit precision
+  budget of length proportional to `p`. Success on the selected grid,
+  the cost of finding a successful branch and acceptance soundness
+  remain separate obligations. [Polytime2's Smith reduction](https://github.com/mmaroti/polytime-lean/blob/88ad0c71f5f1dd2f737a16fb0938c183961f8ac7/Polytime2/Matrices/IntegerSmithReduction.lean)
+  returns both integer bases; a rational solve needs denominator
+  handling and the project uses Lean 4.35.
+* **TB-67/72.** [Gao R4.2, Theorem 1, (1), (4)–(7)](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  and [Corollary 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/three-body.tex)
+  claim linear growth in the number of shared time curves at small
+  fixed error on confined families of uniformly positive volume.
+  A single TB-67 cell has volume `2^(-12B)`; a separately constructed
+  readout per launch need not share any time curves. Test whether
+  R16c's uniform tubes transfer the bound to a table of successful
+  dyadic launches by extending corner values over their cells.
+  This would limit a representation, not the cost of one prediction.
+
 ## TB-65 · Exact mesh launches near planetary tori
 
 **Question before implementation, 17 December 2026.** For some fixed
