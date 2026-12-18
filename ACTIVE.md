@@ -158,14 +158,13 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16o](research/R16o.md)
-derives [R16n](research/R16n.md)'s translations and timed prediction
-from launch Jacobian limits in one five-dimensional analytic chart.
-For bounded restricted transport and controlled paths, density
-suffices for nonsingular limits. What forces one countable set of
-limits across nearby endpoints, or bypasses the chart requirement?
+**TB-98 · Comparing nearby returns.** [R16p](research/R16p.md)
+characterizes [R16o](research/R16o.md)'s analytic addition by
+static equations, a relation between visits at `i` and `2i`, and
+first-order limits of state pairs. What forces analytic interpolation
+of the doubled returns, or gives a shared fit without this geometry?
 [Lean contract](scripts/contracts/FixedLaunch.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--from-launch-variations-to-exact-returns).
+[Comparison](PRIOR_WORK.md#tb-98--a-diagonal-return-germ-and-first-order-state-pairs).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
