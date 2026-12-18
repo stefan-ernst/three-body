@@ -16,6 +16,17 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-126 · Resolve the third body's effect.** [R7-tide](research/R7-tide.md)
+derives a physical clock and an outer impulse directly from a spatial
+departure at separation `R`. The [evaluator](cmd/tidalclock/) gives
+all 18 entries through `R³`; at `R=2²⁰` the oblique example resolves
+a `1.44` radian shift with joint state radius `1/256`. The
+[Lean contract](scripts/contracts/TidalClock.lean) checks the phase
+estimate from scalar inequalities. The Newtonian and arithmetic
+bounds are on paper. For repeated returns, can a launch correction
+control signed action drift **and its integral** without a list of
+encounters? The absolute decay estimates here use escape.
+
 **TB-116 · Mixed derivatives at every ordinary date.** [R19h](research/R19h.md)
 combines one rational safety check and four value searches. The
 [program](ThreeBody/EndpointStencil.lean) works for any two rational
@@ -96,7 +107,11 @@ For TB-98, tangent variation bounds alone cannot guarantee short
 unrestricted records. [Independent contracts](scripts/contracts/EulerOrder.lean) ·
 [Comparison](PRIOR_WORK.md#tb-122--the-same-launch-with-an-exact-circle-constraint).
 
-**TB-108 · Shared endpoint proofs.** [R20a §6](research/R20a.md#6-scope)
+**TB-108 · Shared endpoint proofs (extensions paused).** The literal
+[feature grid](ThreeBody/EndpointHullGrid.lean) already has `42+2^42`
+columns at index one. Require compact features at growing dates with
+a resolved physical effect before extending the general search.
+[R20a §6](research/R20a.md#6-scope)
 tracks the proof used by R20b/c and R19c/e. The rational learner and
 exchange construction now reach acceptance from the geometric margins.
 [Finite completeness](ThreeBody/EndpointComplete.lean) covers every
