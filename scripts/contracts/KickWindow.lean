@@ -1,6 +1,6 @@
 import ThreeBody.KickWindow
 
-namespace Review
+namespace Review.IsoscelesJets
 open ThreeBody Set
 
 theorem kick_shell {r u z w d e : ℝ} (he : 0 < e) (small : e ≤ 1/4)
@@ -60,4 +60,4 @@ theorem kick_links {S : Set (Fin 6 → ℝ)} {F P Q : (Fin 6 → ℝ) → (Fin 6
     dist (Q x) z ≤ 40*(L+1)*s :=
   KickWindow.join hs hl hx hy stay gain fit next a b
 
-end Review
+end Review.IsoscelesJets
