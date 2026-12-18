@@ -52,9 +52,11 @@ forward-orbit bound and an explicit mesh rate.
 geometry needed for common polynomial fits and a single binary machine
 with signed Cartesian output, including free center drift.
 [Discovery](contracts/Discovery.lean)
-requires the R20a recursive call bound, acceptance of the constructed record
-under the named premises and a single record for a two-sided neighbourhood
-of every ordinary rational launch at any requested depth. The KAM suite
+requires the R20a recursive call and Boolean query bounds, acceptance
+from geometric margins and first success with classical tests exactly
+on the signed ordinary domain. It also requires one record for a two-sided
+neighbourhood of every ordinary rational launch at any requested depth.
+The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery
 of a mixed derivative from four independent noisy samples, including a

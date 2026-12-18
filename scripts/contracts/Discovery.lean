@@ -1,9 +1,104 @@
 import Endpoints
 import ThreeBody.EndpointLabels
 import ThreeBody.EndpointLocal
+import ThreeBody.EndpointTrials
+import ThreeBody.EndpointMonomials
 
 namespace Review
 open ThreeBody BlockCheck EndpointDomain EndpointDiscovery
+
+theorem physical_features {b H : ℕ} (m : Monomials b) (u : Tile)
+    (box : ∀ x, u.contains x → ‖x‖ ≤ (m.K:ℝ))
+    (P : MvPolynomial BlockArc.Physical ℝ) (degree : P.totalDegree ≤ m.D)
+    (size : ∀ e, |P.coeff e| ≤ 2^H) :
+    m.features.RegularOn u ∧ ∃ f : Functional b, (∀ i, |f (Pi.single i 1)| ≤ 2^H) ∧
+      ∀ x, f (m.features.φ x) = MvPolynomial.eval (fun i => x i / (m.K:ℝ)) P :=
+  ⟨m.regular box,m.functional P,m.represent degree size⟩
+
+-- No grid, motion witness, gain or real-test correctness hypothesis.
+-- First success is a mathematical index, not a runtime guarantee.
+theorem discovery_domain (q : Query) :
+    (∃ x v, motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) ↔
+      ∃ j, (∀ i < j, ¬ Pass q (Mesh.trial truth q i)) ∧ Pass q (Mesh.trial truth q j) ∧
+        predicts q (Mesh.trial truth q j).answer := by
+  constructor
+  · rintro ⟨x,v,h⟩
+    obtain ⟨j,miss,ok,_⟩ := (Mesh.first q truth truth_exact).mp ⟨x,v,(arc ..).mpr h⟩
+    exact ⟨j,miss,ok,domains _ _ ok⟩
+  · rintro ⟨_,_,_,x,v,h,_⟩
+    exact ⟨x,v,h⟩
+
+-- Spell out the margin assumptions independently: adding a success,
+-- selector, label or trajectory premise to Promise must break this check.
+theorem from_margins {b c n : ℕ} (g : Grid b c n) (q : Query)
+    (C W : ℕ → Set EndpointForms.State) (A : ℕ → EndpointForms.State → EndpointForms.State)
+    (L : ℝ) (test : Test) (truthful : Exact test)
+    (mass : ∀ i, 0 < q.m i)
+    (apart : ∀ i j, i ≠ j → 0 < q.square i j)
+    (step : BlockLearn.Cell.Safe q.m (q.T / 2^g.m) g.R)
+    (size : (g.R:ℝ) ≤ 2^g.B)
+    (room : ∀ x ∈ W 0, PredictionTarget.Regular (inflate x) ∧ ‖inflate x‖+1 ≤ (g.R:ℝ))
+    (cell : ∀ x ∈ W 0, A 0 x =
+      EndpointForms.view (PredictionTarget.realStep q.m (q.T / 2^g.m) (inflate x)))
+    (flow : ∀ j < g.m, ∀ x ∈ W (j+1), A (j+1) x = A j (A j x))
+    (nest : ∀ j < g.m, W (j+1) ⊆ W j)
+    (collar : ∀ j ≤ g.m, ∀ x ∈ C j, ∀ y, dist y x ≤ g.r 0 → y ∈ W j)
+    (middle : ∀ j < g.m, ∀ x ∈ W (j+1), ∀ y, dist y (A j x) ≤ g.r 0 → y ∈ W j)
+    (one : 1 ≤ L)
+    (gain : ∀ j < g.m, ∀ x ∈ W j, ∀ y ∈ W j, dist x y ≤ 4*g.r g.m →
+      dist (A j x) (A j y) ≤ L * dist x y)
+    (scale : ∀ j < g.m, 8*L*g.r j ≤ g.r (j+1))
+    (tail : (g.R:ℝ)*(1/2^g.order) ≤ g.r 0 / 8)
+    (final : g.r g.m ≤ 1/(100*2^q.p))
+    (reserve : 1000*((b:ℝ)+1)*(L+1)*
+      ((32*((b:ℝ)+1)*(L+1))^g.m * (1/2^g.bits)) ≤ g.r 0)
+    (mapBox : ∀ i, g.maps.RegularOn (g.tile i))
+    (guardBox : ∀ i, g.guards.RegularOn (g.tile i))
+    (cover : ∀ j ≤ g.m, ∀ x ∈ W j, ∃ i, (g.tile i).contains x)
+    (outer : ∀ j < g.m, ∀ x ∈ g.enlarged C A j, ∃ i, (g.tile i).contains x)
+    (width : ∀ j ≤ g.m, ∀ i k, ∃ P : Functional b, Height P g.F ∧
+      ∀ x ∈ W j, (g.tile i).contains x → |P (g.maps.φ x) - A j x k| ≤ 1/2^g.bits)
+    (sep : ∀ j < g.m, ∀ i, (∃ y ∈ g.enlarged C A j, (g.tile i).contains y) →
+      ∀ x ∉ C j, (g.tile i).contains x → ∃ P : Functional c, Height P g.H ∧
+        (∀ y ∈ g.enlarged C A j, (g.tile i).contains y → |P (g.guards.φ y)| ≤ 1) ∧
+        6*c+1 < |P (g.guards.φ x)|)
+    (D : EndpointForms.Mask)
+    (root : EndpointForms.region D ⊆ C g.m)
+    (launch : (fun i => EndpointRelation.start q (.inl i)) ∈ EndpointForms.region D) :
+    let data := g.record test q D
+    data.stages.length = g.m + 1 ∧ Pass q data ∧ predicts q data.answer := by
+  have h : g.Promise q C W A L := ⟨mass,apart,step,size,room,cell,flow,nest,collar,middle,
+    one,gain,scale,tail,final,reserve,mapBox,guardBox,cover,outer,width,sep⟩
+  have pass := h.construct truthful root launch
+  exact ⟨List.length_ofFn,pass,domains _ _ pass⟩
+
+-- Even if there is no carrier, no gain bound and no truthful oracle.
+theorem real_queries {b c n : ℕ} (g : Grid b c n) (r j : ℕ)
+    (box : ∀ i, (g.tile i).radius ≤ 2^r)
+    (maps : g.maps.J ≤ 2^j) (guards : g.guards.J ≤ 2^j)
+    (mapUnit : ∀ i, g.maps.RegularOn (g.tile i))
+    (guardUnit : ∀ i, g.guards.RegularOn (g.tile i))
+    (q : Query) (D : EndpointForms.Mask) :
+    let cost := fun (b a s : ℕ) => (n+1) *
+      (1 + (b*b+a*b) * (1 + (r+(s+(j+(b+b+(b*b+a*b)))+1)+1) * 2^18))
+    let M := cost b (g.F+g.bits) g.bits
+    let G := cost c g.H g.guardBits
+    Questions ((g.m+1) * (g.m*(M+G)+M)+M) (fun test => g.record test q D) :=
+  g.questions box maps guards mapUnit guardUnit q D
+
+-- Count the failed attempts too, with a separate Boolean acceptance
+-- function. The bound counts intersections, not acceptance or bit work.
+theorem failed_trials (q : Query) (verify : Data → Bool)
+    (checker : ∀ d, verify d = true ↔ Pass q d)
+    (x v : History)
+    (h : motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) :
+    ∃ i, Mesh.scan verify q i truth = none ∧
+      Mesh.scan verify q (i+1) truth = some (Mesh.trial truth q i) ∧
+      predicts q (Mesh.trial truth q i).answer ∧
+      Questions (∑ j ∈ Finset.range (i+1), Mesh.charge j) (Mesh.scan verify q (i+1)) := by
+  obtain ⟨i,miss,hit,pass,_⟩ :=
+    Mesh.success q truth truth_exact verify checker ⟨x,v,(arc ..).mpr h⟩
+  exact ⟨i,miss,hit,domains _ _ pass,Mesh.scan_queries ..⟩
 
 -- A label is the result of the recursion, including its rounded second
 -- start. Count calls even at hits, without assuming a successful record.
