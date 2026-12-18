@@ -36,6 +36,7 @@ import ThreeBody.EndpointLeaf
 import ThreeBody.EndpointPeak
 import ThreeBody.EndpointLadder
 import ThreeBody.EndpointGuard
+import ThreeBody.EndpointAtlas
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
@@ -203,6 +204,12 @@ open ThreeBody
 #print axioms EndpointGuard.compose
 #print axioms EndpointGuard.quotient
 #print axioms EndpointGuard.oscillations
+#print axioms EndpointAtlas.chord
+#print axioms EndpointAtlas.match_step
+#print axioms EndpointAtlas.restore
+#print axioms EndpointAtlas.transport
+#print axioms EndpointAtlas.refine_bound
+#print axioms EndpointAtlas.refine
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise

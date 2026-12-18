@@ -25,6 +25,14 @@ directions without that extra hypothesis?
 [Lean reductions](ThreeBody/EndpointArea.lean) ·
 [Comparison](PRIOR_WORK.md#tb-110--second-derivatives-from-a-thin-endpoint-fit).
 
+**TB-112 · Find the static neighbourhoods.** [R20e](research/R20e.md)
+refines a coarse graph using the launch and short steps. Rapid
+coverage with controlled normal growth turns these local tests into
+global accuracy. Only the proof uses the visits. Can a prediction
+avoid recovering the whole carrier when coverage is slow?
+[Lean refinement](ThreeBody/EndpointAtlas.lean) ·
+[Comparison](PRIOR_WORK.md#tb-112--recovering-a-carrier-from-a-pinned-graph).
+
 **TB-108 · Shared endpoint proofs.** [R20a §6](research/R20a.md#6-scope)
 tracks the proof used by R20b/c and R19c/e. The learner, outer tables and
 descent now imply signed acceptance under explicit local hypotheses.
@@ -37,8 +45,7 @@ they still build and run through the audit.
 shows that a unit response can require exponential real sign complexity
 in analytic Hamiltonian dynamics. For Newtonian motion a scalar guard
 can replace direction fits under a normal metric hypothesis. Can
-real growth give such guards, and can the search discover the static
-neighbourhoods it needs?
+real growth give such guards?
 [Lean composition](ThreeBody/EndpointGuard.lean) ·
 [Comparison](PRIOR_WORK.md#tb-107--bounding-distance-instead-of-fitting-the-response).
 
