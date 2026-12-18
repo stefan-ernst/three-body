@@ -38,6 +38,8 @@ import ThreeBody.EndpointPeak
 import ThreeBody.EndpointLadder
 import ThreeBody.EndpointGuard
 import ThreeBody.EndpointAtlas
+import ThreeBody.EndpointSearch
+import ThreeBody.EndpointCompression
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
@@ -69,6 +71,8 @@ import ThreeBody.ReturnChain
 import ThreeBody.ReturnConnection
 import ThreeBody.ReturnPromise
 import ThreeBody.ReturnSampling
+import ThreeBody.ReturnRigidity
+import ThreeBody.ReturnFlight
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -212,6 +216,21 @@ open ThreeBody
 #print axioms EndpointAtlas.transport
 #print axioms EndpointAtlas.refine_bound
 #print axioms EndpointAtlas.refine
+#print axioms EndpointPolynomial.denote_jet
+#print axioms EndpointSquare.output
+#print axioms EndpointSquare.charge
+#print axioms EndpointSquare.Plan.sound
+#print axioms EndpointSquare.Plan.complete
+#print axioms EndpointSquare.first
+#print axioms EndpointSquare.sound
+#print axioms EndpointSquare.complete
+#print axioms EndpointSquare.exact_domain
+#print axioms EndpointSquare.representation
+#check EndpointCompression.build_length_ge_succ
+#print axioms EndpointCompression.build_length_ge_two
+#print axioms EndpointCompression.build_length_ge_succ
+#check EndpointCompression.cost_length_ge_succ
+#print axioms EndpointCompression.cost_length_ge_succ
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise
@@ -562,6 +581,24 @@ open ThreeBody
 #print axioms ReturnSampling.norming
 #print axioms ReturnSampling.uniform_return
 #print axioms ReturnSampling.average
+#print axioms ReturnRigidity.shorter
+#print axioms ReturnRigidity.slope
+#print axioms ReturnRigidity.descend
+#print axioms ReturnRigidity.modulus
+#print axioms ReturnRigidity.jets
+#print axioms ReturnRigidity.divisor
+#print axioms ReturnRigidity.boundary
+#print axioms ReturnRigidity.improve
+#print axioms ReturnGroup.of_modulus
+#print axioms ReturnGroup.of_visits
+#print axioms ReturnGroup.physical_time
+#print axioms ReturnGroup.restricted
+#print axioms ReturnGroup.constrained
+#print axioms ReturnGroup.section_at
+#print axioms ReturnGroup.on_closure
+#print axioms ReturnGroup.propagated
+#print axioms ReturnGroup.from_launch
+#print axioms ReturnGroup.flight
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common

@@ -16,11 +16,19 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-114 · Full ordinary domain in Lean.** [R20f](research/R20f.md)
+squares a polynomial map and its safety observables before evaluation.
+The [executable search](ThreeBody/EndpointSearch.lean) succeeds exactly
+on ordinary signed rational dates and converges to all 18 coordinates.
+Can the expanded polynomials be compressed with a proved bit bound?
+[Independent checks](scripts/contracts/Endpoints.lean) ·
+[Comparison](PRIOR_WORK.md#tb-114--signed-polynomial-search-without-a-covering-rate).
+
 **TB-112 · Find the static neighbourhoods.** [R20e](research/R20e.md)
 refines a coarse graph using the launch and short steps. Rapid
 coverage with controlled normal growth turns these local tests into
-global accuracy. Only the proof uses the visits. Can a prediction
-avoid recovering the whole carrier when coverage is slow?
+global accuracy. Only the proof uses the visits. Can an efficient
+prediction avoid recovering the whole carrier when coverage is slow?
 [Lean refinement](ThreeBody/EndpointAtlas.lean) ·
 [Comparison](PRIOR_WORK.md#tb-112--recovering-a-carrier-from-a-pinned-graph).
 
@@ -32,6 +40,14 @@ ordinary signed rational query with classical real tests. The binary
 cost proof is open. [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.
+
+**TB-115 · Expanded endpoint lists blow up.** [R20g](research/R20g.md)
+shows the literal flat-list `EndpointSquare.build` already has at least
+`2^(2^(2^j))` terms after `j+1` squarings on the scalar quadratic map
+`x ↦ x + x²`. A polynomial endpoint-search cost needs a different
+representation or additional structure.
+[Lean](ThreeBody/EndpointCompression.lean) ·
+[Comparison](PRIOR_WORK.md#tb-115--expanded-endpoint-lists-cannot-have-a-polynomial-term-bound).
 
 **TB-107 · Bound distance without fitting a rotation.** [R20d](research/R20d.md)
 shows that a unit response can require exponential real sign complexity
@@ -86,15 +102,13 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16h](research/R16h.md)
-reduces [R16g](research/R16g.md) at isotropic rank equality to
-polylogarithmic tangent growth and one high state derivative at
-doubling times. It removes axial rotation at nonzero spin on a
-saturated carrier. What forces the state bounds, and what controls
-an unpaired residual without an invariant line?
-[Lean volume estimate](ThreeBody/ReturnVolume.lean) ·
-[Angular variation](ThreeBody/ReturnSpin.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--which-response-derivatives-survive-reduction).
+**TB-98 · Comparing nearby returns.** [R16j](research/R16j.md)
+checks a continuous group law for signed flights in Lean under
+explicit carrier, variation and coverage assumptions. Can one derive
+the extra premises or recover common polynomial fits from weaker
+data? [R16i](research/R16i.md)'s analytic upgrade remains unverified.
+[Signed contract](scripts/contracts/Rigidity.lean) ·
+[Comparison](PRIOR_WORK.md#tb-98--checked-orbit-addition-from-forward-bounds).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
