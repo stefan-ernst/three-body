@@ -6,6 +6,7 @@ import ThreeBody.BlockTaylor
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
+import ThreeBody.ChartPromise
 import ThreeBody.ClippedDomain
 import ThreeBody.ClusterWindow
 import ThreeBody.ClockPole
@@ -89,6 +90,45 @@ open ThreeBody
 #print axioms BlockLearn.Slack.tube
 #print axioms BlockLearn.launch_error
 #print axioms BlockLearn.Cell.endpoint_error
+
+#check Chart.Tubes.mk
+#check Chart.common
+#check Chart.promise
+#check Chart.physical
+#check Chart.mesh_promise
+#check Chart.Tubes.fit
+#print axioms Chart.coeff_le_mass
+#print axioms Chart.mass_mul
+#print axioms Chart.mass_prod
+#print axioms Chart.eval_le_mass
+#print axioms Chart.Bits.concentration
+#print axioms Chart.weights
+#print axioms Chart.combine
+#print axioms Chart.assign
+#print axioms Chart.glue
+#print axioms Chart.analytic_normal_coeff
+#print axioms Chart.two_radius
+#print axioms Chart.derivative_bound
+#print axioms Chart.radial_coeff
+#print axioms Chart.ambient
+#print axioms Chart.disk_room
+#print axioms Chart.tracking_le
+#print axioms Chart.mesh_le
+#print axioms Chart.start_room
+#print axioms Chart.chart_room
+#print axioms Chart.growth_bound
+#print axioms Chart.tail_cost
+#print axioms Chart.cost_polynomial
+#print axioms Chart.Atlas.bounded
+#print axioms Chart.Atlas.truncate
+#print axioms Chart.common
+#print axioms Chart.Tubes.component
+#print axioms Chart.Tubes.ball
+#print axioms Chart.Tubes.box_bound
+#print axioms Chart.Tubes.fit
+#print axioms Chart.promise
+#print axioms Chart.physical
+#print axioms Chart.mesh_promise
 
 #print axioms TorusBlocks.fiber_iff
 #print axioms TorusBlocks.finite_fiber

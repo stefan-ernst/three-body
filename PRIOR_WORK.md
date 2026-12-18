@@ -163,6 +163,70 @@ grid implication and the two Taylor estimates. The assembly and
 cost proof remain on paper. This counts launches at each depth,
 without averaging the work or obtaining one infinite-time example.
 
+## TB-68 · From two analytic radii to a common block polynomial
+
+**Before implementation, 18 December 2026.** Use the TB-70 interface:
+sup norm in `BlockArc.Z`, inputs divided by a fixed `2^box`, one
+vector of real multivariate polynomials per launch, sign, duration,
+horizon and precision, shared over the entire union of eligible balls.
+Only the bounds and coordinate scale are uniform across launches;
+[R17](research/R17.md) explains why that order matters.
+
+- [R16a §5](research/R16a.md), [R16c §4](research/R16c.md) and
+  [R16d §§5–6](paper/recenter.pdf) give the two-radius proof on paper.
+  [Recenter.normal_tail](ThreeBody/Recenter.lean) and
+  [PlanetaryBlocks.chart_bound](ThreeBody/PlanetaryBlocks.lean) treat
+  one line at a time. [TorusBlocks.glue](ThreeBody/TorusBlocks.lean)
+  assumes the weight tails. [Mathlib Bernstein](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecialFunctions/Bernstein.lean)
+  uses variance for qualitative convergence; inverse degree error
+  would not pay for exponentially large values far from a chart.
+- [On the rates of pointwise convergence for Bernstein polynomials,
+  Theorem 1](https://arxiv.org/abs/2411.10135) uses binomial tails
+  for functions constant on an interval. [Pelekis–Ramon–Wang](https://arxiv.org/abs/1503.02284)
+  develop the exponential moment method. Here the local data depend
+  on the evaluation point: evaluate each node's *polynomial* there.
+  Only uniform exponential concentration at a fixed radius is needed.
+- [TaylorModels.jl](https://github.com/JuliaIntervals/TaylorModels.jl/blob/master/src/constructors.jl)
+  stores `TaylorModelN` with a domain, center and interval remainder.
+  Reviewed visible branches, forks and recent PRs/issues for related
+  work. The [pin](foundation/three-body-lean) uses Bernstein bounds
+  on one interval (`checks/src/closed_window.py`). Lean code searches
+  for Bernstein/Hoeffding and Cauchy/MvPolynomial found concentration
+  and integration work, not this shared union theorem. Mathlib's
+  `Analysis/Calculus/FDeriv/Analytic`, `Analysis/Analytic/IteratedFDeriv`
+  and `Analysis/Complex/CauchyIntegral` supply the local calculus.
+
+**Decision.** First prove tensor concentration, polynomial degree
+and coefficient one-norm control and the local-to-global reduction.
+For each component use Taylor coefficients in the scalar normal
+direction: a small disk for analytic dependence and growth, radius
+two only at required arguments. Then truncate the analytic sum on
+the fixed ambient box, expanding multilinear forms in coordinates.
+Even a quadratic log-height loss from repeated Cauchy estimates is
+affordable. Compose explicit natural polynomial budgets and check
+the TB-70 promise. Deriving the input tubes from celestial mechanics
+is separate; no chart hypothesis should supply the approximants.
+
+**Sharpening.** Instead of spending only `r/2^D` per derivative
+and discarding the Taylor factorial, spend `r/(D+1)` and keep it.
+Mathlib's [`Real.sum_le_exp_of_nonneg`](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/Exponential.lean)
+then bounds the entire translated coefficient mass by
+`2^b exp((2 dim/r)(D+1))`.
+
+**Result.** [R16-P](research/R16-P.md) proves the implication in
+[Lean](ThreeBody/ChartPromise.lean), including `q.natDegree ≤ 2`
+for the common degree and log-height budget. Tensor localization
+uses a finite signed-bit exponential tilt; the bit strings may
+repeat a node. The normalized coefficients and all cube values
+are controlled by the same one-norm. `Chart.physical` covers
+recentered tracking; `Chart.mesh_promise` uses only the original
+`O(H 2⁻ᴮ)` tracking through `H = 2^floor(B/5)`. Both give the exact
+[TB-70 promise](ThreeBody/BlockPromise.lean), and the rational feature
+row box bound follows from the charts. The exponential sum is a
+proof of existence. Neither the constructor nor its bit complexity
+is inferred from enumerating those terms. The physical supply of
+uniform tubes remains an independent hypothesis.
+
 ## TB-72 · Shared time curves on the successful grid
 
 **Before implementation, 18 December 2026.** Does a single library
