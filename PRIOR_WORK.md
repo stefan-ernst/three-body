@@ -77,6 +77,65 @@ checks the matching and gap reductions and observation consequences;
 the physical application is on paper. No exact-input cost lower bound
 or frequency of such pairs follows.
 
+## TB-93 · Stationary elimination at the two ends
+
+**Before implementation, 18 December 2026.** At one fixed signed
+date, can a small regular generating family, or an atlas of them,
+describe the ordinary flow graph? Count auxiliary real variables
+and connected critical sheets, even if selecting a sheet is free.
+
+* [Leok–Zhang (2)–(7)](https://arxiv.org/pdf/1001.1408#page=3)
+  give the type II derivatives and Hamilton–Jacobi equation on a
+  differentiable branch. Their extremum still needs a path.
+  [Mazzucchelli §§1.1–1.2, 3.2, 4](https://arxiv.org/pdf/1507.08344)
+  gives Chaperon's stationary composition for small factors and
+  inertia/iteration theory for fixed points. The small-factor
+  construction is local here (singular potential). The question is
+  about **any** regular replacement, with free distinct endpoint
+  variables, not the inertia of one uncompressed factorization.
+  [Gootjes-Dreesbach Prop. 3.28](https://arxiv.org/pdf/2104.07415)
+  computes a `2n` index change for a family generating one Reeb
+  turn. We need a bound across launches at one Newtonian date.
+* [Albouy–Ureña Thm 2.2](https://arxiv.org/pdf/2302.06013)
+  counts Kepler arcs per half-turn type at prescribed positions.
+  [PyKEP](https://github.com/esa/pykep/blob/631c6ed33866e3df19f42b4609635349deafb6e0/src/lambert_problem.cpp#L100-L163)
+  caps revolutions and stores `2N+1` numerical solutions. Multiplicity
+  alone need not cost that much when launch momentum is given.
+  [Doron-Arad–Mossel v1 Def. 1, Thm 1](https://arxiv.org/pdf/2612.22767v1)
+  concerns multiplicative distance on varying promised planar rational
+  instances, not chart size or one fixed launch.
+* [Pinned spatial_series, at_time, tail](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialFormula.lean#L48-L70)
+  give a launch series with clock inversion and disk-depth cost.
+  [LaunchVariation.endpoint](ThreeBody/LaunchVariation.lean) checks
+  the [R2](research/R2.md) first variation given a tangent; neither
+  bounds elimination. Mathlib v4.36.0
+  [Signature](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/QuadraticForm/Signature.lean)
+  supplies maximal definite dimensions and the radical identity.
+
+**Plan.** Compare with the exact short-arc action sum along a compact
+path in one sheet. The full Hessian of the difference has constant
+nullity 18; restricting it to the reference internal variables costs
+at most the other family's auxiliary dimension after quotienting by
+the kernel. Force index growth by disjoint vertical variations on
+scaled circular launches. Check the finite inertia and atlas argument
+in Lean. Price explicit sheets separately from implicit branch rules.
+
+**Result and recheck.** [R19 §§2–4](research/R19.md) gives a paper
+bound `Σ(1+k+r) ≥ N` on regular connected sheets at `T=±32N`
+with `N` explicit rational launches and clearance one. Here `k` is
+auxiliary dimension and `r` counts exchanged coordinates.
+[Arnaud–Florio–Roos Thm 3.1](https://arxiv.org/pdf/2207.02155#page=19)
+already identifies the Maslov index with the change of fibre Morse
+index for an embedded critical locus and transverse ends. Use the
+full difference Hessian to compare local lifts directly, including
+singular projections. The [Lean reduction](ThreeBody/EndpointIndex.lean)
+checks linearized matching, inertia, disjoint extension and the grid
+bound given the analytic inputs. The short-action construction and
+Newtonian negative tests remain on paper. Unlike enumerating Lambert
+solutions, the count needs no ambiguity about which flow is correct.
+It charges an expanded atlas; §5 gives a polynomial direct evaluator
+on the tests themselves. Implicit launch-only addressing remains open.
+
 ## TB-90 · One longer arc against direct propagation
 
 **Before implementation, 18 December 2026.** Can the original TB-88

@@ -20,6 +20,7 @@ import ThreeBody.CouplingImpulse
 import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
+import ThreeBody.EndpointIndex
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
@@ -71,6 +72,13 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 open ThreeBody
+
+#print axioms EndpointIndex.matching
+#print axioms EndpointIndex.extend
+#print axioms EndpointIndex.gap
+#print axioms EndpointIndex.sheet
+#print axioms EndpointIndex.atlas
+#print axioms EndpointIndex.grid
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise
