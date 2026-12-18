@@ -63,6 +63,8 @@ import ThreeBody.ReturnPromise
 import ThreeBody.ReturnSampling
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
+import ThreeBody.ReturnSpin
+import ThreeBody.ReturnVolume
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.ReturnSign
@@ -482,6 +484,13 @@ open ThreeBody
 #print axioms VirialClock.speed
 #print axioms VirialClock.invariant
 #print axioms VirialClock.complete
+#print axioms ReturnSpin.split
+#print axioms ReturnSpin.endpoint
+#print axioms ReturnSpin.change
+#print axioms ReturnVolume.paired
+#print axioms ReturnVolume.product
+#print axioms ReturnVolume.entry
+#print axioms ReturnVolume.transfer
 #print axioms ReturnConnection.length_control
 #print axioms ReturnConnection.defect_strip
 #print axioms ReturnConnection.chain
