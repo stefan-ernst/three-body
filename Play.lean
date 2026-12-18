@@ -32,6 +32,7 @@ import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
 import ThreeBody.EndpointPeak
 import ThreeBody.EndpointLadder
+import ThreeBody.EndpointGuard
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
@@ -178,6 +179,13 @@ open ThreeBody
 #print axioms EndpointLadder.projected
 #print axioms EndpointLadder.angle_double
 #print axioms EndpointLadder.drift_double
+#print axioms EndpointGuard.budget
+#print axioms EndpointGuard.floor
+#print axioms EndpointGuard.snap
+#print axioms EndpointGuard.double
+#print axioms EndpointGuard.compose
+#print axioms EndpointGuard.quotient
+#print axioms EndpointGuard.oscillations
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise

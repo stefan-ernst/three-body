@@ -192,6 +192,42 @@ analytic margins and bit work are paper proofs. [R16f](research/R16f.md)
 gives a shared approximation under different hypotheses, not the
 probe-domain discovery needed beyond these cells.
 
+## TB-107 · Bounding distance instead of fitting the response
+
+**Before implementation, 18 December 2026.** [R20c](research/R20c.md)
+uses fits to the residual derivative. Does a real norm bound buy
+these fits, or can the state be certified by another argument?
+
+* [R14d §10](paper/interval-reset.typ) rules out a complex strip
+  for a rotating analytic Hamiltonian pair. Check a **real** level
+  set obstruction using the range of the integrated angle, also
+  for narrow endpoint relations. [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+  bounds sign complexity after eliminating fixed-dimensional witnesses.
+  That example is not Newtonian.
+* [Bochi–Navas Thm 1.1](https://arxiv.org/pdf/1301.5464) gives
+  almost isometric continuous metrics for uniform two-sided
+  subexponential growth. It supplies neither a polynomial description
+  at tolerance inverse in the date nor a search on an unknown carrier.
+  [R14 §6](paper/date-metric.typ) uses separating cuts on a trial
+  torus. Pinned [BJ](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+  at `dcfa48c` prices rational rounding of ellipsoids.
+* [JuliaReach TMJets](https://github.com/JuliaReach/ReachabilityAnalysis.jl/blob/00760867ac82bbf3aa448e34b9d2e5f4c998aa4c/src/Algorithms/TMJets/TMJets21a/post.jl#L29-L50)
+  calls validated integration on the supplied set. Pinned
+  [SpatialFamilyCases.replay](foundation/three-body-lean/ThreeBody/SpatialFamilyCases.lean)
+  folds a list of panels. [EndpointLeaf](ThreeBody/EndpointLeaf.lean)
+  permits a different kind of test: bound a scalar at the two ends
+  of a short physical cell, then double the inequality with the
+  endpoint relation. TB-98 is testing derivatives on paired quotients;
+  TB-104 addresses algebraic laws and TB-105 recovers tangent probes.
+
+**Decision.** On a compact analytic carrier use R20c state width
+alone for fitting values. Enclose *all* near starts in a common
+thin tube, filtering their endpoints by one scalar with a small
+per-cell loss. Try to synthesize it by linear cuts given only static
+tube approximations; derive its existence from a metric on the
+normal quotient. Price separately certificate size, finding a
+certificate, and what is missing under a real norm bound alone.
+
 ## TB-103 · Only the doubling dates
 
 **Before implementation, 18 December 2026.** [R20b](research/R20b.md)
