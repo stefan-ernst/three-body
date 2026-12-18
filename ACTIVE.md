@@ -16,6 +16,16 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-137 · One kick beyond the first clock.** [R20a-drift](research/R20a-drift.md)
+finds a positive `251ε⁴/144256` correction to clockwise drift.
+On paper, two invariant curves confine the actions for all time
+at each fixed order. The resulting forecast reaches `ε⁻⁴` with
+`O(ε²)` state error for sufficiently small kicks. Polynomial maps
+covering even a short arc of nearby starts need degree growing
+linearly with time. Can shrinking domains through the one prescribed
+point avoid this cost? [Lean estimates](ThreeBody/KickDrift.lean) ·
+[Comparison](PRIOR_WORK.md#tb-137--a-fixed-kick-beyond-the-first-phase-correction).
+
 **TB-132 · Below the leading phase error.** [R20a-window](research/R20a-window.md)
 gives all 18 coordinates to any requested precision through
 `|T|ε²≤14` for a rational vertical kick of the Euler circle.
