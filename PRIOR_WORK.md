@@ -65,6 +65,47 @@ Require discrepancy plus uncertainty ≤ `2^-32`. Stop each case at first
 failure, cap or completion; report any counterexample or inconclusive
 result without tuning. Time direct propagation separately.
 
+## TB-85 · Portable one-block replay
+
+**Before implementation, 18 December 2026.** Can independent executable
+Lean check a Go record with exactly the semantics of
+[BlockCheck.check](ThreeBody/BlockCheck.lean), including zero keys,
+while avoiding the expanded lists of [R16-block §6](research/R16-block.md)?
+[Kapela et al.](https://arxiv.org/pdf/2010.07097) and CAPD's
+[C1 solver](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/dynsys/OdeSolver.hpp)
+bound the flow and derivatives of programmable IVPs by validated steps;
+they do not consume a rational kernel. At [dcfa48c](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialFormula.lean#L48-L70)
+the ordinary launch gives a disk series; event membership and a clock
+argument enter evaluation. The [rational decoder](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceFlyoutCoulombImpactProgPhysical.lean#L61-L77)
+interprets a contact computation given physical hypotheses. Neither is
+an executable state record check.
+
+[keplercert](cmd/keplercert/check.go) recomputes bounds in Go;
+[powercert](cmd/powercert/spatial_test.go) separates the launch and
+untrusted tables for [CheckSpatial](CheckSpatial.lean), with a different
+observable. [BlockWire](ThreeBody/BlockWire.lean) proves a left inverse
+on valid bit strings; `get` is total, permits trailing data and does
+not establish canonical framing of hostile input. Following the single
+representation principle of [RFC 8949 §4.2.1](https://www.rfc-editor.org/rfc/rfc8949#section-4.2.1),
+use positional canonical rational text and bounded fixed-width coefficient
+bytes. Bind by exact launch and forecast equality. Trust framing, decoding,
+native execution and resource supervision explicitly, never the proposal.
+
+**Plan.** Prove the singleton-word specialization and a collected scalar
+evaluator against TB-69. Preserve both support and linear sums through
+products, using [Lean 4.36 HashMap lemmas](https://github.com/leanprover/lean4/blob/v4.36.0/src/lean/Std/Data/HashMap/Lemmas.lean).
+Then reuse budget, launch and rounding checks and require exact equality
+with the pasted answer. Test [local_acceptance](ThreeBody/BlockStart.lean)
+only as an interface fixture, including mismatches and corruption.
+For transfer of the same check, predeclare one TB-86 witness and one
+independent launch: same positions, masses `(3,1,2)/16`, velocities
+`(0,0,0),(0,0,1/2),(-1/4,0,1/8)`, `T=-1,p=32`. Use the same orders
+and budgets as TB-86, reversing the field for negative time. Claim:
+both independent replays pass within 300 s, 2 GiB RSS and 32 MiB per
+artifact. Stop per case at failure, cap or success; no search or tuning.
+An implementation defect warrants a corrected check. No inference about
+speed vs integration or coverage of a population.
+
 ## TB-86 · One affordable spatial block
 
 **Before implementation, 18 December 2026.** Can one launch supply a

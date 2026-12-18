@@ -32,11 +32,13 @@ def dot(a, b, n):
     return sum(a[i] * b[n-i] for i in range(n+1))
 
 
-def propose():
-    y = [[x] for x in INITIAL + [isqrt(S*S // g) for g in GAPS]]
+def propose(m16=M16, v8=V8, sign=1):
+    """Same fixed positions; optional second signed launch for TB-85 replay."""
+    initial = [x*S for x in X] + [v*(S//8) for v in v8]
+    y = [[x] for x in initial + [isqrt(S*S // g) for g in GAPS]]
     a = [[[0]*(J+1) for _ in COORD] for _ in COORD]
     for k in range(9):
-        a[k][9+k][0] = S
+        a[k][9+k][0] = sign*S
     # Cache w², w³ and relative position.speed by edge and degree.
     cache = [([], [], []) for _ in EDGES]
     for n in range(D):
@@ -55,7 +57,7 @@ def propose():
                 dv = [y[9+c][t]-y[9+b][t] for t in range(n+1)]
                 radial[n] += dot(dx, dv, n)
                 pull = dot(dx, cube, n)
-                for l, m in ((b, M16[j]), (c, -M16[i])):
+                for l, m in ((b, m16[j]), (c, -m16[i])):
                     force[l] += m*pull
                     jac[9+l][b] -= m*cube[n]*S
                     jac[9+l][c] += m*cube[n]*S
@@ -66,14 +68,14 @@ def propose():
                 jac[h][9+b] += 16*pull
                 jac[h][9+c] -= 16*pull
             jac[h][h] = -48*dot(square, radial, n)
-            w.append(-dot(cube, radial, n) // ((n+1)*S**4))
+            w.append(-sign*dot(cube, radial, n) // ((n+1)*S**4))
         for k in range(9):
-            y[k].append(y[9+k][n] // (n+1))
-            y[9+k].append(force[k] // (16*(n+1)*S**3))
+            y[k].append(sign*y[9+k][n] // (n+1))
+            y[9+k].append(sign*force[k] // (16*(n+1)*S**3))
         if n <= J:
             for l in range(9, 21):
                 for b in COORD:
-                    a[l][b][n] = jac[l][b] // (16*S**3)
+                    a[l][b][n] = sign*jac[l][b] // (16*S**3)
 
     # k[l][i][b][j] is the (l,b) matrix entry at u^i v^j.
     incoming = [[(q, a[q][b]) for q in COORD if any(a[q][b])] for b in COORD]

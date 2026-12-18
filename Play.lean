@@ -2,6 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
+import ThreeBody.BlockReplay
 import ThreeBody.BlockComplete
 import ThreeBody.CappedDate
 import ThreeBody.CellVariation
@@ -77,6 +78,7 @@ open ThreeBody
 #check BlockCheck.sound
 #check BlockCheck.accepts
 #check BlockCheck.local_acceptance
+#check BlockCheck.Collect.replay_eq
 #print axioms BlockArc.continuation
 #print axioms BlockArc.sound
 #print axioms BlockTrain.Net.contract_eq
@@ -86,6 +88,7 @@ open ThreeBody
 #print axioms BlockCheck.sound
 #print axioms BlockCheck.accepts
 #print axioms BlockCheck.local_acceptance
+#print axioms BlockCheck.Collect.replay_eq
 
 #check BlockLearn.Promise
 #check BlockLearn.Plan.call_bound
