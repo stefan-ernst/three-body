@@ -28,8 +28,12 @@ after testing. A failure stops the push. To run all suites while editing:
 python3 scripts/regression.py
 ```
 
-The main suite includes `Grid` and [Endpoints](contracts/Endpoints.lean).
-The latter requires all four endpoint verifiers, including the algebraic
+The main suite includes `Grid`, [Returns](contracts/Returns.lean)
+and [Endpoints](contracts/Endpoints.lean). The return contracts cover
+ordered products, the finite mesh bound, signed physical acceptance
+and termination of the separate rational endpoint search on tori.
+The polynomial running-time target is open.
+`Endpoints` requires all four endpoint verifiers, including the algebraic
 constraint check, to give existence, uniqueness and joint position/velocity
 accuracy on the signed interval. For R20f it also checks the executable
 search against the Cartesian equations in both directions, including

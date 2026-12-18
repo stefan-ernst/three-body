@@ -58,6 +58,41 @@ launch-specific evaluation, analytic compression, or the Newtonian
 endpoint search itself. [Lean](ThreeBody/EndpointCompression.lean) ·
 [R20g](research/R20g.md).
 
+## TB-58 · Signed prediction across repeated returns
+
+**Lean target, 18 December 2026.** Drop the lattice bound in
+[R14a](research/R14a.md) for two frequencies and polynomial real
+variational growth. Require one launch-only machine and a polynomial
+bit bound per fixed launch. This item remains open.
+
+* [Gelfreich–Vieiro Thm 2.10 and Cor. 2.11](https://arxiv.org/pdf/1711.01983)
+  interpolate near-identity maps on a neighbourhood. A small displacement
+  along the section does not bound the off-torus derivative. The
+  [pinned size integral](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/intrinsic_length.md)
+  charges elapsed time on compact orbits.
+* [Costin–Costin Props. 2.1–2.2](https://arxiv.org/pdf/math/0608413)
+  address asymptotic recurrence solutions under root hypotheses.
+  [Bostan–Gaudry–Schost pp. 1777–78](https://mathexp.eu/bostan/publications/BoGaSc07.pdf)
+  count exact base-ring operations on a square-root scale.
+  [FLINT 3.3.1](https://github.com/flintlib/flint/blob/v3.3.1/src/acb_hypgeom/pfq_sum_bs.c)
+  uses binary splitting with unit leaves. We require absolute errors
+  and all contiguous subproducts, at polynomial cost in the digit length.
+* [ReturnBoxes](ThreeBody/ReturnBoxes.lean) and
+  [IntervalReset](ThreeBody/IntervalReset.lean) give local estimates.
+  [BlockArc](ThreeBody/BlockArc.lean) gives signed physical soundness
+  with a kernel bound; [the machine contracts](scripts/contracts/Machine.lean)
+  distinguish checking from construction. Neither supplies the required
+  constructor. Formalize the two-copy cover and the passage from
+  discrete bounds to a signed physical answer. Keep sampling, construction
+  and cost obligations explicit. Only checked Lean proofs count here.
+* For the sampling step, [ReturnSampling.disk and norming](ThreeBody/ReturnSampling.lean)
+  already implement the three-lines and Schwarz estimates for one
+  holomorphic function. Use a cosine parametrization of short intervals
+  and apply them to ordered words acting on real unit vectors. Require
+  a bound on a complex extension of **one** step only. The new
+  [endpoint search](ThreeBody/EndpointSearch.lean) proves termination
+  on ordinary dates but does not give the requested polynomial time.
+
 ## TB-105 · Local probe domains from a coarse endpoint proof
 
 **Before implementation, 18 December 2026.** Can [R19d](research/R19d.md)
