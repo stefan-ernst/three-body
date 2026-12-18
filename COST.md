@@ -287,13 +287,13 @@ not formal runtime theorems about `math/big` or the Lean kernel.
 
 For a fixed launch, precision and integer `T`, the number of search steps
 is at most logarithmic in `2+|T|`. Bit work need not be logarithmic.
-For the [Go replay](README.md#run-a-direct-prediction-go-124-and-lean)
+For the [Go replay](GUIDE.md#run-a-direct-prediction-go-124-and-lean)
 at `T = 2¹⁰⁰`, masses `1,2,5` and `p = 64`, the offset is
 `7134336677672668707524229349517226858218`, with 133 comparisons.
 
 ## Changing shape (TB-20)
 
-**Launch-only evaluation.** The [isosceles launch](README.md#a-triangle-that-changes-shape)
+**Launch-only evaluation.** The [isosceles launch](GUIDE.md#a-triangle-that-changes-shape)
 has rational initial data for rational `0 < μ ≤ 1`. Use only the forward
 ray `t ≥ 0`. The exact half-base acceleration is
 `F(x,y) = −μ/(4x²) − μx/(x²+y²)^(3/2)`. Use the positive square root.
@@ -583,7 +583,7 @@ one file per batch and makes one inexpensive endpoint pass. Each extra
 forecast then needs a fixed number of integer operations, on numbers
 whose bit lengths include the target exponent.
 
-**Experiment.** Use the [replay commands](README.md#recover-the-coefficients-from-launch).
+**Experiment.** Use the [replay commands](GUIDE.md#recover-the-coefficients-from-launch).
 The 28-sweep certificate yields the following common decimal prefixes
 of the two endpoints, truncated at 18 places. Only the full intervals
 are suitable for extrapolation.
@@ -1356,7 +1356,7 @@ This is an analytic order estimate. It answers a question that the
 shot fits leave open: for a specified set of launches, how many
 terms suffice **before** constructing any coefficients?
 
-Use the [three launch tests](README.md#how-many-terms-for-a-spatial-launch)
+Use the [three launch tests](GUIDE.md#how-many-terms-for-a-spatial-launch)
 in the given frame. For rational data one can even avoid searching
 for a scale: let `g` be the minimum over pairs of their largest absolute
 coordinate gap, `b = max |V−5P|`, and `M` the mass sum. A real `R`
@@ -1644,7 +1644,7 @@ and weights `01,02,12`, all scaled by `Q`. Each table starts with its
 height, followed by one row per increasing power of `h`, coefficients
 in increasing powers of `l`. Trailing zeros may be omitted.
 
-Run the [README commands](README.md#certify-a-spatial-distance). For
+Run the [spatial distance commands](GUIDE.md#certify-a-spatial-distance). For
 `spatial.txt` the degree-12 proposal (orders 0 through 12) was 15,251
 bytes, SHA-256 `0db2b7194eead3a7749c366254bc84036abcc3681b9dc20f570ed05a2ff5826c`.
 At `T=1048575`, `p=64`, each rational width was about `9.52912×10⁻²²`.

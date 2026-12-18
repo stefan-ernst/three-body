@@ -15,7 +15,7 @@ pins [flyryan's source at `dcfa48c`](https://github.com/flyryan/three-body-lean/
 The [Lean bridge](https://github.com/stefan-ernst/three-body/blob/main/foundation/Bridge.lean)
 compares the ordinary equations, including the mass normalization and
 collision-free domain. This is a targeted check, not a full external audit.
-The [project README](https://github.com/stefan-ernst/three-body/blob/main/README.md)
+The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
 The [publication review at `0bcaabf`](paper/publication-review.md) compares
