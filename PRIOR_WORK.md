@@ -23,6 +23,48 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-88 · A launch-only Go forecast
+
+**Before implementation, 18 December 2026.** Can a bounded producer
+instantiate [TB-69](ThreeBody/BlockCheck.lean#L60-L81) for two actual
+queries before replay? [Biscani–Izzo §§2–3](https://arxiv.org/html/2105.00800)
+give the normalized product recurrence and common subexpression reuse
+for smooth explicit ODEs. The numerical step choice does not check a
+two-time residual. [GSL's classical RK4](https://www.gnu.org/software/gsl/doc/html/ode-initval.html#stepping-functions)
+uses step doubling for error estimation; use this principle only in a
+separate Cartesian comparison, not for a proof. At [dcfa48c](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialFormula.lean#L48-L70)
+the disk series exists at distinct positions, but inversion needs an
+event and the tail depends on its unknown disk argument. `cmd/powercert`
+has integer convolutions and `cmd/keplercert` checks a distance; neither
+produces this state certificate. Use [Int.Div](https://pkg.go.dev/math/big#Int.Div)
+with positive denominators for floor, including negative coefficients.
+
+Implement [TB-86 §§2–5](research/R16-block.md) once, not [TB-70's
+scheduled search](research/R16-learn.md#14-the-launch-only-machine).
+Scale dyadic masses and state by `S=2^112`, so the full perturbed
+field has denominator `S^5`. Sign the field and Jacobian, solve the
+backward recurrence with exact diagonal, retain zero keys in the four
+collected tests and sample at exact `|T|` before flooring to `p+4` bits.
+Check launch brackets and rounding on the input. Use TB-85 records for
+independent replay. Only actual acceptance gives [sound](ThreeBody/BlockCheck.lean#L154-L174);
+[TB-73](research/R16-integration.md) prices another program on a
+positive fraction of sufficiently fine grids, not this attempt.
+
+**Bounded verification.** A = TB-86 §1. Independently choose B with
+masses `(1/4,1/8,1/8)`, positions `(-1,0,0),(1,0,0),(0,2,1)`,
+velocities `(0,-1/4,0),(0,1/4,0),(1/8,0,-1/4)`, `T=-13/16,p=32`.
+Claim: both pass, including independent replay of the saved answers,
+within 120 s production, 300 s replay, 2 GiB RSS each and 32 MiB per
+certificate. One 96/48/36 attempt per query. Save forecasts before
+independent checks. Require rejection of an inadequate budget and
+swapped launch. Compare with direct binary64 Cartesian RK4 at the exact
+dyadic dates, 64/128/256 equal steps from launch. Require successive
+Euclidean differences to shrink by at least four or reach `10^-13`;
+charge the entire last difference plus `10^-13` as empirical uncertainty.
+Require discrepancy plus uncertainty ≤ `2^-32`. Stop each case at first
+failure, cap or completion; report any counterexample or inconclusive
+result without tuning. Time direct propagation separately.
+
 ## TB-86 · One affordable spatial block
 
 **Before implementation, 18 December 2026.** Can one launch supply a
