@@ -311,6 +311,68 @@ linear estimate for independent reciprocal offsets was used. The
 [optional bridge](kam/Prediction.lean) needs those estimates, TB-71
 data and the three TB-70 subroutines. [Proof map](research/R16-integration.md).
 
+**TB-73 v5 plan before implementation.** Can one prove both long
+estimates from one-cell derivatives, without assuming a bound for
+an entire orbit? [Figueras–Haro Prop. 2.9, (2.10–11)](https://arxiv.org/pdf/2304.10205)
+reduces the linearization at an invariant ergodic torus in a symplectic
+frame to a shear. It uses a Lagrangian completion; it does not control
+independent reciprocal errors. [R16a §1](research/R16a.md) splits off
+the transverse rotation pair. [Recenter.offset_rate](ThreeBody/Recenter.lean)
+gives a constant on complex lifted arcs, but not yet a one-cell derivative
+identity. [TaylorIntegration.jl](https://github.com/PerezHz/TaylorIntegration.jl/blob/9f64c6a057096f74dff2df40d5aa94deeb6d3fc9/src/integrator/jetcoeffs.jl)
+computes finite jets along steps and the foundation `dcfa48c`
+`SpaceLocalCartesian` reads a validated trajectory. Neither supplies
+a time-independent chart estimate. Use Mathlib `fc4f59e5`'s chain rule,
+`Chart.derivative_bound` and the checked complex `quadratic_tail`.
+
+Split a local chart into phase (five angles and three translations),
+middle (five duals, two transverse variables and center velocity),
+and three reciprocal offsets. In moving coordinates the step fixes
+`(a,0,0)`, its derivative preserves the last row and preserves the
+middle row on zero-offset vectors. Taylor-expand **only in the last
+two blocks**, at the current `a`. For `N` cells, allow sizes proportional
+to `N⁻¹,N⁻²,N⁻³`. The quadratic error is `O(N⁻⁴)`, summable even
+in the last row if the prefactor is small. This would avoid needing
+nonlinear conservation of the offsets. For graph derivatives the last
+component starts at zero, hence only a linear shear accumulates.
+Prove the discrete bounds and chain rule first, then identify the
+one-step conditions still requiring a physical proof.
+
+**Real-slice refinement.** Use the v4 line identity argument in eight
+variables with arbitrary complete output. Mathlib
+`AnalyticOnNhd.fderiv` and continuous linear evaluation allow the
+same proof for derivative rows. Form the step by composing a local
+parametrization, the actual cell and the next inverse. Use Cauchy
+bounds on nested balls to move its origin by a complex phase. It
+should then suffice to check the shear only on the real slice of
+the fixed layer. Unlike the linear reduction of Prop. 2.9 this
+requires a uniform two-sided analytic coordinate neighborhood;
+the first-order identities alone do not supply its radius.
+
+**Reciprocal row before implementation.** [R16d](research/R16d.md)
+and `Recenter.offset_constant` use `w⁻²−q` when `w` never vanishes.
+To establish that fact directly for `Cell.Arc`, freeze the initial
+offset `b` and propagate `w²(q+b)−1` instead. Its derivative is
+`−2w²(q′/2)` times itself. Mathlib `Analysis/ODE/Gronwall.lean`
+(`eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right`) applies
+on one compact real cell with no specified cofactor bound. This
+avoids any assumption of complex IVP existence or clearance of the
+perturbed reciprocal throughout the cell. Then use the real-slice
+identity at the cell start. A truncated time jet, or the validated
+physical trajectories in `SpaceLocalCartesian`, would not give this
+identity for independently varied starts.
+
+**Version 5 result.** The [signed-cell defect](ThreeBody/PredictionBias.lean)
+and [complex germ](ThreeBody/PredictionInvariant.lean) conserve the
+three offsets with only initial nonvanishing and the cell box condition.
+The [weighted induction](ThreeBody/PredictionWeights.lean) even permits
+quadratic error in the last row. [Geometry.frames](ThreeBody/PredictionGround.lean)
+and [CellFrames.dynamics](ThreeBody/PredictionFrames.lean) reduce both
+long-time estimates to uniform local coordinates with a real-layer
+derivative identity for the middle ten components. Prop. 2.9 is not
+itself a proof of this chart for the undamped Newtonian lift. See
+[the proof map](research/R16-integration.md#version-5-a-one-cell-test-for-both-long-estimates).
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,

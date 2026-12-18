@@ -1,7 +1,7 @@
 module
 
 public import SpatialKAM
-public import ThreeBody.PredictionOffset
+public import ThreeBody.PredictionGround
 import Mathlib.Tactic.FinCases
 
 /-! Optional TB-71 → TB-73 bridge. See research/R16-integration.md
@@ -109,5 +109,20 @@ theorem of_planetary_dynamics (d : Secular) (A : SpatialKAM.Chart d)
 #print axioms physical_turns
 #check of_planetary_dynamics
 #print axioms of_planetary_dynamics
+
+/-- Version 5. The remaining geometric test is local to the physical
+torus. The bound on signed iterates and the tangent estimate are conclusions. -/
+theorem of_planetary_geometry (d : Secular) (A : SpatialKAM.Chart d)
+    (cols : BlockLearn.Binary.Trial.Columns) (out : BlockLearn.Binary.Trial.Readout)
+    (check : BlockLearn.Binary.Trial.Verifier)
+    {cap : ℝ} (hc : 0 < cap)
+    (geom : ∀ μ : ℚ, 0 < μ → (μ : ℝ) < cap →
+      ∀ w K, Physical μ w K → Geometry μ K w) : R16c := by
+  apply of_planetary_dynamics d A cols out check hc
+  intro μ hm small w K phys
+  exact ((geom μ hm small w K phys).frames (physical_turns phys) (physical_image phys 0)).dynamics
+
+#check of_planetary_geometry
+#print axioms of_planetary_geometry
 
 end ThreeBody.PredictionTarget

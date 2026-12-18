@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [R16c](R16c.md) · [R16d v2](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem)
 
-**TB-73, version 4, 18 December 2026** · [Version 3](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/research/R16-integration.md) · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
+**TB-73, version 5, 18 December 2026** · [Version 4](https://github.com/stefan-ernst/three-body/blob/1c224dd8e1635e9527a0d0fa9945f2872938866c/research/R16-integration.md) · [Version 3](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/research/R16-integration.md) · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
 Can the real planetary family,
 uniform local approximation and a finite verifier yield an unconditional
 Lean theorem for exact rational launches? The closed proposition is
@@ -128,7 +128,7 @@ and `g` for the reciprocal graph of its centered state divided by
    on this fixed complex phase ball. No global complex solution or
    analytic continuation in time is assumed.
 
-### The remaining nonlinear estimate
+### First exit
 
 [`LocalDynamics`](../ThreeBody/PredictionOffset.lean) asks for arbitrarily
 large `k` and, for each such strip, arbitrarily fine depths `d`. At each
@@ -148,6 +148,75 @@ for `k ≥ 2`. [The germ reduction](../ThreeBody/PredictionGerm.lean)
 transfers these bounds to the ambient patches, allowing `b` to vary
 with the phase before taking the compact cover. The other estimate
 in `LocalDynamics` is `Tangent` below, at the chosen real launch only.
+
+## Version 5: a one-cell test for both long estimates
+
+The new question is whether every physical torus has
+[`Geometry`](../ThreeBody/PredictionGround.lean). Use a chart `D_t` at
+real angle `t`, with coordinates `(a,y,o)` of dimensions `8,10,3`.
+The sliding layer `(a,0,0)` is the torus with its five angles shifted
+and its three positions translated by the same vector. The ten middle
+variables are intended for the five dual variables, two transverse
+directions and three components of center velocity. The final three
+coordinates are reciprocal offsets. The [atlas](../ThreeBody/PredictionAtlas.lean)
+requires holomorphic `D_t` and local inverse `P_t` with uniform radii
+and bounds, independent of the horizon. `Ground` and `Calibrated`
+identify the layer and the last three coordinates on real germs.
+
+For arbitrarily fine dyadic depths, both signs and every real `t`, put
+`U = P_{t+h w} ∘ S_h ∘ D_t`. The additional test is
+
+```
+for all sufficiently small real a and all complex u with u.o = 0,
+    (DU(a,0,0) u).y = u.y.
+```
+
+This is the missing `MiddleTest`. It is a derivative identity at a real
+point, with no bound over a growing interval. Compare the continuous
+Hamiltonian frame in [Figueras–Haro Prop. 2.9](https://arxiv.org/pdf/2304.10205)
+and the transverse rotation argument in [R16a §1](R16a.md). The
+two other rows and the long estimates follow in Lean as follows.
+
+1. [Independent offsets](../ThreeBody/PredictionBias.lean). For each
+   pair let `q` be the bilinear squared separation, `wₑ` its reciprocal
+   variable and `b` the initial `wₑ⁻²−q`. Along the actual real cell
+   the polynomial defect `wₑ²(q+b)−1` has derivative `−wₑ² q′` times
+   itself. It stays zero by Gronwall. Thus `wₑ` stays nonzero and `b`
+   is conserved from **any** start with that reciprocal nonzero.
+   [Analytic continuation](../ThreeBody/PredictionInvariant.lean) in
+   initial state gives the same identity for the exact complex step
+   near the reference. This proves [the last derivative row](../ThreeBody/PredictionRows.lean)
+   and [zero offsets for graph tangents](../ThreeBody/PredictionAlignment.lean).
+2. Translation invariance of the physical equations and `sample_orbit`
+   prove `U(a,0,0)=(a,0,0)` for real `a` near zero. [RealFlag.extend](../ThreeBody/PredictionSlice.lean)
+   continues all three identities on the same ball as the analytic
+   step, including its derivative rows. Compactness of the state box
+   gives one step radius. [Rebasing](../ThreeBody/PredictionRebase.lean)
+   at small complex phase shifts costs a fixed factor.
+3. [Normal expansion](../ThreeBody/PredictionFlag.lean). At the
+   **current** `a`, set `b=max(‖y‖,‖o‖)`. For a fixed constant `C ≥ 1`
+   the next sizes are at most
+
+   ```
+   ‖a‖ + C b,    ‖y‖ + C(‖o‖ + b²),    ‖o‖ + C b².
+   ```
+
+   Even a quadratic error in the final row is affordable. Expanding at
+   the original phase would introduce an uncontrolled `‖a‖²` term.
+4. [Weighted induction](../ThreeBody/PredictionWeights.lean). For
+   `N=2ⁿ`, chart radius `R`, put `l=min(R/2,1/(4C))/N`. Start at
+   norm at most `l³/2`. After `j ≤ N` steps bound the whole vector,
+   the normal pair and the offset respectively by `p, l p, l² p`,
+   where `p=l/2+2j C l² ≤ l`. The [initial radius conversion](../ThreeBody/PredictionMoving.lean)
+   uses `H=N/2ᵈ` with depth fixed first. This proves `Excursion`.
+5. [Linear shear](../ThreeBody/PredictionShear.lean). At zero offset
+   the derivative preserves the middle coordinates and adds at most a
+   bounded multiple of their norm to the sliding component per cell.
+   [Differentiate the conjugacy](../ThreeBody/PredictionTransport.lean)
+   and apply the uniform chart bounds to obtain `Tangent` with a
+   constant times `H`. [CellFrames.dynamics](../ThreeBody/PredictionFrames.lean)
+   joins the two arguments. The induction describes proof witnesses,
+   not a step-by-step method of computing the requested state.
 
 ## From discrete bounds to signed flows
 
@@ -262,7 +331,7 @@ the body of a trial.
 
 [The optional bridge](../kam/Prediction.lean) applies the actual
 [TB-71 `spatial_five_tori`](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/kam/SpatialKAM.lean).
-`of_planetary_dynamics` uses `Physical.motion` for ordinariness and
+`of_planetary_geometry` uses `Physical.motion` for ordinariness and
 translation, and its analytic immersion and fiber conditions for the
 complex patches. The theorem chooses the
 rational mass scale and the positive-volume family. Its inputs are:
@@ -270,10 +339,9 @@ rational mass scale and the positive-volume family. Its inputs are:
 - **Planetary data.** Supply a matching `Secular` and `Chart` for
   the spatial moving-Sun problem. See [TB-71's precise missing lemma](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md#the-missing-spatial-lemma).
   The abstract theorem imported from LeanPool is insufficient by itself.
-- **`LocalDynamics`.** For every sufficiently small positive rational
-  mass scale and every physical torus and phase, prove `Excursion` and
-  the first-variation estimate `Tangent`. Exact reference translation
-  alone does not control nearby trajectories.
+- **`Geometry`.** For every sufficiently small positive rational
+  mass scale and every physical torus, construct the uniform calibrated
+  chart with the prescribed sliding layer and prove `MiddleTest`.
 - **Three binary programs.** [TB-70 v6](R16-learn.md#remaining-implication)
   implements control, decoding and scalar assembly. `algorithm_of_programs`
   uses [`Trial.assemble`](../ThreeBody/BlockPack.lean) to obtain the
