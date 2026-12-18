@@ -19,15 +19,18 @@ variable {a : Plan} {q : Query}
 
 /-- The three search parameters can be chosen in this order.
 In particular, increasing precision does not force a new depth. -/
-theorem budgets (q : Query) (box : ℕ) (hb : 1 ≤ box) :
-    ∃ n d, Budget ⟨box,n,d⟩ q := by
+theorem unit_budgets (q : Query) (box : ℕ) (hb : 1 ≤ box) :
+    ∃ n d, |q.T / 2^n| ≤ 1 ∧ Budget ⟨box,n,d⟩ q := by
   let r := 4*(box:ℚ)
-  obtain ⟨n,hn⟩ := pow_unbounded_of_one_lt
-    (20 * |q.T| * EndpointPolynomial.size q.m * r^5) (by norm_num : (1:ℚ) < 2)
+  obtain ⟨n,both⟩ := pow_unbounded_of_one_lt
+    (max |q.T| (20 * |q.T| * EndpointPolynomial.size q.m * r^5)) (by norm_num : (1:ℚ) < 2)
+  obtain ⟨short,hn⟩ := max_lt_iff.mp both
   have tol : 0 < q.tolerance := by unfold Query.tolerance; positivity
   obtain ⟨d,hd⟩ := pow_unbounded_of_one_lt
     ((11*r)^((2:ℕ)^n) / q.tolerance) (by norm_num : (1:ℚ) < 2)
-  refine ⟨n,d,by change (1:ℚ) ≤ box; exact_mod_cast hb,?_,?_⟩
+  refine ⟨n,d,?_,by change (1:ℚ) ≤ box; exact_mod_cast hb,?_,?_⟩
+  · rw [abs_div,abs_of_pos (by positivity : (0:ℚ) < 2^n),div_le_iff₀ (by positivity),one_mul]
+    exact short.le
   · change 5 * (|q.T / 2^n| * EndpointPolynomial.size q.m) * r^5 ≤ 1/4
     rw [abs_div,abs_of_pos (by positivity : (0:ℚ) < 2^n)]
     field_simp
@@ -35,6 +38,11 @@ theorem budgets (q : Query) (box : ℕ) (hb : 1 ≤ box) :
   · change (11*r)^((2:ℕ)^n) * (1/2^d) ≤ q.tolerance
     rw [← mul_div_assoc,mul_one,div_le_iff₀ (by positivity),mul_comm q.tolerance]
     exact ((div_lt_iff₀ tol).mp hd).le
+
+theorem budgets (q : Query) (box : ℕ) (hb : 1 ≤ box) :
+    ∃ n d, Budget ⟨box,n,d⟩ q := by
+  obtain ⟨n,d,_,g⟩ := unit_budgets q box hb
+  exact ⟨n,d,g⟩
 
 private theorem track {z : ℝ → Z} (g : a.Budget q)
     (apart : ∀ i j, i ≠ j → 0 < q.square i j)
@@ -81,8 +89,10 @@ private theorem track {z : ℝ → Z} (g : a.Budget q)
         (by linarith [g.radius.1,g.big])) near
   exact fun k hk => inside k hk.le (follow k hk.le)
 
-theorem complete (q : Query) (ordinary : (q.T:ℝ) ∈ domain q.input) :
-    ∃ a : Plan, a.Test q := by
+/-- One offset suffices simultaneously for all requested precisions. -/
+theorem uniform (q : Query) (ordinary : (q.T:ℝ) ∈ domain q.input) :
+    ∃ b n d : ℕ, |q.T / 2^n| ≤ 1 ∧
+      ∀ p, Test ⟨b,n,d+p⟩ {q with p := p} := by
   obtain ⟨x,v,sol⟩ := ordinary
   have mass (i) : 0 < q.m i := by
     have p : 0 < (q.m i:ℝ) := sol.sol.positive i
@@ -105,14 +115,27 @@ theorem complete (q : Query) (ordinary : (q.T:ℝ) ∈ domain q.input) :
   obtain ⟨t,_,peak⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr (abs_nonneg _)) cz.norm
   obtain ⟨b,hb⟩ := exists_nat_gt (‖z t‖+1)
   have one : 1 ≤ b := by exact_mod_cast (show (1:ℝ) ≤ b by linarith [norm_nonneg (z t)])
-  obtain ⟨n,d,g⟩ := budgets q b one
-  let a : Plan := ⟨b,n,d⟩
+  obtain ⟨n,d,short,g₀⟩ := unit_budgets {q with p := 0} b one
+  refine ⟨b,n,d,short,fun p => ?_⟩
+  let a : Plan := ⟨b,n,d+p⟩
+  let r := {q with p := p}
+  have g : a.Budget r := by
+    refine ⟨g₀.box,g₀.step,?_⟩
+    have fine := g₀.fine
+    simp only [a,r,err,R,B,N,Query.tolerance,pow_zero,mul_one,pow_add] at fine ⊢
+    simpa only [div_div_eq_mul_div, mul_div_assoc,div_div] using
+      div_le_div_of_nonneg_right fine (show (0:ℚ) ≤ 2^p by positivity)
   have stay (s) (hs : s ∈ Icc 0 |(q.T:ℝ)|) : ‖z s‖+1 ≤ (a.B:ℝ) := by
     have bd : ‖z s‖ ≤ ‖z t‖ := peak hs
     simp only [a,B,Rat.cast_natCast]
     linarith
-  exact ⟨a,mass,apart,g.box,g.step,g.fine,a.affordable q
+  exact ⟨mass,apart,g.box,g.step,g.fine,a.affordable r
     (track g apart dz (trace_start f) stay)⟩
+
+theorem complete (q : Query) (ordinary : (q.T:ℝ) ∈ domain q.input) :
+    ∃ a : Plan, a.Test q := by
+  obtain ⟨b,n,d,_,ok⟩ := uniform q ordinary
+  exact ⟨⟨b,n,d+q.p⟩,ok q.p⟩
 
 end Plan
 

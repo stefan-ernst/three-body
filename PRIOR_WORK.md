@@ -231,6 +231,47 @@ analytic margins and bit work are paper proofs. [R16f](research/R16f.md)
 gives a shared approximation under different hypotheses, not the
 probe-domain discovery needed beyond these cells.
 
+## TB-117 · Exact endpoint tables at fixed dates
+
+**Before implementation, 18 December 2026.** Can the same signed
+endpoint and power checks be stored in polynomially many bits in
+precision on each fixed ordinary input, including unsuccessful trials?
+
+* [Van der Hoeven and Schost, §§1–3](https://www.texmacs.org/joris/mmeval/mmeval.html)
+  give multipoint evaluation and interpolation on subsets of tensor
+  grids, counting base-field operations. [Interpolations.jl](https://github.com/JuliaMath/Interpolations.jl/blob/master/src/Interpolations.jl)
+  implements separable weighted indexing. Neither operation counts
+  nor spline reconstruction certify exact signed rational table sizes.
+* Mathlib `Lagrange.eq_interpolate`, [BoxInterpolation](ThreeBody/BoxInterpolation.lean)
+  and [BlockCompose](ThreeBody/BlockCompose.lean) provide the univariate
+  identity, a tensor coefficient example and degree accounting.
+  [BlockTaylorBits](ThreeBody/BlockTaylorBits.lean) prices a formal jet
+  on a common grid. Pinned `dcfa48c` `SpatialForecast` concerns
+  regularized position certificates. [R20f](research/R20f.md) proves
+  continuation but expands lists; concurrent TB-115 exhibits the
+  generic list obstruction on a quadratic map, not a Newtonian lower bound.
+
+**Decision.** Materialize the two maps on negative integer tensor nodes
+independent of the launch. Use formal Taylor tables at the leaf, exact
+Lagrange reconstruction twice per doubling, squaring the degree budget.
+Prove equality for every rational argument. Enumerate order *offsets*
+from the requested precision: compactness fixes one successful index
+for all precisions. Bound binary table lengths by polynomials depending
+on that index. This targets representation size, not uniform bit time.
+For the comparison with TB-115 count terms retaining a given reciprocal
+letter in the literal Newtonian `diffWord`: differentiating that letter
+reintroduces it in each of twelve signed products. This counts syntax
+before cancellations, not monomials in a collected polynomial.
+
+**Recheck.** [R20h](research/R20h.md) proves exact resampling, signed
+physical search and a polynomial in precision for the sum of serialized
+tables through a common stop on every fixed ordinary query. `smaller`
+compares those bits to the actual R20f Newtonian reciprocal leaf. The
+tensor identity is standard; the field-operation estimates above are
+not used to infer a bit bound. The proof prices the specific rational
+wire directly. Uniform cost in the date and binary execution time
+remain open.
+
 ## TB-114 · Signed polynomial search without a covering rate
 
 **Before implementation, 18 December 2026.** Can the scalar-guard
