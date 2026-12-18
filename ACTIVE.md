@@ -215,9 +215,10 @@ actual launch. The proof needs no rational point on a torus.
 
 **TB-71 · Five-torus input.** [R16-kam](research/R16-kam.md) applies
 the checked cylinder theorem to two fast and three secular pairs.
-One fixed spatial chart and its averaged jet suffice for positive
-physical volume at rational masses, including the moving Sun.
-The first missing proof is the regular inverse spatial RPS chart.
+Lean checks the spatial RPS chart through zero inclination, including
+the canonical differential and moving-Sun field. The remaining input
+is a canonical normalization and averaged jet of its explicit
+Newtonian perturbation.
 [Optional Lean build](research/R16-kam.md#reproduce) ·
 [Comparison](PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori).
 

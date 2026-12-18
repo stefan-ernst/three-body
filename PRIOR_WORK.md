@@ -127,6 +127,72 @@ missing in Lean: a common spatial RPS chart and the actual normalized
 Newtonian jet. CP (8.7) controls the separated limit; its estimate
 must be justified in the fixed Kepler coordinates, including μ=0.
 
+**Next step before implementation, 18 December.** Can we recover the
+two inclination pairs analytically even at zero, without assuming
+the spatial chart has full rank? CP (4.3), (4.7)–(4.8), Remark 4.2
+and Appendix A (A.19)–(A.27) give the rotations and angular deficits.
+LeanPool's [Poincare](https://github.com/LeanPool/lean-pool/tree/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Planetary/Poincare)
+`Chart`, `Symplectic`, `Bijective` and `Product` already prove planar
+analyticity, the angular momentum `Λ−Γ`, the lattice fibers and
+nondegenerate differential through zero eccentricity. They take no
+inclinations. The foundation's `SpatialFormula` reads physical motion
+but has no such coordinate input. Use the planar map at fixed unit
+masses. Factor the inclination part through two planar physical
+states. With positive orbital momenta `a,b` and mutual action `r`,
+write `G=a+b−r`. Use a common transverse coefficient for the two
+opposite tilts so their spins sum to `G e₃` before the passive tilt.
+Recover `a,b,G` by norms, read the passive pair from total spin,
+undo that rotation and read the mutual pair from the first spin.
+Check the inverse and differentiate it on an open domain. No node
+angles, division by inclination or orbit samples are needed.
+
+For the domain and Hamiltonian, use `poincare_elements` rather than
+LeanPool's planar circular-tube comparison: the latter bounds planar
+distances, whereas each inclined radius is unchanged and the two
+rotations need not coincide. At unit masses the energy and determinant
+give `Gᵢ² ≤ 2rᵢ` and `rᵢ ≤ 2Iᵢ²` (Gram inequality and vis-viva).
+Thus `4u₀ < l₁` and `R² < l₀` suffice even on the closed cylinder.
+Apply the common rotation to the momentum sum and position difference
+in CP (2.1) to eliminate the passive pair exactly before averaging.
+
+**Differential plan.** CP §4(iii–iv) uses symplectic polar coordinates
+off the exceptional set and extension by regularity. LeanPool's
+`delaunay_liouville` and `delaunay_symplectic` calculate planar columns;
+`poincare_symplectic` handles the planar origin. None covers the
+inclination differential. Instead use the antisymmetric primitive
+`p·dq−q·dp`. For two frozen states with total spin `G e₃`, changing
+their common rotation from `T(w,c,s)` to `T(w',c',s')` contributes
+`G (cc' w·w' + ss') (w₂ w'₁ − w₁ w'₂)` to the polarized primitive.
+At coincidence its coefficient is `2Gc`. Apply this separately to
+the two inner rotations and jointly to the outer rotation. The inner
+coefficients add to one; the outer coefficient is one. Differentiate
+the primitive again and antisymmetrize using Mathlib's
+`ContDiffAt.isSymmSndFDerivAt_of_omega`. This avoids singular angles
+and a density argument; it is a proof of the raw-chart differential,
+not a normal-form computation.
+
+**Vector field.** LeanPool `hamiltonianVectorField_moving` uses
+two components per planet and `hasFDerivAt_inv_planeLength`. Adapt
+the inverse-radius differentiation to `ThreeBody.dot` in three
+components. Test `dH` on arbitrary directions against `canonicalField`
+using the actual `ThreeBody.accel`. Then use LeanPool's
+`symplecticForm_hamiltonianVectorField` on the five active pairs,
+the raw symplectic identity and equal finite dimensions to obtain
+the pointwise push. This calculation must precede the degree-four
+canonical normalization.
+
+**Version 2 result.** [R16-kam](research/R16-kam.md) now checks
+the unnormalized spatial construction through both zero nodes, the
+closed-window estimates, full canonical differential and exact
+Hamiltonian and field identities for every μ. The Cartesian proof
+recovers CP's passive independence without appealing to a singular
+chart. [Assembly](kam/SpatialKAM/Assembly.lean) uses LeanPool's
+`apply_linearField_comp_of_symplectic` to construct the normalized
+`Chart` from a ten-dimensional canonical change and matching averaged
+jet. Its `Normalization` requires the specific Newtonian `P ∘ ψ`;
+the polynomial check cannot supply it. CP §§7–8 still require a
+fixed-splitting average, normalization and torsion proof in Lean.
+
 ## TB-65 · Exact mesh launches near planetary tori
 
 **Question before implementation, 17 December 2026.** For some fixed

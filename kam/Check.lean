@@ -1,6 +1,6 @@
 module
 
-import SpatialKAM
+import SpatialKAM.Assembly
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -74,3 +74,21 @@ private def witness : Secular where
 #print Physical
 #check spatial_five_tori
 #print axioms spatial_five_tori
+
+open SpatialKAM.RPS
+#check Window.safe
+#print axioms Window.safe
+#print axioms regular.inverse_analytic
+#print axioms admissible.chart
+#print axioms admissible.fibers
+#print axioms admissible.spin
+#check admissible.symplectic
+#print axioms admissible.symplectic
+#check admissible.pullback
+#print axioms admissible.pullback
+#check admissible.push
+#print axioms admissible.push
+#print Normalization
+#print axioms Normalization.chart
+#check Normalization.five_tori
+#print axioms Normalization.five_tori

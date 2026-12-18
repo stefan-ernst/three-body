@@ -20,3 +20,4 @@ name = "ThreeBody"
 [[lean_lib]]
 name = "SpatialKAM"
 srcDir = "kam"
+globs = ["SpatialKAM", "SpatialKAM.+"]
