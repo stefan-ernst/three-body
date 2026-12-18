@@ -1,6 +1,7 @@
 module
 
 public import ThreeBody.EndpointRestrictedRules
+public import ThreeBody.EndpointJetSeeds
 
 /-! TB-108. A query-only decision tree, including failed degree trials.
 The height cap on the hidden generators pays for the equation mask.
@@ -113,28 +114,24 @@ theorem baseline (ok : Answers o) (w : Witness q k) (d : ℕ) :
   apply first_hit (Nat.lt_succ_of_le hf)
   exact b.recover (fun _ h => h) ok small
 
-/-- Neither the cofactor system nor the targets nor their separators
-are inputs to the prefix. Degree caps are tried from zero. -/
-theorem first_acceptance {m t r D₀ H N h l : ℕ} {A E : Targets} {z : Answer}
-    (ok : Answers o) (g : Fin l → LocalPoly) (U : Fin l → Fin l → LocalPoly)
-    (short : ∀ i, Storage.Short d d (g i)) (mult : ∀ i j, (U i j).totalDegree ≤ d)
-    (pin : ∀ i, MvPolynomial.aeval (EndpointRelation.start q) (g i) = 0)
-    (law : ∀ i, MvPolynomial.mkDerivation ℚ (vector q.m q.T) (g i) = ∑ j, U i j * g j)
-    (rules : Rules (fun x => ∀ i, MvPolynomial.aeval x (g i) = 0) q m t (2^r) A E z)
-    (ans : ∀ i, BlockLearn.Bits h (z i)) (pos : 0 < N)
-    (cube : ∀ l x y, A l x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r)
-    (sep : Separated (fun x => ∀ i, MvPolynomial.aeval x (g i) = 0) r D₀ H N A E) :
-    let a := max d (allowance m r t D₀ H N h)
+def Result (q : Query) (o : Solver) (a : ℕ) :=
     let u := query.len q + a
     ∃ n ≤ a, (∀ i < n, scan q i o = none) ∧
       Reads (widthCost.eval u) (countCost.eval u) (scan q n) ∧
       ∃ e, scan q n o = some e ∧ Storage.recordWire.len e ≤ (dataCost.comp budget).eval u ∧
         ∃ j ≤ n, wire.len (mask q j) ≤ maskCost.eval j ∧ Equations.Relative q e (zone q j) ∧
-          Correct q.input q.T q.p (fun i => (e.answer i:ℝ)) := by
+          Correct q.input q.T q.p (fun i => (e.answer i:ℝ))
+
+variable {m t r D₀ H N h l : ℕ} {A E : Targets} {z : Answer}
+
+theorem from_zone {K : Z → Prop} (ok : Answers o) (sub : ∀ x, zone q d x → K x)
+    (rules : Rules K q m t (2^r) A E z)
+    (ans : ∀ i, BlockLearn.Bits h (z i)) (pos : 0 < N)
+    (cube : ∀ l x y, A l x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r)
+    (sep : Separated K r D₀ H N A E) :
+    Result q o (max d (allowance m r t D₀ H N h)) := by
   classical
-  intro a u
-  have inc := Equations.captures g U (fun i => (short i).degree) mult pin law
-  have sub (x) (hx : zone q d x) (i) := hx _ ⟨inc i,short i⟩
+  let a := max d (allowance m r t D₀ H N h)
   obtain ⟨_,win⟩ := hit (n := a) (d := d) (q := q) (le_max_left ..)
     (recover ok sub rules ans pos cube sep (le_max_right ..))
   have ex : ∃ n, scan q n o ≠ none := ⟨a,by rw [win]; simp⟩
@@ -142,5 +139,33 @@ theorem first_acceptance {m t r D₀ H N h l : ℕ} {A E : Targets} {z : Answer}
   obtain ⟨e,yes⟩ := Option.ne_none_iff_exists'.mp (Nat.find_spec ex)
   obtain ⟨tree,len⟩ := uniform q (Nat.add_le_add_left le (query.len q))
   exact ⟨_,le,fun i hi => not_not.mp (Nat.find_min ex hi),tree,e,yes,len o e yes,accepted ok yes⟩
+
+/-- Neither the cofactor system nor the targets nor their separators
+are inputs to the prefix. Degree caps are tried from zero. -/
+theorem first_acceptance (ok : Answers o) (g : Fin l → LocalPoly) (U : Fin l → Fin l → LocalPoly)
+    (short : ∀ i, Storage.Short d d (g i)) (mult : ∀ i j, (U i j).totalDegree ≤ d)
+    (pin : ∀ i, MvPolynomial.aeval (EndpointRelation.start q) (g i) = 0)
+    (law : ∀ i, MvPolynomial.mkDerivation ℚ (vector q.m q.T) (g i) = ∑ j, U i j * g j)
+    (rules : Rules (fun x => ∀ i, MvPolynomial.aeval x (g i) = 0) q m t (2^r) A E z)
+    (ans : ∀ i, BlockLearn.Bits h (z i)) (pos : 0 < N)
+    (cube : ∀ l x y, A l x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r)
+    (sep : Separated (fun x => ∀ i, MvPolynomial.aeval x (g i) = 0) r D₀ H N A E) :
+    Result q o (max d (allowance m r t D₀ H N h)) := by
+  have inc := Equations.captures g U (fun i => (short i).degree) mult pin law
+  exact from_zone ok (d := d) (fun _ hx i => hx _ ⟨inc i,short i⟩) rules ans pos cube sep
+
+/-- Only seed heights count. Intermediate derivatives and multipliers
+contribute their degrees, not their coefficient heights. -/
+theorem from_prefixes (ok : Answers o) (g : Fin l → LocalPoly) (length : Fin l → ℕ)
+    (U : ∀ i, Fin (length i+1) → LocalPoly)
+    (closed : ∀ i, JetSeeds.Closes q (g i) (length i) (U i))
+    (short : ∀ i, Storage.Short d d (g i)) (le : JetSeeds.budget q g U ≤ d)
+    (rules : Rules (fun x => ∀ i, MvPolynomial.aeval x (g i) = 0) q m t (2^r) A E z)
+    (ans : ∀ i, BlockLearn.Bits h (z i)) (pos : 0 < N)
+    (cube : ∀ l x y, A l x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r)
+    (sep : Separated (fun x => ∀ i, MvPolynomial.aeval x (g i) = 0) r D₀ H N A E) :
+    Result q o (max d (allowance m r t D₀ H N h)) :=
+  from_zone ok (d := d) (fun _ hx i => hx _ ⟨JetSeeds.seeds closed le _ i,short i⟩)
+    rules ans pos cube sep
 
 end ThreeBody.EndpointDiscovery.Restricted

@@ -203,3 +203,66 @@ selected equations leave enough separation for short inequalities
 at each doubling? An algebraic zero set may contain many states never
 approached by the launch. Polynomial selection does not price the
 original fixed-cap §16 basis or solve this separation question.
+
+## 6. Checked derivative lists and seed-only prediction
+
+**Version 2 · TB-108, review 6970 · Lean.** The finite implication
+in §5 now holds for arbitrary list lengths, including an empty family.
+There are two separate conclusions.
+
+* **Soundness without completeness.** For each rational seed `gᵢ`
+  choose `rᵢ ≥ 0` and rational polynomials `uᵢⱼ`. Verify
+
+  ```
+  (A^j gᵢ)(s) = 0                   (0 ≤ j ≤ rᵢ),
+  A^(rᵢ+1) gᵢ = ∑ⱼ uᵢⱼ A^j gᵢ        (0 ≤ j ≤ rᵢ in the sum).
+  ```
+
+  If the three-state integer violation test guarded by **only the
+  seeds** is unsatisfiable, the proposed answer is correct. This
+  includes ordinary existence, uniqueness and joint physical accuracy
+  for either time sign and zero. No degree bound, span assumption or
+  prior existence of a trajectory is required.
+* **Finite kernel criterion.** Suppose in addition that the seeds
+  have degree at most `D` and span at least the degree-`D` kernel of
+  evaluations of orders `0,…,k` at launch. That kernel equals the
+  kernel of **all** derivative evaluations in the degree window.
+  For each candidate table the seed test passes iff there exists a
+  finite list of degree-`≤D` rational polynomials whose derivatives
+  of every order vanish at launch and whose relative test passes
+  on that same table. This comparison uses formal derivatives.
+
+**Proof.** For each list take the shift matrix with superdiagonal
+ones and the supplied multipliers in the final row. Use §16's
+capture theorem separately for each list with common degree cap the
+largest degree among all rows and matrix entries. The unit-field
+space is contained in every scaled space: multiplying the derivative
+by any rational step preserves product-space membership, including
+at zero. Its scaled zero set therefore implies the seed equations.
+Restrict the accepted table to that smaller set for the propagation
+proof. The shift matrices never need to enter the violation question.
+
+The ideal of polynomial multiples of a list is closed under `A`:
+use the matrix on generators and the Leibniz rule on multiples.
+Evaluation at launch kills this ideal. Hence all derivatives of each
+seed vanish there. For each fixed order the evaluated derivative
+is rational-linear, so it vanishes on their span. The stated finite
+kernel inclusion now proves equality, with no appeal to a plateau
+of dimensions. Every competing list lies in that span. Restricting
+its table to the seed zeros proves one implication; the seeds
+themselves witness the converse.
+
+**Discovery.** [R20a §17](R20a.md#17-learning-inequalities-on-a-hidden-invariant-set)
+also applies if its hidden set is just the seed zeros. In its cap
+`d`, count the degrees of the shift lists and multipliers and the
+heights of the seeds. No bound on the heights of later derivatives
+or multipliers enters the decision count or message lengths. The
+search uses its own short equations; it does not read these lists.
+
+[Prefix proofs](../ThreeBody/EndpointJetSeeds.lean) ·
+[Discovery](../ThreeBody/EndpointRestrictedScan.lean) `from_prefixes` ·
+[Contracts](../scripts/contracts/Discovery.lean) `seed_prediction`,
+`seed_kernel`. The finite span inclusion is a hypothesis. Computing
+and checking the launch kernel, the arithmetic and uniform stopping
+bound, and identifying the formal kernel with analytic germ identities
+remain paper dependencies for the full selector in §1.

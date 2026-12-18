@@ -1660,6 +1660,29 @@ necessarily to the intermediate training set. Basu still concerns
 the expanded questions. Selecting short rows, intermediate bit costs,
 real decisions and deriving the relative geometric promise remain open.
 
+**Before implementation (TB-108, review 6970).** [R20a-jet §§2,4–5](research/R20a-jet.md)
+suggest checking independent finite prefixes of unit-field derivatives.
+[Boreale Thm 1](https://arxiv.org/abs/1708.05377) and
+[Post.py](https://github.com/micheleatunifi/postconditions/blob/cc6e9fff/Post.py#L319-L354)
+test joint ideal stabilization as well as linear constraints.
+[Simmons–Platzer Thm 96](https://arxiv.org/abs/2301.10935) concerns
+the invariant core. The pinned foundation does not check these rational
+lists. Use Mathlib `Submodule.span_induction` and the Leibniz rule
+to prove all-orders vanishing from each checked recurrence. Compile
+the shift rows separately into §16, then use the §17 restriction for
+all signed cells. A successful finite-kernel span should characterize
+the all-derivative kernel; avoid assuming a rank plateau, convergence
+of a series or the external chain bound. This does not verify the
+polynomial stopping and arithmetic costs of the paper selector.
+
+**Result.** [R20a-jet §6](research/R20a-jet.md#6-checked-derivative-lists-and-seed-only-prediction)
+proves seed-only physical soundness for all signed dates, equality
+of the finite and all-order kernels given finite span coverage, and
+table equivalence against every bounded-degree formal identity list.
+`Restricted.from_prefixes` extends §17 to these seeds. Compared with
+the paper algorithm, the jet matrix, coverage computation, analytic
+germ equivalence, cost and termination arguments remain unformalized.
+
 ## TB-122 · The same launch with an exact circle constraint
 
 **Before formalization.** [AA](foundation/three-body-lean/docs/drafts/fast_forecast.md#an-input-precision-obstruction)

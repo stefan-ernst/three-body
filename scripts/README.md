@@ -161,6 +161,10 @@ heights, relative rules and pointwise separation. It requires polynomial
 decision and guard lengths through first acceptance, the guarded
 integer check, full invariant support and physical prediction.
 `relative_local` checks nonvacuity on a signed interval.
+`seed_prediction` requires only evaluated launch zeros and polynomial
+recurrences before checking a table with the seeds alone. `seed_kernel`
+adds finite span coverage and requires all-order kernel equality and
+table equivalence for arbitrary finite formal identity lists.
 The foundation [EulerOrder](contracts/EulerOrder.lean) contract fixes
 the exact rational launch, integer dates and precision 88. It requires
 existence, an order bound for every passing record, and superpolynomial

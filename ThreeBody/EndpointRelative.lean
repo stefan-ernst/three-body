@@ -98,16 +98,25 @@ theorem supported_iff :
   obtain ⟨n,_,g,_,eq,works⟩ := uniform q (step q c) d b
   exact (works c rfl).1.symm.trans (check_iff g _ eq (launch q (step q c) d b))
 
-theorem rescale (q : Query) (d b : ℕ) (ne : h ≠ 0) :
-    learn q h d b = learn q 1 d b := by
+theorem scale (q : Query) (h : ℚ) (p : LocalPoly) : lie q h p = h • lie q 1 p := by
   have vec : vector q.m h = h • vector q.m 1 := by
     funext i; simp [vector,smul_eq_C_mul]
-  have scale (p : LocalPoly) : lie q h p = h • lie q 1 p := by
-    have eq : mkDerivation ℚ (vector q.m h) = h • mkDerivation ℚ (vector q.m 1) := by
-      rw [vec]
-      exact map_smul (mkDerivationEquiv ℚ) _ _
-    change mkDerivation ℚ (vector q.m h) p = h • mkDerivation ℚ (vector q.m 1) p
-    rw [eq]; rfl
+  have eq : mkDerivation ℚ (vector q.m h) = h • mkDerivation ℚ (vector q.m 1) := by
+    rw [vec]
+    exact map_smul (mkDerivationEquiv ℚ) _ _
+  change mkDerivation ℚ (vector q.m h) p = h • mkDerivation ℚ (vector q.m 1) p
+  rw [eq]; rfl
+
+theorem unit_le (q : Query) (h : ℚ) (d b : ℕ) : learn q 1 d b ≤ learn q h d b := by
+  apply greatest (fixed q 1 d b).1
+  intro p hp
+  refine ⟨hp,?_⟩
+  change lie q h p ∈ products b (learn q 1 d b)
+  rw [scale]
+  exact (products ..).smul_mem h ((fixed q 1 d b).2 hp).2
+
+theorem rescale (q : Query) (d b : ℕ) (ne : h ≠ 0) :
+    learn q h d b = learn q 1 d b := by
   have same : cut q h b = cut q 1 b := by
     funext W
     ext p

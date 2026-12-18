@@ -78,8 +78,10 @@ prediction avoid recovering the whole carrier when coverage is slow?
 gives a paper algorithm polynomial in launch length and degree for
 all rational orbit equations through that degree. Test the low-degree
 equations and prove propagation on a smaller set using derivative
-lists. Can Lean check that transfer directly? Do the equations leave
-enough separation for short relative inequalities?
+lists. [§6](research/R20a-jet.md#6-checked-derivative-lists-and-seed-only-prediction)
+checks that transfer and the all-orders criterion given finite span
+coverage. Can we verify the kernel construction and derive separation
+on the resulting set?
 
 **TB-123 · Limits of the circle model.** [R21](research/R21.md) shows
 on paper that even a launch-specific finite linear flow with polynomial

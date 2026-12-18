@@ -252,6 +252,10 @@ open ThreeBody
 #print axioms EndpointDiscovery.Restricted.mask_size
 #print axioms EndpointDiscovery.Restricted.first_acceptance
 #print axioms EndpointDiscovery.Restricted.baseline
+#print axioms EndpointDiscovery.JetSeeds.sound
+#print axioms EndpointDiscovery.JetSeeds.kernel
+#print axioms EndpointDiscovery.JetSeeds.equivalent
+#print axioms EndpointDiscovery.Restricted.from_prefixes
 #print axioms EndpointDiscovery.Patterns.complete
 #print axioms EndpointDiscovery.Rounding.recover_ok
 #print axioms EndpointDiscovery.Patterns.success

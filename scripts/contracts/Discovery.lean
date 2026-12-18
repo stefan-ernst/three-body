@@ -689,6 +689,44 @@ theorem relative_local (q : Query) (mass : ∀ i, 0 < q.m i)
   obtain ⟨_,_,_,_,x,v,sol,unique,err⟩ := Restricted.accepted truth win
   exact ⟨e,win,x,v,(arc ..).mp sol,fun y u a => unique y u ((arc ..).mpr a),(readout ..).mp err⟩
 
+-- A list has length r+1. Its last row must really close, even if
+-- several consecutive derivative evaluations happen to vanish.
+noncomputable def derivative (q : Query) (p : MvPolynomial Coord ℚ) (j : ℕ) :=
+  (fun f => MvPolynomial.mkDerivation ℚ (Signs.vector q.m 1) f)^[j] p
+
+section
+variable {l : ℕ} (q : Query) (g : Fin l → MvPolynomial Coord ℚ) (r : Fin l → ℕ)
+    (U : ∀ i, Fin (r i+1) → MvPolynomial Coord ℚ)
+    (zeros : ∀ i, ∀ j : Fin (r i+1),
+      MvPolynomial.aeval (EndpointRelation.start q) (derivative q (g i) j) = 0)
+    (law : ∀ i, derivative q (g i) (r i+1) = ∑ j, U i j * derivative q (g i) j)
+include zeros law
+
+-- No kernel, ideal membership, date sign, degree or cost premise.
+theorem seed_prediction (e : Data)
+    (pass : ¬ ∃ v, eval v (Equations.check q e g)) : predicts q e.answer := by
+  rw [agrees] at pass
+  have checks : ∀ i, JetSeeds.Closes q (g i) (r i) (U i) := fun i => ⟨zeros i,law i⟩
+  obtain ⟨x,v,sol,unique,err⟩ := JetSeeds.sound checks e pass
+  exact ⟨x,v,(arc ..).mp sol,fun y u a => unique y u ((arc ..).mpr a),(readout ..).mp err⟩
+
+theorem seed_kernel (D k : ℕ) (degree : ∀ i, (g i).totalDegree ≤ D)
+    (covers : ∀ p : MvPolynomial Coord ℚ, p.totalDegree ≤ D →
+      (∀ j ≤ k, MvPolynomial.aeval (EndpointRelation.start q) (derivative q p j) = 0) →
+        p ∈ Submodule.span ℚ (Set.range g)) :
+    (∀ p : MvPolynomial Coord ℚ, p.totalDegree ≤ D →
+      ((∀ j ≤ k, MvPolynomial.aeval (EndpointRelation.start q) (derivative q p j) = 0) ↔
+       ∀ j, MvPolynomial.aeval (EndpointRelation.start q) (derivative q p j) = 0)) ∧
+    ∀ e : Data, (¬ ∃ v, eval v (Equations.check q e g)) ↔
+      ∃ n, ∃ f : Fin n → MvPolynomial Coord ℚ, (∀ i, (f i).totalDegree ≤ D) ∧
+        (∀ i j, MvPolynomial.aeval (EndpointRelation.start q) (derivative q (f i) j) = 0) ∧
+        Equations.Relative q e (fun x => ∀ i, MvPolynomial.aeval x (f i) = 0) := by
+  have checks : ∀ i, JetSeeds.Closes q (g i) (r i) (U i) := fun i => ⟨zeros i,law i⟩
+  refine ⟨fun _ hp => JetSeeds.kernel checks covers hp,fun e => ?_⟩
+  rw [agrees]
+  exact JetSeeds.equivalent checks degree covers e
+end
+
 end IntegerSigns
 
 namespace LaunchCost
