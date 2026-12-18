@@ -23,6 +23,39 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-70 · From shared approximation to a launch-only program
+
+**Before implementation, 18 December 2026.** Does [R16 (P)](research/R16.md#1-field-and-precise-sufficient-condition)
+on a finite horizon, plus compactness, derivative and local analytic
+bounds, give a single algorithm producing [these certificates](research/R16-check.md)
+in polynomial bit time? The approximants are proof witnesses only.
+
+* [Awerbuch–Kleinberg Prop. 2.5 and Fig. 2](https://www.cs.cornell.edu/courses/cs683/2007sp/papers/OLSP.pdf)
+  use linear optimization over a spanning compact set. Here only the
+  current rounded start is available. [Dolgov's implementation](https://github.com/dolgov/tamen/blob/2179572837184fad0d1dfbb7f4837c011142e7e7/tamen.m)
+  has adaptive splitting and sweeps for discretized time systems,
+  without the requisite uniform count. The [pin at dcfa48c](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives a series, clock inversion and a disk tail, not bit bounds in the
+  physical date. [BitBlocks](ThreeBody/BitBlocks.lean) handles an
+  exchange sequence and one prediction, not their adaptive interleaving.
+* Mathlib's [TM2ComputableInPolyTime](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/TuringMachine/Computable.lean)
+  quantifies over all encoded inputs; `FinTM2` requires finiteness
+  of the input stack alphabet but we need all work alphabets finite.
+  [PTime's Certificate](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTime/TM/Certificate.lean)
+  uses a fixed finite multitape binary machine on every valid encoding.
+  [HornerLeft](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTimeTests/Frontend/Downstream/Followup/HornerLeft.lean)
+  handles natural coefficients. Signed rational arithmetic and a
+  uniform bounded attempt with unary precision still need justification.
+
+**Decision.** First isolate recursive control, exact rational dual
+updates (compare Mathlib `det_updateRow_sum` and `cramer_transpose_apply`),
+and one dictionary per height. Count calls by determinant growth;
+thread the split-label error invariant through both subcalls so that
+the left result certifies the next start before the right recursion.
+Then connect (P) to the label estimates, compile, verify and cost the
+actual program. The shared interface uses scaled ambient monomials,
+one polynomial per duration, per TB-68 comment 6501.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
