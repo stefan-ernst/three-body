@@ -31,7 +31,11 @@ python3 scripts/regression.py
 The main suite includes `Grid` and [Endpoints](contracts/Endpoints.lean).
 The latter requires all four endpoint verifiers, including the algebraic
 constraint check, to give existence, uniqueness and joint position/velocity
-accuracy on the signed interval. [Discovery](contracts/Discovery.lean)
+accuracy on the signed interval. [Rigidity](contracts/Rigidity.lean)
+requires one earlier date for all 18 coordinates and tangent probes
+under the stated filling, remainder and growth budgets. It also
+checks the signed physical translation law from a constrained
+forward-orbit bound and an explicit mesh rate. [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call bound, acceptance of the constructed record
 under the named premises and a single record for a two-sided neighbourhood
 of every ordinary rational launch at any requested depth. The KAM suite

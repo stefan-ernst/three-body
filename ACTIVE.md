@@ -93,15 +93,13 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16h](research/R16h.md)
-reduces [R16g](research/R16g.md) at isotropic rank equality to
-polylogarithmic tangent growth and one high state derivative at
-doubling times. It removes axial rotation at nonzero spin on a
-saturated carrier. What forces the state bounds, and what controls
-an unpaired residual without an invariant line?
-[Lean volume estimate](ThreeBody/ReturnVolume.lean) ·
-[Angular variation](ThreeBody/ReturnSpin.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--which-response-derivatives-survive-reduction).
+**TB-98 · Comparing nearby returns.** [R16j](research/R16j.md)
+checks a continuous group law for signed flights in Lean under
+explicit carrier, variation and coverage assumptions. Can one derive
+the extra premises or recover common polynomial fits from weaker
+data? [R16i](research/R16i.md)'s analytic upgrade remains unverified.
+[Signed contract](scripts/contracts/Rigidity.lean) ·
+[Comparison](PRIOR_WORK.md#tb-98--checked-orbit-addition-from-forward-bounds).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
