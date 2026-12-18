@@ -232,6 +232,8 @@ open ThreeBody
 #print axioms EndpointCompression.build_length_ge_succ
 #check EndpointCompression.cost_length_ge_succ
 #print axioms EndpointCompression.cost_length_ge_succ
+#check EndpointCompression.circuit_size_ge
+#print axioms EndpointCompression.circuit_size_ge
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise
