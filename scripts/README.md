@@ -49,6 +49,12 @@ precision, the R16k geometric regime on the supplied query and the
 two implications between short runs and early block
 success. The [KAM suite](contracts/VerifiedGrid.lean) requires the
 same machine to meet the long-date grid bound.
+[RotationGrid](contracts/RotationGrid.lean) checks the transfer from
+R22's frequency bands, open-set tests, row bounds and proximity to
+one subset for all horizons under the local prediction implication.
+[TidalClock](contracts/TidalClock.lean) requires the finite-launch phase
+coefficient from scalar differential inequalities, including the two
+oscillating moments. Newtonian bounds for those inputs remain on paper.
 [Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also

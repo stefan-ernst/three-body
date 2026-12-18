@@ -98,6 +98,69 @@ linear bit cost. Quadratic separation and first acceptance follow with
 exponential inverse gap. The Chebyshev comparison there rules out
 generic amplification from metric room alone, not alternative ladders.
 
+## TB-126 · A resolved tidal phase from finite separation
+
+**Before derivation.** Reviews TB-108/6985 and TB-1/6983 ask for a
+physical gain at growing dates. At tensor index one the literal §17
+grid has `42+2^42` features. Its conditional decision bound leaves
+construction, exact decisions, arithmetic and temporary storage open.
+Can we skip revolutions with a provably *wrong* isolated binary answer?
+
+* [Heggie §2](https://arxiv.org/abs/astro-ph/0512504) uses first-order
+  quadrupole energy exchange in an adiabatic encounter from infinity.
+  Our initial section is at finite separation on the outgoing leg;
+  a boundary term can survive even on a circular osculating orbit.
+  [Luo, Katz and Dong §§3–4](https://arxiv.org/abs/1601.04345)
+  retain short-period effects for hierarchical systems with a bound
+  outer orbit. [kozai](https://github.com/joe-antognini/kozai/blob/6a133e0/kozai/delaunay.py)
+  integrates secular elements. We need all Cartesian components at a
+  given physical date, including an absolute bound on the distant body.
+* The pinned [corrected energy](foundation/three-body-lean/docs/PairEnergy.md)
+  and [phase theorem](foundation/three-body-lean/docs/Kepler.md)
+  give asymptotic rates, not the launch values of the limiting
+  frequency and velocity. [AA](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  treats multirevolution steps; [R7](research/R7.md#separating-a-fast-binary)
+  uses a compressed turn history. [TB-51](foundation/Survivor.lean)
+  bounds the discrepancy from the launch ellipse. Its error grows
+  like time divided by separation squared. [TB-53](foundation/CorrectedTide.lean)
+  and [TB-54](cmd/keplercert/README.md) already achieve
+  `O((1+t)/R³)` at fixed box bounds for the inner distance. This
+  does not shrink at `R³` and a circular radius loses the phase.
+
+**Decision.** At separation `R` start with a unit circular relative
+clock and an outward third body. Target times through `R³` and an
+error tending to zero. Extract the initial oscillatory torque term
+and the mean outer quadrupole impulse using derivatives of quadratic
+moments. Use radial momentum to remove first-order radial oscillations
+from the angle. Both the retained spin and the outer velocity need
+errors smaller than `R⁻³`; a mere bound of that order fails the test.
+Use direct formulas and explicit remainder inequalities, with no
+orbit sampling. This tests the physical clock for one escaping
+cluster, not recurrence of all bodies. No priority claim.
+
+For equal inner masses write `h` for projected specific momentum,
+`p` for inverse cube monopole separation, `a,b` for projections of
+the inner radius and its quarter turn on the departure direction.
+Then `h' ≈ 3pab`, `(a²−b²)' ≈ 4ab`, `(ab)' ≈ −(a²−b²)`. Differentiate
+`h−3(p(a²−b²)+p'ab)/4` before taking absolute values. Use the
+[existing comparison lemma](ThreeBody/PowerStability.lean) twice.
+For the outer impulse use the derivative of `a Jx + b x` to remove
+the fast part of `a x`. Check the phase and transverse impulse on
+one exact oblique launch at `R³`; a wrong sign, an out-of-bound
+value or acceptance of changed data falsifies the implementation.
+Stop after these checks and the repository gates.
+
+**Result.** [R7-tide](research/R7-tide.md) retains the boundary term
+and the averaged outer impulse. At `t=R³` the phase discrepancy from
+isolation tends to `36/25` radians on an oblique family and the full
+state error tends to zero. Unlike TB-53 this resolves phase and controls
+the distant position, under narrower mass and launch conditions. Unlike
+R7 it does not encode turns; it also does not give arbitrary precision
+for one fixed launch. [Lean](ThreeBody/TidalClock.lean) checks the
+scalar reduction. The Newtonian and arithmetic estimates are on paper.
+The [replay tests](cmd/tidalclock/main_test.go) passed for the formula
+at `2⁶⁰`, including its transverse impulse, time reversal and rejection.
+
 ## TB-124 · Selecting orbit equations from one launch
 
 **18 December 2026.** Can we price the equations for the relative
@@ -9137,6 +9200,58 @@ The oracle precision bound does not apply to exact rational inputs. [Archived re
 ## TB-49 · Which general formulas can be excluded?
 
 Finite Liouvillian formulas fail; numerical Kepler inversion remains available. [Archived record](archive/PRIOR_WORK.md#tb-49--which-general-formulas-can-be-excluded)
+
+## TB-128 · Submesh proximity by physical rotations
+
+**Before formalization, 18 December 2026.** For a fixed positive-volume
+family in four relative three-vectors, is one mesh `h` the best proximity
+guarantee on the prescribed grid? Try `h^(4/3)` after a common rotation.
+
+- [Baake, Prop. 3.2 and 3.3](https://arxiv.org/pdf/math/0605222)
+  counts cubic coincidence rotations via primitive quaternions. We need
+  the summability of the **fourth** inverse power of the index, with
+  separate bounds for planar and collinear integer quadruples.
+  [pymatgen `enum_sigma_cubic`](https://github.com/materialsproject/pymatgen/blob/v2025.6.14/src/pymatgen/core/interface.py)
+  enumerates indices and angles for a chosen axis and cutoff. Neither
+  the axes nor a lattice search should enter prediction.
+- [Brandolini–Hofmann–Iosevich, Thm 1.1](https://arxiv.org/pdf/math/0303188)
+  bounds spherical averages for convex sets. Our family can have empty
+  interior, and the action is diagonal `SO(3)`, not `SO(12)`. Average
+  the **sampling density** instead. The pin's [AT](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  uses a density cap on initial uncertainty, not a prescribed grid.
+- [Bounemoura–Farré, Thm 1](https://arxiv.org/pdf/2105.01297) (3.1–3)
+  gives the complex normal form. Use the local paper conclusions of
+  [R16d v2](research/R16d.md) and [R20b §5](research/R20b.md#5-after-frequency-drift)
+  with unchanged exponent `m`, replacing the cell step of
+  [`Recenter.closure_grid`](ThreeBody/Recenter.lean). The checked
+  [planetary family](kam/SpatialKAM/SpatialTorsion.lean) supplies volume.
+  [Gao, R4.2 Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  assumes volume, whereas [R17](research/R17.md) counts exact grid rows
+  but loses frequency resolution at `h`.
+
+**Decision.** Seek a local second-moment bound for a rotated smooth
+lattice comb at radius `h^(4/3)`. Test the dangerous thin frequency
+tuples separately; a divergent moment would break the proposed transfer.
+Use the bound again to limit the mass hitting a small set of Fourier
+bins under Newtonian scaling. Check the measure-to-grid implication
+in Lean. Treat the Fourier geometry and local prediction costs as
+paper dependencies. Test sharpness by deleting rotated neighborhoods
+along a sparse sequence of grids.
+
+**Result.** [R22 §§1–3](research/R22.md) gives the exact limiting
+fraction for compact rotation-invariant sets at every fixed positive
+multiple of `h^(4/3)`, and a counterexample for each prescribed
+smaller order. Integrality of the Gram matrices makes the overlap
+count exact; summing the thin tuples costs no logarithm. Unlike
+full spherical discrepancy this works with an arbitrary bounded
+density on the three physical rotation parameters. [§§4–5](research/R22.md#4-a-longer-prediction-on-the-prescribed-launches)
+extend the R20b horizon to `exp(c 2^(4B/(3m)))` at the same `m`
+and the R17 rank bound to `Ω(min(H,2^(4B/3)))` on the same rows.
+The original normal form and prediction search suffice. The rank
+argument uses no free terms. [Lean](ThreeBody/RotationGrid.lean)
+checks the summations and transfer given the band estimates, open
+tests, row and support bounds and local implication. The coincidence
+geometry and both physical applications remain paper proofs.
 
 ## Research priorities
 
