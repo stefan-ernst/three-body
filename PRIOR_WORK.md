@@ -65,6 +65,26 @@ Require discrepancy plus uncertainty ≤ `2^-32`. Stop each case at first
 failure, cap or completion; report any counterexample or inconclusive
 result without tuning. Time direct propagation separately.
 
+**Go result.** [Version 1, records and measurements](https://github.com/stefan-ernst/three-body/tree/69526e97815f85e3f78f09cda0732b758dada450/cmd/predict)
+uses [the one-block producer](internal/oneblock/forecast.go) and
+[TB-85 framing](internal/blockrecord/record.go). Both signed queries
+passed the collected integer tests in under 1.7 s including packing
+and file output. They were saved before any external check. Cartesian
+RK4 discrepancy plus empirical uncertainty was below `4.88·10^-11`
+and `3.08·10^-11`, respectively. Direct propagation was much faster
+on these two dates. The numerical comparison does not check existence,
+uniqueness or a rigorous error bound. The Go calculation tests only
+one candidate, with no prediction for launches it rejects.
+
+**Independent check.** [TB-85's executable](https://github.com/stefan-ernst/three-body/blob/d74a464d810ba988bbb958deef017e613a01ccce/CheckBlock.lean)
+accepted A and B in 223.33 s and 218.64 s respectively; see the
+[resource and digest record](cmd/predict/README.md#saved-examples-and-measurements).
+Under the stated decoding and native execution trust boundary,
+`Collect.replay_eq` and `BlockCheck.sound` give ordinary existence,
+uniqueness and joint Euclidean error ≤ `2^-32` on each query. This
+instantiates the fixed-block check without using a grid membership
+assumption or transferring TB-73's complexity result.
+
 ## TB-85 · Portable one-block replay
 
 **Before implementation, 18 December 2026.** Can independent executable

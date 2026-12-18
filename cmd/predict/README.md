@@ -148,6 +148,18 @@ integrations (each whole comparison process was under 0.01 s).
 | [Turn](testdata/turn.launch) → [A](testdata/turn.state) | 1 | 1.67 s | 83,951,616 | 5,339,628 | 80 µs | 4.033e-11 + 8.383e-12 |
 | [Backward](testdata/backward.launch) → [B](testdata/backward.state) | −13/16 | 1.55 s | 74,727,424 | 5,339,648 | 71.166 µs | 3.062e-11 + 1.131e-13 |
 
+**Independent replay accepted both saved outputs.** These were the
+actual [Go records](https://github.com/stefan-ernst/three-body/tree/69526e97815f85e3f78f09cda0732b758dada450/cmd/predict/testdata)
+and the artifacts hashed below. The two `blockcert replay` processes
+ran concurrently, with the [TB-85 checker](https://github.com/stefan-ernst/three-body/blob/d74a464d810ba988bbb958deef017e613a01ccce/CheckBlock.lean).
+Each result covers the entire 18-vector at the stated physical date,
+including the velocities.
+
+| Record | Replay wall | Peak RSS (B) | Euclidean error bound |
+|---|---:|---:|---:|
+| A | 223.33 s | 100,450,304 | ≤ 2⁻³² |
+| B | 218.64 s | 98,336,768 | ≤ 2⁻³² |
+
 Both numerical comparisons met `2^-32 ≈ 2.3283e-10`. The successive
 differences were `(1.330e-10,8.283e-12)` and `(2.046e-13,1.309e-14)`.
 Direct propagation was faster even before charging replay. It estimates
