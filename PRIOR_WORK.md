@@ -710,6 +710,12 @@ from the count. [R20h](research/R20h.md) bounds serialized tensor
 tables at a fixed date, not these adaptive sign records. Basu's paper
 theorem does not itself supply Lean code.
 
+For the §2 feature convention, [BlockPromise](ThreeBody/BlockPromise.lean)
+enumerates a 21-variable tensor box; enlarging to that box here could
+change the separator threshold. Keep the exact 18-variable total-degree
+index set. Use `CellLie.eval_lip` on monomials of mass `K₀⁻ᵈ`, then
+expand finite support to carry the polynomial height into `Height`.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of

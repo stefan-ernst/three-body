@@ -31,6 +31,7 @@ import ThreeBody.EndpointDomain
 import ThreeBody.EndpointLocal
 import ThreeBody.EndpointLabels
 import ThreeBody.EndpointTrials
+import ThreeBody.EndpointMonomials
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
 import ThreeBody.EndpointPeak
@@ -157,6 +158,8 @@ open ThreeBody
 #print axioms EndpointDiscovery.Grid.questions
 #print axioms EndpointDiscovery.Mesh.scan_queries
 #print axioms EndpointDiscovery.Mesh.success
+#print axioms EndpointDiscovery.Monomials.regular
+#print axioms EndpointDiscovery.Monomials.represent
 #print axioms EndpointProbe.Pairs.locate
 #print axioms EndpointProbe.descend
 #print axioms EndpointProbe.field_gain

@@ -2,9 +2,18 @@ import Endpoints
 import ThreeBody.EndpointLabels
 import ThreeBody.EndpointLocal
 import ThreeBody.EndpointTrials
+import ThreeBody.EndpointMonomials
 
 namespace Review
 open ThreeBody BlockCheck EndpointDomain EndpointDiscovery
+
+theorem physical_features {b H : ℕ} (m : Monomials b) (u : Tile)
+    (box : ∀ x, u.contains x → ‖x‖ ≤ (m.K:ℝ))
+    (P : MvPolynomial BlockArc.Physical ℝ) (degree : P.totalDegree ≤ m.D)
+    (size : ∀ e, |P.coeff e| ≤ 2^H) :
+    m.features.RegularOn u ∧ ∃ f : Functional b, (∀ i, |f (Pi.single i 1)| ≤ 2^H) ∧
+      ∀ x, f (m.features.φ x) = MvPolynomial.eval (fun i => x i / (m.K:ℝ)) P :=
+  ⟨m.regular box,m.functional P,m.represent degree size⟩
 
 -- No grid, motion witness, gain or real-test correctness hypothesis.
 -- First success is a mathematical index, not a runtime guarantee.
