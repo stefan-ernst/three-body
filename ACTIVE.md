@@ -16,12 +16,19 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-83 · Growing minimum return count.** [R18 v5](research/R18-counts.md)
+gives a paper lower bound `c exp(−Ck)` on the conditional discovery
+fraction and finite mean return count under the same law. A uniform
+fraction remains open. [R18-P](research/R18-counts.md#4-r18-p--a-null-set-on-an-incoming-section):
+do almost all incoming parabolic states reach a strict escape guard?
+This would suffice for a fraction tending to one at some growing
+minimum. [Lean reductions](ThreeBody/ReturnTrace.lean).
+
 **TB-81 · Fixed-law survivors.** [R18 v4](research/R18-survivors.md)
 gives a paper `Θ(T^(-2/3))` bound for both late visits and fast
 certification under one fixed spatial scattering law. No itinerary
 is imposed. [Lean](ThreeBody/Survivor.lean) checks the packing,
-clock and rate reductions. What if the required encounter count
-grows with the horizon? Can the raw rational point grid be priced?
+clock and rate reductions. Can the raw rational point grid be priced?
 
 **TB-80 · Growing chains.** [R18 v3](research/R18-chain.md) gives a
 paper bound of ≥1/64 on every grid conditioned on a word of prior
