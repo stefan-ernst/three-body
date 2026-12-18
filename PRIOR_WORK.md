@@ -23,6 +23,87 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-124 · Selecting orbit equations from one launch
+
+**18 December 2026.** Can we price the equations for the relative
+checker without pricing every intermediate subspace in [R20a §16](research/R20a.md#16-one-equation-space-for-all-nonzero-dates)?
+
+* [Boreale Thm 1 and §5.1](https://arxiv.org/abs/1708.05377) already
+  recover all valid instances of a polynomial template given the
+  vanishing ideal of the initial variety, and the least invariant
+  ideal containing them. [Post.py](https://github.com/micheleatunifi/postconditions/blob/cc6e9fff2ac5f607eec86ddbf59c07528dd38068/Post.py#L319-L355)
+  tests both vector space and ideal stabilization, with a warning
+  path at the iteration cap. [Simmons–Platzer Thms 48, 96 and §5.2](https://arxiv.org/abs/2301.10935)
+  characterize and compute the largest invariant inside prescribed
+  equations. The invariant-core operation is established work.
+* [Binyamini Cor. 1](https://arxiv.org/abs/1406.1858) and
+  [Lemmas 5, 20–21](https://arxiv.org/abs/1510.00120) give a local
+  cutoff, the derivative matrix and minor estimates. No constructible
+  orbits assumption is needed for this local use. Compare the
+  [launch ideal](paper/launch-rows.typ#L83-L104) and
+  [first nonzero coefficient](paper/restart-tube.typ#L255-L281).
+  Crucially [Novikov–Yakovenko Thm 4 and §2.4](https://doi.org/10.5802/aif.1683)
+  also bound **ideal** stabilization for one seed and, via Hermann,
+  degrees in a polynomial combination. Both are polynomial in degree
+  at fixed dimension. Singly bounding contact would not give that
+  combination.
+* The pin's [five derivatives](foundation/three-body-lean/docs/SideRecord.md)
+  compare two physical motions. Here we need equality with zero for
+  arbitrary lifted polynomials. Locally [Relative.restrict](ThreeBody/EndpointEquations.lean#L203-L249)
+  and [check_iff](ThreeBody/EndpointRelative.lean#L28-L71) separate
+  narrowing the test from propagation of the narrower set.
+
+**Decision.** Compute a rational kernel at the algebraic launch.
+Double a common budget for derivatives and polynomial multipliers,
+checking each basis row independently. Use the resulting invariant
+core in the proof, so the three-slot checker need only see the
+low-degree basis. Compare with the original caps by inclusion, not
+equality. See [R20a-jet](research/R20a-jet.md) for the paper bit bound
+and the remaining problem of finding short relative inequalities.
+
+## TB-123 · Finite linear dynamics for one launch
+
+**18 December 2026.** [TB-7](#tb-7--a-universal-linear-position-predictor)
+varies the launch. [TB-122](research/R20a-circle.md) actually uses a
+single rotation. Can one choose a different linear system for each
+launch and still read all three squared distances polynomially?
+
+* [Belyaev Thms 2.1–2.2, Remark 4.1 and §7](https://doi.org/10.2298/TAM160126010B)
+  studies entire solutions of a relative system and discusses passage
+  to classical coordinates. This is a close precedent for the position
+  consequence. Entire **squared lengths** alone do not give entire
+  relative vectors or inverse distances by taking square roots.
+  [Moeckel Thm 1 and the opening calculation](https://www-users.cse.umn.edu/~rmoeckel/research/Saari3BP7.pdf)
+  characterize constant inertia. [Yu–Zhang Thm 2 and the remark after its proof](https://arxiv.org/abs/1306.1047)
+  treat one common sinusoidal frequency in the positions, including
+  a trigonometric-polynomial potential. Here even constancy of the
+  potential must be derived. [Luo](https://arxiv.org/abs/2304.01004)
+  extracts Fourier coefficients after numerical propagation.
+* [Brunton et al. §3](https://arxiv.org/abs/1510.03007) and
+  [Sankaranarayanan Thm 2.5](https://arxiv.org/abs/1204.4347) explain
+  invariant observables and closure within a template. Equilibrium
+  counting is [not a general obstruction](https://arxiv.org/abs/2306.15126).
+  [CLUE Algorithm 1](https://arxiv.org/abs/2004.11961) and
+  [implementation](https://github.com/clue-developers/CLUE/blob/0576e9b8477bc511e3fea29a3c296c5d30b688aa/clue/clue.py#L2661-L2695)
+  retain prescribed linear measurements under reduction; the reduced
+  field can still be nonlinear. [PyKoopman](https://github.com/dynamicslab/pykoopman/blob/8872d149d96539de5527eda291a7fbbdb3729c4b/src/pykoopman/koopman.py#L225-L302)
+  predicts with a fitted model and inverse observable map. A general
+  inverse need not be polynomial.
+* [Mourrain Thm 3.1](https://arxiv.org/abs/1609.05720) characterizes
+  finite Hankel rank by polynomial-exponential series.
+  [Pan–Duraisamy Thm 1](https://arxiv.org/abs/1902.05198) instead use
+  a uniformly sampled periodic signal. [PronyMethod.jl](https://github.com/IlianPihlajamaa/PronyMethod.jl/blob/2a132488dffee18f9db43313f8881a6725b8510e/src/Prony.jl#L46-L96)
+  builds a prediction matrix from samples. The [pinned side test](foundation/three-body-lean/docs/SideRecord.md)
+  determines histories among Newtonian solutions, without giving a
+  linear recurrence for the derivatives.
+
+**Decision.** Use Lagrange–Jacobi, a rescaling of separated groups
+and a polynomial identity eliminating square-root signs. Combine with
+the local contact bound above to exhibit finite rank witnesses from
+the launch. [R21](research/R21.md) gives the paper argument and a
+precision-dependent obstruction. It does not exclude R16's variable
+matrices or nonlinear decoding.
+
 ## TB-116 · Arbitrary affine probes after fixing the date
 
 **Before implementation, 18 December 2026.** Can an executable
