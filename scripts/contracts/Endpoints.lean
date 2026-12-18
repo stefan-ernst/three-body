@@ -2,6 +2,7 @@ import Certificate
 import ThreeBody.EndpointAlgebraic
 import ThreeBody.EndpointGuard
 import ThreeBody.EndpointAtlas
+import ThreeBody.EndpointSearch
 
 namespace Review
 open ThreeBody BlockCheck
@@ -24,6 +25,31 @@ theorem relations (q : Query) (c : EndpointRelation.Data) (ok : EndpointRelation
 
 theorem domains (q : Query) (c : EndpointDomain.Data) (ok : EndpointDomain.Pass q c) :
     predicts q c.answer := physical_result (EndpointDomain.sound ok)
+
+-- No promised separation, gain, future samples, trial, or external solver.
+theorem square_sound (q : Query) (z : Answer) (ok : EndpointSquare.run q = some z) :
+    predicts q z := physical_result (EndpointSquare.sound ok)
+
+theorem square_domain (q : Query) :
+    (∃ x v, motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) ↔
+      ∃ j, (∀ i < j, ¬ (EndpointSquare.decode i).Test q) ∧ (EndpointSquare.decode j).Test q ∧
+        EndpointSquare.run q = some ((EndpointSquare.decode j).result q) := by
+  constructor
+  · rintro ⟨x,v,h⟩
+    exact EndpointSquare.first q ⟨x,v,(arc ..).mpr h⟩
+  · rintro ⟨j,_,_,h⟩
+    obtain ⟨x,v,sol,_⟩ := square_sound _ _ h
+    exact ⟨x,v,sol⟩
+
+theorem square_all_bits (q : Query) (x v : History)
+    (h : motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) :
+    ∃ z : ℕ → Answer, ∀ p, EndpointSquare.run {q with p := p} = some (z p) ∧
+      accurate (x q.T) (v q.T) (z p) p := by
+  have sol := (arc q.input q.T x v).mpr h
+  obtain ⟨y,u,z,_,uniq,out,_⟩ := EndpointSquare.representation q ⟨x,v,sol⟩
+  obtain ⟨ey,eu⟩ := uniq x v sol _ Set.right_mem_uIcc
+  rw [← ey,← eu]
+  exact ⟨z,fun p => ⟨(out p).1,(readout ..).mp (out p).2⟩⟩
 
 theorem exact_leaf (q : Query) (c : EndpointDomain.Data) (l : EndpointLeaf.Law)
     (ok : EndpointLeaf.Pass q c l) : predicts q c.answer :=
