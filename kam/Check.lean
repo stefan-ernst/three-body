@@ -1,6 +1,6 @@
 module
 
-import SpatialKAM.SpatialLimit
+import SpatialKAM.VerticalLimit
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -154,3 +154,9 @@ open SpatialKAM.RPS
 #print axioms Gram.Limits.determinant
 #check Gram.Limits.realization
 #print axioms Gram.Limits.realization
+#check Vertical.formula
+#print axioms Vertical.formula
+#check Vertical.limit
+#print axioms Vertical.limit
+#check five_tori_of_mixed
+#print axioms five_tori_of_mixed

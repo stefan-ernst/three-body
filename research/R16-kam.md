@@ -4,7 +4,7 @@
 [Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori) ·
 [Generator comparison](../PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator)
 
-**[Version 6, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md) (TB-79).** Which part of the spatial
+**Version 7, 18 December 2026 (TB-79).** Which part of the spatial
 planetary existence theorem can we already check in Lean?
 
 **Conditional result.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
@@ -20,9 +20,12 @@ diagonalized the spatial quadratic term, bounded the degree-four divisors
 and isolated the inclination contribution to the quartic.
 [Version 5](https://github.com/stefan-ernst/three-body/blob/808eba7bdfe4bd6f1cc2a6a4be6dcc49d8ad2619/research/R16-kam.md)
 reduced the two derivative tests to a canonical change and a cubic
-displacement equation. We now construct that change from the
-[inclination coefficients](#the-missing-spatial-lemma), solve the
-homological equation and compute the torsion matrix.
+displacement equation.
+[Version 6](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md)
+constructed that change from the [inclination coefficients](#the-missing-spatial-lemma),
+solved the homological equation and computed the torsion matrix.
+We now prove the [pure inclination limit](#pure-inclination) directly
+from the Newtonian integral.
 Given `A : RPS.InclinationJet`,
 [InclinationJet.five_tori](../kam/SpatialKAM/InclinationJet.lean) proves that for every
 real `cap > 0` there is a rational `0 < q < cap` such that the masses
@@ -239,9 +242,41 @@ scaled entries `3/4, −9/4, −3` in the limit. It now suffices to show
 [SpatialLimit](../kam/SpatialKAM/SpatialLimit.lean) proves these
 three limits imply `det β/t⁸ → −27/16`, hence eventual nonvanishing.
 With the analytic expansion near each sufficiently small positive `t`,
-`Gram.Limits.realization` selects an `InclinationJet`. The limits are
-suggested by CP (8.6–7); their verification for the unit-Kepler
-integral is open. Prop. 8.1 for positive μ alone does not give this.
+`Gram.Limits.realization` selects an `InclinationJet`. Of the limits
+suggested by CP (8.6–7), only the first two remain open. Prop. 8.1
+for positive μ alone does not give these at zero.
+
+### Pure inclination
+
+Take the direction with zero eccentricity components and unit pole
+`(1,0)`. The eigenframe fixes this direction. It extracts exactly `d₆`
+whenever the expansion holds. Write `s` for the slow ray parameter,
+`φ` for the two longitudes, `P=cos φ₀ cos φ₁` and `d,D` for the
+untilted and tilted distances. Now `U=t((1+t)/2−s²/8)P` and
+`D²=d²+2s²U`. [VerticalKernel](../kam/SpatialKAM/VerticalKernel.lean)
+proves the exact identity
+
+```
+2U/(Dd(D+d)) = U/d³ + s²t² K,
+K = −2(U/t)²(D+2d)/(D d³(D+d)²).
+```
+
+Substituting the polynomial for `U/t` removes the singularity.
+The mean of `K` is C² for `|t|<1/4, |s|<1` by uniform positivity on
+the compact longitude cell. At `t=s=0`, it equals `−3/32` since
+the mean of `P²` is `1/4`. The previously checked first harmonic gives
+the coefficient of `s²` in the mean quotient:
+
+```
+V(t) = t² mean K(t,0) − (t/16) laplaceDef(3/2,1,t²).
+```
+
+LeanPool's `p11cAe_b1_lead` bounds the Laplace term by `O(t²)`.
+[Vertical.limit](../kam/SpatialKAM/VerticalLimit.lean) therefore
+proves `8V(t)/t² → −3/4` without any Gram expansion hypothesis.
+`five_tori_of_mixed` combines this with the analytic expansion and
+the two remaining mixed limits. The calculation at the pole supplies
+only this coefficient; the resulting KAM implication is spatial.
 
 ## From the coefficients to a canonical change
 

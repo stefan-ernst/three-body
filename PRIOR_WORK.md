@@ -503,6 +503,27 @@ proves the determinant implication with `α=t²`. The third column
 limits and the analytic Gram expansion of the inclination integral
 are still hypotheses. See [R16-kam](research/R16-kam.md).
 
+**Vertical term before implementation.** CP (B.32–34) evaluates the
+pure inclination tensors at the circular planar positions. Specialize
+`Ray.coeff` only to extract the `C²` coefficient of the full quartic:
+at actions `(t,1)` take the pole `(1,0)` and zero eccentricities.
+The weight on the ray is `U=(t(1+t)/2−ts²/8)cos λ₀ cos λ₁`. For
+`d=√base`, `D=√(base+2s²U)`, split the quotient again as
+`U/d³ − s² 2U²(D+2d)/(D d³(D+d)²)`. Mathlib's compact parametric
+integral gives C² for the second factor (no analytic integration
+needed). At zero its denominator gives the inverse fifth power in
+CP. Use the previously checked first harmonic and LeanPool's
+`AsymptoticEntries/Inputs.p11cAe_b1_lead` (`O(t²)` at ratio `t²`).
+The remaining mean tends to the product of two cosine-square means
+by compact continuity. This should prove the third limit from the
+actual integral independently of the two mixed coefficients.
+
+**Version 7 result.** [Vertical.formula and Vertical.limit](kam/SpatialKAM/VerticalLimit.lean)
+prove the pole coefficient identity and its scaled limit `−3/4` with
+no hypothesis on a Gram representation. This agrees with the vertical
+entry of CP (8.6) at the fixed masses. `five_tori_of_mixed` now
+requires the analytic expansion and only the two mixed limits.
+
 ## TB-71 · From the cylinder theorem to spatial five-tori
 
 **Before implementation, 18 December 2026.** Which part of the
