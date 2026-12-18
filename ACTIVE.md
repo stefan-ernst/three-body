@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-97 · Learning where to double.** [R20a](research/R20a.md)
+constructs local start domains and endpoint relations from launch.
+The paper proof gives polynomial work through `|T|≤2^⌊B/5⌋` on a
+positive fraction of the R16c grid without time arrays. Powers of
+slowly drifting normal coordinates control the extra points. What
+replaces them when a symplectic pair remains?
+[Lean soundness](ThreeBody/EndpointDomain.lean) ·
+[Comparison](PRIOR_WORK.md#tb-97--discovering-the-domains-of-a-doubling-proof).
+
 **TB-91 · Certifying one endpoint.** [R20](research/R20.md)
 doubles relations on exact launch constraints. Only the final
 fibre at launch must be narrow. Isolated analytic translations
