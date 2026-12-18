@@ -42,6 +42,15 @@ prediction radius. On paper the same exact grid gets within
 range through `2^(4B/3)`. [Lean transfer](scripts/contracts/RotationGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-128--submesh-proximity-by-physical-rotations).
 
+**TB-131 · A changing triangle at comparable distances.** [R20a-kick](research/R20a-kick.md)
+uses energy to fix the leading vertical action after a compensated
+kick `e`. Three rotations give joint error `O(e²)` through `14/e²`
+on paper, with six real features per state. [Lean](ThreeBody/KickClock.lean)
+checks the clocks from local bounds and arbitrary rounded joins.
+[Replay](cmd/kickclock/) · [Comparison](PRIOR_WORK.md#tb-131--shape-change-on-the-inverse-square-kick-time).
+Can several independent actions be transported with comparable accuracy
+when energy alone no longer fixes the frequency shifts?
+
 **TB-129 · Bound outer returns.** [R7-return](research/R7-return.md)
 recovers spin from energy and angular momentum. Two rotations skip
 order `R^(3/2)` outer turns with joint error `O(1/R)` through `R³`
