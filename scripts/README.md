@@ -1,5 +1,50 @@
 # Auditing the Lean claims
 
+## Pre-push regression checks
+
+Once per clone, from the root (requires Python 3, Go, Git and the pinned Lean
+toolchain):
+
+```sh
+git submodule update --init foundation/three-body-lean
+sh kam/fetch.sh
+git config --local core.hooksPath .githooks
+```
+
+The last command selects this repository's hooks. If you already use a custom
+hooks directory, call `.githooks/pre-push` from your existing hook with Git's
+stdin intact instead. Linked worktrees share the config; prepare the submodule
+and LeanPool sources in each worktree that needs them.
+
+`git push` now runs `go test ./...`, the root Lean build including `Play.lean`,
+the transitive dependency audit and the main claim contracts. It also checks
+`foundation` and `kam` when their files or local Lean imports change. New refs,
+unavailable remote bases, shared build inputs and audit changes run both extra
+suites. A deletion-only push needs no checks. Push the checked-out commit from
+a clean worktree; the hook refuses other revisions and checks cleanliness again
+after testing. A failure stops the push. To run all suites while editing:
+
+```sh
+python3 scripts/regression.py
+```
+
+The main suite includes `Grid` and [Endpoints](contracts/Endpoints.lean).
+The latter requires the three endpoint verifiers to give existence, uniqueness
+and joint position/velocity accuracy on the signed interval. The KAM suite
+[supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
+The optional external PaperLib proof remains source-scanned only by default.
+
+**Protecting a new result.** Put an independent statement in `contracts/`
+and add its module to `SUITES` in `audit_lean.py`. Spell out the physical
+conclusion and quantifier order, and apply the exported theorem. A closed
+result must not acquire a new hypothesis. For a conditional result keep
+the missing input explicit and check a nonvacuous instance when available.
+Review changes to contracts separately from proof refactors. Git hooks are
+local; they cannot verify a paper argument or detect every change in meaning
+behind an imported definition.
+
+## Manual audit
+
 Run `audit_lean.py` **in the checkout being evaluated**. The script and
 reference statements can live in a separate checkout. For example, set
 `AUDIT="$PWD/scripts/audit_lean.py"` here before changing directories.
@@ -9,18 +54,17 @@ Use a fixed revision rather than a worktree being edited during a build.
 # Core motion and maximal interval, including older revisions.
 python3 "$AUDIT" --review core.jsonl --claims core
 
-# Main with BlockNetworks (d253180). For the optional PaperLib proof, set
+# Main. For the optional PaperLib proof, set
 # PAPER_PATH as in ../research/proof-reuse.md and include --extra as below.
 LEAN_PATH="$PAPER_PATH" python3 "$AUDIT" --extra CheckPaperLib.lean --review main.jsonl --claims main
 
 # From foundation/ at the same revision, with the pinned submodule initialized.
 python3 "$AUDIT" --review foundation.jsonl --claims foundation
 
-# TB-71 in its own checkout after sh kam/fetch.sh.
+# Spatial KAM and the closed prediction theorem after sh kam/fetch.sh.
 python3 "$AUDIT" --lakefile lakefile.kam.toml --root kam --review kam.jsonl --claims kam
 
-# TB-73 in its own checkout. For the optional bridge, additionally follow
-# research/R16-integration.md, then run the kam command in that checkout.
+# Inspect the grid specification without building the optional KAM proof.
 python3 "$AUDIT" --review grid.jsonl --claims grid
 ```
 

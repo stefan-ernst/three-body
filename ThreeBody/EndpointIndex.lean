@@ -251,7 +251,7 @@ theorem atlas {S : Type*} [Fintype S] {N : ℕ} (assign : Fin N → S)
     omega
   · simp [Finset.not_nonempty_iff_eq_empty.mp hf]
 
-/-- Two lifts in one sheet admit a common comparison. Its dimension and
+/-- Two lifts in one sheet have a common comparison. Its dimension and
 the path can depend on the pair, not just on the sheet. -/
 def Comparison (i j k : ℕ) : Prop :=
   ∃ (n : ℕ) (U : Submodule ℝ (Fin n → ℝ))

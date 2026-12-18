@@ -4,7 +4,7 @@ public import Prediction
 meta import Lean.Util.CollectAxioms
 
 /-! The optional build must reject the unsolved LeanPool challenge and
-nonstandard transitive axioms, even when the verbose `Check.lean`
+nonstandard transitive dependencies, even when the verbose `Check.lean`
 report isn't requested. Check the compiled exports of `Prediction`. -/
 
 open Lean in
@@ -29,5 +29,5 @@ run_cmd do
           required := required.erase decl
           checked := checked + 1
   unless required.isEmpty do
-    throwError "Missing from the KAM axiom audit: {required}"
+    throwError "Missing from the KAM dependency audit: {required}"
   logInfo m!"Checked {checked} declarations from {modules} LeanPool, SpatialKAM and Prediction modules"

@@ -23,6 +23,11 @@ This repository uses workspace **TB** (Three Body), epic **TB-1**. If the guide
 is missing, configure `ws` for TB and run `ws -w TB config docs`. Keep the
 generated guide and `ws.toml` local.
 
+File defects in existing work, including proof gaps and overstated claims,
+as **Bug** items under the affected Story (`--type Bug --parent <story-key>`).
+Use **Story** for new research under TB-1 so progress and quality are tracked
+separately.
+
 Read the item with `ws -w TB task get <key>`, update its status, and record
 the result, sources, checks and upstream commit in a comment before closing it.
 Include the key in the commit subject.
@@ -45,6 +50,10 @@ as the citable record. Retain the ID and link the proof when resolved.
 Run `lake build` and `lake env lean Play.lean` for proof changes. Keep the
 domain and quantifiers explicit, distinguish simulations from proofs, and
 update [the prior-work comparison](PRIOR_WORK.md) when making research claims.
+
+Protect shared results with [independent Lean contracts](scripts/README.md#pre-push-regression-checks).
+Keep paper-only dependencies explicit until proved. Enable the versioned
+pre-push hook once per clone with `git config --local core.hooksPath .githooks`.
 
 For upstream comparisons, initialize `foundation/three-body-lean` with
 `git submodule update --init foundation/three-body-lean`. Run `lake build`

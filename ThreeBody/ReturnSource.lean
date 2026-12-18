@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 
 /-! TB-98. Telescope by moving the source, with the target fixed.
 The bound for a long word is linear in the number of source defects.
-The approximations need not be iterates or admit inverses. -/
+The approximations need not be iterates or have inverses. -/
 @[expose] public noncomputable section
 namespace ThreeBody.ReturnSource
 

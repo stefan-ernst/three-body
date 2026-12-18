@@ -253,7 +253,7 @@ variable {E : Type*} [MetricSpace E] {x y z : E} {A P Q : E → E} {r L : ℝ}
 /-- A provisional half map is fitted before the final domain is known.
 All middles allowed by the refit are covered by the provisional band. -/
 theorem pilot (hr : 0 ≤ r) (first : dist (P x) (A x) ≤ r/8)
-    (refit : dist (Q x) (A x) ≤ r/8) (admit : dist y (Q x) ≤ r) :
+    (refit : dist (Q x) (A x) ≤ r/8) (allowed : dist y (Q x) ≤ r) :
     dist y (P x) ≤ 2*r := by
   have h := dist_triangle y (Q x) (A x)
   have g := dist_triangle y (A x) (P x)

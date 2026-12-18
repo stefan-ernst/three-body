@@ -50,9 +50,9 @@ CORE = ["Newton", "Ordinary"]
 MAIN = CORE + ["Certificate", "Spectrum"]
 SUITES = {
     "core": CORE,
-    "main": MAIN + ["Machine"],
+    "main": MAIN + ["Machine", "Grid", "Endpoints"],
     "foundation": ["Exit"],
-    "kam": ["Newton", "Planetary"],
+    "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "VerifiedGrid"],
     "grid": MAIN + ["Grid"],
 }
 
@@ -141,7 +141,7 @@ def main():
     # The escape-window proof combines two libraries under disjoint module names.
     if Path("CheckWindow.lean") in files:
         subprocess.run([sys.executable, "window_sources.py"], check=True)
-        subprocess.run([*lake, "build", "EscapeWindow"], check=True)
+        subprocess.run([*lake, "build", "EscapeWindow", "CheckEscape"], check=True)
 
     group, executables = [], []
     standalone = {"Play.lean", "Check.lean", "CheckArc.lean", "CheckWindow.lean", "Prediction.lean"}
