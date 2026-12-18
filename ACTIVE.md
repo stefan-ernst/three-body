@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-91 · Certifying one endpoint.** [R20](research/R20.md)
+doubles relations on exact launch constraints. Only the final
+fibre at launch must be narrow. Isolated analytic translations
+admit short proofs even with exponential transverse growth. Can
+we avoid fitting every phase when their rates vary?
+[Lean soundness](ThreeBody/EndpointRelation.lean) ·
+[Comparison](PRIOR_WORK.md#tb-91--endpoint-relations-on-the-launch-constraints).
+
 **TB-93 · Endpoint generating functions.** [R19](research/R19.md)
 rules out a finite atlas of connected regular sheets on the whole
 ordinary domain even at `T=32`. On `N` rational launches one type II
