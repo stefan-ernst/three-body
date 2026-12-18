@@ -247,6 +247,8 @@ open ThreeBody
 #print axioms EndpointCompression.circuit_size_ge_guard
 #check EndpointCompression.affine_circuit_size_five
 #print axioms EndpointCompression.affine_circuit_size_five
+#check EndpointCompression.iterRat_num_ge
+#print axioms EndpointCompression.iterRat_num_ge
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise

@@ -59,7 +59,10 @@ compression for the scalar map and its guard, but not launch-specific
 evaluation, analytic compression, or the Newtonian endpoint search
 itself. The degree-two threshold is sharp in node count: affine maps
 have a fixed five-node expression for every iterate (coefficient bit
-lengths are not charged in that count). [Lean](ThreeBody/EndpointCompression.lean) ·
+lengths are not charged in that count). Exact rational readout at
+`1/2` also needs at least `N-2` numerator bits after `N` iterations
+(`iterRat_num_ge`), so exact rational evaluation cannot be polynomial
+in the squaring depth either. [Lean](ThreeBody/EndpointCompression.lean) ·
 [R20g](research/R20g.md).
 
 ## TB-58 · Signed prediction across repeated returns
