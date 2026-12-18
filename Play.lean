@@ -130,6 +130,7 @@ import ThreeBody.Survivor
 import ThreeBody.TidalClock
 import ThreeBody.ReturningClock
 import ThreeBody.KickWindow
+import ThreeBody.KickClock
 import ThreeBody.TorusBlocks
 import ThreeBody.TurnIndex
 import ThreeBody.UniformError
@@ -152,6 +153,12 @@ open ThreeBody
 #print axioms KickWindow.section_jet
 #print axioms KickWindow.fit
 #print axioms KickWindow.join
+#print axioms Kick.forced_law
+#print axioms Kick.normalize
+#print axioms Kick.azimuth
+#print axioms Kick.freeze
+#print axioms Kick.clocks
+#print axioms Kick.join
 
 #print axioms PredictionTarget.wide_node_fraction
 #print axioms EndpointCell.reciprocal

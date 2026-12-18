@@ -111,7 +111,7 @@ gives polynomial bit cost on paper for all `p`, both signs,
 `0<|ε|≤1/4`, `|T|ε²≤14`. The symmetry, spin, center and energy
 equations keep all valid intermediate states in the same real
 domain. The proof gets the same clockwise rate `1−ε²/14` as
-TB-131, but uses neither that approximation nor a computed normal
+[TB-131](research/R20a-kick.md), but uses neither that approximation nor a computed normal
 form as data. The essential extra step over the finite-section
 comparisons is a complex start disk through this entire window.
 An arbitrary complex pair need not be conjugate: bound its product
@@ -129,6 +129,58 @@ The complex normalization, physical table construction and bit
 counts remain paper proofs. This does not treat a fixed nonzero
 kick at unbounded dates or remove the need for an invariant
 reduction in general motion.
+
+## TB-131 · Shape change on the inverse-square kick time
+
+**Before implementation, 18 December 2026.** Keep TB-122's masses
+and clockwise launch. Give the middle body relative axial speed `e`,
+compensated for zero momentum. Can one resolve the resulting angular
+shift, vertical oscillation and joint state through `|T| e² ≤ 14`
+using only the launch and date? Can arbitrary constrained joins share
+the same clocks?
+
+* [Santos §2 (3)–(6), §§6–7](https://arxiv.org/html/2501.03517v2)
+  gives the invariant system and linear frequencies `1,√6` at mass
+  ratio ten. That paper varies the Euler eccentricity for parametric
+  stability; our small parameter is a velocity normal to a circular
+  launch. [Grotta-Ragazzo–Liu–Salomão §5, (5.1)–(5.6)](https://arxiv.org/pdf/2503.03226)
+  compute the quartic normal form near this minimum to obtain Hopf
+  links. Nonresonant finite-order normalization is expected here.
+  Neither periodic-orbit existence nor a formal frequency coefficient
+  supplies a uniform physical error for this prescribed launch and
+  the unreduced rotation. No priority claim for the normal form.
+* [Pinned isosceles estimates](foundation/three-body-lean/ThreeBody/SpatialAxisExpansion.lean)
+  control separation and expansion for a different system. The
+  [ellipse proof](ThreeBody/EndpointEllipseCell.lean) has exact Kepler
+  phase and fixed gap ratios. [TidalClock](ThreeBody/TidalClock.lean)
+  uses cancellation on departure. Its [integer rotation](cmd/tidalclock/arithmetic.go)
+  and [ellipse replay](cmd/ellipse/phase.go) price large arguments;
+  neither supplies a clock on repeated shape oscillations.
+
+**Decision.** Scale radial displacement by `e²`, height by `e`, remove
+quadratic vertical forcing first, then solve the two oscillator and
+azimuth homological equations. Use energy to freeze the surviving
+vertical action up to `O(e²)`. Require pointwise rate defects `O(e⁴)`
+and additive budgets through doubling, including arbitrary middle
+states. Check polynomial cancellations exactly; for software check
+launch, both signs, the one-radian shift and domain rejection, stopping
+there. A residual at order `e²`, unbounded radial scale or joint error
+comparable with the kick would defeat this argument.
+
+**Result.** Both reduced shifts agree with (5.6) after action and
+time normalization; see [R20a-kick §3](research/R20a-kick.md#3-two-more-cancellations-close-the-box).
+We obtain these and the physical rotation shift in `e²`,
+the radial forced response and a uniform
+joint `O(e²)` bound. Energy fixes the action to the needed order on
+the entire guarded set. In contrast with [TB-129](research/R7-return.md)
+there is no large separation, and the third mass crosses the outer
+plane. In contrast with the periodic-orbit results, the initial
+velocity is prescribed, and the final angle is in the original frame.
+[Lean](ThreeBody/KickClock.lean) checks cancellation, accumulation
+from local estimates and rounded joins. The Newtonian estimates,
+continuation, physical decoding and [arithmetic](cmd/kickclock/) are
+paper proofs. The join rule uses circular residual tests directly;
+the outer hull enlargement of TB-125 is a different question.
 
 ## TB-125 · Four features on an eccentric Euler ellipse
 

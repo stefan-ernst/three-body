@@ -288,6 +288,14 @@ orbits. At `R=2^101` and `T=R³` the [bound example](cmd/tidalclock/README.md)
 has joint radius `1/512` after order `2^152` radians of outer motion.
 The paper proof uses the [Lean mode and phase estimates](ThreeBody/ReturningClock.lean).
 
+With all three distances comparable, [R20a-kick](research/R20a-kick.md)
+starts the middle body moving vertically. The triangle changes shape
+and the clockwise angle falls behind by one radian at `T=14/e²`,
+up to `71e²`. [Run and replay](cmd/kickclock/) the three rotations
+at `e=2⁻³⁰` for joint radius `2⁻⁵¹`. The Newtonian estimates and
+arithmetic bounds supporting the [Lean clocks](ThreeBody/KickClock.lean)
+are on paper.
+
 ## Can repeated returns be skipped?
 
 [Yes under an extra coding hypothesis](ThreeBody/ReturnPrefix.lean).

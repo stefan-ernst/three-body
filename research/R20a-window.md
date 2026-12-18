@@ -3,7 +3,7 @@
 [Version 1](https://github.com/stefan-ernst/three-body/blob/f2528028a2283b3642df86a72c52d60d098a7db3/research/R20a-window.md) · 18 December 2026 · TB-132 · [Comparison](../PRIOR_WORK.md#tb-132--arbitrary-precision-on-the-inverse-square-kick-window) ·
 [Lean](../ThreeBody/KickWindow.lean) · [Contract](../scripts/contracts/KickWindow.lean)
 
-**Question.** At the dates of TB-131, can the original equations
+**Question.** At the dates of [TB-131](R20a-kick.md), can the original equations
 give precision *below* the error of any fixed clock correction, with
 no list of revolutions, fitted frequencies or supplied normal form?
 
@@ -409,6 +409,14 @@ one branch or the other; the number of tuples through that cap
 is polynomial. No branch needs a sequence of orbit samples.
 
 ## 6. What transfers?
+
+Unlike [the three clocks](R20a-kick.md#6-what-transfers), these
+maps allow different divisions of the energy between oscillators
+even at a join. For example `r=d=1, z=0` permits the full ellipse
+`21u²+w²=e²`, including radial speeds of order `e`. The Taylor
+rows transport the two oscillators together rather than freezing
+the kick action. The price is a growing degree and a polynomial
+bit bound instead of the cubic cost of the leading clocks.
 
 This is a growing-date, varying-launch result. It does not yield
 unbounded dates at a fixed nonzero kick. The constant `14` can be
