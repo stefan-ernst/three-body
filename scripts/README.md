@@ -94,6 +94,10 @@ scale with the analytic histories, and both prediction conclusions.
 at nearby visits. It requires the analytic frame, an all-lag bound on
 carrier velocities, a common fit and the signed machine with qualitative
 minimality and short paths based only at launch.
+`ThreeInput` checks R16v with no path assumption. It requires one
+complex disk for all decoded iterates, derived short paths and both
+prediction conclusions. With adapted secants fixed it also checks
+that the cut plus three tests is equivalent to analytic history.
 [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly

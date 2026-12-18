@@ -1,4 +1,5 @@
 import ThreeBody.ReturnColumns
+import ThreeBody.ReturnNoPaths
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -698,4 +699,58 @@ theorem shared (pos : ∀ i, 0 < q.m i) (a : ProbeReturns q σ) : CommonFit q σ
 theorem binary : Inertial ProbeReturns := ReturnRows.probes_predict
 
 end ProbeInput
+
+namespace ThreeInput
+open ReturnRows PredictionTarget
+
+variable {M : Set Z} [CompactSpace M] (S : M → M) (x : M) (P : Z →L[ℝ] Five)
+  {p : Body → ℚ} {h : ℚ} {k : ℕ} (U : Fin 5 → Z) (mesh : Mesh p h S k)
+  (minimal : ∀ y : M, DenseRange (fun j : ℕ => S^[j] y))
+
+include mesh minimal
+
+theorem exact (axes : ∀ b, P (U b) = Pi.single b 1)
+    (tan : ∀ b, Tangent S x (U b)) (time : U 0 = field (fun i => (p i:ℝ)) x.val)
+    (spin : ∃ e : V3, U 1 = rotation e x.val) :
+    (Cut S x P ∧ ProbeInput.Test S x P p h U) ↔
+    ∃ F : Five → BoundedContinuousFunction ℕ Z, AnalyticAt ℝ F 0 ∧
+      ∀ᶠ y in 𝓝 x, ∀ i : ℕ, S^[i] x = y → ∀ j : ℕ, F (P (y.val-x.val)) j = (S^[j] y).val := by
+  have iff := probes_iff mesh minimal axes tan time spin
+  constructor
+  · rintro ⟨cut,t⟩
+    obtain ⟨F,f⟩ := iff.mp ⟨cut,axes,tan,time,spin,t⟩
+    exact ⟨F,f.hol,f.matchAt⟩
+  rintro ⟨F,hol,hit⟩
+  have a := iff.mpr ⟨F,hol,hit⟩
+  exact ⟨a.cut,a.test⟩
+
+theorem disk (a : Probes p h S x P U) :
+    ∃ (g : (Fin 5 → ℂ) → Coord → ℂ) (r : ℝ), 0 < r ∧
+      (∀ᶠ y in 𝓝 x, g (Chart.embed (P (y.val-x.val))) = Chart.embed y.val) ∧
+      ∀ j : ℕ, AnalyticOnNhd ℂ ((complexStep p h)^[j] ∘ g) (ball 0 r) ∧
+        ∀ w ∈ ball 0 r, ‖(complexStep p h)^[j] (g w)‖ ≤ 2^k := by
+  obtain ⟨B,G,V,f⟩ := a.patch mesh (minimal x)
+  exact f.width mesh minimal
+
+theorem paths (a : Probes p h S x P U) :
+    ∃ L : ℝ, 1 ≤ L ∧ ∀ᶠ y in 𝓝 x, ∀ᶠ z in 𝓝 y,
+      ∃ (γ : ℝ → M) (u : ℝ → Z), γ 0 = y ∧ γ 1 = z ∧
+        ∀ t ∈ Icc (0:ℝ) 1, HasDerivWithinAt (fun s => (γ s).val) (u t) (Icc 0 1) t ∧
+          ‖u t‖ ≤ L * dist z y := a.links mesh minimal
+
+omit mesh minimal
+variable (q : Query) (σ : ℚ)
+
+include minimal in
+theorem from_launch (d : ℕ) (hk : 1 ≤ k) (hn : σ ≠ 0)
+    (start : x.val = graph q.input.p q.input.v) (m : Mesh q.m (σ/2^d) S k)
+    (spin : moment q.m x.val 2 ≠ 0) (a : Probes q.m (σ/2^d) S x P U) : ThreeReturns q σ :=
+  ⟨M,inferInstance,S,x,d,k,start,hk,hn,m,spin,minimal,P,U,a⟩
+
+theorem shared (pos : ∀ i, 0 < q.m i) (a : ThreeReturns q σ) : CommonFit q σ :=
+  RealInput.shared q σ pos (a.series.real pos)
+
+theorem binary : Inertial ThreeReturns := ReturnRows.three_predict
+
+end ThreeInput
 end Review

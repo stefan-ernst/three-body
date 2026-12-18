@@ -103,6 +103,7 @@ import ThreeBody.ReturnPairings
 import ThreeBody.ReturnReal
 import ThreeBody.ReturnCancellation
 import ThreeBody.ReturnColumns
+import ThreeBody.ReturnNoPaths
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -994,6 +995,23 @@ open ThreeBody
 #print axioms ReturnRows.Mesh.approach
 #print axioms ReturnRows.ProbeReturns.real
 #print axioms ReturnRows.probes_predict
+#print axioms ReturnRows.ShiftTest.Patch.unique_of_axes
+#print axioms ReturnRows.Frame.identify
+#print axioms ReturnRows.Frame.germs
+#print axioms ReturnRows.Frame.destination
+#print axioms ReturnRows.Frame.formula
+#print axioms ReturnRows.Frame.control
+#print axioms ReturnRows.Frame.sustain
+#print axioms ReturnRows.Frame.width
+#print axioms ReturnRows.Frame.windows
+#print axioms ReturnRows.Series.analytic_cancels
+#print axioms ReturnRows.Column.probe
+#print axioms ReturnRows.Series.States.response_eq
+#print axioms ReturnRows.Probes.history
+#print axioms ReturnRows.Probes.links
+#print axioms ReturnRows.probes_iff
+#print axioms ReturnRows.ThreeReturns.series
+#print axioms ReturnRows.three_predict
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common

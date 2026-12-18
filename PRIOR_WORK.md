@@ -1788,6 +1788,72 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Fixed width from a return frame
+
+**Before implementation, 18 December 2026.** Does R16u need any
+path premise? Test whether one analytic frame on nearby visits
+forces a common complex width for the iterates of the static
+decoder, even before knowing its real image is in the carrier.
+
+* [Pecastaing, Thm 1.1](https://aif.centre-mersenne.org/item/10.5802/aif.3009.pdf)
+  infers local homogeneity for an infinitesimally homogeneous
+  Cartan geometry on a connected manifold. Here the compact set
+  has no assumed manifold structure. [Figueras–Haro, Prop 2.9](https://arxiv.org/pdf/2304.10205)
+  start with an invariant parametrization and ergodic frequency;
+  their shear reduction does not produce uniform complex width
+  from a partial frame. Neither gives a bit bound here.
+* [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+  compares nonlinear perturbations for a chosen finite time.
+  [Gao](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  concerns a common linear time basis on positive-volume families;
+  [pinned AJ](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/fixed_orbit.md)
+  studies a binary threshold on one motion with computable real
+  data. Neither supplies this implication for a rational launch.
+* Mathlib's `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`
+  requires a germ, and the convex mean value inequality requires
+  bounds on the segment. [R16r](ThreeBody/ReturnGerm.lean) uses
+  all rays and a group law for uniqueness. Instead differentiate
+  vanishing at visits along five independently scaled secants
+  pushed by fixed lags. [Rewind](ThreeBody/ReturnDescent.lean)
+  and [real-slice uniqueness](ThreeBody/PredictionIdentity.lean)
+  already handle the signed inverse and complex continuation.
+
+**Decision.** For each destination pick a future return to the
+frame patch. Express each derivative column of the decoded lag as
+an analytic function of source coordinate and output using that
+return and its reverse. Extend from visits to a real germ and then
+to a complex ball. By compactness, whenever the image stays within
+a fixed coarse tolerance, these columns are uniformly bounded.
+Induct on lag: a single step loses the fine tolerance, the mean
+value estimate restores it on the same sufficiently small disk.
+Use [R16s](ThreeBody/ReturnInterpolation.lean) for both outputs.
+This would replace R16a's supplied immersion and frequency on this
+route. Neither the frame nor minimality is known from growth.
+
+**Converse check before implementation.** With the mesh, minimality
+and the same five adapted ambient secants fixed, is the combination
+of the cut and three tests equivalent to analytic history? Rechecked
+[R16s's slope](ThreeBody/ReturnTelescope.lean) and [R16t's power
+series estimate](ThreeBody/ReturnCancellation.lean) against the
+comparison above. The former needs all projected rays (available
+from the history and secants), the latter currently targets
+histories. Generalize the estimate to a normed output, and identify
+each slope with the projected Newtonian derivative by taking limits
+on the original ambient secant. This would locate the strength of
+the remaining cancellations, not establish them from growth.
+
+**Result.** [R16v](research/R16v.md) proves both directions in Lean.
+[Pushed secants](ThreeBody/ReturnDestination.lean) suffice to
+identify the real germs without the group or paths. Continuing
+their [column formulas](ThreeBody/ReturnContinuation.lean) yields
+[one disk for all lags](ThreeBody/ReturnFixedDisk.lean), not just
+an orbitwise bound on derivatives. [The converse](ThreeBody/ReturnNoPaths.lean)
+identifies the slope and proves the actual signed estimates. The
+manifold and path issue in the comparison is resolved conditionally;
+the fixed-width requirement is still strong. This is an equivalence
+to analytic history under the stated geometry, not necessity for
+efficient prediction. Restricted growth alone remains open.
+
 ## TB-98 · Three launch variations at return times
 
 **Before implementation, 18 December 2026.** Can R16t's test of

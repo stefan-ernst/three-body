@@ -36,7 +36,9 @@ theorem higher (he : 0 ≤ ε) (small : ∀ i, ‖u i‖ ≤ 1/4)
         _ = (2 * 2 * (1/4:ℝ))^k * ε := by rw [mul_pow,mul_pow]; ring
         _ = ε := by norm_num
 
-theorem expand (A : Five [×n]→L[ℝ] Record) (x : Five) :
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem expand (A : Five [×n]→L[ℝ] E) (x : Five) :
     A (fun _ => x) = ∑ b : Fin n → Fin 5, (∏ t, x (b t)) • A (fun t => axis (b t)) := by
   have e : ∑ i, x i • axis i = x := by
     funext a
@@ -46,7 +48,7 @@ theorem expand (A : Five [×n]→L[ℝ] Record) (x : Five) :
   rw [eq]
   exact sum_congr rfl fun b _ => A.map_smul_univ _ _
 
-theorem order_bound (A : Five [×n]→L[ℝ] Record) {s : ℝ} (hs : 0 < s)
+theorem order_bound (A : Five [×n]→L[ℝ] E) {s : ℝ} (hs : 0 < s)
     (he : 0 ≤ ε) (mom : ∀ b : Fin n → Fin 5, |∑ i, c i * ∏ t, u i (b t)| ≤ ε) :
     ‖∑ i, c i • A (fun _ => s • u i)‖ ≤ ‖A‖ * (5*s)^n * ε := by
   have e (i) : A (fun _ => s • u i) = s^n • A (fun _ => u i) := by
@@ -70,32 +72,47 @@ end Moment
 
 variable {M : Set Z} {S : M → M} {x : M} {P : Rows5} {F : Five → Record}
 
-theorem States.moments (a : States S x P F) : ∃ s : ℝ, 0 < s ∧ Moments S x (s⁻¹ • P) := by
-  obtain ⟨p,R,h⟩ := a.hol
+theorem analytic_cancels {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : Five → E} (a : AnalyticAt ℝ f 0) :
+    ∃ (s C : ℝ) (U : Set Five), 0 < s ∧ 0 ≤ C ∧ U ∈ 𝓝 0 ∧
+      ∀ (k : ℕ) (w : Fin k → Five), (∀ d, w d ∈ U) →
+        Cancels (fun d => s⁻¹ • w d) (fun d => f (w d)) C := by
+  obtain ⟨p,R,h⟩ := a
   obtain ⟨r,hr,lt⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp h.r_pos
   have rp : 0 < (r:ℝ) := by exact_mod_cast hr
   let s : ℝ := r / 5
   have hs : 0 < s := by unfold s; positivity
-  let Q := s⁻¹ • P
-  let V := {y : M | (∀ i, S^[i] x = y → ∀ j, F (obs P x y) j = (S^[j] y).val) ∧
-    obs P x y ∈ eball 0 R ∧ ‖obs Q x y‖ ≤ 1/4}
-  have hv : V ∈ 𝓝 x := by
-    have t := (obs_cont P x).tendsto x
-    have tq := (obs_cont Q x).tendsto x
-    rw [obs_zero] at t tq
-    exact a.matchAt.and ((t.eventually (eball_mem_nhds _ h.r_pos)).and
-      (tq.eventually (closedBall_mem_nhds _ (by norm_num : (0:ℝ) < 1/4)) |>.mono
-        fun _ hz => mem_closedBall_zero_iff.mp hz))
+  let U := {z : Five | z ∈ eball 0 R ∧ ‖s⁻¹ • z‖ ≤ 1/4}
+  have hu : U ∈ 𝓝 0 := by
+    have t := (show Continuous (fun z : Five => s⁻¹ • z) by fun_prop).tendsto 0
+    rw [smul_zero] at t
+    exact inter_mem (eball_mem_nhds _ h.r_pos)
+      ((t.eventually (closedBall_mem_nhds _ (by norm_num : (0:ℝ) < 1/4))).mono
+        fun _ hz => mem_closedBall_zero_iff.mp hz)
   have sum := (p.summable_norm_mul_pow (lt.trans_le h.r_le)).hasSum
-  refine ⟨s,hs,V,∑' n, ‖p n‖ * (r:ℝ)^n,hv,tsum_nonneg (fun _ => by positivity),?_⟩
+  refine ⟨s,∑' n, ‖p n‖ * (r:ℝ)^n,U,hs,tsum_nonneg (fun _ => by positivity),hu,?_⟩
+  intro k w inside c ε he size mom
+  let u (d : Fin k) := s⁻¹ • w d
+  have eq (d) : s • u d = w d := smul_inv_smul₀ hs.ne' _
+  have series (d) : HasSum (fun n => c d • p n (fun _ => s • u d))
+      (c d • f (w d)) := by
+    rw [eq]
+    simpa only [zero_add] using (h.hasSum (inside d).1).const_smul (c d)
+  apply (hasSum_sum (s := univ) (fun d _ => series d)).norm_le_of_bounded (sum.mul_right ε)
+  intro n
+  have all (b : Fin n → Fin 5) : |∑ d, c d * ∏ t, u d (b t)| ≤ ε := by
+    rcases le_total n k with hn|hn
+    · exact mom n hn b
+    exact Moment.higher he (fun d => (inside d).2) size hn b
+  simpa only [show 5*s = (r:ℝ) by unfold s; ring] using Moment.order_bound (p n) hs he all
+
+theorem States.moments (a : States S x P F) : ∃ s : ℝ, 0 < s ∧ Moments S x (s⁻¹ • P) := by
+  obtain ⟨s,C,U,hs,hc,hu,test⟩ := analytic_cancels a.hol
+  have t := (obs_cont P x).tendsto x
+  rw [obs_zero] at t
+  refine ⟨s,hs,_,C,a.matchAt.and (t.eventually hu),hc,?_⟩
   intro k i inside j _ c ε he size mom
   let y (d : Fin k) := S^[(i d).val] x
-  let u (d : Fin k) := obs Q x (y d)
-  have eq (d) : s • u d = obs P x (y d) := smul_inv_smul₀ hs.ne' _
-  have series (d) : HasSum (fun n => c d • p n (fun _ => s • u d))
-      (c d • F (obs P x (y d))) := by
-    rw [eq]
-    simpa only [zero_add] using (h.hasSum (inside d).2.1).const_smul (c d)
   have same : (∑ d, c d • F (obs P x (y d))) j = ∑ d, c d • (S^[j] (y d)).val := by
     change atTime j (∑ d, c d • F (obs P x (y d))) = _
     rw [map_sum]
@@ -103,14 +120,8 @@ theorem States.moments (a : States S x P F) : ∃ s : ℝ, 0 < s ∧ Moments S x
     rw [map_smul]
     exact congrArg (c d • ·) ((inside d).1 _ rfl j)
   rw [← same]
-  apply (BoundedContinuousFunction.norm_coe_le_norm _ j).trans
-  apply (hasSum_sum (s := univ) (fun d _ => series d)).norm_le_of_bounded (sum.mul_right ε)
-  intro n
-  have all (b : Fin n → Fin 5) : |∑ d, c d * ∏ t, u d (b t)| ≤ ε := by
-    rcases le_total n k with hn|hn
-    · exact mom n hn b
-    exact Moment.higher he (fun d => (inside d).2.2) size hn b
-  simpa only [show 5*s = (r:ℝ) by unfold s; ring] using Moment.order_bound (p n) hs he all
+  exact (BoundedContinuousFunction.norm_coe_le_norm _ j).trans
+    (test k (fun d => obs P x (y d)) (fun d => (inside d).2) c ε he size mom)
 
 theorem moments_iff : (∃ s : ℝ, 0 < s ∧ Moments S x (s⁻¹ • P)) ↔ ∃ F, States S x P F := by
   constructor
