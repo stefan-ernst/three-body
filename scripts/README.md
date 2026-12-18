@@ -128,6 +128,11 @@ the expanded result even for unsuccessful trials.
 `vocabulary_size` relates the dictionary to the unrestricted minimum;
 `vocabulary_price` charges the complete prefix of decision requests,
 including retries, without a truthful-answer assumption for cost.
+`weak_signs` and `weak_wire` check the polynomial pattern bound in
+arbitrary dimension and on the actual 42-coordinate wire. `first_prefix`
+bounds the first accepting cap, decision calls, message and output
+lengths without a row-count assumption. `prefix_source` recovers the
+cover and numerical bounds from any hit on the same list sequence.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

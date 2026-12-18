@@ -13,7 +13,7 @@ import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
 import ThreeBody.EndpointRobustSize
-import ThreeBody.EndpointVocabulary
+import ThreeBody.EndpointPatternCount
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -438,6 +438,56 @@ theorem vocabulary_price (P : Polynomial ℕ) :
   obtain ⟨W,N,S,h⟩ := Patterns.uniform
   exact ⟨W,N,S,fun q v n => ⟨(h q v n).1,(h q v n).2,
     fun pay rate o => (h q v n).1.transcript (pay := pay) (P := P) rate o⟩⟩
+
+-- All finite families, with weak signs, including zero polynomials.
+theorem weak_signs {ι α β : Type} [Fintype ι] [Fintype α] [Fintype β]
+    (p : β → MvPolynomial ι ℝ) (x : α → ι → ℝ)
+    (sep : ∀ a b, (∀ j, 0 ≤ MvPolynomial.eval (x a) (p j) ↔
+      0 ≤ MvPolynomial.eval (x b) (p j)) → a = b) :
+    Fintype.card α ≤ (3 + 2 * ∑ j, (p j).totalDegree) ^ Fintype.card ι :=
+  SignCount.weak_bound p x sep
+
+theorem weak_wire (ps : List Storage.SignPoly) :
+    (Patterns.realized ps).card ≤ (3 + 2 * (Storage.polyWire.list.put ps).length)^42 :=
+  Patterns.pattern_bound ps
+
+def height (k : ℕ) (r : ℚ) := r.num.natAbs ≤ 2^k ∧ r.den ≤ 2^k
+
+-- No bound on the witness's row count, expanded length or number of
+-- realizable patterns. The cap is not an input to the unbounded search.
+theorem first_prefix :
+    ∃ W N S : Polynomial ℕ, ∀ (q : Query) (v : ℕ → List Storage.SignPoly)
+      (o : Tape → Bool), (∀ a, o (Signs.wire.put a) = true ↔ ∃ z, eval z a) →
+      ∀ (j k : ℕ) (d : Data), Pass q d → j ≤ k → (Storage.polyWire.list.put (v j)).length ≤ k →
+      (∀ t ∈ d.stages, ∀ r ∈ t.1 ++ t.2, ∀ p ∈ r, p ∈ v j) →
+      d.stages.length-1 ≤ k → d.order ≤ k → height k d.R → (∀ i, height k (d.answer i)) →
+      let u := (query.put q).length + k
+      ∃ n ≤ k + 2*(k+1)*(3+2*k)^42 + 1, (∀ i < n, Patterns.scan q v i o = none) ∧
+        Patterns.Reads (W.eval u) (N.eval u) (Patterns.scan q v n) ∧
+        ∃ e, Patterns.scan q v n o = some e ∧ (Storage.recordWire.put e).length ≤ S.eval u ∧
+          Pass q e ∧ predicts q e.answer := by
+  obtain ⟨W,N,S,first⟩ := Patterns.first_acceptance
+  refine ⟨W,N,S,?_⟩
+  intro q v o ok j k d pass idx len uses dep ord rad ans u
+  have truth : Signs.Answers o := fun a => (ok a).trans (agrees a)
+  have cover : Patterns.CoverAt v j k d :=
+    ⟨idx,len,uses,dep,ord,⟨rad.1,rad.2⟩,fun i => ⟨(ans i).1,(ans i).2⟩⟩
+  obtain ⟨n,le,miss,tree,e,hit,size,good,_⟩ := first truth pass cover
+  refine ⟨n,?_,miss,tree,e,hit,size,good,domains q e good⟩
+  simpa only [Patterns.scanBudget,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_pow,
+    Polynomial.eval_one,Polynomial.eval_X,Polynomial.eval_ofNat] using le
+
+theorem prefix_source (q : Query) (v : ℕ → List Storage.SignPoly) (o : Tape → Bool)
+    (ok : ∀ a, o (Signs.wire.put a) = true ↔ ∃ z, eval z a) (n : ℕ) (d : Data)
+    (hit : Patterns.scan q v n o = some d) :
+    Pass q d ∧ ∃ j ≤ n, (Storage.polyWire.list.put (v j)).length ≤ 3*n+2 ∧
+      (∀ t ∈ d.stages, ∀ r ∈ t.1 ++ t.2, ∀ p ∈ r, p ∈ v j) ∧
+      d.stages.length-1 ≤ 3*n+2 ∧ d.order ≤ 3*n+2 ∧
+      height (3*n+2) d.R ∧ ∀ i, height (3*n+2) (d.answer i) := by
+  have truth : Signs.Answers o := fun a => (ok a).trans (agrees a)
+  obtain ⟨pass,j,le,c⟩ := Patterns.cover_of_hit truth hit
+  exact ⟨pass,j,le,c.size,c.uses,c.depth,c.order,⟨c.radius.num,c.radius.den⟩,
+    fun i => ⟨(c.answer i).num,(c.answer i).den⟩⟩
 
 end IntegerSigns
 

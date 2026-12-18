@@ -69,19 +69,24 @@ theorem depth_le (d : Data) : top d ≤ recordWire.len d := by
   simp only [top,recordWire,Wire.via_len,Wire.pair_len]
   omega
 
-theorem recover (ok : Answers o) (pass : Pass q d) (cover : covered (v j) d)
-    (index : j ≤ n) (size : polyWire.list.len (v j) ≤ n) (len : recordWire.len d ≤ n)
-    (enough : 2*(top d+1)*(realized (v j)).card < n) :
+theorem scan_hit (ok : Answers o) (index : j ≤ n) (size : polyWire.list.len (v j) ≤ n)
+    (depth : m ≤ n) (win : ∃ e, search q m n (v j) n o = some e ∧ Pass q e) :
     ∃ e, scan q v n o = some e ∧ Pass q e ∧ Correct q.input q.T q.p (fun i => (e.answer i:ℝ)) := by
-  obtain ⟨e,hit,_⟩ := search_success (m := top d) ok pass rfl cover len enough
+  obtain ⟨e,hit,_⟩ := win
   have found : ∃ t, scan q v n o = some t := by
     apply first_hit (Nat.lt_succ_self n)
     apply first_hit (Nat.lt_succ_of_le index)
     rw [round,ite_eq_left size]
-    exact first_hit (Nat.lt_succ_of_le ((depth_le d).trans len)) ⟨e,hit⟩
+    exact first_hit (Nat.lt_succ_of_le depth) ⟨e,hit⟩
   obtain ⟨t,h⟩ := found
   obtain ⟨_,_,_,_,_,_,_,win⟩ := source h
   exact ⟨t,h,(sound ok win).2⟩
+
+theorem recover (ok : Answers o) (pass : Pass q d) (cover : covered (v j) d)
+    (index : j ≤ n) (size : polyWire.list.len (v j) ≤ n) (len : recordWire.len d ≤ n)
+    (enough : 2*(top d+1)*(realized (v j)).card < n) :
+    ∃ e, scan q v n o = some e ∧ Pass q e ∧ Correct q.input q.T q.p (fun i => (e.answer i:ℝ)) :=
+  scan_hit ok index size ((depth_le d).trans len) (search_success ok pass rfl cover len enough)
 
 theorem read_first {f : ℕ → Attempt} {k : ℕ} (cost : ∀ i < n, Reads w k (f i)) :
     Reads w (n*k) (first f n) := by
@@ -149,7 +154,7 @@ theorem scan_cost (q : Query) (v : ℕ → Row) (n : ℕ) :
     exact read_search q (Nat.le_of_lt_succ hb) (Nat.le_of_lt_succ hm) (by assumption)
   · exact .pure _
 
-private theorem solution_eq {c : Plan} (hit : solve c q b n o = some d) :
+theorem solution_eq {c : Plan} (hit : solve c q b n o = some d) :
     d = candidate c q o b n := by
   simp only [solve] at hit
   split at hit <;> try contradiction

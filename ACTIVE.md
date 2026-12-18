@@ -99,9 +99,11 @@ At arbitrary depth, [R20a §11](research/R20a.md#11-what-a-short-record-must-tol
 compares shortest jet and exact-flow robust records to one bit. Every
 `s`-bit record must cover valid balls of radius `2⁻ˢ` at every midpoint.
 [R20a-v](research/R20a.md#12-r20a-v--recovering-a-proof-from-its-vocabulary)
-finds a passing record from a list covering a witness's signs, with
-polynomial decision interaction in the prefix cap. Generating the
-list from the query remains open. The polynomial sign count is external.
+finds a passing record from a list covering a witness's signs.
+[§13](research/R20a.md#13-a-polynomial-bound-through-first-acceptance)
+proves the polynomial sign count and bounds decision interaction
+through first acceptance from list index, wire length and numerical
+fields alone. Generating the list from the query remains open.
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.

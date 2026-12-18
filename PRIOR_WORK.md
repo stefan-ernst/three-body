@@ -1359,6 +1359,56 @@ testing oversized lists or local compilation. The exact decisions
 and full machine price remain separate. R20a-v isolates the missing
 query-only generator.
 
+**Removing the external sign count, before implementation (TB-108,
+v13).** What bounds the number of distinct sublists retained by
+weak signs in 42 variables, in the actual sparse input length?
+[Alon, §2, proof of Thm 2.2](https://www.tau.ac.il/~nogaa/PDFS/Publications2/The%20number%20of%20polytopes,%20configurations,%20and%20real%20matroids.pdf)
+selects finite representatives and shifts signs away from zero,
+then uses a Milnor bound for ternary patterns. Basu–Pollack–Roy
+(3.3) above counts components, which we do not need.
+[McKenna's Lean MilnorThom](https://github.com/mysticflounder/lean-formalizations/blob/main/lean/LeanFormalizations/PachDeZeeuw/MilnorThom.lean)
+states a connected-component input; its plane Bézout companion
+does not cover 42 variables. The pinned foundation's
+[SpaceRarityBezout](foundation/three-body-lean/ThreeBody/SpaceRarityBezout.lean)
+checks univariate identities. Pinned Mathlib supplies finite span
+dimension and extrema; our `CellLie.chain` and `lie_degree` apply
+to constant coordinate fields.
+
+Decision: use one positive shift for all weak signs on finitely
+many representatives. Maximize a common polynomial on each closed
+sign region in a box. A ball factor times the squared product,
+minus a small sum of higher even pure powers, forces positive
+interior maxima. The critical equations then express each high
+coordinate power as a lower-total-degree polynomial. Reduce
+monomials by total degree and interpolate on the finite set of
+chosen maxima to bound its cardinality. This should replace the
+external pattern estimate in the prefix bound without a theorem
+on components, general Bézout, or an elimination implementation.
+
+**Applying the count (v13).** The v12 saturation budget depends on
+realized patterns, never on the length of the hidden DNF. Its radius
+argument uses the expanded record length only to bound the order and
+the rational heights. Use those bounds directly, and include depth
+and vocabulary length. This is the same positive abstraction and
+Legendre selection compared above. Check both implications for a
+fixed list sequence: a witness with these fields bounded suffices,
+even with arbitrarily many rows, and a successful prefix yields such
+a witness over one of its lists. Price the first successful prefix
+using `Patterns.uniform`, without assuming any generator is fast.
+
+**Result v13.** [R20a §13](research/R20a.md#13-a-polynomial-bound-through-first-acceptance)
+proves `#patterns ≤ (3+2∑deg)^h` in Lean, by a finite representative
+shift, interior extrema, pure-power reduction and interpolation.
+This is a weaker target than the Basu–Pollack–Roy component count
+and makes no claim about topology or optimal constants. Unary
+exponents charge the entire degree sum on the list wire. For any
+fixed list sequence and correct answers, a cover at numerical and
+list budget `k` gives first success by `k+2(k+1)(3+2k)^42+1`;
+any success at `n` gives a cover at `3n+2`. The witness can have
+unboundedly many rows. The decision interaction now needs no
+external pattern theorem. Elimination and local machine costs are
+still separate from this implication.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of

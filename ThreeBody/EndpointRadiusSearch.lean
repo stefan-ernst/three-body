@@ -81,15 +81,11 @@ theorem radius_bits (q m b ps fuel o) : Bits (3*b+2) (radius q m b ps fuel o) :=
   apply pick_bits
   simp
 
-theorem search_success (ok : Answers o) (pass : Pass q d) (depth : top d = m)
-    (cover : covered ps d) (len : recordWire.len d ≤ b)
+theorem search_fields (ok : Answers o) (pass : Pass q d) (depth : top d = m)
+    (cover : covered ps d) (ord : d.order ≤ b) (hr : Bits b d.R)
+    (ans : ∀ i, Bits b (d.answer i))
     (enough : 2*(m+1)*(realized ps).card < fuel) :
     ∃ e, search q m b ps fuel o = some e ∧ Pass q e := by
-  simp only [recordWire,BlockLearn.Binary.Wire.via_len,BlockLearn.Binary.Wire.pair_len,
-    BlockLearn.Binary.Wire.unary_len] at len
-  have hr : Bits b d.R := (BlockLearn.Binary.Fraction.height _).mono (by omega)
-  have ans (i) : Bits b (d.answer i) := (BlockLearn.Binary.Fraction.height _).mono
-    ((indexed _ physical d.answer i).trans (by omega))
   have stepEq (R) : step q ((plan m b ps R).data [] 0) = step q d := by
     rw [step,step,Patterns.depth,depth]; rfl
   have high (R) (h : upper q m b ps R = true) : d.R < R := by
@@ -117,7 +113,7 @@ theorem search_success (ok : Answers o) (pass : Pass q d) (depth : top d = m)
     have yes : gate q ((plan m b ps R).data [] 0) = true := by simpa [upper,lo,cap] using safe
     have small := ((gate_iff ..).mp yes).2.2
     rw [stepEq] at small
-    have raised := enlarge pass (b := b) (by omega) le cap small
+    have raised := enlarge pass ord le cap small
     have fit : Fits (plan m b ps R) {d with R := R, order := 2*b+1} :=
       ⟨depth,rfl,rfl,fun k _ => cover.field_uses k⟩
     obtain ⟨hit,_⟩ := success (c := plan m b ps R) (fuel := fuel) (b := b)
@@ -137,5 +133,16 @@ theorem search_success (ok : Answers o) (pass : Pass q d) (depth : top d = m)
   simp [lower,sel] at nonempty
   obtain ⟨e,hit⟩ := Option.isSome_iff_exists.mp nonempty
   exact ⟨e,hit,(sound ok hit).2.1⟩
+
+theorem search_success (ok : Answers o) (pass : Pass q d) (depth : top d = m)
+    (cover : covered ps d) (len : recordWire.len d ≤ b)
+    (enough : 2*(m+1)*(realized ps).card < fuel) :
+    ∃ e, search q m b ps fuel o = some e ∧ Pass q e := by
+  simp only [recordWire,BlockLearn.Binary.Wire.via_len,BlockLearn.Binary.Wire.pair_len,
+    BlockLearn.Binary.Wire.unary_len] at len
+  exact search_fields ok pass depth cover (by omega)
+    ((BlockLearn.Binary.Fraction.height _).mono (by omega))
+    (fun i => (BlockLearn.Binary.Fraction.height _).mono
+      ((indexed _ physical d.answer i).trans (by omega))) enough
 
 end ThreeBody.EndpointDiscovery.Patterns
