@@ -23,6 +23,36 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-113 · From signed endpoint tests to an actual mixed derivative
+
+**Before implementation, 18 December 2026.** Does an accepted
+endpoint record, with real chord and sample tests, imply the
+existence and accuracy of a mixed *Newtonian* derivative? The
+question concerns soundness. It should not take smoothness of the
+terminal map, bounds for its variations, or a trajectory as input.
+
+* [Wilczak–Zgliczyński (27)](https://arxiv.org/pdf/0704.0720) and
+  [CAPD TimeMap](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L185-L197)
+  propagate jets on successive steps. [Pinned `flow_family`](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/UniformFlow.lean#L17-L25)
+  supplies a continuous local endpoint. Neither gives this implication
+  from two-point tests. TB-108 builds physical value records under
+  explicit learner hypotheses. Its tests do not bound variations.
+* [PredictionStep](ThreeBody/PredictionStep.lean) gives the actual
+  signed one-cell map, [PredictionDrift](ThreeBody/PredictionDrift.lean)
+  its general complex quadratic estimate. [EndpointBuffer](ThreeBody/EndpointBuffer.lean)
+  assumes smoothness and composition bounds. [EndpointArea](ThreeBody/EndpointArea.lean)
+  assumes mixed variation and sample errors. The missing proof is
+  precisely the derivation of these estimates and identification of
+  the map on an open patch, not just at four rational points.
+
+**Plan.** Use two real chords for the real and imaginary parts of
+a complex direction. Reset the linear term and use the quadratic
+tail to pass an analytic ball through each doubling. Apply Cauchy
+and [Mathlib Schwarz](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/Schwarz.lean#L189-L208)
+to the chart composition. Use the exact-law lemma and the prefix
+argument to connect it to signed physical motion. Include a
+nonconstant passing family and an independent statement check.
+
 ## TB-110 · Second derivatives from a thin endpoint fit
 
 **Before implementation, 18 December 2026.** Can [R19e §6](research/R19e.md)
