@@ -238,10 +238,58 @@ Every attempted parameter is bounded by the counter. The scaled box
 clip before monomials and Taylor calculations is inactive on the good
 branch; the check is mandatory even on branches where clipping occurs.
 
+## 7. Operand heights on every attempt
+
+**Version 3, 18 December 2026.** [Heights.trial](../ThreeBody/BlockReadBits.lean)
+applies to **every** trial number. It uses just `InputBits q h`, a
+bound on the reduced numerators and denominators of the masses,
+positions, velocities and date. In [BlockBits](../ThreeBody/BlockBits.lean),
+`Bits h x` means both absolute numerator and denominator are at most
+`2^h`; `Bits.binary` gives at most `h+1` binary digits per magnitude.
+`Grid d h x` bounds `|x|` by `2^h` and requires the denominator to
+divide `d`. Addition on one grid needs no denominator enlargement.
+
+* [InputBits.launch_bits](../ThreeBody/BlockInputBits.lean) bounds
+  the radical using the floor of the scaled inverse squared distance.
+  No separation lower bound or sign test is needed for the height.
+* [Setup.solves](../ThreeBody/BlockSolveBits.lean) follows both
+  descents of the actual program, including all 21 perturbations.
+  Put `r=a+21(D+1+box)deg`. All rows are on the unit grid with
+  denominator `2^r`; the extra bit includes the `u=0` perturbation.
+  Each determinant is on denominator `2^(rb)` with magnitude at most
+  `b! ≤ 2^(b²)`. Cramer bounds both solve and dual entries by
+  `Bits (2(b²+rb))`. `Priced` also bounds arbitrary partial dot sums
+  and the pivot expression, without iterating the pivot's height loss.
+* [Setup.taylor_bits](../ThreeBody/BlockTaylorBits.lean) uses
+  `A=2^(D+1+depth) ∏ᵢ den(mᵢ)`. Order `j` has denominator dividing
+  `j! A^(7j+1)`: the orders in each convolution add, and the product
+  of their factorials divides the factorial of their sum. This covers
+  partial convolutions and partial endpoint sums with no assumption
+  about convergence outside the good branch.
+* [Setup.trace_grid](../ThreeBody/BlockTraceBits.lean) bounds cached
+  endpoints, hit edges and the whole compiled bank on denominator
+  `2^D`. Each height adds at most `b+3` magnitude bits because a
+  stored split endpoint is a child output. [Heights.arrays](../ThreeBody/BlockArrayBits.lean)
+  bounds time degrees and rational entries simultaneously through
+  repair, cofactors and outer products. For base height `H=size c h`,
+  states, Jacobian and kernel use `H`, `6H+2` and `58H` respectively.
+* [Fold.partial_dot](../ThreeBody/BlockFoldBits.lean) takes a common
+  denominator over the input of a fold. For depth `n`, width `w`,
+  entry height `h`, the product of all denominators costs at most
+  `k=h(2w+8nw²)` bits in the exponent bound. The suffix after `j`
+  layers needs only the `(j+1)`st power of that denominator. The full
+  contraction has height at most `(w+8+h)(n+1)+8+h+k(n+2)`.
+  [Heights.verifier](../ThreeBody/BlockTestBits.lean) applies this
+  to the masked, collected tensor squares in both joins and all four
+  quantitative tests, including multiplication by the squared key
+  count. [Heights.readout](../ThreeBody/BlockReadBits.lean) covers
+  the two actual sample dates and the answer. A failed horizon may
+  leave the sampling point outside the unit cell.
+
 ## Remaining implication
 
 Derive successful integer budgets uniformly over the promised family.
-Bound arithmetic heights, including unsuccessful branches or an explicit
-cutoff. Prove polynomial binary execution for construction, the actual
-verifier, readout and scheduling. A call, width or attempt count does
-not suffice.
+Prove polynomial binary execution for construction, the actual verifier,
+readout and scheduling. The height bounds above describe mathematical
+operands. They do not count normalization, indexing, table materialization
+or the execution of the recursive control on a finite machine.

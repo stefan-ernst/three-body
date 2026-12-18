@@ -226,7 +226,9 @@ proves [fixed-budget acceptance](ThreeBody/BlockSuccess.lean). The
 undamped source inverse is a polynomial in the state and tangent.
 The program constructs both from 22 runs in the same tube. A query-only
 search takes at most `(W+1)^16` attempts given successful parameters
-bounded by `W`. Uniform bounds on `W` and binary execution remain open.
+bounded by `W`. [Operand bounds](ThreeBody/BlockReadBits.lean) cover
+the six test sites and readout even on failed trials. Uniform bounds
+on `W` and binary execution remain open.
 
 **TB-69 · Soundness of the compressed check.** [R16-check](research/R16-check.md)
 proves in Lean that acceptance implies ordinary existence, uniqueness

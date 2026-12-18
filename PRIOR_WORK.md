@@ -110,6 +110,22 @@ inputs before Taylor and monomial arithmetic to avoid iterating the
 polynomial recurrence outside the box. The successful branch is
 unchanged by `Data.Bounds.box`. See TB-70 comment 6537.
 
+**Arithmetic plan.** [Mathlib rational lemmas](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Rat/Lemmas.lean)
+give divisibility for reduced numerators and denominators, including
+`add_den_dvd_lcm` and `mul_den_dvd`. [Nat.size_le](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Size.lean)
+turns magnitude into binary length. For the dictionary, clear a
+common dyadic grid before applying Cramer. For contraction, clear
+the entries of a layer together: multiplying a worst-case denominator
+bound once per summand and then iterating would give a spurious
+exponential height. These results describe numbers, not the cost of
+normalization. See TB-70 comment 6538.
+
+**Result.** [R16-learn §7](research/R16-learn.md#7-operand-heights-on-every-attempt)
+now gives explicit heights. The grid for the fold can even cover
+all layers at once. The extra dyadic bit for the launch perturbation
+is necessary on the `u=0` branch. Neither the height lemmas nor the
+attempt count supplies a finite machine simulation.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
