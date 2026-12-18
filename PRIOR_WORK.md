@@ -23,6 +23,69 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-126 · A resolved tidal phase from finite separation
+
+**Before derivation.** Reviews TB-108/6985 and TB-1/6983 ask for a
+physical gain at growing dates. At tensor index one the literal §17
+grid has `42+2^42` features. Its conditional decision bound leaves
+construction, exact decisions, arithmetic and temporary storage open.
+Can we skip revolutions with a provably *wrong* isolated binary answer?
+
+* [Heggie §2](https://arxiv.org/abs/astro-ph/0512504) uses first-order
+  quadrupole energy exchange in an adiabatic encounter from infinity.
+  Our initial section is at finite separation on the outgoing leg;
+  a boundary term can survive even on a circular osculating orbit.
+  [Luo, Katz and Dong §§3–4](https://arxiv.org/abs/1601.04345)
+  retain short-period effects for hierarchical systems with a bound
+  outer orbit. [kozai](https://github.com/joe-antognini/kozai/blob/6a133e0/kozai/delaunay.py)
+  integrates secular elements. We need all Cartesian components at a
+  given physical date, including an absolute bound on the distant body.
+* The pinned [corrected energy](foundation/three-body-lean/docs/PairEnergy.md)
+  and [phase theorem](foundation/three-body-lean/docs/Kepler.md)
+  give asymptotic rates, not the launch values of the limiting
+  frequency and velocity. [AA](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  treats multirevolution steps; [R7](research/R7.md#separating-a-fast-binary)
+  uses a compressed turn history. [TB-51](foundation/Survivor.lean)
+  bounds the discrepancy from the launch ellipse. Its error grows
+  like time divided by separation squared. [TB-53](foundation/CorrectedTide.lean)
+  and [TB-54](cmd/keplercert/README.md) already achieve
+  `O((1+t)/R³)` at fixed box bounds for the inner distance. This
+  does not shrink at `R³` and a circular radius loses the phase.
+
+**Decision.** At separation `R` start with a unit circular relative
+clock and an outward third body. Target times through `R³` and an
+error tending to zero. Extract the initial oscillatory torque term
+and the mean outer quadrupole impulse using derivatives of quadratic
+moments. Use radial momentum to remove first-order radial oscillations
+from the angle. Both the retained spin and the outer velocity need
+errors smaller than `R⁻³`; a mere bound of that order fails the test.
+Use direct formulas and explicit remainder inequalities, with no
+orbit sampling. This tests the physical clock for one escaping
+cluster, not recurrence of all bodies. No priority claim.
+
+For equal inner masses write `h` for projected specific momentum,
+`p` for inverse cube monopole separation, `a,b` for projections of
+the inner radius and its quarter turn on the departure direction.
+Then `h' ≈ 3pab`, `(a²−b²)' ≈ 4ab`, `(ab)' ≈ −(a²−b²)`. Differentiate
+`h−3(p(a²−b²)+p'ab)/4` before taking absolute values. Use the
+[existing comparison lemma](ThreeBody/PowerStability.lean) twice.
+For the outer impulse use the derivative of `a Jx + b x` to remove
+the fast part of `a x`. Check the phase and transverse impulse on
+one exact oblique launch at `R³`; a wrong sign, an out-of-bound
+value or acceptance of changed data falsifies the implementation.
+Stop after these checks and the repository gates.
+
+**Result.** [R7-tide](research/R7-tide.md) retains the boundary term
+and the averaged outer impulse. At `t=R³` the phase discrepancy from
+isolation tends to `36/25` radians on an oblique family and the full
+state error tends to zero. Unlike TB-53 this resolves phase and controls
+the distant position, under narrower mass and launch conditions. Unlike
+R7 it does not encode turns; it also does not give arbitrary precision
+for one fixed launch. [Lean](ThreeBody/TidalClock.lean) checks the
+scalar reduction. The Newtonian and arithmetic estimates are on paper.
+The [replay tests](cmd/tidalclock/main_test.go) passed for the formula
+at `2⁶⁰`, including its transverse impulse, time reversal and rejection.
+
 ## TB-124 · Selecting orbit equations from one launch
 
 **18 December 2026.** Can we price the equations for the relative

@@ -275,6 +275,13 @@ go run ./cmd/keplercert -cubic -bits 44 -time 15339865081 |
   go run ./cmd/keplercert -check -cubic -bits 44 -time 15339865081
 ```
 
+To **resolve** a third-body perturbation, [R7-tide](research/R7-tide.md)
+uses an outgoing spatial launch at distance `R=2²⁰`. At `T=2⁶⁰` the
+predicted inner phase differs from the isolated clock by `1.44` radians.
+[Run and replay](cmd/tidalclock/) all 18 entries with joint radius `1/256`.
+The scalar phase estimate is checked in Lean; the Newtonian and
+arithmetic bounds are on paper.
+
 ## Can repeated returns be skipped?
 
 [Yes under an extra coding hypothesis](ThreeBody/ReturnPrefix.lean).
