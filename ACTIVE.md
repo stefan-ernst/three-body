@@ -148,14 +148,14 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16m](research/R16m.md)
-derives uniform complex charts and timed inertial answers from
-compatible real sheets on the mesh closure. Check rank only at
-launch and isotropy and angular momentum on its germ. The shift and
-step identities force forward equicontinuity. Can constrained growth
-supply that structure or a weaker route to shared approximation?
+**TB-98 · Comparing nearby returns.** [R16n](research/R16n.md)
+proves R16m equivalent to finitely many bounded-length translation
+formulas on one launch disk in a compact invariant enclosure.
+These force every mesh orbit on the actual closure to be dense.
+Can constrained growth supply the identities on open balls or
+give shared approximation without this recurrence requirement?
 [Lean contract](scripts/contracts/FixedLaunch.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--from-real-sheet-germs-to-a-uniform-chart).
+[Comparison](PRIOR_WORK.md#tb-98--one-launch-disk-and-bounded-return-lengths).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
