@@ -35,12 +35,20 @@ variation left after subtracting the action-dependent phase shear is
 `O(H⁻¹⁷)` relative to identity in normal coordinates. Can real growth
 control the high-order test? [Comparison](PRIOR_WORK.md#tb-127--shape-variations-on-a-fixed-doubling-mesh).
 
+**TB-138 · Time extends the grid horizon.** [R22c](research/R22c.md)
+uses a physical time shift of at most `N^(−184/125)` on the real
+witnesses. At `N=2^B` the paper proximity exponent improves from
+`1.5` to `1.504`, giving `exp(c N^(188/(125m)))` with the same
+predictor. Can a fixed time interval reach `12/7`?
+[Lean reductions](ThreeBody/TimeShiftGrid.lean) ·
+[Comparison](PRIOR_WORK.md#tb-138--a-shrinking-time-interval-on-the-similarity-grid).
+
 **TB-134 · Five directions of frequency curvature.** [R22b](research/R22b.md)
 compares predictions on overlapping launch balls. The time derivative
 of the frequency gradient supplies a fifth direction beyond rotations
 and scale. On paper, even one relative component needs `Ω(min(H,2^(5B/3)))`
-shared time curves on the fast R22a grids. Can that fifth direction
-also improve proximity to the witnesses?
+shared time curves on the fast R22a grids. R22c uses the fifth
+direction in physical space to improve proximity.
 [Lean pair inequality](ThreeBody/FrequencyPairs.lean) ·
 [Comparison](PRIOR_WORK.md#tb-134--curvature-of-a-physical-frequency-on-the-similarity-grid).
 
