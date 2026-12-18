@@ -1290,7 +1290,7 @@ program obligation, including search failures. Thus
 is closed through `2^⌊B/5⌋`. This is an existence theorem for one
 fixed mass triple, cube, fraction and polynomial. It does not give an
 explicit fraction, practical polynomial or the longer R16d horizon.
-The [audit](kam/Check.lean), adapted from TB-79 `2bd37a1`, rejects
+The [audit](kam/KAMAudit.lean), adapted from TB-79 `2bd37a1`, rejects
 LeanPool's unproved `Challenge` module and checks the transitive axioms
 of 4,242 visible declarations from 274 modules, including `r16c`.
 Only `propext`, `Classical.choice`, `Quot.sound` are needed.
@@ -1358,8 +1358,19 @@ seven balanced harmonics and [Gram](kam/SpatialKAM/Gram.lean) recovers
 the horizontal coefficients and the symmetric matrix. Lean checks
 the three horizontal limits, and [SpatialLimit](kam/SpatialKAM/SpatialLimit.lean)
 proves the determinant implication with `α=t²`. The third column
-limits and the analytic Gram expansion of the inclination integral
-are still hypotheses. See [R16-kam](research/R16-kam.md).
+limits and the analytic Gram expansion were the remaining hypotheses.
+
+**Completion.** The [integrated proof](research/R16-integration.md#version-8-closing-the-proof)
+discharges both hypotheses. [TB-79 version 9](https://github.com/stefan-ernst/three-body/blob/f1d33d259bcd14465f641adb8bdf53da771177b6/research/R16-kam.md)
+also proves `Nonempty QuarticStep` and the physical family. It uses
+LeanPool's compact complexification and holomorphic parameter integral
+on a fixed-projector quotient. Retaining the two spin factors in
+the regularized mean gives a jointly analytic Hessian at zero axis
+ratio. TB-73 separates their derivatives and needs only a continuous
+Hessian there. Both derive `3,9/4,−3/4` from the fixed unit-Kepler
+integral. The optional build now enforces the transitive axiom audit;
+the [challenge placeholder](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Challenge.lean#L26)
+is outside the imported proof. See [R16-kam](research/R16-kam.md#reproduce).
 
 ## TB-71 · From the cylinder theorem to spatial five-tori
 
@@ -1622,8 +1633,8 @@ checks the fourth-order composition rule and
 canonical change tangent to the identity in the slow variables,
 its cubic displacement equation and symmetric nonsingular torsion.
 The conditional bridge needs neither an analytic flow for the
-generator nor the planar Lie remainder. Constructing the map and
-torsion for the actual spatial quartic is open as TB-79.
+generator nor the planar Lie remainder. [TB-79 and TB-73](research/R16-kam.md)
+subsequently constructed the map and proved nonsingular torsion.
 
 ## TB-65 · Exact mesh launches near planetary tori
 

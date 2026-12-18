@@ -522,7 +522,8 @@ This uses the checksum-pinned LeanPool
 [`44167a34`](https://github.com/LeanPool/lean-pool/tree/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM).
 The root build has no LeanPool dependency. The optional build exports
 `import Prediction`. The last command prints `R16c`, `Predicts`, `Paid`
-and the theorem's type and axioms. [Check](../kam/Check.lean) rejects
+and the theorem's type and axioms. The default optional build
+[audit](../kam/KAMAudit.lean) rejects
 the upstream challenge module and audits the visible declarations of
 LeanPool, SpatialKAM and Prediction. The theorem depends only on
 `propext`, `Classical.choice` and `Quot.sound`.

@@ -4,11 +4,16 @@
 [Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori) ·
 [Generator comparison](../PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator)
 
-**TB-73 completion of [TB-79 version 6](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md), 18 December 2026.**
+**TB-73 and TB-79, 18 December 2026.**
 [Hierarchy.five_tori](../kam/SpatialKAM/SpatialTorsion.lean) proves the
 physical family theorem for every positive mass cap. The
 [integration proof](R16-integration.md#version-8-closing-the-proof)
 derives the required coefficients and nonsingular spatial torsion.
+It uses the [version 6 generator](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md)
+and separates the spin drift from the projected Hessian.
+[Version 9](https://github.com/stefan-ernst/three-body/blob/f1d33d259bcd14465f641adb8bdf53da771177b6/research/R16-kam.md#mixed-traces)
+gives a second Lean derivation, retaining the spin factors in one
+analytic mean. Both give `det β/t⁸ → −27/16`.
 
 **Proof history.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
 needed matching `d : Secular` and `A : Chart d`.
@@ -24,7 +29,7 @@ and isolated the inclination contribution to the quartic.
 [Version 5](https://github.com/stefan-ernst/three-body/blob/808eba7bdfe4bd6f1cc2a6a4be6dcc49d8ad2619/research/R16-kam.md)
 reduced the two derivative tests to a canonical change and a cubic
 displacement equation. We now construct that change from the
-[inclination coefficients](#the-missing-spatial-lemma), solve the
+[inclination coefficients](#spatial-torsion), solve the
 homological equation and compute the torsion matrix.
 Given `A : RPS.InclinationJet`,
 [InclinationJet.five_tori](../kam/SpatialKAM/InclinationJet.lean) proves that for every
@@ -206,7 +211,7 @@ Then `k₀≤k₂` and `k·ω = (k₂−k₀)(y−x)−3k₂y ≥ −3y`. Minimi
 `min(y−x,−3y)` by continuity. Herman's all-ones relation holds
 exactly and is outside this index set.
 
-## The missing spatial lemma
+## Spatial torsion
 
 **Resolved: `Nonempty SpatialKAM.RPS.InclinationJet`.** Take one
 `I*` with `0 < I*₀` and `4 I*₀ < I*₁`. In the diagonal frame write
@@ -395,3 +400,12 @@ differential, pullback, push, average, parity, remainder, eigenframe,
 divisors, spatial jet, midpoint map, seven-mode equation, torsion
 matrix, limit reduction and final implication. The checked
 theorems report only `propext`, `Classical.choice`, `Quot.sound`.
+
+The pinned archive contains a `sorry` in the [challenge statement](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Challenge.lean#L26).
+The cylinder theorem calls the [provider](https://github.com/LeanPool/lean-pool/blob/44167a341e1a72c107bf50790045832b41a12247/LeanPool/FixedSunPlanetaryKAM/Provider/Planetary/ProperlyDegenerateKAM.lean),
+which invokes `KAM.Planetary.main`. The default optional build runs
+[KAMAudit](../kam/KAMAudit.lean). It rejects the challenge module and
+uses `Lean.collectAxioms` on the visible declarations of LeanPool,
+SpatialKAM and Prediction. Any axiom outside the three above, including
+`sorryAx`, fails the build. The cylinder, spatial quartic, physical
+five-torus and binary prediction theorems must all appear in the audit.

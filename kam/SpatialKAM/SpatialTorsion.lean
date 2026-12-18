@@ -41,7 +41,7 @@ theorem scaled_eq {r : ℝ} (hr : 0 < r) (ha : |r^2| < 1/4) :
   have h₀ : Ray.scale (path r) = (r+1)/(2*r) := by
     simp [Ray.scale,path,relativeCoeff,action,sq]
     field_simp
-    <;> ring
+    ring
   have h₁ : Ray.firstMode (path r) = r^4 * mode r := by
     simp [Ray.firstMode,path,mode]
     field_simp

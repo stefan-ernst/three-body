@@ -1,7 +1,6 @@
 module
 
-import Prediction
-meta import Lean.Util.CollectAxioms
+import KAMAudit
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -185,27 +184,6 @@ open SpatialKAM.RPS
 #print axioms Hierarchy.spatial_normalization
 #check Hierarchy.five_tori
 #print axioms Hierarchy.five_tori
-
--- Fail the check if the challenge statement enters the build or if
--- the exported prediction theorem relies on an unapproved axiom.
-open Lean in
-run_cmd do
-  let env ← getEnv
-  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  let mut checked : Nat := 0
-  let mut modules : Nat := 0
-  for mod in env.header.moduleNames, data in env.header.moduleData do
-    if mod == `LeanPool.FixedSunPlanetaryKAM.Challenge then
-      throwError "LeanPool challenge statement imported"
-    if (`LeanPool).isPrefixOf mod || (`SpatialKAM).isPrefixOf mod || mod == `Prediction then
-      modules := modules + 1
-      for decl in data.constNames do
-        if env.contains decl then
-          let extra := (← collectAxioms decl).filter fun ax => !allowed.contains ax
-          unless extra.isEmpty do
-            throwError "{decl} from {mod} depends on {extra}"
-          checked := checked + 1
-  logInfo m!"Checked {checked} declarations from {modules} LeanPool, SpatialKAM and Prediction modules"
 
 #check ThreeBody.PredictionTarget.r16c
 #print axioms ThreeBody.PredictionTarget.r16c
