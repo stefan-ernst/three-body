@@ -68,7 +68,10 @@ oscillating moments. For returns it also checks the mode estimate with
 instantaneous rates, spin recovery from conserved quantities and the
 two-clock phase estimate. For R7-spatial it checks the phase shear
 from fractional action error, weighted stability and the nonradial
-bound from angular momentum. Newtonian inputs remain on paper.
+bound from angular momentum. For R7-lock it checks the complex paired
+inverse with two derivatives gained and a unique solution on the
+explicit disk from large-ball holomorphy, a bound and a vanishing
+first jet. Newtonian inputs remain on paper.
 [KickClock](contracts/KickClock.lean) checks the two oscillator
 corrections, action freezing, signed angular shift and rounded join
 at arbitrary shared states. The energy and force bounds are on paper.

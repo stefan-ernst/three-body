@@ -1,6 +1,7 @@
 import ThreeBody.TidalClock
 import ThreeBody.ReturningClock
 import ThreeBody.SecularClock
+import ThreeBody.LockedClock
 
 namespace Review
 open Set
@@ -90,5 +91,20 @@ theorem nonradial {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (launch : ‖h₀‖ ≤ B) (cap : ‖h‖ ≤ B) (small : r*B^2 ≤ σ*‖H₀‖) :
     σ/2 ≤ ‖h‖ :=
   ThreeBody.SecularClock.nonradial pos total outer live tilt launch cap small
+
+theorem paired (n : ℝ) (hn : 2 ≤ n) (f g : ℂ) :
+    ∃ x y : ℂ, ((1+n)^2+1/2 : ℝ) * x + 3/2*y = f ∧
+      3/2*x + ((1-n)^2+1/2 : ℝ) * y = g ∧
+      n^2 * (‖x‖+‖y‖) ≤ 4*(‖f‖+‖g‖) :=
+  ThreeBody.LockedClock.pair n hn f g
+
+-- No invariant small ball or contraction assumption.
+theorem locked {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+    {F : ℂ × E → E} (hol : DifferentiableOn ℂ F (Metric.ball 0 (1/8)))
+    (bd : ∀ z ∈ Metric.ball 0 (1/8), ‖F z‖ ≤ 16)
+    (zero : F 0 = 0) (flat : HasFDerivAt F (0 : ℂ × E →L[ℂ] E) 0)
+    {q : ℂ} (small : ‖q‖ ≤ 1/262144) :
+    ∃! x : E, ‖x‖ ≤ 1/262144 ∧ F (q,x) = x :=
+  ThreeBody.LockedClock.disk hol bd zero flat small
 
 end Review

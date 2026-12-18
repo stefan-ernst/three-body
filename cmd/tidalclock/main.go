@@ -134,7 +134,10 @@ func run(launch, date string, bound, check bool, in io.Reader, out io.Writer) er
 	if bound {
 		name, format = "Return.1", f.ReturnString
 	}
-	record := format() + "\n"
+	return replay(name, format()+"\n", f.P, check, in, out)
+}
+
+func replay(name, record string, p int, check bool, in io.Reader, out io.Writer) error {
 	if check {
 		got, err := io.ReadAll(io.LimitReader(in, int64(len(record)+1)))
 		if err != nil {
@@ -143,10 +146,10 @@ func run(launch, date string, bound, check bool, in io.Reader, out io.Writer) er
 		if string(got) != record {
 			return errors.New("forecast does not match replay")
 		}
-		_, err = fmt.Fprintf(out, "%s replay matched; joint radius 2^-%d\n", name, f.P)
+		_, err = fmt.Fprintf(out, "%s replay matched; joint radius 2^-%d\n", name, p)
 		return err
 	}
-	_, err = io.WriteString(out, record)
+	_, err := io.WriteString(out, record)
 	return err
 }
 
@@ -157,9 +160,15 @@ func main() {
 	bound := flag.Bool("bound", false, "use the two returning clocks instead of radial departure")
 	k := flag.Int64("spatial", 0, "positive k for the asymptotic spatial formula at R=2k²")
 	order := flag.Int("order", 10, "degree of the spatial slow-time Taylor polynomial")
+	lock := flag.String("lock", "", "R7-lock analytic launch tag: integer k >= 524288")
+	p := flag.Int("p", 32, "joint fractional bits for -lock")
 	flag.Parse()
 	var err error
 	switch {
+	case *lock != "" && (*launch != "" || *bound || *k != 0):
+		err = errors.New("-lock specifies the entire launch")
+	case *lock != "":
+		err = locked(*lock, *date, *p, *check, os.Stdin, os.Stdout)
 	case *k != 0 && (*bound || *check):
 		err = errors.New("spatial output is an asymptotic estimate, not a replay record")
 	case *k != 0:

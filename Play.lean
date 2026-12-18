@@ -130,6 +130,7 @@ import ThreeBody.Survivor
 import ThreeBody.TidalClock
 import ThreeBody.ReturningClock
 import ThreeBody.SecularClock
+import ThreeBody.LockedClock
 import ThreeBody.KickWindow
 import ThreeBody.KickClock
 import ThreeBody.TorusBlocks
@@ -149,6 +150,8 @@ open ThreeBody
 #print axioms SecularClock.action
 #print axioms SecularClock.recoil
 #print axioms SecularClock.nonradial
+#print axioms LockedClock.pair
+#print axioms LockedClock.disk
 #print axioms KickWindow.conserved
 #print axioms KickWindow.shell
 #print axioms KickWindow.clock

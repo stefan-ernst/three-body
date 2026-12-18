@@ -23,6 +23,51 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-136 · Fixed launch, two unknown frequencies
+
+**Before implementation.** Can we solve for the frequencies *to all
+orders* from two conjunction lengths, so the same nonconstant shape
+can be read at every signed physical date?
+
+* [Moulton 1906 §§2–4, (3)–(9),(21)](https://doi.org/10.1090/S0002-9947-1906-1500767-1)
+  already treats three finite masses and convergent series for
+  synodically periodic solutions. He fixes both mean angular motions
+  from observations or assumptions. [Lyapunov 1896 §§1–2](https://arxiv.org/abs/2012.00534)
+  establishes convergence for Hill's limiting lunar equations.
+  [Hadjidemetriou 1979](https://doi.org/10.1017/S0074180900012432)
+  describes continuing circular planetary orbits from small masses.
+  Periodicity in a rotating frame is classical.
+* [Shadowhusky's solver](https://github.com/Shadowhusky/three-body/blob/1ff679cc77bab43ce6cf255d43176a5af4c600b5/research/proof.py)
+  verifies a supplied shooting box and rational rotation fraction by
+  Arb integration. The [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives an implicit clock, not this Fourier inverse. [R7-spatial](research/R7-spatial.md)
+  has an integrated defect at fixed separation. Mathlib's Banach
+  theorem and higher-order Schwarz lemma can turn a quadratic residual
+  bound into a quantitative contraction without orbit data.
+
+**Decision.** Use the [tagged launch convention](COST.md#contract-tb-10).
+Fix actual lengths `1,2k²`, not periods. Recover the perpendicular
+speeds as part of the construction; do not assume they are rational.
+Exploit equal inner masses to exclude the resonant first harmonic.
+Invert the remaining pairs with two derivatives gained and use the
+means to determine the clocks. Prove an explicit disk, price exact
+coefficient construction and replay, and test the leading force,
+same-launch isolated shift, and signed much longer dates at fixed `k`.
+Wrong slopes, inconsistent enclosures or loss of phase falsify the
+readout. Stop there and at repository checks. No orbit fitting.
+
+**Result.** [R7-lock](research/R7-lock.md) recovers the two clocks
+from actual conjunction lengths on a tagged branch, with numerical
+disk `2^−18` and polynomial bit cost for all dates and precisions
+on paper. This quantifies an inverse problem on the classical family,
+not a new existence claim for relative-periodic solutions.
+[Lean](ThreeBody/LockedClock.lean) checks the paired response and
+the contraction theorem. [Tests](cmd/tidalclock/lock_test.go) resolve
+the velocity corrections at 800 bits and compare both signs of
+`2^771,2^2048` at 68 bits with a separate binomial expansion and
+decimal angle reduction. A first harmonic from independently varied
+launch data would meet a zero determinant in this construction.
+
 ## TB-133 · Spatial clocks through secular change
 
 **Before implementation.** Can an eccentric, mutually inclined pair

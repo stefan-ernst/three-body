@@ -1,5 +1,31 @@
 # tidalclock · direct prediction for a hierarchical triple
 
+## One fixed launch at every date (TB-136)
+
+`-lock k` selects the [R7-lock](../../research/R7-lock.md) family.
+Choose an integer `k≥524288`. The masses are `(1/2,1/2,1)`, the center
+and boost vanish, and the two Jacobi positions are `(1,0,0)` and
+`(2k²,0,0)`. The tag also fixes the two perpendicular velocities by
+the convergent series in §1. They need not be rational. This is a
+different launch from `-bound`, even for the same initial positions.
+Use `-time 0` to read the launch to the requested precision.
+
+```sh
+k=340282366920938463463374607431768211456
+date=$(python3 -c 'print(2**2048)')
+go run ./cmd/tidalclock -lock "$k" -time "$date" -p 68 |
+  go run ./cmd/tidalclock -lock "$k" -time "$date" -p 68 -check
+```
+
+`R7-lock.1` records `k`, the signed rational date, `p`, then nine
+positions and nine velocities in body order. The paper joint radius
+is `2^(−p)`; the CLI accepts `0≤p≤2^24`. Replay recomputes the series
+and compares the entire record. `-check` does not invoke Lean.
+At the same `k=2^128`, try `2^771`: removing the third body while
+keeping the actual inner launch changes the relative position by
+more than `1.16`. Both frequencies are recovered afresh for each
+query, with no supplied period or stored orbit.
+
 ## Moving orbital planes and eccentricity (TB-133)
 
 `-spatial k` evaluates the [R7-spatial](../../research/R7-spatial.md)

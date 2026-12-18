@@ -294,6 +294,14 @@ slow generator. [Run the tilted example](cmd/tidalclock/README.md)
 for an estimate of all 18 entries. Its error theorem is asymptotic
 as the outer semimajor axis grows, with no certified finite radius.
 
+For **one fixed launch and unbounded dates**, [R7-lock](research/R7-lock.md)
+solves for both orbital frequencies and the changing shape together.
+The [integer tag](cmd/tidalclock/README.md) fixes two conjunction
+lengths and selects the perpendicular speeds by a convergent series.
+Those speeds are not free rational inputs. At `k=2^128`, the same
+launch works at signed `2^771` and `2^2048`, and the requested
+precision can grow independently of the date.
+
 With all three distances comparable, [R20a-kick](research/R20a-kick.md)
 starts the middle body moving vertically. The triangle changes shape
 and the clockwise angle falls behind by one radian at `T=14/e²`,
