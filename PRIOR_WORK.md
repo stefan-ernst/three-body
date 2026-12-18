@@ -184,6 +184,20 @@ polynomial; recheck every residual after interpolation. Mathlib's
 [`Lagrange.eq_interpolate`](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/Lagrange.lean)
 supplies univariate reproduction; it does not bound the tensor inverse.
 
+**Result.** [R16e v1](research/R16e.md) gives a paper proof for a
+positive fraction of shrinking cells at the R16c horizon. The
+[complex lift and derivative disk](ThreeBody/BoxDomain.lean) gives
+normalized radius `Ω(H²)`. The [collected transform](ThreeBody/BoxTransform.lean)
+loses at most `72L` bits against at least `128L` bits of launch
+tail decay. The signed [check](ThreeBody/BoxCheck.lean) covers every
+real address; the separate [oracle gate](ThreeBody/BoxOracle.lean)
+spends `O(H⁻²)` variation against `O(H^(3/2))` word loss at `p≤B`.
+This gives a growing time window beyond the fixed-time comparisons.
+It shares no dictionary across a family of fixed positive volume,
+as required for Gao's obstruction. The mixed tails, simultaneous
+acceptance on the family and outer bit-cost composition remain
+[paper steps](research/R16e.md#8-scope-and-reproduction).
+
 ## TB-88 · A launch-only Go forecast
 
 **Before implementation, 18 December 2026.** Can a bounded producer

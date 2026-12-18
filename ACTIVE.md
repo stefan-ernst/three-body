@@ -322,6 +322,15 @@ fine dyadic grid in a fixed cube, through `2^⌊B/5⌋` in both directions
 at all precisions. [Reproduce](research/R16-integration.md#reproduction).
 [Comparison](PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem).
 
+**TB-67 · One continuous launch cell.** [R16e](research/R16e.md)
+gives a paper proof for a positive fraction of closed cells through
+`2^⌊B/5⌋` at every precision. Lean checks the [common training](ThreeBody/PredictionNodes.lean),
+[complex disk](ThreeBody/BoxDomain.lean), [tensor assembly](ThreeBody/BoxTransform.lean)
+and [all-real verifier](ThreeBody/BoxCheck.lean). The [fixed real launch
+corollary](research/R16e.md#7-fixed-real-launches-with-dyadic-oracles)
+uses `B+p+4` oracle bits with `B≥p`. [Formal scope](research/R16e.md#8-scope-and-reproduction) ·
+[Comparison](PRIOR_WORK.md#tb-67--one-certificate-on-a-closed-launch-cell).
+
 **TB-86 · One spatial prediction.** [R16-block](research/R16-block.md)
 gives a launch-only proposal for about 43° of inner orbital motion
 at `p=32`. The [integer check](research/r16_block.py) passes on one
