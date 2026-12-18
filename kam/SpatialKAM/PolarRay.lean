@@ -25,10 +25,13 @@ def flat (z : Phase 3) : Phase 3 := (extend (firstTwo z.1) 0, extend (firstTwo z
 def pos (I : Fast) (z : Phase 3) (i : Fin 2) (s : ℝ) (t : Fast) :=
   (ellipse I (s • z.1) (s • z.2) i (t i)).1
 
+def projections (I : Fast) (z : Phase 3) (s : ℝ) (t : Fast) :=
+  project (pole z) (pos I z 0 s t) * project (pole z) (pos I z 1 s t)
+
 def weight (I : Fast) (z : Phase 3) (s : ℝ) (t : Fast) :=
   relativeCoeff (orbitalSpin I (s • z.1) (s • z.2) 0)
     (orbitalSpin I (s • z.1) (s • z.2) 1) (s • pole z) *
-    (project (pole z) (pos I z 0 s t) * project (pole z) (pos I z 1 s t))
+    projections I z s t
 
 def base (I : Fast) (z : Phase 3) (s : ℝ) (t : Fast) :=
   planeSq (pos I z 0 s t - pos I z 1 s t)
@@ -47,7 +50,7 @@ theorem radicands (I : Fast) (z : Phase 3) (s : ℝ) (t : Fast) :
     radicand I (s • z.1) (s • z.2) t = tilted I z s t ∧
     radicand I (s • (flat z).1) (s • (flat z).2) t = base I z s t := by
   constructor
-  · unfold radicand distanceSq correction tilted base weight pos
+  · unfold radicand distanceSq correction tilted base weight projections pos
     rw [show ((s • z.2) 2, (s • z.1) 2) = s • pole z from rfl]
     simp only [project, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
     ring
@@ -67,7 +70,7 @@ private theorem rationalize {d D L s : ℝ} (hd : 0 < d) (hD : 0 < D)
 variable {l u I : Fast} {R : ℝ} (W : Window l u R) (hI : I ∈ box l u)
 include W hI
 
-private theorem positive {z : Phase 3} {s : ℝ} (hz : s • z ∈ discs R) (t : Fast) :
+theorem positive {z : Phase 3} {s : ℝ} (hz : s • z ∈ discs R) (t : Fast) :
     0 < base I z s t ∧ 0 < tilted I z s t := by
   have hflat : s • flat z ∈ discs R := by
     intro j
@@ -80,8 +83,12 @@ private theorem positive {z : Phase 3} {s : ℝ} (hz : s • z ∈ discs R) (t :
   exact ⟨W.radicand_pos (subset_closure (assemble_mem_tube hI hflat t)),
     W.radicand_pos (subset_closure (assemble_mem_tube hI hz t))⟩
 
-private theorem smooth {z : Phase 3} {s : ℝ} (hz : s • z ∈ discs R) (t : Fast) :
-    ContDiffAt ℝ 4 (Function.uncurry (quotient I z)) (s, t) := by
+theorem inputs {z : Phase 3} {s : ℝ} (hz : s • z ∈ discs R) (t : Fast) :
+    (∀ i, 0 < orbitalSpin I (s • z.1) (s • z.2) i) ∧
+    ContDiffAt ℝ 4 (Function.uncurry (projections I z)) (s,t) ∧
+    ContDiffAt ℝ 4 (Function.uncurry (weight I z)) (s,t) ∧
+    ContDiffAt ℝ 4 (fun x : ℝ × Fast => √(base I z x.1 x.2)) (s,t) ∧
+    ContDiffAt ℝ 4 (fun x : ℝ × Fast => √(tilted I z x.1 x.2)) (s,t) := by
   have hx (i : Fin 2) :
       ContDiffAt ℝ 4 (fun x : ℝ × Fast => pos I z i x.1 x.2) (s, t) := by
     let g := fun x : ℝ × Fast =>
@@ -104,12 +111,14 @@ private theorem smooth {z : Phase 3} {s : ℝ} (hz : s • z ∈ discs R) (t : F
     have hh : (s • z.1) i.castSucc ^ 2 + (s • z.2) i.castSucc ^ 2 < R^2 := hz i.castSucc
     unfold orbitalSpin action sq
     linarith [sq_nonneg R]
-  have hc : ContDiffAt ℝ 4 (fun x : ℝ × Fast => weight I z x.1 x.2) (s,t) := by
+  have hp : ContDiffAt ℝ 4 (Function.uncurry (projections I z)) (s,t) := by
     have hproj (i : Fin 2) :
         ContDiffAt ℝ 4 (fun x : ℝ × Fast => project (pole z) (pos I z i x.1 x.2)) (s,t) :=
       (contDiffAt_const.mul ((contDiffAt_pi.mp (hx i)) 0)).add
         (contDiffAt_const.mul ((contDiffAt_pi.mp (hx i)) 1))
-    refine ContDiffAt.mul ?_ ((hproj 0).mul (hproj 1))
+    exact (hproj 0).mul (hproj 1)
+  have hc : ContDiffAt ℝ 4 (fun x : ℝ × Fast => weight I z x.1 x.2) (s,t) := by
+    refine ContDiffAt.mul ?_ hp
     unfold relativeCoeff
     refine ContDiffAt.div ?_ ?_ (by exact (mul_pos (mul_pos (by norm_num) (hs 0)) (hs 1)).ne')
     all_goals unfold orbitalSpin action sq; fun_prop
@@ -120,13 +129,20 @@ private theorem smooth {z : Phase 3} {s : ℝ} (hz : s • z ∈ discs R) (t : F
   have ht : ContDiffAt ℝ 4 (fun x : ℝ × Fast => tilted I z x.1 x.2) (s,t) :=
     hb.add ((contDiffAt_const.mul (contDiffAt_fst.pow 2)).mul hc)
   obtain ⟨hd, hD⟩ := positive W hI hz t
-  have hd' := hb.sqrt hd.ne'
-  have hD' := ht.sqrt hD.ne'
+  exact ⟨hs,hp,hc,hb.sqrt hd.ne',ht.sqrt hD.ne'⟩
+
+private theorem smooth {z : Phase 3} {s : ℝ} (hz : s • z ∈ discs R) (t : Fast) :
+    ContDiffAt ℝ 4 (Function.uncurry (quotient I z)) (s, t) := by
+  obtain ⟨_,_,hc,hd',hD'⟩ := inputs W hI hz t
+  obtain ⟨hd,hD⟩ := positive W hI hz t
   exact (contDiffAt_const.mul hc).div ((hD'.mul hd').mul (hD'.add hd'))
     (mul_pos (mul_pos (sqrt_pos.mpr hD) (sqrt_pos.mpr hd))
       (add_pos (sqrt_pos.mpr hD) (sqrt_pos.mpr hd))).ne'
 
-theorem coeff_smooth (z : Phase 3) : ContDiffAt ℝ 4 (coeff I z) 0 := by
+omit hI in
+theorem avg_smooth {z : Phase 3} {f : ℝ → Fast → ℝ}
+    (hf : ∀ s, s • z ∈ discs R → ∀ t, ContDiffAt ℝ 4 (Function.uncurry f) (s,t)) :
+    ContDiffAt ℝ 4 (fun s => SecularForm.avg (f s)) 0 := by
   let U := {s : ℝ | s • z ∈ discs R}
   have ho : IsOpen U := by
     change IsOpen {s : ℝ | ∀ j, (s • z.1) j ^ 2 + (s • z.2) j ^ 2 < R ^ 2}
@@ -136,12 +152,15 @@ theorem coeff_smooth (z : Phase 3) : ContDiffAt ℝ 4 (coeff I z) 0 := by
     change (0 : ℝ) • z ∈ discs R
     rw [zero_smul]
     exact mem_of_mem_nhds (discs_nhds W.radius)
-  have hc : ContDiffOn ℝ 4 (Function.uncurry (quotient I z)) (U ×ˢ SecularForm.cell 2) :=
-    fun x hx => (smooth W hI hx.1 x.2).contDiffWithinAt
-  have hi := ContDiffOn.parametric_integral (𝕜 := ℝ) (μ := volume) (f := quotient I z)
+  have hc : ContDiffOn ℝ 4 (Function.uncurry f) (U ×ˢ SecularForm.cell 2) :=
+    fun x hx => (hf x.1 hx.1 x.2).contDiffWithinAt
+  have hi := ContDiffOn.parametric_integral (𝕜 := ℝ) (μ := volume) (f := f)
     (n := 4) ho SecularForm.isCompact_cell (Set.Subset.refl _) hc
     SecularForm.isCompact_cell.measure_lt_top.ne
   exact contDiffAt_const.mul (hi.contDiffAt (ho.mem_nhds h0))
+
+theorem coeff_smooth (z : Phase 3) : ContDiffAt ℝ 4 (coeff I z) 0 :=
+  avg_smooth W (z := z) (f := quotient I z) fun _ => smooth W hI
 
 theorem split (z : Phase 3) :
     (fun s : ℝ => potentialMean I (s • z.1) (s • z.2)) =ᶠ[𝓝 0]
@@ -195,7 +214,8 @@ theorem coeff_zero (z : Phase 3) : coeff I z 0 = frequencies I 2 * action (pole 
     have hspin (i : Fin 2) : orbitalSpin I 0 0 i = I i := by
       simp [orbitalSpin, action, sq]
     simp only [quotient, tilted, zero_pow (by decide : 2 ≠ 0), mul_zero, zero_mul,
-      add_zero, hd, weight, hspin, hx, zero_smul, circleKernel, project, Pi.smul_apply, smul_eq_mul]
+      add_zero, hd, weight, projections, hspin, hx, zero_smul, circleKernel, project,
+      Pi.smul_apply, smul_eq_mul]
     field_simp
     ring
   unfold coeff
