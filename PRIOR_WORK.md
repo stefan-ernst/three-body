@@ -145,6 +145,24 @@ is assumed. See [the exact quantifiers](research/R16-learn.md#8-polynomially-man
 The gap to the binary machine models above is now the cost of
 executing the trials, not finding a polynomially bounded good index.
 
+**Binary boundary, before implementation.** [Mathlib Encoding](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/Encoding.lean)
+gives left inverses, but `encodingProd` changes the alphabet. Use
+length-prefixed `Nat.bits` (`size_eq_bits_len`, `bits_append_bit`),
+a separate sign, unary precision and explicit finite tables. Encode
+the full `Candidate`, including all row, step and column entries.
+[PTime](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/README.md)
+matches Lean 4.36 but notes limited dependent-type support and its
+compiler targets total maps. Use [Mathlib's stack model](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/TuringMachine/StackTuringMachine.lean)
+with **all** alphabets `Bool` and `EvalsToInTime` on valid promised
+encodings. See TB-70 comment 6542.
+
+**Result.** [Binary.run](ThreeBody/BlockWire.lean) has a binary
+query and full candidate encoding. The finite stack scheduler
+[Engine.compose](ThreeBody/BlockMachine.lean) reduces the time bound
+to a trial subroutine, with one push and jump per failure. Realizing
+that subroutine in TM2 is an open requirement, not an assumption
+of the uniform success or serialization theorems.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed

@@ -2,7 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockUniform
+import ThreeBody.BlockOutput
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
@@ -152,6 +152,17 @@ open ThreeBody
 #print axioms BlockLearn.Uniform.small_error
 #print axioms BlockLearn.Uniform.funds
 #print axioms BlockLearn.Uniform.search
+#check BlockLearn.Binary.encoded
+#check BlockLearn.Binary.written
+#print axioms BlockLearn.Binary.written
+#check BlockLearn.Binary.Engine.machine
+#check BlockLearn.Binary.Engine.execute
+#print BlockLearn.Binary.Engine.Trial
+#check BlockLearn.Binary.Engine.compose
+#print axioms BlockLearn.Binary.result
+#print axioms BlockLearn.Binary.encoded
+#print axioms BlockLearn.Binary.Engine.execute
+#print axioms BlockLearn.Binary.Engine.compose
 
 #check Chart.Tubes.mk
 #check Chart.common

@@ -9,7 +9,7 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
-**Version 4, 18 December 2026.** [Uniform.search](../ThreeBody/BlockUniform.lean)
+**[Version 4, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/6a4e04ca90939c301d8baa570c048ef4b5e7d12f/research/R16-learn.md).** [Uniform.search](../ThreeBody/BlockUniform.lean)
 proves that the query-only program returns a passing certificate in a
 polynomial number of attempts, uniformly over the family in §8. Its
 answer has Euclidean error at most `2^(−p)`. The binary execution cost
@@ -332,9 +332,43 @@ bounds on every trial through that index and the ordinary existence,
 uniqueness and accuracy conclusion of `BlockCheck.sound`. The counter
 receives none of the constants or the polynomial.
 
+## 9. Binary interface and the scheduler
+
+[Binary.run](../ThreeBody/BlockWire.lean) takes and returns a list of
+bits (partial outside the promise). `Wire.parse` proves that each
+parser consumes exactly the encoded object and leaves the suffix
+intact. The encodings also give Mathlib `Computability.Encoding`s.
+Write the masses, position and velocity tables and signed date as
+reduced rationals, followed by the unary precision. Each rational
+has a sign bit and two binary magnitudes, least significant bit first,
+each with a unary length. The output encodes a full `Candidate` with
+all its columns, including every dense transition matrix. Widths,
+degrees, depths and list lengths are unary. A decoder does not need to
+call the search or know a budget.
+
+[Binary.encoded](../ThreeBody/BlockWireSize.lean) gives the polynomial
+attempt bound for these encodings and explicit length formulas even
+for rejected candidates. [Binary.written](../ThreeBody/BlockOutput.lean)
+bounds the **sum** of the lengths of all candidate encodings through
+the first acceptance by a polynomial in `N`.
+
+The [scheduler](../ThreeBody/BlockMachine.lean) uses Mathlib `FinTM2`
+with finitely many stacks, labels and states and **every** stack
+alphabet `Bool`. The trial index occupies its own stack in unary.
+On rejection the trial body must return to the reserved restart
+label with its input and counter intact and all work stacks cleared.
+The restart instruction pushes one bit and jumps to the entry label.
+On success the body halts with the encoded candidate on the output
+stack. `Engine.execute` costs `m+j(1+m)` TM2 steps when the first `j`
+rejections and one success each take at most `m`. `Engine.compose`
+combines this with §8 **conditional on** a polynomial-time TM2
+implementation of one trial.
+
 ## Remaining implication
 
-Prove polynomial binary execution for construction, the actual verifier,
-readout and scheduling. The height bounds above describe mathematical
-operands. They do not count normalization, indexing, table materialization
-or the execution of the recursive control on a finite machine.
+Exhibit `e : Binary.Engine` and `p : ℕ[X]` and prove `e.Trial p` for
+the actual `Search.trial` and `BlockCheck.check`. In particular the
+height and length bounds do not count normalization, indexing, table
+materialization, parsing, serialization or execution of the recursive
+control on the finite stacks. The scheduler reduction is not a proof
+of that obligation.

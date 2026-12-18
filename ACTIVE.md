@@ -226,8 +226,10 @@ proves [uniform success](ThreeBody/BlockUniform.lean) under (P), flow
 and local analytic hypotheses. The program constructs the undamped
 source inverse from 22 runs in the same tube. The query-only search
 takes polynomially many attempts. [Operand bounds](ThreeBody/BlockReadBits.lean)
-cover the six test sites and readout even on failed trials. Polynomial
-binary execution remains open.
+cover the six test sites and readout even on failed trials.
+[Binary.written](ThreeBody/BlockOutput.lean) bounds the total encoded
+length of all candidates. The [TM2 scheduler](ThreeBody/BlockMachine.lean)
+still needs a polynomial-time binary implementation of one trial.
 
 **TB-69 · Soundness of the compressed check.** [R16-check](research/R16-check.md)
 proves in Lean that acceptance implies ordinary existence, uniqueness
