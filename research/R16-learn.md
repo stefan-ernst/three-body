@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [R16 §§3–5](R16.md) · [Promise](R16-P.md) ·
 [Checker](R16-check.md) · [Comparison](../PRIOR_WORK.md#tb-70--from-shared-approximation-to-a-launch-only-program)
 
-**Version 1, 18 December 2026 (TB-70).** Given the shared approximation
+**[Version 1, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/48f9c362ce276ce64621fdb1c3f1a4ad954691de/research/R16-learn.md) (TB-70).** Given the shared approximation
 property on a finite horizon, uniform derivative bounds and local
 analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning

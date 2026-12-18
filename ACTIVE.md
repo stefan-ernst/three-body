@@ -221,6 +221,12 @@ actual launch. The proof needs no rational point on a torus.
 [Lean](ThreeBody/PlanetaryBlocks.lean) ·
 [Comparison](PRIOR_WORK.md#tb-65--exact-mesh-launches-near-planetary-tori).
 
+**TB-70 · Learning from launch.** [R16-learn](research/R16-learn.md)
+proves adaptive call and error bounds, compiles the state columns and
+recovers tangent estimates by 21 additional runs in the same tube.
+An exact polynomial formula gives the source inverse for the undamped
+lift. The remaining target is a polynomial bit bound through acceptance.
+
 **TB-69 · Soundness of the compressed check.** [R16-check](research/R16-check.md)
 proves in Lean that acceptance implies ordinary existence, uniqueness
 and Euclidean error at most `2⁻ᵖ` at a signed date. One certificate
