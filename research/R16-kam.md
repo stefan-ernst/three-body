@@ -4,7 +4,7 @@
 [Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori) ·
 [Generator comparison](../PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator)
 
-**Version 8, 18 December 2026 (TB-79).** Which part of the spatial
+**[Version 8, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/167631e3b648125c7dc741db5873565aed7371a8/research/R16-kam.md) (TB-79).** Which part of the spatial
 planetary existence theorem can we already check in Lean?
 
 **Conditional result.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
