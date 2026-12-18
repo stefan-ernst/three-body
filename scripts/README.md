@@ -52,7 +52,11 @@ same machine to meet the long-date grid bound.
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also
 checks the signed physical translation law from a constrained
-forward-orbit bound and an explicit mesh rate. [Discovery](contracts/Discovery.lean)
+forward-orbit bound and an explicit mesh rate.
+[FixedLaunch](contracts/FixedLaunch.lean) checks the additional one-cell
+geometry needed for common polynomial fits and a single binary machine
+with signed Cartesian output, including free center drift.
+[Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly
 on the signed ordinary domain. It also requires one record for a two-sided

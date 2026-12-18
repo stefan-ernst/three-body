@@ -143,13 +143,14 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16j](research/R16j.md)
-checks a continuous group law for signed flights in Lean under
-explicit carrier, variation and coverage assumptions. Can one derive
-the extra premises or recover common polynomial fits from weaker
-data? [R16i](research/R16i.md)'s analytic upgrade remains unverified.
-[Signed contract](scripts/contracts/Rigidity.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--checked-orbit-addition-from-forward-bounds).
+**TB-98 · Comparing nearby returns.** [R16k](research/R16k.md)
+checks the chain from a controlled carrier, rapid visits and two
+local analytic hypotheses to one binary machine, including the
+inertial answer. Can constrained growth alone supply the visit rate,
+analytic evaluation of nearby symmetries and one-step error gauge,
+or replace them with weaker estimates?
+[Lean contract](scripts/contracts/FixedLaunch.lean) ·
+[Comparison](PRIOR_WORK.md#tb-98--from-one-cell-to-a-fixed-launch-binary-answer).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.

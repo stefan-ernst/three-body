@@ -1026,6 +1026,68 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · From one cell to a fixed-launch binary answer
+
+**Before implementation, 18 December 2026.** Can the compact group
+step of [R16j](research/R16j.md) feed one checked implication ending
+at the finite machine, without invoking R16i's analytic upgrade?
+Rechecked [Kellendonk–Lenz Thm 2.4](https://arxiv.org/pdf/1105.3855)
+(topological rotation, no complex estimates), [Figueras–Haro Prop.
+2.9](https://arxiv.org/pdf/2304.10205) (triangularization along a
+given invariant embedding), [Gao Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+(positive-volume sets of inputs), [ChaosTools local growth](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+(numerical finite perturbations), and [pinned AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+(one coded real velocity). None of those conclusions provides the
+additional local hypotheses for this rational launch.
+
+The checked [TB-73 weights](ThreeBody/PredictionWeights.lean) control
+one specific flag in dimension `8+10+3`. [Patches](ThreeBody/PredictionPatch.lean)
+and [the jet law](ThreeBody/JetUniform.lean) have general mass inputs;
+[the grid reduction](ThreeBody/PredictionTubes.lean) specializes to
+`(1,μ,μ)` and a depth-dependent time window. [TB-70](ThreeBody/BlockComplete.lean)
+requires `Uniform.Promised`, including common polynomial fits, and
+uses the **undamped** lift. Neither a compact group nor physical
+tangent bounds alone prove these hypotheses.
+
+**Plan.** For a compact carrier of an onto real series step, use
+orbit-only kernel estimates, bounded-speed paths and matching visits
+to construct commuting translations. Require a fixed-width analytic
+germ for evaluating real symmetries, and a weighted one-step error
+inequality around the resulting centers. Prove complex intertwining
+by real-slice uniqueness. At scale proportional to `2⁻ⁿ`, sum the
+quadratic increments to justify the cubic normal radius. Construct
+`Patches` and exact tracking, then obtain motion, jets, common fits
+and the bit bound for **one** fixed rational launch with arbitrary
+positive masses and all dates in the chosen time direction. Check
+the full machine output, acceptance, uniqueness and joint error in
+an independent Lean contract. The local hypotheses remain inputs;
+the machine receives none of them.
+
+**Local refinement before implementation.** Compare the checked
+[`step_arc`, `iterate_analytic`](ThreeBody/PredictionStep.lean),
+[`slice_smooth`](ThreeBody/PredictionJoint.lean) and
+[`propagated`](ThreeBody/ReturnKernel.lean). The series is exact
+on a safe cell; apply Gronwall there with the cofactor, restrict
+holomorphic iterates to the real slice for continuous derivatives,
+and use paths and density to rule out a missing predecessor.
+Test the analytic evaluation only on maps moving the chart center
+to a nearby point; derive existence of these maps from the rotation.
+[`BlockTrial`](ThreeBody/BlockTrial.lean) and
+[`BlockLink`](ThreeBody/BlockLink.lean) support compiling a different
+success packet: put the inertial answer before the centered
+certificate and restore the original query on rejection.
+
+**Result and recheck.** [R16k v1](research/R16k.md) proves the
+conditional chain in Lean, including exact tracking, the shared
+quadratic budget, the first successful trial and the time bound
+on the original query with inertial readout. The checked hypotheses
+are stronger than topological equicontinuity: the real evaluation
+law has a uniform holomorphic extension and the gauge controls all
+complex errors, even in the reciprocal offsets. Figueras–Haro's
+given torus, AJ's coded velocity, Gao's input families and numerical
+growth rates do not settle these conditions for a fixed rational
+orbit. No realization or necessity claim is inferred.
+
 ## TB-98 · Checked orbit addition from forward bounds
 
 **Before formalization.** [Kellendonk–Lenz §2 Thm 2.4](https://arxiv.org/pdf/1105.3855)

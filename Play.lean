@@ -82,6 +82,7 @@ import ThreeBody.ReturnPromise
 import ThreeBody.ReturnSampling
 import ThreeBody.ReturnRigidity
 import ThreeBody.ReturnFlight
+import ThreeBody.ReturnPredict
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -671,6 +672,16 @@ open ThreeBody
 #print axioms ReturnGroup.propagated
 #print axioms ReturnGroup.from_launch
 #print axioms ReturnGroup.flight
+#print axioms ReturnCell.Constrained.returns
+#print axioms ReturnCell.Returns.rotation
+#print axioms ReturnCell.Germ.intertwine
+#print axioms ReturnCell.Germ.bounded
+#print axioms ReturnCell.Local.patches
+#print axioms ReturnCell.Geometry.common
+#print axioms ReturnCell.Geometry.promised
+#print axioms ReturnCell.Program.compile
+#print axioms ReturnCell.sound
+#print axioms ReturnCell.predict
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common
