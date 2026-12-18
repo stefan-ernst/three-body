@@ -63,6 +63,10 @@ arguments or local sheet values with static tangent and momentum data.
 the derivative rank is required only at launch, and the isotropy and
 momentum identities only on its germ. Both the common polynomial and
 the signed machine are checked from those inputs.
+`OneDisk` tests R16n from a compact invariant enclosure, one injective
+disk and finitely many bounded-lag translation formulas. It checks the
+converse from R16m, the consecutive-visit equivalence, the shared
+polynomial and the timed inertial answer.
 [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly

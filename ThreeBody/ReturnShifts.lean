@@ -21,7 +21,7 @@ structure Shifts (S : M → M) (G H : M → Slide → Z) (r ε : ℝ) : Prop whe
   follow : ∀ y z : M, ∀ a ∈ ball 0 r, H y a = z.val →
     ∀ n : ℕ, H (S^[n] y) a = (S^[n] z).val
 
-private theorem analyticStep (safe : Cell.Safe p h (2^k+1)) {z : Z} (bd : ‖z‖ ≤ 2^k) :
+theorem analyticStep (safe : Cell.Safe p h (2^k+1)) {z : Z} (bd : ‖z‖ ≤ 2^k) :
     AnalyticAt ℝ (realStep p h) z := by
   have hol : AnalyticAt ℂ (complexStep p h) (embedL z) :=
     step_analytic safe (by change ‖Chart.embed z‖+1 ≤ _; rw [Chart.norm_embed]; linarith)

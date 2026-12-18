@@ -1,4 +1,4 @@
-import ThreeBody.ReturnReal
+import ThreeBody.ReturnFinite
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -193,4 +193,62 @@ theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
 theorem binary : Inertial RealSheets := ReturnRows.real_predict
 
 end RealInput
+
+namespace OneDisk
+open ReturnRows PredictionTarget
+
+-- A compact forward enclosure suffices. No density, return sequence,
+-- offset reader, second disk, or assertion about unbounded iterates.
+theorem from_rules (q : Query) (σ : ℚ) (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+    {M : Set Z} [CompactSpace M] (S : M → M) (x : M)
+    (start : x.val = graph q.input.p q.input.v)
+    (safe : Cell.Safe q.m (σ/2^d) (2^k+1))
+    (bd : ∀ y : M, ‖y.val‖ ≤ 2^k/2) (reg : ∀ y : M, Regular y.val)
+    (step : ∀ y : M, realStep q.m (σ/2^d) y.val = (S y).val)
+    (U : Set M) (ho : IsOpen U) (hx : x ∈ U)
+    (N : ℕ) (hit : ∀ y, ∃ i ≤ N, S^[i] y ∈ U)
+    (g : (Fin 8 → ℝ) → Z) (r : ℝ) (hr : 0 < r) (zero : g 0 = x.val)
+    (hol : ∀ u, ‖u‖ ≤ r → AnalyticAt ℝ g u)
+    (graphEq : ∀ u, ‖u‖ ≤ r → liftState (g u) = g u)
+    (inj : ∀ u v, ‖u‖ ≤ r → ‖v‖ ≤ r → g u = g v → u = v)
+    (image : ∀ y ∈ U, ∃ u, ‖u‖ < r ∧ g u = y.val)
+    (rules : ∀ j : ℕ, 0 < j → j ≤ N+1 → ∃ B : Finset Branch,
+      (∀ b ∈ B, ∀ u, ‖u-b.center‖ < b.radius → ‖u‖ ≤ r ∧ ‖u+b.shift‖ ≤ r ∧
+        (realStep q.m (σ/2^d))^[j] (g u) = g (u+b.shift)) ∧
+      ∀ y ∈ U, S^[j] y ∈ U → ∀ u, ‖u‖ < r → g u = y.val →
+        ∃ b ∈ B, ‖u-b.center‖ < b.radius)
+    (rank : Function.Injective (fderiv ℝ g 0)) (spin : moment q.m x.val 2 ≠ 0)
+    (flat : ∀ᶠ a in 𝓝 0, moment q.m (g a) = moment q.m x.val ∧
+      ∀ u v, omega q.m (fderiv ℝ g a u) (fderiv ℝ g a v) = 0) :
+    FiniteRules q σ := by
+  refine ⟨M,inferInstance,S,x,d,k,U,N,g,r,start,hk,hn,⟨safe,bd,reg,step⟩,
+    ⟨ho,hx,hit,hr,zero,fun u hu => hol u (mem_closedBall_zero_iff.mp hu),
+      fun u hu => graphEq u (mem_closedBall_zero_iff.mp hu),
+      fun _ hu _ hv => inj _ _ (mem_closedBall_zero_iff.mp hu) (mem_closedBall_zero_iff.mp hv),
+      ?_,?_⟩,rank,spin,flat⟩
+  · intro y hy
+    obtain ⟨u,hu,e⟩ := image y hy
+    exact ⟨u,mem_ball_zero_iff.mpr hu,e⟩
+  intro j hj le
+  obtain ⟨B,law,cover⟩ := rules j hj le
+  refine ⟨B,?_,?_⟩
+  · intro b hb u hu
+    obtain ⟨l,r,e⟩ := law b hb u (mem_ball_iff_norm.mp hu)
+    exact ⟨mem_closedBall_zero_iff.mpr l,mem_closedBall_zero_iff.mpr r,e⟩
+  intro y hy hz u hu e
+  obtain ⟨b,hb,inside⟩ := cover y hy hz u (mem_ball_zero_iff.mp hu) e
+  exact ⟨b,hb,mem_ball_iff_norm.mpr inside⟩
+
+theorem necessary (q : Query) (σ : ℚ) (h : RealSheets q σ) : FiniteRules q σ :=
+  finite_iff.mpr h
+
+theorem visits (q : Query) (σ : ℚ) : Single q σ ↔ RealSheets q σ := single_iff
+
+theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
+    (h : FiniteRules q σ) : CommonFit q σ :=
+  RealInput.shared q σ pos (finite_iff.mp h)
+
+theorem binary : Inertial FiniteRules := ReturnRows.finite_predict
+
+end OneDisk
 end Review
