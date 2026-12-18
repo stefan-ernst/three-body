@@ -1,7 +1,7 @@
 module
 
 public import SpatialKAM.Assembly
-public import SpatialKAM.AnalyticTilt
+public import SpatialKAM.SpatialTorsion
 public import ThreeBody.BlockComplete
 public import ThreeBody.PredictionIntrinsic
 import Mathlib.Tactic.FinCases
@@ -185,5 +185,16 @@ theorem of_torsion_limits (h : RPS.Projected.MixedLimits) : R16c :=
 
 #check of_torsion_limits
 #print axioms of_torsion_limits
+
+/-- TB-73. One binary machine and polynomial, a positive fraction of
+each sufficiently fine dyadic mesh, all signed rational dates through
+`2^⌊B/5⌋` and every requested precision. -/
+theorem r16c : R16c := of_torsion_limits RPS.Hierarchy.mixed_limits
+
+#print R16c
+#print Predicts
+#print Paid
+#check r16c
+#print axioms r16c
 
 end ThreeBody.PredictionTarget

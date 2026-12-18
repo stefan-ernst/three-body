@@ -1,6 +1,6 @@
 module
 
-import SpatialKAM.AnalyticTilt
+import SpatialKAM.SpatialTorsion
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -170,3 +170,17 @@ open SpatialKAM.RPS
 #print axioms Gram.Limits.determinant
 #check Gram.Limits.realization
 #print axioms Gram.Limits.realization
+#print axioms Hierarchy.dipole
+#print axioms Hierarchy.trace_mean
+#print axioms Hierarchy.radial_jet
+#print axioms Hierarchy.diagonal
+#print axioms Hierarchy.last_trace
+#print axioms Hierarchy.frame_limits
+#print axioms Hierarchy.mixed_limits
+#check Hierarchy.determinant
+#print axioms Hierarchy.determinant
+#check Hierarchy.spatial_quartic
+#print axioms Hierarchy.spatial_quartic
+#print axioms Hierarchy.spatial_normalization
+#check Hierarchy.five_tori
+#print axioms Hierarchy.five_tori

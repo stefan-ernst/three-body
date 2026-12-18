@@ -82,7 +82,7 @@ def MixedLimits : Prop :=
   Tendsto (fun t => lastColumn (tilt (path t)) 0 / t^2) (𝓝[>] 0) (𝓝 3) ∧
   Tendsto (fun t => lastColumn (tilt (path t)) 1 / t^3) (𝓝[>] 0) (𝓝 (9/4))
 
-theorem normalization (h : MixedLimits) : Nonempty Normalization := by
+theorem quarticStep (h : MixedLimits) : Nonempty QuarticStep := by
   have hl : Limits tilt := ⟨h.1,h.2,vertical⟩
   have ha : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ i, AnalyticAt ℝ (fun J => tilt J i) (path t) := by
     filter_upwards [small] with t ht
@@ -91,7 +91,9 @@ theorem normalization (h : MixedLimits) : Nonempty Normalization := by
     · exact ht.1
     · exact one_pos
   obtain ⟨A⟩ := hl.realization ha (small.mono fun _ ht => near ht.1 ht.2.1)
-  obtain ⟨q⟩ := A.generator.realization
-  exact ⟨q.normalization⟩
+  exact A.generator.realization
+
+theorem normalization (h : MixedLimits) : Nonempty Normalization :=
+  (quarticStep h).map QuarticStep.normalization
 
 end SpatialKAM.RPS.Projected

@@ -2,7 +2,7 @@
 # subtree extracted by kam/fetch.sh. Only build the import closure.
 name = "threebody"
 version = "0.1.0"
-defaultTargets = ["SpatialKAM"]
+defaultTargets = ["SpatialKAM", "Prediction"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,7 @@ name = "ThreeBody"
 name = "SpatialKAM"
 srcDir = "kam"
 globs = ["SpatialKAM", "SpatialKAM.+"]
+
+[[lean_lib]]
+name = "Prediction"
+srcDir = "kam"
