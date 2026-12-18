@@ -38,6 +38,9 @@ constraint check, to give existence, uniqueness and joint position/velocity
 accuracy on the signed interval. For R20f it also checks the executable
 search against the Cartesian equations in both directions, including
 the first passing trial and accuracy for one motion at every precision.
+For R20h the same signed output is required with one stop and one
+polynomial bounding the sum of binary table lengths over all levels and
+attempts through that stop, for every precision on a fixed ordinary query.
 [Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also
