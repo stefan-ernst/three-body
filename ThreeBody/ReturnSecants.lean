@@ -96,14 +96,21 @@ structure Decoder (S : M → M) (x : M) (P : Z →L[ℝ] Five) (H : Five → Fiv
   scale : ∀ᶠ y in 𝓝 x, ∀ i : ℕ, S^[i] x = y →
     H (observe P x (S^[i+i] x).val) = (2:ℝ) • H (observe P x y.val)
 
-theorem Cut.inverse (cut : Cut S x P) (R : Rotation S x) {Q : Z → Five}
+theorem visit_limit (dense : DenseRange (fun i : ℕ => S^[i] x)) (y : M) :
+    ∃ j : ℕ → ℕ, Tendsto (fun n => S^[j n] x) atTop (𝓝 y) := by
+  obtain ⟨z,mem,t⟩ := mem_closure_iff_seq_limit.mp (dense y)
+  choose j eq using mem
+  exact ⟨j,t.congr' (Eventually.of_forall fun n => (eq n).symm)⟩
+
+theorem Cut.inverse_dense (cut : Cut S x P) (dense : DenseRange (fun i : ℕ => S^[i] x))
+    {Q : Z → Five}
     (h : AnalyticAt ℝ Q x.val) (h0 : Q x.val = 0) (dh : HasFDerivAt Q P x.val) :
     ∃ G : Five → Z, AnalyticAt ℝ G 0 ∧ G 0 = x.val ∧ ∀ᶠ y in 𝓝 x, G (Q y.val) = y.val := by
   obtain ⟨m,c,hol,visit,rank⟩ := cut
   have fixed : ∀ᶠ y in 𝓝 x, c y.val = 0 := by
     filter_upwards [eventually_eventually_nhds.mpr visit,
       (continuous_subtype_val.tendsto x).eventually hol.eventually_analyticAt] with y near hc
-    obtain ⟨n,_,arrive⟩ := lateVisits R y
+    obtain ⟨n,arrive⟩ := visit_limit dense y
     apply tendsto_nhds_unique_of_eventuallyEq (hc.continuousAt.tendsto.comp
       ((continuous_subtype_val.tendsto y).comp arrive)) tendsto_const_nhds
     filter_upwards [arrive.eventually near] with j hj
@@ -123,6 +130,11 @@ theorem Cut.inverse (cut : Cut S x P) (R : Rotation S x) {Q : Z → Five}
     (analyticAt_id.prod analyticAt_const),by simpa only [base] using left.self_of_nhds,?_⟩
   filter_upwards [fixed,(continuous_subtype_val.tendsto x).eventually left] with y e hy
   simpa only [F,e] using hy
+
+theorem Cut.inverse (cut : Cut S x P) (R : Rotation S x) {Q : Z → Five}
+    (h : AnalyticAt ℝ Q x.val) (h0 : Q x.val = 0) (dh : HasFDerivAt Q P x.val) :
+    ∃ G : Five → Z, AnalyticAt ℝ G 0 ∧ G 0 = x.val ∧ ∀ᶠ y in 𝓝 x, G (Q y.val) = y.val :=
+  cut.inverse_dense R.orbit h h0 dh
 
 theorem Cut.decoder (cut : Cut S x P) (diag : Diagonal S x P d)
     (pairs : Pairs S x P) (R : Rotation S x) : ∃ H G, Decoder S x P H G := by

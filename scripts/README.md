@@ -90,6 +90,10 @@ pointwise shift law, additive chart, finite rules and both outputs.
 `MomentInput` checks R16t's signed sums with a finite cutoff in
 degree, visit and lag. It requires equivalence up to fixed observation
 scale with the analytic histories, and both prediction conclusions.
+`ProbeInput` checks R16u from only three projected launch variations
+at nearby visits. It requires the analytic frame, an all-lag bound on
+carrier velocities, a common fit and the signed machine with qualitative
+minimality and short paths based only at launch.
 [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly

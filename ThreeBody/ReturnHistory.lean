@@ -69,14 +69,15 @@ theorem continuous : Continuous (history S) := by
   have eq : history S =ᶠ[𝓝 (S^[i] y)] F ∘ obs P x := hi
   exact rewind c y i ((hol.continuousAt.comp (obs_cont P x).continuousAt).congr eq.symm)
 
-theorem rotation : Nonempty (Rotation S x) := by
+omit a in
+theorem of_continuous_history (cont : Continuous (history S)) : Nonempty (Rotation S x) := by
   have onto : Function.Surjective S := by
     intro y
     apply (minimal (S x)).induction_on y (p := fun z => z ∈ range S)
       (isCompact_range c).isClosed
     intro j
     exact ⟨S^[j] x,by rw [← Function.iterate_succ_apply,Function.iterate_succ_apply']⟩
-  have uni := CompactSpace.uniformContinuous_of_continuous (a.continuous c minimal)
+  have uni := CompactSpace.uniformContinuous_of_continuous cont
   choose δ pos bound using fun n : ℕ => Metric.uniformContinuous_iff.mp uni
     (2/(n+1:ℝ)) (by positivity)
   let D := diam (univ : Set M)
@@ -92,6 +93,9 @@ theorem rotation : Nonempty (Rotation S x) := by
     exact mul_le_mul_of_nonneg_left large hd
   exact (dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ _) (mem_univ _)).trans
     (le.trans (le_add_of_nonneg_right (by positivity)))
+
+theorem rotation : Nonempty (Rotation S x) :=
+  of_continuous_history c minimal (a.continuous c minimal)
 
 end States
 end ThreeBody.ReturnRows.Series

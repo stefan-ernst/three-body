@@ -80,12 +80,14 @@ theorem minimum {w : M → Five} {z : Five} (c : Continuous w)
   rw [← decomp,map_sum]
   simp only [map_smul,kill,smul_zero,Finset.sum_const_zero]
 
-theorem States.landing [CompactSpace M] (a : States S x P F) (R : Rotation S x)
-    (axes : ∀ b, Secant S x P (axis b)) : ∃ K, Landing x K (observe P x) := by
+theorem landing_of_frame [CompactSpace M] (cut : Cut S x P) (R : Rotation S x)
+    (frame : ∀ᶠ y in 𝓝 x, ∃ D : Matrix5, IsUnit D ∧ ∀ b,
+      Both (obs P x) y (D (axis b)) ∧ Both (obs P x) y (-(D (axis b)))) :
+    ∃ K, Landing x K (observe P x) := by
   classical
-  obtain ⟨G,hol,base,read⟩ := a.cut.inverse R (observe_hol P x) (observe_zero P x)
+  obtain ⟨G,hol,base,read⟩ := cut.inverse R (observe_hol P x) (observe_zero P x)
     (observe_deriv P x)
-  obtain ⟨r,hr,sub⟩ := nhds_basis_closedBall.mem_iff.mp (read.and (a.frame R axes))
+  obtain ⟨r,hr,sub⟩ := nhds_basis_closedBall.mem_iff.mp (read.and frame)
   have near := hol.continuousAt.tendsto
   rw [base] at near
   obtain ⟨δ,hd,small⟩ := Metric.mem_nhds_iff.mp (near.eventually (ball_mem_nhds _ hr))
@@ -124,5 +126,9 @@ theorem States.landing [CompactSpace M] (a : States S x P F) (R : Rotation S x)
   rw [obs_zero] at t
   filter_upwards [t.eventually val,read] with y h e
   exact Subtype.ext (h.1.symm.trans e)
+
+theorem States.landing [CompactSpace M] (a : States S x P F) (R : Rotation S x)
+    (axes : ∀ b, Secant S x P (axis b)) : ∃ K, Landing x K (observe P x) :=
+  landing_of_frame a.cut R (a.frame R axes)
 
 end ThreeBody.ReturnRows.Series

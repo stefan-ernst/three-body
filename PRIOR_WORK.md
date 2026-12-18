@@ -1596,6 +1596,86 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Three launch variations at return times
+
+**Before implementation, 18 December 2026.** Can R16t's test of
+all shifted states be replaced by cancellations of *first variations
+at launch*, sampled only when the endpoint is near launch? Use a
+static analytic cut, controlled paths, five independent one-sided
+secants and the two R16o ways of obtaining a rotation. In a basis
+adapted to physical time and infinitesimal rotation, seek to test
+only the other three directions.
+
+* [Figueras–Haro §§2.3–2.5, Prop. 2.9](https://arxiv.org/pdf/2304.10205)
+  use commuting Hamiltonian fields to complement derivatives of
+  a given invariant embedding and reduce its linearization. We have
+  no embedding or frequency. The elementary symmetry principle is
+  classical. Check it for the signed analytic cell on **all 21**
+  coordinates, including independent reciprocal variations. Compare
+  [PredictionMixed](ThreeBody/PredictionMixed.lean) (on the physical
+  graph), [PredictionJoint](ThreeBody/PredictionJoint.lean),
+  [PredictionPartial](ThreeBody/PredictionPartial.lean), Mathlib
+  `ContDiffAt.isSymmSndFDerivAt` and Gronwall uniqueness.
+* Rechecked [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+  (finite nonlinear perturbations), [Gao](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  (positive-volume family), and [AJ at dcfa48c](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  (real-coded launch). These do not give signed cancellation estimates
+  on repeated visits of one rational launch. R16o already tests first
+  variations but requires an analytic chart and a common countable
+  spectrum. R16t gives a bounded extension via Hahn–Banach, not a cost
+  bound for finding interpolants. Use the same argument on single
+  columns with no lag index.
+
+**Plan.** Differentiate the signed slice ODE and propagate commuting
+fields by uniqueness. Recover the remaining analytic columns on
+visits from finite moment bounds. Use the cut decoder and actual
+secants to differentiate fixed returns in those coordinates. Pass
+the resulting frame identity to the closure by density. Integrate it
+on paths from launch to the secants at arbitrary scales, with moving
+return lags. Approximate both a center and its inverse translate by
+visits to get opposite directions there; apply R16s's minimum argument.
+Use the resulting chart for R16r's shift law and the existing signed
+prediction chain. Polynomial bounds on individual constrained columns
+are not bounds on their signed combinations. Neither tangency of an
+independent rotation to the carrier nor the five secants are automatic.
+
+**Refinement before implementation.** Can minimality and short links
+just from launch replace both transport alternatives here? Rechecked
+[Good–Leek–Mitchell Thm 2.22](https://arxiv.org/pdf/1903.09060v1)
+(a topological equicontinuity point is supplied), [Kellendonk–Lenz
+Thm 2.4](https://arxiv.org/pdf/1105.3855) (equicontinuous action),
+[Mathlib minimality](.lake/packages/mathlib/Mathlib/Dynamics/Minimal.lean),
+`IsCompact.eventually_forall_of_forall_eventually`, [ReturnHistory](ThreeBody/ReturnHistory.lean),
+[ReturnRowRank](ThreeBody/ReturnRowRank.lean) and
+[ReturnReverse](ThreeBody/ReturnReverse.lean). The last two show
+noncollapse and velocity detection for continuous global conserved
+rows. No such global rows here. The pinned foundation's
+[finite intervals](foundation/three-body-lean/docs/drafts/zero_momentum_words.md)
+and ChaosTools' finite perturbations give no all-lag estimate.
+Use density alone until the fixed-lag identity. A later visit to
+the good patch must detect any nonzero velocity by noncollapse;
+compactify over all centers and unit vectors. Bound the velocity
+at that visit by differentiating the local decoder and using the
+frame identity. Integrate on links from launch to prove continuity
+of histories at one point, propagate via minimality and recover
+the action before the moving-lag argument.
+
+**Result.** [R16u](research/R16u.md) proves the refined implication
+through [both outputs](scripts/contracts/FixedLaunch.lean) in Lean.
+The tests use only the five projections of three launched columns.
+The bracket identities hold on the full reciprocal lift. A static
+cut and actual adapted secants identify the derivative in decoded
+coordinates; density gives the fixed-lag identity on the patch.
+[Uniform detection](ThreeBody/ReturnDetection.lean) yields an all-lag
+bound on velocities of carrier curves near launch before using any
+paths. [Launch links](ThreeBody/ReturnLaunchLinks.lean) then give
+the equicontinuity point needed in the classical comparison, and
+[moving secants](ThreeBody/ReturnMoving.lean) supply both signs
+and an open ball. Unlike Figueras–Haro, no invariant embedding is
+given. Unlike R16t there are no tests on later shifts, but there
+are new cut, link and adapted direction requirements. The inference
+from polynomial kernel growth alone is still missing.
+
 ## TB-98 · Cancellation of signed visit moments
 
 **Before implementation, 18 December 2026.** Can one characterize

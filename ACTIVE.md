@@ -177,12 +177,12 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16t](research/R16t.md)
-characterizes [R16s](research/R16s.md)'s analytic history by signed
-moment inequalities on one orbit. Can constrained growth control
-these cancellations, or can shrinking widths suffice?
+**TB-98 · Comparing nearby returns.** [R16u](research/R16u.md)
+tests three projected launch variations at near returns. Time
+and rotation supply the other two columns. Can constrained growth
+control these signed sums, or can shrinking widths suffice?
 [Lean contract](scripts/contracts/FixedLaunch.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--cancellation-of-signed-visit-moments).
+[Comparison](PRIOR_WORK.md#tb-98--three-launch-variations-at-return-times).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
