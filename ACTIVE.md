@@ -88,6 +88,13 @@ on paper that even a launch-specific finite linear flow with polynomial
 readout of all three squared gaps requires rigid motion. This leaves
 room for nonlinear phase maps and ranks growing with precision.
 
+**TB-125 · Four features at growing dates.** [R20a-ellipse](research/R20a-ellipse.md)
+uses two real mean-phase polynomials per end. [Lean](ThreeBody/EndpointEllipse.lean)
+checks the nonrigid Newtonian ellipse and joint readout from local
+arithmetic errors and a scalar residual. [Direct replay](cmd/ellipse)
+gives all 18 coordinates. Can compact phases distinguish states when the
+triangle changes shape?
+
 **TB-122 · Keep exact constraints at every join.** [R20a-circle](research/R20a-circle.md)
 compares the same rational Euler launch at integer `N≥1`. At precision
 88 every unrestricted domain record exceeds `3N` bits, while a

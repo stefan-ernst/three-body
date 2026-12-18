@@ -51,6 +51,7 @@ import ThreeBody.EndpointHullLocal
 import ThreeBody.EndpointSwitch
 import ThreeBody.EndpointRelative
 import ThreeBody.EndpointRestrictedScan
+import ThreeBody.EndpointEllipse
 import ThreeBody.BlockLaunchCost
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
@@ -284,6 +285,12 @@ open ThreeBody
 #print axioms EndpointDiscovery.Hull.first_acceptance
 #print axioms EndpointDiscovery.Hull.attenuate
 #print axioms EndpointDiscovery.Hull.witness
+#print axioms EndpointDiscovery.Phase.bounds
+#print axioms EndpointDiscovery.Phase.Eccentric.recover
+#print axioms EndpointDiscovery.Phase.Eccentric.ladder
+#print axioms EndpointDiscovery.Phase.Eccentric.residual_readout
+#print axioms EndpointDiscovery.Phase.Eccentric.predict
+#print axioms EndpointDiscovery.Phase.Eccentric.direct
 #print axioms EndpointDiscovery.Buffer.shortest_joint
 #print axioms EndpointDiscovery.Buffer.shortest_witness
 #print axioms EndpointDiscovery.Hull.Affine.local_margin

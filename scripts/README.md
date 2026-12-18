@@ -169,6 +169,14 @@ heights, relative rules and pointwise separation. It requires polynomial
 decision and guard lengths through first acceptance, the guarded
 integer check, full invariant support and physical prediction.
 `relative_local` checks nonvacuity on a signed interval.
+`four_features` fixes the eccentric clock, the four polynomial slots,
+the depth, the radius, the order and the answer budget. It requires
+acceptance and physical prediction from the leaf and one-cell law
+without supplying a long-time answer or higher links.
+`ellipse_trial` specializes this to fixed masses and launch, leaving
+the algebraic coverage premise. `ellipse_replay` goes directly from
+local rounding bounds and one scalar residual to the signed Newtonian
+motion and joint error, without the guard or a decision oracle.
 `seed_prediction` requires only evaluated launch zeros and polynomial
 recurrences before checking a table with the seeds alone. `seed_kernel`
 adds finite span coverage and requires all-order kernel equality and

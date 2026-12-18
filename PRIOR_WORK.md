@@ -23,6 +23,46 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-125 · Four features on an eccentric Euler ellipse
+
+**Before implementation, 18 December 2026.** TB-108 review 6985 asks
+for compact features at growing dates. [The symmetric reduction, §2
+eq. (1)](https://arxiv.org/html/2501.03517v2#S2) gives the effective
+central mass `m_middle+m_outer/4`. [Zhou–Long](https://arxiv.org/abs/1510.06822)
+study linear stability of elliptic Euler orbits. Here the three masses
+stay positive; the launch is exact and every join is on its invariant
+ellipse. The pin's [Kepler inverse](foundation/three-body-lean/ThreeBody/SpatialKeplerInverse.lean)
+proves a continuous inverse with the correct derivative by classical
+choice. [REBOUND](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/tools.c)
+uses floating Newton steps in `reb_M_to_E`. [keplercert](cmd/keplercert/README.md)
+replays a scalar distance bound; [EulerCircle](foundation/EulerCircle.lean)
+uses an affine decoder. [R21](research/R21.md) precludes exact linear
+evolution with polynomial readout of all squared distances here.
+
+**Decision.** Use two real polynomial approximations of mean phase
+at each end, and invert nonlinearly. Prove the actual `6·4+1` outer
+test, join arbitrary enlarged links and budget the readout via inverse
+chord distance. Generate a separate rational rotation ladder and
+check a final scalar fixed-point residual. Verify the discrete
+identities on both signs and zero and reject a corrupted ladder or
+inverse; stop there. This tests the general constrained phase criterion
+at a varying radius and speed, without assuming stability off the leaf.
+
+**Result.** [R20a-ellipse](research/R20a-ellipse.md) uses four real
+polynomial features at every depth. Lean checks signed Newtonian
+motion and the actual trial given algebraic coverage and truthful
+decisions. Direct readout from local rounding bounds and a scalar
+residual bypasses both assumptions. The paper verifies coverage,
+integer error budgets and costs and gives an isolated-pair comparison:
+removing the middle mass changes a bounded ellipse to escape. The
+Go checker replays rational rotations and one residual for the full
+state. Increasing eccentricity needs a different inversion budget;
+changing shape remains open. No binary cost theorem for the generic
+masked trainer follows from the specialized replay. Unlike the
+departing third body in [R7-tide](research/R7-tide.md), this comparison
+uses the same recurrent launch at arbitrarily large dates and precision,
+at the cost of exact symmetry.
+
 ## TB-121 · Simultaneous margins for endpoint rules
 
 **Before implementation, 18 December 2026.** Does a short arbitrary
