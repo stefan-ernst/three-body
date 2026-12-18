@@ -258,8 +258,10 @@ sufficient derivative test in one section direction for both signs.
 **TB-58 · Repeated returns.** [R14e](research/R14e.md) records the
 Lean proofs of the two-copy cover, finite mesh and signed physical
 certificate. The number of starts is bounded independently of the
-digit. The cost of a string check at one start is open, as is the
-launch-only constructor. [Bit target](ThreeBody/ReturnTarget.lean) ·
+digit. [Guarded squaring](ThreeBody/ReturnPower.lean) covers a
+sufficiently small drift. [A shear](ThreeBody/ReturnShear.lean) shows
+why vanishing drift alone fails. General string checks and the
+launch-only constructor remain open. [Bit target](ThreeBody/ReturnTarget.lean) ·
 [Contracts](scripts/contracts/Returns.lean).
 
 **TB-56 · Local returns.** [R14a](research/R14a.md) checks each

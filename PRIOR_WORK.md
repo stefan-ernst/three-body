@@ -120,6 +120,14 @@ bit bound per fixed launch. This item remains open.
   fixed sine shear and increments between `1/d²` and `2/d²`. The
   scope is a uniform matrix lemma, not a Newtonian lower bound.
 
+**Recheck.** [ReturnPower](ThreeBody/ReturnPower.lean) verifies binary
+squaring, all-run error transfer and the total wire size of the tested
+tables. [ReturnShear](ThreeBody/ReturnShear.lean) proves that every
+constant step fails the transfer gate in the stated example. Extending
+the check to arbitrary digits must retain the phase variation or use
+additional dynamics. [R20h](research/R20h.md) bounds table sizes for a
+fixed date; it supplies neither the missing uniform bound nor TM2 time.
+
 ## TB-105 · Local probe domains from a coarse endpoint proof
 
 **Before implementation, 18 December 2026.** Can [R19d](research/R19d.md)

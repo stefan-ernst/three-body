@@ -32,6 +32,8 @@ The main suite includes `Grid`, [Returns](contracts/Returns.lean)
 and [Endpoints](contracts/Endpoints.lean). The return contracts cover
 ordered products, the finite mesh bound, signed physical acceptance
 and termination of the separate rational endpoint search on tori.
+They also require guarded squaring with bounded table sizes and the
+analytic shear obstruction to replacing every run by one power.
 The polynomial running-time target is open.
 `Endpoints` requires all four endpoint verifiers, including the algebraic
 constraint check, to give existence, uniqueness and joint position/velocity
