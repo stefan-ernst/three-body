@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [Local Taylor data](R16-cell.md) ·
 [Learner](R16-learn.md) · [Prior work](../PRIOR_WORK.md#tb-75--reference-residuals-in-coefficient-norm)
 
-**Version 1, 18 December 2026 (TB-75).** The checker sums absolute
+**[Version 1, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/39a143559e4d3b46484502216000b3d4ad771848/research/R16-jet.md) (TB-75).** The checker sums absolute
 coefficients **after** collecting like monomials. Even a polynomial
 that vanishes at both endpoints can have arbitrarily large coefficient
 mass. Does the actual degree-`D` reference built from launch derivatives

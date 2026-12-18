@@ -385,9 +385,9 @@ gives a true launch derivative bound `R 4⁻ʲ/δ`, including for
 off-graph perturbations. This fills the local and stencil premises
 of the existing program without adding a Taylor oracle. As in the
 comparison above, a local Taylor bound alone gives no fast long-time
-prediction theorem. [Form.Local](ThreeBody/BlockReference.lean),
-the physical source of the tubes and the bit cost of the trial
-program remain separate.
+prediction theorem. [TB-75](research/R16-jet.md) subsequently proved
+[Form.Local](ThreeBody/BlockReference.lean). The physical source of the
+tubes and the bit cost of the trial program remain separate.
 
 ## TB-68 · From two analytic radii to a common block polynomial
 

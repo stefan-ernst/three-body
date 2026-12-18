@@ -130,9 +130,9 @@ derivative by `R 4⁻ʲ/δ` and its change from the derivative at zero
 by `J t` for `0 ≤ t ≤ 2^(-6u-1)`. These are derivatives of the true
 labels, never of the approximating polynomials for the long flow.
 
-**Remaining work.** The [reference residuals and inverse identity](../ThreeBody/BlockReference.lean)
-in `Form.Local` concern polynomials in cell time and the transported
-fundamental matrix. They do not follow merely by inserting a scalar
-endpoint error in a coefficient norm. The physical construction of
+**Follow-up.** [R16-jet](R16-jet.md) proves the [reference residuals
+and inverse identity](../ThreeBody/BlockReference.lean) in `Form.Local`
+by cancellation in formal series and a weighted coefficient estimate.
+The physical construction of
 `Motion` and `Tubes`, and the full cost of executing the trial
 program, also remain independent obligations.

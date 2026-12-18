@@ -57,8 +57,8 @@ also requires:
 
 [R16-cell](R16-cell.md) derives the flow and local Taylor bounds
 and the true launch-variation estimate in Lean under the hypotheses
-of `Cell.learner`. The reference residual bounds in `Form.Local`
-remain separate.
+of `Cell.learner`. [R16-jet](R16-jet.md) derives the reference
+residual bounds in `Form.Local` for the same data at distinct launches.
 
 Here `b=(d+ld+1)^21`. By [Budget.compose](../ThreeBody/BlockCompose.lean),
 substituting a mesh polynomial into a local polynomial takes log height

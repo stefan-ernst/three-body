@@ -206,12 +206,17 @@ Use `Chart.mesh_promise` for R16c or `Chart.physical` for R16d.
 **TB-74 · Local Taylor data and launch derivatives.** [R16-cell](research/R16-cell.md)
 derives both learner analytic premises from the same tubes, real flow
 identities and bounded solutions on single cells. `Cell.learner`
-uses one fixed step depth for either sign and every order. The next
-analytic question is [Form.Local](ThreeBody/BlockReference.lean):
-can the state and tangent coefficient bounds control all the residuals
-and the source inverse in coefficient norm?
+uses one fixed step depth for either sign and every order.
 [Lean](ThreeBody/CellVariation.lean) ·
 [Comparison](PRIOR_WORK.md#tb-74--local-polynomial-data-for-the-undamped-lift).
+
+**TB-75 · Coefficient bounds for the source inverse.** [R16-jet](research/R16-jet.md)
+proves [Form.Local](ThreeBody/BlockReference.lean) for those same Taylor
+data and launch derivatives. `Cell.local_jets` gives a single exponent
+for both signs, every address and every order. The physical tube
+construction and the bit cost of executing a trial remain open.
+[Lean](ThreeBody/JetUniform.lean) ·
+[Comparison](PRIOR_WORK.md#tb-75--reference-residuals-in-coefficient-norm).
 
 **TB-63 · No frequency gap at full rank.** [R16a](research/R16a.md)
 proves the shared approximation on paper at R12 rank equality,
