@@ -9,7 +9,7 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
-**Version 6, 18 December 2026.** [Section 10](#10-running-the-trial-on-six-bit-stacks)
+**[Version 6, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/0e1a2875069ac60b0dd86f71279634d490c7cd78/research/R16-learn.md).** [Section 10](#10-running-the-trial-on-six-bit-stacks)
 proves costs on the finite binary machine for the trial control,
 budget decoding and scalar fields. The three execution proofs in
 [Trial.assemble](../ThreeBody/BlockPack.lean) remain open.
