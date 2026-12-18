@@ -1,6 +1,7 @@
 """Run from the repository root. Git supplies ref updates on stdin to --pre-push."""
 
 import argparse
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -58,7 +59,12 @@ def local_imports(roots):
 
 def run(*args, cwd="."):
     print(f"[{cwd}] {' '.join(args)}", flush=True)
-    result = subprocess.run(args, cwd=cwd, stdin=subprocess.DEVNULL)
+    # Lake runs Git in dependency clones. An inherited absolute GIT_DIR
+    # would redirect their Git operations to the repository being pushed.
+    env = os.environ.copy()
+    for name in git("rev-parse", "--local-env-vars").splitlines():
+        env.pop(name, None)
+    result = subprocess.run(args, cwd=cwd, stdin=subprocess.DEVNULL, env=env)
     if result.returncode:
         sys.exit(f"Regression failed in {cwd}: {' '.join(args)}")
 
