@@ -952,6 +952,27 @@ compare the three new torsion entries in the hierarchical limit to
 CP (8.6–7). No calculation on a planar launch substitutes for the
 identity on all three slow pairs.
 
+**Vertical result and mixed plan.** `Ray.spatial_correction` proves
+the split on the full separated window. `fifth_average` gives exactly
+the modes 0 and 2 with weights 1 and 1/2 in LeanPool's convention.
+`Ray.vertical_limit` gives `−3/4` at actions `(r,1)` after dividing
+by `r²`. `Inclination.determinant` combines this with the pinned
+planar `asymptotics` theorem; the two remaining limits are 3 and
+9/4 at scales `r²` and `r³`. The determinant limit is conditional.
+
+Before extracting mixed terms: Mathlib `ContDiffOn.parametric_integral`
+gives smoothness up to `∞`, not analyticity. LeanPool
+`SecularForm.Analytic.perturbation_analytic` handles the inverse
+distance, without the two numerator projections. Its `exists_radius`,
+`separationC_slit`, `planetC_inclusion` and `e_param_cslow` apply to
+the same unit chart. For a fixed real pole use the holomorphic
+product of projections times the cube of the inverse square root,
+restrict back to real arguments and differentiate twice in the
+eccentricity directions. This should give analytic coefficient
+functions for the mixed Gram terms of CP Remark B.2. The separate
+limit at the degenerate axis cannot follow from this positive-axis
+neighborhood alone.
+
 ## TB-71 · From the cylinder theorem to spatial five-tori
 
 **Before implementation, 18 December 2026.** Which part of the
