@@ -25,6 +25,10 @@ rational dates `|T| ≤ 2^⌊B/5⌋` and all precisions, in polynomial time
 in grid depth, date length and precision. [R16d](research/R16d.md)
 extends the date range to `exp(c 2^(B/m))` on paper.
 
+**Try a spatial forecast:** [Go commands and two copyable launches](cmd/predict/README.md).
+Predict all 18 coordinates on one signed unit block and replay the
+certificate separately. This bounded trial can return inconclusive.
+
 **Rotating variations:** [Short extensions with a fresh launch condition](paper/interval-reset.pdf).
 For motion with three independent distance frequencies in space,
 [R14d](research/R14d.md) shows how to check a prediction when the
