@@ -16,12 +16,18 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-80 · Growing chains.** [R18 v3](research/R18-chain.md) gives a
+paper bound of ≥1/64 on every grid conditioned on a word of prior
+returns. It prices the prefix distortion and computes its total
+initial-speed length. [Lean](ThreeBody/ReturnChain.lean) checks
+the product and phase-count reductions. Can we count survivors
+under a fixed law without imposing a prefix?
+
 **TB-78 · One long return.** [R18 v2](research/R18-strip.md) gives
 a paper argument for finding a factor-two last-exit window on at
 least 1% of a specified spatial launch grid. The delay grows without
 bound between two close encounters. [Lean](ThreeBody/ReturnStrip.lean)
-checks the block error and grid reductions. Can one control the
-joint fraction and conditioning across an unbounded chain?
+checks the block error and grid reductions.
 
 **TB-56 · Current result.** [R14d](research/R14d.md) fits the
 time interval with coarse frequencies and corrects each short

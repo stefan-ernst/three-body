@@ -23,6 +23,56 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-80 · Many long returns before the last exit
+
+**Before implementation, 18 December 2026.** Can one retain at least
+1% on a uniform initial-speed interval for each of many prescribed
+prefixes, with an unbounded number of comparable long flights?
+Condition on returns, not ejection or the terminal phase. The v2 strip
+itself does not imply a conditional fraction for its survivors.
+
+* [Guardia's lecture, return map and parabolic lemma](https://web.mat.upc.edu/marcel.guardia/Lecture4Engelberg.pdf)
+  explains the spiralling and area form in restricted Sitnikov.
+  [Parabolic saddles, Prop. 2.4 and Appendix B](https://doi.org/10.1007/s00220-025-05299-1)
+  gives precise powers including the inverse `T^(-5/3)` cross
+  derivative in saddle coordinates; the Sitnikov application is
+  massless. [GMPS](https://arxiv.org/pdf/2207.14351) constructs
+  planar symbolic sets. Existence and expansion alone do not bound
+  the distortion of a growing product on a rational launch mesh.
+* At pin `dcfa48c`, [AI9–14](foundation/three-body-lean/docs/drafts/final_motions.md)
+  uses the positive-mass fixed-energy mean-anomaly Hamiltonian,
+  transverse parabolic graphs and a nearest-neighbor contraction.
+  Prescribing its last positive escape coordinate would select the
+  outcome. [AJ1](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  cancels limit graphs and costs inverse coding for a **fixed finite**
+  alphabet. [The section software](https://github.com/AlejandraTM/HamiltonianDynamicalSystems-SitnikovProblem/blob/b3e0631ac6928caa2d316bd81a16475be5188bd8/Cods/RungeKutta.cpp)
+  uses adaptive steps for a prescribed binary. [R18 v2](research/R18-strip.md)
+  prices one flight and [ReturnStrip](ThreeBody/ReturnStrip.lean)
+  proves a volume-to-grid implication; a single initial-speed slice
+  has no section volume.
+
+**Plan.** Match the two low legs, at fixed height, to the scaled
+turning region, using the exact flux determinant for the inverse leg.
+Prove a rank-one derivative with a power-saving remainder on each
+long branch. Transversality makes the product a scalar expansion
+times almost the same projection at every site. Solve for the two
+ends of an initial interval by the finite join contraction with a
+free final outbound deficit. Count complete turns of the final phase
+on the **uniform initial mesh**, then use v2 to enclose perturbed
+spatial launches. Check a product bound and phase count in Lean.
+
+**Result and comparison.** [R18 v3](research/R18-chain.md) gives
+the physical section derivative for fixed positive masses with a
+uniform power error. Its exponent agrees with the inverse `5/3`
+time power above. AI's qualitative convergence alone would not
+control the product; the limiting projection does. The AJ residual
+solve now uses growing letters and no last ejection condition.
+The conditional rate is ≥1/64 for each word; the total width of
+these words on the reference curve decays as calculated in §5.
+[ReturnChain](ThreeBody/ReturnChain.lean) checks the normalized
+product and discrete phase count, not the physical hypotheses or
+the bit algorithm. No fixed-distribution rate follows.
+
 ## TB-78 · Finding the last return after a long excursion
 
 **Before implementation, 18 December 2026.** Can a fixed positive

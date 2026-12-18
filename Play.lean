@@ -39,6 +39,7 @@ import ThreeBody.PowerCertificate
 import ThreeBody.Recenter
 import ThreeBody.RestartTube
 import ThreeBody.ReturnBoxes
+import ThreeBody.ReturnChain
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.ReturnStrip
@@ -379,6 +380,9 @@ open ThreeBody
 #print axioms ReturnStrip.power_tail
 #print axioms ReturnStrip.patch_grid
 #print axioms ReturnStrip.one_percent
+#print axioms ReturnChain.product
+#print axioms ReturnChain.ramp_step
+#print axioms ReturnChain.fraction
 
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy
