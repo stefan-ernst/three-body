@@ -1,4 +1,5 @@
 import ThreeBody.SharedCurves
+import ThreeBody.FrequencyPairs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
@@ -43,5 +44,21 @@ theorem many_bins {n r : ℕ} [NeZero n]
     · simp; positivity
   · simp [hn.ne']
   · simp
+
+/-- A shared fit with repeated frequencies. Multiplicities are measured
+after rounding and taking residues, including all alias collisions. -/
+theorem repeated_bins {G ι : Type} [Fintype G] [Fintype ι] {n r : ℕ} [NeZero n]
+    (z y : G → Fin n → ℂ) (c : Fin r → Fin n → ℂ) (w : G → Fin r → ℂ)
+    (fit : ∀ g t, y g t = ∑ i, w g i * c i t)
+    (u : G → ℝ) {A M : ℝ} (ha : 0 ≤ A) (hm : 0 ≤ M)
+    (size : ∀ g t, ‖z g t‖ ≤ M)
+    (model : ∀ g, Line ι (z g) (u g) A)
+    (err : 4 * (∑ g, (∑ t, ‖z g t-y g t‖^2) / n) ≤
+      Fintype.card G * (A/(4*Real.sqrt 8))^2) :
+    ((Fintype.card G : ℝ) * (A/(4*Real.sqrt 8))^2)^2 ≤
+      (4*M^2)^2 * ((∑ j : ZMod (8*n),
+        ((Finset.univ.filter fun g => (round (u g) : ZMod (8*n)) = j).card : ℝ)^2) * r) :=
+  ThreeBody.FrequencyPairs.samples (N := 8*n) (by omega) (fun g => round (u g))
+    z y c w fit (by positivity) hm size (fun g => (model g).hit) err
 
 end Review
