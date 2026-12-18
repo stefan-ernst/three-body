@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [R16c](R16c.md) · [R16d v2](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem)
 
-**TB-73, version 3, 18 December 2026** · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
+**TB-73, version 4, 18 December 2026** · [Version 3](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/research/R16-integration.md) · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
 Can the real planetary family,
 uniform local approximation and a finite verifier yield an unconditional
 Lean theorem for exact rational launches? The closed proposition is
@@ -84,13 +84,78 @@ denominator plus one. No intervening state array is a machine input.
    estimate to bound **any** passing trial's samples by `C+1`. Step 3
    then gives a real graph bound `C+2`. This induction is in `Prop`.
 
+## From a physical torus to complex reference motion
+
+Version 4 proves the patch construction and the exact reference
+translation from [TB-71's `Physical`](../kam/Prediction.lean).
+The estimates still needed concern departures from that translation.
+Write `K` for the real five-angle parametrization, `w` for its frequency,
+and `g` for the reciprocal graph of its centered state divided by
+`M=2ᵏ`. All balls here use the maximum norm.
+
+1. [Immersion](../ThreeBody/PredictionImage.lean). The lifted map
+   is real analytic: squared gaps are positive, so the positive square
+   root is locally the analytic inverse of squaring. Undo the scaling
+   and subtract body zero in positions and velocities. This linear
+   readout recovers `K`, so the lifted derivative is injective and the
+   only coincidences are period shifts. Compactness gives `‖g‖ ≤ 1/2`
+   for all sufficiently large `k`.
+2. [Local inverse](../ThreeBody/PredictionPhase.lean). Project the
+   immersion through a linear left inverse of its derivative and invert
+   the resulting square map at the phase. To complexify this real
+   analytic readout and the torus itself, [expand each multilinear
+   coefficient](../ThreeBody/PredictionExtend.lean) in ordered coordinate
+   tuples. Order `j` costs at most `dim^j` in norm. Shrinking the radius
+   pays that loss; `analytic_series` sums the extensions.
+3. [Patches](../ThreeBody/PredictionRetract.lean). The complex readout
+   followed by the complexified torus fixes the nearby real image.
+   Indeed every lift of the same point has the same local property by
+   periodicity. The closed bad set on the fundamental cube has compact
+   image missing that point, including at period seams. Compact induction
+   supplies one dyadic radius and one threshold for any monotone family
+   of bounds valid on local complex phase neighborhoods.
+4. [Uniform phase radius](../ThreeBody/PredictionStrip.lean). For some
+   `r>0` there are holomorphic maps `F_t(v)` on `‖v‖<r` for **every**
+   real phase `t`, bounded by `3/4`, agreeing with `g(t+y)` at small
+   real increments `y`. Use a Lebesgue number on the embedded real cube,
+   then reduce arbitrary phases by periods. [Uniqueness](../ThreeBody/PredictionIdentity.lean)
+   follows by applying the scalar identity theorem to `Re z + λ Im z`
+   near zero and then the identity theorem on the connected ball.
+5. [Translation](../ThreeBody/PredictionTranslate.lean). Write `S_h`
+   for the exact complex cell map. For every safe signed step `h`,
+   `S_h(M F_t(v)) = M F_{t+h w}(v)` by real agreement and uniqueness.
+   Iterate to get the **same** `3M/4` bound for every number of cells
+   on this fixed complex phase ball. No global complex solution or
+   analytic continuation in time is assumed.
+
+### The remaining nonlinear estimate
+
+[`LocalDynamics`](../ThreeBody/PredictionOffset.lean) asks for arbitrarily
+large `k` and, for each such strip, arbitrarily fine depths `d`. At each
+real phase `t`, find a single `b` and neighborhood of complex increments
+`v=0` working for every `n ≥ b` and both `h=±2⁻ᵈ`. Put `H=2ⁿ/2ᵈ` and
+`zⱼ=M F_{t+j h w}(v)`. For `i ≤ 2ⁿ` prove the implication
+
+```
+‖e₀‖ ≤ M 2⁻ᵇ H⁻³,
+eⱼ₊₁ = S_h(zⱼ + eⱼ) − S_h(zⱼ) and ‖eⱼ‖ ≤ 1 for every j < i
+    ⇒ ‖eᵢ‖ ≤ 1.
+```
+
+It concerns **all 21 complex coordinates**, including independent
+reciprocal errors. Strong induction then gives `‖zᵢ+eᵢ‖ ≤ 3M/4+1 ≤ M`
+for `k ≥ 2`. [The germ reduction](../ThreeBody/PredictionGerm.lean)
+transfers these bounds to the ambient patches, allowing `b` to vary
+with the phase before taking the compact cover. The other estimate
+in `LocalDynamics` is `Tangent` below, at the chosen real launch only.
+
 ## From discrete bounds to signed flows
 
 Version 3 replaces the long-flow and tracking assumptions with
 [`PhaseBounds`](../ThreeBody/PredictionOrbit.lean) on the reference
 torus. It also proves the v2 `JetLaw` using [TB-75](R16-jet.md).
-The following is the remaining dynamical question for the undamped
-lift of [R16d](R16d.md).
+The following is the intermediate criterion for the undamped lift
+of [R16d](R16d.md).
 
 Fix a reference `x` on a physical five-torus. Write `z` for its
 centered 21-coordinate reciprocal graph and `G` for the whole graph
@@ -197,20 +262,23 @@ the body of a trial.
 
 [The optional bridge](../kam/Prediction.lean) applies the actual
 [TB-71 `spatial_five_tori`](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/kam/SpatialKAM.lean).
-`of_planetary_bounds` uses `Physical.motion` both for ordinariness
-and to identify all reference samples. The theorem chooses the
+`of_planetary_dynamics` uses `Physical.motion` for ordinariness and
+translation, and its analytic immersion and fiber conditions for the
+complex patches. The theorem chooses the
 rational mass scale and the positive-volume family. Its inputs are:
 
 - **Planetary data.** Supply a matching `Secular` and `Chart` for
   the spatial moving-Sun problem. See [TB-71's precise missing lemma](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md#the-missing-spatial-lemma).
   The abstract theorem imported from LeanPool is insufficient by itself.
-- **`PhaseBounds`.** For every sufficiently small positive rational
-  mass scale and every physical torus and phase, prove the two bounds
-  above, including construction of the patch maps. A bound on the
-  reference orbit alone does not control the complex perturbations.
-- **`Algorithm`.** Implement `Binary.Engine.Trial` with a polynomial
-  step bound, including verification and readout. The known operand
-  and output sizes do not prove this.
+- **`LocalDynamics`.** For every sufficiently small positive rational
+  mass scale and every physical torus and phase, prove `Excursion` and
+  the first-variation estimate `Tangent`. Exact reference translation
+  alone does not control nearby trajectories.
+- **Three binary programs.** [TB-70 v6](R16-learn.md#remaining-implication)
+  implements control, decoding and scalar assembly. `algorithm_of_programs`
+  uses [`Trial.assemble`](../ThreeBody/BlockPack.lean) to obtain the
+  actual `Algorithm` given `Columns`, `Readout` and `Verifier`, each
+  with polynomial bit cost, including the unsuccessful trials.
 
 The conditional horizon here is `2^⌊B/5⌋`. Neither this horizon nor
 the longer R16d bound has an unconditional Lean prediction proof.

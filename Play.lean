@@ -33,7 +33,7 @@ import ThreeBody.PhaseExample
 import ThreeBody.PinnedTorus
 import ThreeBody.PlanetaryBlocks
 import ThreeBody.Prediction
-import ThreeBody.PredictionOrbit
+import ThreeBody.PredictionOffset
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
@@ -325,6 +325,22 @@ open ThreeBody
 #print axioms PredictionTarget.sample_orbit
 #print axioms PredictionTarget.PhaseBounds.stable
 #print axioms PredictionTarget.of_stable
+#print PredictionTarget.LocalDynamics
+#print PredictionTarget.Excursion
+#print axioms PredictionTarget.extend_real
+#print axioms PredictionTarget.phase_readout
+#print axioms PredictionTarget.angles_periodic
+#print axioms PredictionTarget.angles_inside
+#print axioms PredictionTarget.PeriodicImage.retract
+#print axioms PredictionTarget.PeriodicImage.uniform
+#print axioms PredictionTarget.PeriodicImage.strip
+#print axioms PredictionTarget.phase_identity
+#print axioms PredictionTarget.Strip.translate
+#print axioms PredictionTarget.Strip.centers
+#print axioms PredictionTarget.Strip.bounded
+#print axioms PredictionTarget.LocalDynamics.estimates
+#print axioms PredictionTarget.PhaseEstimates.bounds
+#print axioms PredictionTarget.algorithm_of_programs
 
 #print axioms TorusBlocks.fiber_iff
 #print axioms TorusBlocks.finite_fiber

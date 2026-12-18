@@ -258,11 +258,12 @@ to prove long-time acceptance. [Verifier](ThreeBody/BlockCheck.lean) ·
 
 **TB-73 · Integration.** [R16-integration](research/R16-integration.md)
 fixes the [closed Lean target](ThreeBody/PredictionTarget.lean).
-[Version 3](ThreeBody/PredictionOrbit.lean) derives the signed flows
-and grid tracking through `2^⌊B/5⌋` from discrete complex bounds and
-physical first variation, and discharges `JetLaw` via TB-75.
-The [TB-71 bridge](kam/Prediction.lean) still needs matching chart
-and secular data, `PhaseBounds` on the tori and a timed binary trial.
+[Version 4](ThreeBody/PredictionTranslate.lean) constructs the local
+complex charts and proves exact reference translation for every safe
+signed iterate. For the `2^⌊B/5⌋` horizon the [TB-71 bridge](kam/Prediction.lean)
+still needs matching chart and secular data, [first exit and physical
+first variation](ThreeBody/PredictionOffset.lean), and TB-70's three
+binary programs.
 [Comparison](PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem).
 
 **TB-66 · After frequency drift.** [R16d](research/R16d.md) extends

@@ -1,7 +1,7 @@
 module
 
 public import SpatialKAM
-public import ThreeBody.PredictionOrbit
+public import ThreeBody.PredictionOffset
 import Mathlib.Tactic.FinCases
 
 /-! Optional TB-71 → TB-73 bridge. See research/R16-integration.md
@@ -59,6 +59,20 @@ theorem of_planetary_flows (d : Secular) (A : SpatialKAM.Chart d)
 #check of_planetary_flows
 #print axioms of_planetary_flows
 
+theorem physical_turns {μ : ℚ} {w : Five} {K : Five → Relative}
+    (phys : Physical μ w K) : Turns μ K w := by
+  have mass : SpatialKAM.masses μ = fun j => (PredictionTarget.masses μ j : ℝ) := by
+    funext j
+    fin_cases j <;> simp [SpatialKAM.masses,PredictionTarget.masses]
+  intro θ
+  simpa only [mass,SpatialKAM.centered,absolute] using phys.motion θ
+
+theorem physical_image {μ : ℚ} {w : Five} {K : Five → Relative}
+    (phys : Physical μ w K) (k : ℕ) : PeriodicImage (angles μ k K) := by
+  refine angles_periodic k (fun θ => phys.analytic θ trivial) ?_ phys.rank phys.period phys.fibers
+  intro θ
+  simpa only [zero_smul,add_zero] using ((physical_turns phys) θ).apart 0 (Set.mem_univ _)
+
 /-- Version 3: ask only for patches with bounded discrete iterates
 and first variation on the physical graph. Use the actual invariant
 torus for the reference motion of both signs. -/
@@ -68,17 +82,32 @@ theorem of_planetary_bounds (d : Secular) (A : SpatialKAM.Chart d)
       ∀ w K, Physical μ w K → ∀ θ, PhaseBounds μ (Set.range K) (K θ)) : R16c := by
   apply of_planetary_flows d A program hc
   intro μ hm small w K phys θ
-  have motion := phys.motion θ
-  have mass : SpatialKAM.masses μ = fun j => (PredictionTarget.masses μ j : ℝ) := by
-    funext j
-    fin_cases j <;> simp [SpatialKAM.masses,PredictionTarget.masses]
-  rw [mass] at motion
+  have motion := physical_turns phys θ
   have stable := (bounds μ hm small w K phys θ).stable (u := fun t => K (θ + t • w))
     (by simp) (fun _ => Set.mem_range_self _) motion
   apply stable.realTubes
-  simpa only [zero_smul,add_zero,SpatialKAM.centered,absolute] using motion.apart 0 (Set.mem_univ _)
+  simpa only [zero_smul,add_zero] using motion.apart 0 (Set.mem_univ _)
 
 #check of_planetary_bounds
 #print axioms of_planetary_bounds
+
+/-- Version 4. The only dynamics estimates are the first-exit
+inequality and linear growth of first variation on the real graph. -/
+theorem of_planetary_dynamics (d : Secular) (A : SpatialKAM.Chart d)
+    (cols : BlockLearn.Binary.Trial.Columns) (out : BlockLearn.Binary.Trial.Readout)
+    (check : BlockLearn.Binary.Trial.Verifier)
+    {cap : ℝ} (hc : 0 < cap)
+    (est : ∀ μ : ℚ, 0 < μ → (μ : ℝ) < cap →
+      ∀ w K, Physical μ w K → ∀ θ, LocalDynamics μ K w θ) : R16c := by
+  obtain ⟨program⟩ := algorithm_of_programs cols out check
+  apply of_planetary_bounds d A program hc
+  intro μ hm small w K phys θ
+  have image := physical_image phys
+  exact ((est μ hm small w K phys θ).estimates image (physical_turns phys)).bounds image
+
+#print axioms physical_image
+#print axioms physical_turns
+#check of_planetary_dynamics
+#print axioms of_planetary_dynamics
 
 end ThreeBody.PredictionTarget

@@ -252,6 +252,65 @@ and two stability estimates, and an implementation of the binary trial.
 The discrete iteration in this implication is a proof witness, with
 no claim of polynomial cost for stepping. [Proof map](research/R16-integration.md).
 
+**Version 4 question before implementation.** Can TB-71's `Physical`
+itself supply the maps fixing the full local real image in `Patches`,
+leaving stability only in complex phase coordinates? [Shutrick,
+*Complex extensions*, Prop. 2](https://www.numdam.org/item/SE_1958-1960__2__A2_0.pdf)
+extends real analytic maps by substituting complex coordinates in
+local power series. We need only local extensions, but also agreement
+across the period seams, a common radius and quantifiers for all
+sufficiently large horizons. [TaylorSeries.jl `inverse_map`](https://github.com/JuliaDiff/TaylorSeries.jl/blob/b797e7530348179b6e8077cb0fb5c8f84949f3e5/src/functions/other.jl)
+operates at finite order. The pinned foundation `dcfa48c`
+[`SpaceAnalyticComplex`](foundation/three-body-lean/ThreeBody/SpaceAnalyticComplex.lean)
+extends the field's multilinear forms by ordered basis expansion,
+not an infinite series of arbitrary local inverses.
+
+Use that expansion at order `j` with norm loss at most `dim^j`,
+rescale inside the convergence radius and apply v3 `analytic_series`.
+Use Mathlib `fc4f59e5` `LinearMap.exists_leftInverse_of_injective`,
+`HasStrictFDerivAt.toOpenPartialHomeomorph` and
+[`OpenPartialHomeomorph.hasFPowerSeriesAt_symm`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Analytic/Inverse.lean#L656)
+on a square real projection of the immersion. Complexify the resulting
+local phase readout and compose with the local extension of the lifted
+torus. Exclude nonlocal sheets by compactness of a fundamental cube
+and the exact fiber condition; combine radii and eventual thresholds
+by compact induction. These are existence proofs, not instructions
+to compute charts. Neither analytic extension nor compactness bounds
+the growing time iterates. Separately apply [TB-70 `Trial.link`](ThreeBody/BlockTrial.lean)
+to the new `Constructor` and `Verifier` contracts: they cover rejected
+trials as well as accepted ones and give exactly `Algorithm`'s existential
+data, without yet supplying those two prefix programs.
+Use its specialization [`Trial.assemble`](ThreeBody/BlockPack.lean#L97)
+to count the existing scalar and header assembly and expose only
+`Columns`, `Readout` and `Verifier`.
+
+**Reference refinement before implementation.** [R16c §2](research/R16c.md)
+uses a bounded holomorphic phase strip. To obtain the bound at the
+exact reference phases (no ambient perturbation yet), take a common
+radius for local extensions on the real cube and translate it by
+periods. Prove agreement on a complex ball from agreement on its
+real slice: use the scalar identity theorem on `Re z + t Im z`
+near zero, then Mathlib `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`.
+This is the local uniqueness behind the power-series extension in
+Shutrick's Prop. 2. Apply it to each signed series step using TB-71's
+real translation law and `sample_orbit`. The induction should give a
+strict margin independent of the number of steps. Unlike a finite
+Taylor inverse or an analytic field extension, this gives bounded
+iterates at complex phases. It leaves the off-torus displacement up
+to first exit and real graph derivative to estimate.
+
+**Version 4 result.** [The patch proof](ThreeBody/PredictionRetract.lean)
+uses only the local part of complex extension, with period fibers and
+compactness in place of a global extension theorem. [The strip](ThreeBody/PredictionStrip.lean)
+and [exact translation](ThreeBody/PredictionTranslate.lean) give the
+`3·2ᵏ/4` cap at complex reference phases for **every** iterate of a
+safe signed cell. The gap to the full box absorbs a unit displacement
+for `k ≥ 2`. [LocalDynamics](ThreeBody/PredictionOffset.lean) still
+requires the first-exit estimate and physical first variation. No
+linear estimate for independent reciprocal offsets was used. The
+[optional bridge](kam/Prediction.lean) needs those estimates, TB-71
+data and the three TB-70 subroutines. [Proof map](research/R16-integration.md).
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,
