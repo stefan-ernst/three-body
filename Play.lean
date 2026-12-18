@@ -40,6 +40,7 @@ import ThreeBody.EndpointLadder
 import ThreeBody.EndpointGuard
 import ThreeBody.EndpointAtlas
 import ThreeBody.EndpointTableSize
+import ThreeBody.EndpointMachine
 import ThreeBody.EndpointSearch
 import ThreeBody.EndpointCompression
 import ThreeBody.EscapeCertificate
@@ -263,6 +264,10 @@ open ThreeBody
 #print axioms EndpointTensor.compressed
 #print axioms EndpointTensor.smaller
 #print axioms EndpointTensor.representation
+#print axioms EndpointTensor.Machine.universal
+#print axioms EndpointTensor.Machine.Guarantees.domain_iff
+#print axioms EndpointTensor.Machine.Guarantees.horizons
+#print axioms EndpointTensor.Machine.grid
 #print axioms EndpointSquare.representation
 #check EndpointCompression.build_length_ge_succ
 #print axioms EndpointCompression.build_length_ge_two

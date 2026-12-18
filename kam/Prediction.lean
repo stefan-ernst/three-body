@@ -3,6 +3,7 @@ module
 public import SpatialKAM.Assembly
 public import SpatialKAM.SpatialTorsion
 public import ThreeBody.BlockComplete
+public import ThreeBody.EndpointMachine
 public import ThreeBody.PredictionIntrinsic
 public import ThreeBody.PredictionNodes
 import Mathlib.Tactic.FinCases
@@ -197,6 +198,12 @@ theorem r16c : R16c := of_torsion_limits RPS.Hierarchy.mixed_limits
 #print Paid
 #check r16c
 #print axioms r16c
+
+/-- TB-119. The ordinary-domain machine also serves the grid in
+polynomial time, including the overhead of unsuccessful trials. -/
+theorem full_grid : EndpointTensor.Machine.FullGrid := EndpointTensor.Machine.grid r16c
+
+#print axioms full_grid
 
 /-- TB-67. Common training budgets for every rational point of a
 positive fraction of closed cells. No input torus or mesh oracle. -/

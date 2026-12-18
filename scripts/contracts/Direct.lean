@@ -1,0 +1,55 @@
+import Certificate
+import ThreeBody.EndpointMachine
+
+namespace Review.Direct
+open ThreeBody BlockLearn BlockCheck Turing
+
+def solves (q : Query) := motion (fun i => q.m i) (fun i k => q.x i k)
+  (fun i k => q.v i k) q.T
+
+def encode := (Binary.Wire.rat.indexed Binary.physicalIndex).put
+
+def timed (e : Binary.Engine) (q : Query) (t : ℕ) :=
+  ∃ z, Nonempty (TM2OutputsInTime e.machine (Binary.query.put q) (some (encode z)) t) ∧
+    ∃ x v, solves q x v ∧ accurate (x q.T) (v q.T) z q.p
+
+-- Quantify over every terminal configuration, even one with leftover
+-- scratch data. The converse must work at all precisions for one motion.
+def direct (e : Binary.Engine) :=
+  (∀ (q : Query) (c : e.machine.Cfg),
+    StateTransition.EvalsTo e.machine.step (initList e.machine (Binary.query.put q)) (some c) →
+    e.machine.step c = none →
+    ∃ z, c = haltList e.machine (encode z) ∧ ∃ x v, solves q x v ∧
+      (∀ y u, solves q y u → ∀ t ∈ Set.Icc (min 0 (q.T:ℝ)) (max 0 (q.T:ℝ)),
+        x t = y t ∧ v t = u t) ∧ accurate (x q.T) (v q.T) z q.p) ∧
+  (∀ q x v, solves q x v → ∃ Q : Polynomial ℕ, ∀ p : ℕ, ∃ z,
+    Nonempty (TM2OutputsInTime e.machine (Binary.query.put {q with p := p})
+      (some (encode z)) (Q.eval p)) ∧ accurate (x q.T) (v q.T) z p) ∧
+  (∃ P : Polynomial ℕ, ∀ q i, check q (Search.trial q i) ≠ none →
+    timed e q (P.eval ((Binary.query.put q).length + i)))
+
+open EndpointTensor.Machine
+
+theorem result {e q t} (h : Answered e q t) : timed e q t := by
+  obtain ⟨z,r,x,v,s,_,err⟩ := h
+  exact ⟨z,r,x,v,(arc ..).mp s,(readout ..).mp err⟩
+
+theorem contract {e P} (h : Guarantees e P) : direct e := by
+  refine ⟨?_,?_,P,fun q i ok => result (h.block q i ok)⟩
+  · intro q c r stop
+    obtain ⟨z,eq,x,v,s,uniq,err⟩ := h.halts q c r stop
+    exact ⟨z,eq,x,v,(arc ..).mp s,fun y u g => uniq y u ((arc ..).mpr g),(readout ..).mp err⟩
+  · intro q x v sol
+    have s := (arc q.input q.T x v).mpr sol
+    obtain ⟨Q,all⟩ := h.fixed q ⟨x,v,s⟩
+    refine ⟨Q,fun p => ?_⟩
+    obtain ⟨z,r,y,u,_,uniq,err⟩ := all p
+    obtain ⟨ex,ev⟩ := uniq x v s _ Set.right_mem_uIcc
+    rw [← ex,← ev]
+    exact ⟨z,r,(readout ..).mp err⟩
+
+theorem checked : Function.Injective encode ∧ ∃ e, direct e := by
+  obtain ⟨e,_,h⟩ := universal
+  exact ⟨wire _,e,contract h⟩
+
+end Review.Direct

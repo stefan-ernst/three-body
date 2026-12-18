@@ -82,8 +82,11 @@ def height (L d e : ℕ) : ℕ → ℕ
   | 0 => baseBits L d e
   | j+1 => merge (order d e j) (height L d e j) (order d e (j+1) + 1)
 
-theorem leaf_bits (unit : |h| ≤ 1) (j : Node (order d e 0)) :
-    Bounded (baseBits (scale m h) d e) (leaf m h d e (site j)) := by
+theorem leaf_grid (unit : |h| ≤ 1) (j : Node (order d e 0)) :
+    let L := scale m h
+    let M := L + (order d e 0 + 1)
+    0 < den m h ∧ den m h ≤ 2^L ∧ (∀ i, Grid (den m h) M (m i)) ∧
+      Grid (den m h) 0 h ∧ ∀ i, Grid (den m h) M (site j i) := by
   let L := scale m h
   let M := L + (order d e 0 + 1)
   have pos : 0 < den m h := Nat.mul_pos h.den_pos (Finset.prod_pos fun _ _ => Rat.den_pos _)
@@ -103,6 +106,11 @@ theorem leaf_bits (unit : |h| ≤ 1) (j : Node (order d e 0)) :
     refine ⟨?_,((node_bits (j i)).mono (Nat.le_add_left _ L)).mag⟩
     rw [site,node,← Nat.cast_add_one,Rat.neg_den,Rat.den_natCast]
     exact one_dvd _
+  exact ⟨pos,small,hm,step,hx⟩
+
+theorem leaf_bits (unit : |h| ≤ 1) (j : Node (order d e 0)) :
+    Bounded (baseBits (scale m h) d e) (leaf m h d e (site j)) := by
+  obtain ⟨pos,small,hm,step,hx⟩ := leaf_grid m h d e unit j
   simp only [leaf,BlockTrain.Net.tabulate_eq,Bounded]
   constructor
   · intro i
