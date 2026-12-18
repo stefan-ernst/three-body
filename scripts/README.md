@@ -62,6 +62,9 @@ coefficient from scalar differential inequalities, including the two
 oscillating moments. For returns it also checks the mode estimate with
 instantaneous rates, spin recovery from conserved quantities and the
 two-clock phase estimate. Newtonian inputs remain on paper.
+[KickClock](contracts/KickClock.lean) checks the two oscillator
+corrections, action freezing, signed angular shift and rounded join
+at arbitrary shared states. The energy and force bounds are on paper.
 [Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also
