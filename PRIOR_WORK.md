@@ -23,6 +23,66 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-84 · Exceptional sets on the incoming parabolic graph
+
+**Before implementation, 18 December 2026.** Which failure sets in
+[R18-P](research/R18-counts.md#4-r18-p--a-null-set-on-an-incoming-section)
+can carry ten-dimensional measure? A null set for ordinary volume
+need not be null on this graph.
+
+* [Saari 1971, introduction](https://doi.org/10.1090/S0002-9947-1971-0295648-8)
+  describes the spatial binary collision dimension including the
+  time parameter. [Saari 1984, §6](https://doi.org/10.1016/0022-0396(84)90072-X)
+  treats dispersing clusters, explicitly excluding a bounded binary
+  from that argument. [Zhao §3](https://arxiv.org/pdf/1308.2484)
+  gives the KS circle quotient and analytic regularized Hamiltonian.
+* [McGehee 1973](https://doi.org/10.1016/0022-0396(73)90077-6)
+  proves analyticity for special problems. [Baldomá–Fontich–Martín
+  §4](https://mat.upc.edu/en/people/immaculada.baldoma/articles-publicats/invariantmanifoldsparami.pdf)
+  treats spatial **restricted** dynamics. [Guardia–Paradela,
+  Theorems 5.3–4](https://arxiv.org/pdf/2512.02133) concern the planar
+  positive-mass problem (§7 is restricted). [Guardia et al.,
+  Theorems 1.3 and 4.5](https://arxiv.org/pdf/2207.14351) give mixed
+  final motions and scattering channels with unequal inner masses.
+  [Delshams et al., Prop. 5](https://doi.org/10.1007/s00220-018-3248-z)
+  adapt symplectic scattering to restricted parabolic channels.
+  A transverse channel and a whole open coincidence of two sheets
+  have different dimensions. [Mityagin, Prop. 0](https://arxiv.org/pdf/1512.07276)
+  gives the real analytic null alternative on connected charts.
+* Pin `dcfa48c`: [AA9](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  and [BW1–2](foundation/three-body-lean/docs/drafts/family_positions.md)
+  give oscillator equations and complex hyperbolic tail estimates.
+  [spatial_regularized.py](foundation/three-body-lean/checks/src/spatial_regularized.py)
+  encloses finite KS steps. [RadialSpatial](foundation/three-body-lean/ThreeBody/SpaceFlyoutRadialSpatial.lean)
+  addresses vanishing limiting spin, [test_iff_guard](foundation/three-body-lean/ThreeBody/SpaceFlyoutEquivalence.lean)
+  the finite signs. These do not count such ends on the incoming graph.
+
+**Decision.** Project collision and zero-spin charts to the incoming
+section, using an oscillator angle and a terminal exterior energy
+condition for parabolic ends. Use analyticity to upgrade positive
+measure of doubly parabolic scattering to open coincidence. Test
+continuation around a phase circle via the fixed-energy primitive
+`p dq − 2 d(q·p)` and the two asymptotic epochs. Check dimension,
+analytic nullity and period obstructions in Lean. Keep recurrent
+capture distinct from an outgoing parabolic end.
+
+**Result and comparison.** [R18 v6](research/R18-section.md) gives
+a paper reduction for all three spatial orderings. A finite collision
+or a radial limiting binary on escape uses at most nine parameters
+after section transport. In particular a zero-spin example in the
+pin does not contradict nullity. For zero exterior speed, a weighted
+terminal equation in KS angle gives an analytic graph. The oscillating
+clock error needs cancellation to identify the limiting binary phase.
+An open coincidence of parabolic graphs maps whole phase circles to
+circles of **equal period**: the fixed-energy primitive bounds passage
+time on any proper arc. The cited transverse intersections do not
+provide such a coincidence or rule one out elsewhere. R18-P is
+equivalent to null bounded/oscillatory capture (R18-T) and density of
+bases with at least one escaping phase (R18-D). Neither follows from
+ambient volume bounds or known example channels. [Lean](ThreeBody/ParabolicSection.lean)
+checks the dimension, analytic null alternative, conditional obstruction
+and lifted phase inequalities; the dynamical steps are paper proofs.
+
 ## TB-83 · A growing number of returns under the same law
 
 **Before implementation, 18 December 2026.** In [R18 v4 §6](research/R18-survivors.md)

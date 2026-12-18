@@ -16,6 +16,13 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-84 · Incoming parabolic exceptions.** [R18 v6](research/R18-section.md)
+reduces R18-P on paper to two questions: is bounded or oscillatory
+capture null on the graph (R18-T), and are bases with at least one
+escaping binary phase dense (R18-D)? A positive mass of parabolic
+connections would force whole phase circles with matching periods.
+[Lean reductions](ThreeBody/ParabolicSection.lean).
+
 **TB-83 · Growing minimum return count.** [R18 v5](research/R18-counts.md)
 gives a paper lower bound `c exp(−Ck)` on the conditional discovery
 fraction and finite mean return count under the same law. A uniform

@@ -28,6 +28,7 @@ import ThreeBody.Koopman
 import ThreeBody.LaunchRows
 import ThreeBody.LaunchVariation
 import ThreeBody.LogClock
+import ThreeBody.ParabolicSection
 import ThreeBody.ParityBlock
 import ThreeBody.PhaseExample
 import ThreeBody.PinnedTorus
@@ -548,6 +549,12 @@ end
 #print axioms ReturnTrace.occupation
 #print axioms ReturnTrace.strip
 #print axioms ReturnTrace.staircase
+#print axioms ParabolicSection.thin
+#print axioms ParabolicSection.sheet
+#print axioms ParabolicSection.obstruction
+#print axioms ParabolicSection.arc
+#print axioms ParabolicSection.period_le
+#print axioms ParabolicSection.circle
 
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy
