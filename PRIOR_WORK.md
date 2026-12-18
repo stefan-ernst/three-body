@@ -234,6 +234,28 @@ analytic margins and bit work are paper proofs. [R16f](research/R16f.md)
 gives a shared approximation under different hypotheses, not the
 probe-domain discovery needed beyond these cells.
 
+## TB-119 · One binary search for both regimes
+
+Can one machine inherit every early block success and still answer every
+ordinary spatial query? [Van der Hoeven–Schost §5](https://www.texmacs.org/joris/mmeval/mmeval.html)
+counts base-field operations on tensor grids; their introduction expressly
+excludes index manipulation. TB-117 pays for the rational tables but not
+their construction. The pinned [SpatialForecast](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialForecast.lean)
+relates event membership and position certificates given formula data.
+[Mathlib](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Computability/TuringMachine/Computable.lean)
+counts `step` calls of a finite stack machine. Our `BlockComplete` implements
+the verified learner in that model but its termination bound needs a
+finite-horizon promise. `PredictionTarget.Paid` supplies successful
+indices on the R16c grid; this gives no general coverage theorem.
+
+Decision: pair a tensor plan with a unary resource cap in the scheduler
+index. Saturate a scalar majorant before creating a table. Implement the
+Taylor, interpolation, guard and output programs with `Scope.Has` and
+`Link`, charging all failed rounds. Try the ordinary block index in the
+same round. Derive a polynomial in input length plus either success
+index, and use compactness only to pay for the tensor branch at fixed
+dates. This does not give a small cap as physical time grows.
+
 ## TB-117 · Exact endpoint tables at fixed dates
 
 **Before implementation, 18 December 2026.** Can the same signed
