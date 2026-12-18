@@ -2,7 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockPack
+import ThreeBody.BlockObserve
 import ThreeBody.CappedDate
 import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
@@ -231,6 +231,42 @@ open ThreeBody
 #print axioms BlockLearn.Binary.Budget.emit
 #print axioms BlockLearn.Binary.Trial.size
 #print axioms BlockLearn.Binary.Trial.assemble
+#check BlockLearn.Binary.Fast.recur
+#check BlockLearn.Binary.Mag.plus
+#check BlockLearn.Binary.Mag.minus
+#check BlockLearn.Binary.Mag.times
+#check BlockLearn.Binary.Mag.divide
+#check BlockLearn.Binary.Mag.gcd
+#check BlockLearn.Binary.Mag.root
+#check BlockLearn.Binary.Signed.floorDiv
+#check BlockLearn.Binary.Fraction.normalize
+#check BlockLearn.Binary.Fraction.plus
+#check BlockLearn.Binary.Fraction.times
+#check BlockLearn.Binary.Fraction.divide
+#check BlockLearn.Binary.Fraction.power
+#check BlockLearn.Binary.Fraction.chopped
+#check BlockLearn.Binary.Fraction.inverseRoot
+#check BlockLearn.Binary.Input.launch_fast
+#check BlockLearn.Binary.Trial.stencil
+#check BlockLearn.Binary.Trial.clip
+#check BlockLearn.Binary.Snapshot.read
+#check BlockLearn.Binary.Report.agrees
+#check BlockLearn.Binary.Report.gates
+#print BlockLearn.Binary.Trial.Samples
+#print BlockLearn.Binary.Trial.Networks
+#check BlockLearn.Binary.Trial.array_reduction
+#print axioms BlockLearn.Binary.Fast.recur
+#print axioms BlockLearn.Binary.Mag.divide
+#print axioms BlockLearn.Binary.Mag.gcd
+#print axioms BlockLearn.Binary.Fraction.normalize
+#print axioms BlockLearn.Binary.Fraction.power
+#print axioms BlockLearn.Binary.Fraction.chopped
+#print axioms BlockLearn.Binary.Fraction.inverseRoot
+#print axioms BlockLearn.Binary.Trial.stencil
+#print axioms BlockLearn.Binary.Trial.clip
+#print axioms BlockLearn.Binary.Report.agrees
+#print axioms BlockLearn.Binary.Report.gates
+#print axioms BlockLearn.Binary.Trial.array_reduction
 
 #check Chart.Tubes.mk
 #check Chart.common

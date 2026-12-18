@@ -9,6 +9,11 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
+**Version 7, 18 December 2026.** [Section 11](#11-binary-arithmetic-and-the-scalar-tests)
+charges normalized rational arithmetic, initialization of the 22
+starts, final rounding and the scalar checker on TM2. The remaining
+programs operate on arrays of variable size.
+
 **[Version 6, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/0e1a2875069ac60b0dd86f71279634d490c7cd78/research/R16-learn.md).** [Section 10](#10-running-the-trial-on-six-bit-stacks)
 proves costs on the finite binary machine for the trial control,
 budget decoding and scalar fields. The three execution proofs in
@@ -430,19 +435,77 @@ halting on success. With `L` query bits plus counter marks and a
 prefix-program time bound `p`, `Trial.compile` charges
 `p(L+1)+4L+7` steps, including the return instruction.
 
+## 11. Binary arithmetic and the scalar tests
+
+The [recursion rule](../ThreeBody/BlockRecur.lean) compiles a
+size-decreasing call followed by a return operation. Write two copies
+of the unary depth. Descend with the current word on top, replacing
+`x` by `lower(x),x` at each step. Apply the base map once. On ascent
+replace `f(lower(x)),x` by `f(x)`. Arbitrary stack suffixes in `Acts`
+allow each call to leave older frames untouched. If the initial
+length is `L`, no argument exceeds `L`, and all results have length
+at most `q(L)`, the return program runs on at most `q(L)+L` bits.
+Thus a polynomial bound `m` for all three operations suffices. For
+depth `n`, after setup the two loops and base cost at most
+`12n+16+2n(1+m)+m`. No call stack is built into the machine model.
+
+* [Digit operations](../ThreeBody/BlockDigit.lean) split and rebuild
+  the actual length-prefixed `Nat.bits` words. Zero has no digits.
+  [Carry and borrow](../ThreeBody/BlockCarry.lean) include both
+  truncated differences of the high parts, since a zero forward
+  difference alone cannot distinguish equality from a strict deficit.
+  Multiplication recurses on bits of one factor and doubles the
+  partial product before adding the low-bit contribution.
+* [Division](../ThreeBody/BlockDivide.lean) takes a quotient and
+  remainder for the high part. For positive divisor `b`, doubling
+  the remainder and appending the next bit gives a value below `2b`;
+  one subtraction suffices. At `b=0` it returns `(0,a)` as in Lean.
+  For GCD, two guarded Euclidean steps take the first operand `a` to
+  at most `⌊a/2⌋`: if `r=b mod a` is nonzero, `a mod r` is both
+  below `r` and at most `a−r`. Thus `a.size` double steps suffice.
+* [Signed floor division](../ThreeBody/BlockSigned.lean) uses
+  `⌊−(m+1)/d⌋=−(⌊m/d⌋+1)` for positive `d`. The
+  [rational operations](../ThreeBody/BlockReduce.lean) normalize
+  via GCD and exact division and return reduced `Wire.rat` words,
+  including the zero cases. [Integer square root](../ThreeBody/BlockRoot.lean)
+  carries the roots of `a` and `⌊a/2⌋` together. For
+  `k=⌊√⌊a/4⌋⌋`, compare `a` to `(2k+1)²` to choose between `2k`
+  and `2k+1`. The resulting programs implement `radical` and `chop`
+  exactly. Rational powers use **unary** exponents and charge the
+  intermediate height `h·i` at every iteration `i`.
+
+[Fixed tables](../ThreeBody/BlockFixed.lean) support the three bodies,
+21 lifted coordinates and 18 physical outputs. The
+[launch program](../ThreeBody/BlockQuery.lean) computes all squared
+distances and rounded coordinates. [Trial.stencil](../ThreeBody/BlockStencil.lean)
+writes the center and all 21 shifted starts used in `Setup.batch`;
+`Trial.clip` handles the scaled box on failed trials too.
+
+For readout, the [snapshot](../ThreeBody/BlockSnapshot.lean) contains
+the query, depth parameters and two exact 21-vectors from
+`Candidate.sample` at `0` and `|T|`. Its `read` program writes the 18
+components rounded to `p+4` bits. [Report.gates](../ThreeBody/BlockGates.lean)
+executes the budget, launch and rounding tests and combines them with
+the network test bit. `Report.agrees` proves equality with the success
+bit of `BlockCheck.check` for **every** query and candidate. These
+intermediate sample vectors and the network bit must be computed by
+the machine. They are not additional inputs. `Trial.snap_size` and
+`Trial.facts_size` bound their encoded lengths before acceptance.
+
 ## Remaining implication
 
-`Trial.assemble` still needs three programs, each with a polynomial
-step bound in the length of the query and nine unary budgets:
+[Trial.array_reduction](../ThreeBody/BlockObserve.lean) reduces
+`Engine.Trial` to three programs, each with a polynomial step
+bound in the length of the query and nine unary budgets:
 
 1. `Trial.Columns`: from those inputs write the actual `Y,A,K` arrays,
-   including radical initialization, the adaptive learner, exact
-   solves, rounding, cache management and dense trace compilation.
-2. `Trial.Readout`: from the query, cell count exponent, depth and
-   arrays, write the 18 rounded physical components.
-3. `Trial.Verifier`: from just the query and built certificate return
-   the success bit of `BlockCheck.check`, including on failed attempts.
+   including the adaptive learner, exact solves, cache management
+   and dense trace compilation.
+2. `Trial.Samples`: from the query, cell count exponent, depth and
+   arrays, produce the snapshot, including both state evaluations.
+3. `Trial.Networks`: append the actual `Arrays.passes` bit to the
+   query and certificate, preserving them for the sampling pass.
 
-The operand bounds of §7 do not pay for general rational arithmetic,
-indexing or execution of these algorithms. Until all three proofs
-are supplied, polynomial bit time remains open.
+The fixed-table rules do not suffice for dimensions depending on the
+input. Materialization, indexing and execution of these algorithms
+on variable-size arrays are still required for polynomial bit time.

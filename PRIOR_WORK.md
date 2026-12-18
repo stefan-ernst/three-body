@@ -187,6 +187,32 @@ execution proofs for the columns, readout and verifier. In particular
 neither the linear scan of a rational nor the positive dyadic shift
 proves general normalized rational arithmetic. See TB-70 comment 6567.
 
+**Binary recursion, before implementation.** In the pinned
+[Bits](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Bits.lean#L219-L253)
+`bits_append_bit` requires that a zero high part cannot receive
+a leading false bit. `div2_bits_eq_tail` and
+[Size.size_bit](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Size.lean#L40-L41)
+give the reverse operation and depth. They give no machine cost.
+[PTime's Euclidean example](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/PTimeTests/Frontend/Downstream/Followup/EuclideanGcd.lean)
+uses recursion on the second natural and its own compiled encoding.
+The foundation pin has no corresponding `EvalsToInTime` result.
+Use two counted loops on the existing six stacks: descend through
+shrinking arguments, leaving each old word as a suffix; reconstruct
+from the base value in reverse order. Charge the full size of the
+argument and returned value at every level. Only iteration counts
+may be unary. This is intended for digit arithmetic, including the
+quotient and remainder needed by reduced rational operations.
+
+**Result.** [Fast.recur](ThreeBody/BlockRecur.lean) proves both
+loops using actual TM2 steps. The [GCD](ThreeBody/BlockDivide.lean)
+executes two guarded reductions per bit of the first operand.
+[Fraction.normalize](ThreeBody/BlockReduce.lean) returns canonical
+`Wire.rat` words. [R16-learn §11](research/R16-learn.md#11-binary-arithmetic-and-the-scalar-tests)
+covers the launch stencil and scalar tests, including negative dates
+and failed trials. The source comparison above remains relevant:
+fixed products and `Fast` arithmetic alone do not justify contractions
+over input-dependent dimensions. See TB-70 comment 6582.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
