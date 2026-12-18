@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/stefan-ernst/three-body/internal/blockrecord"
@@ -50,16 +51,41 @@ func pack(launch, date, p, settings string, raw []byte, path string, out io.Writ
 	return err
 }
 
-func replay(ctx context.Context, checker, launch, forecast string, r io.Reader) error {
+func replay(ctx context.Context, checker, launch, forecast string, r io.Reader, extra []string, out io.Writer) error {
+	if len(extra)%4 != 0 {
+		return errors.New("incomplete reuse request")
+	}
+	if len(extra) > 64 {
+		return blockrecord.ErrLimit
+	}
+	for i := 0; i < len(extra); i += 4 {
+		if _, err := blockrecord.ParseLaunch(extra[i]); err != nil {
+			return err
+		}
+		if len(extra[i+1]) > 160 || len(extra[i+2]) > 3 || len(extra[i+3]) > 160 {
+			return blockrecord.ErrLimit
+		}
+	}
 	header, raw, err := blockrecord.Unpack(launch, forecast, r)
 	if err != nil {
 		return err
 	}
-	cmd := exec.CommandContext(ctx, checker, launch, forecast, header)
+	cmd := exec.CommandContext(ctx, checker, append([]string{launch, forecast, header}, extra...)...)
 	cmd.Stdin = bytes.NewReader(raw)
 	output, err := cmd.CombinedOutput()
-	if err == nil && string(output) == "accepted\n" {
-		return nil
+	if err == nil && bytes.HasPrefix(output, []byte("accepted\n")) {
+		rows := strings.Split(string(output), "\n")
+		if len(rows) != len(extra)/4+2 || rows[len(rows)-1] != "" {
+			return fmt.Errorf("%w: checker output length", inconclusive)
+		}
+		for i, row := range rows[1 : len(rows)-1] {
+			f, err := blockrecord.ParseForecast(extra[4*i], row)
+			if err != nil || f.Time.RatString() != extra[4*i+1] || fmt.Sprint(f.P) != extra[4*i+2] {
+				return fmt.Errorf("%w: checker output binding", inconclusive)
+			}
+		}
+		_, err = out.Write(output)
+		return err
 	}
 	if ctx.Err() != nil {
 		return fmt.Errorf("%w: %v", inconclusive, ctx.Err())
@@ -99,7 +125,7 @@ func run(args []string, out io.Writer) error {
 			fmt.Fprintf(out, "%s%d.%c=%s\n", []string{"x", "v"}[i/9], i%9/3, "xyz"[i%3], x.RatString())
 		}
 		return nil
-	case len(args) == 4 && args[0] == "replay":
+	case len(args) == 4 && args[0] == "replay", len(args) >= 8 && args[0] == "reuse":
 		f, err := os.Open(args[3])
 		if err != nil {
 			return fmt.Errorf("%w: %v", inconclusive, err)
@@ -107,19 +133,19 @@ func run(args []string, out io.Writer) error {
 		defer f.Close()
 		ctx, cancel := context.WithTimeout(context.Background(), 300*time.Second)
 		defer cancel()
-		if err := replay(ctx, filepath.Join(".lake", "build", "bin", "checkBlock"), args[1], args[2], f); err != nil {
-			return err
-		}
-		fmt.Fprintln(out, "accepted")
-		return nil
+		return replay(ctx, filepath.Join(".lake", "build", "bin", "checkBlock"), args[1], args[2], f, args[4:], out)
 	default:
-		return errors.New("usage: blockcert fixture FILE | pack LAUNCH T P HEADER RAW FILE | inspect LAUNCH FORECAST | replay LAUNCH FORECAST FILE")
+		return errors.New("usage: blockcert fixture FILE | pack LAUNCH T P HEADER RAW FILE | inspect LAUNCH FORECAST | replay LAUNCH FORECAST FILE | reuse LAUNCH FORECAST FILE (NEW_LAUNCH T P DELTA)...")
 	}
 }
 
 func main() {
 	if err := run(os.Args[1:], os.Stdout); err != nil {
-		if errors.Is(err, inconclusive) || errors.Is(err, blockrecord.ErrLimit) {
+		if errors.Is(err, inconclusive) {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
+		if errors.Is(err, blockrecord.ErrLimit) {
 			fmt.Fprintln(os.Stderr, "inconclusive:", err)
 			os.Exit(2)
 		}

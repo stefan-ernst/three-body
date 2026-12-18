@@ -79,6 +79,7 @@ open ThreeBody
 #check BlockCheck.accepts
 #check BlockCheck.local_acceptance
 #check BlockCheck.Collect.replay_eq
+#check BlockCheck.reuse_checked
 #print axioms BlockArc.continuation
 #print axioms BlockArc.sound
 #print axioms BlockTrain.Net.contract_eq
@@ -89,6 +90,7 @@ open ThreeBody
 #print axioms BlockCheck.accepts
 #print axioms BlockCheck.local_acceptance
 #print axioms BlockCheck.Collect.replay_eq
+#print axioms BlockCheck.reuse_checked
 
 #check BlockLearn.Promise
 #check BlockLearn.Plan.call_bound

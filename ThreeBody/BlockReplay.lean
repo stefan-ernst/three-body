@@ -107,3 +107,40 @@ theorem replay_eq (q : Query) (d : ℕ) (r δ M ε B : ℚ) (answer : Answer) :
   simp only [replay,check,passes_iff]
 
 end ThreeBody.BlockCheck.Collect
+
+namespace ThreeBody.BlockCheck
+
+/-- Retarget a checked block. The new physical state may be different;
+the launch and reciprocal tests decide whether it is close enough. -/
+def retarget (c : Candidate) (q : Query) (δ : ℚ) : Candidate :=
+  let scale : ℚ := 2^(q.p+4)
+  { c with δ, answer := fun i => (⌊c.sample |q.T| (.inl i) * scale⌋ : ℤ) / scale }
+
+def reuse (base : Query) (c : Candidate) (q : Query) (δ : ℚ) : Option Answer :=
+  let next := retarget c q δ
+  if (∀ i, base.m i = q.m i) ∧ base.σ = q.σ ∧
+      budget q next ∧ launchTest q next ∧ rounding q next then
+    some next.answer else none
+
+/-- After one acceptance, a successful fast readout implies acceptance
+of the modified candidate by the original checker, at any address depth. -/
+theorem reuse_checked {base q : Query} {c : Candidate} {a b : Answer} {δ : ℚ}
+    (initial : check base c = some a) (next : reuse base c q δ = some b) :
+    check q (retarget c q δ) = some b := by
+  unfold check at initial
+  split at initial
+  · rename_i h
+    unfold reuse at next
+    dsimp only at next
+    split at next
+    · rename_i ok
+      obtain ⟨mass,sign,bd,start,out⟩ := ok
+      have tests := h.2.2.2
+      rw [funext mass,sign] at tests
+      unfold check
+      rw [ite_eq_left ⟨bd,start,out,tests⟩]
+      exact next
+    · contradiction
+  · contradiction
+
+end ThreeBody.BlockCheck

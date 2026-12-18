@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -64,7 +65,7 @@ func TestReplay(t *testing.T) {
 	}
 	check := func(l, s string, data []byte, want string) {
 		t.Helper()
-		err := replay(t.Context(), checker, l, s, bytes.NewReader(data))
+		err := replay(t.Context(), checker, l, s, bytes.NewReader(data), nil, io.Discard)
 		if (want == "") != (err == nil) || err != nil && !strings.Contains(err.Error(), want) {
 			t.Fatalf("expected %q, got %v", want, err)
 		}
@@ -76,7 +77,7 @@ func TestReplay(t *testing.T) {
 	check(fixtureLaunch, s, data[:len(data)-1], "checksum")
 	ctx, cancel := context.WithCancel(t.Context())
 	cancel()
-	if err := replay(ctx, checker, fixtureLaunch, s, bytes.NewReader(data)); !errors.Is(err, inconclusive) {
+	if err := replay(ctx, checker, fixtureLaunch, s, bytes.NewReader(data), nil, io.Discard); !errors.Is(err, inconclusive) {
 		t.Fatalf("exhaustion: %v", err)
 	}
 	// Change the first answer by one whole unit. Even a self-consistent
@@ -99,4 +100,29 @@ func TestReplay(t *testing.T) {
 	bad[21*16+11] = 0
 	_, artifact = pack(bad)
 	check(fixtureLaunch, s, artifact, "BlockCheck.check")
+
+	// One replay, two new queries. The perturbed physical velocity fits
+	// the increased delta; keep the exact new launch in its own clipboard.
+	near := strings.TrimSuffix(fixtureLaunch, " 0") + " 1/200000"
+	extra := []string{fixtureLaunch, "0", "7", "1/256000", near, "1/2199023255552", "8", "1/160000"}
+	var out bytes.Buffer
+	if err := replay(t.Context(), checker, fixtureLaunch, s, bytes.NewReader(data), extra, &out); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasSuffix(strings.TrimSpace(out.String()), near) || strings.Count(out.String(), "TB1S") != 2 {
+		t.Fatal(out.String())
+	}
+	for _, req := range [][]string{
+		{near, date, "8", "1/256000"},
+		{strings.TrimSuffix(fixtureLaunch, " 0") + " 1/10", date, "8", "1/160000"},
+		{fixtureLaunch, "-" + date, "8", "1/256000"},
+		{strings.Replace(fixtureLaunch, " 1 ", " 2 ", 1), date, "8", "1/256000"},
+		{fixtureLaunch, date, "9", "1/256000"},
+	} {
+		out.Reset()
+		err := replay(t.Context(), checker, fixtureLaunch, s, bytes.NewReader(data), req, &out)
+		if err == nil || !strings.Contains(err.Error(), "outside reuse conditions") || out.Len() != 0 {
+			t.Fatalf("reuse %v: %v, %s", req, err, out.String())
+		}
+	}
 }

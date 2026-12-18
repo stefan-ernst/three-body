@@ -126,6 +126,24 @@ artifact. Stop per case at failure, cap or success; no search or tuning.
 An implementation defect warrants a corrected check. No inference about
 speed vs integration or coverage of a population.
 
+**Extension before implementation.** What if a caller has more than
+one launch or date? [Biscani & Izzo §2](https://arxiv.org/pdf/2105.00800)
+give dense time output for one Taylor step; CAPD above propagates sets.
+[R17](research/R17.md) rules out a small shared linear time library
+across its large grid, and [TB-67](https://live.windshift.dev/workspace/TB/item/67)
+asks for continuous cell coverage. Here the precise finite question is
+smaller: when can one *already verified* set of arrays serve another
+exact query without any new residual check? At the pinned `spatial_series`
+the coefficients depend on the launch. In contrast, the six conjuncts
+of [Arrays.passes](ThreeBody/BlockColumns.lean#L153-L159) mention only
+masses and direction from the query. Prove in Lean that equal masses
+and direction let us reuse them after rechecking the scalar budget,
+launch (including all radicals) and readout. Allow a new `δ` and
+precision. Test only as part of local fixture replay, accepting a
+small velocity perturbation and rejecting a larger one, a sign change
+and a mass change. No claim of resolving arbitrarily close launches
+at unbounded precision from a fixed candidate.
+
 ## TB-86 · One affordable spatial block
 
 **Before implementation, 18 December 2026.** Can one launch supply a

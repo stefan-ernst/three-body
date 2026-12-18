@@ -35,17 +35,20 @@ def slot : Coord → Nat
   | .inl i => index i
   | .inr e => 18+e.val
 
-def query (launch forecast : String) : IO (Query × Answer) := do
+def input (launch time prec : String) : IO Query := do
+  if launch.utf8ByteSize > 4096 then throw (IO.userError "inconclusive: launch limit")
   let "TB1L"::"G1"::"0"::fields := launch.splitOn " " | reject "launch version"
   unless fields.length == 21 do reject "launch length"
   let x := (← fields.mapM fraction).toArray
+  return ⟨fun i => x[i.val]!, fun i j => x[3+3*i.val+j.val]!,
+    fun i j => x[12+3*i.val+j.val]!, ← fraction time, ← natural prec 256⟩
+
+def query (launch forecast : String) : IO (Query × Answer) := do
   let "TB1S"::"R16.1"::time::prec::rest := forecast.splitOn " " | reject "forecast version"
   unless String.intercalate " " (rest.drop 18) == launch do reject "launch binding"
   let y := (← (rest.take 18).mapM fraction).toArray
   unless y.size == 18 do reject "forecast length"
-  let q : Query := ⟨fun i => x[i.val]!, fun i j => x[3+3*i.val+j.val]!,
-    fun i j => x[12+3*i.val+j.val]!, ← fraction time, ← natural prec 256⟩
-  return (q,fun i => y[index i]!)
+  return (← input launch time prec,fun i => y[index i]!)
 
 structure Header where
   d : Nat
@@ -100,7 +103,22 @@ def arrays (h : Header) (data : Array Rat) : Arrays 0 where
     let base := h.base + 21*((h.k+1)*(h.k+2)/2*slot l+offset) + slot b*width
     (List.range width).map fun j => (i,j,scalar data[base+j]!)
 
-def run (launch forecast settings : String) : IO Unit := do
+def retargetAll (base : Query) (c : Candidate) : List String → IO (List String)
+  | [] => pure []
+  | launch::time::prec::delta::rest => do
+    let q ← input launch time prec
+    let some y := reuse base c q (← fraction delta) | reject "outside reuse conditions"
+    let row (f : Body × Body → Physical) :=
+      (List.finRange 3).flatMap fun i => (List.finRange 3).map fun j => toString (y (f (i,j)))
+    let values := row Sum.inl ++ row Sum.inr
+    let s := s!"TB1S R16.1 {time} {prec} {String.intercalate " " values} {launch}"
+    if s.utf8ByteSize > 8192 then throw (IO.userError "inconclusive: forecast limit")
+    let (_,readBack) ← query launch s
+    unless ∀ i, y i = readBack i do reject "retarget answer"
+    return s :: (← retargetAll base c rest)
+  | _ => reject "incomplete reuse request"
+
+def run (launch forecast settings : String) (extra : List String) : IO Unit := do
   if launch.utf8ByteSize > 4096 || forecast.utf8ByteSize > 8192 || settings.utf8ByteSize > 1024 then
     throw (IO.userError "inconclusive: text limit")
   let (q,expected) ← query launch forecast
@@ -108,18 +126,22 @@ def run (launch forecast settings : String) : IO Unit := do
   let data ← coefficients h
   let answer : Answer := fun i => data[h.count-18+index i]!
   unless ∀ i, answer i = expected i do reject "answer binding"
-  let some result := Collect.replay (arrays h data) q h.d h.r h.δ h.M h.ε h.B answer
+  let a := arrays h data
+  let some result := Collect.replay a q h.d h.r h.δ h.M h.ε h.B answer
     | reject "BlockCheck.check"
   unless ∀ i, result i = expected i do reject "returned answer"
+  let rows ← retargetAll q ⟨0,h.d,a,h.r,h.δ,h.M,h.ε,h.B,answer⟩ extra
   IO.println "accepted"
+  for s in rows do IO.println s
 
 end BlockFile
 
 def main (args : List String) : IO UInt32 := do
   try
-    let [launch,forecast,settings] := args
+    let launch::forecast::settings::extra := args
       | throw (IO.userError "usage: checkBlock LAUNCH FORECAST HEADER < PAYLOAD")
-    BlockFile.run launch forecast settings
+    if extra.length > 64 then throw (IO.userError "inconclusive: batch limit")
+    BlockFile.run launch forecast settings extra
     return 0
   catch e =>
     IO.eprintln e
