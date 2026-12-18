@@ -151,7 +151,7 @@ theorem valid_replace (h : t.Valid a) (hv : ∀ i, |v i| ≤ 1) {j : Fin b}
     simp only [replace,vol,abs_mul,pow_succ',mul_assoc]
     exact mul_le_mul lo.le h.volume (by positivity) (by positivity)
 
-theorem det_bound (h : t.Valid a) : |t.rows.det| ≤ (b.factorial:ℚ) := by
+theorem det_unit {A : Basis b} (h : ∀ i j, |A i j| ≤ 1) : |A.det| ≤ (b.factorial:ℚ) := by
   rw [det_apply']
   apply (Finset.abs_sum_le_sum_abs ..).trans
   apply (Finset.sum_le_sum (g := fun _ => (1:ℚ)) ?_).trans
@@ -160,7 +160,9 @@ theorem det_bound (h : t.Valid a) : |t.rows.det| ≤ (b.factorial:ℚ) := by
   have e : |((↑(Equiv.Perm.sign σ) : ℤ) : ℚ)| = 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h|h <;> simp [h]
   rw [abs_mul,e,one_mul,Finset.abs_prod]
-  exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun _ _ => h.box _ _)
+  exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun _ _ => h _ _)
+
+theorem det_bound (h : t.Valid a) : |t.rows.det| ≤ (b.factorial:ℚ) := det_unit h.box
 
 theorem limit (h : t.Valid a) : t.used ≤ b*b + a*b := by
   have bd : (b.factorial:ℚ) ≤ 2^(b*b) := by
