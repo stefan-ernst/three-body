@@ -1,6 +1,7 @@
 module
 
 public import ThreeBody.PredictionMotion
+import ThreeBody.JetUniform
 import Mathlib.Tactic.Positivity
 
 /-! TB-73. Separate the planetary tube construction from the local
@@ -39,8 +40,16 @@ def JetLaw (μ : ℚ) : Prop :=
     let F := Cell.data c q z flow R (Cell.loss m n R) (t^2)
     ∃ H ≤ (2:ℝ)^(a*(n+1)), Form.Local F (Cell.slope F) q H
 
-theorem RealTubes.restart {μ : ℚ} {x : Relative} (tubes : RealTubes μ x)
-    (law : JetLaw μ) : Restart μ x := by
+theorem jetLaw (μ : ℚ) : JetLaw μ := by
+  intro k d m r hd hr
+  let R := (2:ℝ)^k+1
+  obtain ⟨a,localData⟩ := Cell.local_jets (masses μ) m d R (le_add_of_nonneg_left (by positivity))
+  refine ⟨a,Eventually.of_forall fun n hn _ t _ b => ?_⟩
+  intro c q mass apart safe z flow motion ρ hρ G φ tube
+  exact ⟨_,le_rfl,localData c rfl hd hn le_rfl q mass apart safe z flow motion r
+    ((by positivity : (0:ℝ) ≤ 1/2^m).trans hr) ρ hρ G φ tube (Cell.loss m n R) (t^2)⟩
+
+theorem RealTubes.restart {μ : ℚ} {x : Relative} (tubes : RealTubes μ x) : Restart μ x := by
   intro L hL
   obtain ⟨k,physical⟩ := tubes L hL
   let R := (2:ℝ)^k+1
@@ -48,7 +57,7 @@ theorem RealTubes.restart {μ : ℚ} {x : Relative} (tubes : RealTubes μ x)
   intro d₀
   obtain ⟨e,safe⟩ := Cell.depth (masses μ) (show 1 ≤ R from le_add_of_nonneg_left (by positivity))
   obtain ⟨d,hd,m,hm,r,hr,flows⟩ := physical (max d₀ e)
-  obtain ⟨a,jets⟩ := law k d m r hm hr
+  obtain ⟨a,jets⟩ := jetLaw μ k d m r hm hr
   obtain ⟨N,hN⟩ := eventually_atTop.1 jets
   refine ⟨d,(le_max_left _ _).trans hd,m,hm,a,r,hr,?_⟩
   filter_upwards [flows,eventually_ge_atTop (5*(N+d+20*m+10+k+1))] with B paths big
@@ -73,11 +82,11 @@ theorem RealTubes.restart {μ : ℚ} {x : Relative} (tubes : RealTubes μ x)
   exact ⟨z,flow,G,φ,motion,tube,hN n (by unfold n; omega) hn cap t room b q rfl apart
     step z flow motion _ (Chart.mesh_le le_rfl) G φ tube⟩
 
-theorem of_real_tubes (A : Algorithm) {μ : ℚ} (hm : 0 < μ) (law : JetLaw μ)
+theorem of_real_tubes (A : Algorithm) {μ : ℚ} (hm : 0 < μ)
     {S : Set Relative} (pos : 0 < volume S)
     (ordinary : ∀ x ∈ S, ∀ i j : Body, i ≠ j →
       0 < separation (absolute μ (x 0) i) (absolute μ (x 0) j))
     (cover : ∀ x ∈ S, RealTubes μ x) : R16c :=
-  of_tubes A hm pos ordinary fun x hx => (cover x hx).restart law
+  of_tubes A hm pos ordinary fun x hx => (cover x hx).restart
 
 end ThreeBody.PredictionTarget

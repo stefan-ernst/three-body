@@ -88,11 +88,11 @@ theorem Stable.realTubes {μ : ℚ} {x : Relative} (s : Stable μ x)
   have tube := patch.tube safe am km (by unfold m; omega) track
   exact ⟨_,_,_,_,patch.real safe am dm (by unfold n; omega) (Chart.mesh_le le_rfl) tube,tube⟩
 
-theorem of_stable (A : Algorithm) {μ : ℚ} (hm : 0 < μ) (law : JetLaw μ)
+theorem of_stable (A : Algorithm) {μ : ℚ} (hm : 0 < μ)
     {S : Set Relative} (pos : 0 < volume S)
     (ordinary : ∀ x ∈ S, ∀ i j : Body, i ≠ j →
       0 < separation (absolute μ (x 0) i) (absolute μ (x 0) j))
     (cover : ∀ x ∈ S, Stable μ x) : R16c :=
-  of_real_tubes A hm law pos ordinary fun x hx => (cover x hx).realTubes (ordinary x hx)
+  of_real_tubes A hm pos ordinary fun x hx => (cover x hx).realTubes (ordinary x hx)
 
 end ThreeBody.PredictionTarget

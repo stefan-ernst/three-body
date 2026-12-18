@@ -51,11 +51,10 @@ theorem of_planetary_tubes (d : Secular) (A : SpatialKAM.Chart d)
 
 theorem of_planetary_flows (d : Secular) (A : SpatialKAM.Chart d)
     (program : Algorithm) {cap : ℝ} (hc : 0 < cap)
-    (jets : ∀ μ : ℚ, 0 < μ → (μ : ℝ) < cap → JetLaw μ)
     (flows : ∀ μ : ℚ, 0 < μ → (μ : ℝ) < cap →
       ∀ w K, Physical μ w K → ∀ θ, RealTubes μ (K θ)) : R16c :=
   of_planetary_tubes d A program hc fun μ hm small w K physical θ =>
-    (flows μ hm small w K physical θ).restart (jets μ hm small)
+    (flows μ hm small w K physical θ).restart
 
 #check of_planetary_flows
 #print axioms of_planetary_flows
@@ -65,10 +64,9 @@ and first variation on the physical graph. Use the actual invariant
 torus for the reference motion of both signs. -/
 theorem of_planetary_bounds (d : Secular) (A : SpatialKAM.Chart d)
     (program : Algorithm) {cap : ℝ} (hc : 0 < cap)
-    (jets : ∀ μ : ℚ, 0 < μ → (μ : ℝ) < cap → JetLaw μ)
     (bounds : ∀ μ : ℚ, 0 < μ → (μ : ℝ) < cap →
       ∀ w K, Physical μ w K → ∀ θ, PhaseBounds μ (Set.range K) (K θ)) : R16c := by
-  apply of_planetary_flows d A program hc jets
+  apply of_planetary_flows d A program hc
   intro μ hm small w K phys θ
   have motion := phys.motion θ
   have mass : SpatialKAM.masses μ = fun j => (PredictionTarget.masses μ j : ℝ) := by

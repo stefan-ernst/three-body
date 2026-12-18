@@ -256,12 +256,12 @@ to prove long-time acceptance. [Verifier](ThreeBody/BlockCheck.lean) ·
 
 **TB-73 · Integration.** [R16-integration](research/R16-integration.md)
 fixes the [closed Lean target](ThreeBody/PredictionTarget.lean).
-[Version 2](ThreeBody/PredictionPhysical.lean) connects the two signed
-flows to one exact grid fraction through `2^⌊B/5⌋`, including uniform
-search budgets and confinement of the first accepted answer.
-The [TB-71 bridge](kam/Prediction.lean) still requires matching chart
-and secular data, physical tubes, the local jet law and an implementation
-of one binary trial. [Comparison](PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem).
+[Version 3](ThreeBody/PredictionOrbit.lean) derives the signed flows
+and grid tracking through `2^⌊B/5⌋` from discrete complex bounds and
+physical first variation, and discharges `JetLaw` via TB-75.
+The [TB-71 bridge](kam/Prediction.lean) still needs matching chart
+and secular data, `PhaseBounds` on the tori and a timed binary trial.
+[Comparison](PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem).
 
 **TB-66 · After frequency drift.** [R16d](research/R16d.md) extends
 the date scale to `exp(c 2^(B/m))` on paper. A finite Birkhoff

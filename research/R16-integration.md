@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [R16c](R16c.md) · [R16d v2](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem)
 
-**TB-73, version 2, 18 December 2026** · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
+**TB-73, version 3, 18 December 2026** · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
 Can the real planetary family,
 uniform local approximation and a finite verifier yield an unconditional
 Lean theorem for exact rational launches? The closed proposition is
@@ -84,6 +84,71 @@ denominator plus one. No intervening state array is a machine input.
    estimate to bound **any** passing trial's samples by `C+1`. Step 3
    then gives a real graph bound `C+2`. This induction is in `Prop`.
 
+## From discrete bounds to signed flows
+
+Version 3 replaces the long-flow and tracking assumptions with
+[`PhaseBounds`](../ThreeBody/PredictionOrbit.lean) on the reference
+torus. It also proves the v2 `JetLaw` using [TB-75](R16-jet.md).
+The following is the remaining dynamical question for the undamped
+lift of [R16d](R16d.md).
+
+Fix a reference `x` on a physical five-torus. Write `z` for its
+centered 21-coordinate reciprocal graph and `G` for the whole graph
+image divided by `2ᵏ`. Choose `k` before an arbitrarily fine dyadic
+step depth `d`. Can we choose `a` and `C ≥ 0` so that for all large
+`n`, both steps `h = ±2⁻ᵈ` and all `i ≤ 2ⁿ` the following hold?
+Here `H = 2ⁿ/2ᵈ`, `Fᵢ(u)` is the `i`-fold iterate of the exact
+divided-Lie series at `2ᵏu`, and `M=2ᵏ`, `A=2ᵃ`.
+
+1. [`Patches`](../ThreeBody/PredictionPatch.lean): `G` lies in the
+   half-unit ball. Around each point of `G` there is one holomorphic
+   `P` on a neighborhood of the closed ball of radius `4/A`, fixing
+   every point of `G` in the ball. For every `u` in that ball and
+   `‖v-P(u)‖ ≤ 1/(A H³)`, `‖Fᵢ(v)‖ ≤ M`. This includes independent
+   complex perturbations of the reciprocals. The map `P` must work
+   for all `i` at the given horizon and sign.
+2. [`Tangent`](../ThreeBody/PredictionChord.lean): let `R` recompute
+   reciprocals from the positions, divide by `M` and embed into complex
+   coordinates. For every real direction `u` require
+   `‖DFᵢ(R(z)) DR(z) u‖ ≤ C H ‖u‖`. Only the physical graph derivative
+   at `z` is involved. Translations and boosts are allowed. No linear
+   bound on off-graph transport is assumed.
+
+**What follows in Lean.**
+
+- [Analyticity](../ThreeBody/PredictionSeries.lean). On a complex unit
+  ball, scalar analytic maps with summable sup bounds have an analytic
+  sum even for a normed complex source. Bound the order-`j` multilinear
+  Taylor coefficient by the sup bound times `exp(1)^(j+1)` using
+  `j` Cauchy estimates of width `1/(j+1)` and the factorial. Absolute
+  convergence on radius `1/(2 exp(1))` permits exchanging the series
+  and Taylor indices. Apply this to [each cell](../ThreeBody/PredictionStep.lean)
+  using TB-74's bound `(M+1) 4⁻ʲ` on the larger box. The value bounds
+  on earlier iterates justify composing the holomorphic maps.
+- [Real realization](../ThreeBody/PredictionPath.lean). Picard–Lindelöf
+  on `[-2,2]` supplies a solution differentiable through both ends of
+  `[0,1]`. TB-74's time tail identifies the series sum at time one.
+  Paste cells using the common field value at each join. The discrete
+  cap suffices for this construction, including off-graph restarts.
+  `sample_orbit` applies the same endpoint identity to the signed
+  time changes of the actual TB-71 motion. Hence the scaled reference
+  samples belong to `G`. These inductions supply witnesses only.
+- [Tracking](../ThreeBody/PredictionDrift.lean). Write `S₀ = 2ᴮ` and
+  `H=2^⌊B/5⌋`. The scaled launch chord `v` has norm at most `L/S₀`.
+  Both endpoints are on the graph. Since `R` is `C²` at positive
+  separations, its linear chord `w` satisfies `‖v-w‖ ≤ D L²/S₀²`.
+  The first variation on `w` costs at most `C H L/S₀`. The remaining
+  linear term costs at most `M A H³ D L²/S₀²` by Cauchy. For large `B`,
+  `q = A L H³/S₀ ≤ 1/2`, so the full nonlinear tail is at most
+  `2 M q² ≤ 2 M (A L)² H/S₀` by `H⁵ ≤ S₀`. Thus even this last term
+  fits the same tracking scale. This is where the fifth power matters.
+- [Assembly](../ThreeBody/PredictionStable.lean). The bound on `F₀`
+  gives `‖P(u)‖ ≤ 1`; Cauchy and the mean-value theorem on the half
+  patch give its Lipschitz bound. Increase `m` **after** estimating drift
+  on the original disk, absorbing all constants and shrinking the tube.
+  The learner's restart balls lie inside it, so the same cap supplies
+  the real solutions from every required start.
+
 ## From two signed flows to one polynomial
 
 [`RealTubes`](../ThreeBody/PredictionPhysical.lean) concerns exactly
@@ -91,8 +156,7 @@ two directions, independent of date and precision. At graph displacement
 `≤ L/2ᴮ`, fix the input box exponent `k` before the dyadic step depth
 `d`. Choose `R = 2ᵏ+1`; `Cell.depth` makes both signed steps safe.
 Set `n = d+⌊B/5⌋`, `H = 2ⁿ/2ᵈ`. Since `H⁵ ≤ 2ᴮ`, tracking
-`2ᵐ H/2ᴮ` fits [TB-68](R16-P.md)'s `2ᵐ/H⁴` clearance. The physical
-assumption includes this tracking inside `Chart.Tubes`.
+`2ᵐ H/2ᴮ` fits [TB-68](R16-P.md)'s `2ᵐ/H⁴` clearance.
 
 [`RealFlow`](../ThreeBody/PredictionMotion.lean) requires true
 solutions in cell time from every start at distance at most
@@ -109,7 +173,11 @@ This proves `Cell.Motion` without a separate bound on the paths.
 (inputSize+4)²`, `u=t⁴`, reserve `t²`. For all sufficiently large `B`,
 `(n+1)² ≤ t`. [TB-74](R16-cell.md)'s `Cell.learner` supplies both
 `Analytic` and `Variation` on the same data. Its quadratic `P` is
-fixed before launch and order. [The range estimates](../ThreeBody/PredictionRange.lean)
+fixed before launch and order. [`jetLaw`](../ThreeBody/PredictionPhysical.lean)
+specializes [TB-75's `Cell.local_jets`](../ThreeBody/JetUniform.lean)
+to `J=Cell.loss m n R` and `g=t²`, giving `Form.Local` in collected
+coefficient norm with the same exponent for every sign and order.
+[The range estimates](../ThreeBody/PredictionRange.lean)
 use `P(n+4t⁴) ≤ 25 P(1)t⁸ ≤ t⁹` and `80t⁴+1 ≤ t⁹`.
 Both `J ≤ 2^(7n+4m+8)` and a jet bound `2^(a(n+1))` fit `2ᵗ`
 eventually for fixed `a,m`. Hence `Uniform.Horizon` has the same
@@ -129,20 +197,17 @@ the body of a trial.
 
 [The optional bridge](../kam/Prediction.lean) applies the actual
 [TB-71 `spatial_five_tori`](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/kam/SpatialKAM.lean).
-`of_planetary_flows` chooses the rational mass scale via that theorem,
-obtains ordinariness at time zero from `Physical.motion`, and invokes
-the signed-flow reduction. Its outstanding inputs are:
+`of_planetary_bounds` uses `Physical.motion` both for ordinariness
+and to identify all reference samples. The theorem chooses the
+rational mass scale and the positive-volume family. Its inputs are:
 
 - **Planetary data.** Supply a matching `Secular` and `Chart` for
   the spatial moving-Sun problem. See [TB-71's precise missing lemma](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md#the-missing-spatial-lemma).
   The abstract theorem imported from LeanPool is insufficient by itself.
-- **`RealTubes`.** Construct the retractions, tracking, bounded complex
-  extensions and real signed IVPs for the undamped field at the physical
-  five-tori. This includes starts off the reciprocal graph.
-- **`JetLaw` (TB-75).** Derive the [coefficient-norm estimates](../ThreeBody/BlockReference.lean)
-  including backward transport and the diagonal inverse for the true
-  cell jets with a fixed exponential bound. Endpoint error alone is
-  insufficient.
+- **`PhaseBounds`.** For every sufficiently small positive rational
+  mass scale and every physical torus and phase, prove the two bounds
+  above, including construction of the patch maps. A bound on the
+  reference orbit alone does not control the complex perturbations.
 - **`Algorithm`.** Implement `Binary.Engine.Trial` with a polynomial
   step bound, including verification and readout. The known operand
   and output sizes do not prove this.

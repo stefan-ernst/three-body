@@ -281,6 +281,7 @@ open ThreeBody
 #print PredictionTarget.RealFlow
 #print PredictionTarget.RealTubes
 #print PredictionTarget.JetLaw
+#print axioms PredictionTarget.jetLaw
 #check PredictionTarget.of_real_tubes
 #print axioms PredictionTarget.unit_bound
 #print axioms PredictionTarget.RealFlow.motion

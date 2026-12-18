@@ -233,6 +233,25 @@ fixes both graph endpoints. Away from zero gaps it is `C²`; Mathlib's
 ball give the required quadratic defect. Thus the planetary estimate
 can be stated at a single reference, without mesh or launch parameters.
 
+**Jet integration before implementation.** [TB-75's `Cell.local_jets`](https://github.com/stefan-ernst/three-body/blob/39a143559e4d3b46484502216000b3d4ad771848/ThreeBody/JetUniform.lean#L94)
+works for arbitrary `J,g` and every order, including the `Cell.setup`
+with `u=t⁴` in `JetLaw`. Use `R=2ᵏ+1`, `J=Cell.loss m n R`, `g=t²`
+and the exact bound `H=2^(a*(n+1))`. Its exponent is fixed before
+setup, query and sign. This discharges the v2 law without a new
+analytic estimate; `Motion` and `Tubes` are still needed.
+
+**Version 3 result.** [`PhaseBounds.stable`](ThreeBody/PredictionOrbit.lean)
+uses the actual TB-71 motion for the reference samples. Bounded
+iterates on complex patches and linear growth on the graph tangent
+now imply [tracking and real solutions](ThreeBody/PredictionStable.lean)
+at `H=2^⌊B/5⌋`. The local time estimates of Pouly–Graça and the
+series recursion alone would not give those long-time bounds.
+`jetLaw` is proved for every rational scale. The [optional theorem](kam/Prediction.lean)
+`of_planetary_bounds` still needs the planetary data, the patch maps
+and two stability estimates, and an implementation of the binary trial.
+The discrete iteration in this implication is a proof witness, with
+no claim of polynomial cost for stepping. [Proof map](research/R16-integration.md).
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,
