@@ -9,7 +9,7 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
-**Version 7, 18 December 2026.** [Section 11](#11-binary-arithmetic-and-the-scalar-tests)
+**[Version 7, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/e83ec232cc378359bb6dcce582489b3819fb104e/research/R16-learn.md).** [Section 11](#11-binary-arithmetic-and-the-scalar-tests)
 charges normalized rational arithmetic, initialization of the 22
 starts, final rounding and the scalar checker on TM2. The remaining
 programs operate on arrays of variable size.
