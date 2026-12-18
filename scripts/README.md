@@ -59,6 +59,10 @@ geometry needed for common polynomial fits and a single binary machine
 with signed Cartesian output, including free center drift. It also
 checks both R16l hypotheses without visits: one-step rows on real
 arguments or local sheet values with static tangent and momentum data.
+`RealInput` tests R16m from real analytic germs and qualitative density:
+the derivative rank is required only at launch, and the isotropy and
+momentum identities only on its germ. Both the common polynomial and
+the signed machine are checked from those inputs.
 [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly

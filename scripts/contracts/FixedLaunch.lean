@@ -1,4 +1,4 @@
-import ThreeBody.ReturnPairings
+import ThreeBody.ReturnReal
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -153,4 +153,44 @@ theorem binary : Inertial Criterion := ReturnRows.predict
 theorem from_sheets : Inertial Static := ReturnRows.static_predict
 
 end VisitFree
+
+namespace RealInput
+open ReturnRows PredictionTarget
+
+-- Real germs only. No rank away from launch, common radius,
+-- recurrence rate, uniform complex extension, or static readout.
+theorem from_launch (q : Query) (σ : ℚ) (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+    {M : Set Z} [CompactSpace M] (S : M → M) (x : M)
+    (start : x.val = graph q.input.p q.input.v)
+    (safe : Cell.Safe q.m (σ/2^d) (2^k+1))
+    (dense : DenseRange (fun i : ℕ => S^[i] x))
+    (bd : ∀ y : M, ‖y.val‖ ≤ 2^k/2) (reg : ∀ y : M, Regular y.val)
+    (G : M → (Fin 8 → ℝ) → Z) (atZero : ∀ y : M, G y 0 = y.val)
+    (hol : ∀ y, AnalyticAt ℝ (G y) 0)
+    (physical : ∀ y, ∀ᶠ u in 𝓝 0, liftState (G y u) = G y u)
+    (shift : ∀ y, ∀ ε : ℝ, 0 < ε → ∀ᶠ z in 𝓝 y,
+      ∃ a, ‖a‖ < ε ∧ ∀ᶠ u in 𝓝 0, G z u = G y (a+u))
+    (move : ∀ y, ∀ᶠ u in 𝓝 0, realStep q.m (σ/2^d) (G y u) = G (S y) u)
+    (rank : Function.Injective (fderiv ℝ (G x) 0)) (spin : moment q.m x.val 2 ≠ 0)
+    (flat : ∀ᶠ a in 𝓝 0, moment q.m (G x a) = moment q.m x.val ∧
+      ∀ u v, omega q.m (fderiv ℝ (G x) a u) (fderiv ℝ (G x) a v) = 0) :
+    RealSheets q σ := by
+  refine ⟨M,inferInstance,S,x,d,k,G,start,hk,hn,safe,dense,
+    ⟨atZero,bd,reg,hol,physical,?_,?_⟩,rank,spin,flat⟩
+  · intro y V hv
+    obtain ⟨ε,he,sub⟩ := Metric.mem_nhds_iff.mp hv
+    filter_upwards [shift y ε he] with z hz
+    obtain ⟨a,ha,same⟩ := hz
+    exact ⟨a,sub (mem_ball_zero_iff.mpr ha),same⟩
+  · intro y
+    filter_upwards [physical y,move y] with u fix step
+    rw [Function.comp_apply,graphStep,Function.comp_apply,fix,step]
+
+theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
+    (h : RealSheets q σ) : CommonFit q σ :=
+  (h.static pos).criterion.patched.common
+
+theorem binary : Inertial RealSheets := ReturnRows.real_predict
+
+end RealInput
 end Review

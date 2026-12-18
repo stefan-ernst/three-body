@@ -1126,6 +1126,71 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · From real sheet germs to a uniform chart
+
+**Before implementation, 18 December 2026.** Can R16l's complex
+coordinates, common radius and static readout be *proved*, starting
+from real germs alone? Rechecked [Figueras–Haro, Prop. 2.9](https://arxiv.org/pdf/2304.10205):
+the invariant parametrization and ergodic frequency are given;
+reduction of a Hamiltonian variational equation there does not
+provide charts for independent reciprocal errors. [Gao, Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+is a rank estimate across inputs; [pinned AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+does not assert rational velocity. [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+samples nonlinear growth without a uniform analytic conclusion.
+
+The checked [TB-73 rank proof](ThreeBody/PredictionIsotropy.lean)
+uses eight tangents and two transverse rotations at nonzero axial
+spin. [Its compactness argument](ThreeBody/PredictionUniform.lean)
+uses the phase cube of a given periodic planetary parametrization;
+the [local inverse](ThreeBody/PredictionLocal.lean) and
+[recentering](ThreeBody/PredictionSection.lean) do not by themselves
+say that one inverse flattens *all nearby carrier points*. [R16l](research/R16l.md)
+requires just that, but has no torus input. The role of dimension
+eight is to exhaust the physical normals with the two rotations
+and the eight dual rows, as in R16a's five phases plus translations.
+
+**Plan.** On a compact mesh closure take real analytic regular
+graph germs of rank eight. Assume each nearby center's germ is a
+small translate and that one signed step carries the germs by
+values. Propagate isotropy and constant momentum from the launch
+germ by symplecticity and torque, then use density and analytic
+uniqueness on overlaps, without a rate. Localize the TB-73 rank
+and inverse arguments. Preserve flattening of a whole neighborhood
+under recentering, use compactness to extract a common radius and
+apply R16l. This tests a substitute for the global immersion and
+frequency data, not an inference of a sheet from polynomial growth.
+
+**Further question before implementation.** Is immersion at the
+launch enough, even at a limit of mesh points? [Kellendonk–Lenz
+Thm 2.4](https://arxiv.org/pdf/1105.3855) treats an equicontinuous
+minimal group action. Here there is only a dense forward orbit.
+[Mathlib's Poincaré recurrence](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Dynamics/Ergodic/Conservative.lean#L193-L206)
+is almost everywhere for a conservative transformation. Neither gives
+the pointwise claim for a specified rational launch. R16j uses a
+quantitative visit hypothesis; TB-73 assumes immersion everywhere.
+The comparisons with AJ, Gao and ChaosTools above still apply.
+
+**Plan.** Before any rank assumption, use overlap and compactness
+to choose analytic representatives on one ball with arbitrarily
+small displacement. Extend the step identity to that ball. This
+gives forward equicontinuity; uniqueness on overlaps gives continuity
+of fixed small shifts. An unvisited limit point returns by comparing
+two visits; transfer its recurrence to a nearby visited point via
+the shift, then approximate that visited point along the limit
+point's forward orbit. A lost tangent direction would persist
+forward and by continuity at the visited point. Rule that out by
+symplecticity and the reciprocal graph at each finite step.
+
+**Result.** [R16m](research/R16m.md) checks both reductions. Rank
+eight is tested at the launch point only. Isotropy and stationary
+momentum are tested on its germ. From the real sheets, small-shift
+overlaps and step values, Lean obtains the complex inverse charts,
+static readout and common radius through the signed TM2 prediction
+bound. The recurrence argument is pointwise on this carrier and
+requires no invariant measure. Unlike Figueras–Haro we do not need
+global phase data; the assumed local translations remain a strong
+replacement and have not been deduced from restricted growth.
+
 ## TB-98 · Can local rows replace quantitative visits?
 
 **Before implementation, 18 December 2026.** Can one certify a
