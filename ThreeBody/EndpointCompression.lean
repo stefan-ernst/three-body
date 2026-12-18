@@ -1,6 +1,7 @@
 module
 
 public import ThreeBody.EndpointSquare
+import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Tactic.Linarith
@@ -360,6 +361,157 @@ theorem circuit_size_ge (N : ℕ) (e : Expr) (h : e.poly = iterPoly N) :
   have hstrict : 2 ^ e.size < 2 ^ N :=
     Nat.pow_lt_pow_right (by norm_num : 1 < 2) hN
   omega
+
+
+/-- `N`-fold composition of an arbitrary univariate polynomial. -/
+def iteratePol (p : Polynomial ℚ) : ℕ → Polynomial ℚ
+  | 0 => X
+  | n + 1 => p.comp (iteratePol p n)
+
+theorem iteratePol_natDegree (p : Polynomial ℚ) (n : ℕ) :
+    (iteratePol p n).natDegree = p.natDegree ^ n := by
+  induction n with
+  | zero => simp [iteratePol]
+  | succ n ih =>
+    rw [iteratePol, natDegree_comp, ih, pow_succ]
+    ring
+
+/-- The additive even-power guard polynomial for `N` iterates. -/
+def guardPol (p : Polynomial ℚ) (e N : ℕ) : Polynomial ℚ :=
+  ∑ k ∈ Finset.range N, (iteratePol p k) ^ e
+
+theorem guardPol_natDegree_succ (p : Polynomial ℚ) (e j : ℕ)
+    (hd : 2 ≤ p.natDegree) (he : 0 < e) :
+    (guardPol p e (j + 1)).natDegree = e * p.natDegree ^ j := by
+  let term : ℕ → Polynomial ℚ := fun k => (iteratePol p k) ^ e
+  have hterm (k) : (term k).natDegree = e * p.natDegree ^ k := by
+    simp [term, natDegree_pow, iteratePol_natDegree]
+  have hdgt : 1 < p.natDegree := by omega
+  have hlow {k} (hk : k < j) :
+      (term k).natDegree < e * p.natDegree ^ j := by
+    rw [hterm]
+    apply Nat.mul_lt_mul_of_pos_left _ he
+    exact Nat.pow_lt_pow_right hdgt hk
+  have hzero {k} (hk : k < j) :
+      (term k).coeff (e * p.natDegree ^ j) = 0 := by
+    apply coeff_eq_zero_of_natDegree_lt
+    exact hlow hk
+  have hpos : 0 < e * p.natDegree ^ j :=
+    Nat.mul_pos he (pow_pos (by omega : 0 < p.natDegree) j)
+  have hlast_ne : (term j).coeff (e * p.natDegree ^ j) ≠ 0 := by
+    rw [← hterm j, coeff_natDegree]
+    apply leadingCoeff_ne_zero.mpr
+    intro h0
+    have hdeg := hterm j
+    rw [h0] at hdeg
+    simp only [natDegree_zero] at hdeg
+    exact hpos.ne' hdeg.symm
+  have hcoeff_sum :
+      (guardPol p e (j + 1)).coeff (e * p.natDegree ^ j) =
+        ∑ k ∈ Finset.range (j + 1), (term k).coeff (e * p.natDegree ^ j) := by
+    unfold guardPol
+    rw [AddMonoidAlgebra.coeff_sum]
+    simp [Finset.sum_apply, term]
+  have hsum_eq :
+      (∑ k ∈ Finset.range (j + 1), (term k).coeff (e * p.natDegree ^ j)) =
+        (term j).coeff (e * p.natDegree ^ j) := by
+    apply Finset.sum_eq_single j
+    · intro k hk hne
+      have hk' : k < j := by
+        rw [Finset.mem_range] at hk
+        omega
+      exact hzero hk'
+    · intro hj
+      simp at hj
+  have hcoeff_ne : (guardPol p e (j + 1)).coeff (e * p.natDegree ^ j) ≠ 0 := by
+    rw [hcoeff_sum, hsum_eq]
+    exact hlast_ne
+  have hlower : e * p.natDegree ^ j ≤ (guardPol p e (j + 1)).natDegree :=
+    le_natDegree_of_ne_zero hcoeff_ne
+  have hupper : (guardPol p e (j + 1)).natDegree ≤ e * p.natDegree ^ j := by
+    unfold guardPol
+    apply natDegree_sum_le_of_forall_le
+    intro k hk
+    change (term k).natDegree ≤ e * p.natDegree ^ j
+    rw [hterm]
+    have hk' : k ≤ j := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+    exact Nat.mul_le_mul_left e (Nat.pow_le_pow_right (by omega : 1 ≤ p.natDegree) hk')
+  exact le_antisymm hupper hlower
+
+/-- General univariate degree obstruction: any expression computing the
+`N`-fold composition of a degree at least two polynomial needs at least
+`N` nodes. -/
+theorem circuit_size_ge_iterate {p : Polynomial ℚ} (hd : 2 ≤ p.natDegree)
+    (N : ℕ) (e : Expr) (h : e.poly = iteratePol p N) :
+    N ≤ e.size := by
+  by_contra hlt
+  have hN : e.size < N := Nat.lt_of_not_ge hlt
+  have hdeg := e.natDegree_le_pow
+  rw [h, iteratePol_natDegree] at hdeg
+  have hpow : 2 ^ N ≤ p.natDegree ^ N :=
+    Nat.pow_le_pow_left hd N
+  have hstrict : 2 ^ e.size < 2 ^ N :=
+    Nat.pow_lt_pow_right (by norm_num : 1 < 2) hN
+  omega
+
+/-- Any expression computing the scalar quadratic guard polynomial
+`Σ_{k<j+1} (iter^k x)^e` needs at least `j` nodes. -/
+theorem circuit_size_ge_guard {p : Polynomial ℚ} (hd : 2 ≤ p.natDegree)
+    (he : 0 < e) (j : ℕ) (ex : Expr)
+    (h : ex.poly = guardPol p e (j + 1)) :
+    j ≤ ex.size := by
+  by_contra hlt
+  have hj : ex.size < j := Nat.lt_of_not_ge hlt
+  have hdeg := ex.natDegree_le_pow
+  rw [h, guardPol_natDegree_succ p e j hd he] at hdeg
+  have hpow : 2 ^ j ≤ p.natDegree ^ j := Nat.pow_le_pow_left hd j
+  have he1 : 1 ≤ e := he
+  have hmul : p.natDegree ^ j ≤ e * p.natDegree ^ j := by
+    simpa using Nat.mul_le_mul_right (p.natDegree ^ j) he1
+  have hstrict : 2 ^ ex.size < 2 ^ j :=
+    Nat.pow_lt_pow_right (by norm_num : 1 < 2) hj
+  omega
+
+
+/-- An affine polynomial `a X + b`. -/
+def affinePoly (a b : ℚ) : Polynomial ℚ := C a * X + C b
+
+/-- Coefficients of the `n`-fold affine iterate. -/
+def affinePair (a b : ℚ) : ℕ → ℚ × ℚ
+  | 0 => (1, 0)
+  | n + 1 =>
+      let p := affinePair a b n
+      (a * p.1, a * p.2 + b)
+
+theorem iteratePol_affine (a b : ℚ) (n : ℕ) :
+    iteratePol (affinePoly a b) n =
+      C (affinePair a b n).1 * X + C (affinePair a b n).2 := by
+  induction n with
+  | zero => simp [iteratePol, affinePair]
+  | succ n ih =>
+    rw [iteratePol, ih, affinePoly]
+    simp [Polynomial.add_comp, Polynomial.mul_comp, Polynomial.C_comp, affinePair]
+    ring
+
+/-- A constant-node expression for an affine iterate. -/
+def affineExpr (a b : ℚ) (n : ℕ) : Expr :=
+  let p := affinePair a b n
+  .add (.mul (.const p.1) .var) (.const p.2)
+
+theorem affineExpr_poly (a b : ℚ) (n : ℕ) :
+    (affineExpr a b n).poly = iteratePol (affinePoly a b) n := by
+  simp [affineExpr, Expr.poly, iteratePol_affine]
+
+theorem affineExpr_size (a b : ℚ) (n : ℕ) :
+    (affineExpr a b n).size = 5 := by
+  simp [affineExpr, Expr.size]
+
+/-- Degree zero/one maps have a constant-node symbolic expression,
+in contrast with the `N`-node lower bound for degree at least two.
+The node count does not charge coefficient bit lengths. -/
+theorem affine_circuit_size_five (a b : ℚ) (n : ℕ) :
+    ∃ e : Expr, e.poly = iteratePol (affinePoly a b) n ∧ e.size = 5 :=
+  ⟨affineExpr a b n, affineExpr_poly a b n, affineExpr_size a b n⟩
 
 end
 end CircuitDegree
