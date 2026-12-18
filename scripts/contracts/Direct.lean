@@ -28,6 +28,10 @@ def ordinary (e : Binary.Engine) :=
 
 def direct (e : Binary.Engine) :=
   ordinary e ∧
+  (∀ (q : Query) (σ : ℚ), (∀ i, 0 < q.m i) → (∀ i j, i ≠ j → 0 < q.square i j) →
+    ReturnCell.Geometry q σ → ∃ Q : Polynomial ℕ, ∀ (T : ℚ) (p : ℕ),
+    (if T < 0 then -1 else 1 : ℚ) = σ → timed e {q with T, p}
+      (Q.eval (T.num.natAbs.size + T.den.size + 1 + p + 1))) ∧
   (∀ q z t, Nonempty (TM2OutputsInTime e.machine (Binary.query.put q) (some (encode z)) t) →
     (t:ℚ) < |q.T| → ∃ i ≤ t, check q (Search.trial q i) = some z) ∧
   (∃ P : Polynomial ℕ, ∀ q i, check q (Search.trial q i) ≠ none →
@@ -53,8 +57,11 @@ theorem base {e P} (h : General e P) : ordinary e := by
     rw [← ex,← ev]
     exact ⟨z,r,(readout ..).mp err⟩
 
-theorem contract {e P} (h : Guarantees e P) : direct e :=
-  ⟨base h.toGeneral,h.fast,P,fun q i ok => result (h.block q i ok)⟩
+theorem contract {e P} (h : Guarantees e P) : direct e := by
+  refine ⟨base h.toGeneral,?_,h.fast,P,fun q i ok => result (h.block q i ok)⟩
+  intro q σ pos apart geom
+  obtain ⟨Q,all⟩ := h.recurrent q σ pos apart geom
+  exact ⟨Q,fun T p sign => result (all T p sign)⟩
 
 theorem tables : ∃ e, ordinary e ∧ ∀ q z t,
     Nonempty (TM2OutputsInTime e.machine (Binary.query.put q) (some (encode z)) t) →

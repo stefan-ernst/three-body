@@ -281,6 +281,7 @@ open ThreeBody
 #print axioms EndpointTensor.Machine.General.domain_iff
 #print axioms EndpointTensor.Machine.tensor_only
 #print axioms EndpointTensor.Machine.Guarantees.horizons
+#print axioms EndpointTensor.Machine.Guarantees.recurrent
 #print axioms EndpointTensor.Machine.grid
 #print axioms EndpointSquare.representation
 #check EndpointCompression.build_length_ge_succ

@@ -1,6 +1,7 @@
 module
 public import ThreeBody.EndpointFallback
 public import ThreeBody.PredictionTarget
+public import ThreeBody.ReturnHorizon
 import Mathlib.Tactic.Positivity
 
 /-! TB-119. One finite machine, ordinary domain and either cost bound.
@@ -187,6 +188,21 @@ theorem Guarantees.horizons (a : Guarantees e P) (r d : ℕ) :
   apply more (a.block q i (by rw [first.accepted]; exact Option.some_ne_none _))
   exact Engine.monotone P (Nat.add_le_add ((query_len h.bits).trans
     (Nat.add_le_add_left (by unfold Uniform.inputSize; omega) _)) le.le)
+
+/-- The same query-only machine under TB-98's geometry on the supplied
+launch. The growth polynomial is fixed before choosing date and precision. -/
+theorem Guarantees.recurrent (a : Guarantees e P) (q : Query) (σ : ℚ)
+    (pos : ∀ i, 0 < q.m i) (apart : ∀ i j, i ≠ j → 0 < q.square i j)
+    (geom : ReturnCell.Geometry q σ) :
+    ∃ Q : ℕ[X], ∀ T p, (ReturnCell.ask q T p).σ = σ →
+      Answered e (ReturnCell.ask q T p)
+        (Q.eval (T.num.natAbs.size + T.den.size + 1 + p + 1)) := by
+  obtain ⟨B,promise⟩ := geom.promised pos apart
+  obtain ⟨W,w⟩ := a.horizons 9 2
+  refine ⟨W.comp (C B+X),fun T p sign => ?_⟩
+  rw [eval_comp,eval_add,eval_C,eval_X]
+  simpa only [Uniform.inputSize,Uniform.dateBits,ReturnCell.ask,add_assoc] using
+    w B _ (promise T p sign)
 
 theorem Guarantees.transfer (a : Guarantees e P)
     {A : PredictionTarget.Algorithm} {Q : ℕ[X]} {B : ℕ} {μ T : ℚ}

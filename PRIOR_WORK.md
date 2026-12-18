@@ -482,6 +482,13 @@ certificates, to transfer the R16c date range to that same machine.
 schedule explains why fixed-date polynomial time alone cannot give
 the growing-date result.
 
+After integrating TB-98, `ReturnCell.Geometry.promised` supplies
+`Uniform.Promised 9 2` for the given launch and direction with one
+height before all dates and precisions. `Guarantees.recurrent`
+specializes the same machine to these hypotheses. TB-98's separate
+inertial program also handles geometry given only after centering;
+our direct specialization assumes geometry on the supplied query.
+
 ## TB-117 · Exact endpoint tables at fixed dates
 
 **Before implementation, 18 December 2026.** Can the same signed

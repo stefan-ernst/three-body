@@ -45,7 +45,8 @@ polynomial bounding the sum of binary table lengths over all levels and
 attempts through that stop, for every precision on a fixed ordinary query.
 [Direct](contracts/Direct.lean) checks actual TM2 time for R20i, all
 reachable terminal configurations, joint physical accuracy at every
-precision and the two implications between short runs and early block
+precision, the R16k geometric regime on the supplied query and the
+two implications between short runs and early block
 success. The [KAM suite](contracts/VerifiedGrid.lean) requires the
 same machine to meet the long-date grid bound.
 [Rigidity](contracts/Rigidity.lean)
