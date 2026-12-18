@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-127 · Read one date without bounding every tangent.** [R16w](research/R16w.md)
+drops (T) from R16g for endpoint cost on paper. Keep the analytic
+closure, real growth and high-order dyadic test (J), with a shape-only
+option at nonzero spin. [Lean](ThreeBody/ReturnAddress.lean) checks
+the signed answer inside a longer table. Near spatial five-tori the
+variation left after subtracting the action-dependent phase shear is
+`O(H⁻¹⁷)` relative to identity in normal coordinates. Can real growth
+control the high-order test? [Comparison](PRIOR_WORK.md#tb-127--shape-variations-on-a-fixed-doubling-mesh).
+
 **TB-128 · Rotations beat mesh rounding.** [R22](research/R22.md)
 connects cubic coincidence lattices to the [R16d](research/R16d.md)
 prediction radius. On paper the same exact grid gets within
