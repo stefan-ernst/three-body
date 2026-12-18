@@ -513,6 +513,110 @@ theorem affine_circuit_size_five (a b : ℚ) (n : ℕ) :
     ∃ e : Expr, e.poly = iteratePol (affinePoly a b) n ∧ e.size = 5 :=
   ⟨affineExpr a b n, affineExpr_poly a b n, affineExpr_size a b n⟩
 
+
+section SharedCircuit
+
+/-- A binary gate reading two current registers and writing one register. -/
+inductive GateKind where
+  | add
+  | mul
+
+structure Gate (w : ℕ) where
+  target : Fin w
+  left : Fin w
+  right : Fin w
+  kind : GateKind
+
+noncomputable def applyGate {w : ℕ} (g : Gate w) (s : Fin w → Polynomial ℚ) :
+    Fin w → Polynomial ℚ :=
+  fun i =>
+    if i = g.target then
+      match g.kind with
+      | .add => s g.left + s g.right
+      | .mul => s g.left * s g.right
+    else s i
+
+noncomputable def runGates {w : ℕ} (gs : List (Gate w))
+    (s : Fin w → Polynomial ℚ) : Fin w → Polynomial ℚ :=
+  gs.foldl (fun s g => applyGate g s) s
+
+/-- Shared-register circuits preserve the degree bound `2^(gates + start)`. -/
+theorem runGates_degree {w : ℕ} (gs : List (Gate w))
+    (s : Fin w → Polynomial ℚ) (k : ℕ)
+    (h : ∀ i, (s i).natDegree ≤ 2 ^ k) :
+    ∀ i, (runGates gs s i).natDegree ≤ 2 ^ (k + gs.length) := by
+  induction gs generalizing s k with
+  | nil =>
+    intro i
+    simpa [runGates] using h i
+  | cons g gs ih =>
+    have hstep : ∀ i, (applyGate g s i).natDegree ≤ 2 ^ (k + 1) := by
+      intro i
+      unfold applyGate
+      by_cases hit : i = g.target
+      · rw [if_pos hit]
+        cases g.kind <;> simp only
+        · exact (natDegree_add_le _ _).trans (by
+            have h1 := h g.left
+            have h2 := h g.right
+            calc max (s g.left).natDegree (s g.right).natDegree
+                ≤ 2 ^ k + 2 ^ k := max_le (h1.trans (Nat.le_add_right _ _))
+                  (h2.trans (Nat.le_add_right _ _))
+              _ = 2 ^ (k + 1) := by rw [pow_succ]; ring)
+        · exact (natDegree_mul_le).trans (by
+            have h1 := h g.left
+            have h2 := h g.right
+            calc (s g.left).natDegree + (s g.right).natDegree
+                ≤ 2 ^ k + 2 ^ k := add_le_add h1 h2
+              _ = 2 ^ (k + 1) := by rw [pow_succ]; ring)
+      · rw [if_neg hit]
+        exact (h i).trans (Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) (by omega))
+    have hk := ih (applyGate g s) (k + 1) hstep
+    intro i
+    have hlen : k + (g :: gs).length = (k + 1) + gs.length := by simp; omega
+    rw [hlen]
+    exact hk i
+
+/-- Any shared-register circuit computing the `N`-fold iterate of a
+degree at least two univariate polynomial has at least `N` gates. -/
+theorem dag_circuit_size_ge_iterate {p : Polynomial ℚ}
+    (hd : 2 ≤ p.natDegree) (N : ℕ) {w : ℕ}
+    (gs : List (Gate w)) (init : Fin w → Polynomial ℚ)
+    (hinit : ∀ i, (init i).natDegree ≤ 1) (out : Fin w)
+    (hout : runGates gs init out = iteratePol p N) :
+    N ≤ gs.length := by
+  have hdeg := runGates_degree gs init 0 (by simpa using hinit) out
+  rw [hout, iteratePol_natDegree] at hdeg
+  simp only [Nat.zero_add] at hdeg
+  by_contra hlt
+  have hN : gs.length < N := Nat.lt_of_not_ge hlt
+  have hpow : 2 ^ N ≤ p.natDegree ^ N := Nat.pow_le_pow_left hd N
+  have hstrict : 2 ^ gs.length < 2 ^ N :=
+    Nat.pow_lt_pow_right (by norm_num : 1 < 2) hN
+  omega
+
+/-- Shared-register circuit bound for the scalar quadratic guard. -/
+theorem dag_circuit_size_ge_guard {p : Polynomial ℚ}
+    (hd : 2 ≤ p.natDegree) {e : ℕ} (he : 0 < e) (j : ℕ) {w : ℕ}
+    (gs : List (Gate w)) (init : Fin w → Polynomial ℚ)
+    (hinit : ∀ i, (init i).natDegree ≤ 1) (out : Fin w)
+    (hout : runGates gs init out = guardPol p e (j + 1)) :
+    j ≤ gs.length := by
+  have hdeg := runGates_degree gs init 0 (by simpa using hinit) out
+  rw [hout, guardPol_natDegree_succ p e j hd he] at hdeg
+  simp only [Nat.zero_add] at hdeg
+  by_contra hlt
+  have hj : gs.length < j := Nat.lt_of_not_ge hlt
+  have hpow : 2 ^ j ≤ p.natDegree ^ j := Nat.pow_le_pow_left hd j
+  have he1 : 1 ≤ e := he
+  have hmul : p.natDegree ^ j ≤ e * p.natDegree ^ j := by
+    simpa using Nat.mul_le_mul_right (p.natDegree ^ j) he1
+  have hstrict : 2 ^ gs.length < 2 ^ j :=
+    Nat.pow_lt_pow_right (by norm_num : 1 < 2) hj
+  omega
+
+end SharedCircuit
+
 end
 end CircuitDegree
 

@@ -50,11 +50,14 @@ inside the same `Map`/`Poly` representation. Prove in Lean that
 `EndpointSquare.build` has at least `2^(2^(2^j))` syntactic terms
 after `j+1` squarings, and its safety observable with exponent `e`
 has at least `2^(e * 2^(2^j - 1))` terms. For any univariate polynomial over `ℚ` of degree at least two, any
-arithmetic expression computing its `N`-fold composition has at least
-`N` nodes, and the additive guard polynomial of degree
-`e * d^j` also needs at least `j` nodes (`circuit_size_ge_iterate`,
-`guardPol_natDegree_succ`, `circuit_size_ge_guard`). This rules out
-uniform polynomial list-size and symbolic arithmetic-circuit
+expression tree computing its `N`-fold composition has at least `N`
+nodes, and the additive guard polynomial of degree `e * d^j` also
+needs at least `j` nodes (`circuit_size_ge_iterate`,
+`guardPol_natDegree_succ`, `circuit_size_ge_guard`). A separate
+shared-register DAG circuit induction (`runGates_degree`) gives the
+same gate lower bounds without double-counting shared gates
+(`dag_circuit_size_ge_iterate`, `dag_circuit_size_ge_guard`). This
+rules out uniform polynomial list-size and symbolic circuit
 compression for the scalar map and its guard, but not launch-specific
 evaluation, analytic compression, or the Newtonian endpoint search
 itself. The degree-two threshold is sharp in node count: affine maps
