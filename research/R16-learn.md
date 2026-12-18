@@ -9,6 +9,14 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
+**Version 6, 18 December 2026.** [Section 10](#10-running-the-trial-on-six-bit-stacks)
+proves costs on the finite binary machine for the trial control,
+budget decoding and scalar fields. The three execution proofs in
+[Trial.assemble](../ThreeBody/BlockPack.lean) remain open.
+
+**[Version 5, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/78f3812f7c8baae47295d4ce2257fb162b3f320a/research/R16-learn.md#9-binary-interface-and-the-scheduler).**
+The total encoded output length through acceptance is polynomial.
+
 **[Version 4, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/6a4e04ca90939c301d8baa570c048ef4b5e7d12f/research/R16-learn.md).** [Uniform.search](../ThreeBody/BlockUniform.lean)
 proves that the query-only program returns a passing certificate in a
 polynomial number of attempts, uniformly over the family in §8. Its
@@ -369,11 +377,72 @@ rejections and one success each take at most `m`. `Engine.compose`
 combines this with §8 **conditional on** a polynomial-time TM2
 implementation of one trial.
 
+## 10. Running the trial on six bit stacks
+
+[Code.Runs](../ThreeBody/BlockCode.lean) measures `TM2.step` directly
+by `EvalsToInTime`, for any linking of a subroutine into a larger
+program that supplies its instructions and return address. There are
+six stacks with alphabet `Bool`. The local state is `Option Bool`.
+Sequencing takes a disjoint sum of finite label types; the pop
+instruction branches on empty, false or true and resets the local
+state before entering the chosen code. A loop jumps back to that
+instruction. Each test, including the final one, is charged.
+
+* [Scan.query](../ThreeBody/BlockScan.lean) traverses the exact
+  query prefix in linear time. It processes each sign bit, counts
+  each magnitude's length, and consumes that many bits before moving
+  on. [Scan.list](../ThreeBody/BlockList.lean) handles runtime lengths.
+  [Acts](../ThreeBody/BlockMove.lean) allows arbitrary suffixes on
+  **all six** stacks. Saving a prefix pushes its bits in reverse and
+  a matching tally. Restoration costs `3L+2` for `L` bits.
+* [Fast](../ThreeBody/BlockFast.lean) requires a single finite program
+  and one polynomial in input length bounding both time and output
+  length. [Fast.iterate](../ThreeBody/BlockLoop.lean) takes a unary
+  count `n`, a state transition and a polynomial bound on **every**
+  intermediate state's length. After initialization, `n` rounds of
+  cost at most `m` take at most `1+(6n+5)+n(1+m)+2` steps.
+* [Budget.decode](../ThreeBody/BlockDecode.lean) implements the eight
+  `Nat.unpair` calls of `Search.decode` without a square-root primitive.
+  Walk through pairs in increasing `Nat.pair` order. Below the diagonal
+  `x<y`, increment `x` until the next point would be diagonal, then
+  go to `(y,0)`. For `y<x` increment `y`; from `(x,x)` go to `(0,x+1)`.
+  `Budget.increment` proves that each step increases the index by one.
+  At step `i` each coordinate is at most `i`. This is polynomial in
+  the **unary** counter length; the argument does not apply to the
+  binary numerators and denominators.
+* [Budget.emit](../ThreeBody/BlockDyadic.lean) writes `r,δ,M,ε,B` as
+  reduced rationals. Prepending `k` low zero bits to the nonzero
+  magnitude `m` gives `m·2^k`. This covers the positive powers and
+  denominators needed here, including the factors of `16`.
+  [Trial.size](../ThreeBody/BlockTrial.lean) bounds candidate length
+  polynomially in the actual decoded input length on **all** trials,
+  using the reverse bound from input length to rational heights.
+
+[Trial.assemble](../ThreeBody/BlockPack.lean) puts these pieces together
+conditionally. It writes the exact `candidate` format by producing the
+right part under a saved copy of the input, then replacing that copy
+by the left part. This avoids scanning an unknown-width output. The
+readout may recompute the columns; success recomputes the certificate
+for output. These are fixed multiplicities. The [linker](../ThreeBody/BlockLink.lean)
+gathers the counter, dispatches on the returned bit, restores the
+original counter and query on rejection, and consumes the tag before
+halting on success. With `L` query bits plus counter marks and a
+prefix-program time bound `p`, `Trial.compile` charges
+`p(L+1)+4L+7` steps, including the return instruction.
+
 ## Remaining implication
 
-Exhibit `e : Binary.Engine` and `p : ℕ[X]` and prove `e.Trial p` for
-the actual `Search.trial` and `BlockCheck.check`. In particular the
-height and length bounds do not count normalization, indexing, table
-materialization, parsing, serialization or execution of the recursive
-control on the finite stacks. The scheduler reduction is not a proof
-of that obligation.
+`Trial.assemble` still needs three programs, each with a polynomial
+step bound in the length of the query and nine unary budgets:
+
+1. `Trial.Columns`: from those inputs write the actual `Y,A,K` arrays,
+   including radical initialization, the adaptive learner, exact
+   solves, rounding, cache management and dense trace compilation.
+2. `Trial.Readout`: from the query, cell count exponent, depth and
+   arrays, write the 18 rounded physical components.
+3. `Trial.Verifier`: from just the query and built certificate return
+   the success bit of `BlockCheck.check`, including on failed attempts.
+
+The operand bounds of §7 do not pay for general rational arithmetic,
+indexing or execution of these algorithms. Until all three proofs
+are supplied, polynomial bit time remains open.

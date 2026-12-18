@@ -163,6 +163,30 @@ to a trial subroutine, with one push and jump per failure. Realizing
 that subroutine in TM2 is an open requirement, not an assumption
 of the uniform success or serialization theorems.
 
+**Single trial, before implementation.** In the pinned
+[TM2.stepAux](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/TuringMachine/StackTuringMachine.lean#L159-L172)
+a pop returns `Option Bool` and consumes the head even when the bit
+is false. `goto` ends a step. `Reaches` alone loses the time bound;
+use `EvalsToInTime.trans` on arbitrary continuations, with finite sums
+of labels for sequencing and a back edge for iteration. Prove the
+wire operations on arbitrary stack suffixes so a nested call cannot
+destroy saved values. For the unary trial counter, the pinned
+[Nat.pair](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Pairing.lean#L35-L72)
+and `unpair_pair` permit a sequential walk through square shells,
+avoiding an unpriced square root. This argument only applies to a
+unary index. The binary arithmetic of the learner still needs its
+own bounds. The foundation pin has no TM2 execution proof.
+
+**Result.** [The six-stack program](research/R16-learn.md#10-running-the-trial-on-six-bit-stacks)
+uses `EvalsToInTime` directly, with finite labels, three local states
+and six binary alphabets. It charges prefix movement, iteration, the
+actual `Search.decode`, scalar serialization and scheduler returns.
+The square-shell proof uses the unary input length as planned. The
+remaining [Trial.assemble](ThreeBody/BlockPack.lean) premises are
+execution proofs for the columns, readout and verifier. In particular
+neither the linear scan of a rational nor the positive dyadic shift
+proves general normalized rational arithmetic. See TB-70 comment 6567.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
