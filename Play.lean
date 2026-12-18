@@ -31,7 +31,7 @@ import ThreeBody.PhaseExample
 import ThreeBody.PinnedTorus
 import ThreeBody.PlanetaryBlocks
 import ThreeBody.Prediction
-import ThreeBody.PredictionLaunch
+import ThreeBody.PredictionRange
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
@@ -216,6 +216,13 @@ open ThreeBody
 #print axioms PredictionTarget.interval_of_checks
 #print axioms PredictionTarget.of_local_family
 #print axioms PredictionTarget.of_spatial_family
+#print PredictionTarget.Algorithm
+#check PredictionTarget.of_horizons
+#print axioms PredictionTarget.Fixed.promised
+#print axioms PredictionTarget.paid_search
+#print axioms PredictionTarget.Cells.arc_bound
+#print axioms PredictionTarget.quadratic_budget
+#print axioms PredictionTarget.of_horizons
 
 #print axioms TorusBlocks.fiber_iff
 #print axioms TorusBlocks.finite_fiber

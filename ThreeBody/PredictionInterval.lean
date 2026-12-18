@@ -15,10 +15,10 @@ open BlockArc BlockCheck Spatial Spatial.Clip Set
 def TrialBound (C : ℕ) (T : ℚ) (c : Candidate) : Prop :=
   ∀ i, |c.sample |T| i| ≤ (C : ℚ)
 
-theorem graph_bound {q : Query} {c : Candidate} {C : ℕ}
-    (ok : check q c = some c.answer) (small : TrialBound C q.T c)
+theorem graph_close {q : Query} {c : Candidate}
+    (ok : check q c = some c.answer)
     {x v : Path 3} (arc : Arc q.input x v q.T) :
-    ‖graph (x q.T) (v q.T)‖ ≤ (C : ℝ) + 1 := by
+    ‖graph (x q.T) (v q.T) - c.cores.state c.rate |(q.T:ℝ)|‖ ≤ 1 := by
   obtain ⟨⟨date,_,rad,_⟩,_,_,_,⟨cert⟩⟩ := evidence q c ok
   have ht : |(q.T : ℝ)| ∈ Icc 0 (c.horizon : ℝ) :=
     ⟨abs_nonneg _,by exact_mod_cast date⟩
@@ -30,18 +30,39 @@ theorem graph_bound {q : Query} {c : Candidate} {C : ℕ}
     · have f := (arc_iff (le_of_not_gt h)).mp arc
       simp only [abs_of_nonneg (le_of_not_gt h),decide_eq_false h] at cert ht ⊢
       simpa [trace,sign] using cert.track ht f
-  have trial : ‖c.cores.state c.rate |(q.T:ℝ)|‖ ≤ (C : ℝ) := by
-    apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
-    intro i
-    rw [Real.norm_eq_abs,← Rat.cast_abs,← sample_eq c _ (abs_nonneg _)]
-    exact_mod_cast small i
   have r : (c.r:ℝ) ≤ 1 := by
     have h : q.tolerance ≤ 1 := by
       rw [Query.tolerance,div_le_iff₀ (by positivity)]
       linarith [one_le_pow₀ (show (1:ℚ) ≤ 2 by decide) (n := q.p)]
     exact_mod_cast rad.trans h
+  exact close.le.trans r
+
+theorem trial_iff {C : ℕ} {T : ℚ} {c : Candidate} :
+    TrialBound C T c ↔ ‖c.cores.state c.rate |(T:ℝ)|‖ ≤ (C : ℝ) := by
+  rw [pi_norm_le_iff_of_nonneg (by positivity)]
+  unfold TrialBound
+  apply forall_congr'
+  intro i
+  rw [Real.norm_eq_abs,← Rat.cast_abs,← sample_eq c _ (abs_nonneg _)]
+  norm_cast
+
+theorem graph_bound {q : Query} {c : Candidate} {C : ℕ}
+    (ok : check q c = some c.answer) (small : TrialBound C q.T c)
+    {x v : Path 3} (arc : Arc q.input x v q.T) :
+    ‖graph (x q.T) (v q.T)‖ ≤ (C : ℝ) + 1 := by
   rw [add_comm]
-  exact (norm_le_norm_sub_add _ _).trans (add_le_add (close.le.trans r) trial)
+  exact (norm_le_norm_sub_add _ _).trans (add_le_add (graph_close ok arc) (trial_iff.mp small))
+
+/-- The first acceptance can precede the index used to prove success.
+No bound on that earlier candidate's parameters is needed here. -/
+theorem trial_of_arc {q : Query} {c : Candidate} {C : ℕ}
+    (ok : check q c = some c.answer)
+    {x v : Path 3} (arc : Arc q.input x v q.T)
+    (small : ‖graph (x q.T) (v q.T)‖ ≤ (C : ℝ)) : TrialBound (C+1) q.T c := by
+  have e := graph_close ok arc
+  rw [norm_sub_rev] at e
+  rw [trial_iff,Nat.cast_add,Nat.cast_one,add_comm]
+  exact (norm_le_norm_sub_add _ _).trans (add_le_add e small)
 
 private theorem real_bound {H M : ℝ} {x v : Path 3} {m : Body → ℝ}
     (pos : 0 < H) (s : Solves m (Icc (-H) H) x v)

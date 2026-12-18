@@ -116,6 +116,50 @@ local construction theorem. Neither CP's measure statement nor TB-70's
 first-row fit supplies this construction. The grid horizon
 `2^⌊B/5⌋` remains conditional; no R16d machine bound is proved.
 
+**Version 2 plan before implementation.** [TB-68 `80a88d2`](https://github.com/stefan-ernst/three-body/blob/80a88d2d9199781687fb45886b4fd071b677bf3c/ThreeBody/ChartPromise.lean)
+and [TB-70 `78f3812`](https://github.com/stefan-ernst/three-body/blob/78f3812f7c8baae47295d4ce2257fb162b3f320a/research/R16-learn.md#9-binary-interface-and-the-scheduler)
+now provide the chart and search interfaces. Use the actual binary
+`Wire` encodings of the centered rational launch (recoverable relative
+coordinates), unary precision and full answer-bearing `Candidate` in
+place of v1's independent tapes. Charge `Engine.compose` for the search
+including every check, `query_len` for input and `Binary.written` for
+all output lengths. `Trial` is an open all-input TM2 implementation
+obligation. Use `Grid.bits`, rational divisibility and `Bits` arithmetic
+to pay for centering as a linear increase of the launch height.
+
+There is a scale mismatch: `H⁴` times distance small does not give
+TB-68's `H⁻⁴` **tracking** allowance after `O(H)` drift. Use the exact
+mesh bound and `H⁵ ≤ 2ᴮ` before counting by `PlanetaryBlocks.fraction`.
+Use the TB-68 tube at the tracked graph point, Cauchy on the inner
+half-ball and Mathlib `fc4f59e5` [convex mean value](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/MeanValue.lean)
+to derive TB-70's enlarged-zone Lipschitz bound, not only the small
+start-ball estimate. Leave the one-cell construction to TB-74. For
+the *first* accepted trial, rather than the theoretical good index,
+bound samples by reversing the TB-69 tracking inequality on a bounded
+ordinary arc. The pin's `spatial_series` still supplies neither these
+tubes nor machine execution.
+
+**Refinement.** TB-74 is already deriving the enlarged-zone estimate
+and local polynomial data. Its real cell premise bounds a solution of
+the *lifted* IVP on `[0,1]`, not a Newtonian arc. Use Mathlib's
+[`ODE_solution_unique_of_mem_Icc_right`](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/ODE/ExistUnique.lean)
+on the compact union of two images (the polynomial field is locally
+Lipschitz by `ContDiff.locallyLipschitz`). Compare the signed `trace_deriv`
+of the arc supplied by TB-69 cell by cell, stopping with a possibly
+partial cell. This avoids assuming a second physical solution or a
+global graph bound. The induction is in the proof, not the program.
+At `n = depth + B/5`, absorb the fixed quadratic chart budget evaluated
+at `n+4t⁴` into `t⁹` for large `B`; allow fixed exponential-in-`n`
+scalar margins by taking `t ≥ (inputSize+4)²`.
+
+**Interface check.** [TB-74 `e0c1343`](https://github.com/stefan-ernst/three-body/blob/e0c134377e790cb95ae56145c82e3a9d3471827f/ThreeBody/CellVariation.lean)
+now gives both `Analytic` and `Variation` on the same data. Fix `R`
+before applying `Cell.depth`. Its `J = R·2^(6n+4m+8)` fits `2^t`
+once `R ≤ 2^n` and `(n+1)² ≤ t`. `Motion.at_mesh` has exactly the
+unit-cell normalization used above. Use `Chart.mesh_le` with equality
+in the horizon exponent. Neither result supplies `Form.Local` or
+constructs the complex tubes for the planetary family.
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,
