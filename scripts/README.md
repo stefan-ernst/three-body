@@ -33,6 +33,9 @@ The latter requires all four endpoint verifiers, including the algebraic
 constraint check, to give existence, uniqueness and joint position/velocity
 accuracy on the signed interval. The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
+The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery
+of a mixed derivative from four independent noisy samples, including a
+nonzero bilinear instance. It assumes the enclosures and derivative bounds.
 The optional external PaperLib proof remains source-scanned only by default.
 
 **Protecting a new result.** Put an independent statement in `contracts/`

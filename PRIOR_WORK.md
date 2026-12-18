@@ -23,6 +23,56 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-110 · Second derivatives from a thin endpoint fit
+
+**Before implementation, 18 December 2026.** Can [R19e §6](research/R19e.md)
+pay for the probe area from [R20c §1](research/R20c.md)'s value
+and residual fits, without assuming second-response fits?
+
+* [Wilczak–Zgliczyński §6.1, (27)](https://arxiv.org/pdf/0704.0720)
+  compose higher variations across integration steps; [CAPD](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L185-L197)
+  moves a Hessian. [Pinned BJ](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/polynomial_collapse.md)
+  bounds time-cell fits. None of these costs uses only a ladder
+  of real value relations. [EndpointConstraint.corners](ThreeBody/EndpointConstraint.lean)
+  divides by a square, [EndpointBuffer.first_jet](ThreeBody/EndpointBuffer.lean)
+  by a length. With value noise `dη` the distinction matters.
+* [R16g §§2–3](research/R16g.md) and [ReturnSource](ThreeBody/ReturnSource.lean)
+  control exact complex itineraries by suffix defects given
+  all-duration tangent control and a high-order test with
+  horizon-polynomial response bounds. [R16h §4](research/R16h.md)
+  uses uniform state fits across queries in the paired case.
+  R20c's first-response bounds can instead be `2^poly(n)`, and
+  its rational correction is a discrete map with singular derivative.
+  No inverse of that derivative is available. [R16-P](research/R16-P.md)
+  prices the two-radius expansion once an ambient tube is known.
+
+**Plan.** Use a long tangent and a short transverse increment on
+one ladder, enclosing the whole rectangle rather than assuming the
+unknown carrier is testable. Separately use analytic approximants of
+the dyadic maps, linearized about real cuts, and transport their
+defects from the source. Check if a real mesh tangent bound suffices
+to recover a fixed reserve for both normal directions; derive that
+bound from state width when it holds across queries. Distinguish
+this from the open single-ladder implication and from TB-107's
+question about omitting first-response width.
+
+**Result and recheck.** [R19f §2](research/R19f.md#2-more-area-on-one-ladder)
+encloses a rectangle of sides `r,r²` in a tube of thickness
+`O(r²)` when one direction is tangent. The noise is divided by
+`r³`, leaving a positive power of the tube radius after paying
+for the normal remainder. The ambient reset still uses short
+chords. This is an endpoint calculation, unlike stepwise jet
+propagation in (27). For two transverse directions, §§3–4 use
+R16g's source telescope with a cutoff-independent bound on the
+Taylor polynomials, then R19e's fixed reserve. This requires
+polynomial-in-`n` real tangent growth at **all mesh lengths**,
+implied by uniform state width across rational dates, not given
+by multiplying the individual ladder bounds. It retains the
+dyadic residual fits even when there is no paired reduction.
+[Lean](ThreeBody/EndpointArea.lean) covers mixed area, pairing
+and normal propagation with given subproduct bounds. The complex
+extension, physical application and cost analysis are on paper.
+
 ## TB-105 · Local probe domains from a coarse endpoint proof
 
 **Before implementation, 18 December 2026.** Can [R19d](research/R19d.md)

@@ -21,6 +21,7 @@ import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
+import ThreeBody.EndpointArea
 import ThreeBody.EndpointBuffer
 import ThreeBody.EndpointChart
 import ThreeBody.EndpointConstraint
@@ -142,6 +143,11 @@ open ThreeBody
 #print axioms EndpointConstraint.double
 #print axioms EndpointConstraint.mixed
 #print axioms EndpointConstraint.corners
+#print axioms EndpointConstraint.rectangle
+#print axioms EndpointArea.reach
+#print axioms EndpointArea.mixed
+#print axioms EndpointArea.paired
+#print axioms EndpointArea.tube
 #print axioms EndpointConstraint.tangent
 #print axioms EndpointConstraint.symmetric
 #print axioms EndpointConstraint.reproduce
