@@ -81,7 +81,8 @@ theorem send (hy : y ∈ V) (hz : z ∈ V) {v : ℕ → M} {j : ℕ → ℕ} {u 
       atTop (𝓝 (dual D (obs (A x) x z) (D (obs (A x) x y) u))) := by
   let P := A x
   have read := (eventually_mem_set.mpr (a.opened.mem_nhds hy)).mono a.read
-  obtain ⟨γ,w,C,hc,left,right,src,der⟩ := ShiftTest.Patch.segment paths hl t (a.back y hy) read lim
+  obtain ⟨γ,w,C,hc,left,right,src,der⟩ := ShiftTest.Patch.segment hl
+    (Eventually.of_forall fun b => paths b y) t (a.back y hy) read lim
   have dst : Tendsto (fun q : ℕ × ℝ => S^[j q.1] (γ q.1 q.2)) strip (𝓝 z) := by
     let _ := R.group
     let _ := R.topological

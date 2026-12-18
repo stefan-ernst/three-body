@@ -20,10 +20,11 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 private def mixed (f : E → ℂ) (x : E) (j : ℕ) : E [×j]→L[ℂ] ℂ :=
   (j.factorial : ℂ)⁻¹ • iteratedFDeriv ℂ j f x
 
-private theorem mixed_bound {f : E → ℂ} {x : E} {M : ℝ} (hm : 0 ≤ M)
+theorem mixed_bound {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
+    {f : E → F} {x : E} {M : ℝ} (hm : 0 ≤ M)
     (hol : AnalyticOnNhd ℂ f (closedBall x 1))
     (bd : ∀ y ∈ closedBall x 1, ‖f y‖ ≤ M) (j : ℕ) :
-    ‖mixed f x j‖ ≤ M * (Real.exp 1 * (Real.exp 1)^j) := by
+    ‖(j.factorial : ℂ)⁻¹ • iteratedFDeriv ℂ j f x‖ ≤ M * (Real.exp 1 * (Real.exp 1)^j) := by
   have room : (j:ℝ) * (1 / (j+1:ℝ)) ≤ 1 := by
     rw [← div_eq_mul_one_div,div_le_one (by positivity)]
     linarith
@@ -32,7 +33,7 @@ private theorem mixed_bound {f : E → ℂ} {x : E} {M : ℝ} (hm : 0 ≤ M)
   have s := Real.pow_div_factorial_le_exp (j+1:ℝ) (by positivity) j
   have ej : Real.exp j = Real.exp 1 ^ j := by rw [← Real.exp_nat_mul,mul_one]
   rw [Real.exp_add,ej,mul_comm _ (Real.exp 1)] at s
-  rw [mixed,norm_smul,norm_inv,Complex.norm_natCast]
+  rw [norm_smul,norm_inv,Complex.norm_natCast]
   apply (mul_le_mul_of_nonneg_left e (by positivity : 0 ≤ (j.factorial:ℝ)⁻¹)).trans
   convert mul_le_mul_of_nonneg_left s hm using 1
   ring
