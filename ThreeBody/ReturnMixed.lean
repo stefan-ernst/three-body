@@ -34,7 +34,7 @@ theorem finish {E : Type} [TopologicalSpace E] {z : ℕ × ℝ → E} {x : E}
     (a : Tendsto z strip (𝓝 x)) : Tendsto (fun n => z (n,1)) atTop (𝓝 x) :=
   a.comp (tendsto_id.prodMk (tendsto_principal.mpr (Eventually.of_forall fun _ => by simp)))
 
-theorem integrate {c d w : ℕ → ℝ → Five} {D : ℕ → ℝ → Matrix5}
+theorem integrate {scale : ℕ → ℝ} {c d w : ℕ → ℝ → Five} {D : ℕ → ℝ → Matrix5}
     {μ : ℕ → ℝ} {N : Matrix5} {C : ℝ} (hc : 0 < C)
     (diff : ∀ᶠ p in strip,
       HasDerivWithinAt (c p.1) (w p.1 p.2) (Icc 0 1) p.2 ∧

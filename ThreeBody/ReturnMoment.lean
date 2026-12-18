@@ -11,7 +11,8 @@ allows unresolved inputs and costs only a vanishing error per visit. -/
 namespace ThreeBody.ReturnRows.Series
 open BlockArc PredictionTarget Filter Topology Metric Finset
 
-def Cancels {k : ℕ} (u : Fin k → Five) (v : Fin k → Z) (C : ℝ) : Prop :=
+def Cancels {k : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (u : Fin k → Five) (v : Fin k → E) (C : ℝ) : Prop :=
   ∀ (c : Fin k → ℝ) (ε : ℝ), 0 ≤ ε → (∀ i, |c i| ≤ 2^k * ε) →
     (∀ n ≤ k, ∀ b : Fin n → Fin 5, |∑ i, c i * ∏ t, u i (b t)| ≤ ε) →
     ‖∑ i, c i • v i‖ ≤ C * ε
@@ -124,13 +125,16 @@ variable {M : Set Z} {S : M → M} {x : M} {P : Rows5}
 
 /-- At level k use only the first k starts, lags through k, and moments
 through degree k. Lists may repeat indices. -/
-def Moments (S : M → M) (x : M) (P : Rows5) : Prop :=
+def Tests (S : M → M) (x : M) (P : Rows5) (data : ℕ → ℕ → Z) : Prop :=
   ∃ (V : Set M) (C : ℝ), V ∈ 𝓝 x ∧ 0 ≤ C ∧ ∀ (k : ℕ) (i : Fin k → Fin k),
     (∀ a, S^[(i a).val] x ∈ V) → ∀ j ≤ k,
-    Cancels (fun a => obs P x (S^[(i a).val] x)) (fun a => (S^[j] (S^[(i a).val] x)).val) C
+    Cancels (fun a => obs P x (S^[(i a).val] x)) (fun a => data (i a).val j) C
+
+def Moments (S : M → M) (x : M) (P : Rows5) : Prop :=
+  Tests S x P (fun i j => (S^[j] (S^[i] x)).val)
 
 open Moment in
-theorem Moments.windows (h : Moments S x P) : Windows S x P := by
+theorem Tests.fits {data : ℕ → ℕ → Z} (h : Tests S x P data) : Fits S x P data := by
   classical
   obtain ⟨V,C,hv,hc,test⟩ := h
   refine ⟨V,C,hv,hc,fun l j => ?_⟩
@@ -158,5 +162,7 @@ theorem Moments.windows (h : Moments S x P) : Windows S x P := by
   have e := fits b ⟨a,by omega⟩
   simp only [i,ite_eq_left mem] at e
   exact e.trans small.le
+
+theorem Moments.windows (h : Moments S x P) : Windows S x P := Tests.fits h
 
 end ThreeBody.ReturnRows.Series

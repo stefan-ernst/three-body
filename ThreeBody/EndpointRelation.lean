@@ -282,7 +282,8 @@ private theorem triangle (a b c : E) : ‖a - c‖ ≤ ‖a - b‖ + ‖b - c‖
 /-- The actual fit test has no reference map: `P` is the previous
 pullback, `Q` the proposed replacement. The difference is evaluated
 at the allowed middle point before taking a norm. -/
-theorem join (matchRight : ‖F w - P y‖ ≤ r) (fit : ‖P y - Q x‖ ≤ η) :
+theorem join {α : Type} {F P Q : α → E} {w y x : α}
+    (matchRight : ‖F w - P y‖ ≤ r) (fit : ‖P y - Q x‖ ≤ η) :
     ‖F w - Q x‖ ≤ r + η :=
   (triangle _ (P y) _).trans (add_le_add matchRight fit)
 

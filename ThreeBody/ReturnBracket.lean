@@ -17,7 +17,7 @@ variable {M : Set Z} {p : Body → ℚ} {h : ℚ} {S : M → M} {x y : M} {k : �
 
 include hl
 
-theorem segment (links : Links y L) {z : ℕ → M} (t : Tendsto z atTop (𝓝 y))
+theorem segment {scale : ℕ → ℝ} (links : Links y L) {z : ℕ → M} (t : Tendsto z atTop (𝓝 y))
     (back : AnalyticAt ℝ G (obs P x y)) (read : ∀ᶠ w in 𝓝 y, G (obs P x w) = w.val)
     {u : Five} (lim : Tendsto (fun n => scale n • (obs P x (z n) - obs P x y)) atTop (𝓝 u)) :
     ∃ (γ : ℕ → ℝ → M) (w : ℕ → ℝ → Z) (C : ℝ), 0 < C ∧

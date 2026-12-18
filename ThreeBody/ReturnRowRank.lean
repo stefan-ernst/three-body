@@ -33,7 +33,7 @@ private def cone (M : Set Z) : Set (M × Z) :=
 private def push (p : Body → ℚ) (h : ℚ) (S : M → M) (z : M × Z) : M × Z :=
   (S z.1, fderiv ℝ (realStep p h) z.1 z.2)
 
-private theorem Mesh.nocollapse (m : Mesh p h S k) (y : M) (v : Z)
+theorem Mesh.nocollapse (m : Mesh p h S k) (y : M) (v : Z)
     (eq : fderiv ℝ (realStep p h) y v = 0) : v = 0 := by
   have back : AnalyticAt ℝ (realStep p (-h)) (realStep p h y) := by
     rw [m.step]; exact analyticStep (opposite m.safe) (m.small _).le

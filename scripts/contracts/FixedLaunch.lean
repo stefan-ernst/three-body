@@ -1,4 +1,4 @@
-import ThreeBody.ReturnCancellation
+import ThreeBody.ReturnColumns
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -642,4 +642,60 @@ theorem shared (pos : ∀ i, 0 < q.m i) (h : MomentReturns q σ) : CommonFit q �
 theorem binary : Inertial MomentReturns := ReturnRows.moments_predict
 
 end MomentInput
+
+namespace ProbeInput
+open ReturnRows PredictionTarget
+
+variable {M : Set Z} (S : M → M) (x : M) (P : Z →L[ℝ] Five)
+  (p : Body → ℚ) (h : ℚ) (U : Fin 5 → Z)
+
+-- Three projected launch variations, no lag and no tests away from launch.
+def Test : Prop :=
+  ∀ b : Fin 5, b ≠ 0 → b ≠ 1 → ∃ (r : ℝ) (V : Set M) (C : ℝ),
+    0 < r ∧ V ∈ 𝓝 x ∧ 0 ≤ C ∧ ∀ (l : ℕ) (i : Fin l → Fin l),
+    (∀ a, S^[(i a).val] x ∈ V) → ∀ (c : Fin l → ℝ) (ε : ℝ), 0 ≤ ε →
+    (∀ a, |c a| ≤ 2^l * ε) →
+    (∀ n ≤ l, ∀ w : Fin n → Fin 5,
+      |∑ a, c a * ∏ t, (r • P ((S^[(i a).val] x).val - x.val)) (w t)| ≤ ε) →
+    ‖∑ a, c a • P (fderiv ℝ (samples p h (i a).val) x.val (U b))‖ ≤ C * ε
+
+theorem from_three {k : ℕ} (m : Mesh p h S k) (cut : Cut S x P)
+    (axes : ∀ b, P (U b) = Pi.single b 1)
+    (tangent : ∀ b, ∃ (j : ℕ → ℕ) (s : ℕ → ℝ), (∀ n, 0 ≤ s n) ∧
+      Tendsto (fun n => S^[j n] x) atTop (𝓝 x) ∧
+      Tendsto (fun n => s n • ((S^[j n] x).val-x.val)) atTop (𝓝 (U b)))
+    (time : U 0 = field (fun i => (p i:ℝ)) x.val)
+    (spin : ∃ e : V3, U 1 = rotation e x.val)
+    (test : Test S x P p h U) (minimal : ∀ y : M, DenseRange (fun j : ℕ => S^[j] y)) :
+    Probes p h S x P U ∧ ∃ B : Five → Five →L[ℝ] Five, AnalyticAt ℝ B 0 ∧ B 0 = 1 ∧
+      ∀ᶠ y in 𝓝 x, ∀ j : ℕ, S^[j] x = y → ∀ b,
+        B (P (y.val-x.val)) (Pi.single b 1) = P (fderiv ℝ (samples p h j) x.val (U b)) := by
+  have a : Probes p h S x P U := ⟨cut,axes,tangent,time,spin,test⟩
+  exact ⟨a,a.frame m (minimal x)⟩
+
+theorem bound [CompactSpace M] {k : ℕ} (m : Mesh p h S k) (a : Probes p h S x P U)
+    (minimal : ∀ y : M, DenseRange (fun j : ℕ => S^[j] y)) :
+    ∃ D : ℝ, 0 < D ∧ ∀ᶠ y in 𝓝 x, ∀ j : ℕ, ∀ v, Velocity y v →
+      ‖fderiv ℝ (samples p h j) y v‖ ≤ D * ‖v‖ := by
+  obtain ⟨B,G,V,f⟩ := a.patch m (minimal x)
+  exact f.velocity m minimal
+
+variable (q : Query) (σ : ℚ)
+
+theorem from_launch [CompactSpace M] (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+    (start : x.val = graph q.input.p q.input.v) (mesh : Mesh q.m (σ/2^d) S k)
+    (spin : moment q.m x.val 2 ≠ 0) (minimal : ∀ y : M, DenseRange (fun j : ℕ => S^[j] y))
+    (L : ℝ) (hl : 1 ≤ L)
+    (links : ∀ᶠ y in 𝓝 x, ∃ (γ : ℝ → M) (u : ℝ → Z), γ 0 = x ∧ γ 1 = y ∧
+      ∀ t ∈ Icc (0:ℝ) 1, HasDerivWithinAt (fun s => (γ s).val) (u t) (Icc 0 1) t ∧
+        ‖u t‖ ≤ L * dist y x)
+    (a : Probes q.m (σ/2^d) S x P U) : ProbeReturns q σ :=
+  ⟨M,inferInstance,S,x,d,k,start,hk,hn,mesh,spin,minimal,⟨L,hl,links⟩,P,U,a⟩
+
+theorem shared (pos : ∀ i, 0 < q.m i) (a : ProbeReturns q σ) : CommonFit q σ :=
+  RealInput.shared q σ pos (a.real pos)
+
+theorem binary : Inertial ProbeReturns := ReturnRows.probes_predict
+
+end ProbeInput
 end Review

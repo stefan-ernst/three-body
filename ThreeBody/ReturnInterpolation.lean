@@ -59,13 +59,18 @@ theorem expand {f : CTrack → CZ} (hol : AnalyticOnNhd ℂ f (closedBall 0 1))
 
 variable {M : Set Z} {S : M → M} {x : M} {P : Rows5}
 
-def Windows (S : M → M) (x : M) (P : Rows5) : Prop :=
+def Fits (S : M → M) (x : M) (P : Rows5) (data : ℕ → ℕ → Z) : Prop :=
   ∃ (V : Set M) (C : ℝ), V ∈ 𝓝 x ∧ 0 ≤ C ∧ ∀ l j : ℕ, ∃ f : CTrack → CZ,
     AnalyticOnNhd ℂ f (closedBall 0 1) ∧ (∀ z ∈ closedBall 0 1, ‖f z‖ ≤ C) ∧
     ∀ i ≤ l, S^[i] x ∈ V →
-      dist (part (f (Chart.embed (obs P x (S^[i] x))))) (S^[j] (S^[i] x)).val ≤ 1/(l+1:ℝ)
+      dist (part (f (Chart.embed (obs P x (S^[i] x))))) (data i j) ≤ 1/(l+1:ℝ)
 
-theorem Windows.states (a : Windows S x P) : ∃ F, States S x P F := by
+def Windows (S : M → M) (x : M) (P : Rows5) : Prop :=
+  Fits S x P (fun i j => (S^[j] (S^[i] x)).val)
+
+theorem Fits.germ {data : ℕ → ℕ → Z} (a : Fits S x P data) :
+    ∃ F : Five → Record, AnalyticAt ℝ F 0 ∧ ∀ᶠ y in 𝓝 x, ∀ i : ℕ, S^[i] x = y →
+      ∀ j, F (obs P x y) j = data i j := by
   obtain ⟨V,C,hv,hc,h⟩ := a
   choose f hol bd hit using h
   obtain ⟨F,analytic,lim⟩ := series_limit (by positivity : 0 ≤ C * Real.exp 1) (Real.exp_pos 1)
@@ -83,6 +88,13 @@ theorem Windows.states (a : Windows S x P) : ∃ F, States S x P F := by
   filter_upwards [(eventually_ge_atTop i).filter_mono tail_le] with l hl
   rw [expand (hol l j) (mem_closedBall_zero_iff.mp small)]
   exact hit l j i hl hy
+
+theorem Windows.states (a : Windows S x P) : ∃ F, States S x P F := by
+  obtain ⟨F,h,e⟩ := Fits.germ a
+  refine ⟨F,h,?_⟩
+  filter_upwards [e] with y hy
+  rintro i rfl
+  exact hy i rfl
 
 end Series
 
