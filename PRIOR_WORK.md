@@ -287,6 +287,51 @@ analytic margins and bit work are paper proofs. [R16f](research/R16f.md)
 gives a shared approximation under different hypotheses, not the
 probe-domain discovery needed beyond these cells.
 
+## TB-114 · Signed polynomial search without a covering rate
+
+**Before implementation, 18 December 2026.** Can the scalar-guard
+idea give an executable endpoint search with termination on the
+entire ordinary rational domain, proved through readout in Lean?
+
+* [Li et al. §§3.5–6](https://arxiv.org/pdf/2206.09955) and
+  [ASK_1D](https://github.com/Navarro33/Adaptive-Spectral-Koopman-Method/blob/0a1695cebb34bab474c88ac5ccee8b4eda36a9cd/1D/funcs/ASK_1D.m#L47-L80)
+  use intermediate checkpoint states to decide when to reconstruct
+  the spectral operator. They do not prove a Newtonian continuation
+  test. The [R19](research/R19.md) occupation approach uses a global
+  cutoff. [R20e](research/R20e.md) requires quantitative coverage
+  for its efficient atlas construction.
+* At `dcfa48c`, [SpatialForecast](foundation/three-body-lean/ThreeBody/SpatialForecast.lean)
+  proves position certificates via clock inversion on a regularized
+  domain. [ClippedComplete](ThreeBody/ClippedComplete.lean) prices
+  separation at nodes. [TB-108](ThreeBody/EndpointDiscovery.lean)
+  proves conditional discovery. [CellLift](ThreeBody/CellLift.lean)
+  supplies signed Lie tails, [BlockLaunch](ThreeBody/BlockLaunch.lean)
+  executable radical bounds and [EndpointDomain](ThreeBody/EndpointDomain.lean)
+  actual continuation from local relations. None of those interfaces
+  supplies the following global rational polynomial program.
+
+**Decision.** Square a finite divided Lie polynomial by expanded
+substitution and accumulate even powers of all input coordinates
+under the same substitutions. Evaluate just the resulting map and
+one scalar at a rational launch. Bound the sensitivity of the
+whole short sum independently of truncation order by a geometric
+majorant. For completeness fix box and depth using compactness,
+then increase order. For soundness use the scalar to confine all
+implicit starts and use a growing error tube for continuation.
+Prove the rational search and both implications in Lean. No
+polynomial size bound is expected for expanded substitution.
+
+**Result and recheck.** [R20f](research/R20f.md) proves both
+directions and the common physical limit in [Lean](ThreeBody/EndpointSearch.lean).
+There is one additive even-power polynomial per lifted coordinate.
+They control all starts without evaluating intermediate states.
+Unlike the checkpoint comparison, the short Jacobian estimate
+is only used to price the error; the physical proof establishes
+continuation. Unlike [R16j](research/R16j.md), the search requires
+no covering rate or response bound. The independent contract
+requires an actual first accepted trial and all requested precisions.
+No running-time estimate follows from counting substitutions.
+
 ## TB-112 · Recovering a carrier from a pinned graph
 
 **Before implementation, 18 December 2026.** Can the static tubes

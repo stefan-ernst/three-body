@@ -38,6 +38,7 @@ import ThreeBody.EndpointPeak
 import ThreeBody.EndpointLadder
 import ThreeBody.EndpointGuard
 import ThreeBody.EndpointAtlas
+import ThreeBody.EndpointSearch
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
@@ -224,6 +225,16 @@ open ThreeBody
 #print axioms EndpointAtlas.transport
 #print axioms EndpointAtlas.refine_bound
 #print axioms EndpointAtlas.refine
+#print axioms EndpointPolynomial.denote_jet
+#print axioms EndpointSquare.output
+#print axioms EndpointSquare.charge
+#print axioms EndpointSquare.Plan.sound
+#print axioms EndpointSquare.Plan.complete
+#print axioms EndpointSquare.first
+#print axioms EndpointSquare.sound
+#print axioms EndpointSquare.complete
+#print axioms EndpointSquare.exact_domain
+#print axioms EndpointSquare.representation
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise

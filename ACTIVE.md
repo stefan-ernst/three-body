@@ -32,11 +32,19 @@ directions without that extra hypothesis?
 [Lean reductions](ThreeBody/EndpointArea.lean) ·
 [Comparison](PRIOR_WORK.md#tb-110--second-derivatives-from-a-thin-endpoint-fit).
 
+**TB-114 · Full ordinary domain in Lean.** [R20f](research/R20f.md)
+squares a polynomial map and its safety observables before evaluation.
+The [executable search](ThreeBody/EndpointSearch.lean) succeeds exactly
+on ordinary signed rational dates and converges to all 18 coordinates.
+Can the expanded polynomials be compressed with a proved bit bound?
+[Independent checks](scripts/contracts/Endpoints.lean) ·
+[Comparison](PRIOR_WORK.md#tb-114--signed-polynomial-search-without-a-covering-rate).
+
 **TB-112 · Find the static neighbourhoods.** [R20e](research/R20e.md)
 refines a coarse graph using the launch and short steps. Rapid
 coverage with controlled normal growth turns these local tests into
-global accuracy. Only the proof uses the visits. Can a prediction
-avoid recovering the whole carrier when coverage is slow?
+global accuracy. Only the proof uses the visits. Can an efficient
+prediction avoid recovering the whole carrier when coverage is slow?
 [Lean refinement](ThreeBody/EndpointAtlas.lean) ·
 [Comparison](PRIOR_WORK.md#tb-112--recovering-a-carrier-from-a-pinned-graph).
 
