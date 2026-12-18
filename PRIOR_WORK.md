@@ -482,6 +482,53 @@ soundness with exact constraints. Unlike [R19c](research/R19c.md)
 this gives no transverse derivative bound from a thin leaf. Whether
 the departure tests need non-dyadic tube estimates remains open.
 
+## TB-108 · From local fits to signed verifier acceptance
+
+**Before implementation, 18 December 2026.** [R20a §§2–4](research/R20a.md)
+needs a downward construction as well as the upward implication from
+`Pass` to motion. [BlockBasis](ThreeBody/BlockBasis.lean) bounds rational
+exchanges and [EndpointDomain](ThreeBody/EndpointDomain.lean) proves
+separate metric inequalities. Neither assembles rational sign formulas.
+[R16-learn](research/R16-learn.md) labels interval data, not these sets.
+[Basu Thm 2.27](https://arxiv.org/pdf/1409.1534) prices elimination with
+fixed variable blocks; it neither selects fits nor formalizes the bit
+algorithm in Lean. The [pinned BJ draft](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+separates univariate inequalities for convex trials. [CORA's reduction](https://github.com/TUMcps/CORA/blob/904a4442e68b1dc149a34e917dd63a7d3fb49a3a/contSet/%40polyZonotope/reduce.m)
+takes a supplied polynomial zonotope; an outer approximation alone need
+not stay within the next hidden set.
+
+First contract: for any depth, assume fitting covers each eligible mask
+with error ≤ `r₀/8` on **every** applicable piece, and fresh enclosure
+of a temporary set inside `Uⱼ` contains that set and lies in `Cⱼ`.
+Under the cell and gain margins, derive `EndpointDomain.Pass` for the
+constructed data and hence the joint signed-time physical guarantee.
+Induct down from the rational launch, then check both halves up using
+the real cell expansion. Keep the two operations explicit parameters;
+their implementation from separators and rounded labels, and the cost
+of all trials, are separate proof obligations.
+
+For the outer tables, [BlockAccuracy](ThreeBody/BlockAccuracy.lean)
+reconstructs **rational** rows and its recursive model uses a given
+aligned mesh. Here the inputs to the final polynomials can be irrational.
+Use the cached dual identity over the reals, a bounded loop with a
+rounded violation selector, and separate estimates for dummy rows and
+surviving samples. The two-unit pivot threshold buys a three-unit
+bound on the exact real set. Keep selection and recursive label error
+as premises; an exchange count is not a bit bound. For the label
+premise, adapt [BlockRun](ThreeBody/BlockRun.lean)'s split potential
+to separate tables per patch and height. Round the 18 outputs, use
+exact hit weights, and feed the actual rounded left output to the
+right call. Fresh tables per outer root cost a polynomial factor but
+avoid any need to assume agreement across calls.
+
+**Result.** [The formal reduction](research/R20a.md#6-scope) now
+constructs a passing record under the selector, approximation, label
+model and geometry premises. Unlike the earlier rational reconstruction,
+the exchange proof covers all real inputs in the masks. The two-sided
+local theorem uses explicit boxes instead of the exchange interface.
+Neither the fixed-variable elimination theorem nor the pin discharges
+the remaining selector, short-step implementation or bit-cost premises.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
@@ -6403,7 +6450,7 @@ inequality after finitely many steps, not formal agreement at zero.
 starts at a finite IVP, certifies a global solution, and builds finite
 power-log approximations of width `Rt/2ⁿ` using `n` Picard rounds and
 `m` inverse-root steps satisfying `3(1−(R/(2B))²)^(2^m) ≤ 1/(8·2ⁿ)`.
-The [example](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/FlybyExample.lean)
+The [example](https://github.com/stefan-ernst/three-body/blob/main/ThreeBody/Examples/FlybyExample.lean)
 works at suitable scale for any positive mass triple. One distance
 starts at `4R` with derivative `−20R`, falls below `3R` by `t=0.1`,
 and exceeds `4R` from `t=2` onward. Thus it is outside both the old
