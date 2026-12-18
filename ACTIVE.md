@@ -70,15 +70,14 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16h](research/R16h.md)
-reduces [R16g](research/R16g.md) at isotropic rank equality to
-polylogarithmic tangent growth and one high state derivative at
-doubling times. It removes axial rotation at nonzero spin on a
-saturated carrier. What forces the state bounds, and what controls
-an unpaired residual without an invariant line?
-[Lean volume estimate](ThreeBody/ReturnVolume.lean) ·
-[Angular variation](ThreeBody/ReturnSpin.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--which-response-derivatives-survive-reduction).
+**TB-98 · Comparing nearby returns.** Under fast mesh filling,
+[R16i](research/R16i.md) shows that [R16h](research/R16h.md)'s
+state tests are equivalent to analytic translation. With power
+filling a single fixed derivative order can suffice. Does Newtonian
+growth give the needed regularity, and what controls the unpaired
+response away from rank equality?
+[Lean return estimates](ThreeBody/ReturnRigidity.lean) ·
+[Comparison](PRIOR_WORK.md#tb-98--does-rapid-filling-force-translation).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.
