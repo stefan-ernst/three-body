@@ -22,6 +22,7 @@ import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
 import ThreeBody.EndpointChart
+import ThreeBody.EndpointConstraint
 import ThreeBody.EndpointIndex
 import ThreeBody.EndpointRelation
 import ThreeBody.EndpointDomain
@@ -131,6 +132,15 @@ open ThreeBody
 #print axioms EndpointProbe.Pairs.throughout
 #print axioms EndpointProbe.bootstrap
 #print axioms EndpointProbe.frame
+#print axioms EndpointConstraint.chord
+#print axioms EndpointConstraint.reset
+#print axioms EndpointConstraint.double
+#print axioms EndpointConstraint.mixed
+#print axioms EndpointConstraint.corners
+#print axioms EndpointConstraint.tangent
+#print axioms EndpointConstraint.symmetric
+#print axioms EndpointConstraint.reproduce
+#print axioms EndpointConstraint.menu
 #print axioms EndpointLeaf.Pass.on_leaf
 #print axioms EndpointLeaf.sound
 #print axioms EndpointPeak.bump_cost
