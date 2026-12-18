@@ -21,6 +21,7 @@ import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
+import ThreeBody.EndpointBuffer
 import ThreeBody.EndpointChart
 import ThreeBody.EndpointConstraint
 import ThreeBody.EndpointIndex
@@ -142,6 +143,12 @@ open ThreeBody
 #print axioms EndpointConstraint.symmetric
 #print axioms EndpointConstraint.reproduce
 #print axioms EndpointConstraint.menu
+#print axioms EndpointBuffer.room
+#print axioms EndpointBuffer.children
+#print axioms EndpointBuffer.sample
+#print axioms EndpointBuffer.first_jet
+#print axioms EndpointBuffer.reset_ball
+#print axioms EndpointBuffer.propagate
 #print axioms EndpointLeaf.Pass.on_leaf
 #print axioms EndpointLeaf.sound
 #print axioms EndpointPeak.bump_cost
