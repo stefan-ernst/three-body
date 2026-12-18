@@ -31,7 +31,7 @@ namespace Pattern
 variable [CompactSpace M] (t : Pattern p h S k G)
 include t
 
-private theorem arrive (safe : Cell.Safe p h (2^k+1)) (late : Late S x y)
+theorem arrive (safe : Cell.Safe p h (2^k+1)) (late : Late S x y)
     {z : M} (visits : Late S x z) : Late S y z := by
   intro N V hv
   obtain ⟨ε,he,sub⟩ := Metric.mem_nhds_iff.mp hv
@@ -42,7 +42,7 @@ private theorem arrive (safe : Cell.Safe p h (2^k+1)) (late : Late S x y)
   rw [← Function.iterate_add_apply,Nat.sub_add_cancel (by omega : i ≤ j),dist_comm] at hi
   exact (dist_triangle _ (S^[j] x) _).trans_lt (by linarith [mem_ball.mp near])
 
-private theorem nearby_returns (safe : Cell.Safe p h (2^k+1)) (back : Late S y y) :
+theorem nearby_returns (safe : Cell.Safe p h (2^k+1)) (back : Late S y y) :
     ∀ᶠ z in 𝓝 y, Late S z z := by
   obtain ⟨H,r,b⟩ := t.shifts safe zero_lt_one
   filter_upwards [t.overlap y _

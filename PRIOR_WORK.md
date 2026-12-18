@@ -1156,6 +1156,64 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · One launch disk and bounded return lengths
+
+**Before implementation, 18 December 2026.** Is R16m equivalent to
+one real disk around launch with a translation test just between
+successive visits to one open window? Rechecked [Figueras–Haro
+Prop. 2.9](https://arxiv.org/pdf/2304.10205) (given global invariant
+embedding and ergodic frequency), [Kellendonk–Lenz Thm 2.4](https://arxiv.org/pdf/1105.3855)
+(minimal group action, topological conjugacy), and [Mathlib's
+minimality criterion](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Dynamics/Minimal.lean#L100-L107)
+(closed invariant sets). None extends germ identities from visited
+return pairs to unvisited centers. [Gao Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+compares different starts, [pinned AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+uses real-coded velocity and [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+measures finite perturbations numerically. TB-73 gives a [local
+left inverse](ThreeBody/PredictionPhase.lean), [signed series
+arcs](ThreeBody/PredictionStep.lean) and [graph preservation](ThreeBody/PredictionGraphFlow.lean).
+R16m already proves forward equicontinuity and transfer of recurrence.
+
+**Plan.** Give one open launch window reached from each mesh center
+within a fixed number of steps. Compose consecutive return germs
+along the actual orbit. For a fixed lag extend the identity to
+limits by analytic uniqueness on a common parameter ball and
+continuity of the two offsets. Pull back the disk by the opposite
+signed cell to any earlier center; prove independence of the hit
+and overlap, then apply R16m. Conversely obtain a recurrent visit
+from a cluster point, undo its finite prefix by the opposite cell,
+and use compactness to bound hitting times to this one window.
+Use the launch left inverse to read the offsets. The bound is
+launch dependent; neither it nor the disk is machine input. This
+isolates an exact return test, not a growth-to-translation claim.
+
+**Further question before implementation.** Can we remove all tests
+indexed by visits, including identification of the exact closure?
+[Mathlib compactness](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Compactness/Compact.lean)
+gives finite subcovers, but the open window of a first return need
+not be compact. Use a smaller window whose closure stays inside
+the original one, and cover the compact sets of *all* pairs at
+each bounded lag by balls of exact translation. Require just a
+compact forward invariant enclosure for sufficiency; restrict it
+to the actual closure before applying the visit proof. Recover
+offsets by injectivity on a compact parameter ball. This would give
+finitely many functional identities, not finite point sampling or
+an effective method for checking analytic identities. The comparisons
+above still apply.
+
+**Result.** [R16n](research/R16n.md) proves both equivalences in
+Lean. R16m implies pointwise minimality for the signed forward mesh
+and finitely many bounded-lag translation formulas on one injective
+disk. Conversely a compact forward enclosure and those formulas
+suffice without a density premise. Each is an exact equality on an
+open ball. There is no claim that the geometry is decidable by a
+finite number of point evaluations or that the disk follows from
+growth. Unlike the global parametrization in Figueras–Haro, this
+asks only for one local disk; unlike Ellis's topological conclusion,
+the translations must act analytically off the visited set as well.
+The shared polynomial and timed binary conclusions are checked
+through the [independent contract](scripts/contracts/FixedLaunch.lean).
+
 ## TB-98 · From real sheet germs to a uniform chart
 
 **Before implementation, 18 December 2026.** Can R16l's complex

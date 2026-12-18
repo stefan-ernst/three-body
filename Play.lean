@@ -89,6 +89,7 @@ import ThreeBody.ReturnFlight
 import ThreeBody.ReturnPredict
 import ThreeBody.ReturnPairings
 import ThreeBody.ReturnReal
+import ThreeBody.ReturnFinite
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -736,6 +737,22 @@ open ThreeBody
 #print axioms ReturnRows.Pattern.cover
 #print axioms ReturnRows.Pattern.charts
 #print axioms ReturnRows.real_predict
+#print axioms ReturnRows.undo
+#print axioms ReturnRows.Mesh.pull
+#print axioms ReturnRows.Window.visits
+#print axioms ReturnRows.Window.bridge
+#print axioms ReturnRows.Window.agree
+#print axioms ReturnRows.Window.pattern
+#print axioms ReturnRows.Pattern.recurrent
+#print axioms ReturnRows.Pattern.minimal
+#print axioms ReturnRows.Pattern.wait
+#print axioms ReturnRows.single_iff
+#print axioms ReturnRows.single_predict
+#print axioms ReturnRows.Pattern.branches
+#print axioms ReturnRows.Branches.window
+#print axioms ReturnRows.Window.enclosure
+#print axioms ReturnRows.finite_iff
+#print axioms ReturnRows.finite_predict
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common
