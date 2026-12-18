@@ -14,28 +14,36 @@ open BlockArc Metric Filter Topology Set
 abbrev Five := Fin 5 → ℝ
 abbrev CTrack := Fin 5 → ℂ
 
-theorem phase_readout {g : Five → Z} {x : Five}
+theorem immersion_readout {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {g : E → Z} {x : E}
     (hg : AnalyticAt ℝ g x) (rank : Function.Injective (fderiv ℝ g x)) :
-    ∃ Q : Chart.CZ → CTrack, AnalyticAt ℂ Q (Chart.embed (g x)) ∧
-      ∀ᶠ y in 𝓝 x, Q (Chart.embed (g y)) = Chart.embed y := by
+    ∃ q : Z → E, AnalyticAt ℝ q (g x) ∧ ∀ᶠ y in 𝓝 x, q (g y) = y := by
+  let _ := FiniteDimensional.completeSpace ℝ E
   obtain ⟨l,hl⟩ := (fderiv ℝ g x).toLinearMap.exists_leftInverse_of_injective
     (LinearMap.ker_eq_bot.mpr rank)
   let L := l.toContinuousLinearMap
-  let e := ContinuousLinearEquiv.refl ℝ Five
+  let e := ContinuousLinearEquiv.refl ℝ E
   have left : L.comp (fderiv ℝ g x) = e.toContinuousLinearMap := by
     exact ContinuousLinearMap.ext (fun v => LinearMap.congr_fun hl v)
   have der : HasStrictFDerivAt (L ∘ g) e.toContinuousLinearMap x :=
     left ▸ L.hasStrictFDerivAt.comp x hg.hasStrictFDerivAt
   let T := der.toOpenPartialHomeomorph _
   obtain ⟨p,hp⟩ := (L.analyticAt (g x)).comp hg
-  have first : p 1 = (continuousMultilinearCurryFin1 ℝ Five Five).symm e := by
-    apply (continuousMultilinearCurryFin1 ℝ Five Five).eq_symm_apply.mpr
+  have first : p 1 = (continuousMultilinearCurryFin1 ℝ E E).symm e := by
+    apply (continuousMultilinearCurryFin1 ℝ E E).eq_symm_apply.mpr
     exact hp.hasFDerivAt.unique der.hasFDerivAt
   have inv : AnalyticAt ℝ T.symm (L (g x)) :=
     (T.hasFPowerSeriesAt_symm der.mem_toOpenPartialHomeomorph_source hp first).analyticAt
-  obtain ⟨Q,hQ,real⟩ := extend_real (inv.comp (L.analyticAt (g x)))
+  exact ⟨T.symm ∘ L,inv.comp (L.analyticAt (g x)),der.eventually_left_inverse⟩
+
+theorem phase_readout {g : Five → Z} {x : Five}
+    (hg : AnalyticAt ℝ g x) (rank : Function.Injective (fderiv ℝ g x)) :
+    ∃ Q : Chart.CZ → CTrack, AnalyticAt ℂ Q (Chart.embed (g x)) ∧
+      ∀ᶠ y in 𝓝 x, Q (Chart.embed (g y)) = Chart.embed y := by
+  obtain ⟨_,inv,left⟩ := immersion_readout hg rank
+  obtain ⟨Q,hQ,real⟩ := extend_real inv
   refine ⟨Q,hQ,?_⟩
-  filter_upwards [hg.continuousAt.eventually real,der.eventually_left_inverse] with y eq le
+  filter_upwards [hg.continuousAt.eventually real,left] with y eq le
   exact eq.trans (congrArg Chart.embed le)
 
 structure PeriodicImage (g : Five → Z) : Prop where

@@ -92,14 +92,17 @@ theorem embed_bias (x : Z) : bias (Chart.embed x) = Chart.embed (bias x) := by
   funext e
   simp [bias,squareGap,pos]
 
-theorem bias_hol {x : CZ} (hx : ∀ e, x (.inr e) ≠ 0) :
-    AnalyticAt ℂ bias x := by
+theorem bias_analytic {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
+    {x : Coord → 𝕜} (hx : ∀ e, x (.inr e) ≠ 0) : AnalyticAt 𝕜 bias x := by
   refine analyticAt_pi_iff.mpr fun e => ?_
-  have coord (i) := (ContinuousLinearMap.proj (R := ℂ)
-    (φ := fun _ : Coord => ℂ) i).analyticAt x
+  have coord (i) := (ContinuousLinearMap.proj (R := 𝕜)
+    (φ := fun _ : Coord => 𝕜) i).analyticAt x
   refine AnalyticAt.sub (((coord (.inr e)).pow 2).inv (pow_ne_zero 2 (hx e))) ?_
   unfold squareGap pos
   refine Finset.univ.analyticAt_fun_sum fun j _ => ?_
   exact ((coord (.inl (.inl (right e,j)))).sub (coord (.inl (.inl (left e,j))))).pow 2
+
+theorem bias_hol {x : CZ} (hx : ∀ e, x (.inr e) ≠ 0) :
+    AnalyticAt ℂ bias x := bias_analytic hx
 
 end ThreeBody.PredictionTarget

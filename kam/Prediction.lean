@@ -2,7 +2,7 @@ module
 
 public import SpatialKAM.Assembly
 public import ThreeBody.BlockReadout
-public import ThreeBody.PredictionStamp
+public import ThreeBody.PredictionIntrinsic
 import Mathlib.Tactic.FinCases
 
 /-! Optional TB-71 → TB-73 bridge. See research/R16-integration.md
@@ -141,14 +141,32 @@ theorem of_planetary_static (d : Secular) (A : SpatialKAM.Chart d)
 #check of_planetary_static
 #print axioms of_planetary_static
 
-theorem of_normalization (n : RPS.Normalization)
-    (cols : BlockLearn.Binary.Trial.Columns) (tests : BlockLearn.Binary.Trial.Tests)
-    {cap : ℝ} (hc : 0 < cap)
-    (geom : ∀ μ : ℚ, 0 < μ → (μ : ℝ) < cap →
-      ∀ w K, Physical μ w K → StaticGeometry μ K) : R16c :=
-  of_planetary_static n.secular n.chart cols BlockLearn.Binary.Trial.roundedReadout
-    (BlockLearn.Binary.Trial.verifier tests) hc geom
+theorem physical_static {μ : ℚ} (hm : 0 < μ) {w : Five} {K : Five → Relative}
+    (phys : Physical μ w K) : StaticGeometry μ K := by
+  refine (physical_turns phys).static hm (physical_image phys 0) phys.period ?_ ?_
+  · obtain ⟨γ,τ,hγ,_,freq⟩ := phys.frequency
+    intro k hk
+    obtain ⟨i,hi⟩ := Function.ne_iff.mp hk
+    have pos : 0 < ∑ j, |(k j:ℝ)| :=
+      (abs_pos.mpr (by exact_mod_cast (show k i ≠ 0 from hi))).trans_le
+        (Finset.single_le_sum (f := fun j => |(k j:ℝ)|)
+          (fun _ _ => abs_nonneg _) (Finset.mem_univ i))
+    exact abs_pos.mp ((div_pos hγ (Real.rpow_pos_of_pos pos _)).trans_le (freq k hk))
+  · have mass : SpatialKAM.masses μ = fun j => (PredictionTarget.masses μ j : ℝ) := by
+      funext j
+      fin_cases j <;> simp [SpatialKAM.masses,PredictionTarget.masses]
+    simpa only [axial,mass] using! phys.spin 0
 
+/-- Version 7. All analytic, geometric, tracking and grid-transfer
+conditions follow from the upstream physical family. -/
+theorem of_normalization (n : RPS.Normalization)
+    (cols : BlockLearn.Binary.Trial.Columns) (tests : BlockLearn.Binary.Trial.Tests) : R16c :=
+  of_planetary_static n.secular n.chart cols BlockLearn.Binary.Trial.roundedReadout
+    (BlockLearn.Binary.Trial.verifier tests) (cap := 1) zero_lt_one
+    fun _ hm _ _ _ phys => physical_static hm phys
+
+#check physical_static
+#print axioms physical_static
 #check of_normalization
 #print axioms of_normalization
 

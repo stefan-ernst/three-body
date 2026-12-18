@@ -127,18 +127,23 @@ theorem Atlas.middle (a : Atlas μ K J D P ρ) (turn : Turns μ K w)
   rw [real] at zero ⊢
   exact push v zero
 
+theorem angles_zero (μ : ℚ) (K : Five → Relative) (t : Five) :
+    angles μ 0 K t = reference μ (K t) := by funext i; simp [angles,scaled]
+
+theorem angles_bound (image : PeriodicImage (angles μ 0 K)) :
+    ∃ k : ℕ, ∀ t, ‖reference μ (K t)‖+1 ≤ 2^k := by
+  obtain ⟨R,bound⟩ := image.compact.isBounded.exists_norm_le
+  obtain ⟨k,hk⟩ := pow_unbounded_of_one_lt (R+1) (by norm_num : (1:ℝ) < 2)
+  refine ⟨k,fun t => ?_⟩
+  have e := bound _ (mem_image_of_mem Chart.embed (mem_range_self (f := angles μ 0 K) t))
+  rw [Chart.norm_embed,angles_zero] at e
+  linarith
+
 theorem StaticGeometry.geometry (g : StaticGeometry μ K) (turn : Turns μ K w)
     (image : PeriodicImage (angles μ 0 K)) : Geometry μ K w := by
   obtain ⟨J,D,P,ρ,a,ground,cal,rows⟩ := g
   refine ⟨J,D,P,ρ,a,ground,cal,?_⟩
-  obtain ⟨R,bound⟩ := image.compact.isBounded.exists_norm_le
-  obtain ⟨k,hk⟩ := pow_unbounded_of_one_lt (R+1) (by norm_num : (1:ℝ) < 2)
-  have bd (t) : ‖reference μ (K t)‖+1 ≤ 2^k := by
-    have e := bound _ (mem_image_of_mem Chart.embed (mem_range_self (f := angles μ 0 K) t))
-    rw [Chart.norm_embed] at e
-    have eq : angles μ 0 K t = reference μ (K t) := by funext i; simp [angles,scaled]
-    rw [eq] at e
-    linarith
+  obtain ⟨k,bd⟩ := angles_bound image
   obtain ⟨j,safe⟩ := Cell.depth (masses μ)
     (show 1 ≤ (2:ℝ)^k+1 from le_add_of_nonneg_left (by positivity))
   intro d₀

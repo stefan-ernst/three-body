@@ -427,6 +427,67 @@ now supplies `Trial.roundedReadout` and `Trial.verifier` from the
 expanded `Tests` predicate. Apply these actual programs in the bridge;
 `Columns` and `Tests` remain, with costs on all inputs.
 
+**TB-73 v7 before implementation: constructing the coordinates.**
+[R16d, canonical coordinates](research/R16d.md#canonical-coordinates-along-the-whole-section-torus)
+uses dual columns, with a symplectic correction for normal form.
+The weaker R16c bound only needs specified *rows*. LeanPool
+`44167a34` `IsCylinderTorus` includes isotropy in active coordinates;
+TB-71 `dd942a8` `admissible.symplectic` identifies the form of `raw`,
+but `Physical` does not include either a local normal frame or
+isotropy. `SpaceFlyoutCoulombImpactPhysicalChart.analytic_chart`
+(foundation `dcfa48c`) concerns a scalar time observation, not
+invertibility in launch. Mathlib `fc4f59e5` `HasStrictFDerivAt`
+and `OpenPartialHomeomorph.hasFPowerSeriesAt_symm` give a two-sided
+analytic germ once the square derivative is invertible; the
+`phase_readout` proof uses these only for the immersed phases.
+
+Plan: for the eight-dimensional sheet `G`, take a local analytic left
+inverse `q`. For ten analytic linear rows `B(a)` annihilating `DG(a)`
+use `B(q(x))(x−G(q(x)))` as the middle coordinate. Its derivative on
+the sheet is exactly `B`, because the displacement vanishes and
+the subtraction contributes only sheet tangents. Adjoin the three
+actual biases. Injectivity of `DG` and equality of its range with
+the common kernel of the thirteen rows then suffice for a complex
+local inverse. Recenter over the compact real phase cube, preserving
+the same rows. This separates finite-dimensional row rank and
+isotropy from analytic radii, with no need for a global choice of
+dual columns or a time-dependent numerical chart.
+
+**Row rank before implementation.** Use the physical form on all
+21 coordinates (three reciprocal directions in its radical), rather
+than posit a symplectic form on the polynomial lift. In the notation
+of [R16d](research/R16d.md#keeping-the-axial-rotation), pair the eight
+sheet columns and the two rotation columns with that form. If the sheet
+is isotropic and the transverse moments are stationary on it, evaluation
+on the rotations isolates their two coefficients by positive axial spin.
+The remaining eight functionals are independent if projection onto
+physical entries is injective on sheet tangents. Mathlib
+`Subspace.finrank_add_finrank_dualCoannihilator_eq` then leaves exactly
+eleven directions: sheet and reciprocal directions. `bias_vertical`
+removes the latter. Compare `Recenter.project_pairings`,
+`LaunchRows.capacity` and TB-71 `regular.spins`: none computes this
+kernel in the ambient graph coordinates.
+
+**TB-73, intrinsic isotropy before implementation.** Prefer the actual
+`Physical` output to strengthening TB-71. As in
+[Figueras–Haro Prop. 2.9](https://arxiv.org/pdf/2304.10205), use
+invariance and exactness. LeanPool `Frozen/Defs/IsDiophantine` gives
+nonzero integer frequencies; neither a Fourier decay estimate nor an
+effective density time is needed. `Solves.conserved` gives constancy of
+angular momentum along the line. `step_symplectic` gives invariance of
+each pulled-back pairing for every sufficiently small dyadic step.
+Mathlib `UnitAddTorus.hasSum_mFourier_series_apply_of_summable` applies
+to continuous functions once we kill all nonconstant coefficients:
+for each nonzero mode choose one sufficiently small dyadic translation
+whose character is not one, then use Haar invariance. Subtract the
+linear primitive of the resulting constant form from the pulled-back
+primitive. Mathlib `Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`
+applies on the entire real cover. Commuting two integer differences of
+its potential forces every skew entry to vanish. This is a proof about
+the physical immersion, not the planar or reduced chart; the pinned
+foundation's `SpaceNewtonMultiply` uses Kronecker substitution for
+arithmetic, not torus density or invariant forms.
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,

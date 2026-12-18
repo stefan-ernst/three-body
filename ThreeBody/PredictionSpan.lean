@@ -33,17 +33,18 @@ theorem launchD_coord (a : Regular x) (u : Z) (i : BlockArc.Physical) :
   have e := (hasDerivAt_pi.mp (launch_line u x 0).snd (.inl i)).ofReal_comp
   rcases i with (⟨i,k⟩|⟨i,k⟩) <;> exact d.unique e
 
-theorem bias_vertical {z w : CZ} (ne : ∀ e, z (.inr e) ≠ 0)
-    (zero : ∀ i, w (.inl i) = 0) (ker : fderiv ℂ bias z w = 0) : w = 0 := by
-  have line : HasDerivAt (fun r : ℂ => z+r • w) w 0 := by
-    simpa using ((hasDerivAt_id' (0:ℂ)).smul_const w).const_add z
-  have d := (bias_hol ne).differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq 0 line (by simp)
+theorem bias_vertical {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [CharZero 𝕜]
+    {z w : Coord → 𝕜} (ne : ∀ e, z (.inr e) ≠ 0)
+    (zero : ∀ i, w (.inl i) = 0) (ker : fderiv 𝕜 bias z w = 0) : w = 0 := by
+  have line : HasDerivAt (fun r : 𝕜 => z+r • w) w 0 := by
+    simpa using ((hasDerivAt_id' (0:𝕜)).smul_const w).const_add z
+  have d := (bias_analytic ne).differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq 0 line (by simp)
   rw [ker] at d
   funext i
   rcases i with i|e
   · exact zero i
-  have c : HasDerivAt (fun r : ℂ => squareGap (z+r • w) e) 0 0 := by
-    simpa [squareGap,pos,zero] using hasDerivAt_const (0:ℂ) (squareGap z e)
+  have c : HasDerivAt (fun r : 𝕜 => squareGap (z+r • w) e) 0 0 := by
+    simpa [squareGap,pos,zero] using hasDerivAt_const (0:𝕜) (squareGap z e)
   have der := (hasDerivAt_pi.mp line (.inr e)).pow 2
   have h := ((der.inv (by simpa using pow_ne_zero 2 (ne e))).sub c).unique
     (hasDerivAt_pi.mp d e)
