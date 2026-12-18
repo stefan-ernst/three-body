@@ -85,6 +85,13 @@ in a mixed difference. [Lean](ThreeBody/EndpointBuffer.lean) checks
 the two-collar inequalities and induction given differentiability
 and chain-rule bounds; specialization, search and costs are on paper.
 
+**Recheck after TB-104.** [R20b v2 §6](research/R20b.md#6-exact-constraints-and-a-fixed-launch)
+now supplies the missing power-basis cost and single-root guards for
+the damped field. For the auxiliary interface the jet itself needs
+the field, unlike the physical-only base of `EndpointAlgebraic.sound`.
+Use the same divided Lie coefficients before evaluating at a start
+and specialize at the same isolated root in the collar tests.
+
 ## TB-102 · Admissible probes and a physical phase on a constraint
 
 **Before implementation, 18 December 2026.** Can [R19c](research/R19c.md)
