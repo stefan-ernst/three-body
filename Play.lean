@@ -25,6 +25,7 @@ import ThreeBody.EndpointChart
 import ThreeBody.EndpointIndex
 import ThreeBody.EndpointRelation
 import ThreeBody.EndpointDomain
+import ThreeBody.EndpointProbe
 import ThreeBody.EscapeCertificate
 import ThreeBody.EscapeLog
 import ThreeBody.EscapePrediction
@@ -119,6 +120,13 @@ open ThreeBody
 #print axioms EndpointDomain.pilot
 #print axioms EndpointDomain.compose
 #print axioms EndpointDomain.descend
+#print axioms EndpointProbe.Pairs.locate
+#print axioms EndpointProbe.descend
+#print axioms EndpointProbe.field_gain
+#print axioms EndpointProbe.partial_gain
+#print axioms EndpointProbe.Pairs.throughout
+#print axioms EndpointProbe.bootstrap
+#print axioms EndpointProbe.frame
 
 #print axioms BitBlocks.contract
 #print axioms BitBlocks.pointwise

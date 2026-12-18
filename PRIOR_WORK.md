@@ -23,6 +23,52 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-100 · Endpoint derivatives from real pairs
+
+**Before implementation, 18 December 2026.** Can the newly available
+[R20a](research/R20a.md) real endpoint proofs replace [R19b](research/R19b.md)'s
+complex history check for the whole phase, not just its state readout?
+
+* R20a §§1–4 and [Pass.prefix](ThreeBody/EndpointDomain.lean)
+  control the ordinary chain from one start. The construction works
+  on sets with no known interior radius. Try a centered launch box
+  at the top and local two-copy secants on dyadic relations. §5 gives
+  a gain on a wider tube than the accuracy radius. Real decision
+  stays fixed-dimensional ([Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)).
+* [Wilczak–Zgliczyński §1, (2)–(4)](https://arxiv.org/pdf/0704.0720)
+  integrate variational equations with derivative enclosures;
+  [CAPD TimeMap](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L113-L239)
+  transports jets. [Shadrin §1](https://arxiv.org/pdf/1210.7708)
+  bounds intermediate derivatives given a higher derivative bound.
+  Neither that hypothesis nor a long variational enclosure is
+  supplied here. [Pinned BJ §§2–3](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/polynomial_collapse.md)
+  uses derivative and disk bounds for cell trials, not this transfer.
+  [LaunchVariation.wronskian](ThreeBody/LaunchVariation.lean#L126-L139)
+  preserves the mass pairing, hence controls inverse by forward norm.
+
+**Plan.** Bound true finite differences at every prefix by following
+the bits of its length in the proof only. In variation of constants
+the unknown inverse fundamental matrix has norm linear in the
+unknown forward norm. Bootstrap the latter from bounded real probes
+and a quadratic force remainder. Certify the phase and Hessian by
+real tests against the resulting derivative intervals. Recheck R20a
+normal and width margins, the unknown-domain issue, and all bit losses.
+
+**Result and recheck.** [R19c](research/R19c.md) obtains the R19b
+phase on the same spatial grid without any time arrays. Its Jacobian
+test uses 18 real secants. In the inverse variational frame only
+the quadratic force remainder survives; symplecticity closes the
+bound without Shadrin's higher-derivative input or CAPD's variational
+integration. The real gain needed for the pairs is **not** implied
+at the required scale by the abstract R20a promise; its §5 planetary
+tube proves it. Only tiny shifts vary the center velocity. Extra
+variables in the real tests are fixed in number. The [Lean file](ThreeBody/EndpointProbe.lean)
+checks prefix descent and the short-cell bound given graph comparison,
+and the inverse-frame estimate. Synthesis, Newtonian specialization,
+analytic margins and bit work are paper proofs. [R16f](research/R16f.md)
+gives a shared approximation under different hypotheses, not the
+probe-domain discovery needed beyond these cells.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
