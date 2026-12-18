@@ -137,6 +137,63 @@ checks the matching and gap reductions and observation consequences;
 the physical application is on paper. No exact-input cost lower bound
 or frequency of such pairs follows.
 
+## TB-99 · A common endpoint phase on a launch cell
+
+**Before implementation, 18 December 2026.** Can we replace the
+global operator of [R19a](research/R19a.md) by compressed local
+checks and cover an entire dyadic launch cell with one chart?
+Require polynomial work through `2^floor(B/5)` on a positive
+fraction of the R16c spatial cells, both signs and all precisions.
+
+* [Figueras–Haro Prop. 2.9](https://arxiv.org/pdf/2304.10205)
+  triangularizes the variation along a given ergodic embedding
+  with first integrals. [R16a §1](research/R16a.md) uses the
+  transverse rotation plane in space. [R16c §§2–3](research/R16c.md)
+  gives the physical linear bound and quadratic first exit;
+  [TB-73](research/R16-integration.md) supplies actual five-tori.
+  This controls the size of the physical second derivative, not a
+  chart or its computation from rational data.
+* [R16e §§3–6](research/R16e.md) and
+  [BoxCheck.interval](ThreeBody/BoxCheck.lean) check real state
+  accuracy with a compressed history, not derivative accuracy or
+  exact symplecticity of a rounded output. The [common setup](ThreeBody/PredictionTubes.lean#L60-L88)
+  takes any fixed launch displacement factor. Check whether a wider
+  complex test suffices for Cauchy estimates. [CAPD TimeMap](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L220-L302)
+  transports jets by integration. [Pinned SpatialFormula](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialFormula.lean#L48-L70)
+  charges a series and inverse clock; neither proves this cell cost.
+* [Bo–Cai–Wang Thm 2.1](https://arxiv.org/abs/1912.00727)
+  use a parameterized generating function near identity. R19a
+  bounds only a terminal slope at a point. Try the determinant
+  test on the **whole graph** with 19 simultaneous shears.
+  The launch identity rows should give a uniform inverse bound,
+  allowing a full cell despite the large forward derivative.
+
+**Plan.** Prove the scaled projection is near identity on an
+enlargement, invert by a scalar homotopy, and truncate a single
+primitive rather than its coordinate rows separately. Test the
+generated launch equation and endpoint agreement with rational
+polynomials. Account for the compressed arrays and separate exact
+symplecticity from accuracy for the true flow. Generalize the
+checked selection and common-node arguments in Lean.
+
+**Result and recheck.** [R19b](research/R19b.md) uses the launch
+identity rows to bound the **full** Hessian and inverse projection.
+The two possible orders of the normalized matrix residual matter:
+test both, since the forward derivative need not be small. Unlike
+Bo–Cai–Wang Thm 2.1 the flow itself need not be near identity.
+The near-identity map is a rescaled projection of its graph.
+R16e's real accuracy alone would not justify differentiation. Its
+coefficient checks extend to complex launches with the principal
+reciprocal test, and the physical displacement estimate gives
+`O(H⁴)` second derivatives, sufficient for one branch. On paper
+this gives polynomial work on a positive fraction of spatial cells
+through `2^floor(B/5)` and an exactly symplectic polynomial-generated
+approximation. It still constructs compressed time arrays. The
+[Lean reductions](ThreeBody/EndpointCell.lean) and
+[wider training theorem](ThreeBody/PredictionNodes.lean) do not yet
+prove the full complex checker or the bit theorem. Efficient local
+data without shared time arrays remain open.
+
 ## TB-96 · Select a single endpoint chart
 
 **Before implementation, 18 December 2026.** Can a finite address

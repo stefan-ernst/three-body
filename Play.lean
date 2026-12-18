@@ -20,6 +20,7 @@ import ThreeBody.CouplingImpulse
 import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
+import ThreeBody.EndpointCell
 import ThreeBody.EndpointChart
 import ThreeBody.EndpointIndex
 import ThreeBody.EndpointRelation
@@ -75,6 +76,14 @@ import Mathlib.Tactic.NormNum
 
 open ThreeBody
 
+#print axioms PredictionTarget.wide_node_fraction
+#print axioms EndpointCell.reciprocal
+#print axioms EndpointCell.unshear
+#print axioms EndpointCell.inverse_gain
+#print axioms EndpointCell.right_solve
+#print axioms EndpointCell.Near.inverse
+#print axioms EndpointCell.Near.residual
+#print axioms EndpointCell.realizes
 #print axioms EndpointChart.select
 #print axioms EndpointChart.relative
 #print axioms EndpointChart.slope

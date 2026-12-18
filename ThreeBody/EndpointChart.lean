@@ -14,12 +14,14 @@ fixed position or fixed momentum projection. -/
 namespace ThreeBody.EndpointChart
 open Matrix Polynomial Complex Set
 
-abbrev Block := Matrix (Fin 9) (Fin 9) ℂ
+abbrev Block (n : ℕ := 9) := Matrix (Fin n) (Fin n) ℂ
 
-def pencil (A B : Block) : ℂ[X] :=
+variable {n : ℕ}
+
+def pencil (A B : Block n) : ℂ[X] :=
   det ((X : ℂ[X]) • B.map C + A.map C)
 
-theorem at_shear (A B : Block) (s : ℂ) :
+theorem at_shear (A B : Block n) (s : ℂ) :
     (pencil A B).eval s = det (s • B + A) := by
   change (evalRingHom s) (det _) = _
   rw [RingHom.map_det]
@@ -30,7 +32,7 @@ theorem at_shear (A B : Block) (s : ℂ) :
 
 /-- Vertical tangent columns are isotropic. Thus the two complex
 evaluations multiply to the Gram determinant for real data. -/
-theorem pair (A B : Block) (symm : Bᵀ * A = Aᵀ * B) :
+theorem pair (A B : Block n) (symm : Bᵀ * A = Aᵀ * B) :
     (pencil A B).eval (-I) * (pencil A B).eval I = det (Aᵀ * A + Bᵀ * B) := by
   rw [at_shear, at_shear, ← det_transpose, ← det_mul]
   congr 1
@@ -39,26 +41,26 @@ theorem pair (A B : Block) (symm : Bᵀ * A = Aᵀ * B) :
     smul_smul, neg_mul, I_mul_I, neg_neg, one_smul, symm, neg_smul]
   abel
 
-def node (i : Fin 10) : ℂ := i.val
+def node (i : Fin (n+1)) : ℂ := i.val
 
-def weight (s : ℂ) : ℝ :=
-  ∑ i : Fin 10, ‖(Lagrange.basis Finset.univ node i).eval s‖
+def weight (s : ℂ) (n : ℕ := 9) : ℝ :=
+  ∑ i : Fin (n+1), ‖(Lagrange.basis Finset.univ node i).eval s‖
 
-theorem sample_bound (A B : Block) (s : ℂ) {e : ℝ}
-    (h : ∀ i, ‖det (node i • B + A)‖ ≤ e) :
-    ‖(pencil A B).eval s‖ ≤ e * weight s := by
-  have inj : InjOn node (↑(Finset.univ : Finset (Fin 10))) := by
+theorem sample_bound (A B : Block n) (s : ℂ) {e : ℝ}
+    (h : ∀ i : Fin (n+1), ‖det (node i • B + A)‖ ≤ e) :
+    ‖(pencil A B).eval s‖ ≤ e * weight s n := by
+  have inj : InjOn (node (n := n)) (↑(Finset.univ : Finset (Fin (n+1)))) := by
     intro i _ j _ he
     exact Fin.ext (Nat.cast_injective (R := ℂ) he)
-  have deg : (pencil A B).degree < (Finset.univ : Finset (Fin 10)).card := by
-    have hn : (pencil A B).natDegree ≤ 9 := by
+  have deg : (pencil A B).degree < (Finset.univ : Finset (Fin (n+1))).card := by
+    have hn : (pencil A B).natDegree ≤ n := by
       simpa [pencil] using natDegree_det_X_add_C_le B A
     refine degree_le_natDegree.trans_lt ?_
     simp only [Finset.card_univ, Fintype.card_fin, Nat.cast_lt]
     omega
   have eq := Lagrange.eq_interpolate inj deg
   calc
-    _ = ‖∑ i : Fin 10, det (node i • B + A) *
+    _ = ‖∑ i : Fin (n+1), det (node i • B + A) *
         (Lagrange.basis Finset.univ node i).eval s‖ := by
           conv_lhs => rw [eq, Lagrange.interpolate_apply, eval_finsetSum]
           simp only [eval_mul, eval_C, at_shear]
@@ -70,16 +72,16 @@ theorem sample_bound (A B : Block) (s : ℂ) {e : ℝ}
 
 /-- A selector using *rounded* determinant magnitudes, with slack for
 both the search and the final invertibility test. -/
-theorem select (A B : Block) (symm : Bᵀ * A = Aᵀ * B)
+theorem select (A B : Block n) (symm : Bᵀ * A = Aᵀ * B)
     {e : ℝ}
-    (margin : (4*e * weight (-I)) * (4*e * weight I) < ‖det (Aᵀ * A + Bᵀ * B)‖)
-    (score : Fin 10 → ℝ)
+    (margin : (4*e * weight (-I) n) * (4*e * weight I n) < ‖det (Aᵀ * A + Bᵀ * B)‖)
+    (score : Fin (n+1) → ℝ)
     (round : ∀ i, |score i - ‖det (node i • B + A)‖| ≤ e) :
     (∃ i, 3*e < score i) ∧
     ∀ i, 3*e < score i → 2*e < ‖det (node i • B + A)‖ := by
   constructor
   · by_contra! bad
-    have h (i) : ‖det (node i • B + A)‖ ≤ 4*e := by
+    have h (i : Fin (n+1)) : ‖det (node i • B + A)‖ ≤ 4*e := by
       linarith [(abs_le.mp (round i)).1, bad i]
     rw [← pair A B symm, norm_mul] at margin
     exact (not_le.mpr margin) (mul_le_mul (sample_bound A B _ h) (sample_bound A B _ h)
@@ -89,10 +91,10 @@ theorem select (A B : Block) (symm : Bᵀ * A = Aᵀ * B)
 
 /-- Maximizing the computed score bounds *all* other exact samples
 relative to the chosen one. This step does not divide by a tiny score. -/
-theorem relative {A B : Block} {score : Fin 10 → ℝ} {e : ℝ}
+theorem relative {A B : Block n} {score : Fin (n+1) → ℝ} {e : ℝ}
     (round : ∀ i, |score i - ‖det (node i • B + A)‖| ≤ e)
     (pass : ∃ i, 3*e < score i)
-    {s : Fin 10} (best : ∀ i, score i ≤ score s) (i : Fin 10) :
+    {s : Fin (n+1)} (best : ∀ i, score i ≤ score s) (i : Fin (n+1)) :
     ‖det (node i • B + A)‖ ≤ 2 * ‖det (node s • B + A)‖ := by
   obtain ⟨j,hj⟩ := pass
   linarith [(abs_le.mp (round i)).1, (abs_le.mp (round s)).2, best j, best i]
