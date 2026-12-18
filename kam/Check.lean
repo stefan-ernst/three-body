@@ -1,6 +1,7 @@
 module
 
 import SpatialKAM.QuarticStep
+import SpatialKAM.SpatialDet
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -131,3 +132,13 @@ open SpatialKAM.RPS
 #print axioms QuarticStep.normalization
 #check QuarticStep.five_tori
 #print axioms QuarticStep.five_tori
+#check Ray.spatial_correction
+#print axioms Ray.inclination_jet
+#print axioms fifth_average
+#print axioms Ray.spatial_correction
+#check Ray.vertical_limit
+#print axioms Ray.vertical_limit
+#print axioms Inclination.planar_limits
+#check Inclination.determinant
+#print axioms Inclination.determinant
+#print axioms Inclination.separated

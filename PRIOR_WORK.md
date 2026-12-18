@@ -917,6 +917,41 @@ gives successful inputs of both signs for every ordinary rational
 launch and precision. Neither proves the long-time construction or
 bit cost. Those are TB-70.
 
+## TB-73 · Spatial coefficients for TB-79
+
+[Chierchia–Pinzari](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+(7.17) divides balanced quartic monomials by nonzero frequency differences
+and takes a Hamiltonian flow. (B.31–32) distinguishes two mixed terms and
+the pure vertical term. (8.6–7) is an asymptotic determinant calculation,
+not a checked identity for `RPS.quartic` in the unit chart. LeanPool
+`44167a3` `PlanarTorsion/NormalForm/Taylor.real_lie_taylor` uses two
+slow pairs and an actual flow. Its `Hamiltonian/Algebra` fixes the sign
+`Ω(v,X)=dH(v)`. Foundation `dcfa48c` `SpaceNewtonRibbonMinimum` uses a
+midpoint for residual estimates, not canonical normalization.
+
+**Division of work.** TB-79 is implementing the exact midpoint
+generating map ([Hairer, lecture 2](https://www.unige.ch/~hairer/poly_geoint/week2.pdf),
+Thms 3–6). Here address the inputs from `Ray.coeff`. LeanPool's
+`OrbitJet.orbit` gives a fourth-order jet of a unit planar position;
+`Quartic.qe_fix_jet` and `Asymptotics.asymptotics` concern the horizontal
+block only. `SecularForm.ParameterIntegral` and Mathlib
+`ContDiffOn.parametric_integral` justify regularity on a compact cell.
+The foundation does not supply a spatial potential jet.
+
+**Plan before implementation.** Write `d,D` for planar and tilted
+distances, `C` for `relativeCoeff`, `P` for the product of projections,
+`W=C P`. With `aᵢ=Iᵢ−s²Jᵢ` and `K` the inclination action, split
+`C=C₀+s²L` exactly, where
+`L=Σ Jᵢ/(2Iᵢaᵢ)−K/(4a₀a₁)`. Rationalizing a second time gives
+`quotient = C₀P/d³ + s²(LP/d³ − 2W²(D+2d)/(D d³(D+d)²))`.
+Take the mean first, then two ray derivatives. This leaves the
+eccentricity Hessian of a **planar** projected kernel, the known
+first harmonic, and a circle integral with fifth-power denominator.
+Evaluate the last by simultaneous rotation (fourth moments), then
+compare the three new torsion entries in the hierarchical limit to
+CP (8.6–7). No calculation on a planar launch substitutes for the
+identity on all three slow pairs.
+
 ## TB-71 · From the cylinder theorem to spatial five-tori
 
 **Before implementation, 18 December 2026.** Which part of the
