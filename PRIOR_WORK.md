@@ -69,6 +69,59 @@ analytic margins and bit work are paper proofs. [R16f](research/R16f.md)
 gives a shared approximation under different hypotheses, not the
 probe-domain discovery needed beyond these cells.
 
+## TB-103 · Only the doubling dates
+
+**Before implementation, 18 December 2026.** [R20b](research/R20b.md)
+learns only dyadic durations but still uses every mesh date as a
+possible separation witness. Can both the hypotheses and proof use
+only the doubling ladder, apart from the one physical cell?
+
+* [Wilczak–Zgliczyński (2–4)](https://arxiv.org/pdf/0704.0720)
+  enclose derivatives of the flow through variational systems.
+  [CAPD `TimeMap`](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L110-L145)
+  transports first jets via `moveSet`. At `dcfa48c`,
+  [SpatialRibbonVariation](foundation/three-body-lean/ThreeBody/SpatialRibbonVariation.lean)
+  folds through given pieces; [SpatialForecast.predict](foundation/three-body-lean/ThreeBody/SpatialForecast.lean)
+  proves finite clock certificates, not a short derivative search.
+* [R16a §§4–5](research/R16a.md) uses all-duration transport,
+  higher normal jets and a remainder on perturbed starts.
+  [PredictionDrift.quadratic_tail](ThreeBody/PredictionDrift.lean)
+  uses a complex ball for the long map. TB-98 is testing real
+  derivatives for the common-map premise, TB-102 admissible probes
+  for a phase. Here the target is an endpoint construction given
+  only approximability of **on-carrier** dyadic data, not the
+  derivative of a chosen interpolation or phase.
+* [Bounemoura–Farré Thm 1](https://arxiv.org/pdf/2105.01297)
+  supplies the near-identity transformation and small remainder in
+  [R16d](research/R16d.md), not an invariant graph through the
+  rational input. A nonzero fixed remainder cannot be charged to
+  the requested error. Use the shrinking radius of the inverse
+  transformation explicitly.
+
+**Decision.** On an invariant carrier double a two-point linearization
+bound on shrinking real balls. Pay for the product of gains by
+precision, making even the largest domain thin enough to truncate
+at first order. For the drifting graph instead bound the change of
+the transformed action by doubling one-cell estimates; use the
+action rows themselves as local separators. Check both against
+[R20a §§2–4](research/R20a.md), including the precision needed by
+the recursive label calls.
+
+**Before adding the constrained case.** [R16g §§1–3](research/R16g.md)
+(`bd0114e`) tests the projected response at doubling times but uses
+all real durations for the tangent bound and recovers full ambient
+maps via damping. Here use its §2 strip estimate for differences of
+successive value fits. [Hairer §§1–2](https://www.unige.ch/~hairer/preprints/symproj.pdf)
+projects a numerical step onto a manifold; [SciPy `projections`](https://github.com/scipy/scipy/blob/579a5d4bb2fb0761dbf551a34861991e7be450d6/scipy/optimize/_trustregion_constr/projections.py#L250-L286)
+computes a null-space projection by factorization with a rank tolerance.
+Use a rational correction before the short proposal map, weighting
+independent row choices by Gram determinants. Only its differential
+on the carrier is a projection. [EndpointLeaf](ThreeBody/EndpointLeaf.lean)
+allows the original physical test to be restricted exactly. TB-102's
+chord reset estimates intrinsic derivatives from pairs of tested
+outputs; this correction instead removes the need for off-constraint
+derivatives in the discovery premise.
+
 ## TB-101 · Separation after frequency drift
 
 **Before implementation, 18 December 2026.** Can we dispense with
