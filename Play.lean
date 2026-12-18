@@ -2,7 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockNetworks
+import ThreeBody.BlockComplete
 import ThreeBody.CappedDate
 import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
@@ -315,6 +315,23 @@ open ThreeBody
 #print axioms BlockLearn.Binary.Sites.passes
 #print axioms BlockLearn.Binary.Trial.checked_program
 #print axioms BlockLearn.Binary.Trial.from_columns
+#check BlockLearn.Binary.Trial.from_traces
+#check BlockLearn.Binary.Visit.Routines.walk
+#check BlockLearn.Binary.Trial.traces
+#check BlockLearn.Binary.Trial.implementation
+#print BlockLearn.Binary.FiniteGuarantee
+#check BlockLearn.Binary.finite_horizon
+#check BlockLearn.Binary.launch_only
+#print axioms BlockLearn.Binary.Scope.Has.leaf
+#print axioms BlockLearn.Binary.Cache.Stored.replace
+#print axioms BlockLearn.Binary.Flow.execute
+#print axioms BlockLearn.Binary.Visit.Routines.walk
+#print axioms BlockLearn.Binary.Visit.Seed.execute
+#print axioms BlockLearn.Binary.Trial.from_traces
+#print axioms BlockLearn.Binary.Trial.traces
+#print axioms BlockLearn.Binary.Trial.implementation
+#print axioms BlockLearn.Binary.finite_horizon
+#print axioms BlockLearn.Binary.launch_only
 
 #check Chart.Tubes.mk
 #check Chart.common

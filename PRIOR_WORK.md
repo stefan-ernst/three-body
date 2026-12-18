@@ -492,6 +492,53 @@ on the parsed query and candidate. This is exact rational contraction;
 the optional QR of the numerical routine is unnecessary. The producer
 of the arrays is still required. See comment 6615.
 
+**Array assembly, before implementation.** [TT-Toolbox plus](https://github.com/oseledets/TT-Toolbox/blob/a8a27cca54a7dc8090d1395575c2f74d3004ea38/%40tt_tensor/plus.m)
+uses rank addition with special boundary cases. Here `Flat.add`
+packs the sum type at both boundaries, including depth zero. The pinned
+`finSumFinEquiv` uses `castAdd` followed by `natAdd`; `List.ofFn_add`
+and `List.ofFn_mul` give the orders for dense blocks. Use concatenation
+and explicit zero padding for sums, and reuse the product program
+from §13. [LineOK.collect](ThreeBody/BlockArrayBits.lean) bounds actual
+heights, not the full execution. Establish an additive bound on the
+dimensions and row lengths during the sum fold, then charge the fixed
+cofactor expansion and removal of redundant headers. No machine theorem
+for this format is supplied by the foundation pin.
+
+**Result.** [Span.sums](ThreeBody/BlockSpan.lean) bounds the whole
+fold, even for ragged lists. [Trial.from_traces](ThreeBody/BlockProduce.lean)
+charges the finite differences, repairs, Jacobian, cofactor inverse,
+outer products and compact serialization given the compiled columns.
+See comment 6624.
+
+**Trace execution, before implementation.** Rechecked the pinned
+`TM2.stepAux` above. Unlike the shrinking arithmetic recursion,
+`Plan.run` calls twice with the second input depending on the first
+return. Use tagged stack frames, with the waiting book and left
+result as suffixes. Bound the local input and return words by
+`run_grid` and `trace_grid`, and charge the transitions to `calls`.
+Keep dual rows, saved endpoints and stamps only; the remaining label
+values and primal rows in the correctness proof are unnecessary for
+control. Build the two finite entrance vectors and layer banks for each
+output by recursion, adding lower layers at a fork. No implicit word
+table is evaluated. For the rows, [finFunctionFinEquiv](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/BigOperators/Fin.lean#L577-L609)
+uses division by a positional power followed by remainder. The pinned
+[`jetcoeffs!`](https://github.com/PerezHz/TaylorIntegration.jl/blob/9f64c6a057096f74dff2df40d5aa94deeb6d3fc9/src/integrator/jetcoeffs.jl)
+also grows a Taylor prefix one order at a time. Its scalar arithmetic
+does not establish binary cost. Use `Cell.table_grid` on every prefix,
+`sum_antidiagonal_eq_sum_range_succ` for convolution and exact reduced
+rational operations. None of these sources or the foundation pin
+implements the adaptive computation on the specified input.
+
+**Result.** [Routines.walk](ThreeBody/BlockTraversal.lean) matches
+the two dependent recursive calls, charging each local prefix including
+the parent and two returned graphs. [Trial.implementation and
+Binary.launch_only](ThreeBody/BlockComplete.lean) give full binary
+execution, including rejected trials. The conclusion uses Mathlib's
+finite TM2 and the TB-69 encoding and checker. The comparison with
+TaylorIntegration and TT-Toolbox concerns component algorithms; their
+numerical accuracy and costs are not premises. The mathematical
+promise on the motion is still required. See [§14](research/R16-learn.md#14-the-launch-only-machine).
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
