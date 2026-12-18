@@ -102,6 +102,23 @@ bit bound per fixed launch. This item remains open.
   a bound on a complex extension of **one** step only. The new
   [endpoint search](ThreeBody/EndpointSearch.lean) proves termination
   on ordinary dates but does not give the requested polynomial time.
+* For the final digit at zero or sufficiently small drift,
+  [Higham–Knight §2](https://eprints.maths.manchester.ac.uk/345/1/0616025.pdf)
+  analyse repeated multiplication and explicitly exclude binary powering.
+  [FLINT `arb_mat_pow_ui`](https://github.com/flintlib/flint/blob/v3.3.1/src/arb_mat/pow_ui.c)
+  squares for one exponent. Neither is an all-subword acceptance test.
+  Use the existing [dyadic rounding](ThreeBody/BlockRun.lean) and
+  [grid bounds](ThreeBody/BlockBits.lean) to guard a table of squares,
+  prove success from bounded exact powers, and transfer the resulting
+  bound to small detuning. This leaves general variable strings open.
+* Check whether vanishing total drift alone could justify this last
+  replacement. [Borichev, pp. 2–3](https://arxiv.org/pdf/math/0304199)
+  writes the iterated shear as a sum over a rotation and builds slow
+  growth for one map. [PredictionShear](ThreeBody/PredictionShear.lean)
+  bounds the sliding direction. Neither compares two **adjacent**
+  runs as the rotation varies. Test that implication in Lean with a
+  fixed sine shear and increments between `1/d²` and `2/d²`. The
+  scope is a uniform matrix lemma, not a Newtonian lower bound.
 
 ## TB-105 · Local probe domains from a coarse endpoint proof
 

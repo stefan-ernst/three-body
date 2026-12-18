@@ -258,20 +258,31 @@ structure Pass (a : Input) (T : ℝ) (p : ℕ) (answer : Physical → ℝ) where
   read : r ≤ 1/(10*2^p)
   rounded : ∀ i, |Y |T| (.inl i) - answer i| ≤ 1/(10*2^p)
 
-theorem sound {p : ℕ} {answer : Physical → ℝ} (h : Pass a T p answer) :
+theorem signed {p : ℕ} {answer : Physical → ℝ}
+    (data : Local a (decide (T < 0)) H r Y A β P)
+    (mass : ∀ i, 0 < a.m i)
+    (apart : ∀ i j, i ≠ j → 0 < separation (a.p i) (a.p j))
+    (date : |T| ≤ H) (clock : H ≤ N*P) (stable : Runs M (word A β 0 N))
+    (test : budget data M N < r) (read : r ≤ 1/(10*2^p))
+    (rounded : ∀ i, |Y |T| (.inl i) - answer i| ≤ 1/(10*2^p)) :
     Correct a T p answer := by
-  have stable := h.tower.finish h.per h.hj h.ha h.z h.room h.enough h.hm h.check
-  have ht : |T| ∈ Icc 0 h.H := ⟨abs_nonneg _,h.date⟩
-  obtain ⟨x,v,f⟩ := exists_flight h.data stable h.clock h.test h.mass h.apart ht
-  have b := track h.data stable h.clock h.test ht f
+  have ht : |T| ∈ Icc 0 H := ⟨abs_nonneg _,date⟩
+  obtain ⟨x,v,f⟩ := exists_flight data stable clock test mass apart ht
+  have b := track data stable clock test ht f
   have arc := (arc_iff (abs_nonneg T)).mpr f
   by_cases neg : T < 0
   · have s : Arc a (fun t => x (-t)) (fun t => -v (-t)) T := by
       simpa [launch,neg,Clip.flip,abs_of_neg neg] using arc.reverse
-    refine ⟨_,_,s,fun _ _ g _ hs => s.unique g hs,readout (y := h.Y |T|) ?_ h.read h.rounded⟩
+    refine ⟨_,_,s,fun _ _ g _ hs => s.unique g hs,readout (y := Y |T|) ?_ read rounded⟩
     simpa [trace,sign,neg,abs_of_neg neg] using b
   · have s : Arc a x v T := by simpa [launch,neg,abs_of_nonneg (le_of_not_gt neg)] using arc
-    refine ⟨_,_,s,fun _ _ g _ hs => s.unique g hs,readout (y := h.Y |T|) ?_ h.read h.rounded⟩
+    refine ⟨_,_,s,fun _ _ g _ hs => s.unique g hs,readout (y := Y |T|) ?_ read rounded⟩
     simpa [trace,sign,neg,abs_of_nonneg (le_of_not_gt neg)] using b
+
+theorem sound {p : ℕ} {answer : Physical → ℝ} (h : Pass a T p answer) :
+    Correct a T p answer :=
+  signed h.data h.mass h.apart h.date h.clock
+    (h.tower.finish h.per h.hj h.ha h.z h.room h.enough h.hm h.check)
+    h.test h.read h.rounded
 
 end ThreeBody.ReturnArc

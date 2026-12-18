@@ -67,6 +67,8 @@ import ThreeBody.Recenter
 import ThreeBody.RestartTube
 import ThreeBody.ReturnBoxes
 import ThreeBody.ReturnMesh
+import ThreeBody.ReturnPower
+import ThreeBody.ReturnShear
 import ThreeBody.ReturnTarget
 import ThreeBody.ReturnChain
 import ThreeBody.ReturnConnection
@@ -880,6 +882,7 @@ end
 #print axioms ReturnTower.Check.sound
 #print axioms ReturnTower.Box.sound
 #print axioms ReturnTower.Box.finish
+#print axioms ReturnTower.Box.finish_runs
 #print axioms ReturnMesh.finite_mesh
 #print axioms ReturnMesh.rational_nodes
 #print axioms ReturnMesh.digit_box
@@ -888,6 +891,25 @@ end
 #print axioms ReturnArc.local_error
 #print axioms ReturnArc.track
 #print axioms ReturnArc.sound
+#print axioms ReturnArc.signed
+#print axioms ReturnPower.dot_bits
+#print axioms ReturnPower.volume_le
+#print axioms ReturnPower.accuracy
+#print axioms ReturnPower.succeeds
+#print axioms ReturnPower.sound
+#print axioms ReturnPower.freeze
+#print axioms ReturnPower.succeeds_near
+#print axioms ReturnPower.certified
+#print axioms ReturnPower.polynomial_growth
+#print axioms ReturnPower.terminal
+#print axioms ReturnPower.periodic_signed
+#print axioms ReturnShear.analytic
+#print axioms ReturnShear.periodic
+#print axioms ReturnShear.growth
+#print axioms ReturnShear.separated
+#print axioms ReturnShear.obstruction
+#print axioms ReturnShear.gate_fails
+#print axioms ReturnTarget.Carrier.resonance
 #print axioms ReturnTarget.Torus.arc
 #print axioms ReturnTarget.finite_search
 #print ReturnTarget.R14e

@@ -1,5 +1,7 @@
 import Endpoints
 import ThreeBody.ReturnMesh
+import ThreeBody.ReturnPower
+import ThreeBody.ReturnShear
 import ThreeBody.ReturnTarget
 
 namespace Review
@@ -69,11 +71,45 @@ theorem return_signed (q : Query) (z : Answer)
   exact ⟨x,v,(arc ..).mp sol,fun y u g => unique y u ((arc ..).mpr g),(readout ..).mp err⟩
 
 -- No certificate, future state or orbit encoding in the program input.
-theorem torus_terminates (q : Query) (s : ReturnTarget.Torus q.input) (T : ℚ) (p : ℕ) :
+theorem torus_terminates (q : Query) (s : ReturnTarget.Carrier q.input) (T : ℚ) (p : ℕ) :
     ∃ z, EndpointSquare.run {q with T,p} = some z ∧ predicts {q with T,p} z ∧
       accurate (s.x T) (s.v T) z p := by
   obtain ⟨z,run,⟨x,v,sol,unique,err⟩,acc⟩ := ReturnTarget.finite_search q s T p
   exact ⟨z,run,⟨x,v,(arc ..).mp sol,fun y u g => unique y u ((arc ..).mpr g),
     (readout ..).mp err⟩,(readout ..).mp acc⟩
+
+-- Acceptance without a growth premise, with the precision and
+-- all-subproduct budgets written out independently.
+theorem checked_power (a b : ReturnPower.Q) (h n p : ℕ) (l : List Op)
+    (approx : Forall₂ (fun x y => ‖x-y‖ ≤ 1/2^(n+2*((h+6)*(n+1))+p+2))
+      (replicate (2^n) (ReturnPower.real a)) l)
+    (ok : ReturnPower.run h ((h+8)*n+(p+1)+5) a n = some b) :
+    (∀ u, u <:+: l → ‖u.prod‖ ≤ 2*2^((h+6)*(n+1))) ∧
+      ‖ReturnPower.real b - l.prod‖ ≤ 1/2^p :=
+  ReturnPower.certified (n := n) (h := h) (p := p) approx ok
+
+theorem power_succeeds (a : ReturnPower.Q) (c k n p : ℕ) (l : List Op)
+    (stable : ∀ u, u <:+: l → ‖u.prod‖ ≤ 2^c*(1+u.length:ℝ)^k)
+    (approx : Forall₂ (fun x y => ‖x-y‖ ≤ 1/2^(n+2*((c+(n+1)*k+1+6)*(n+1))+p+2))
+      (replicate (2^n) (ReturnPower.real a)) l) :
+    ∃ b, ReturnPower.run (c+(n+1)*k+1) ((c+(n+1)*k+1+8)*n+(p+1)+5) a n = some b ∧
+      ‖ReturnPower.real b - l.prod‖ ≤ 1/2^p :=
+  ReturnPower.polynomial_growth (n := n) (p := p) stable approx
+
+theorem power_tables (a : ReturnPower.Q) (h n w t : ℕ)
+    (small : ∀ ij, BlockLearn.Bits t (a ij)) :
+    ReturnPower.volume h w a n ≤ (n+1)*(441*(4*(t+24+2*h+3*w)+7)) :=
+  ReturnPower.volume_le h w n t a small
+
+-- One fixed analytic periodic operator family for all rotation rates.
+theorem drift_is_insufficient :
+    ∃ A : ℝ → Op, Function.Periodic A 1 ∧ (∀ x, AnalyticAt ℝ A x) ∧
+      (∀ β x n l, l <:+: word A β x n → ‖l.prod‖ ≤ 1 + (l.length:ℝ)) ∧
+      ∀ d : ℕ, 24 ≤ d → ∀ β : ℝ, 1 ≤ d^2*β → d^2*β ≤ 2 →
+        (2*d:ℝ)*|β| ≤ 4/d ∧
+        ∀ P : Op, ∃ u, u <:+: word A β 0 (d+d) ∧ u.length = d ∧ 1 ≤ ‖u.prod - P‖ :=
+  ⟨ReturnShear.A,ReturnShear.periodic,ReturnShear.analytic,ReturnShear.growth,
+    fun d hd β lo hi => ⟨(ReturnShear.separated d hd β lo hi).1,
+      ReturnShear.obstruction d hd β lo hi⟩⟩
 
 end Review

@@ -219,10 +219,10 @@ theorem Box.sound {n : ℕ} {r J : ℝ} (h : Box A β n r B)
 
 /-- Round the horizon up to a whole number of towers. The last
 partial tower is covered even if the date lies exactly at a seam. -/
-theorem Box.finish {n q d : ℕ} {r J : ℝ} (h : Box A β q r B)
+theorem Box.finish_runs {n q d : ℕ} {r J : ℝ} (h : Box A β q r B)
     (per : Function.Periodic A 1) (hj : 1 ≤ J) (ha : ∀ x, ‖A x‖ ≤ J)
     (p : ℤ) (room : d*|(q:ℝ)*β-p| ≤ r) (enough : n ≤ d*q)
-    (hm : 1 ≤ M) (check : Check M ((tiles A β 0 (replicate d q)).map prod)) :
+    (hm : 1 ≤ M) (check : Runs M ((tiles A β 0 (replicate d q)).map prod)) :
     Runs (B^2*M) (word A β 0 n) := by
   obtain ⟨hb,major⟩ := h.sound per hj ha
   have parts := repeat_children (x := 0) (d := d) (p := p) per (by simpa using room) major
@@ -232,6 +232,13 @@ theorem Box.finish {n q d : ℕ} {r J : ℝ} (h : Box A β q r B)
   refine cut hb hm parts (hu.trans sub) ?_
   intro m h _
   rw [prod_flatten]
-  exact check.sound _ (h.map prod)
+  exact check _ (h.map prod)
+
+theorem Box.finish {n q d : ℕ} {r J : ℝ} (h : Box A β q r B)
+    (per : Function.Periodic A 1) (hj : 1 ≤ J) (ha : ∀ x, ‖A x‖ ≤ J)
+    (p : ℤ) (room : d*|(q:ℝ)*β-p| ≤ r) (enough : n ≤ d*q)
+    (hm : 1 ≤ M) (check : Check M ((tiles A β 0 (replicate d q)).map prod)) :
+    Runs (B^2*M) (word A β 0 n) :=
+  h.finish_runs per hj ha p room enough hm check.sound
 
 end ThreeBody.ReturnTower

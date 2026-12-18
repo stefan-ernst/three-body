@@ -17,7 +17,7 @@ def vector (a : Input) (z : Phase) : Phase := (z.2,accel a.m z.1)
 
 /-- Angles in turns, physical time. The free spatial translation
 and boost are restored on readout. No arithmetic modulus is given. -/
-structure Torus (a : Input) where
+structure Carrier (a : Input) where
   X : Angles → Triple
   V : Angles → Triple
   ω : Angles
@@ -26,15 +26,17 @@ structure Torus (a : Input) where
   mass : ∀ i, 0 < a.m i
   pos : ∀ i k, X 0 i k + origin k = a.p i k
   speed : ∀ i k, V 0 i k + boost k = a.v i k
-  free : ∀ n : Fin 2 → ℤ, (∑ i, (n i:ℝ)*ω i) = 0 → n = 0
   per : ∀ θ (n : Fin 2 → ℤ), (X (θ + fun i => (n i:ℝ)),V (θ + fun i => (n i:ℝ))) =
     (X θ,V θ)
   analyticX : ∀ θ, AnalyticAt ℝ X θ
   analyticV : ∀ θ, AnalyticAt ℝ V θ
-  immersion : ∀ θ, Function.Injective (fderiv ℝ (fun u => (X u,V u)) θ)
   ordinary : ∀ θ i j, i ≠ j → 0 < separation (X θ i) (X θ j)
   dx : ∀ θ, fderiv ℝ X θ ω = V θ
   dv : ∀ θ, fderiv ℝ V θ ω = accel a.m (X θ)
+
+structure Torus (a : Input) extends Carrier a where
+  free : ∀ n : Fin 2 → ℤ, (∑ i, (n i:ℝ)*ω i) = 0 → n = 0
+  immersion : ∀ θ, Function.Injective (fderiv ℝ (fun u => (X u,V u)) θ)
 
 variable {a : Input}
 
@@ -46,20 +48,20 @@ def Growth (s : Torus a) : Prop :=
       (fderiv ℝ (vector a) (s.X (θ+u • s.ω),s.V (θ+u • s.ω)) (w u)) u) →
     ‖w t‖ ≤ C*(1+|t|)^b*‖w 0‖
 
-def Torus.x (s : Torus a) : Path 3 :=
+def Carrier.x (s : Carrier a) : Path 3 :=
   fun t i k => s.X (t • s.ω) i k + s.origin k + t*s.boost k
 
-def Torus.v (s : Torus a) : Path 3 :=
+def Carrier.v (s : Carrier a) : Path 3 :=
   fun t i k => s.V (t • s.ω) i k + s.boost k
 
-theorem Torus.gap (s : Torus a) (t : ℝ) (i j : Body) :
+theorem Carrier.gap (s : Carrier a) (t : ℝ) (i j : Body) :
     separation (s.x t i) (s.x t j) = separation (s.X (t • s.ω) i) (s.X (t • s.ω) j) := by
   simp [separation,x]
 
 /-- Derive ordinary existence from the torus equations themselves.
 In particular neither an actual flight nor a date oracle occurs in
 the premise of the finite termination theorem. -/
-theorem Torus.arc (s : Torus a) (T : ℝ) : Arc a s.x s.v T := by
+theorem Carrier.arc (s : Carrier a) (T : ℝ) : Arc a s.x s.v T := by
   refine ⟨⟨s.mass,?_,?_,?_⟩,?_,?_⟩
   · intro t _ i j ne
     rw [s.gap]
@@ -86,11 +88,60 @@ theorem Torus.arc (s : Torus a) (T : ℝ) : Arc a s.x s.v T := by
   · funext i k
     simp [v,s.speed]
 
+theorem Torus.arc (s : Torus a) (T : ℝ) : Arc a s.x s.v T := s.toCarrier.arc T
+
+private theorem multiple (ω : Angles) (m : Fin 2 → ℤ) (ne : m ≠ 0)
+    (rel : (∑ i, (m i:ℝ)*ω i) = 0) :
+    ∃ P : ℝ, P ≠ 0 ∧ ∃ k : Fin 2 → ℤ, P • ω = fun i => (k i:ℝ) := by
+  rw [Fin.sum_univ_two] at rel
+  by_cases u : ω 0 = 0
+  · by_cases v : ω 1 = 0
+    · exact ⟨1,one_ne_zero,0,by ext i; fin_cases i <;> simp [u,v]⟩
+    refine ⟨1/ω 1,one_div_ne_zero v,![0,1],?_⟩
+    ext i
+    fin_cases i <;> simp [u,v]
+  have nz : m 1 ≠ 0 := by
+    intro h
+    have e : m 0 = 0 := by simpa [h,u] using rel
+    exact ne (by ext i; fin_cases i <;> assumption)
+  refine ⟨(m 1:ℝ)/ω 0,div_ne_zero (by exact_mod_cast nz) u,![m 1,-m 0],?_⟩
+  ext i
+  fin_cases i
+  · simp [u]
+  · change (m 1:ℝ)/ω 0 * ω 1 = ((-m 0:ℤ):ℝ)
+    rw [Int.cast_neg]
+    field_simp
+    linarith
+
+/-- An exact integer relation closes the internal motion. A nonzero
+boost gives a translation, not a periodic Cartesian position. -/
+theorem Carrier.resonance (s : Carrier a) (m : Fin 2 → ℤ) (ne : m ≠ 0)
+    (rel : (∑ i, (m i:ℝ)*s.ω i) = 0) :
+    ∃ P : ℝ, 0 < P ∧ ∀ t : ℝ, s.v (t+P) = s.v t ∧
+      ∀ i k, s.x (t+P) i k = s.x t i k + P*s.boost k := by
+  obtain ⟨P,hP,z,hz⟩ := multiple s.ω m ne rel
+  have pos : ∃ y : Fin 2 → ℤ, |P| • s.ω = fun i => (y i:ℝ) := by
+    rcases lt_or_gt_of_ne hP with h|h
+    · refine ⟨-z,?_⟩
+      rw [abs_of_neg h,neg_smul,hz]
+      ext i
+      simp
+    exact ⟨z,by rwa [abs_of_pos h]⟩
+  obtain ⟨y,hy⟩ := pos
+  refine ⟨|P|,abs_pos.mpr hP,fun t => ?_⟩
+  obtain ⟨hx,hv⟩ := Prod.mk.inj (s.per (t • s.ω) y)
+  constructor
+  · funext i k
+    simp only [v,add_smul,hy,hv]
+  · intro i k
+    simp only [x,add_smul,hy,hx]
+    ring
+
 def ask (q : Query) (T : ℚ) (p : ℕ) := {q with T, p}
 
 /-- This is the existing rational search with only query data.
 Its termination does not imply a bound on its running time. -/
-theorem finite_search (q : Query) (s : Torus q.input) (T : ℚ) (p : ℕ) :
+theorem finite_search (q : Query) (s : Carrier q.input) (T : ℚ) (p : ℕ) :
     ∃ z, EndpointSquare.run (ask q T p) = some z ∧
       Correct q.input T p (fun i => (z i:ℝ)) ∧
       BlockArc.distance (s.x T) (s.v T) (fun i => (z i:ℝ)) ≤ 1/2^p := by
