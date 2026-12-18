@@ -70,21 +70,30 @@ theorem mixed {g g' : ℝ → E} {h B ε : ℝ} {v a : E} (hh : 0 < h)
   refine (norm_sub_le_norm_sub_add_norm_sub a (g h - g 0) _).trans (add_le_add samples ?_)
   simpa only [mul_smul] using affine_bound hh dg rate
 
-/-- Apply the chord estimate in both directions. `f` is the map on
-the parameter square, `p` its first partial and `w` the mixed partial.
-The two parameter directions need not be linearly independent. -/
+/-- Unequal sides let the tangent displacement exceed the available
+normal radius. `p` is the first partial and `w` the mixed partial. -/
+theorem rectangle {f p w : ℝ → ℝ → E} {h k b ε : ℝ} {a : E} (hh : 0 < h) (hk : 0 < k)
+    (df : ∀ t ∈ Icc 0 h, ∀ u ∈ Icc 0 k, HasDerivAt (fun s => f s u) (p t u) t)
+    (dp : ∀ t ∈ Icc 0 h, ∀ u ∈ Icc 0 k, HasDerivAt (p t) (w t u) u)
+    (bend : ∀ t ∈ Icc 0 h, ∀ u ∈ Icc 0 k, ‖w t u - w 0 0‖ ≤ b)
+    (samples : ‖a - ((f h k - f h 0) - (f 0 k - f 0 0))‖ ≤ ε) :
+    ‖a - (h*k) • w 0 0‖ ≤ ε + b*k*h := by
+  let g (t : ℝ) := f t k - f t 0
+  have dg (t : ℝ) (ht : t ∈ Icc 0 h) : HasDerivAt g (p t k - p t 0) t :=
+    (df t ht k (right_mem_Icc.mpr hk.le)).fun_sub (df t ht 0 (left_mem_Icc.mpr hk.le))
+  have rate (t : ℝ) (ht : t ∈ Icc 0 h) : ‖p t k - p t 0 - k • w 0 0‖ ≤ b*k :=
+    affine_bound hk (dp t ht) (bend t ht)
+  refine (norm_sub_le_norm_sub_add_norm_sub a (g h - g 0) _).trans (add_le_add samples ?_)
+  simpa only [mul_smul] using affine_bound hh dg rate
+
+/-- Square case, including repeated coordinate directions. -/
 theorem corners {f p w : ℝ → ℝ → E} {h B ε : ℝ} {a : E} (hh : 0 < h)
     (df : ∀ t ∈ Icc 0 h, ∀ u ∈ Icc 0 h, HasDerivAt (fun s => f s u) (p t u) t)
     (dp : ∀ t ∈ Icc 0 h, ∀ u ∈ Icc 0 h, HasDerivAt (p t) (w t u) u)
     (bend : ∀ t ∈ Icc 0 h, ∀ u ∈ Icc 0 h, ‖w t u - w 0 0‖ ≤ 2*B*h)
     (samples : ‖a - ((f h h - f h 0) - (f 0 h - f 0 0))‖ ≤ 4*ε) :
-    ‖a - (h*h) • w 0 0‖ ≤ 4*ε + 2*B*h*h*h := by
-  have l := left_mem_Icc.mpr hh.le
-  have r := right_mem_Icc.mpr hh.le
-  refine mixed (g := fun t => f t h - f t 0) (g' := fun t => p t h - p t 0) hh
-    (fun t ht => (df t ht h r).fun_sub (df t ht 0 l)) ?_ samples
-  intro t ht
-  exact affine_bound hh (dp t ht) (bend t ht)
+    ‖a - (h*h) • w 0 0‖ ≤ 4*ε + 2*B*h*h*h :=
+  rectangle hh hh df dp bend samples
 end Probes
 
 section Completion
