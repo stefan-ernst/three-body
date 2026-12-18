@@ -1,5 +1,6 @@
 import Certificate
 import ThreeBody.EndpointAlgebraic
+import ThreeBody.EndpointGuard
 
 namespace Review
 open ThreeBody BlockCheck
@@ -30,5 +31,29 @@ theorem exact_leaf (q : Query) (c : EndpointDomain.Data) (l : EndpointLeaf.Law)
 theorem algebraic_leaf (q : Query) (c : EndpointDomain.Data) (l : EndpointAlgebraic.Law)
     (ok : EndpointAlgebraic.Pass q c l) : predicts q c.answer :=
   physical_result (EndpointAlgebraic.sound ok)
+
+-- R20d: the scalar transport and the state band must compose together.
+-- The existence of a short guard and of the fits is a paper hypothesis.
+theorem guarded {X : Type*} [PseudoMetricSpace X] (U : Set X) (Q : X → ℝ)
+    (P R : X → Set X) (rep A : X → X) (d r ε L : ℝ)
+    (pos : ∀ x ∈ U, 0 ≤ Q x)
+    (hd : 0 ≤ d) (small : 2*d ≤ 1) (hl : 1 ≤ L) (hr : 0 ≤ r) (fine : 4*ε ≤ r)
+    (tube : ∀ x ∈ U, dist (rep x) x ≤ ε)
+    (fit : ∀ x ∈ U, ∀ p ∈ P x, dist p (A (rep x)) ≤ ε)
+    (cover : ∀ x ∈ U, ∃ p ∈ R x, dist p (A (A (rep x))) ≤ ε)
+    (gain : ∀ x ∈ U, ∀ y ∈ U,
+      dist (A (rep y)) (A (A (rep x))) ≤ L * dist (rep y) (A (rep x)))
+    (x y z : X) (hx : x ∈ U) (hy : y ∈ U) (hz : z ∈ U)
+    (start : Q x ≤ 1-2*d) (mid : (1-d)*Q y ≤ Q x) (last : (1-d)*Q z ≤ Q y)
+    (first : ∃ p ∈ P x, dist y p ≤ r) (second : ∃ p ∈ P y, dist z p ≤ r) :
+    Q y ≤ 1-d ∧ (1-2*d)*Q z ≤ Q x ∧ ∃ p ∈ R x, dist z p ≤ 2*(L+1)*r := by
+  have c := EndpointGuard.compose rep A pos hd small hl hr fine tube fit cover gain
+    (x := x) (y := y) ⟨hx,start⟩ ⟨hy,mid,first⟩
+  exact ⟨c.2.1.2,(c.2.2 z ⟨hz,last,second⟩).2⟩
+
+theorem alternation (p : Polynomial ℝ) (n : ℕ) (a b : Fin n → ℝ)
+    (order : ∀ i, a i < b i) (sep : ∀ i j, i < j → b i ≤ a j)
+    (sign : ∀ i, p.eval (a i) * p.eval (b i) < 0) : n ≤ p.natDegree :=
+  EndpointGuard.oscillations p a b order sep sign
 
 end Review
