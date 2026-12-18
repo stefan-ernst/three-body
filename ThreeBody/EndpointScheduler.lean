@@ -84,28 +84,38 @@ theorem halt_injective (tm : FinTM2) : Function.Injective (haltList tm) := by
   · exact (Equiv.cast (rfl : List (tm.Γ tm.k₁) = _)).symm.injective same
   · contradiction
 
+/-- Even without a per-trial time bound, restarting on every ineligible
+slot forces a halting execution to reach at least one eligible index. -/
+theorem counter_lower {eligible : ℕ → Prop} {z : e.machine.Cfg}
+    (restart : ∀ i, ¬ eligible i → Nonempty (EvalsTo e.machine.step
+      (e.frame (query.put q) i (some e.start)) (some (e.frame (query.put q) i none))))
+    (r : EvalsTo e.machine.step (initList e.machine (query.put q)) (some z))
+    (stop : e.machine.step z = none) : ∃ i ≤ r.steps, eligible i := by
+  by_contra! no
+  have many (j : ℕ) (hj : j ≤ r.steps+1) :
+      ∃ w : EvalsTo e.machine.step (initList e.machine (query.put q))
+      (some (e.frame (query.put q) j (some e.start))), j ≤ w.steps := by
+    induction j with
+    | zero => rw [e.init]; exact ⟨EvalsTo.refl ..,le_rfl⟩
+    | succ j ih =>
+      obtain ⟨w,le⟩ := ih (by omega)
+      obtain ⟨u⟩ := restart j (no j (by omega))
+      refine ⟨EvalsTo.trans _ _ _ _ (EvalsTo.trans _ _ _ _ w u) ⟨1,e.restart _ _⟩,?_⟩
+      change j+1 ≤ 1+(u.steps+w.steps)
+      omega
+  obtain ⟨w,le⟩ := many (r.steps+1) le_rfl
+  exact Nat.not_succ_le_self _ (le.trans (before r w stop))
+
 theorem terminal (a : BodyRuns f e P) {z : e.machine.Cfg}
     (r : EvalsTo e.machine.step (initList e.machine (query.put q)) (some z))
     (stop : e.machine.step z = none) :
     ∃ j ≤ r.steps, ∃ y, f q j = some y ∧ z = haltList e.machine (answers.put y) := by
   have hit : ∃ i ≤ r.steps, f q i ≠ none := by
-    by_contra! no
-    have many (j : ℕ) (hj : j ≤ r.steps+1) :
-        ∃ w : EvalsTo e.machine.step (initList e.machine (query.put q))
-        (some (e.frame (query.put q) j (some e.start))), j ≤ w.steps := by
-      induction j with
-      | zero => rw [e.init]; exact ⟨EvalsTo.refl ..,le_rfl⟩
-      | succ j ih =>
-        obtain ⟨w,le⟩ := ih (by omega)
-        have v := a q j
-        rw [no j (by omega)] at v
-        obtain ⟨u⟩ := v
-        refine ⟨EvalsTo.trans _ _ _ _ (EvalsTo.trans _ _ _ _ w u.toEvalsTo)
-          ⟨1,e.restart _ _⟩,?_⟩
-        change j+1 ≤ 1+(u.steps+w.steps)
-        omega
-    obtain ⟨w,le⟩ := many (r.steps+1) le_rfl
-    exact Nat.not_succ_le_self _ (le.trans (before r w stop))
+    refine counter_lower (eligible := fun i => f q i ≠ none) ?_ r stop
+    intro i no
+    have v := a q i
+    rw [not_not.mp no] at v
+    exact ⟨v.some.toEvalsTo⟩
   obtain ⟨i,le,hi⟩ := hit
   obtain ⟨j,hj,y,hy,⟨v⟩⟩ := paid a i hi
   have u := v.toEvalsTo

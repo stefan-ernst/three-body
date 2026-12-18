@@ -84,7 +84,10 @@ records under the promise. [Adaptive requests](ThreeBody/EndpointRequestSearch.l
 have polynomial interaction bounds given polynomial solver and checker
 prices. Both reduce to [one integer-sign oracle](ThreeBody/EndpointSignSearch.lean)
 with [polynomial message lengths](ThreeBody/EndpointSignCost.lean).
-Search time and working space remain open.
+The [literal mesh counter](ThreeBody/EndpointMeshTime.lean) can cost
+exponential time at a fixed date. [R20a §7](research/R20a.md#7-what-the-first-acceptance-costs)
+compares the verified block bound at one admissible scale. The
+timed R20a construction and working space remain open.
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.

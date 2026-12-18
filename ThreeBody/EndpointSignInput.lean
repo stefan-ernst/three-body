@@ -14,7 +14,7 @@ open BlockLearn (Bits InputBits)
 
 variable {k : ℕ}
 
-private theorem indexed {α β : Type} {n : ℕ} (w : Wire α) (e : β ≃ Fin n)
+theorem indexed {α β : Type} {n : ℕ} (w : Wire α) (e : β ≃ Fin n)
     (f : β → α) (i : β) : w.len (f i) ≤ (w.indexed e).len f := by
   simpa only [Wire.indexed,Wire.via_len,Function.comp_apply,Equiv.symm_apply_apply] using
     BlockLearn.Binary.Trial.field w (f ∘ e.symm) (e i)

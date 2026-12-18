@@ -82,7 +82,12 @@ checks the two reductions, denominator and atom-length bounds, and requires
 the physical domain and answer from a single sign oracle. It checks
 the collected jet's factorial denominator, both full encoded lengths,
 the price through failed trials and the public-budget bound on grid
-communication, including the final check.
+communication, including the final check. It also recovers elimination
+parameters and requires success but superpolynomial counter growth
+under fixed-date rescaling. `LaunchCost` tests the sequential TM2
+lower bound, rational distance-gap readout, and the separate block
+machine's first acceptance, bit time and cumulative lengths under
+one admissible scale in the original query length.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

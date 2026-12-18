@@ -7,6 +7,10 @@ import ThreeBody.EndpointRecordLog
 import ThreeBody.EndpointRequestSearch
 import ThreeBody.EndpointSignSearch
 import ThreeBody.EndpointSignCost
+import ThreeBody.EndpointSignParameters
+import ThreeBody.EndpointMeshTime
+import ThreeBody.EndpointDistanceGap
+import ThreeBody.BlockLaunchCost
 
 namespace Review
 open ThreeBody BlockCheck EndpointDomain EndpointDiscovery
@@ -318,7 +322,83 @@ theorem promised :
   obtain ⟨cost,pass,_⟩ := good pr (fun a => (ok a).trans (agrees a)) start
   exact ⟨cost,domains _ _ pass⟩
 
+theorem elimination_input (a : Signs.Formula) :
+    let k := (Signs.wire.put a).length
+    (Signs.code a).length ≤ k ∧ ∀ z ∈ Signs.code a, z.2.2.support.card ≤ k ∧
+      z.2.2.totalDegree ≤ 63*k ∧ ∀ e, (z.2.2.coeff e).natAbs.size ≤ k :=
+  Signs.parameters a
+
+-- Spell out the same fixed-date rescaling and require actual success,
+-- rather than an implication that could hold on nonterminating inputs.
+def scaled (q : Query) (n : ℕ) : Query :=
+  ⟨fun i => q.m i / (2^n)^3,fun i k => q.x i k / 2^n,
+    fun i k => q.v i k / 2^n,q.T,q.p⟩
+
+theorem counterexample (q : Query) (x v : History)
+    (h : motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v)
+    (P : Polynomial ℕ) :
+    ∃ oracle : Tape → Bool, (∀ a, oracle (Signs.wire.put a) = true ↔ ∃ z, eval z a) ∧
+      ∀ᶠ n : ℕ in Filter.atTop, let u := scaled q n
+        (query.put u).length ≤ 22*(4*((query.put q).length+n*3)+7)+(q.p+1) ∧
+        (∃ i d, Signs.run u i oracle = some d) ∧
+        ∀ i d, Signs.run u i oracle = some d →
+          P.eval (query.put u).length < i ∧
+          i ≤ (Storage.recordWire.list.list.put (Request.log u i (Signs.ask oracle))).length := by
+  obtain ⟨o,ho⟩ := Signs.semantic_oracle
+  refine ⟨o,fun a => (ho a).trans (agrees a).symm,?_⟩
+  filter_upwards [Mesh.obstruction q ⟨x,v,(arc ..).mpr h⟩ P] with n cost
+  exact ⟨Mesh.linear q n,cost o ho⟩
+
 end IntegerSigns
+
+namespace LaunchCost
+open BlockLearn.Binary Turing StateTransition
+
+-- Require the lower bound for *every* halted run. A timeout can
+-- discard a trial, but an impossible slot still has to advance.
+theorem sequential (q : Query) (e : Engine)
+    (reject : ∀ i, (∀ test, ¬ Pass q (Mesh.trial test q i)) →
+      Nonempty (EvalsTo e.machine.step (e.frame (query.put q) i (some e.start))
+        (some (e.frame (query.put q) i none))))
+    (z : e.machine.Cfg)
+    (run : EvalsTo e.machine.step (initList e.machine (query.put q)) (some z))
+    (halt : e.machine.step z = none) (a b : Body) (ne : a ≠ b) :
+    (distance (fun k => q.x a k) (fun k => q.x b k))⁻¹ + 1 ≤ (run.steps:ℝ) :=
+  Mesh.time reject run halt a b ne
+
+theorem gap (x v : State) (z : Answer) (p k : ℕ) (r : ℚ)
+    (err : accurate x v z p) (scale : (1:ℚ)/2^k ≤ r) (prec : k+4 ≤ p) (a b : Body) :
+    let s := ∑ l, (z (.inl (b,l)) - z (.inl (a,l)))^2
+    (distance (x a) (x b) ≤ (r:ℝ)/2 → s < r^2) ∧
+    (2*(r:ℝ) ≤ distance (x a) (x b) → r^2 < s) :=
+  distance_gap (x := x) (v := v) (y := z) scale prec ((readout ..).mpr err) a b
+
+-- Positive comparison: only the query is on the input tape. The
+-- scale may occur anywhere in the interval; no promise on later scales.
+theorem block :
+    ∃ e : Engine, ∀ r : ℕ, ∃ T : ℕ, ∀ W : Polynomial ℕ, ∃ Q : Polynomial ℕ, ∀ q : Query,
+      (∀ i, 0 < q.m i) → (∀ i j, i ≠ j → 0 < ∑ k, (q.x j k - q.x i k)^2) →
+      (∃ t, T ≤ t ∧ q.p+4 ≤ t ∧ t ≤ W.eval (query.put q).length ∧
+        BlockLearn.Uniform.Horizon q r t) →
+      ∃ j steps, let c := BlockLearn.Search.trial q j
+        (∀ i < j, check q (BlockLearn.Search.trial q i) = none) ∧
+        check q c = some c.answer ∧
+        Nonempty (TM2OutputsInTime e.machine (query.put q) (some (candidate.put c)) steps) ∧
+        steps + (query.put q).length +
+          (∑ i ∈ Finset.range (j+1), (candidate.put (BlockLearn.Search.trial q i)).length) ≤
+          Q.eval (query.put q).length ∧ predicts q c.answer := by
+  obtain ⟨e,proof⟩ := launch_cost
+  refine ⟨e,fun r => ?_⟩
+  obtain ⟨T,threshold⟩ := proof r
+  refine ⟨T,fun W => ?_⟩
+  obtain ⟨Q,bound⟩ := threshold W
+  refine ⟨Q,?_⟩
+  intro q mass apart h
+  obtain ⟨j,steps,first,run,cost,_⟩ := bound q mass apart h
+  exact ⟨j,steps,fun i => first.skipped i (Nat.zero_le _),first.accepted,run,cost,
+    certificate _ _ _ first.accepted⟩
+
+end LaunchCost
 
 -- Even if there is no carrier, no gain bound and no truthful oracle.
 theorem real_queries {b c n : ℕ} (g : Grid b c n) (r j : ℕ)

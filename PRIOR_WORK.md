@@ -1097,6 +1097,64 @@ size comparison with Basu. Polynomial solver price in that length
 implies the v5 rates. Neither the real algorithm nor the work of
 building the polynomial-size messages is thereby formalized.
 
+**First acceptance in the original wire length, before implementation
+(TB-108 comment 6885).** Can a polynomial in `L = query.len q` bound
+even the number of sequential mesh slots on all ordinary queries?
+
+* [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534#page=16) counts
+  ring operations and integer bit sizes. Recover sign occurrences,
+  degree and integer heights directly from the postfix wire. With
+  one fixed block and no parameters this prices both truth values
+  externally. No Lean program follows from that comparison.
+* [Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1),
+  Def. 1, Thm 1, Lemmas 1.3, F.2 and Cor. F.3 give varying rational
+  launches. In particular (487) bounds **all** separations from above
+  by `6·10^9/(16 H^3)` even at launch; (490)–(491) give a dyadic
+  distance threshold with polynomial-size exponent. Check the actual
+  mesh against the initial separation, independently of hardness.
+* [R16-learn §§6–7](research/R16-learn.md) bounds a different search
+  by budget **values** and proves operand bounds even on failures.
+  [R20i](ThreeBody/EndpointMachine.lean) gives timed output under
+  `Uniform.Promised`, or a launch/date-dependent precision polynomial.
+  Neither bounds the mesh counter. Mathlib `decode_prod_val`,
+  `decode_sigma_val`, `Rat.instEncodable` and `Nat.unpair_left_le`
+  let us check even noncanonical indices, not just re-encoded tuples.
+* [Pinned ScaleGravity](foundation/three-body-lean/ThreeBody/ScaleGravity.lean)
+  resizes a fixed-mass solution with a time change. Instead rescale
+  positions and speeds by `s=2^(-n)` and masses by `s^3` to keep
+  physical time fixed. Use [Spatial.scaled](ThreeBody/SpatialNewton.lean)
+  and Newton's equation to transport any signed ordinary arc. Prove
+  linear query length but exponential necessary index and retained
+  history length: `launch`, `nest`, `room` force every accepted `R`
+  above the reciprocal launch gap. This tests the concrete schedule,
+  not the difficulty of the motion or a lower bound on all algorithms.
+* Positive comparison: [BlockOneScale](ThreeBody/BlockOneScale.lean)
+  prices a prescribed scale; [BlockOutput](ThreeBody/BlockOutput.lean)
+  sums trial wires under a tail promise. Combine `Uniform.scheduled`
+  at **any one** admissible scale `t ≤ W(L)` with `Short.total` and
+  [Trial.implementation](ThreeBody/BlockComplete.lean) for a single
+  first index, bounding TM2 steps and all candidate wires in `L`.
+  Fix the growth exponent and polynomial before the query. This uses
+  the R16 block algorithm; the mesh does not inherit its time bound.
+* For an actual timing consequence, extract the counter argument of
+  [EndpointScheduler.terminal](ThreeBody/EndpointScheduler.lean).
+  Require the reject transition only at slots where **no** choice of
+  tests can pass. It can include arbitrary work or timeouts. A terminal
+  execution must have at least reached a potentially passing index.
+  This implication needs no solver price or existence of an implementation.
+
+**Result v7.** [R20a §7](research/R20a.md#7-what-the-first-acceptance-costs)
+gives the wire-to-Basu comparison, including negative decisions, and
+the separate first-acceptance bounds. `Mesh.slow` proves a TM2 lower
+bound for literal sequential trials, independent of solver cost. The
+rescaling works for any ordinary base query. In F.2, (487) already
+forces exponential radius; `distance_gap` verifies the polynomial
+precision needed for the external reduction using `Spatial.change_bound`.
+`Binary.launch_cost` bounds the implemented block search and cumulative
+wires in the actual query length at one admissible scale. The R20a
+implementation and clock remain open. A different schedule could
+avoid this particular obstruction; no general upper bound follows.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of

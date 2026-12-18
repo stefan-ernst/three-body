@@ -39,6 +39,10 @@ import ThreeBody.EndpointRecordLog
 import ThreeBody.EndpointRequestSearch
 import ThreeBody.EndpointSignSearch
 import ThreeBody.EndpointSignCost
+import ThreeBody.EndpointSignParameters
+import ThreeBody.EndpointMeshTime
+import ThreeBody.EndpointDistanceGap
+import ThreeBody.BlockLaunchCost
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
 import ThreeBody.EndpointPeak
@@ -201,6 +205,16 @@ open ThreeBody
 #print axioms EndpointDiscovery.Signs.rates
 #print axioms EndpointDiscovery.Signs.communication
 #print axioms EndpointDiscovery.Signs.uniform
+#print axioms EndpointDiscovery.Signs.parameters
+#print axioms EndpointDiscovery.Signs.semantic_oracle
+#print axioms EndpointDiscovery.Mesh.delay
+#print axioms EndpointDiscovery.Mesh.linear
+#print axioms EndpointDiscovery.Mesh.exponential
+#print axioms EndpointDiscovery.Mesh.obstruction
+#print axioms EndpointDiscovery.Mesh.time
+#print axioms EndpointDiscovery.Mesh.slow
+#print axioms EndpointDiscovery.distance_gap
+#print axioms BlockLearn.Binary.launch_cost
 #print axioms EndpointProbe.Pairs.locate
 #print axioms EndpointProbe.descend
 #print axioms EndpointProbe.field_gain
