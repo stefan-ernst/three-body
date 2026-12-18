@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-103 · Only the doubling dates.** [R20c](research/R20c.md)
+removes R20b's other witness dates on invariant analytic manifolds
+and on the drifting R16d grid. On the manifold, state fits suffice
+when the constraint kernel is exactly the tangent space. For extra
+directions in the kernel, can a size bound replace response fits?
+[Lean reductions](ThreeBody/EndpointLadder.lean) ·
+[Comparison](PRIOR_WORK.md#tb-103--only-the-doubling-dates).
+
 **TB-102 · Motion on an unstable constraint.** [R19d](research/R19d.md)
 uses only probes on the constraint to recover tangent derivatives
 and a generating phase for every physical output. For R20's isolated
@@ -29,7 +37,8 @@ for those probes without isolating the whole recurrent set?
 uses a single violated polynomial test to exclude a start from a
 doubling domain. The paper proof gives endpoint-only construction
 through `exp(c 2^(B/m))` on the R16d grid and under the fixed-launch
-hypotheses of R16f. Can the proof dispense with non-dyadic witnesses?
+hypotheses of R16f. For general drifting graphs the need for
+non-dyadic witnesses remains open.
 [Lean separation](ThreeBody/EndpointPeak.lean) ·
 [Exact leaf](ThreeBody/EndpointLeaf.lean) ·
 [Comparison](PRIOR_WORK.md#tb-101--separation-after-frequency-drift).
