@@ -23,6 +23,67 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-77 · Last exit at a launch radius
+
+**Before implementation, 18 December 2026.** For an ordinary rational
+spatial launch inside a prescribed diameter `R`, can two certified
+physical dates bound the **last** visit to `D ≤ R` within a factor two?
+[Mushkin–Katz §§2–4, App. B](https://arxiv.org/pdf/2005.03669)
+estimate typical disruption times for hierarchical eccentric triples;
+their integrations stop on a distance/energy criterion or a step cap.
+[Manwadkar–Trani–Leigh §§2,5](https://arxiv.org/abs/2004.05475) find
+long hierarchical excursions in numerical lifetime distributions.
+Neither gives a deterministic no-return interval for one exact input.
+
+At the pin, [recognition](foundation/three-body-lean/docs/Detection.md)
+and the [rational search](foundation/three-body-lean/ThreeBody/SpaceFlyoutRational.lean)
+characterize linear escape with a separated bounded pair on a maximal
+regularized motion. Series probes can pass after earlier collisions,
+and eventual success has no deadline relative to last exit.
+[Burrau](foundation/three-body-lean/docs/Burrau.md) checks a finite
+prefix in 3,896 steps then proves an infinite tail. [TB-69](ThreeBody/BlockCheck.lean)
+instead certifies an ordinary segment and endpoint error from supplied
+rational arrays, without a search bound for repeated encounters.
+
+**Decision.** Compare squared distances on a lower box and the
+[six inequalities](foundation/three-body-lean/ThreeBody/SpaceFlyoutSix.lean)
+plus `ρ > R` on an upper box. Use ordinary uniqueness on the overlap,
+restart [tidal escape](foundation/three-body-lean/ThreeBody/SpatialTidalEscape.lean)
+at the upper endpoint and join position and velocity with matching
+derivatives. Convexity gives `D ≥ ρ`; compactness gives a last visit.
+Check separately whether a late detector can defeat this format even
+for exact endpoints. Price discovery separately from the finite test.
+
+**Delay test, before its proof.** [SpatialTidalWitness](foundation/three-body-lean/ThreeBody/SpatialTidalWitness.lean)
+already separates an adjustable test from fixed aspect tests at time
+zero. [SpaceFlyoutMargins.radius_obstruction](foundation/three-body-lean/ThreeBody/SpaceFlyoutMargins.lean)
+requires `ρ > 8r`. To compare with an actual last exit, put the outgoing
+axis perpendicular to the initial pair, retain the witness's scalar
+data and use [Bounds.confine](foundation/three-body-lean/ThreeBody/SpatialTidalEnergy.lean)
+to control the decrease of `r²`. The mean squared outer edge then
+forces immediate and permanent growth above the launch diameter.
+Compare shrinking rational radius excess with a fixed interval of
+aspect failure. This tests a verifier format, not hardness of prediction.
+
+**Control for the obstruction, before implementation.** Test whether
+the *same* radii admit direct windows. Combine the all-time squared
+diameter lower bound with [the pin's inverse-square estimate](foundation/three-body-lean/ThreeBody/SpatialBurrauForce.lean)
+`Newton.Tight.pull_size` and Mathlib's segment mean-value theorem
+`norm_image_sub_le_of_norm_deriv_le_segment'` twice. The tidal floor
+should give a short-time upper slope below 44 for the squared diameter,
+enough to distinguish detector delay from prediction cost.
+
+**Result.** [R18](research/R18.md) gives a Boolean verifier and a
+separation. [Window.sound](foundation/EscapeWindow.lean) proves the
+factor-two last-visit guarantee and an ordinary infinite future from
+acceptance alone. [Delay.delay](foundation/WindowDelay.lean) holds
+the rational launch fixed: for any factor, some rational radius defeats
+all six-sign observations through that factor times last exit, despite
+eventual success. `Delay.direct` gives rational factor-two dates on the
+same inputs. This is consistent with eventual recognition and says
+nothing about the distribution of long excursions. Fast discovery on
+an independently specified repeated-encounter family remains open.
+
 ## TB-70 · From shared approximation to a launch-only program
 
 **Before implementation, 18 December 2026.** Does [R16 (P)](research/R16.md#1-field-and-precise-sufficient-condition)
@@ -673,6 +734,25 @@ now charges the full sampling path, including parsing. The contraction
 result for given matrices does not supply the verifier's matrix-building
 algorithm. See [§12](research/R16-learn.md#12-exact-sampling-from-compact-arrays)
 and TB-70 comment 6599.
+
+**Network tests, before implementation.** [TT-Toolbox dot](https://github.com/oseledets/TT-Toolbox/blob/a8a27cca54a7dc8090d1395575c2f74d3004ea38/%40tt_tensor/dot.m)
+contracts two supplied trains, with optional QR; see also the Oseledets
+comparison below. [Net.contract_eq and Net.read_times](ThreeBody/BlockTrain.lean)
+identify the exact rational inner product. [Poly.test](ThreeBody/BlockPolynomial.lean)
+needs the square of a *sum* of equal-power terms. Expand this bilinearly
+over ordered term pairs, masking each factor. Keep all cross terms,
+even on failed trials. Use the pinned [ofFn_mul](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/List/OfFn.lean#L65-L77)
+for the product index order and [dedup_cons'](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/List/Dedup.lean#L45-L46)
+for the distinct-key count. These identities and the foundation pin
+provide no binary execution bound. Prove agreement with the existing
+checker and cost the construction of the digit sums before `Dense.run`.
+
+**Result.** [Models.test_eq](ThreeBody/BlockGram.lean) proves equality
+including the exact cardinality factor, repeated keys and cancellation.
+[Sites.passes](ThreeBody/BlockNetworks.lean) now charges all six sites
+on the parsed query and candidate. This is exact rational contraction;
+the optional QR of the numerical routine is unnecessary. The producer
+of the arrays is still required. See comment 6615.
 
 ## TB-69 · From a compressed residual to an ordinary arc
 

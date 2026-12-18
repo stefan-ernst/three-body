@@ -9,6 +9,10 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
+**[Version 9, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/90631ed4631efbf448a082d22d0a06321974282f/research/R16-learn.md).** [Section 13](#13-verifying-the-six-network-tests)
+proves polynomial execution of the complete checker. Only the array
+constructor remains in the machine reduction.
+
 **[Version 8, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/cc1697d0bcb5ec07ea4f8e6c46c706445d36053d/research/R16-learn.md).** [Section 12](#12-exact-sampling-from-compact-arrays)
 proves polynomial execution of sampling and rounded readout on the
 actual certificate prefix. Construction and network tests remain open.
@@ -549,18 +553,50 @@ Trial.roundedReadout](../ThreeBody/BlockReadout.lean) then use the
 candidate size bound to charge both evaluations and the final rounding
 in the original trial input length.
 
+## 13. Verifying the six network tests
+
+The [sparse program](../ThreeBody/BlockSparse.lean) stores a list of
+pairs of a 23-coordinate exponent and a [train](../ThreeBody/BlockTensor.lean).
+Each train stores both boundary vectors and one table of eight matrices
+per layer. `Represents` relates this word to a `Net n` by an equivalence
+from a finite initial segment to its index type. Its proof and the
+equivalence are never on tape. `Models` relates the list term by term
+to the actual `Poly n`, including order and repetitions. The
+[column conversion](../ThreeBody/BlockConvert.lean) transposes and
+reverses and uses the precise digit maps of `line` and `pair`.
+
+For a power `e`, keep **all** matching terms. Let `X` be the list
+of their networks, each multiplied by the mask. The program computes
+
+```
+sum_{a in X} sum_{b in X} contract(a times b).
+```
+
+Here the sums are over list occurrences. By `Net.contract_eq` and
+`Net.read_times` this is the sum over words of the square of the
+masked, collected coefficient. The [Gram identity](../ThreeBody/BlockGram.lean)
+includes the cross terms even if the result is zero. Only the
+[key count](../ThreeBody/BlockPowers.lean) uses duplicate removal.
+`Models.test_eq` proves agreement with `Poly.test`, with the same
+nonnegativity test and squared key-count multiplier. The program never
+enumerates words: [inner products](../ThreeBody/BlockInner.lean) use
+explicit Cartesian product indices and sum eight digit matrices per
+layer, then apply §12. [List products](../ThreeBody/BlockCombinators.lean)
+and [filters](../ThreeBody/BlockFilter.lean) pay for all intermediate
+lists. The number of nested products in the residuals is fixed.
+
+[Sites.passes](../ThreeBody/BlockNetworks.lean) executes both join
+tests, the defect, kernel bound, backward and diagonal tests on the
+parsed fields of **every** query and candidate. [Scope](../ThreeBody/BlockScope.lean)
+lets these calculations share one input without granting access to
+the mathematical family index. `Trial.checked_program` includes parsing,
+sampling and scalar tests on the generated candidates. Nothing about
+the acceptance outcome is assumed.
+
 ## Remaining implication
 
-[Trial.remaining](../ThreeBody/BlockReadout.lean) reduces
-`Engine.Trial` to two programs:
-
-1. `Trial.Columns`: from the query and nine unary budgets write the actual `Y,A,K` arrays,
-   including the adaptive learner, exact solves, cache management
-   and dense trace compilation.
-2. `Trial.Tests`: compute the actual `Arrays.passes` bit in polynomial
-   time from the expanded query and candidate. This includes building
-   the networks for the six sites, collecting coefficients, forming
-   the contraction inputs and comparing the resulting energies.
-
-`Trial.verifier` can now reuse the parsed fields for sampling and tests.
-The two missing programs must cover unsuccessful attempts too.
+[Trial.from_columns](../ThreeBody/BlockNetworks.lean) reduces
+`Engine.Trial` to `Trial.Columns`: from the query and nine unary
+budgets write the actual `Y,A,K` arrays in polynomial bit time,
+including the adaptive learner, exact solves, cache management
+and dense trace compilation, even on unsuccessful attempts.
