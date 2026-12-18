@@ -2,7 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockSuccess
+import ThreeBody.BlockSchedule
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
@@ -119,6 +119,11 @@ open ThreeBody
 #print axioms BlockLearn.Form.Near.adj
 #print axioms BlockLearn.Form.close
 #print axioms BlockLearn.Form.success
+#check BlockLearn.Search.run
+#check BlockLearn.Search.scheduled
+#print axioms BlockLearn.Setup.clip_bound
+#print axioms BlockLearn.Search.bounded
+#print axioms BlockLearn.Search.scheduled
 
 #check Chart.Tubes.mk
 #check Chart.common

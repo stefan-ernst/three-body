@@ -52,15 +52,17 @@ theorem fits {k i : ℕ} {x : Start} (near : (model h).Near k i x) (key : c.Key)
   have hx := nearby h near
   have box := h.box i ((Nat.le_add_right ..).trans near.1) _ hx
   have e := (common h k key).choose_spec
-  change |functional c.deg _ (realRow (unitRow (features c.box c.deg x))) -
+  change |functional c.deg _ (realRow (unitRow (features c.box c.deg (c.clip x)))) -
     F.label k (lift x) key| ≤ _
-  rw [inside box,eval_features e.1.1]
+  rw [c.clip_eq box,inside box,eval_features e.1.1]
   exact e.2 i near.1 _ hx
 
 theorem leaf_close {i : ℕ} {x : Start} (near : (model h).Near 0 i x) :
     (model h).Close 0 x ((c.program q).leaf x) ((model h).err 0) := by
   have lt : i < 2^c.n := near.1
   obtain ⟨z,law,taylor⟩ := h.cell i lt _ (nearby h near)
+  rw [show (c.program q).leaf x = c.leaf q x from
+    congrArg (c.leaf q) (c.clip_eq (h.box i lt.le _ (nearby h near)))]
   rintro ⟨w,_|j,l⟩
   · exact (Cell.endpoint_error law c.D c.D l).trans (h.tail.trans (Slack.base 0))
   · change |(chop c.D (Cell.table q.m (c.step q) x c.D j.val l):ℝ) -

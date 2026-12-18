@@ -9,7 +9,7 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
-**Version 2, 18 December 2026.** [Form.success](../ThreeBody/BlockSuccess.lean)
+**[Version 2, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/ea71148fe699fd90ea43b2fd677f087423529453/research/R16-learn.md).** [Form.success](../ThreeBody/BlockSuccess.lean)
 proves acceptance for one fixed set of integer budgets. The hypotheses
 are (P), flow and Taylor estimates, bounds on the true variation,
 single-cell analytic majorants, and explicit scalar inequalities.
@@ -224,9 +224,24 @@ Each estimate is multiplied by `4^n L` for the appropriate size bound
 `8^n L²`. `Form.success` derives all the tests, so `BlockCheck.sound`
 applies to the result. This includes either sign and zero.
 
+## 6. Query-only schedule
+
+[Search.run](../ThreeBody/BlockSchedule.lean) takes just `Query`. It
+decodes an increasing natural counter into the eight fields of `Setup`
+and `k` by balanced unpairing, returning the first accepted candidate.
+`Search.scheduled` proves that if one successful budget tuple as in
+§5 has all entries at most `W`, the search returns after at most
+`(W+1)^16` attempts. `First` identifies every earlier rejection,
+and supplies the checker's equality for the certificate actually returned.
+The argument uses the partial function equation on promised inputs.
+Every attempted parameter is bounded by the counter. The scaled box
+clip before monomials and Taylor calculations is inactive on the good
+branch; the check is mandatory even on branches where clipping occurs.
+
 ## Remaining implication
 
 Derive successful integer budgets uniformly over the promised family.
 Bound arithmetic heights, including unsuccessful branches or an explicit
 cutoff. Prove polynomial binary execution for construction, the actual
-verifier, readout and scheduling. A call or width bound does not suffice.
+verifier, readout and scheduling. A call, width or attempt count does
+not suffice.

@@ -75,11 +75,29 @@ def leaf (q : Query) (x : Start) : c.Label :=
 def join (l r : c.Label) : c.Label :=
   fun i => (if i.1.headD true then r else l) (i.1.tail,i.2)
 
+/-- Keep failed attempts from iterating a high-degree Taylor map on
+unbounded inputs. On the successful branch every visited start fits. -/
+def clip (x : Start) : Start := BlockTrain.Net.tabulate fun i =>
+  max (-(2^c.box)) (min (2^c.box) (x i))
+
+theorem clip_bound (x : Start) (i : Coord) : |c.clip x i| ≤ 2^c.box := by
+  rw [clip,BlockTrain.Net.tabulate_eq]
+  exact abs_le.mpr ⟨le_max_left _ _,max_le (neg_nonpos.mpr (by positivity) |>.trans
+    (by positivity)) (min_le_left _ _)⟩
+
+theorem clip_eq {x : Start} (h : ∀ i, |lift x i| ≤ 2^c.box) : c.clip x = x := by
+  rw [clip,BlockTrain.Net.tabulate_eq]
+  funext i
+  have hi : |x i| ≤ 2^c.box := by
+    apply (Rat.cast_le (K := ℝ)).mp
+    simpa [lift] using h i
+  rw [min_eq_right (abs_le.mp hi).2,max_eq_right (abs_le.mp hi).1]
+
 def program (q : Query) : Plan c.b c.Label where
   bits := c.D
-  features := features c.box c.deg
+  features := fun x => features c.box c.deg (c.clip x)
   zero := fun _ => 0
-  leaf := c.leaf q
+  leaf := fun x => c.leaf q (c.clip x)
   finish := fun l i => l ([],none,i)
   join := c.join
   hit := fun x s => c.cache (interpolate c.D (fun i => i.2.1.isNone) x s)

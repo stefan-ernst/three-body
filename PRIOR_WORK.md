@@ -100,6 +100,16 @@ There is no division by a learned determinant. [Size.verifier](ThreeBody/BlockCh
 counts all keys and masked square dimensions, including matching tests.
 The uniform budget theorem and binary execution bounds remain separate.
 
+**Before scheduling.** [Mathlib's pairing](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Pairing.lean)
+uses integer square root and proves `unpair_pair`, coordinate bounds
+and `pair_lt_max_add_one_sq`. The nine integer parameters admit a
+balanced index below `(max+1)^16`. Use `partial_fixpoint` to stop at
+the first passing candidate. Unlike fixed-share dovetailing in R16 §5,
+sequential search needs cost bounds also on failed branches. Clip
+inputs before Taylor and monomial arithmetic to avoid iterating the
+polynomial recurrence outside the box. The successful branch is
+unchanged by `Data.Bounds.box`. See TB-70 comment 6537.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
