@@ -1214,6 +1214,86 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · From launch variations to exact returns
+
+**Before implementation, 18 December 2026.** Can the return
+identities in R16n be *deduced* from first variations at the single
+launch? Rechecked [Figueras–Haro Prop. 2.9](https://arxiv.org/pdf/2304.10205)
+(an invariant embedding and ergodic frequency are inputs) and
+[Kellendonk–Lenz Thm 2.4](https://arxiv.org/pdf/1105.3855)
+(equicontinuous minimal group action gives a topological rotation).
+Neither identifies a physical analytic chart from limits of launch
+Jacobians. [Gao Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+compares varying starts; [pinned AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+uses a real-coded velocity. [ChaosTools](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+samples finite perturbation growth, not all finite subsequential
+limits. The checked [constrained theorem](ThreeBody/ReturnCriteria.lean)
+provides the topological action under paths and a quantitative
+filling hypothesis. [Mathlib](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Separation/CompletelyRegular.lean#L319-L323)
+gives total disconnectedness for countable sets in metric spaces;
+`IsOpen.eqOn_of_fderiv_eq` gives affine rigidity once the derivative
+is constant. [TB-73](ThreeBody/PredictionGround.lean) includes common
+translations for given planetary embeddings.
+
+**Plan.** On one local five-dimensional chart of the actual carrier
+at launch, suppose all finite launch Jacobian limits at nearby
+endpoints belong to one countable set, and each such endpoint is
+approached with at least one nonsingular limit. A fixed lag acting
+between chart points takes one limit into another by the chain
+rule. Its derivative therefore takes countably many values, hence
+is constant on a ball. The checked topological action gives a
+common ball for near returns. Pass the affine identities to limits
+and use connectedness a second time to force the identity linear
+part. Adjoin common displacements using the Newtonian field, recover
+the R16n input, and check the chain to binary answers. This replaces
+exact translation laws by a first-variation condition; polynomial
+growth alone does not give the argument's filling or limit premises
+by any theorem used here.
+
+**Further step before implementation.** Remove the isotropy and
+constant-spin hypotheses too. [TB-73 exactness](ThreeBody/PredictionExact.lean)
+uses integer periods of a supplied phase cover, while Figueras–Haro
+start with invariant torus data. Instead use local addition on the
+checked compact group to build analytic disks on arbitrarily large
+balls by repeated addition. Their derivatives are bounded by the
+same translated tangent frame and their mass pullback is constant
+by symplecticity and density. Apply [Mathlib's convex Poincaré lemma](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/CurveIntegral/Poincare.lean#L376-L385)
+to the primitive minus the linear term. Estimate a large triangle:
+a bounded one-form has linear boundary cost, a nonzero constant
+skew term would give quadratic growth. Use exact center dynamics
+and torque to add three common translations. No period lattice,
+measure or external exactness theorem is an input.
+
+**Bounded transport supplement, before implementation.** At exponent
+zero can we drop both rapid filling and the existence part of the
+matrix limit test? Rechecked the minimal-action assumption around
+Kellendonk–Lenz 2.4, [R16j's forward modulus](ThreeBody/ReturnGroup.lean),
+[the path bound](ThreeBody/ReturnPaths.lean), Mathlib
+`HasLineDerivAt.tendsto_slope_zero` and `IsCompact.tendsto_subseq'`.
+A uniform kernel bound on actual segments should give a common
+Lipschitz constant on the carrier via paths. With just forward
+density this constructs the group; density then gives the same
+bound on inverse translations. Compare line derivatives in both
+directions and use the analytic chart inverses to obtain bounded
+launch matrices with injective limits. Countability is still extra:
+norm bounds or numerical growth rates do not control the topology
+of a cluster set. This treats one exponent of the general criterion,
+not the general positive exponent.
+
+**Result.** [R16o](research/R16o.md) proves the two routes through
+the [same binary conclusion](ThreeBody/ReturnVariations.lean).
+At exponent zero `BoundedKernel.action` and `Landing.limits` need
+no quantitative filling or assumed nonsingular limits. With the
+topological action fixed, `Landing.spectrum_iff` identifies the
+cluster condition exactly with local addition in that chart.
+This explains both what is gained over a given invariant embedding
+and what is still missing: even the uniform bound gives compactness
+of physical tangent sequences, not a countable family of limiting
+coordinate matrices. Neither the sampled growth calculations nor
+the group theorem above supply that conclusion. No result about
+varying launches or a real-coded launch is used for the fixed
+rational question.
+
 ## TB-98 · One launch disk and bounded return lengths
 
 **Before implementation, 18 December 2026.** Is R16m equivalent to

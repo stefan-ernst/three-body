@@ -152,14 +152,14 @@ on regular invariant constraints with suitable endpoint tests.
 [Lean reductions](ThreeBody/EndpointProbe.lean) ·
 [Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
 
-**TB-98 · Comparing nearby returns.** [R16n](research/R16n.md)
-proves R16m equivalent to finitely many bounded-length translation
-formulas on one launch disk in a compact invariant enclosure.
-These force every mesh orbit on the actual closure to be dense.
-Can constrained growth supply the identities on open balls or
-give shared approximation without this recurrence requirement?
+**TB-98 · Comparing nearby returns.** [R16o](research/R16o.md)
+derives [R16n](research/R16n.md)'s translations and timed prediction
+from launch Jacobian limits in one five-dimensional analytic chart.
+For bounded restricted transport and controlled paths, density
+suffices for nonsingular limits. What forces one countable set of
+limits across nearby endpoints, or bypasses the chart requirement?
 [Lean contract](scripts/contracts/FixedLaunch.lean) ·
-[Comparison](PRIOR_WORK.md#tb-98--one-launch-disk-and-bounded-return-lengths).
+[Comparison](PRIOR_WORK.md#tb-98--from-launch-variations-to-exact-returns).
 
 **TB-97 · Learning where to double.** [R20a](research/R20a.md)
 constructs local start domains and endpoint relations from launch.

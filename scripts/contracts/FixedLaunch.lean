@@ -1,4 +1,4 @@
-import ThreeBody.ReturnFinite
+import ThreeBody.ReturnVariations
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -251,4 +251,71 @@ theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
 theorem binary : Inertial FiniteRules := ReturnRows.finite_predict
 
 end OneDisk
+
+namespace VariationInput
+open ReturnRows PredictionTarget
+
+-- All matrices are evaluated at parameter zero of the same chart.
+-- Even countability is tested only on limits, not the step derivatives
+-- at other points of the chart.
+def Cluster {M : Set Z} (S : M → M) (x : M) (K : Five → M) (Q : Z → Five)
+    (y : M) (A : Five →L[ℝ] Five) : Prop :=
+  ∃ n : ℕ → ℕ, Tendsto n atTop atTop ∧ Tendsto (fun j => S^[n j] x) atTop (𝓝 y) ∧
+    Tendsto (fun j => fderiv ℝ (fun u => Q (S^[n j] (K u)).val) 0) atTop (𝓝 A)
+
+theorem from_transport (q : Query) (σ : ℚ) (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+    {M : Set Z} [CompactSpace M] (S : M → M) (x : M)
+    (start : x.val = graph q.input.p q.input.v)
+    (safe : Cell.Safe q.m (σ/2^d) (2^k+1))
+    (bd : ∀ y : M, ‖y.val‖ ≤ 2^k/2) (reg : ∀ y : M, Regular y.val)
+    (step : ∀ y : M, realStep q.m (σ/2^d) y.val = (S y).val)
+    (spin : moment q.m x.val 2 ≠ 0)
+    (K : Five → M) (Q : Z → Five) (zero : K 0 = x)
+    (hol : AnalyticAt ℝ (fun u => (K u).val) 0) (read : AnalyticAt ℝ Q x.val)
+    (left : ∀ᶠ u in 𝓝 0, Q (K u).val = u) (right : ∀ᶠ y : M in 𝓝 x, K (Q y.val) = y)
+    (D : Set (Five →L[ℝ] Five)) (count : D.Countable)
+    (thin : ∀ᶠ y in 𝓝 x, ∀ A, Cluster S x K Q y A → A ∈ D)
+    (L : ℝ) (hl : 1 ≤ L) (paths : ReturnGroup.Paths M L)
+    {m : ℕ} (g : Z → Fin m → ℝ) (dg : ContDiff ℝ 1 g) (fixed : g x = 0)
+    (U : Z → (Fin m → ℝ) →L[ℝ] (Fin m → ℝ)) (cu : Continuous U)
+    (law : ∀ z : Z, fderiv ℝ g z (field q.input.m z) = U z (g z))
+    (rank : ∀ y z : M, finrank ℝ (fderiv ℝ g y).range = finrank ℝ (fderiv ℝ g z).range)
+    (C : ℝ) (hc : 1 ≤ C)
+    (test :
+      (DenseRange (fun i : ℕ => S^[i] x) ∧
+        ∀ i j : ℕ, ∀ v : Z, fderiv ℝ g (S^[j] x) v = 0 →
+          ‖fderiv ℝ (samples q.m (σ/2^d) i) (S^[j] x) v‖ ≤ C * ‖v‖) ∨
+      (∃ (N : ℕ) (b : ℝ), 0 ≤ b ∧
+        (∀ i j : ℕ, ∀ v : Z, fderiv ℝ g (S^[j] x) v = 0 →
+          ‖fderiv ℝ (samples q.m (σ/2^d) i) (S^[j] x) v‖ ≤ C*(1+i*(1/(2:ℝ)^d))^b * ‖v‖) ∧
+        (∀ n ≥ N, ∀ y : M, ∃ i ≤ 2^n,
+          3*(C*(1+(2:ℝ)^(n+1)*(1/2^d))^b*L)*(n+2:ℝ)^2 * dist (S^[i] x) y ≤ 1) ∧
+        ∀ᶠ y in 𝓝 x, ∃ A, Cluster S x K Q y A ∧ Function.Surjective A)) :
+    Variations q σ := by
+  refine ⟨M,inferInstance,S,x,d,k,K,Q,start,hk,hn,⟨safe,bd,reg,step⟩,spin,
+    ⟨zero,hol,read,left,right⟩,?_⟩
+  rcases test with ⟨dense,growth⟩ | ⟨N,b,hb,growth,visits,existsLimit⟩
+  · exact Or.inr ⟨⟨dense,m,g,U,L,C,paths,hl,hc,fixed,dg,cu,law,rank,growth⟩,D,count,thin⟩
+  let B (n : ℕ) := C*(1+(2:ℝ)^(n+1)*(1/2^d))^b
+  refine Or.inl ⟨⟨step,m,g,U,L,N,B,paths,hl,fixed,dg,cu,law,rank,?_,?_,visits⟩,
+    D,count,thin.and existsLimit⟩
+  · exact fun _ _ => one_le_mul_of_one_le_of_one_le hc
+      (Real.one_le_rpow (le_add_of_nonneg_right (by positivity)) hb)
+  intro n _ i hi j v ker
+  apply (growth i j v ker).trans
+  have c := zero_le_one.trans hc
+  have cap : (i:ℝ) ≤ 2^(n+1) := by exact_mod_cast hi
+  unfold B
+  gcongr
+
+theorem rules (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
+    (h : Variations q σ) : FiniteRules q σ := h.finite pos
+
+theorem shared (q : Query) (σ : ℚ) (pos : ∀ i, 0 < q.m i)
+    (h : Variations q σ) : CommonFit q σ :=
+  RealInput.shared q σ pos (h.real pos)
+
+theorem binary : Inertial Variations := ReturnRows.variations_predict
+
+end VariationInput
 end Review
