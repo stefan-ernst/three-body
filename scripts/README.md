@@ -54,6 +54,9 @@ same machine to meet the long-date grid bound.
 [RotationGrid](contracts/RotationGrid.lean) checks the transfer from
 R22's frequency bands, open-set tests, row bounds and proximity to
 one subset for all horizons under the local prediction implication.
+Its `scaledGrid` contract replaces the frequency bands with R22a's
+mixed overlap, first moments and two-match bounds, and checks the
+transfer at the `3/2` exponent.
 [TidalClock](contracts/TidalClock.lean) requires the finite-launch phase
 coefficient from scalar differential inequalities, including the two
 oscillating moments. Newtonian bounds for those inputs remain on paper.
