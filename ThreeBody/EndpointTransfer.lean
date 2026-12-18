@@ -15,7 +15,7 @@ open BlockArc BlockLearn BlockCheck EndpointDomain
 open EndpointRelation (start)
 open MvPolynomial
 
-private theorem gain {m : Body → ℚ} {h : ℚ} {R : ℝ} (safe : Cell.Safe m h R)
+theorem jet_gain {m : Body → ℚ} {h : ℚ} {R : ℝ} (safe : Cell.Safe m h R)
     {x y : Z} (hx : ‖x‖ ≤ R) (hy : ‖y‖ ≤ R) (i : Coord) (d : ℕ) :
     |(∑ j ∈ Finset.range d, eval x (Cell.poly m h j i)) -
       (∑ j ∈ Finset.range d, eval y (Cell.poly m h j i))| ≤ 10*R*‖x-y‖ := by
@@ -96,7 +96,7 @@ theorem advance {k : ℕ} {x y : Z} (arc : Cell.Arc q.m (a.h q) a.R x y)
   have tail := (g.safe.expansion arc).tail i a.d
   simp only [Cell.coeff_poly] at tail
   apply (abs_sub_le _ (∑ j ∈ Finset.range (a.d+1), eval x (Cell.poly q.m (a.h q) j i)) _).trans
-  have first := (gain g.safe room hx i (a.d+1)).trans
+  have first := (jet_gain g.safe room hx i (a.d+1)).trans
     (mul_le_mul_of_nonneg_left near (by positivity))
   linarith [mul_le_mul_of_nonneg_left e hr]
 

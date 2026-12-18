@@ -13,6 +13,7 @@ import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
 import ThreeBody.EndpointRobustSize
+import ThreeBody.EndpointBufferPeak
 import ThreeBody.EndpointPatternCount
 import ThreeBody.EndpointHullLocal
 import ThreeBody.EndpointRelative
@@ -539,6 +540,81 @@ theorem from_separators :
     sep launch room nest mid join base last
   obtain ⟨n,le,miss,tree,d,hit,len,pass,_⟩ := first truth witness
   exact ⟨n,le,miss,tree,d,hit,len,pass,domains _ _ pass⟩
+
+-- The same radius is spent independently at every premise. In
+-- particular the two link centers can disagree at the midpoint.
+theorem joint_buffer {q : Query} {d : Data} (ok : Pass q d) :
+    let L := (query.put q).length +
+      sInf {k | ∃ c, Pass q c ∧ (Storage.recordWire.put c).length = k}
+    ∃ m ≤ L+15, ∃ r ≤ L+2, ∃ t ≤ 32769*L+262146, ∃ z : Answer,
+      (∀ i, height L (z i)) ∧
+      ∃ A E : ℕ × Bool → Z → Z → Prop,
+      BlockLearn.Cell.Safe q.m (q.T/2^m) ((2:ℝ)^r) ∧
+      (∀ l x y, A l x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r) ∧
+      (∀ l x y u v, A l u v → dist x u ≤ 1/2^(t+m+2) → dist y v ≤ 1/2^(t+m+2) → E l x y) ∧
+      (∀ l x y, valid y → (l.2 = false → x = y) → ¬ E l x y →
+        ∃ P : MvPolynomial (Coord ⊕ Coord) ℝ, P.totalDegree ≤ 2 ∧
+          (∑ e ∈ P.support, |P.coeff e|) ≤ 4 ∧
+          (∀ u v, A l u v → |value r u v P| ≤ 1) ∧
+          1+1/(2:ℝ)^(2*(t+m+2+r)+10) < |value r x y P|) ∧
+      A (m,false) (EndpointRelation.start q) (EndpointRelation.start q) ∧
+      (∀ x, valid x → E (0,false) x x → ‖x‖+1 ≤ 2^r) ∧
+      (∀ j < m, ∀ x, valid x → E (j+1,false) x x → A (j,false) x x) ∧
+      (∀ j < m, ∀ x y, valid x → valid y → E (j+1,false) x x → E (j,true) x y →
+        A (j,false) y y) ∧
+      (∀ j < m, ∀ x y w, valid x → valid y → valid w → E (j+1,false) x x →
+        E (j,true) x y → E (j,true) y w → A (j+1,true) x w) ∧
+      (∀ x y, valid x → E (0,false) x x → valid y →
+        (∀ i, |(∑ l ∈ Finset.range (t+1), MvPolynomial.eval x
+          (BlockLearn.Cell.poly q.m (q.T/2^m) l i)) - y i| ≤ (2:ℝ)^r * (1/2^t)) →
+        A (0,true) x y) ∧
+      (∀ y, valid y → E (m,true) (EndpointRelation.start q) y →
+        ∀ i, |y (.inl i) - (z i:ℝ)| ≤ 1/(10*2^q.p)) := by
+  obtain ⟨m,hm,r,hr,t,ht,z,bits,A,B,a⟩ := Buffer.shortest_joint ok
+  let U := Buffer.targets A B
+  let V := Buffer.allowed A B (BlockLearn.ulp (t+m+2))
+  have box : ∀ l x y, U l x y → ‖x‖ ≤ 2^r ∧ ‖y‖ ≤ 2^r := by
+    rintro ⟨j,_|_⟩ x y
+    · rintro ⟨hx,rfl⟩
+      exact ⟨a.boxD j x hx,a.boxD j x hx⟩
+    · exact a.boxS j x y
+  have extend : ∀ l x y u v, U l u v → dist x u ≤ BlockLearn.ulp (t+m+2) →
+      dist y v ≤ BlockLearn.ulp (t+m+2) → V l x y := by
+    rintro ⟨j,_|_⟩ x y u v huv dx dy
+    · exact ⟨u,huv.1,dx⟩
+    · exact ⟨u,v,huv,dx,dy⟩
+  refine ⟨m,hm,r,hr,t,ht,z,fun i => ⟨(bits i).num,(bits i).den⟩,U,V,a.safe,box,extend,?_,
+    ⟨a.launch,rfl⟩,a.room,fun j hj x vx hx => ⟨a.nest j hj x vx hx,rfl⟩,
+    fun j hj x y vx vy hx hy => ⟨a.middle j hj x y vx vy hx hy,rfl⟩,a.join,a.base,a.last⟩
+  intro l x y vy diag miss
+  obtain ⟨P,deg,cost,bound,gap⟩ := Buffer.separate box extend l x y vy diag miss
+  refine ⟨P,deg,cost.trans (by norm_num),bound,?_⟩
+  unfold Buffer.inverseGap at gap
+  push_cast at gap
+  exact gap
+
+theorem buffer_scan :
+    ∃ W C S : Polynomial ℕ, ∀ (q : Query) (o : Tape → Bool),
+      (∀ f, o (Signs.wire.put f) = true ↔ ∃ z, eval z f) →
+      (∃ d, Pass q d) →
+      let L := (query.put q).length +
+        sInf {k | ∃ c, Pass q c ∧ (Storage.recordWire.put c).length = k}
+      ∃ m ≤ L+15, ∃ r ≤ L+2, ∃ t ≤ 32769*L+262146,
+        let N := 2^(2*(t+m+2+r)+10)
+        let k := N*(1024*(2+N+1))
+        let b := m+r+t+k*2+2*k+L
+        let u := (query.put q).length+b
+        ∃ n ≤ b, (∀ i < n, Hull.scan q i o = none) ∧
+          Patterns.Reads (W.eval u) (C.eval u) (Hull.scan q n) ∧
+          ∃ d, Hull.scan q n o = some d ∧ (Storage.recordWire.put d).length ≤ S.eval u ∧
+            Pass q d ∧ predicts q d.answer := by
+  obtain ⟨W,C,S,first⟩ := Hull.first_acceptance
+  refine ⟨W,C,S,?_⟩
+  rintro q o ok ⟨d,pass⟩
+  obtain ⟨m,hm,r,hr,t,ht,w⟩ := Buffer.shortest_witness pass
+  have truth : Signs.Answers o := fun a => (ok a).trans (agrees a)
+  obtain ⟨n,le,miss,tree,e,hit,len,good,_⟩ := first truth w
+  exact ⟨m,hm,r,hr,t,ht,n,le,miss,tree,e,hit,len,good,domains _ _ good⟩
 
 theorem hull_local (q : Query) (mass : ∀ i, 0 < q.m i)
     (apart : ∀ i j, i ≠ j → 0 < q.square i j) (m : ℕ) :

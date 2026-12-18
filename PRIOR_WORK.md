@@ -23,6 +23,41 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-121 · Simultaneous margins for endpoint rules
+
+**Before implementation, 18 December 2026.** Does a short arbitrary
+passing record force the separations of [R20a §14](research/R20a.md#14-r20a-h--discovering-inequalities-from-rule-failures)?
+[Atserias–Müller §1](https://arxiv.org/abs/1904.02991) motivate
+measuring search against the shortest proof; their hardness result
+is for Resolution. [Awerbuch–Kleinberg Prop. 2.5](https://www.cs.cornell.edu/courses/cs683/2007sp/papers/OLSP.pdf)
+uses optimization over a fixed compact set. [Kafle–Gallagher §3](https://arxiv.org/abs/1412.1154)
+use widening thresholds, and [Eldarica](https://github.com/uuverifiers/eldarica/blob/9c3addbebf8f7f201f7bf6d65d77e43d97122201/src/main/scala/lazabs/refine/RefineTemplate.scala#L38-L60)
+refines spurious paths with interpolants. They do not price a uniform
+buffer for all positive rules of a dyadic ladder.
+
+[Maghenem–Ghanbarpour Theorem 2](https://arxiv.org/abs/2208.11364)
+construct a differentiable barrier under robust safety and separation
+of the closures; [Fantuzzi–Goluskin Theorem 2.1](https://arxiv.org/abs/1907.10997)
+use finite-time auxiliary functions with continuation assumptions.
+The pin's [survival neighborhood](foundation/three-body-lean/docs/drafts/condition_distance.md)
+concerns physical starts. Here even two **unreachable** successive
+links must compose. [EndpointRobust](ThreeBody/EndpointRobust.lean)
+gives a ball after every admitted cell, whereas [Hull.witness](ThreeBody/EndpointHullPower.lean)
+needs a gap in polynomial values on all targets.
+
+**Decision.** First isolate the metric question. Thicken domains
+existentially and require links universally for nearby old starts
+and nearby valid ends. Spend a decreasing reserve with each join.
+Use a fixed refinement of the old cell to handle equality in room
+or safety at a new dyadic radius. Test separately whether a metric
+buffer of polynomial *bit length* pays an inverse-polynomial *value*
+gap. These are different requirements even in one dimension.
+
+**Result.** [Joint metric buffers](research/R20a-buffer.md) work at
+linear bit cost. Quadratic separation and first acceptance follow with
+exponential inverse gap. The Chebyshev comparison there rules out
+generic amplification from metric room alone, not alternative ladders.
+
 ## TB-124 · Selecting orbit equations from one launch
 
 **18 December 2026.** Can we price the equations for the relative

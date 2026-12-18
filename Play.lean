@@ -45,6 +45,7 @@ import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
 import ThreeBody.EndpointRobustSize
+import ThreeBody.EndpointBufferPeak
 import ThreeBody.EndpointPatternCount
 import ThreeBody.EndpointHullLocal
 import ThreeBody.EndpointSwitch
@@ -283,6 +284,8 @@ open ThreeBody
 #print axioms EndpointDiscovery.Hull.first_acceptance
 #print axioms EndpointDiscovery.Hull.attenuate
 #print axioms EndpointDiscovery.Hull.witness
+#print axioms EndpointDiscovery.Buffer.shortest_joint
+#print axioms EndpointDiscovery.Buffer.shortest_witness
 #print axioms EndpointDiscovery.Hull.Affine.local_margin
 #print axioms EndpointDiscovery.noise_floor
 #print axioms BlockLearn.Binary.launch_cost

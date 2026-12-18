@@ -150,7 +150,11 @@ lengths without a row-count assumption. `prefix_source` recovers the
 cover and numerical bounds from any hit on the same list sequence.
 `from_separators` requires a query-only prefix with a polynomial
 decision bound from pointwise real polynomial separation, with no
-supplied sign list. `hull_local` requires both the prescribed depth
+supplied sign list. `joint_buffer` requires simultaneous metric
+thickening of every premise from an arbitrary passing record, with
+linear bit bounds relative to the unrestricted minimum and explicit
+quadratic separators. `buffer_scan` checks first acceptance at the
+resulting exponential cap. `hull_local` requires both the prescribed depth
 and the unrestricted prefix to succeed on a signed interval.
 `relative` fixes the equation family before considering any table
 at the specified signed step. It checks the round and rank bounds,
