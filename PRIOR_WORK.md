@@ -69,6 +69,68 @@ analytic margins and bit work are paper proofs. [R16f](research/R16f.md)
 gives a shared approximation under different hypotheses, not the
 probe-domain discovery needed beyond these cells.
 
+## TB-101 · Separation after frequency drift
+
+**Before implementation, 18 December 2026.** Can we dispense with
+transported normal coordinates in [R20a §5](research/R20a.md) when
+the reference graph itself need not be invariant?
+
+* [Fantuzzi–Goluskin (2.5), Thm 2.1](https://arxiv.org/pdf/1907.10997)
+  use the future peak on a compact existence region to obtain sharp
+  auxiliary function bounds. They do not bound polynomial degree
+  for discovering local doubling domains. [JuliaReach TMJets21a](https://github.com/JuliaReach/ReachabilityAnalysis.jl/blob/00760867ac82bbf3aa448e34b9d2e5f4c998aa4c/src/Algorithms/TMJets/TMJets21a/post.jl)
+  calls validated integration and builds a flowpipe from steps.
+  At `dcfa48c`, [SpatialFormula.at_time](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  uses an inverse clock; the [BJ search](foundation/three-body-lean/docs/drafts/polynomial_collapse.md)
+  separates known convex constraints, not unknown future peaks.
+* [Bounemoura–Farré Thm 1 (3.1–3)](https://arxiv.org/pdf/2105.01297)
+  gives exponentially small remainder and a near-identity map at
+  shrinking action radius near a Diophantine Lagrangian torus.
+  [KAM-dev G1](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Frozen/Theorems/AposterioriKam.lean)
+  requires the approximate embedding, twist and fixed Diophantine
+  frequency. [R16d v2](research/R16d.md) instead freezes the new
+  action; [Recenter](ThreeBody/Recenter.lean) checks drift reductions.
+  Its state search still uses time arrays.
+* [Chart.common](ThreeBody/ChartCommon.lean) gives simultaneous
+  approximants on a whole shrinking neighbourhood, stronger than
+  width just on true starts. `Chart.Atlas` only asks that local
+  maps fix nearby graph points. For a distance test we must also
+  verify the real image lies in the graph. [R20a §2](research/R20a.md)
+  needs a separator against every excess point, not just a good
+  orbit fit.
+
+**Decision.** Localize the retraction defect by polynomial factors
+centred at arbitrary test points. Take its maximum over all future
+mesh dates in a block as a proof witness. A violation should cost
+one polynomial pullback at one date, even when the time is not
+dyadic. Test date zero first to justify the longer pullbacks. Prove
+the half-block inclusion with perturbed middles and transfer R16d's
+physical tubes, counting precision and keeping the graph hidden.
+
+**Integration with TB-98, before changing the checker.**
+[R16f §§4–5](research/R16f.md) at `6e0dc11` gives a shrinking chart
+for the *damped* lifted field of [R16a §3](research/R16a.md).
+The physical and damped dynamics agree only on an exact zero set.
+R20a's ordinary base test admits near-jet points off that set.
+Use the [R20 zero-propagation argument](ThreeBody/EndpointRelation.lean)
+within just one physical cell, so a second verifier can test only
+the exact leaf at that cell's endpoint. Learn in all 21 variables,
+using damping only to obtain labels and bounds. This extension is
+conditional on R16f's geometric tests, not on real growth alone.
+
+**Result.** [R20b](research/R20b.md) obtains all three R20a margins
+on paper. A polynomial concentrated at an arbitrary test center
+turns a local retraction error into a global departure test. Its
+pullback at one bad date separates the point. Neither the test
+centers nor the dates are enumerated. The required tube is supplied
+by R16d after frequency drift, and conditionally by R16f for a fixed
+launch including its residual case. [Lean](ThreeBody/EndpointPeak.lean)
+checks localization, half inheritance and separation given pullback
+fits; [the leaf verifier](ThreeBody/EndpointLeaf.lean) checks ordinary
+soundness with exact constraints. Unlike [R19c](research/R19c.md)
+this gives no transverse derivative bound from a thin leaf. Whether
+the departure tests need non-dyadic tube estimates remains open.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
