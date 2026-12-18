@@ -23,6 +23,150 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-116 · Arbitrary affine probes after fixing the date
+
+**Before implementation, 18 December 2026.** Can an executable
+derivative query have exactly the ordinary signed domain, even
+for two arbitrary rational perturbations of the physical state?
+[R19g](research/R19g.md) checks derivative tickets but the witness
+changes the time interval with precision. The complete direct
+[five-integer guard](ThreeBody/ClippedState.lean) covers states
+and uses real tests. The newly merged [R20f](research/R20f.md)
+instead gives an executable rational state search. Its
+`Plan.guarded` bounds every implicit polynomial start and
+`Budget.advance` compares with an exact cell, but neither conclusion
+by itself bounds the derivative of the terminal physical map.
+
+As in TB-113, [Wilczak–Zgliczyński (27)](https://arxiv.org/pdf/0704.0720)
+and [CAPD's Hessian call](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L185-L197)
+propagate jets; the [pinned local flow](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/UniformFlow.lean#L17-L25)
+provides continuity on a short interval. We need a radius computed
+from the launch and a successful test, not a propagated jet or an
+unspecified neighbourhood.
+
+**Decision.** Use R20f at the center. Transfer its guard to exact
+mesh starts, apply Schwarz on unit balls there and pay a geometric
+loss per cell. Bound the complex reciprocal lift of an affine plane
+on a smaller explicit ball. Identify every real point by prefix
+continuation. Use R19g's Cauchy bound to choose a rational rectangle
+and four higher-precision R20f calls. Prove termination on the full
+ordinary domain and the physical error, without pricing this fallback
+as a solution of R19f's polynomial width problem.
+
+**Result and recheck.** [R19h](research/R19h.md) proves the exact
+domain, fixed-patch accuracy for all precisions and convergence in
+Lean. The guard yields `3/2` spare room at each exact start; using
+a half-unit ball rather than a unit ball leaves room for the
+short-map analyticity test. The executable rational program uses
+neither a Hessian jet nor the semantic tests of R19g. The four
+value searches terminate by R20f, after ordinary existence for
+their shifted launches is proved. No unproved coverage or search
+theorem enters the implication. The loss `(8R)^N` and R20f's
+expanded polynomials keep the efficiency question open. R20g's
+scalar list lower bound does not settle Newtonian bit complexity.
+The subsequent [R20h](research/R20h.md) bounds serialized table
+length for each fixed launch and date. R19h uses R20f directly;
+the four shifted launches vary with precision. A table-size
+transfer would require a common bound for that family.
+`EndpointStencil.sample_bits` checks one part of the comparison:
+the four calls request at most `b₀+4p` bits for a fixed center
+plan and pair of directions, by scaling the area and the tolerance.
+
+## TB-113 · From signed endpoint tests to an actual mixed derivative
+
+**Before implementation, 18 December 2026.** Does an accepted
+endpoint record, with real chord and sample tests, imply the
+existence and accuracy of a mixed *Newtonian* derivative? The
+question concerns soundness. It should not take smoothness of the
+terminal map, bounds for its variations, or a trajectory as input.
+
+* [Wilczak–Zgliczyński (27)](https://arxiv.org/pdf/0704.0720) and
+  [CAPD TimeMap](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L185-L197)
+  propagate jets on successive steps. [Pinned `flow_family`](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/UniformFlow.lean#L17-L25)
+  supplies a continuous local endpoint. Neither gives this implication
+  from two-point tests. TB-108 builds physical value records under
+  explicit learner hypotheses. Its tests do not bound variations.
+* [PredictionStep](ThreeBody/PredictionStep.lean) gives the actual
+  signed one-cell map, [PredictionDrift](ThreeBody/PredictionDrift.lean)
+  its general complex quadratic estimate. [EndpointBuffer](ThreeBody/EndpointBuffer.lean)
+  assumes smoothness and composition bounds. [EndpointArea](ThreeBody/EndpointArea.lean)
+  assumes mixed variation and sample errors. The missing proof is
+  precisely the derivation of these estimates and identification of
+  the map on an open patch, not just at four rational points.
+
+**Plan.** Use two real chords for the real and imaginary parts of
+a complex direction. Reset the linear term and use the quadratic
+tail to pass an analytic ball through each doubling. Apply Cauchy
+and [Mathlib Schwarz](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/Schwarz.lean#L189-L208)
+to the chart composition. Use the exact-law lemma and the prefix
+argument to connect it to signed physical motion. Include a
+nonconstant passing family and an independent statement check.
+
+**Result and recheck.** [R19g](research/R19g.md) proves the
+implication and compiles a nonconstant local family to finite data.
+Unlike a propagated jet, the two derivatives in the independent
+[contract](scripts/contracts/ProbeArea.lean) come from the unique
+physical map on an open rectangle. No `flow_family` regularity upgrade
+or learner hypotheses are assumed. The chart language uses guarded
+radicals and the law has rational coefficients. Acceptance is semantic,
+not an implemented real decision procedure. The nonzero local witness
+uses chart acceleration and its interval may depend on precision.
+R19f's width-to-search and bit estimates remain paper results.
+
+## TB-110 · Second derivatives from a thin endpoint fit
+
+**Before implementation, 18 December 2026.** Can [R19e §6](research/R19e.md)
+pay for the probe area from [R20c §1](research/R20c.md)'s value
+and residual fits, without assuming second-response fits?
+
+* [Wilczak–Zgliczyński §6.1, (27)](https://arxiv.org/pdf/0704.0720)
+  compose higher variations across integration steps; [CAPD](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L185-L197)
+  moves a Hessian. [Pinned BJ](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/polynomial_collapse.md)
+  bounds time-cell fits. None of these costs uses only a ladder
+  of real value relations. [EndpointConstraint.corners](ThreeBody/EndpointConstraint.lean)
+  divides by a square, [EndpointBuffer.first_jet](ThreeBody/EndpointBuffer.lean)
+  by a length. With value noise `dη` the distinction matters.
+* [R16g §§2–3](research/R16g.md) and [ReturnSource](ThreeBody/ReturnSource.lean)
+  control exact complex itineraries by suffix defects given
+  all-duration tangent control and a high-order test with
+  horizon-polynomial response bounds. [R16h §4](research/R16h.md)
+  uses uniform state fits across queries in the paired case.
+  R20c's first-response bounds can instead be `2^poly(n)`, and
+  its rational correction is a discrete map with singular derivative.
+  No inverse of that derivative is available. [R16-P](research/R16-P.md)
+  prices the two-radius expansion once an ambient tube is known.
+
+**Plan.** Use a long tangent and a short transverse increment on
+one ladder, enclosing the whole rectangle rather than assuming the
+unknown carrier is testable. Separately use analytic approximants of
+the dyadic maps, linearized about real cuts, and transport their
+defects from the source. Check if a real mesh tangent bound suffices
+to recover a fixed reserve for both normal directions; derive that
+bound from state width when it holds across queries. Distinguish
+this from the open single-ladder implication and from TB-107's
+question about omitting first-response width.
+
+**Result and recheck.** [R19f §2](research/R19f.md#2-more-area-on-one-ladder)
+encloses a rectangle of sides `r,r²` in a tube of thickness
+`O(r²)` when one direction is tangent. The noise is divided by
+`r³`, leaving a positive power of the tube radius after paying
+for the normal remainder. The ambient reset still uses short
+chords. This is an endpoint calculation, unlike stepwise jet
+propagation in (27). For two transverse directions, §§3–4 use
+R16g's source telescope with a cutoff-independent bound on the
+Taylor polynomials, then R19e's fixed reserve. This requires
+polynomial-in-`n` real tangent growth at **all mesh lengths**,
+implied by uniform state width across rational dates, not given
+by multiplying the individual ladder bounds. It retains the
+dyadic residual fits even when there is no paired reduction.
+The scalar guard of [R20d](research/R20d.md) controls distance
+without resolving the direction of a normal perturbation. Its
+size estimate alone cannot be substituted for the four narrow
+endpoint enclosures here; see the rotating example in its §1.
+[Lean](ThreeBody/EndpointArea.lean) covers mixed area, pairing
+and normal propagation with given subproduct bounds. The complex
+extension, physical application and cost analysis are on paper.
+
 ## TB-115 · Expanded endpoint lists cannot have a polynomial term bound
 
 **Question before implementation, 18 December 2026.** Can the

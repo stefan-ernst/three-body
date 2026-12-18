@@ -52,6 +52,15 @@ requires the R20a recursive call bound, acceptance of the constructed record
 under the named premises and a single record for a two-sided neighbourhood
 of every ordinary rational launch at any requested depth. The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
+The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery
+of a mixed derivative from four independent noisy samples, including a
+nonzero bilinear instance. `signed_mixed` checks the complete physical
+readout from rational signs and `actual_mixed` requires one passing
+certificate and a nonzero readout for both signs near every ordinary
+rational launch, at arbitrary precision and depth. `affine_domain`
+and `affine_all_bits` check R19h's executable program for arbitrary
+affine changes of all positions and velocities. They require the exact
+signed domain and a single physical map for every precision.
 The optional external PaperLib proof remains source-scanned only by default.
 
 **Protecting a new result.** Put an independent statement in `contracts/`
