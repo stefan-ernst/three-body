@@ -1,6 +1,6 @@
 module
 
-import SpatialKAM.VerticalLimit
+import SpatialKAM.AxialGram
 import LeanPool.FixedSunPlanetaryKAM.Planetary.PGAssembly.ComplexGlue
 import LeanPool.FixedSunPlanetaryKAM.Planetary.PGAssembly.JetsAverage
 import LeanPool.FixedSunPlanetaryKAM.Planetary.SecularForm.Symmetry
@@ -164,6 +164,15 @@ open SpatialKAM.RPS
 #print axioms Vertical.limit
 #check five_tori_of_mixed
 #print axioms five_tori_of_mixed
+#print axioms analytic_mean
+#print axioms Axial.analytic
+#print axioms Axial.reduction
+#print axioms Axial.analytic_coeffs
+#check Axial.expansion
+#print axioms Axial.expansion
+#print axioms Axial.realization
+#check Axial.five_tori
+#print axioms Axial.five_tori
 
 -- The pinned source tree also contains an unsolved challenge statement.
 -- Reject it and check all visible declarations, including upstream lemmas

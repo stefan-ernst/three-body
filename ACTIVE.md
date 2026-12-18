@@ -251,9 +251,9 @@ change diagonalizes the full spatial quadratic term. Lean checks the
 finite divisors and isolates the quartic inclination correction.
 [InclinationJet.five_tori](kam/SpatialKAM/InclinationJet.lean) now
 constructs the canonical change using seven harmonics. Lean proves
-the [pure inclination limit](kam/SpatialKAM/VerticalLimit.lean).
-Prove the inclination integral's analytic Gram expansion and the
-two mixed limits for the last torsion column.
+the [pure inclination limit](kam/SpatialKAM/VerticalLimit.lean) and
+[analytic Gram expansion](kam/SpatialKAM/AxialGram.lean). Prove the
+two mixed trace limits or nonvanishing at one separated action.
 [Optional Lean build](research/R16-kam.md#reproduce) ·
 [Comparison](PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator).
 

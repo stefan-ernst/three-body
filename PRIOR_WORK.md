@@ -552,6 +552,13 @@ verified the challenge module was absent and allowed only `propext`,
 4,526 visible declarations across 293 imported LeanPool and SpatialKAM
 modules. This includes the six new inputs and `five_tori_of_mixed`.
 
+**Version 8 result.** [AxialGram](kam/SpatialKAM/AxialGram.lean)
+proves the analytic expansion for every `0 < I₀ < I₁` and every slow
+direction by the fixed-projector Hessian argument. This obtains the
+invariant form used in CP without evaluating its mixed tensors.
+`Axial.realization` requires just the determinant at one action with
+`4 I₀ < I₁`; `Axial.five_tori` requires just two mixed trace limits.
+
 ## TB-71 · From the cylinder theorem to spatial five-tori
 
 **Before implementation, 18 December 2026.** Which part of the

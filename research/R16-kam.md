@@ -4,7 +4,7 @@
 [Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori) ·
 [Generator comparison](../PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator)
 
-**[Version 7, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/f062695bd7a8d754aedb68fbf9b67a00f146d6eb/research/R16-kam.md) (TB-79).** Which part of the spatial
+**Version 8, 18 December 2026 (TB-79).** Which part of the spatial
 planetary existence theorem can we already check in Lean?
 
 **Conditional result.** [Version 1](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
@@ -24,8 +24,10 @@ displacement equation.
 [Version 6](https://github.com/stefan-ernst/three-body/blob/3e3098dc61228dd9de68be483144f511195ce587/research/R16-kam.md)
 constructed that change from the [inclination coefficients](#the-missing-spatial-lemma),
 solved the homological equation and computed the torsion matrix.
-We now prove the [pure inclination limit](#pure-inclination) directly
-from the Newtonian integral.
+[Version 7](https://github.com/stefan-ernst/three-body/blob/f062695bd7a8d754aedb68fbf9b67a00f146d6eb/research/R16-kam.md)
+proved the [pure inclination limit](#pure-inclination) directly
+from the Newtonian integral. We now construct the seven analytic
+coefficients and prove the expansion for all slow directions.
 Given `A : RPS.InclinationJet`,
 [InclinationJet.five_tori](../kam/SpatialKAM/InclinationJet.lean) proves that for every
 real `cap > 0` there is a rational `0 < q < cap` such that the masses
@@ -213,15 +215,17 @@ exactly and is outside this index set.
 `A,B,C` for the squared norms of the three slow pairs and `D,E,F`
 for their dot products `01,02,12`. The horizontal term is
 `c₀A²+c₁B²+c₂AB+c₃D²+c₄AD+c₅BD` with known analytic `c(I)`.
-Find seven functions `dᵢ(I)` analytic at `I*` and prove, for all
-nearby actions and all directions `z`,
+[Axial.analytic_coeffs and Axial.expansion](../kam/SpatialKAM/AxialGram.lean)
+give seven functions `dᵢ(I)` analytic at every `0 < I₀ < I₁` and
+prove for each such action and all directions `z`,
 
 ```
 ½ (d/ds)² Ray.coeff I (rotated I z) 0
   = d₀AC + d₁BC + d₂CD + d₃E² + d₄F² + d₅EF + d₆C².
 ```
 
-The second test is `det β(I*) ≠ 0` for the explicit symmetric matrix
+The only remaining test in `Axial.realization` is `det β(I*) ≠ 0`
+for the explicit symmetric matrix
 
 ```
     [ 8c₀        4c₂ + 2c₃   4d₀ + 2d₃ ]
@@ -245,6 +249,36 @@ With the analytic expansion near each sufficiently small positive `t`,
 `Gram.Limits.realization` selects an `InclinationJet`. Of the limits
 suggested by CP (8.6–7), only the first two remain open. Prop. 8.1
 for positive μ alone does not give these at zero.
+
+### Analytic Gram expansion
+
+[AnalyticMean](../kam/SpatialKAM/AnalyticMean.lean) proves joint
+analyticity of the two-longitude mean from real analyticity at each
+point over the central parameter. In finite-dimensional linear
+coordinates complexify on a tube about the compact cell. Translate
+the real cell by a common small complex increment, integrate
+holomorphically, then restrict to the real parameter slice.
+
+[Axial](../kam/SpatialKAM/Axial.lean) fixes the projector onto the
+first coordinate. Its kernel has weight `U` equal to `relativeCoeff`
+at pole `(r,0)` times the product of the first coordinates of the
+two positions. Use `D²=d²+2r²U` and average `2U/(Dd(D+d))`. Write
+`J(p,q,r)` for half its Hessian on the diagonal at zero, where
+`p,q` are the two horizontal momentum and position vectors.
+
+[AxialSymmetry](../kam/SpatialKAM/AxialSymmetry.lean) rotates the
+pole to `(r,0)` by the same angle that rotates each horizontal pair
+and translates both longitudes. Cell invariance gives the original
+inclination correction as `r²J` on the aligned inputs. This needs
+no division by `r`. Negating the longitudes flips `p` and preserves
+the kernel; the sign of `r` also drops out. The parallelogram identity
+therefore splits `J` into `J(p,0,0)+J(0,q,0)+r²J(0,0,1)`.
+Evaluate both binary forms on the frame columns and their sum.
+The three coefficients of the first form give `d₀,d₁,d₂`; the
+second form minus the first gives `d₃,d₄,d₅`; `J(0,0,1)` gives `d₆`.
+In particular each mixed column entry is
+`2(J(v,0,0)+J(0,v,0))` for the corresponding frame column `v`.
+`Axial.five_tori` needs just the two limits of these explicit traces.
 
 ### Pure inclination
 
