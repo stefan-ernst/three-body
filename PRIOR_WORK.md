@@ -23,6 +23,75 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-78 · Finding the last return after a long excursion
+
+**Before implementation, 18 December 2026.** Can a fixed positive
+fraction of a specified near-threshold family of exact spatial
+launches admit factor-two windows in polynomial bit cost in log time?
+Fix the masses and radius as the delay grows. Charge family construction
+as well as the predictor. Do not select the inputs by detector success.
+
+* [McGehee §9](https://www-users.cse.umn.edu/~mcgehee/publications/McGehee1973/McGehee1973JDiffEq14p70.pdf)
+  treats the parabolic manifold in the symmetric positive-mass
+  Sitnikov problem. [Guardia–Martín–Paradela–Seara, Theorems 1.3–4
+  and §2.3](https://arxiv.org/pdf/2207.14351) construct mixed final
+  motions and symbolic dynamics in the **planar** problem. These
+  existence theorems do not supply rational sampling fractions or
+  algorithms to certify a physical deadline.
+* At pin `dcfa48c`, [draft AI, (AI3)–(AI14)](foundation/three-body-lean/docs/drafts/final_motions.md)
+  gives positive-mass axial joins, an explicit first-order splitting
+  integral and a threshold argument. [AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  prices inverse coding for a **fixed finite alphabet** with a real
+  velocity. [The example software](https://github.com/IlgamF/Sitnikov_problem/blob/8d84d5484473f5d07de071ff99dc128d95f3e1ca/model.py)
+  advances positions and velocities by steps. [Draft AA, (AA11)–(AA14)](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  compresses cycles by differences but its general cost includes
+  `H E₋^(3/2)`. [R7](research/R7.md) controls a fixed escaping
+  launch, not varying long returns. [Gelfreich–Vieiro, Thm 1](https://arxiv.org/abs/2411.03188)
+  approximate a near-identity map by an autonomous flow. We need
+  arbitrarily accurate high powers and their bit costs. [TB-77](research/R18.md)
+  proves soundness from given arrays. [PlanetaryBlocks](ThreeBody/PlanetaryBlocks.lean)
+  transfers volume to grids, but needs a stability radius.
+
+**Decision and proof plan.** Use a recalculated Kepler period, multiply
+the whole period displacement by a formal variable and power the map
+by truncated composition. Bound the number of blocks by radial shells,
+not by elapsed time. On a large section use radial energy as shooting
+coordinate; control its derivative despite phase shear by the
+quadrupole decay. Generate a thin outgoing strip independently of the
+incoming phase. Use the axial energy kick only to open a returning
+patch leading to ejection, then use section flux conservation rather
+than phase equidistribution to count launches in the strip. Transfer
+the count to exact rational launches by a polynomial stability bound.
+Check the finite power and counting implications in Lean. The analytic
+and spatial estimates require a separate paper proof.
+
+**Quantitative refinement before the count.** In AI3 take the regular
+limit of the *equations* at zero axial mass, only for a strict finite
+passage. On an incoming parabolic leg integrate the softened energy
+from infinity: the error is `O(e (1+z²)^(-3/2))`, so the central phase
+differs from the circular prediction by `O(e)` uniformly in the section
+height. Use a quarter circle of favorable phases, keep four fifths of
+the other coordinates, then pass to a fixed positive rational mass by
+continuity. For the spatial tube, estimate changes of tilt, outer
+direction and outer angular momentum **relative** to their widths:
+axial symmetry kills the inhomogeneous torque. The target is now a
+numerical fraction, `1/100`, using the Jacobian inequality in Mathlib's
+`MeasureTheory/Function/Jacobian.lean`. Gelfreich–Vieiro's proof of
+Thm 1 uses exactly the scalar displacement homotopy; here retain the
+Taylor series of the powered map itself.
+
+**Result and comparison.** [R18 v2](research/R18-strip.md) uses the
+AI kick only on a finite passage, keeps both angles free at launch
+and counts the inverse image by flux. This is a deterministic fraction
+in a shrinking energy strip, not a lifetime law or a result about
+infinite itineraries. Unlike AA's global estimate, the shell count
+charges one returning flight logarithmically; unlike R7 it requires
+no asymptotic escaping tail to cover the long interval. The v1
+detector delay obstruction is avoided by a fixed robust ejection
+patch. [ReturnStrip](ThreeBody/ReturnStrip.lean) proves the powered
+map tail and the 1% grid implication. The physical estimates, bit
+algorithm and composition with the detector remain paper proofs.
+
 ## TB-77 · Last exit at a launch radius
 
 **Before implementation, 18 December 2026.** For an ordinary rational
