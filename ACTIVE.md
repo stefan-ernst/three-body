@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-128 · Rotations beat mesh rounding.** [R22](research/R22.md)
+connects cubic coincidence lattices to the [R16d](research/R16d.md)
+prediction radius. On paper the same exact grid gets within
+`2^(−4B/3)` of rotated witnesses, extending the horizon to
+`exp(c 2^(4B/(3m)))` and the [R17](research/R17.md) linear rank
+range through `2^(4B/3)`. Can Newtonian scaling improve the exponent
+from `4/3` to `3/2`? [Lean transfer](scripts/contracts/RotationGrid.lean) ·
+[Comparison](PRIOR_WORK.md#tb-128--submesh-proximity-by-physical-rotations).
+
 **TB-126 · Resolve the third body's effect.** [R7-tide](research/R7-tide.md)
 derives a physical clock and an outer impulse directly from a spatial
 departure at separation `R`. The [evaluator](cmd/tidalclock/) gives
