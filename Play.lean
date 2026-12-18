@@ -29,6 +29,7 @@ import ThreeBody.LaunchRows
 import ThreeBody.LaunchVariation
 import ThreeBody.LogClock
 import ThreeBody.ParabolicSection
+import ThreeBody.CaptureTrace
 import ThreeBody.ParityBlock
 import ThreeBody.PhaseExample
 import ThreeBody.PinnedTorus
@@ -555,6 +556,11 @@ end
 #print axioms ParabolicSection.arc
 #print axioms ParabolicSection.period_le
 #print axioms ParabolicSection.circle
+#print axioms CaptureTrace.side
+#print axioms CaptureTrace.mass
+#print axioms CaptureTrace.noSpike
+#print axioms CaptureTrace.pressure
+#print axioms CaptureTrace.barrier
 
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy

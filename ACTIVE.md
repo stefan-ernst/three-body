@@ -16,6 +16,12 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-89 · Capture from positive-speed arrivals.** [R18 v7](research/R18-capture.md)
+identifies R18-T with uniform tightness of core residence near the
+incoming graph. Can the averaged flux moments stay close to their
+boundary values over widths with divergent sum (R18-W)?
+[Lean reductions](ThreeBody/CaptureTrace.lean).
+
 **TB-84 · Incoming parabolic exceptions.** [R18 v6](research/R18-section.md)
 reduces R18-P on paper to two questions: is bounded or oscillatory
 capture null on the graph (R18-T), and are bases with at least one

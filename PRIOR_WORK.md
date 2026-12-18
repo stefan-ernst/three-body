@@ -80,6 +80,54 @@ the pinned disk tail or a practical cutoff in the uniform theorem.
 The next verification step is to replay this shape in Lean with the
 same syntactic support, including zero coefficients.
 
+## TB-89 · Capture as an incoming flux limit
+
+**Before implementation, 18 December 2026.** Can [R18-T](research/R18-section.md)
+be decided by the residence distribution of nearby positive-speed
+arrivals? In particular could slow escape contaminate its limit?
+
+* [Gorodetski–Kaloshin, introduction and Theorems 2–3](https://arxiv.org/html/2610.25750)
+  omit parabolic cases from the ambient measure table. Their maximal
+  dimension results concern two-sided oscillation in restricted problems.
+  [Guardia et al., Theorem 1.3](https://arxiv.org/pdf/2207.14351)
+  includes examples of both kinds of capture, not a measure estimate.
+* [Meiss, Lemma 1](https://arxiv.org/pdf/1501.04364) gives mean transit
+  time for incoming **volume**; [Kol, (20)–(25), (65)–(67)](https://doi.org/10.1007/s10569-021-10015-x)
+  distinguishes asymptotic flux, binary phase and an ergodic decay
+  model. Neither controls concentration in shrinking normal strips.
+  [Burns–Wilkinson, §1.5](https://arxiv.org/abs/math/0510234) explain
+  absolute continuity of strong stable foliations under partial
+  hyperbolicity; there is no such hypothesis on this incoming set.
+* Pin `dcfa48c`: [global flow](foundation/three-body-lean/docs/drafts/global_flow.md)
+  and [budget G1–3](foundation/three-body-lean/docs/drafts/global_budget.md)
+  give a compact polynomial core, isolation scale and clock comparison.
+  [global_variations.py](foundation/three-body-lean/checks/src/global_variations.py)
+  propagates signed variations on supplied finite chains. The pin's
+  [AW](foundation/three-body-lean/docs/drafts/exact_words_check.md)
+  hyperbolicity is local to particular reduced coding boxes. The local
+  Lean `ReturnTrace.occupation` and `ParabolicSection.circle` address
+  volume and phase separately.
+
+**Decision.** Use the fixed-energy symplectic pairing with the v6
+phase direction to orient both sides of an open parabolic coincidence.
+Try to identify capture with the loss of tightness of ordinary core
+residence from the positive side alone. Combine finite ambient
+occupation with a one-direction perturbation in the regularized flow
+to test whether captured graph points must be transversely unstable.
+
+**Result and comparison.** [R18 v7](research/R18-capture.md) identifies
+the graph capture mass as the loss of tightness of regularized core
+residence on positive-speed incoming strips. Even an open parabolic
+coincidence transmits the positive side to the positive side, so this
+test does not need R18-D. Ambient occupation gives a finite integral
+of inverse transverse response on core visits. Stable plaques with
+absolutely continuous transverse transport give another exclusion;
+neither a global plaque theorem nor a uniform near-zero residence
+tail follows from the sources above. [Lean](ThreeBody/CaptureTrace.lean)
+checks the normal sign, moment limits, nonsummable-width criterion
+(R18-W), integrable-width implication and quadratic perturbation
+barrier given the dynamical inputs.
+
 ## TB-84 · Exceptional sets on the incoming parabolic graph
 
 **Before implementation, 18 December 2026.** Which failure sets in
