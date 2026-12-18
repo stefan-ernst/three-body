@@ -16,12 +16,24 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-81 · Fixed-law survivors.** [R18 v4](research/R18-survivors.md)
+gives a paper `Θ(T^(-2/3))` bound for both late visits and fast
+certification under one fixed spatial scattering law. No itinerary
+is imposed. [Lean](ThreeBody/Survivor.lean) checks the packing,
+clock and rate reductions. What if the required encounter count
+grows with the horizon? Can the raw rational point grid be priced?
+
+**TB-80 · Growing chains.** [R18 v3](research/R18-chain.md) gives a
+paper bound of ≥1/64 on every grid conditioned on a word of prior
+returns. It prices the prefix distortion and computes its total
+initial-speed length. [Lean](ThreeBody/ReturnChain.lean) checks
+the product and phase-count reductions.
+
 **TB-78 · One long return.** [R18 v2](research/R18-strip.md) gives
 a paper argument for finding a factor-two last-exit window on at
 least 1% of a specified spatial launch grid. The delay grows without
 bound between two close encounters. [Lean](ThreeBody/ReturnStrip.lean)
-checks the block error and grid reductions. Can one control the
-joint fraction and conditioning across an unbounded chain?
+checks the block error and grid reductions.
 
 **TB-56 · Current result.** [R14d](research/R14d.md) fits the
 time interval with coarse frequencies and corrects each short
@@ -256,18 +268,14 @@ for the last torsion column.
 [Optional Lean build](research/R16-kam.md#reproduce) ·
 [Comparison](PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator).
 
-**TB-70 · Learning from launch.** [R16-learn](research/R16-learn.md)
-proves [uniform success](ThreeBody/BlockUniform.lean) under (P), flow
-and local analytic hypotheses. The program constructs the undamped
-source inverse from 22 runs in the same tube. The query-only search
-takes polynomially many attempts. [Operand bounds](ThreeBody/BlockReadBits.lean)
-cover the six test sites and readout even on failed trials.
-[Binary.written](ThreeBody/BlockOutput.lean) bounds the total encoded
-length of all candidates. The [TM2 programs](research/R16-learn.md#11-binary-arithmetic-and-the-scalar-tests)
-cover budget decoding, reduced rational arithmetic, the 22 starts,
-[exact sampling](research/R16-learn.md#12-exact-sampling-from-compact-arrays),
-final rounding and [the complete checker](research/R16-learn.md#13-verifying-the-six-network-tests).
-Polynomial execution of [column construction](ThreeBody/BlockNetworks.lean) remains open.
+**TB-70 · Learning from launch.** [Binary.launch_only](ThreeBody/BlockComplete.lean)
+proves polynomial bit time on a finite binary machine under the
+[uniform finite-horizon hypotheses](research/R16-learn.md#8-polynomially-many-trials):
+(P), flow, variation and local analytic bounds. From the query alone
+it learns the undamped kernel using 22 starts, checks candidates and
+returns the first passing certificate. [Execution](research/R16-learn.md#14-the-launch-only-machine)
+includes all rejected trials and signed-date readout. The hypotheses
+still have to be established for each family of motions.
 
 **TB-69 · Soundness of the compressed check.** [R16-check](research/R16-check.md)
 proves in Lean that acceptance implies ordinary existence, uniqueness

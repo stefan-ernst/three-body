@@ -9,6 +9,13 @@ analytic estimates, does a single program produce an accepted certificate
 in polynomial bit time? In the undamped lift, can we avoid learning
 two-address labels?
 
+**[Version 10, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/79fe84dc57c06a72a1be09b6d4363f655865a1b0/research/R16-learn.md).** [Section 14](#14-the-launch-only-machine)
+closes the implication. [Binary.launch_only](../ThreeBody/BlockComplete.lean)
+gives one finite binary machine, with a polynomial time bound for
+each fixed pair of growth exponents. The hypotheses concern the
+finite-horizon mathematics, including (P). They do not concern the
+accuracy or cost of a constructor.
+
 **[Version 9, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/90631ed4631efbf448a082d22d0a06321974282f/research/R16-learn.md).** [Section 13](#13-verifying-the-six-network-tests)
 proves polynomial execution of the complete checker. Only the array
 constructor remains in the machine reduction.
@@ -593,10 +600,76 @@ the mathematical family index. `Trial.checked_program` includes parsing,
 sampling and scalar tests on the generated candidates. Nothing about
 the acceptance outcome is assumed.
 
-## Remaining implication
+## 14. The launch-only machine
 
-[Trial.from_columns](../ThreeBody/BlockNetworks.lean) reduces
-`Engine.Trial` to `Trial.Columns`: from the query and nine unary
-budgets write the actual `Y,A,K` arrays in polynomial bit time,
-including the adaptive learner, exact solves, cache management
-and dense trace compilation, even on unsuccessful attempts.
+Read [Binary.launch_only](../ThreeBody/BlockComplete.lean) with
+[Uniform.Promised and Uniform.Result](../ThreeBody/BlockUniform.lean).
+The order is `∃ machine, ∀ r d, ∃ Q, ∀ B query`. Under §8 the machine
+halts within `Q(B+bits(T)+p+1)` TM2 steps with exactly the encoded
+first passing candidate. Its answer is within `2⁻ᵖ` in Euclidean norm
+of the physical state on the unique ordinary arc to the signed date.
+Only the query of §9 is on the input stack. The machine is a partial
+algorithm outside the promise.
+
+For a single date, [Binary.finite_horizon](../ThreeBody/BlockComplete.lean)
+requires [just one scale](../ThreeBody/BlockOneScale.lean). For each
+`r,d` there are a threshold `T₀` and polynomial `Q`. Write
+`N=B+bits(T)+p+1`. Assume `InputBits q N`, positive masses and
+distinct positions, and `Uniform.Horizon q r t` only at
+`t=T₀+(N+4)^d+(N+4)`. This yields the same result within `Q(N)`
+steps. In particular the other trials need no approximation property.
+
+**One column.** Fix an output coordinate and a coefficient number.
+The coordinate is one of 21 fixed program choices. The coefficient
+number is generated on tape. [Has.row](../ThreeBody/BlockFeatureRun.lean)
+recovers the 21 exponents by positional division and remainder, clips
+the start and computes the scaled monomials. At a leaf,
+[Has.jets](../ThreeBody/BlockLeafRun.lean) appends one coefficient at
+a time using [antidiagonal sums](../ThreeBody/BlockJetRun.lean).
+[Jet.small](../ThreeBody/BlockJetSize.lean) charges each prefix using
+the common factorial denominator of §7. The leaf returns the rounded
+endpoint and a one-slot entrance carrying the requested coefficient.
+This includes the constant prefix at order zero.
+
+**Adaptive calls.** A [dictionary](../ThreeBody/BlockCacheRun.lean)
+stores the dual matrix, saved right endpoints, immutable split numbers
+and next unused number. Each height starts with its own dummy table.
+[Has.solve and Has.getChoice](../ThreeBody/BlockPivotRun.lean) compute
+the exact weights and first violating index. A hit returns the rounded
+blend and the stamped edges with the original book. A miss saves the
+parent frame, processes the left child, and [starts the right child](../ThreeBody/BlockResume.lean)
+from the rounded left endpoint and the returned lower book. Only then
+does it replace the parent's row, saving the new split number and right
+endpoint. Neither primal rows nor functions of future words are on tape.
+
+[Graph.fork](../ThreeBody/BlockBankRun.lean) adds the two lower banks
+and appends one layer containing the two entrances at the split slot.
+The disjoint-write proof in §2 explains why addition works. The machine
+stores only `n` layers restricted to `cap` slots, reverses their order
+and appends the all-ones terminal vector. `Graph.finish` identifies the
+result with the dense expansion of the very same `Setup.column`.
+
+**Cost.** [Flow.execute](../ThreeBody/BlockBranch.lean) implements
+call, turn and return with bit tags. If each of the three local
+programs costs at most `m`, a tree with `C` calls costs at most
+`4+C(3m+20)+2` steps. The local programs preserve arbitrary waiting
+suffixes. [Fit](../ThreeBody/BlockReservoir.lean) propagates bounds
+on the dual, endpoints and stamps; [Seed.frameSize](../ThreeBody/BlockTreeTime.lean)
+charges the largest local input, including two returned graphs and
+the parent. [Routines.walk](../ThreeBody/BlockTraversal.lean) proves
+the resulting execution by induction on height. Section 2 bounds `C`
+on every attempt. No complexity argument assumes a hit or an accurate
+trajectory.
+
+**Assembly.** [Trial.traces](../ThreeBody/BlockComplete.lean) reruns
+the same control path for the individual coefficients and coordinates
+at each of the 22 starts. This costs only polynomial repetition.
+[Trial.from_traces](../ThreeBody/BlockProduce.lean) forms the differences,
+repairs joins and constructs the Jacobian, cofactor inverse and kernel.
+[Span.sums](../ThreeBody/BlockSpan.lean) controls the intermediate
+block sums. [Serialization](../ThreeBody/BlockSerialize.lean) removes
+redundant headers to match the compact wire. With §13 this proves
+`Trial.implementation` for **all** queries and trial indices.
+`Engine.compose` now charges the full rejection prefix, restarts,
+verification and accepted output. Establishing (P) and the analytic
+hypotheses for a particular family of motions is a separate question.

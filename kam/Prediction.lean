@@ -2,7 +2,7 @@ module
 
 public import SpatialKAM.Assembly
 public import SpatialKAM.AnalyticTilt
-public import ThreeBody.BlockNetworks
+public import ThreeBody.BlockComplete
 public import ThreeBody.PredictionIntrinsic
 import Mathlib.Tactic.FinCases
 
@@ -179,5 +179,11 @@ theorem of_mixed_limits (h : RPS.Projected.MixedLimits)
 
 #check of_mixed_limits
 #print axioms of_mixed_limits
+
+theorem of_torsion_limits (h : RPS.Projected.MixedLimits) : R16c :=
+  of_mixed_limits h (BlockLearn.Binary.Trial.from_traces BlockLearn.Binary.Trial.traces)
+
+#check of_torsion_limits
+#print axioms of_torsion_limits
 
 end ThreeBody.PredictionTarget

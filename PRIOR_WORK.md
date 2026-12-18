@@ -23,6 +23,109 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-81 · Physical-time survivors without an itinerary
+
+**Before implementation, 18 December 2026.** For a fixed open
+negative-energy scattering ensemble, can the fraction returning inside
+diameter 3 at some time `≥T` be bounded above and below at the same
+order, with a comparable mass of fast last-exit reports? Count every
+ordinary late visit, not just launches known to escape. Distinguish
+elapsed time, encounter count, and point versus cell sampling.
+
+* [Shevchenko, § on the Kepler map](https://arxiv.org/html/0907.1773v4)
+  discusses the cumulative `T^(-2/3)` law, smooth-energy and tail
+  assumptions and independent-phase models. [Orlov et al., Table 2](https://academic.oup.com/mnras/article/408/3/1623/1074285)
+  fit simulated equal-mass ensembles. [Urminsky–Heggie §2](https://arxiv.org/abs/0810.5461)
+  use a restricted model and sufficient energy test. Neither fitting
+  an exponent nor imposing a random return phase gives a uniform
+  bound on the full deterministic survivor denominator.
+* [Lewenkopf–Vallejos, §§II.1–2](https://arxiv.org/pdf/quant-ph/0406056)
+  relate first-entry dwell times to accessible volume by disjoint
+  iterates. [Stoyanov, Thm 1.1](https://arxiv.org/abs/1601.03828)
+  gives a Santaló formula with trapping for billiards. Here the
+  interaction is singular and the returning region grows with time.
+  At pin `dcfa48c`, [AI1](foundation/three-body-lean/docs/drafts/final_motions.md)
+  gives radial concavity, [AT](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  uses stopped-flow density and flux, and [CH](foundation/three-body-lean/docs/drafts/phase_law.md)
+  treats one observation. [verify_flux_budget.py](foundation/three-body-lean/checks/research/verify_flux_budget.py)
+  checks constants for other bounds. [R18 v3](research/R18-chain.md)
+  and [ReturnChain](ThreeBody/ReturnChain.lean) require narrow prescribed
+  prefixes. No survivor cost bound follows from those counts.
+
+**Decision.** Pack fixed-time translates of the entire survivor set.
+In the far field integrate the angular momentum cap and the two-sided
+turn-speed bound, and in the core integrate a bounded energy shell.
+For a matching lower bound use the **apocenter** as a flux section.
+Compare both half-flights with the Kepler orbit tangent there, with
+integrable phase error. Vary apocenter height and binary phase to hit
+an incoming scattering patch and an outgoing guard simultaneously.
+Use the v2 block bound for whole rational input cells. Check disjoint
+packing, the radial time comparison and rate conversion in Lean.
+
+**Result and comparison.** [R18 v4](research/R18-survivors.md)
+gets two-sided order `T^(-2/3)` for a fixed open spatial scattering
+ensemble. The exponent agrees with the statistical precedents above.
+Unlike a renewal argument, the packing bound includes every itinerary;
+the two endpoint phases are counted by a deterministic apex clock.
+The probability of fast certification has the same order. The
+[Fleischer–Knauf collision null theorem, 2.5](https://arxiv.org/pdf/1802.08564)
+is used only for a fixed-horizon fine-grid corollary. The effective
+logarithmic-bit statement is for the continuous law and robust cells.
+[Survivor](ThreeBody/Survivor.lean) checks the packing inequality,
+cubic-scale conversion and integrated clock error. The dynamics and
+bit algorithm are paper proofs. No universality across launch laws,
+asymptotic coefficient or growing-encounter conditional rate follows.
+
+## TB-80 · Many long returns before the last exit
+
+**Before implementation, 18 December 2026.** Can one retain at least
+1% on a uniform initial-speed interval for each of many prescribed
+prefixes, with an unbounded number of comparable long flights?
+Condition on returns, not ejection or the terminal phase. The v2 strip
+itself does not imply a conditional fraction for its survivors.
+
+* [Guardia's lecture, return map and parabolic lemma](https://web.mat.upc.edu/marcel.guardia/Lecture4Engelberg.pdf)
+  explains the spiralling and area form in restricted Sitnikov.
+  [Parabolic saddles, Prop. 2.4 and Appendix B](https://doi.org/10.1007/s00220-025-05299-1)
+  gives precise powers including the inverse `T^(-5/3)` cross
+  derivative in saddle coordinates; the Sitnikov application is
+  massless. [GMPS](https://arxiv.org/pdf/2207.14351) constructs
+  planar symbolic sets. Existence and expansion alone do not bound
+  the distortion of a growing product on a rational launch mesh.
+* At pin `dcfa48c`, [AI9–14](foundation/three-body-lean/docs/drafts/final_motions.md)
+  uses the positive-mass fixed-energy mean-anomaly Hamiltonian,
+  transverse parabolic graphs and a nearest-neighbor contraction.
+  Prescribing its last positive escape coordinate would select the
+  outcome. [AJ1](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  cancels limit graphs and costs inverse coding for a **fixed finite**
+  alphabet. [The section software](https://github.com/AlejandraTM/HamiltonianDynamicalSystems-SitnikovProblem/blob/b3e0631ac6928caa2d316bd81a16475be5188bd8/Cods/RungeKutta.cpp)
+  uses adaptive steps for a prescribed binary. [R18 v2](research/R18-strip.md)
+  prices one flight and [ReturnStrip](ThreeBody/ReturnStrip.lean)
+  proves a volume-to-grid implication; a single initial-speed slice
+  has no section volume.
+
+**Plan.** Match the two low legs, at fixed height, to the scaled
+turning region, using the exact flux determinant for the inverse leg.
+Prove a rank-one derivative with a power-saving remainder on each
+long branch. Transversality makes the product a scalar expansion
+times almost the same projection at every site. Solve for the two
+ends of an initial interval by the finite join contraction with a
+free final outbound deficit. Count complete turns of the final phase
+on the **uniform initial mesh**, then use v2 to enclose perturbed
+spatial launches. Check a product bound and phase count in Lean.
+
+**Result and comparison.** [R18 v3](research/R18-chain.md) gives
+the physical section derivative for fixed positive masses with a
+uniform power error. Its exponent agrees with the inverse `5/3`
+time power above. AI's qualitative convergence alone would not
+control the product; the limiting projection does. The AJ residual
+solve now uses growing letters and no last ejection condition.
+The conditional rate is ≥1/64 for each word; the total width of
+these words on the reference curve decays as calculated in §5.
+[ReturnChain](ThreeBody/ReturnChain.lean) checks the normalized
+product and discrete phase count, not the physical hypotheses or
+the bit algorithm. No fixed-distribution rate follows.
+
 ## TB-78 · Finding the last return after a long excursion
 
 **Before implementation, 18 December 2026.** Can a fixed positive
@@ -868,6 +971,53 @@ including the exact cardinality factor, repeated keys and cancellation.
 on the parsed query and candidate. This is exact rational contraction;
 the optional QR of the numerical routine is unnecessary. The producer
 of the arrays is still required. See comment 6615.
+
+**Array assembly, before implementation.** [TT-Toolbox plus](https://github.com/oseledets/TT-Toolbox/blob/a8a27cca54a7dc8090d1395575c2f74d3004ea38/%40tt_tensor/plus.m)
+uses rank addition with special boundary cases. Here `Flat.add`
+packs the sum type at both boundaries, including depth zero. The pinned
+`finSumFinEquiv` uses `castAdd` followed by `natAdd`; `List.ofFn_add`
+and `List.ofFn_mul` give the orders for dense blocks. Use concatenation
+and explicit zero padding for sums, and reuse the product program
+from §13. [LineOK.collect](ThreeBody/BlockArrayBits.lean) bounds actual
+heights, not the full execution. Establish an additive bound on the
+dimensions and row lengths during the sum fold, then charge the fixed
+cofactor expansion and removal of redundant headers. No machine theorem
+for this format is supplied by the foundation pin.
+
+**Result.** [Span.sums](ThreeBody/BlockSpan.lean) bounds the whole
+fold, even for ragged lists. [Trial.from_traces](ThreeBody/BlockProduce.lean)
+charges the finite differences, repairs, Jacobian, cofactor inverse,
+outer products and compact serialization given the compiled columns.
+See comment 6624.
+
+**Trace execution, before implementation.** Rechecked the pinned
+`TM2.stepAux` above. Unlike the shrinking arithmetic recursion,
+`Plan.run` calls twice with the second input depending on the first
+return. Use tagged stack frames, with the waiting book and left
+result as suffixes. Bound the local input and return words by
+`run_grid` and `trace_grid`, and charge the transitions to `calls`.
+Keep dual rows, saved endpoints and stamps only; the remaining label
+values and primal rows in the correctness proof are unnecessary for
+control. Build the two finite entrance vectors and layer banks for each
+output by recursion, adding lower layers at a fork. No implicit word
+table is evaluated. For the rows, [finFunctionFinEquiv](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/BigOperators/Fin.lean#L577-L609)
+uses division by a positional power followed by remainder. The pinned
+[`jetcoeffs!`](https://github.com/PerezHz/TaylorIntegration.jl/blob/9f64c6a057096f74dff2df40d5aa94deeb6d3fc9/src/integrator/jetcoeffs.jl)
+also grows a Taylor prefix one order at a time. Its scalar arithmetic
+does not establish binary cost. Use `Cell.table_grid` on every prefix,
+`sum_antidiagonal_eq_sum_range_succ` for convolution and exact reduced
+rational operations. None of these sources or the foundation pin
+implements the adaptive computation on the specified input.
+
+**Result.** [Routines.walk](ThreeBody/BlockTraversal.lean) matches
+the two dependent recursive calls, charging each local prefix including
+the parent and two returned graphs. [Trial.implementation and
+Binary.launch_only](ThreeBody/BlockComplete.lean) give full binary
+execution, including rejected trials. The conclusion uses Mathlib's
+finite TM2 and the TB-69 encoding and checker. The comparison with
+TaylorIntegration and TT-Toolbox concerns component algorithms; their
+numerical accuracy and costs are not premises. The mathematical
+promise on the motion is still required. See [§14](research/R16-learn.md#14-the-launch-only-machine).
 
 ## TB-69 · From a compressed residual to an ordinary arc
 
