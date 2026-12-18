@@ -317,6 +317,14 @@ accepts arbitrary initial phases at small amplitudes and uses three rotations.
 The [join proof](ThreeBody/SplitClock.lean) charges the frequency
 change at each shared midpoint.
 
+For the vertical kick, [R20a-window](research/R20a-window.md)
+gives arbitrary precision through `14/e²` on paper. What if the
+date keeps increasing at the same kick? [R20a-drift](research/R20a-drift.md)
+shows that extrapolating the first clock eventually puts the outer
+bodies on the wrong side. A higher-order formula gives `O(e²)` error
+through `e⁻⁴` for sufficiently small kicks. Its all-time bound on
+the oscillation amplitudes still allows phase error to accumulate.
+
 ## Can repeated returns be skipped?
 
 [Yes under an extra coding hypothesis](ThreeBody/ReturnPrefix.lean).

@@ -134,6 +134,7 @@ import ThreeBody.ReturningClock
 import ThreeBody.SecularClock
 import ThreeBody.LockedClock
 import ThreeBody.KickWindow
+import ThreeBody.KickDrift
 import ThreeBody.KickClock
 import ThreeBody.SplitClock
 import ThreeBody.TorusBlocks
@@ -163,6 +164,17 @@ open ThreeBody
 #print axioms KickWindow.section_jet
 #print axioms KickWindow.fit
 #print axioms KickWindow.join
+#print axioms KickDrift.twist
+#print axioms KickDrift.iterate
+#print axioms KickDrift.trap
+#print axioms KickDrift.frozen
+#print axioms KickDrift.virial
+#print axioms KickDrift.near_axis
+#print axioms KickDrift.angle
+#print axioms KickDrift.gap
+#print axioms KickDrift.local_gap
+#print axioms KickDrift.miss
+#print axioms KickDrift.degree
 #print axioms Kick.forced_law
 #print axioms Kick.normalize
 #print axioms Kick.azimuth

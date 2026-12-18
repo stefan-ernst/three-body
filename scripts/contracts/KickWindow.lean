@@ -1,4 +1,5 @@
 import ThreeBody.KickWindow
+import ThreeBody.KickDrift
 
 namespace Review.IsoscelesJets
 open ThreeBody Set
@@ -59,5 +60,60 @@ theorem kick_links {S : Set (Fin 6 → ℝ)} {F P Q : (Fin 6 → ℝ) → (Fin 6
     (a : dist (P x) y ≤ 37*s) (b : dist (P y) z ≤ 37*s) :
     dist (Q x) z ≤ 40*(L+1)*s :=
   KickWindow.join hs hl hx hy stay gain fit next a b
+
+-- A barrier is only assumed for every m-th return.
+theorem captured {E : Type*} (F : E → E) (U : Set E) (x : E) (m : ℕ) (hm : 0 < m)
+    (I : E → ℝ) {δ : ℝ} (inside : x ∈ U)
+    (barrier : ∀ y ∈ U, F^[m] y ∈ U)
+    (width : ∀ y ∈ U, |I y-I x| ≤ 3*δ)
+    (short : ∀ y ∈ U, ∀ j < m, |I (F^[j] y)-I y| ≤ δ) (n : ℕ) :
+    |I (F^[n] x)-I x| ≤ 4*δ :=
+  KickDrift.trap F U x m hm I inside barrier width short n
+
+theorem frequency {z b : ℝ → ℂ} {v : ℝ → ℝ} {T ω A δ : ℝ}
+    (hδ : 0 ≤ δ)
+    (eqn : ∀ s ∈ Icc (0:ℝ) 1, HasDerivAt z
+      ((T:ℂ) * (v s * Complex.I * z s + b s)) s)
+    (size : ∀ s ∈ Icc (0:ℝ) 1, ‖z s‖ ≤ A)
+    (rate : ∀ s ∈ Icc (0:ℝ) 1, |v s-ω| ≤ δ)
+    (err : ∀ s ∈ Icc (0:ℝ) 1, ‖b s‖ ≤ δ) :
+    ‖z 1 - Complex.exp (((T*ω : ℝ) : ℂ)*Complex.I)*z 0‖ ≤ |T| * (δ*A+δ) :=
+  KickDrift.frozen hδ eqn size rate err
+
+noncomputable def quartic (x y : ℝ) := 3/2*x^2 + 123/46*x*y + 2259/736*y^2
+
+theorem azimuth {T h A M : ℝ} {θ B x y J : ℝ → ℝ}
+    (hh : 0 ≤ h) (initial : θ 0 = 0)
+    (rate : ∀ s ∈ Icc (0:ℝ) 1, HasDerivAt (fun t => θ t - B t) (T*(1-2*h-J s)) s)
+    (thin : ∀ s ∈ Icc (0:ℝ) 1, x s ∈ Icc 0 (2*h) ∧ y s ∈ Icc 0 (2*h) ∧
+      x s ≤ A*h^2 ∧ |y s-h| ≤ A*h^2)
+    (energy : ∀ s ∈ Icc (0:ℝ) 1, |x s+y s-quartic (x s) (y s)-h| ≤ M*h^3)
+    (action : ∀ s ∈ Icc (0:ℝ) 1, |J s-(x s+y s-2*quartic (x s) (y s))| ≤ M*h^3) :
+    |θ 1 - T*(1-3*h+2259/736*h^2)| ≤ |B 1-B 0| + |T| * ((20*A+2*M)*h^3) :=
+  KickDrift.angle hh initial rate thin energy action
+
+open Real
+theorem nearby {v d dd θ : ℝ → ℝ} {a h T D : ℝ} (ha : 0 ≤ a) (ht : 0 ≤ T)
+    (dv : ∀ s ∈ Icc (-a) a, HasDerivAt v (d s) s)
+    (ddv : ∀ s ∈ Icc (-a) a, HasDerivAt d (dd s) s)
+    (bend : ∀ s ∈ Icc (-a) a, dd s ≤ -8*h^2)
+    (fit : ∀ s ∈ Icc (-a) a, |θ s-T*v s| ≤ D + T*h^2*a^2) :
+    ∃ b ∈ ({-a,a} : Set ℝ), 2*T*h^2*a^2-2*D ≤ θ 0-θ b :=
+  KickDrift.local_gap ha ht dv ddv bend fit
+
+theorem bad_date (f : ℕ → ℝ) (m L : ℕ)
+    (turn : f m + 2*π ≤ f (m+L))
+    (step : ∀ i ∈ Ico m (m+L), f (i+1)-f i ≤ 1/2) :
+    ∃ i ∈ Icc m (m+L), cos (f i) ≤ -1/2 :=
+  KickDrift.miss f m L turn step
+
+-- One projected polynomial after positive denominator clearing.
+theorem full_turns {n : ℕ} {f : ℝ → ℝ} {b : ℝ} (hb : 0 ≤ b)
+    (cont : ContinuousOn f (Icc 0 b)) (init : f 0 = 0) (last : n*(2*π) ≤ f b)
+    (P : Polynomial ℝ) (yes : ∀ x ∈ Icc 0 b, cos (f x) = 1 → 0 ≤ P.eval x)
+    (no : ∀ x ∈ Icc 0 b, cos (f x) = -1 → P.eval x < 0) : n ≤ P.natDegree := by
+  classical
+  simpa using KickDrift.degree hb cont init last {P} (fun x => 0 ≤ P.eval x)
+    (fun _ _ h => (h P (by simp)).mp) yes (fun x hx e => (no x hx e).not_ge)
 
 end Review.IsoscelesJets

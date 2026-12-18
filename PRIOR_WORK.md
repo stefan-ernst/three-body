@@ -165,6 +165,76 @@ and clock reductions. Signed [formula and replay checks](cmd/tidalclock/main_tes
 passed at `R=2^101`. The proof uses coplanarity and small eccentricity,
 not general secular stability or a fixed launch at unbounded dates.
 
+## TB-137 · A fixed kick beyond the first phase correction
+
+**Before implementation, 18 December 2026.** Can we keep the
+[three clocks](research/R20a-kick.md) or the [whole-shell rows](research/R20a-window.md)
+for one fixed rational kick at arbitrarily late dates?
+
+* [Grotta-Ragazzo–Liu–Salomão §5 (5.1),(5.6)–(5.7)](https://arxiv.org/pdf/2503.03226)
+  gives the quartic Hamiltonian and a nonzero twist, and produces
+  periodic orbits on each small level. Neither that result nor
+  the reduction of [Santos (3)–(6)](https://arxiv.org/pdf/2501.03517)
+  places this rational launch on a torus. Use the ordinary Moser
+  invariant curve theorem as stated in [Dolgopyat Prop 3.3](https://math.umd.edu/~dmitry/BBNotes.pdf),
+  on an iterate with order-one twist. Compare the small-twist
+  form in Prop 3.2 and [Huang et al. §6](https://arxiv.org/pdf/1606.08938).
+  We need one barrier in a specified annulus on **each** small energy,
+  not positive measure in the full phase space.
+* [Kick.1](cmd/kickclock/main.go) rejects dates beyond `14/e²`.
+  The [pinned virial identity](foundation/three-body-lean/ThreeBody/SpatialVirial.lean)
+  includes a time change. Here physical time and the canonical
+  action primitive matter. The [local KAM work](kam/SpatialKAM/)
+  uses different planetary data. [R20 §5](research/R20.md#5-a-width-obstruction-even-with-linear-growth)
+  counts switches by **varying scale**. Its [Lean count](ThreeBody/EndpointRelation.lean)
+  can be used at fixed scale if a phase gap is proved on the actual
+  shell, even without a monotone frequency map.
+
+**Plan.** Trap the kick's radial action at `O(e⁴)` using a disk
+return map, including times between iterates. Subtract bounded
+derivatives from the physical angular speed using homogeneity.
+Compare the quartic drift with that of a planar start at identical
+energy and spin. Check both time signs, possible cancellation of
+the quartic term, the disk interior and the distinction between a
+single launch and all allowed joins. No numerical experiment.
+
+**Refinement before the all-order transfer.** The generating
+functions of Grotta-Ragazzo et al. §2 work at each fixed order
+here. [Effective stability Thms 2.1–2.2](https://arxiv.org/pdf/2601.18268)
+prices finite times and an action correction. We can instead try
+two separating curves on the same energy, above and below the
+actual radial action at spacing `h^k` (`h=e²/42`, fixed `k≥3`).
+[Kick.forced_law](ThreeBody/KickNormal.lean) gives the nonzero
+leading free radial displacement needed to keep these annuli away
+from the origin. Check the accumulated loss over `O(h^−k)`
+returns and pull the bounded canonical primitive back into the
+decoder. The desired error is `O_k(h^k(1+|T|))`, not a convergent
+infinite normalization or arbitrary precision at fixed kick.
+
+**Local version.** The concurrent [TB-135](research/R20a-split.md)
+`SplitNormal.cubic` coefficients agree with both first derivatives
+of the quartic loss under `x=R/2, y=J/42`. That comparison separates
+axial clocks at comparable amplitudes on inverse-square times.
+Try the same fixed-position arc here with `|s|≤h^l` on either side
+of this kick. Convexity selects an endpoint and differentiation of
+the finite normal-form clock at constant energy tests whether
+`k=2l+3` suffices to force horizontal winding even that locally.
+This uses no derivative of a limiting rotation number.
+
+**Result.** [R20a-drift](research/R20a-drift.md) uses two curves
+of the iterate. Uniform confinement of both actions is enough for
+each fixed order. It yields a positive `251ε⁴/144256` correction
+to clockwise drift, a wrong direction at some integer date in
+every sufficiently long block, and degree growth even on the
+local arc. [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+extends the last argument to thin relations of fixed dimension.
+[Lean](ThreeBody/KickDrift.lean) checks the transfer estimates
+and sign count; the canonical charts, invariant curves, physical
+application and bit work are on paper. Unlike [TB-136](research/R7-lock.md),
+the velocities are prescribed rationals. The barriers furnish
+neither a phase solution through that point nor bounds uniform
+in normalization order.
+
 ## TB-132 · Arbitrary precision on the inverse-square kick window
 
 **Before implementation, 18 December 2026.** Complement TB-131:
