@@ -41,11 +41,20 @@ directions without that extra hypothesis?
 [Lean reductions](ThreeBody/EndpointArea.lean) ·
 [Comparison](PRIOR_WORK.md#tb-110--second-derivatives-from-a-thin-endpoint-fit).
 
+**TB-117 · Polynomial table bits in precision.** [R20h](research/R20h.md)
+replaces the two expanded maps by exact rational interpolation on a
+grid independent of the launch. At each fixed ordinary query, all
+tables through the first success eventually take fewer bits than one
+original reciprocal leaf has entries. The degree of the bound depends
+on the date. Can construction and evaluation be made efficient as
+the date grows? [Lean](ThreeBody/EndpointTableSize.lean) ·
+[Comparison](PRIOR_WORK.md#tb-117--exact-endpoint-tables-at-fixed-dates).
+
 **TB-114 · Full ordinary domain in Lean.** [R20f](research/R20f.md)
 squares a polynomial map and its safety observables before evaluation.
 The [executable search](ThreeBody/EndpointSearch.lean) succeeds exactly
 on ordinary signed rational dates and converges to all 18 coordinates.
-Can the expanded polynomials be compressed with a proved bit bound?
+See R20h for compression at fixed dates.
 [Independent checks](scripts/contracts/Endpoints.lean) ·
 [Comparison](PRIOR_WORK.md#tb-114--signed-polynomial-search-without-a-covering-rate).
 

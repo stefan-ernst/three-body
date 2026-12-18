@@ -3,6 +3,7 @@ import ThreeBody.EndpointAlgebraic
 import ThreeBody.EndpointGuard
 import ThreeBody.EndpointAtlas
 import ThreeBody.EndpointSearch
+import ThreeBody.EndpointTableSize
 
 namespace Review
 open ThreeBody BlockCheck
@@ -50,6 +51,32 @@ theorem square_all_bits (q : Query) (x v : History)
   obtain ⟨ey,eu⟩ := uniq x v sol _ Set.right_mem_uIcc
   rw [← ey,← eu]
   exact ⟨z,fun p => ⟨(out p).1,(readout ..).mp (out p).2⟩⟩
+
+theorem tensor_sound (q : Query) (z : Answer) (ok : EndpointTensor.run q = some z) :
+    predicts q z := physical_result (EndpointTensor.sound ok)
+
+-- Sum actual binary encodings, including every intermediate level of
+-- every trial that can reach the table builder up to the fixed stop.
+open EndpointTensor in
+theorem tensor_search (q : Query) (x v : History)
+    (h : motion (fun i => q.m i) (fun i k => q.x i k) (fun i k => q.v i k) q.T x v) :
+    ∃ s, ∃ P : Polynomial ℕ, ∀ p,
+      (∃ j ≤ s, (∀ i < j, trial {q with p := p} i = none) ∧
+        ∃ z, trial {q with p := p} j = some z ∧ run {q with p := p} = some z ∧
+          accurate (x q.T) (v q.T) z p) ∧
+      (∑ i ∈ Finset.range (s+1),
+        let a := plan i p
+        if |a.h q| ≤ 1 then ∑ n ∈ Finset.range (a.n+1),
+          ((EndpointTensor.wire _).put (compile q.m (a.h q) a.d a.exponent n)).length
+        else 0) ≤ P.eval p := by
+  have sol := (arc q.input q.T x v).mpr h
+  obtain ⟨s,P,all⟩ := compressed q ⟨x,v,sol⟩
+  refine ⟨s,P,fun p => ?_⟩
+  obtain ⟨⟨j,le,skip,z,pass,ok⟩,size⟩ := all p
+  obtain ⟨y,u,_,uniq,err⟩ := EndpointTensor.sound ok
+  obtain ⟨ey,eu⟩ := uniq x v sol _ Set.right_mem_uIcc
+  rw [← ey,← eu]
+  exact ⟨⟨j,le,skip,z,pass,ok,(readout ..).mp err⟩,size⟩
 
 theorem exact_leaf (q : Query) (c : EndpointDomain.Data) (l : EndpointLeaf.Law)
     (ok : EndpointLeaf.Pass q c l) : predicts q c.answer :=
