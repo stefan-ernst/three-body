@@ -1749,7 +1749,7 @@ Thus the table's degree parameter starts at `D₀=1` and satisfies
 slots per coordinate. This bounds the readout index set, not the
 number of nonzero entries, generation work or coefficient bit sizes.
 
-For the [example family](ThreeBody/FlybyExample.lean), `B=16R`.
+For the [example family](ThreeBody/Examples/FlybyExample.lean), `B=16R`.
 The exact integer order test is `24·2ⁿ·1023^(2^m) ≤ 1024^(2^m)`.
 At `n=1`, `m=12` suffices and `D₁=1,594,322` (checked in [Play.lean](Play.lean)).
 At `n=64`, `m=16` suffices but `D₆₄` already has 520 decimal digits

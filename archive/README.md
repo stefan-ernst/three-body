@@ -1,8 +1,8 @@
 # Paused methods and limits
 
 The [cost notes](COST.md) and [literature comparisons](PRIOR_WORK.md)
-preserve the full records. The Lean modules, tests and benchmarks still
-build in their original locations.
+preserve the full records. Standalone [examples](../ThreeBody/Examples/)
+still build with the main Lean library and are included in the audit.
 
 | Item | Reason to revisit |
 | --- | --- |

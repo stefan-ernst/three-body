@@ -53,7 +53,7 @@ def simulate (kick : Float) : IO Unit := do
       IO.println s!"{i.toFloat * dt}  {positions}"
     if i < 2000 then bs ← step dt bs
 
--- The two states from ThreeBody/Collinear.lean. Only the transverse velocities differ.
+-- The two states from ThreeBody/Examples/Collinear.lean. Only the transverse velocities differ.
 def compareAligned : IO Unit := do
   IO.println "time       distance(0,1) left    distance(0,1) right"
   let line (a b c : Float) : List Body :=

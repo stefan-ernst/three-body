@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-108 · Shared endpoint proofs.** [R20a §6](research/R20a.md#6-scope)
+tracks the proof used by R20b/c and R19c/e. The learner, outer tables and
+descent now imply signed acceptance under explicit local hypotheses.
+Next derive the selector, leaf and rounding guarantees from the numerical
+margins. [Independent checks](scripts/contracts/Discovery.lean).
+Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
+they still build and run through the audit.
+
 **TB-105 · Room for local probes.** [R19e](research/R19e.md)
 thickens the coarse endpoint domains before restriction to the leaf.
 Both halves start inside the next buffer. R20b tubes give two

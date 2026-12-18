@@ -244,7 +244,7 @@ between `L` and `L N`. Their velocity arrays differ by at least
   Fixed torus translations are included. Changing frequencies with
   launch or using a horizon-dependent decoder is outside this argument.
 
-**Regression.** [Rotation](../ThreeBody/PhaseExample.lean) uses masses `4/5`,
+**Regression.** [Rotation](../ThreeBody/Examples/PhaseExample.lean) uses masses `4/5`,
 stationary center, outer positions `±(1/a²,0,0)` and velocities
 `±(0,a,0)`. All inputs on the rational scale grid are rational. The
 reference `a=1` satisfies `Safe` with `H=3`. With `L=5832`, `D=2^−24`,
