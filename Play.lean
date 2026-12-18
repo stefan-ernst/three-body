@@ -20,6 +20,7 @@ import ThreeBody.CouplingImpulse
 import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
+import ThreeBody.EndpointChart
 import ThreeBody.EndpointIndex
 import ThreeBody.EndpointRelation
 import ThreeBody.EscapeCertificate
@@ -74,6 +75,12 @@ import Mathlib.Tactic.NormNum
 
 open ThreeBody
 
+#print axioms EndpointChart.select
+#print axioms EndpointChart.relative
+#print axioms EndpointChart.slope
+#print axioms EndpointChart.occupation
+#print axioms EndpointChart.energy
+#print axioms EndpointChart.readout
 #print axioms EndpointIndex.matching
 #print axioms EndpointIndex.extend
 #print axioms EndpointIndex.gap

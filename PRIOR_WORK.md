@@ -137,6 +137,61 @@ checks the matching and gap reductions and observation consequences;
 the physical application is on paper. No exact-input cost lower bound
 or frequency of such pairs follows.
 
+## TB-96 · Select a single endpoint chart
+
+**Before implementation, 18 December 2026.** Can a finite address
+specify a regular mixed germ from a signed ordinary launch before
+reading its endpoint? [R19](research/R19.md) charges connected
+sheets, not such an address. [Leok–Zhang Thm 1](https://arxiv.org/pdf/1001.1408#page=4)
+still need an extremal. [R20 §§1–3](research/R20.md) doubles
+relations; its efficient constructor assumes short descriptions
+and width. The pinned [spatial_series, at_time, tail](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialFormula.lean#L48-L70)
+requires a clock search and pays disk depth.
+
+* [Li et al. §§3–4](https://arxiv.org/abs/2206.09955) collocate
+  the Koopman generator from the field and recenter at time checks.
+  [ASK_1D](https://github.com/Navarro33/Adaptive-Spectral-Koopman-Method/blob/0a1695cebb34bab474c88ac5ccee8b4eda36a9cd/1D/funcs/ASK_1D.m#L47-L80)
+  computes intermediate states. Their linear spectral perturbation
+  estimates do not certify a singular Newtonian problem.
+  [Bardos–Tadmor §2.1](https://arxiv.org/pdf/1308.5314) compare
+  Fourier **projection** with projected transport by an energy
+  estimate, warning of collocation aliasing. Extend the linear
+  argument to a global periodic cutoff of the 21-dimensional
+  [BlockArc lift](ThreeBody/BlockArc.lean#L35-L48), including a
+  scalar occupation test for any cutoff encounter. Charge every
+  phase mode and the full matrix exponential.
+* [Xin §4](https://arxiv.org/pdf/math/0409190) gives formal inverse
+  coefficients, not a certified evaluation radius. Use a scalar
+  contraction parameter to revert the projected map off centre.
+  [R2](research/R2.md) gives the primitive. Mathlib v4.36.0 has
+  `Matrix.natDegree_det_X_add_C_le`, `Lagrange.eq_interpolate`
+  and `fourierCoeffOn_of_hasDerivAt`; a uniform cutoff, projection
+  and evaluation argument is still needed.
+
+**Plan.** Try ten terminal shears using only a vertical derivative.
+Interpolate the pencil determinant at `i` and use symplecticity to
+prove one passes with slack. Certify a launch box by a scalar
+transport, construct only that chart by series inversion, then
+invert its initial row. Seek polynomial precision cost with an
+explicit, potentially exponential, geometry/date factor. Formalize
+the selection and error reductions; separate the analytic arguments.
+
+**Result and recheck.** [R19a](research/R19a.md) gives one local
+18-variable phase on paper for each signed ordinary launch. Besides
+the input its address is the exponent of a guard scale and one of
+ten shears. The determinant test bounds the terminal momentum slope
+at fixed initial position, not the conditioning of the entire state.
+[Lean](ThreeBody/EndpointChart.lean) checks the interpolation,
+rounded selection, relative samples, scalar secant implication,
+occupation guard and error reductions. The spatial transport, analytic
+inverse and bit bounds are paper arguments. Unlike ASK this uses
+Fourier projection and an exponential at the requested date only.
+Like the under-resolution warning in Bardos–Tadmor §2, the paid
+spatial width can be exponential in duration. Precision cost is
+polynomial on bounded dates and geometry. R19 still charges an
+expanded atlas. Neither the launch-dependent label nor the shear
+bound establishes a fast selector on long recurrent flights.
+
 ## TB-93 · Stationary elimination at the two ends
 
 **Before implementation, 18 December 2026.** At one fixed signed
