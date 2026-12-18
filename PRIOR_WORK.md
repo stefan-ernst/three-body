@@ -1468,6 +1468,50 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Cancellation of signed visit moments
+
+**Before implementation, 18 December 2026.** Can one characterize
+R16s's analytic state hypothesis without quantifying over functions?
+For `k` near visits from one launch (repetition allowed), permit
+signed weights of size `≤2^k ε`. If every projected monomial sum
+through degree `k` has absolute value `≤ε`, ask for the shifted
+state sum to have norm `≤C ε` at every lag `≤k`. One fixed scale
+of the observations, one neighborhood and one `C` must work.
+
+* [Aronszajn, Part I §7, Theorems I–II, pp. 354–355](https://web.mit.edu/9.520/www/spring08/Papers/aron.pdf)
+  treats positive matrix domination and inclusion of reproducing
+  kernel Hilbert spaces. Here use a maximum of absolute moments
+  and a diagonal allowance, rather than a quadratic norm whose
+  comparison could lose a factor depending on the size of the list.
+  [KernelRidge](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/kernel_ridge.py)
+  regularizes squared loss on a given dataset. It gives neither
+  this uniform bound nor a bit cost independent of access to data.
+* Mathlib `exists_extension_norm_eq` extends a scalar functional
+  isometrically. Apply it separately to each output coordinate on
+  the finite moment image augmented by `2^(-k)` times the weights.
+  The extra rows give injectivity and their omission at evaluation
+  costs at most `C 2^(-k)`. Complexify the real coefficients with
+  a size-independent bound, pad finite prefixes with launch, and
+  apply [R16s](research/R16s.md). For the converse rescale observations,
+  estimate higher moments by smallness and expand multilinear terms
+  as in [PredictionExtend](ThreeBody/PredictionExtend.lean).
+* Rechecked the scope of the comparisons below: pinned AJ `dcfa48c`
+  concerns a real-coded velocity, Gao changes inputs, and
+  Figueras–Haro starts with an embedding. None of these provides
+  the proposed many-visit inequality from constrained first variations.
+  This is a criterion on exact data; no sampling algorithm is assumed.
+
+**Result.** [R16t](research/R16t.md) proves both implications
+in Lean. It suffices to test lists drawn from the first `k` starts
+at level `k`, with repetitions. The auxiliary diagonal lets the
+extension discard unresolved data with error `C 2⁻ᵏ` per visit;
+testing on signs bounds the coefficient sum by `C`. Conversely
+the geometric decrease outside the moment cutoff absorbs the
+weight cap after one fixed rescaling. This identifies the same
+fixed-width condition as R16s, without a Hilbert norm comparison
+or a fitting algorithm. No deduction from polynomial restricted
+transport, or obstruction for a fixed rational launch, follows.
+
 ## TB-98 · Recovering the shift law from uniform state series
 
 **Before implementation, 18 December 2026.** Does a single real

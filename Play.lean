@@ -97,7 +97,7 @@ import ThreeBody.ReturnFlight
 import ThreeBody.ReturnPredict
 import ThreeBody.ReturnPairings
 import ThreeBody.ReturnReal
-import ThreeBody.ReturnInterpolation
+import ThreeBody.ReturnCancellation
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -934,6 +934,18 @@ open ThreeBody
 #print axioms ReturnRows.series_predict
 #print axioms ReturnRows.WindowReturns.series
 #print axioms ReturnRows.windows_predict
+#print axioms ReturnRows.Series.Moment.readout
+#print axioms ReturnRows.Series.Moment.mass
+#print axioms ReturnRows.Series.Moment.poly_bound
+#print axioms ReturnRows.Series.Moments.windows
+#print axioms ReturnRows.Series.Moment.higher
+#print axioms ReturnRows.Series.Moment.order_bound
+#print axioms ReturnRows.Series.States.moments
+#print axioms ReturnRows.Series.moments_iff
+#print axioms ReturnRows.Series.Secant.rescale
+#print axioms ReturnRows.MomentReturns.windows
+#print axioms ReturnRows.SeriesReturns.moments
+#print axioms ReturnRows.moments_predict
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common

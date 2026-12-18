@@ -87,6 +87,9 @@ controlled paths, finite rules, a shared fit and timed prediction.
 on finite visit prefixes, five one-sided secants and minimality or
 the transport alternatives. It checks the exact analytic histories,
 pointwise shift law, additive chart, finite rules and both outputs.
+`MomentInput` checks R16t's signed sums with a finite cutoff in
+degree, visit and lag. It requires equivalence up to fixed observation
+scale with the analytic histories, and both prediction conclusions.
 [Discovery](contracts/Discovery.lean)
 requires the R20a recursive call and Boolean query bounds, acceptance
 from geometric margins and first success with classical tests exactly

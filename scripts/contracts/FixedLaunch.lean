@@ -1,4 +1,4 @@
-import ThreeBody.ReturnInterpolation
+import ThreeBody.ReturnCancellation
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Review
@@ -598,4 +598,48 @@ theorem shared (pos : ∀ i, 0 < q.m i) (h : WindowReturns q σ) : CommonFit q �
 theorem binary : Inertial WindowReturns := ReturnRows.windows_predict
 
 end WindowInput
+
+namespace MomentInput
+open ReturnRows PredictionTarget
+
+variable {M : Set Z} (S : M → M) (x : M) (P : Z →L[ℝ] Five)
+
+-- Only scalar inequalities on one trajectory. At each k even the
+-- latest target is before mesh index 2k.
+def Test : Prop :=
+  ∃ (V : Set M) (C : ℝ), V ∈ 𝓝 x ∧ 0 ≤ C ∧ ∀ (k : ℕ) (i : Fin k → Fin k),
+    (∀ a, S^[(i a).val] x ∈ V) → ∀ j ≤ k, ∀ (c : Fin k → ℝ) (ε : ℝ),
+    0 ≤ ε → (∀ a, |c a| ≤ 2^k * ε) →
+    (∀ n ≤ k, ∀ b : Fin n → Fin 5,
+      |∑ a, c a * ∏ t, P ((S^[(i a).val] x).val - x.val) (b t)| ≤ ε) →
+    ‖∑ a, c a • (S^[j] (S^[(i a).val] x)).val‖ ≤ C * ε
+
+theorem interpolates (t : Test S x P) : WindowInput.Test S x P :=
+  (show Series.Moments S x P from t).windows
+
+theorem exact_iff : (∃ s : ℝ, 0 < s ∧ Test S x (s⁻¹ • P)) ↔
+    ∃ F : Five → BoundedContinuousFunction ℕ Z, AnalyticAt ℝ F 0 ∧
+      ∀ᶠ y in 𝓝 x, ∀ i : ℕ, S^[i] x = y → ∀ j : ℕ,
+        F (P (y.val-x.val)) j = (S^[j] y).val := by
+  rw [show (∃ s : ℝ, 0 < s ∧ Test S x (s⁻¹ • P)) ↔ ∃ F, Series.States S x P F from
+    Series.moments_iff]
+  exact exists_congr fun _ => ⟨fun f => ⟨f.hol,f.matchAt⟩,fun h => ⟨h.1,h.2⟩⟩
+
+variable (q : Query) (σ : ℚ)
+
+theorem from_sums [CompactSpace M] (hn : σ ≠ 0) (d k : ℕ) (hk : 1 ≤ k)
+    (start : x.val = graph q.input.p q.input.v) (mesh : Mesh q.m (σ/2^d) S k)
+    (spin : moment q.m x.val 2 ≠ 0) (minimal : ∀ y : M, DenseRange (fun j : ℕ => S^[j] y))
+    (a : WindowInput.Axes S x P) (h : Test S x P) : MomentReturns q σ :=
+  ⟨M,inferInstance,S,x,d,k,start,hk,hn,mesh,spin,minimal,P,h,a⟩
+
+theorem equivalent : MomentReturns q σ ↔ WindowReturns q σ :=
+  ⟨fun h => h.windows,fun h => h.series.moments⟩
+
+theorem shared (pos : ∀ i, 0 < q.m i) (h : MomentReturns q σ) : CommonFit q σ :=
+  WindowInput.shared q σ pos h.windows
+
+theorem binary : Inertial MomentReturns := ReturnRows.moments_predict
+
+end MomentInput
 end Review
