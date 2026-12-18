@@ -148,6 +148,9 @@ The foundation [EulerOrder](contracts/EulerOrder.lean) contract fixes
 the exact rational launch, integer dates and precision 88. It requires
 existence, an order bound for every passing record, and superpolynomial
 growth of the minimum wire length in binary query length.
+For the same input at all precisions it checks the quadratic binary
+length of the rational rotation table, closure on arbitrary unit
+triples and joint physical accuracy for every accepted table.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery
