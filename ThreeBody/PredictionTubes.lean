@@ -63,13 +63,29 @@ displacement factor. The real box precedes the choice of a safe step.
 def Restart (μ : ℚ) (x : Relative) : Prop :=
   ∀ L : ℝ, 0 < L → ∃ (k : ℕ) (R : ℝ), 2^k+1 ≤ R ∧
     ∀ d₀ : ℕ, ∃ d ≥ d₀, ∃ m ≥ d, ∃ (a : ℕ) (r : ℝ), 1/(2:ℝ)^m ≤ r ∧
-    ∀ᶠ B : ℕ in atTop, ∀ y : Launch, dyadic B y →
+    ∀ᶠ B : ℕ in atTop, ∀ y : Launch,
     ∀ T : ℚ, |T| ≤ horizon B → ∀ p : ℕ, let q := query μ y T p
     (∀ i j, i ≠ j → 0 < q.square i j) →
     ‖reference μ x - graph q.input.p q.input.v‖ ≤ L / 2^B →
     ∀ t ≥ (Uniform.inputSize B q + 4)^2, ∀ b, Window q B m d k a t b R r
 
-theorem Restart.nearby {μ : ℚ} {x : Relative} (h : Restart μ x) : Nearby μ x := by
+/-- TB-67: put the setup outside the node quantifier. The same mesh,
+degree and training budgets serve both signs and all rational nodes,
+including ones with denominators much larger than `2^B`. -/
+def Common (μ : ℚ) (x : Relative) : Prop :=
+  ∀ L : ℝ, 0 < L → ∃ C d k : ℕ, ∃ Q : Polynomial ℕ, Q.natDegree ≤ 2 ∧
+    ∀ᶠ B : ℕ in atTop, ∀ y : Launch,
+    ∀ T : ℚ, |T| ≤ horizon B → ∀ p : ℕ, let q := query μ y T p
+    (∀ i j, i ≠ j → 0 < q.square i j) →
+    ‖reference μ x - graph q.input.p q.input.v‖ ≤ L / 2^B →
+    (∀ t ≥ (Uniform.inputSize B q + 4)^2,
+      let n := d+B/5
+      let c := Cell.setup n (t^4) d k (Q.eval (n+4*t^4))
+      ∃ (F : c.Data) (H : ℝ), Uniform.Range 9 t c F H ∧
+        F.Analytic q ∧ F.Variation (Cell.slope F) ∧ Form.Local F (Cell.slope F) q H) ∧
+    (q.p = 0 → ∃ n d z, |q.T| ≤ (2:ℚ)^n / 2^d ∧ Cells q n d z C)
+
+theorem Restart.common {μ : ℚ} {x : Relative} (h : Restart μ x) : Common μ x := by
   intro L hL
   obtain ⟨k,R,boxR,windows⟩ := h L hL
   have hR : 1 ≤ R := (le_add_of_nonneg_left (by positivity)).trans boxR
@@ -77,17 +93,17 @@ theorem Restart.nearby {μ : ℚ} {x : Relative} (h : Restart μ x) : Nearby μ 
   obtain ⟨d,hd,m,hm,a,r,hr,all⟩ := windows d₀
   obtain ⟨Q,deg,learner⟩ := Cell.learner m d k hm hr
   obtain ⟨C,hC⟩ := exists_nat_gt R
-  refine ⟨C,?_⟩
+  refine ⟨C,d,k,Q,deg,?_⟩
   filter_upwards [all,eventually_ge_atTop (5*(d+20*m+10+k+a+C+81+25*Q.eval 1))]
     with B win big
-  intro y grid T ht p q apart close
+  intro y T ht p q apart close
   let n := d+B/5
   have hn : 20*m+10 ≤ n := by unfold n; omega
   have cap : R ≤ 2^n := hC.le.trans (by
     exact_mod_cast (show C ≤ 2^n from (show C ≤ n by unfold n; omega).trans Nat.lt_two_pow_self.le))
   have date : |q.T| ≤ (2:ℚ)^n/2^d := date_cover ht
   have step := safe d hd q.σ (by unfold Query.σ; split <;> norm_num)
-  have get := win y grid T ht p apart close
+  have get := win y T ht p apart close
   constructor
   · intro t ht'
     have room : (n+1)^2 ≤ t := grid_scale (q := q) (by omega : 5*d ≤ B) ht'
@@ -99,15 +115,26 @@ theorem Restart.nearby {μ : ℚ} {x : Relative} (h : Restart μ x) : Nearby μ 
     obtain ⟨analytic,variation⟩ := learner n hn _ hu q z flow R (t^2) boxR cap step motion
       _ (Chart.mesh_le le_rfl) G φ tubes
     have hp : 0 ≤ H := le_trans (by norm_num) localData.size
-    exact ⟨c,F,Cell.slope F,H,cell_range deg (by unfold n; omega) (by unfold n; omega)
+    exact ⟨F,H,cell_range deg (by unfold n; omega) (by unfold n; omega)
       hm hn (by unfold n; omega) (by unfold n; omega) room hR cap hp jets q z flow,
-      date,analytic,variation,localData⟩
+       analytic,variation,localData⟩
   · intro _
     obtain ⟨z,flow,_,_,motion,_⟩ := get _ le_rfl 0
     refine ⟨n,d,z,date,motion.initial,?_⟩
     intro i hi
     obtain ⟨w,start,stop,eq⟩ := motion.at_mesh i hi
     exact ⟨w,start,stop,fun s hs => ⟨(eq s hs).1.trans hC.le,(eq s hs).2⟩⟩
+
+theorem Restart.nearby {μ : ℚ} {x : Relative} (h : Restart μ x) : Nearby μ x := by
+  intro L hL
+  obtain ⟨C,d,k,Q,_,all⟩ := h.common L hL
+  refine ⟨C,?_⟩
+  filter_upwards [all] with B win
+  intro y _ T ht p q apart close
+  obtain ⟨get,cells⟩ := win y T ht p apart close
+  refine ⟨fun t ht' => ?_,cells⟩
+  obtain ⟨F,H,range,analytic,variation,localData⟩ := get t ht'
+  exact ⟨_,F,Cell.slope F,H,range,date_cover ht,analytic,variation,localData⟩
 
 theorem of_tubes (A : Algorithm) {μ : ℚ} (hm : 0 < μ) {S : Set Relative}
     (pos : 0 < volume S)

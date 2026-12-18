@@ -126,6 +126,64 @@ at all three times. The [timings](research/R18-window.md#saved-result)
 are for this launch only. The transitive axiom guard passed with
 `propext`, `Classical.choice` and `Quot.sound`.
 
+## TB-67 · One certificate on a closed launch cell
+
+**Before implementation, 18 December 2026.** Does the R16c exponential
+window admit a *single* checked polynomial-size function of twelve real
+launch coordinates and date per successful cell, at arbitrary precision?
+
+* [BW](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/family_positions.md)
+  already makes observation time a variable, with an existential cycle
+  integer. [Uniform prediction](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/uniform_prediction.md)
+  includes collisions and searches uncertainty regions. Both drafts fix
+  the physical time bound; neither supplies this growing-window cost.
+  [TaylorModels.jl](https://github.com/JuliaIntervals/TaylorModels.jl/blob/master/src/constructors.jl)
+  uses a multivariate polynomial plus interval remainder;
+  [validated integration](https://github.com/JuliaIntervals/TaylorModels.jl/blob/master/src/valid_integ/validated_integ.jl)
+  advances validated steps. [Glau–Mahlstedt, Thm 2.1](https://arxiv.org/pdf/1611.08706)
+  uses complex extension for tensor Chebyshev interpolation. We need
+  rational nodes, errors on learned labels, and *collected coefficient*
+  control through products and time differentiation.
+* [Chierchia–Pinzari, Thm 11.2 and Remark 11.2](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  give the five-frequency comparison on partially reduced leaves for
+  two planets; lifting a totally reduced torus need not give that
+  frequency guarantee. Use the checked [spatial input](research/R16-kam.md)
+  and [R16c](research/R16c.md) stability, not torus recognition.
+  [R16](research/R16.md) and [R16a](research/R16a.md) share duration
+  approximants over mesh starts, not launch certificates. The
+  [grid lemma](ThreeBody/PlanetaryBlocks.lean) counts nearby corners.
+  [TB-85](research/R16-replay.md) only pays a change of launch out of
+  one absolute error allowance.
+* [Gao, (1),(4)–(7)](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  and [Corollary 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/three-body.tex)
+  concern shared linear time curves for a family of fixed positive
+  volume. Here each dictionary serves volume `2^(-12B)` only.
+  [KAM-dev's square-root witness](https://github.com/scottnarmstrong/KAM-dev/blob/b6af80d73f92877f6320683c2a85987b5d765b6b/KAM/Certificate/Model/SqrtWitness.lean)
+  controls the branch and denominator separately. Do likewise for
+  `q w²−1` rather than testing that defect alone.
+
+**Decision.** Strengthen the [restart quantifier](ThreeBody/PredictionTubes.lean)
+to all nearby rational nodes. Use [Form.close](ThreeBody/BlockReference.lean)
+at common budgets before search, interpolate the repaired state and
+ambient fundamental matrix, then form [the polynomial source inverse](ThreeBody/BlockVolume.lean).
+The missing implication is that a fixed larger complex launch polydisk
+pays the exponential rational interpolation loss in coefficient norm,
+leaving enough slack for the [whole residual gate](research/R16-check.md).
+Check the collected launch coefficients by address contractions. Derive
+oracle precision separately from a derivative bound.
+
+**Assembly order, before coding the producer.** [TB-70's actual arrays](ThreeBody/BlockAssemble.lean)
+already evaluate the fixed polynomial products from repaired jets.
+[Close.kernel and Close.jac](ThreeBody/BlockPropagate.lean) bound
+*those* products against the products on the true truncated jets,
+in the source derivative norm. The loss is fixed polynomial in the
+jet bound. Thus we can assemble at each rational node **before** the
+tensor transform, reusing the verified cofactor, exact seams and
+[trial costs](ThreeBody/BlockComplete.lean). This changes the finite
+polynomial; recheck every residual after interpolation. Mathlib's
+[`Lagrange.eq_interpolate`](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/LinearAlgebra/Lagrange.lean)
+supplies univariate reproduction; it does not bound the tensor inverse.
+
 ## TB-88 · A launch-only Go forecast
 
 **Before implementation, 18 December 2026.** Can a bounded producer

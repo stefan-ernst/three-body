@@ -13,7 +13,7 @@ open BlockArc BlockCheck BlockLearn MeasureTheory Filter Set
 
 def RealTubes (μ : ℚ) (x : Relative) : Prop :=
   ∀ L : ℝ, 0 < L → ∃ k : ℕ, ∀ d₀ : ℕ, ∃ d ≥ d₀, ∃ m ≥ d,
-    ∃ r ≥ 1/(2:ℝ)^m, ∀ᶠ B : ℕ in atTop, ∀ y : Launch, dyadic B y →
+    ∃ r ≥ 1/(2:ℝ)^m, ∀ᶠ B : ℕ in atTop, ∀ y : Launch,
     let q := query μ y 0 0
     let start := graph q.input.p q.input.v
     let n := d+B/5
@@ -61,7 +61,7 @@ theorem RealTubes.restart {μ : ℚ} {x : Relative} (tubes : RealTubes μ x) : R
   obtain ⟨N,hN⟩ := eventually_atTop.1 jets
   refine ⟨d,(le_max_left _ _).trans hd,m,hm,a,r,hr,?_⟩
   filter_upwards [flows,eventually_ge_atTop (5*(N+d+20*m+10+k+1))] with B paths big
-  intro y grid T _ p q apart near t ht b
+  intro y T _ p q apart near t ht b
   let n := d+B/5
   let c := Cell.setup n (t^4) d k b
   have hn : 20*m+10 ≤ n := by unfold n; omega
@@ -70,7 +70,7 @@ theorem RealTubes.restart {μ : ℚ} {x : Relative} (tubes : RealTubes μ x) : R
   have unit : |q.σ| = 1 := by unfold Query.σ; split <;> norm_num
   have step : Cell.Safe q.m (c.step q) R :=
     safe d ((le_max_right _ _).trans hd) q.σ unit.le
-  obtain ⟨z,flow,G,φ,real,tube⟩ := paths y grid apart near q.σ unit
+  obtain ⟨z,flow,G,φ,real,tube⟩ := paths y apart near q.σ unit
   have motion : Cell.Motion c q z flow R :=
     RealFlow.motion (c := c) (q := q) real tube ((by positivity : (0:ℝ) ≤ 1/2^m).trans hr)
       (Chart.mesh_le le_rfl) hm hn hu step le_rfl

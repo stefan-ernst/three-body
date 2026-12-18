@@ -4,6 +4,7 @@ import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
 import ThreeBody.BlockReplay
 import ThreeBody.BlockComplete
+import ThreeBody.BoxSchedule
 import ThreeBody.CappedDate
 import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
@@ -383,6 +384,24 @@ open ThreeBody
 #print axioms Chart.mesh_promise
 
 #print PredictionTarget.R16c
+#print axioms PredictionTarget.Restart.common
+#print axioms PredictionTarget.Stable.nodes
+#print axioms PredictionTarget.node_fraction
+#print axioms BoxInterpolation.row_bound
+#print axioms BoxInterpolation.exact_tensor
+#print axioms BoxInterpolation.stability
+#print axioms BoxCheck.Build.entry_eq
+#print axioms BoxCheck.Build.reaches
+#print axioms BoxCheck.Build.scheduled
+#print axioms BoxCheck.Build.kernel_accuracy
+#print axioms BoxCheck.certified
+#print axioms BoxCheck.reciprocal_bound
+#check BoxCheck.interval
+#print axioms BoxCheck.interval
+#print axioms BoxCheck.sound
+#print axioms BoxCheck.readout_eq
+#print axioms BoxCheck.stable_answer
+#print axioms BoxCheck.oracle
 #print PredictionTarget.Predicts
 #print PredictionTarget.Paid
 #print PredictionTarget.Constructs

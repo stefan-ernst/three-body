@@ -4,6 +4,7 @@ public import SpatialKAM.Assembly
 public import SpatialKAM.SpatialTorsion
 public import ThreeBody.BlockComplete
 public import ThreeBody.PredictionIntrinsic
+public import ThreeBody.PredictionNodes
 import Mathlib.Tactic.FinCases
 
 /-! Optional TB-71 → TB-73 bridge. See research/R16-integration.md
@@ -196,5 +197,29 @@ theorem r16c : R16c := of_torsion_limits RPS.Hierarchy.mixed_limits
 #print Paid
 #check r16c
 #print axioms r16c
+
+/-- TB-67. Common training budgets for every rational point of a
+positive fraction of closed cells. No input torus or mesh oracle. -/
+theorem planetary_nodes :
+    ∃ μ : ℚ, 0 < μ ∧ ∃ (a : Anchor) (η : ℝ), 0 < η ∧ ∀ᶠ B : ℕ in Filter.atTop,
+      ∃ G : Finset (Address B), η * ((2:ℝ)^B)^12 ≤ G.card ∧
+        ∀ i ∈ G, Nodes μ B (embed (point a B i)) := by
+  obtain ⟨n⟩ := RPS.Projected.normalization RPS.Hierarchy.mixed_limits
+  obtain ⟨μ,hm,_,S,_,pos,tori⟩ := spatial_five_tori n.secular n.chart (cap := 1) zero_lt_one
+  refine ⟨μ,hm,node_fraction hm pos ?_ ?_⟩
+  · intro x hx
+    obtain ⟨w,K,phys,⟨θ,rfl⟩,_⟩ := tori x hx
+    simpa only [zero_smul,add_zero] using (physical_turns phys θ).apart 0 (Set.mem_univ _)
+  intro x hx
+  obtain ⟨w,K,phys,⟨θ,rfl⟩,_⟩ := tori x hx
+  have turn := physical_turns phys
+  have image := physical_image phys
+  have geom := (physical_static hm phys).geometry turn (image 0)
+  have dyn := (geom.frames turn (image 0)).dynamics θ
+  have bounds := (dyn.estimates image turn).bounds image
+  exact bounds.stable (u := fun t => K (θ + t • w)) (by simp)
+    (fun _ => Set.mem_range_self _) (turn θ)
+
+#print axioms planetary_nodes
 
 end ThreeBody.PredictionTarget

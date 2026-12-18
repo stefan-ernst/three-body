@@ -67,7 +67,7 @@ theorem Stable.realTubes {μ : ℚ} {x : Relative} (s : Stable μ x)
   obtain ⟨j,hj⟩ := pow_unbounded_of_one_lt (2*2^a*L) (by norm_num : (1:ℝ) < 2)
   obtain ⟨l,hl⟩ := pow_unbounded_of_one_lt (L/δ) (by norm_num : (1:ℝ) < 2)
   filter_upwards [eventually_ge_atTop (5*(N+j+l+20*m+10))] with B big
-  intro y _ q start n _ near σ unit
+  intro y q start n _ near σ unit
   obtain ⟨G,patch⟩ := hN n (by unfold n; omega) σ unit
   have safe := depth d ((le_max_right _ _).trans hd) σ unit.le
   have eq : Chart.horizon d n = 2^(B/5) := by
