@@ -982,6 +982,34 @@ separates the Hessian into two real quadratic forms; polarizing in
 the two horizontal body indices yields the six mixed Gram terms
 without a general invariant theory lemma.
 
+**Mixed limits, before implementation.** `2d8e5cc` verifies the full
+seven-coefficient identity and analyticity, using that reflection and
+rotation argument. For the last column we need only the sum of the
+parallel and perpendicular Hessians (`Projected.last_eq`). CP (B.41)
+expands both Cartesian projections, then (8.6) gives the expected
+constants. Use their *trace* instead. LeanPool `44167a3` provides
+`integral_keplerLong_comp`, `planeLength_poincare_fst`, `quad_integral`,
+`integral_cell_two` and the projector bounds `as_pi`. Its `circleMean_jet`
+controls a radial mean with a sixth-order bound, whereas we need only
+two derivatives. Neither its planar torsion nor the fixed positive
+radius in `Projected.analytic` controls the vanishing inner action.
+
+Use unit orbits `x,y` with signed horizontal Poincaré coordinates
+`u,v`, actions `(r,1)` and axis ratio `a=r²`. Remove the dipole
+`(x·y)/|y|³` whose mean vanishes (in eccentric longitude integrate
+the derivative of `sin F/(1−e cos F)` and its companion). Rationalize
+`(x·y)(|a x−y|⁻³−|y|⁻³)/a` *before* differentiating. This extends
+smoothly to `a=0` with value `3(x·y)²/|y|⁵`. Compact parameter integration
+gives a continuous eccentricity Hessian. At zero ratio one circular
+orbit reduces either diagonal to `3/2` times the mean of `|x|²` or
+`|y|⁻³`. After Kepler substitution the means involve the Jacobian
+to powers `3` and `−2`, both giving second derivative `3` at zero.
+Thus the diagonal Hessians are `9/2`; no cross value is needed since
+the projector off-diagonal is `O(a^(5/4))`. Restore the inner
+`1/√r` coordinate scale and the explicit `firstMode` drift. The two
+limits should be `9/4 + 3/4` and `9/4`. All uses of periodic Kepler
+orbits here concern a coefficient of the general spatial normal form.
+
 ## TB-79 · Realizing the spatial quartic generator
 
 **Before implementation, 18 December 2026.** Does the homological
