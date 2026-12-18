@@ -1,0 +1,374 @@
+# R16-learn · Constructing compressed columns from launch
+
+[Register](../RESEARCH.md) · [R16 §§3–5](R16.md) · [Promise](R16-P.md) ·
+[Checker](R16-check.md) · [Comparison](../PRIOR_WORK.md#tb-70--from-shared-approximation-to-a-launch-only-program)
+
+**[Version 1, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/48f9c362ce276ce64621fdb1c3f1a4ad954691de/research/R16-learn.md) (TB-70).** Given the shared approximation
+property on a finite horizon, uniform derivative bounds and local
+analytic estimates, does a single program produce an accepted certificate
+in polynomial bit time? In the undamped lift, can we avoid learning
+two-address labels?
+
+**[Version 4, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/6a4e04ca90939c301d8baa570c048ef4b5e7d12f/research/R16-learn.md).** [Uniform.search](../ThreeBody/BlockUniform.lean)
+proves that the query-only program returns a passing certificate in a
+polynomial number of attempts, uniformly over the family in §8. Its
+answer has Euclidean error at most `2^(−p)`. The binary execution cost
+of the attempts is still open.
+
+**[Version 2, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/ea71148fe699fd90ea43b2fd677f087423529453/research/R16-learn.md).** [Form.success](../ThreeBody/BlockSuccess.lean)
+proves acceptance for one fixed set of integer budgets. The hypotheses
+are (P), flow and Taylor estimates, bounds on the true variation,
+single-cell analytic majorants, and explicit scalar inequalities.
+Neither the constructor nor the hypotheses require a successful run
+as an input.
+
+`Setup.state_column` constructs a rational
+TB-69 `Column` for each Taylor coefficient of each of the 21 state
+coordinates on **every** mesh cell. `Data.tangent` controls the
+differences of the same labels in the full ambient space. The programs
+use only rational launch data, the direction of time and integer
+budgets. The real flow, true mesh and approximants appear only in proofs.
+`BlockVolume.source_inverse` gives an exact polynomial formula for the
+inverse needed to form the two-time kernel.
+
+## 1. Finite theorem and budgets
+
+Use `ThreeBody.BlockLearn.Setup` in [BlockState](../ThreeBody/BlockState.lean).
+At horizon `2^n` cells of length `2^(−depth)`, choose `s=4u`, `u≥1`,
+degree and fractional precision `D=16u`. Assume [Promise](../ThreeBody/BlockPromise.lean)
+at `s`, degree `d`, log height `A`, on coordinates divided by `2^box`.
+One polynomial per duration covers **all** eligible starts for this
+launch. The coefficients may change with the launch. `Data.Bounds`
+also requires:
+
+* The mesh starts at the exact reciprocal graph. The flow obeys the
+  semigroup and mesh identities and is `J`-Lipschitz on the enlarged
+  tubes of radius `(J+1)2^(−4u)`. The smaller tubes fit the scaled box.
+* On these starts the cell coefficients through `D` are polynomials
+  in the **unscaled** argument of degree at most `l`, log height at
+  most `B`. They agree with a formal series satisfying the signed
+  polynomial ODE, with endpoint tail at degree `j` at most `H 2^(−j)`.
+  The coefficient maps and identity have Lipschitz constant `J` and
+  component magnitude at most `M−1` in the enlarged zones.
+* `2^(−D)(1+H) ≤ 2^(−12u)` and [Slack](../ThreeBody/BlockEnvelope.lean)
+  for `C=1+2J²`, with `g≤u`, `2ng≤u`, `2^g` dominating `2+J`, `C`
+  and `2+bM+2b(C+1)`. These are inequalities on the budgets. They
+  make no reference to the learned labels.
+
+Here `b=(d+ld+1)^21`. By [Budget.compose](../ThreeBody/BlockCompose.lean),
+substituting a mesh polynomial into a local polynomial takes log height
+at most `A′=A+B+l(A+21(d+1))+21(l+1)`. Multiply by one inner polynomial
+at a time, bounding the number of its monomials by `(d+1)^21`. The
+degree multiplies; the constant `d` added to `ld` also permits endpoint
+labels. The [common fit](../ThreeBody/BlockState.lean) uses only the
+Lipschitz bound on the **true local coefficient**, never on the
+approximation. Its output error is at most `2^(−12u)`. Composing before
+learning matters: taking powers of learned time columns up to degree
+`D` could cost width exponential in `D`.
+
+## 2. Recursive learner and replay
+
+The [launch](../ThreeBody/BlockLaunch.lean) rounds each component
+down, using `⌊√⌊2^(2D)/q⌋⌋ / 2^D` for a squared gap `q`. At a leaf
+[the recurrence](../ThreeBody/BlockTaylor.lean) evaluates the fixed
+polynomial field by rational convolutions, with signed step
+`σ/2^depth`. The formal-series equation implies agreement coefficient
+by coefficient before rounding.
+
+The [rational table](../ThreeBody/BlockBasis.lean) starts at `2^(−a)I`,
+`a=A′+12u`, with zero dummy labels. It maintains a dual by a single
+pivot on each miss. `Table.cramer` identifies the exact weights with
+determinant ratios, without evaluating a permutation sum. On a hit
+round weights and endpoint scalars, leaving the implicit arrays as
+linear combinations. On a miss [run](../ThreeBody/BlockRun.lean)
+passes the completed rounded left endpoint to the right call. Their
+store excludes the current table. Insert only the completed split,
+replacing a weight with magnitude greater than two.
+
+Each replacement doubles absolute determinant at least. Clipping the
+feature row to the unit box (inactive on the promised branch) makes
+the volume bound unconditional. From `b!≤2^(b²)` there are at most
+`b²+ab` splits per height, and at most `1+2n(b²+ab)` calls **including**
+hits and leaves. The [joint induction](../ThreeBody/BlockAccuracy.lean)
+maintains an error bound on stored splits against the linear functional.
+Right starts are proved good using the completed left theorem, without
+assuming that the recursion stays in its domain. The [specialization](../ThreeBody/BlockStateProof.lean)
+gives at height `k` the completion bound `2^(gk−12u)` and start radius
+`2^(g(2n−k)−6u)`. In particular the latter never exceeds `2^(−5u)`.
+
+Every split has an immutable number within its height. At hits
+the recorded entrance weights refer to those numbers, even after
+the active rows are replaced. [The compiler](../ThreeBody/BlockCompile.lean)
+proves disjointness of writes by consecutive subcalls and agreement
+of every stored reference with its value on arbitrary suffixes.
+The dense MSB-first width is `b²+ab+1`, including room for the
+constant leaf boundary. [BlockProduct](../ThreeBody/BlockProduct.lean)
+checks the reversal into TB-69's transposed LSB-first contraction
+and identifies the selected leaf with the integer address. At every
+valid address `state_column` gives absolute coefficient error at most
+`2·2^(−10u)` relative to the exact mesh, including launch error.
+
+## 3. Tangent and inverse without a second learner
+
+Use the same query and program on the rounded launch and its 21
+positive coordinate shifts of size `η=2^(−6u−1)`. Some shifts leave the
+physical graph. All 22 runs satisfy the original start bound and use
+the **same** (P). Assume `Data.Variation` for the actual coefficient
+maps: along each such segment from the exact launch the derivative
+exists and differs from its value at zero by at most `Jt`. The
+[difference theorem](../ThreeBody/BlockDifference.lean) gives
+
+```
+|computed slope − actual tangent entry| ≤ 4·2^(−10u)/η + Jη.
+```
+
+The mean value theorem is applied to the true map. No derivative of
+a pivot decision, rounded value or existential polynomial is involved.
+
+Let `U(t)` be the full fundamental matrix from the launch, `U(0)=I`.
+Only the three inverse-length equations contribute to the trace of
+the signed field derivative. Each contributes `3w′/w`. In
+[BlockVolume](../ThreeBody/BlockVolume.lean) differentiating the
+determinant row by row therefore gives
+
+```
+det U(s) · ∏ₑ wₑ(0)³ = ∏ₑ wₑ(s)³.
+```
+
+On the true graph `wₑ² gapₑ² = 1`. Consequently
+
+```
+U(s)⁻¹ = adj(U(s)) · ∏ₑ (wₑ(0) wₑ(s) gapₑ(s)²)³.
+```
+
+This is a **fixed-degree** polynomial, unlike general inversion
+of a train. It explains why the undamped lift allows a different
+assembly from the joined Green labels in R16 §5. The proof uses only
+the graph identities, the ODE, the diagonal partials and the matrix
+variational equation. The identity is about exact arguments, not a
+claim that rounded columns invert one another.
+
+## 4. The actual candidate
+
+[Setup.candidate](../ThreeBody/BlockAttempt.lean) takes a `Query`,
+`Setup` and one further natural `k`. Write `R=2^k`. It sets
+
+```
+M=R,  r=R⁻⁴,  ε=1/(16R),  δ=B=1/(16R⁶).
+```
+
+`Scale` requires `|T|≤2^(n−depth)`, `k≥n`, `k≥p+4` and
+`6k+5≤10u`. These give the strict budget, the launch allowance and
+enough bits for the output. The answer is the actual checker sample
+at `|T|` rounded down at `p+4` fractional bits. The reciprocal bracket
+follows from `state_column` at word zero and the constant coefficient
+of the exact local series. The [predecessor](../ThreeBody/BlockFlat.lean)
+contracts out the auxiliary bit in each layer. It costs a factor two
+in width and gives zero at the first cell.
+
+For both the state and the tangent, [repair](../ThreeBody/BlockRepair.lean)
+adds `(1−v)(old(1)−current(0))` away from zero. Thus the source factor
+`V=multiplier·adj(U)` is continuous too: equal inputs to the same
+polynomial give equal outputs. The [cofactor](../ThreeBody/BlockCofactor.lean)
+uses row substitution and Laplace expansion in fixed dimension 21.
+The constant is very large. [Assembly](../ThreeBody/BlockAssemble.lean)
+forms `K=U(target)V(source)` by 21 outer products and computes the
+signed directional derivative of the field at the repaired state for
+each coordinate direction. Both matching tests are proved exactly.
+
+[BlockWidth](../ThreeBody/BlockWidth.lean) bounds the sum of
+`1+width` over every list of columns. For the state and tangent it
+is at most `W=9(D+1)(2·cap+1)+10`, `cap=b²+ab+1`. Adjugation costs
+at most `2·21!·(W+2)^21` per entry. The multiplier, paired kernel
+and Jacobian have fixed polynomial bounds. [Size.verifier](../ThreeBody/BlockCheckWidth.lean)
+then bounds all six verification sites without relying on sparsity
+after cancellation. For charge bound `L` there are at most `L` keys,
+and the actual masked tensor square has dimension at most `16(L+1)²`.
+These are dimensions, not operation counts.
+
+## 5. Finite quantitative theorem
+
+In [BlockForm](../ThreeBody/BlockForm.lean), embed power triples
+injectively into polynomials in target, source and 21 error coordinates.
+`read_coeff` identifies each *collected* coefficient with the checker's
+value. [BlockSubstitute](../ThreeBody/BlockSubstitute.lean) gives the
+four residuals including source differentiation and diagonal substitution.
+For each formal polynomial use the [TB-68 mass](../ThreeBody/ChartMass.lean)
+`m` and the [first-jet norm](../ThreeBody/BlockJetNorm.lean)
+`J(p)=m(p)+m(∂ᵥp)`. The product rule gives submultiplicativity.
+If raw coefficient errors are bounded by `e` and exact truncated
+endpoints disagree by at most `h`, the repaired error in `J` is at most
+
+```
+3(2(D+1)e+h)+(D+1)(D+2)e.
+```
+
+`E=Form.error F H` takes the maximum of the launch error and this
+quantity for states and tangents. For states the seam error follows
+from the local expansion. For tangents it is a true-series hypothesis.
+`Near E B x y` bounds both jet norms by `B` and their difference
+by `B E`. [Products](../ThreeBody/BlockNear.lean) take
+`B₁,B₂` to `2B₁B₂`, sums add, and the permutation formula controls
+adjugation. [BlockPropagate](../ThreeBody/BlockPropagate.lean) applies
+this through all four tests with `B=H+E`.
+
+Precisely, [Form.Local](../ThreeBody/BlockReference.lean) is about
+the **true degree-D Taylor polynomials** `Z,U` and their polynomial
+source factor `V` at a single cell. It needs `H≥3` bounding masses,
+launch components and the state and tangent jet norms. The tangent
+seam, signed ODE residual, `2^depth ∂ᵥV+VA` and `I−UV` each have
+entrywise absolute coefficient sum (absolute value at the seam)
+at most `H 2^(−D)`. It also needs the nonlinear remainder at `Z`
+bounded by `H r²` for every rational `|r|≤1` in the error variables.
+These local analytic estimates are hypotheses, not consequences of
+(P) proved here. `factor_backward` derives the pair estimate from
+the one-cell source residual; there is no pair oracle.
+
+`Funding` gives the four scalar inequalities, involving only `c,k,E,H`.
+Each estimate is multiplied by `4^n L` for the appropriate size bound
+`L`; squaring covers [the checker loss](R16-check.md#contraction-and-sufficient-slack)
+`8^n L²`. `Form.success` derives all the tests, so `BlockCheck.sound`
+applies to the result. This includes either sign and zero.
+
+## 6. Query-only schedule
+
+[Search.run](../ThreeBody/BlockSchedule.lean) takes just `Query`. It
+decodes an increasing natural counter into the eight fields of `Setup`
+and `k` by balanced unpairing, returning the first accepted candidate.
+`Search.scheduled` proves that if one successful budget tuple as in
+§5 has all entries at most `W`, the search returns after at most
+`(W+1)^16` attempts. `First` identifies every earlier rejection,
+and supplies the checker's equality for the certificate actually returned.
+The argument uses the partial function equation on promised inputs.
+Every attempted parameter is bounded by the counter. The scaled box
+clip before monomials and Taylor calculations is inactive on the good
+branch; the check is mandatory even on branches where clipping occurs.
+
+## 7. Operand heights on every attempt
+
+**[Version 3, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/5f9c1003274bc2f98cebb31303132b8f4ed9f124/research/R16-learn.md).** [Heights.trial](../ThreeBody/BlockReadBits.lean)
+applies to **every** trial number. It uses just `InputBits q h`, a
+bound on the reduced numerators and denominators of the masses,
+positions, velocities and date. In [BlockBits](../ThreeBody/BlockBits.lean),
+`Bits h x` means both absolute numerator and denominator are at most
+`2^h`; `Bits.binary` gives at most `h+1` binary digits per magnitude.
+`Grid d h x` bounds `|x|` by `2^h` and requires the denominator to
+divide `d`. Addition on one grid needs no denominator enlargement.
+
+* [InputBits.launch_bits](../ThreeBody/BlockInputBits.lean) bounds
+  the radical using the floor of the scaled inverse squared distance.
+  No separation lower bound or sign test is needed for the height.
+* [Setup.solves](../ThreeBody/BlockSolveBits.lean) follows both
+  descents of the actual program, including all 21 perturbations.
+  Put `r=a+21(D+1+box)deg`. All rows are on the unit grid with
+  denominator `2^r`; the extra bit includes the `u=0` perturbation.
+  Each determinant is on denominator `2^(rb)` with magnitude at most
+  `b! ≤ 2^(b²)`. Cramer bounds both solve and dual entries by
+  `Bits (2(b²+rb))`. `Priced` also bounds arbitrary partial dot sums
+  and the pivot expression, without iterating the pivot's height loss.
+* [Setup.taylor_bits](../ThreeBody/BlockTaylorBits.lean) uses
+  `A=2^(D+1+depth) ∏ᵢ den(mᵢ)`. Order `j` has denominator dividing
+  `j! A^(7j+1)`: the orders in each convolution add, and the product
+  of their factorials divides the factorial of their sum. This covers
+  partial convolutions and partial endpoint sums with no assumption
+  about convergence outside the good branch.
+* [Setup.trace_grid](../ThreeBody/BlockTraceBits.lean) bounds cached
+  endpoints, hit edges and the whole compiled bank on denominator
+  `2^D`. Each height adds at most `b+3` magnitude bits because a
+  stored split endpoint is a child output. [Heights.arrays](../ThreeBody/BlockArrayBits.lean)
+  bounds time degrees and rational entries simultaneously through
+  repair, cofactors and outer products. For base height `H=size c h`,
+  states, Jacobian and kernel use `H`, `6H+2` and `58H` respectively.
+* [Fold.partial_dot](../ThreeBody/BlockFoldBits.lean) takes a common
+  denominator over the input of a fold. For depth `n`, width `w`,
+  entry height `h`, the product of all denominators costs at most
+  `k=h(2w+8nw²)` bits in the exponent bound. The suffix after `j`
+  layers needs only the `(j+1)`st power of that denominator. The full
+  contraction has height at most `(w+8+h)(n+1)+8+h+k(n+2)`.
+  [Heights.verifier](../ThreeBody/BlockTestBits.lean) applies this
+  to the masked, collected tensor squares in both joins and all four
+  quantitative tests, including multiplication by the squared key
+  count. [Heights.readout](../ThreeBody/BlockReadBits.lean) covers
+  the two actual sample dates and the answer. A failed horizon may
+  leave the sampling point outside the unit cell.
+
+## 8. Polynomially many trials
+
+The [finite theorem](../ThreeBody/BlockUniform.lean) `Uniform.scheduled`
+needs just **one** finite horizon at one sufficiently large scale `t`.
+The uniform version `Uniform.search` fixes two natural exponents `r,d`
+for the whole family. Put `N=B+bits(T)+p+1`, where `B` bounds launch
+heights and `bits(T)` counts the absolute numerator and denominator
+digits plus a sign. Assume positive masses and distinct initial
+positions. For each `t≥(N+4)^d`, require a horizon covering `|T|`
+with these bounds:
+
+* `t≥4`, `n,depth≤t`, `u=t⁴`, `g=t²`. The box exponent, (P) degree
+  and log height and the two corresponding local polynomial budgets
+  are at most `t^r`. The (P) precision is `s=4t⁴`, above `(n+1)²`.
+* [Data.Analytic](../ThreeBody/BlockState.lean) is exactly (P) and the
+  flow and cell hypotheses of §1, without the scalar slack inequalities.
+  Require [Data.Variation](../ThreeBody/BlockDifference.lean) and
+  `Form.Local` from §5. Bound `J,M`, the cell tail constant and the
+  local jet majorant by `2^t`. These are bounds on mathematical
+  witnesses; no estimate of any learned array is assumed.
+
+Here is the proof of simultaneous slack. [Modest](../ThreeBody/BlockGrowth.lean)
+means bounded between zero and `2^(Ct)` for a constant independent of
+all the witnesses. Addition, maximum, multiplication and fixed powers
+preserve this property. [Uniform.threshold](../ThreeBody/BlockThreshold.lean)
+therefore gives **one** `T₀` above which each price, propagation factor,
+repair factor and dictionary loss fits `S=2^(t²)`. It works for any
+putative error in `[0,1]`. First use zero to bound the repair losses,
+then substitute the true upper bound. [Uniform.small_error and funds](../ThreeBody/BlockFund.lean)
+give `E≤S⁻³²` and pay all four tests at `k=4t²`. In particular
+`radius²=S⁻³²` too; even three terms of size `S² S⁻³²` fit
+`1/(16 S²⁴)`. Neither `Funding` nor `Slack` is left as a premise.
+
+Take `t=T₀+(N+4)^d+N+4`. The successful tuple fits `t⁴+t^r`, hence
+the counter stops within `(t⁴+t^r+1)^16` attempts. `Uniform.Result`
+includes the rejection prefix, the actual accepted certificate, §7
+bounds on every trial through that index and the ordinary existence,
+uniqueness and accuracy conclusion of `BlockCheck.sound`. The counter
+receives none of the constants or the polynomial.
+
+## 9. Binary interface and the scheduler
+
+[Binary.run](../ThreeBody/BlockWire.lean) takes and returns a list of
+bits (partial outside the promise). `Wire.parse` proves that each
+parser consumes exactly the encoded object and leaves the suffix
+intact. The encodings also give Mathlib `Computability.Encoding`s.
+Write the masses, position and velocity tables and signed date as
+reduced rationals, followed by the unary precision. Each rational
+has a sign bit and two binary magnitudes, least significant bit first,
+each with a unary length. The output encodes a full `Candidate` with
+all its columns, including every dense transition matrix. Widths,
+degrees, depths and list lengths are unary. A decoder does not need to
+call the search or know a budget.
+
+[Binary.encoded](../ThreeBody/BlockWireSize.lean) gives the polynomial
+attempt bound for these encodings and explicit length formulas even
+for rejected candidates. [Binary.written](../ThreeBody/BlockOutput.lean)
+bounds the **sum** of the lengths of all candidate encodings through
+the first acceptance by a polynomial in `N`.
+
+The [scheduler](../ThreeBody/BlockMachine.lean) uses Mathlib `FinTM2`
+with finitely many stacks, labels and states and **every** stack
+alphabet `Bool`. The trial index occupies its own stack in unary.
+On rejection the trial body must return to the reserved restart
+label with its input and counter intact and all work stacks cleared.
+The restart instruction pushes one bit and jumps to the entry label.
+On success the body halts with the encoded candidate on the output
+stack. `Engine.execute` costs `m+j(1+m)` TM2 steps when the first `j`
+rejections and one success each take at most `m`. `Engine.compose`
+combines this with §8 **conditional on** a polynomial-time TM2
+implementation of one trial.
+
+## Remaining implication
+
+Exhibit `e : Binary.Engine` and `p : ℕ[X]` and prove `e.Trial p` for
+the actual `Search.trial` and `BlockCheck.check`. In particular the
+height and length bounds do not count normalization, indexing, table
+materialization, parsing, serialization or execution of the recursive
+control on the finite stacks. The scheduler reduction is not a proof
+of that obligation.

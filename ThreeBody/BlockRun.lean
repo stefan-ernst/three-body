@@ -40,20 +40,20 @@ structure Plan (b : ℕ) (L : Type) where
   hit : Row b → (Fin b → L) → L
 
 inductive Tree (L : Type) where
-  | stop (start : Start) (out : L)
-  | fork (start : Start) (out : L) (left right : Tree L)
+  | stop (start : Start) (out : L) (edges : ℕ → ℚ)
+  | fork (start : Start) (out : L) (slot : ℕ) (left right : Tree L)
 
 def Tree.out : Tree L → L
-  | .stop _ z | .fork _ z _ _ => z
+  | .stop _ z _ | .fork _ z _ _ _ => z
 
 def Tree.calls : Tree L → ℕ
   | .stop .. => 1
-  | .fork _ _ l r => l.calls + r.calls + 1
+  | .fork _ _ _ l r => l.calls + r.calls + 1
 
 /-- Track the implicit start index in the proof, without sampling it. -/
 def Tree.every (P : ℕ → ℕ → Start → L → Prop) : ℕ → ℕ → Tree L → Prop
-  | k,i,.stop x z => P k i x z
-  | k,i,.fork x z l r => P k i x z ∧ every P (k-1) i l ∧ every P (k-1) (i+2^(k-1)) r
+  | k,i,.stop x z _ => P k i x z
+  | k,i,.fork x z _ l r => P k i x z ∧ every P (k-1) i l ∧ every P (k-1) (i+2^(k-1)) r
 
 def Book (b : ℕ) (L : Type) : ℕ → Type
   | 0 => Unit
@@ -100,17 +100,23 @@ def middle (l : L) : Start := tabulate (fun i => chop p.bits (p.finish l i))
 def blend (t : Table b L) (v : Row b) :=
   p.hit (tabulate fun j => chop p.bits (t.solve v j)) t.saved
 
+/-- Hit edges point to immutable split numbers, even when their
+dictionary slots are later reused. No edge points to another hit. -/
+def edges (t : Table b L) (v : Row b) : ℕ → ℚ :=
+  let x := t.solve v
+  fun id => ∑ j, if t.stamp j = some id then chop p.bits (x j) else 0
+
 def run : (n : ℕ) → Book b L n → Start → Tree L × Book b L n
-  | 0,s,x => (.stop x (p.leaf x),s)
+  | 0,s,x => (.stop x (p.leaf x) 0,s)
   | n+1,(t,s),x =>
     let v := p.row x
     match pick (t.solve v) with
-    | none => (.stop x (p.blend t v),(t,s))
+    | none => (.stop x (p.blend t v) (p.edges t v),(t,s))
     | some j =>
       let (l,s₁) := run n s x
       let (r,s₂) := run n s₁ (p.middle l.out)
       let z := p.join l.out r.out
-      (.fork x z l r,(t.replace v j z,s₂))
+      (.fork x z t.used l r,(t.replace v j z,s₂))
 
 def learn (a n : ℕ) (x : Start) := (p.run n (fresh a p.zero n) x).1
 

@@ -82,20 +82,22 @@ structure Table (b : ℕ) (L : Type) where
   rows : Basis b
   dual : Basis b
   saved : Fin b → L
+  stamp : Fin b → Option ℕ
   used : ℕ
 
 namespace Table
 variable {L : Type} (t : Table b L) (v : Row b)
 
 def initial (a : ℕ) (zero : L) : Table b L :=
-  ⟨((2:ℚ)^a)⁻¹ • 1,(2:ℚ)^a • 1,fun _ => zero,0⟩
+  ⟨((2:ℚ)^a)⁻¹ • 1,(2:ℚ)^a • 1,fun _ => zero,fun _ => none,0⟩
 
 def solve : Row b := tabulate (mix t.dual v)
 
 def replace (j : Fin b) (label : L) : Table b L :=
   let x := t.solve v
   let d := tabulate (fun p : Fin b × Fin b => pivot x j (t.dual p.1) p.2)
-  ⟨t.rows.updateRow j v,Matrix.of fun k i => d (k,i),Function.update t.saved j label,t.used + 1⟩
+  ⟨t.rows.updateRow j v,Matrix.of fun k i => d (k,i),Function.update t.saved j label,
+    Function.update t.stamp j (some t.used),t.used + 1⟩
 
 structure Valid (a : ℕ) : Prop where
   duality : ∀ i, mix t.rows (t.dual i) = Pi.single i 1

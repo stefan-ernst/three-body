@@ -195,6 +195,14 @@ give this for Newtonian launches? A rational polynomial oscillator
 outside gravity needs exponential width despite linear growth.
 [Lean](ThreeBody/BitBlocks.lean) · [Comparison](PRIOR_WORK.md#tb-61--learning-blocks-from-their-starts).
 
+**TB-68 · From charts to common polynomials.** [R16-P](research/R16-P.md)
+proves the exact [constructor promise](ThreeBody/BlockPromise.lean)
+in Lean from uniform phase retractions, a bounded complex flow tube
+and tracking. One quadratic budget covers degree and log height.
+Use `Chart.mesh_promise` for R16c or `Chart.physical` for R16d.
+[Lean](ThreeBody/ChartPromise.lean) ·
+[Comparison](PRIOR_WORK.md#tb-68--from-two-analytic-radii-to-a-common-block-polynomial).
+
 **TB-63 · No frequency gap at full rank.** [R16a](research/R16a.md)
 proves the shared approximation on paper at R12 rank equality,
 including five frequencies with nonzero spin. Rational independence
@@ -212,6 +220,16 @@ in both directions, at every precision. The algorithm checks the
 actual launch. The proof needs no rational point on a torus.
 [Lean](ThreeBody/PlanetaryBlocks.lean) ·
 [Comparison](PRIOR_WORK.md#tb-65--exact-mesh-launches-near-planetary-tori).
+
+**TB-70 · Learning from launch.** [R16-learn](research/R16-learn.md)
+proves [uniform success](ThreeBody/BlockUniform.lean) under (P), flow
+and local analytic hypotheses. The program constructs the undamped
+source inverse from 22 runs in the same tube. The query-only search
+takes polynomially many attempts. [Operand bounds](ThreeBody/BlockReadBits.lean)
+cover the six test sites and readout even on failed trials.
+[Binary.written](ThreeBody/BlockOutput.lean) bounds the total encoded
+length of all candidates. The [TM2 scheduler](ThreeBody/BlockMachine.lean)
+still needs a polynomial-time binary implementation of one trial.
 
 **TB-69 · Soundness of the compressed check.** [R16-check](research/R16-check.md)
 proves in Lean that acceptance implies ordinary existence, uniqueness

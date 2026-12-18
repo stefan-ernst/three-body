@@ -2,10 +2,11 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockTaylor
+import ThreeBody.BlockOutput
 import ThreeBody.CappedDate
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
+import ThreeBody.ChartPromise
 import ThreeBody.ClippedDomain
 import ThreeBody.ClusterWindow
 import ThreeBody.ClockPole
@@ -90,6 +91,118 @@ open ThreeBody
 #print axioms BlockLearn.Slack.tube
 #print axioms BlockLearn.launch_error
 #print axioms BlockLearn.Cell.endpoint_error
+#check BlockLearn.Setup.Data.Bounds.mk
+#check BlockLearn.Setup.state_column
+#check BlockLearn.Setup.Data.tangent
+#check BlockVolume.source_inverse
+#print axioms BlockLearn.Budget.compose
+#print axioms BlockLearn.Setup.Data.common
+#print axioms BlockLearn.Setup.Data.local_estimates
+#print axioms BlockLearn.Setup.batch_calls
+#print axioms BlockLearn.Setup.Data.tangent
+#print axioms BlockLearn.Setup.compile
+#print axioms BlockLearn.Setup.state_column
+#print axioms BlockVolume.graph_eq
+#print axioms BlockVolume.source_inverse
+#check BlockLearn.Setup.attempt
+#check BlockLearn.Size.verifier
+#check BlockLearn.Form.Local.mk
+#check BlockLearn.Form.Funding.mk
+#check BlockLearn.Form.success
+#print axioms BlockLearn.Flat.previous_eq
+#print axioms BlockLearn.Flat.Subst.inverse_eq
+#print axioms BlockLearn.Setup.matched
+#print axioms BlockLearn.Setup.Scale.launch
+#print axioms BlockLearn.Size.compiled
+#print axioms BlockLearn.Size.verifier
+#print axioms BlockLearn.Form.read_coeff
+#print axioms BlockLearn.Form.repaired
+#print axioms BlockLearn.Form.Near.adj
+#print axioms BlockLearn.Form.close
+#print axioms BlockLearn.Form.success
+#check BlockLearn.Search.run
+#check BlockLearn.Search.scheduled
+#print axioms BlockLearn.Setup.clip_bound
+#print axioms BlockLearn.Search.bounded
+#print axioms BlockLearn.Search.scheduled
+#check BlockLearn.InputBits.mk
+#check BlockLearn.Setup.solves
+#check BlockLearn.Setup.taylor_bits
+#check BlockLearn.Heights.arrays
+#check BlockLearn.Heights.Tests.mk
+#check BlockLearn.Heights.trial
+#print axioms BlockLearn.Bits.binary
+#print axioms BlockLearn.Setup.solves
+#print axioms BlockLearn.Setup.taylor_bits
+#print axioms BlockLearn.Setup.column_bits
+#print axioms BlockLearn.Fold.partial_dot
+#print axioms BlockLearn.InputBits.launch_bits
+#print axioms BlockLearn.Heights.arrays
+#print axioms BlockLearn.Heights.verifier
+#print axioms BlockLearn.Heights.readout
+#print axioms BlockLearn.Heights.trial
+#check BlockLearn.Setup.Data.Analytic.mk
+#check BlockLearn.Uniform.Range.mk
+#check BlockLearn.Uniform.Promised.mk
+#print BlockLearn.Uniform.Horizon
+#print BlockLearn.Uniform.Result
+#check BlockLearn.Uniform.scheduled
+#check BlockLearn.Uniform.search
+#print axioms BlockLearn.Uniform.threshold
+#print axioms BlockLearn.Uniform.bounds
+#print axioms BlockLearn.Uniform.small_error
+#print axioms BlockLearn.Uniform.funds
+#print axioms BlockLearn.Uniform.search
+#check BlockLearn.Binary.encoded
+#check BlockLearn.Binary.written
+#print axioms BlockLearn.Binary.written
+#check BlockLearn.Binary.Engine.machine
+#check BlockLearn.Binary.Engine.execute
+#print BlockLearn.Binary.Engine.Trial
+#check BlockLearn.Binary.Engine.compose
+#print axioms BlockLearn.Binary.result
+#print axioms BlockLearn.Binary.encoded
+#print axioms BlockLearn.Binary.Engine.execute
+#print axioms BlockLearn.Binary.Engine.compose
+
+#check Chart.Tubes.mk
+#check Chart.common
+#check Chart.promise
+#check Chart.physical
+#check Chart.mesh_promise
+#check Chart.Tubes.fit
+#print axioms Chart.coeff_le_mass
+#print axioms Chart.mass_mul
+#print axioms Chart.mass_prod
+#print axioms Chart.eval_le_mass
+#print axioms Chart.Bits.concentration
+#print axioms Chart.weights
+#print axioms Chart.combine
+#print axioms Chart.assign
+#print axioms Chart.glue
+#print axioms Chart.analytic_normal_coeff
+#print axioms Chart.two_radius
+#print axioms Chart.derivative_bound
+#print axioms Chart.radial_coeff
+#print axioms Chart.ambient
+#print axioms Chart.disk_room
+#print axioms Chart.tracking_le
+#print axioms Chart.mesh_le
+#print axioms Chart.start_room
+#print axioms Chart.chart_room
+#print axioms Chart.growth_bound
+#print axioms Chart.tail_cost
+#print axioms Chart.cost_polynomial
+#print axioms Chart.Atlas.bounded
+#print axioms Chart.Atlas.truncate
+#print axioms Chart.common
+#print axioms Chart.Tubes.component
+#print axioms Chart.Tubes.ball
+#print axioms Chart.Tubes.box_bound
+#print axioms Chart.Tubes.fit
+#print axioms Chart.promise
+#print axioms Chart.physical
+#print axioms Chart.mesh_promise
 
 #print PredictionTarget.R16c
 #print PredictionTarget.Predicts

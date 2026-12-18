@@ -116,6 +116,115 @@ local construction theorem. Neither CP's measure statement nor TB-70's
 first-row fit supplies this construction. The grid horizon
 `2^⌊B/5⌋` remains conditional; no R16d machine bound is proved.
 
+## TB-70 · Uniform success and the binary scheduler
+
+**Undamped case, before specializing the learner.** [Teschl,
+Lemma 3.11 and (3.91)](https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf)
+gives the Wronskian from the trace. [PaperLib](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Analysis/ODE/Wronskian.lean)
+proves the two-sided propagator identities for a continuous generator;
+[SciMLSensitivity](https://github.com/SciML/SciMLSensitivity.jl/blob/cf0e18bc1728e34ed60f61fc67774ea9cbeb25f0/src/forward_sensitivity.jl)
+appends sensitivity equations to the IVP. Neither supplies compressed
+coefficients. For the undamped lift the trace is `3 Σ w′/w`, so the
+inverse determinant on the reciprocal graph is a fixed-degree polynomial
+in launch reciprocals and the current state. Try learning state Taylor
+columns directly (not high powers of a finished product), then running
+the same learner at 21 small launch perturbations. True second variation
+controls differencing, and Mathlib `Matrix.mul_adjugate` should give
+paired products from single-address columns. Need a quantitative
+coefficient proof before invoking the finite checker. Damping would
+change the trace. See TB-70 comment 6519.
+
+**Partial result.** [R16-learn](research/R16-learn.md) records the
+adaptive induction, actual signed Taylor learner, immutable references,
+MSB-first compilation, tangent estimate and polynomial source inverse.
+The real flow appears only in the proofs. Unlike the comparison with
+oracle exchange, the bound counts both recursive children and hits;
+it does not count binary machine transitions. The [TB-68 interface](research/R16-P.md)
+now agrees with `BlockLearn.Promise` on the same launch tubes.
+
+**Coefficient comparison, before quantitative verification.** The
+finite check expands three groups of exponents (target, source and
+error), aggregating equal keys. Use [TB-68's coefficient mass](ThreeBody/ChartMass.lean)
+after embedding these powers injectively in Mathlib `MvPolynomial`.
+`mass_mul` bounds convolutions and `coeff_le_mass` controls even an
+entry with many cancellations; the [formal partial derivative](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/MvPolynomial/PDeriv.lean)
+obeys Leibniz. A real-interval value estimate alone does not control
+coefficients at polynomial loss. Count *all* terms before collecting
+and pay for the three-address mask as in [R16-check](research/R16-check.md).
+This does not give a bound on rational heights or machine time.
+
+**Fixed-budget result.** [Form.success](ThreeBody/BlockSuccess.lean)
+now proves TB-69 acceptance via exactly those coefficient losses.
+The [local hypotheses](ThreeBody/BlockReference.lean) are on true
+truncations, including the source inverse and its variational tail.
+The learned state and tangent are repaired before taking cofactors.
+There is no division by a learned determinant. [Size.verifier](ThreeBody/BlockCheckWidth.lean)
+counts all keys and masked square dimensions, including matching tests.
+The uniform budget theorem and binary execution bounds remain separate.
+
+**Before scheduling.** [Mathlib's pairing](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Pairing.lean)
+uses integer square root and proves `unpair_pair`, coordinate bounds
+and `pair_lt_max_add_one_sq`. The nine integer parameters admit a
+balanced index below `(max+1)^16`. Use `partial_fixpoint` to stop at
+the first passing candidate. Unlike fixed-share dovetailing in R16 §5,
+sequential search needs cost bounds also on failed branches. Clip
+inputs before Taylor and monomial arithmetic to avoid iterating the
+polynomial recurrence outside the box. The successful branch is
+unchanged by `Data.Bounds.box`. See TB-70 comment 6537.
+
+**Arithmetic plan.** [Mathlib rational lemmas](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Rat/Lemmas.lean)
+give divisibility for reduced numerators and denominators, including
+`add_den_dvd_lcm` and `mul_den_dvd`. [Nat.size_le](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Size.lean)
+turns magnitude into binary length. For the dictionary, clear a
+common dyadic grid before applying Cramer. For contraction, clear
+the entries of a layer together: multiplying a worst-case denominator
+bound once per summand and then iterating would give a spurious
+exponential height. These results describe numbers, not the cost of
+normalization. See TB-70 comment 6538.
+
+**Result.** [R16-learn §7](research/R16-learn.md#7-operand-heights-on-every-attempt)
+now gives explicit heights. The grid for the fold can even cover
+all layers at once. The extra dyadic bit for the launch perturbation
+is necessary on the `u=0` branch. Neither the height lemmas nor the
+attempt count supplies a finite machine simulation.
+
+**Uniform budgets, before implementation.** [R16 §§1,3–5](research/R16.md)
+and [ChartBudget](ThreeBody/ChartBudget.lean) use a quadratic lower
+threshold on `s` and compare dyadic scales. Neither pays the actual
+`Size` and `Form` losses. For polynomial input scale `t` bounding
+mesh bits, depth, precision and logs of the analytic majorants, use
+`g=t²`, `k=4g`, `u=t⁴`. A fixed polynomial in `2^O(t)` is still
+bounded by `2^g` for all sufficiently large `t`. Use this for both
+integer widths and analytic perturbation factors, uniformly over
+the data. See TB-70 comment 6540.
+
+**Result.** [Uniform.search](ThreeBody/BlockUniform.lean) gives a
+polynomial attempt bound and the signed-date correctness conclusion
+for a uniform promise. [Uniform.scheduled](ThreeBody/BlockUniform.lean)
+needs only one sufficiently large finite horizon. The numerical
+inequalities follow from the growth hypotheses; no checker outcome
+is assumed. See [the exact quantifiers](research/R16-learn.md#8-polynomially-many-trials).
+The gap to the binary machine models above is now the cost of
+executing the trials, not finding a polynomially bounded good index.
+
+**Binary boundary, before implementation.** [Mathlib Encoding](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/Encoding.lean)
+gives left inverses, but `encodingProd` changes the alphabet. Use
+length-prefixed `Nat.bits` (`size_eq_bits_len`, `bits_append_bit`),
+a separate sign, unary precision and explicit finite tables. Encode
+the full `Candidate`, including all row, step and column entries.
+[PTime](https://github.com/jfearnley/PTime/blob/17678e5384544a6d274309a77775f9b37f8bca88/README.md)
+matches Lean 4.36 but notes limited dependent-type support and its
+compiler targets total maps. Use [Mathlib's stack model](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/TuringMachine/StackTuringMachine.lean)
+with **all** alphabets `Bool` and `EvalsToInTime` on valid promised
+encodings. See TB-70 comment 6542.
+
+**Result.** [Binary.run](ThreeBody/BlockWire.lean) has a binary
+query and full candidate encoding. The finite stack scheduler
+[Engine.compose](ThreeBody/BlockMachine.lean) reduces the time bound
+to a trial subroutine, with one push and jump per failure. Realizing
+that subroutine in TM2 is an open requirement, not an assumption
+of the uniform success or serialization theorems.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
@@ -222,6 +331,70 @@ Eleven [Lean results](ThreeBody/PlanetaryBlocks.lean) include the
 grid implication and the two Taylor estimates. The assembly and
 cost proof remain on paper. This counts launches at each depth,
 without averaging the work or obtaining one infinite-time example.
+
+## TB-68 · From two analytic radii to a common block polynomial
+
+**Before implementation, 18 December 2026.** Use the TB-70 interface:
+sup norm in `BlockArc.Z`, inputs divided by a fixed `2^box`, one
+vector of real multivariate polynomials per launch, sign, duration,
+horizon and precision, shared over the entire union of eligible balls.
+Only the bounds and coordinate scale are uniform across launches;
+[R17](research/R17.md) explains why that order matters.
+
+- [R16a §5](research/R16a.md), [R16c §4](research/R16c.md) and
+  [R16d §§5–6](paper/recenter.pdf) give the two-radius proof on paper.
+  [Recenter.normal_tail](ThreeBody/Recenter.lean) and
+  [PlanetaryBlocks.chart_bound](ThreeBody/PlanetaryBlocks.lean) treat
+  one line at a time. [TorusBlocks.glue](ThreeBody/TorusBlocks.lean)
+  assumes the weight tails. [Mathlib Bernstein](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecialFunctions/Bernstein.lean)
+  uses variance for qualitative convergence; inverse degree error
+  would not pay for exponentially large values far from a chart.
+- [On the rates of pointwise convergence for Bernstein polynomials,
+  Theorem 1](https://arxiv.org/abs/2411.10135) uses binomial tails
+  for functions constant on an interval. [Pelekis–Ramon–Wang](https://arxiv.org/abs/1503.02284)
+  develop the exponential moment method. Here the local data depend
+  on the evaluation point: evaluate each node's *polynomial* there.
+  Only uniform exponential concentration at a fixed radius is needed.
+- [TaylorModels.jl](https://github.com/JuliaIntervals/TaylorModels.jl/blob/master/src/constructors.jl)
+  stores `TaylorModelN` with a domain, center and interval remainder.
+  Reviewed visible branches, forks and recent PRs/issues for related
+  work. The [pin](foundation/three-body-lean) uses Bernstein bounds
+  on one interval (`checks/src/closed_window.py`). Lean code searches
+  for Bernstein/Hoeffding and Cauchy/MvPolynomial found concentration
+  and integration work, not this shared union theorem. Mathlib's
+  `Analysis/Calculus/FDeriv/Analytic`, `Analysis/Analytic/IteratedFDeriv`
+  and `Analysis/Complex/CauchyIntegral` supply the local calculus.
+
+**Decision.** First prove tensor concentration, polynomial degree
+and coefficient one-norm control and the local-to-global reduction.
+For each component use Taylor coefficients in the scalar normal
+direction: a small disk for analytic dependence and growth, radius
+two only at required arguments. Then truncate the analytic sum on
+the fixed ambient box, expanding multilinear forms in coordinates.
+Even a quadratic log-height loss from repeated Cauchy estimates is
+affordable. Compose explicit natural polynomial budgets and check
+the TB-70 promise. Deriving the input tubes from celestial mechanics
+is separate; no chart hypothesis should supply the approximants.
+
+**Sharpening.** Instead of spending only `r/2^D` per derivative
+and discarding the Taylor factorial, spend `r/(D+1)` and keep it.
+Mathlib's [`Real.sum_le_exp_of_nonneg`](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Complex/Exponential.lean)
+then bounds the entire translated coefficient mass by
+`2^b exp((2 dim/r)(D+1))`.
+
+**Result.** [R16-P](research/R16-P.md) proves the implication in
+[Lean](ThreeBody/ChartPromise.lean), including `q.natDegree ≤ 2`
+for the common degree and log-height budget. Tensor localization
+uses a finite signed-bit exponential tilt; the bit strings may
+repeat a node. The normalized coefficients and all cube values
+are controlled by the same one-norm. `Chart.physical` covers
+recentered tracking; `Chart.mesh_promise` uses only the original
+`O(H 2⁻ᴮ)` tracking through `H = 2^floor(B/5)`. Both give the exact
+[TB-70 promise](ThreeBody/BlockPromise.lean), and the rational feature
+row box bound follows from the charts. The exponential sum is a
+proof of existence. Neither the constructor nor its bit complexity
+is inferred from enumerating those terms. The physical supply of
+uniform tubes remains an independent hypothesis.
 
 ## TB-72 · Shared time curves on the successful grid
 
