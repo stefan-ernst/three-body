@@ -32,9 +32,10 @@ The main suite includes `Grid` and [Endpoints](contracts/Endpoints.lean).
 The latter requires all four endpoint verifiers, including the algebraic
 constraint check, to give existence, uniqueness and joint position/velocity
 accuracy on the signed interval. [Discovery](contracts/Discovery.lean)
-requires the R20a recursive call bound, acceptance of the constructed record
-under the named premises and a single record for a two-sided neighbourhood
-of every ordinary rational launch at any requested depth. The KAM suite
+requires the R20a recursive call bound, acceptance from geometric margins,
+and first success with classical tests exactly on the signed ordinary
+domain. It also requires one record for a two-sided neighbourhood of
+every ordinary rational launch at any requested depth. The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The optional external PaperLib proof remains source-scanned only by default.
 

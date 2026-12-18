@@ -529,6 +529,59 @@ local theorem uses explicit boxes instead of the exchange interface.
 Neither the fixed-variable elimination theorem nor the pin discharges
 the remaining selector, short-step implementation or bit-cost premises.
 
+**Next reduction, before implementation.** Compare
+[BlockLaunch](ThreeBody/BlockLaunch.lean) (integer square root),
+[BlockTaylor](ThreeBody/BlockTaylor.lean) (rational series at a rational
+lift) and [CellBound](ThreeBody/CellBound.lean) (one term on a real
+box). The [pinned trajectory comparison](foundation/three-body-lean/ThreeBody/EscapeControl.lean)
+starts with two flow pieces and a Lipschitz bound. Here the three
+reciprocals of one physical start can be irrational. Keep the physical
+coordinates exact and approximate the reciprocals **from below** so
+that the rounded lift still has room for the cell proof. Sum the
+termwise input errors, tail and dyadic chop, then use the resulting
+rational leaf in the learner with the numerical budgets of §2.
+
+For selection use only a Boolean test for intersection with a closed
+subbox and optional strict weight violation on the two sources in §4.
+Subdivide in all 18 coordinates and retain a positive test, not an
+assumed rational witness. Use the actual rational dual sums for the
+subdivision depth. [BlockSolveBits](ThreeBody/BlockSolveBits.lean)
+prices a different aligned-grid cache; the bit sizes of these adaptive
+tests still need proof. Classical truth of the test gives a mathematical
+construction, distinct from the effective elimination in Basu 2.27.
+
+**Finite completeness.** [R20a §4](research/R20a.md#4-propose-down-check-up)
+only needs the orbit as a proof witness. Unlike the pinned
+[`spatial_series`](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+or the cell confinement implication in [PredictionCells](ThreeBody/PredictionCells.lean),
+we need actual passing endpoint records. Apply `Room.smooth` on a compact
+thickening of the signed trace (Mathlib `IsCompact.exists_cthickening_subset_open`,
+`LocallyLipschitzOn.exists_lipschitzOnWith_of_compact`). Thicken all starts
+through cell time `2^m−2^j` with decreasing widths. A finite rational
+cube cover supplies constant fits; small diameter keeps every patch
+meeting the outer set inside the next carrier. This may require
+orbit-scale work and gives no polynomial bound.
+
+**Counting adaptive tests.** Before assuming an aligned mesh as in
+`BlockSolveBits.det_bits`, bound each dual entry by row exchange
+against a unit vector and the permutation bound on a determinant.
+The determinant floor from `Table.Valid` suffices regardless of sample
+denominators. Then count Boolean questions by binary decision depth
+(including all children of a failed subdivision), separately from
+arithmetic, storage, and the cost of answering any one question.
+
+**Result v2.** [The construction](ThreeBody/EndpointConstruction.lean)
+derives the selector, labels and fitted sign record from the geometric
+promise. [Finite completeness](ThreeBody/EndpointComplete.lean) uses
+a fixed tuple of mesh parameters for all ordinary signed rational
+queries, with classical truth for intersection. The concurrent
+[R20f](research/R20f.md) search is executable but uses repeated
+polynomial substitution, not the exchange construction. The new
+[query bound](ThreeBody/EndpointQueryBound.lean) does not assume
+successful discovery. Bit lengths of the constructed signs, storage,
+implementation of real tests and timed failed trials remain separate
+from the count. Basu's paper theorem does not itself supply Lean code.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
