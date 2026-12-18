@@ -23,7 +23,7 @@ theorem scale_eq (m : Body → ℚ) : (scale m : ℝ) = Cell.scale m := by
 
 def vector (m : Body → ℚ) (h : ℚ) (i : Coord) := C h * raw m i
 
-private theorem transport (m : Body → ℚ) (h : ℚ) (p : LocalPoly) :
+theorem transport (m : Body → ℚ) (h : ℚ) (p : LocalPoly) :
     (mkDerivation ℚ (vector m h) p).map (algebraMap ℚ ℝ) =
       mkDerivation ℝ (Cell.vector m h) (p.map (algebraMap ℚ ℝ)) := by
   induction p using MvPolynomial.induction_on with

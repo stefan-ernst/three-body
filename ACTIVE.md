@@ -109,8 +109,10 @@ decision interaction under pointwise polynomial separation. Does a
 short passing record force this separation at affordable degree and height?
 [§15](research/R20a.md#15-a-direct-rotation-with-no-short-domain-record)
 proves that even a direct rotation forces `s>3N` at integer time `N`
-for the unrestricted base test. Can discovery keep the exact equations
-that exclude the unstable direction?
+for the unrestricted base test. [§16](research/R20a.md#16-one-equation-space-for-all-nonzero-dates)
+selects one space of rational launch equations for all nonzero signed
+dates under generator and cofactor degree caps. Can we bound its bit
+cost and discover the remaining inequalities on its zero set?
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.
