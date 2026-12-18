@@ -1,5 +1,5 @@
 import Certificate
-import ThreeBody.EndpointLeaf
+import ThreeBody.EndpointAlgebraic
 
 namespace Review
 open ThreeBody BlockCheck
@@ -26,5 +26,9 @@ theorem domains (q : Query) (c : EndpointDomain.Data) (ok : EndpointDomain.Pass 
 theorem exact_leaf (q : Query) (c : EndpointDomain.Data) (l : EndpointLeaf.Law)
     (ok : EndpointLeaf.Pass q c l) : predicts q c.answer :=
   physical_result (EndpointLeaf.sound ok)
+
+theorem algebraic_leaf (q : Query) (c : EndpointDomain.Data) (l : EndpointAlgebraic.Law)
+    (ok : EndpointAlgebraic.Pass q c l) : predicts q c.answer :=
+  physical_result (EndpointAlgebraic.sound ok)
 
 end Review
