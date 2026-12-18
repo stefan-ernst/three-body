@@ -185,10 +185,11 @@ uniform polynomial bound on expanded polynomial size or bit work?
 **Decision and result.** Use the scalar quadratic map `x ↦ x + x²`
 inside the same `Map`/`Poly` representation. Prove in Lean that
 `EndpointSquare.build` has at least `2^(2^(2^j))` syntactic terms
-after `j+1` squarings. This rules out a uniform polynomial list-size
-bound for the expanded representation, but not for circuits,
-analytic compression, or the Newtonian endpoint search itself.
-[Lean](ThreeBody/EndpointCompression.lean) · [R20g](research/R20g.md).
+after `j+1` squarings, and its safety observable with exponent `e`
+has at least `2^(e * 2^(2^j - 1))` terms. This rules out a uniform
+polynomial list-size bound for the expanded map and guards, but not
+for circuits, analytic compression, or the Newtonian endpoint search
+itself. [Lean](ThreeBody/EndpointCompression.lean) · [R20g](research/R20g.md).
 
 ## TB-105 · Local probe domains from a coarse endpoint proof
 

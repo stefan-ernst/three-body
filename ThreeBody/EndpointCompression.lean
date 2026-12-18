@@ -177,4 +177,82 @@ theorem build_length_ge_succ (j : ℕ) :
   change 2 ^ L ≤ (replace p.out (p.out c0)).length
   exact hge.trans hle
 
+
+/-- The single monomial `x^k` on coordinate `c0`. -/
+def mono (k : ℕ) : Poly := [(1, List.replicate k c0)]
+
+theorem power_var (k : ℕ) : power (var c0) k = mono k := by
+  induction k with
+  | zero => simp [power, num, mono]
+  | succ k ih =>
+    rw [power, ih]
+    have hrep : List.replicate k c0 ++ [c0] = List.replicate (k + 1) c0 := by
+      simpa using replicate_append k 1 c0
+    simp [mono, var, mul, hrep]
+
+theorem build_out_e (f : Map) (e j : ℕ) :
+    (build f e j).out = (build f 0 j).out := by
+  induction j with
+  | zero => rfl
+  | succ j ih =>
+    simp [build, square, ih]
+
+theorem top_mem_cost (e j : ℕ) :
+    (1, List.replicate (e * 2 ^ (2 ^ j - 1)) c0) ∈
+      (build quadratic e j).cost c0 := by
+  induction j with
+  | zero =>
+    simp [build, power_var, mono]
+  | succ j ih =>
+    let p := build quadratic e j
+    let L := 2 ^ (2 ^ j)
+    let M := e * 2 ^ (2 ^ j - 1)
+    have hsrc : (1, List.replicate L c0) ∈ p.out c0 := by
+      rw [show p.out c0 = (build quadratic 0 j).out c0 by
+        simp [p, build_out_e]]
+      simpa [L] using top_mem_build j
+    have hprod : (1, List.replicate (M * L) c0) ∈
+        product p.out (List.replicate M c0) := by
+      simpa [M, L] using (top_mem_product (f := p.out) (k := M) (m := L) hsrc)
+    have hmem := mem_replace_of_mem (f := p.out) (p := p.cost c0) ih hprod
+    have hpow : e * 2 ^ (2 ^ (j + 1) - 1) = M * L := by
+      have hpos : 1 ≤ 2 ^ j := Nat.one_le_pow _ _ (by norm_num)
+      have htwo : 2 ^ (j + 1) = 2 ^ j * 2 := by rw [pow_succ]
+      have hexp : 2 ^ (j + 1) - 1 = (2 ^ j - 1) + 2 ^ j := by
+        rw [htwo]
+        omega
+      rw [hexp, pow_add]
+      simp only [M, L]
+      ring
+    change (1, List.replicate (e * 2 ^ (2 ^ (j + 1) - 1)) c0) ∈
+      p.cost c0 ++ replace p.out (p.cost c0)
+    rw [List.mem_append]
+    right
+    simpa [p, hpow] using hmem
+
+theorem cost_length_ge_succ (e j : ℕ) :
+    2 ^ (e * 2 ^ (2 ^ j - 1)) ≤
+      ((build quadratic e (j + 1)).cost c0).length := by
+  let p := build quadratic e j
+  let M := e * 2 ^ (2 ^ j - 1)
+  have top := top_mem_cost e j
+  have hprod := length_product_replicate p.out M
+  have hge : 2 ^ M ≤ (product p.out (List.replicate M c0)).length := by
+    rw [hprod]
+    have htwo : 2 ≤ (p.out c0).length := by
+      rw [show p.out c0 = (build quadratic 0 j).out c0 by
+        simp [p, build_out_e]]
+      exact build_length_ge_two j
+    exact Nat.pow_le_pow_left htwo M
+  have hle : (product p.out (List.replicate M c0)).length ≤
+      (replace p.out (p.cost c0)).length := by
+    apply length_replace_ge_product (f := p.out) (p := p.cost c0)
+    simpa [p, M] using top
+  have hcost : ((build quadratic e (j + 1)).cost c0).length =
+      (p.cost c0).length + (replace p.out (p.cost c0)).length := by
+    simp [build, square, p, List.length_append]
+  change 2 ^ M ≤ ((build quadratic e (j + 1)).cost c0).length
+  rw [hcost]
+  omega
+
 end ThreeBody.EndpointCompression
