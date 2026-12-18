@@ -254,6 +254,50 @@ open whether a real size bound can replace residual width. These
 conclusions use neither the off-ladder estimates in R16g nor the
 arbitrary-date separators in R20b.
 
+## TB-104 · One real embedding for endpoint constraints
+
+**Before implementation, 18 December 2026.** [R20b v1 §6](https://github.com/stefan-ernst/three-body/blob/be43b28c4a9a3b98a7740f864ca2aa7e226117a4/research/R20b.md)
+only supplies the fixed-launch endpoint proof for **rational** lists
+with the required proposal tube. Can the same search use the actual
+real algebraic `g` of [R16f §1](research/R16f.md) and [R16g §1](research/R16g.md)?
+The issue is neither the grid nor the separate block argument.
+
+* [R16a §§3,6](research/R16a.md) already uses a fixed number field,
+  checked cofactors and dovetailing for damped blocks. The rational
+  [leaf law](ThreeBody/EndpointLeaf.lean) and [two-end signs](ThreeBody/EndpointRelation.lean)
+  do not by themselves encode a chosen embedding. At the pin,
+  [SpatialForecast lines 53–72](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialForecast.lean#L53-L72)
+  certifies positions via clock brackets, without this doubling test
+  or a polynomial discovery bound.
+* [Mathlib's primitive element theorem](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/FieldTheory/PrimitiveElement.lean#L208)
+  applies to finite separable extensions. [SymPy 1.14 `primitive_element(ex=True)`](https://github.com/sympy/sympy/blob/sympy-1.14.0/sympy/polys/numberfields/subfield.py)
+  takes known generators and returns power representations. Neither
+  selects the intended real zero from a polynomial alone.
+* [Basu Thm 2.27, p.16](https://arxiv.org/pdf/1409.1534) bounds ring
+  operations and, over the integers, intermediate bit sizes for fixed
+  variable blocks. We must exhibit bounded blocks and polynomial input
+  heights, including label rounding, rather than assume unit-cost reals.
+
+**Decision.** Keep rational ambient tables. Bind one isolated root for
+the whole test; restrict every domain and both ends of every link by
+the same specialized law. Reuse physical cell continuation and scalar
+zero propagation. Price the proposal in a fixed power basis and charge
+all failed guesses. Check an irrational energy on a rational launch;
+no claim that its orbit meets the tube hypotheses.
+
+**Result.** [R20b v2 §6](research/R20b.md#6-exact-constraints-and-a-fixed-launch)
+and [R16g v2 §6](research/R16g.md#6-prediction-and-limits) keep the
+original list, so the normal derivative is unchanged. The integer
+elimination step uses at most three lifted states and one shared
+scalar, with isolation checked separately. Power-basis matrix norms
+bound heights before specialization; a fixed successful description
+has a fixed share of bit steps. These are paper bounds.
+[EndpointAlgebraic](ThreeBody/EndpointAlgebraic.lean) checks guarded
+specialization, the sum-of-squares cofactor estimate, signed soundness
+and the value `−2−√2/2` for the unit right triangle at rest.
+`lake build` and `lake env lean Play.lean` passed; the new declarations
+printed there use only `propext`, `Classical.choice`, `Quot.sound`.
+
 ## TB-101 · Separation after frequency drift
 
 **Before implementation, 18 December 2026.** Can we dispense with

@@ -26,6 +26,7 @@ import ThreeBody.EndpointChart
 import ThreeBody.EndpointConstraint
 import ThreeBody.EndpointIndex
 import ThreeBody.EndpointRelation
+import ThreeBody.EndpointAlgebraic
 import ThreeBody.EndpointDomain
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
@@ -151,6 +152,12 @@ open ThreeBody
 #print axioms EndpointBuffer.propagate
 #print axioms EndpointLeaf.Pass.on_leaf
 #print axioms EndpointLeaf.sound
+#print axioms EndpointAlgebraic.pass_iff
+#print axioms EndpointAlgebraic.specialize
+#print axioms EndpointAlgebraic.leaf_squares
+#print axioms EndpointAlgebraic.preserve_squares
+#print axioms EndpointAlgebraic.sound
+#print axioms EndpointAlgebraic.energy_example
 #print axioms EndpointPeak.bump_cost
 #print axioms EndpointPeak.bump_value
 #print axioms EndpointPeak.localize

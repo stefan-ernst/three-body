@@ -46,10 +46,11 @@ without isolating the whole recurrent set.
 uses a single violated polynomial test to exclude a start from a
 doubling domain. The paper proof gives endpoint-only construction
 through `exp(c 2^(B/m))` on the R16d grid and under the fixed-launch
-hypotheses of R16f. For general drifting graphs the need for
+hypotheses of R16f, including real algebraic constraints (TB-104).
+For general drifting graphs the need for
 non-dyadic witnesses remains open.
 [Lean separation](ThreeBody/EndpointPeak.lean) ·
-[Exact leaf](ThreeBody/EndpointLeaf.lean) ·
+[Algebraic leaf](ThreeBody/EndpointAlgebraic.lean) ·
 [Comparison](PRIOR_WORK.md#tb-101--separation-after-frequency-drift).
 
 **TB-100 · Derivatives from real endpoint pairs.** [R19c](research/R19c.md)
