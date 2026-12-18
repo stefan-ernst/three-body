@@ -33,7 +33,9 @@ The latter requires all four endpoint verifiers, including the algebraic
 constraint check, to give existence, uniqueness and joint position/velocity
 accuracy on the signed interval. [Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
-under the stated filling, remainder and growth budgets. The KAM suite
+under the stated filling, remainder and growth budgets. It also
+checks the signed physical translation law from a constrained
+forward-orbit bound and an explicit mesh rate. The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The optional external PaperLib proof remains source-scanned only by default.
 

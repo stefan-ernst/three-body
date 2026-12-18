@@ -65,6 +65,7 @@ import ThreeBody.ReturnConnection
 import ThreeBody.ReturnPromise
 import ThreeBody.ReturnSampling
 import ThreeBody.ReturnRigidity
+import ThreeBody.ReturnFlight
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -545,6 +546,16 @@ open ThreeBody
 #print axioms ReturnRigidity.divisor
 #print axioms ReturnRigidity.boundary
 #print axioms ReturnRigidity.improve
+#print axioms ReturnGroup.of_modulus
+#print axioms ReturnGroup.of_visits
+#print axioms ReturnGroup.physical_time
+#print axioms ReturnGroup.restricted
+#print axioms ReturnGroup.constrained
+#print axioms ReturnGroup.section_at
+#print axioms ReturnGroup.on_closure
+#print axioms ReturnGroup.propagated
+#print axioms ReturnGroup.from_launch
+#print axioms ReturnGroup.flight
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common

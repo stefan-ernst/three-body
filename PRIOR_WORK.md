@@ -488,6 +488,53 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Checked orbit addition from forward bounds
+
+**Before formalization.** [Kellendonk–Lenz §2 Thm 2.4](https://arxiv.org/pdf/1105.3855)
+states Ellis's rotation result for an equicontinuous minimal group
+action. We start with an onto step on a compact metric space,
+finite forward Lipschitz bounds and a mesh condition at one launch.
+No minimality, inverse control or group law is given. The pinned
+[CompactCurves.family_compact](foundation/three-body-lean/ThreeBody/CompactCurves.lean)
+uses Arzelà–Ascoli for bounded Hölder paths. Mathlib supplies closed
+projection, closed graph and dense range induction. The ChaosTools
+finite perturbations compared below supply none of these hypotheses.
+
+**Lean target.** Derive the budget of `ReturnRigidity.modulus` from
+one algebraic rate in the horizon bit length. Extend addition of
+orbit indices by a closed relation, prove uniqueness from the
+modulus, and obtain continuous inversion by compact projection.
+Prove the action of every continuous commuting map in the same
+coordinates. Check the entire implication independently of the
+Lie and analytic statements of R16i. Neither `Chart.return_promise`
+nor `Binary.launch_only` takes a compact group law as input.
+
+**Derivative interface before implementation.** Use Mathlib
+`Flow.map_add`, `HasFDerivAt.comp_hasDerivWithinAt` and
+`norm_image_sub_le_of_norm_deriv_le_segment_01'`. On bounded-speed
+paths in a compact carrier, differentiate `g=0` to put the velocities
+in the actual kernel, then apply the forward derivative envelope
+and mean value theorem. Allow an arbitrary envelope with its
+corresponding visit rate. The path, flow and rate hypotheses must
+stay visible in the exported theorem.
+
+**Orbit-only inputs before implementation.** Figueras–Haro Prop. 2.9
+starts from an invariant embedding. The pinned
+[SpatialSmoothDistance](foundation/three-body-lean/ThreeBody/SpatialSmoothDistance.lean)
+uses Grönwall in a tube. Use Mathlib's zero-data Grönwall theorem
+for the cofactor equation. For the restricted derivative estimate
+extend kernel vectors locally using `I+T(A_y−A_x)` with `A_x T A_x=A_x`.
+Use `NormedRing.inverse_continuousAt` and constant nullity to justify
+the extension and pass to the limit from forward visits only.
+
+**Checked result.** [R16j](research/R16j.md) proves the implication
+through a continuous group law on the actual signed carrier in Lean.
+The Ellis comparison identifies the endpoint; it supplies no step of
+the proof. `Review.signed_translation` uses real `b≥0`, a bound only
+at forward visits, and an explicit additional coverage inequality.
+The checked result does not use R16i's analytic arguments or supply
+the premises of the block learner.
+
 ## TB-98 · Does rapid filling force translation?
 
 **Before implementation, 18 December 2026.** [R16g §§4–5](research/R16g.md)
