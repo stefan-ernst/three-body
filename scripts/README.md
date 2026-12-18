@@ -95,6 +95,11 @@ one admissible scale in the original query length. The fixed-mass
 `shortest_separation` contract checks the one-stage record, positive
 date, actual combined length, unrestricted minimum and existence of
 a passing trial despite the exponential first-index lower bound.
+`one_stage` requires an executable query-only program, its exact
+weak safety threshold, equivalence with arbitrary one-stage records,
+physical correctness and linear expanded size. `first_cell` requires
+that program to recover the first cell at any precision for every
+passing record of arbitrary depth.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

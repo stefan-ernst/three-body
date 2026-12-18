@@ -27,7 +27,7 @@ theorem sub (hp : On b p) (hq : On b q) : On b (p-q) := by
 theorem neg (hp : On b p) : On b (-p) := by
   simpa using (zero (b := b)).sub hp
 
-private theorem sum_den {ι : Type} {s : Finset ι} {f : ι → ℚ}
+theorem sum_den {ι : Type} {s : Finset ι} {f : ι → ℚ}
     (h : ∀ i ∈ s, (f i).den ∣ b) : (∑ i ∈ s, f i).den ∣ b := by
   classical
   induction s using Finset.induction_on with

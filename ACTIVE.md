@@ -90,6 +90,10 @@ compares the verified block bound at one admissible scale. The
 timed R20a construction and working space remain open.
 [R20a-s](research/R20a.md#8-r20a-s--shortest-passing-record) separates
 this counter from the shortest passing wire even at fixed masses.
+[One-stage recovery](research/R20a.md#9-direct-recovery-for-one-stage)
+computes a linear-size record whenever any one-stage record passes,
+including the exact safety boundary. It covers the first cell of
+every passing ladder at any precision.
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.

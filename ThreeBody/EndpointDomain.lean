@@ -65,6 +65,13 @@ variable {q c}
 theorem Pass.certified (a : Pass q c) : Certified q c :=
   ⟨a.toTests,fun _ hx => hx.1,fun x y hx hy _ => a.base x y hx hy⟩
 
+theorem Pass.launch_room (a : Pass q c) : ‖start q‖ + 1 ≤ (c.R:ℝ) := by
+  have down (j) (le : j ≤ top c) (hj : domain c j (start q)) : domain c 0 (start q) := by
+    induction j with
+    | zero => exact hj
+    | succ j ih => exact ih (Nat.le_of_succ_le le) (a.nest j le _ hj)
+  exact a.room _ (down _ le_rfl a.launch)
+
 variable {D : ℕ → Z → Prop} {S : ℕ → Z → Z → Prop}
 
 /-- Actual existence, including the positive reciprocal branch at

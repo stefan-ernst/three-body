@@ -46,12 +46,7 @@ private theorem radius (test : Test) (q : Query) (i : ℕ) : (trial test q i).R 
 
 theorem room {q : Query} {d : Data} (pass : Pass q d) (a b : Body) (ne : a ≠ b) :
     (separation (q.input.p a) (q.input.p b))⁻¹ + 1 ≤ (d.R:ℝ) := by
-  have down (j) (le : j ≤ top d) (atj : domain d j (EndpointRelation.start q)) :
-      domain d 0 (EndpointRelation.start q) := by
-    induction j with
-    | zero => exact atj
-    | succ j ih => exact ih (Nat.le_of_succ_le le) (pass.nest j le _ atj)
-  have h := pass.room _ (down _ le_rfl pass.launch)
+  have h := pass.launch_room
   have le := norm_le_pi_norm (graph q.input.p q.input.v) (.inr (edgeId a b))
   rw [reciprocal _ _ _ _ ne,Real.norm_eq_abs] at le
   exact (add_le_add_left ((le_abs_self _).trans le) _).trans h

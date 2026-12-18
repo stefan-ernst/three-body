@@ -11,6 +11,7 @@ import ThreeBody.EndpointSignParameters
 import ThreeBody.EndpointMeshTime
 import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
+import ThreeBody.EndpointOneRun
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -354,6 +355,43 @@ end IntegerSigns
 
 namespace LaunchCost
 open BlockLearn.Binary Turing StateTransition
+
+-- Force a compilable function on q alone. Both directions include tight
+-- safety, and the cost is on the expanded record, not just its parameters.
+def recover (q : Query) := OneStage.run q
+
+theorem one_stage (q : Query) :
+    ((recover q).isSome = true ↔
+      (∀ i, 0 < q.m i) ∧ (∀ i j, i ≠ j → 0 < q.square i j) ∧
+      20 * |(q.T:ℝ)| * BlockLearn.Cell.scale q.m * (1+‖EndpointRelation.start q‖)^5 ≤ 1) ∧
+    ((recover q).isSome = true ↔ ∃ d, Pass q d ∧ d.stages.length = 1) ∧
+    ∀ v, recover q = some v →
+      let d := OneStage.Packet.expand q v
+      d.stages.length = 1 ∧ Pass q d ∧ predicts q v.y ∧
+      (Storage.recordWire.put d).length ≤ 10^22*((query.put q).length+1) := by
+  have spec := (OneStage.success q).trans (OneStage.complete q).symm
+  refine ⟨spec.trans ?_,?_,fun v hit => ?_⟩
+  · rw [OneStage.fits_iff,OneStage.A,Rat.cast_mul,Rat.cast_mul,Rat.cast_ofNat,
+      Rat.cast_abs,Signs.scale_eq]
+  · constructor
+    · intro yes
+      exact ⟨_,OneStage.accepted (spec.mp yes),rfl⟩
+    · rintro ⟨d,ok,one⟩
+      exact (OneStage.success q).mpr ⟨d,ok,by rw [top,one]⟩
+  · obtain ⟨ok,short⟩ := OneStage.verified (q := q) (v := v) hit
+    unfold Wire.len at short
+    have phys := domains q (OneStage.Packet.expand q v) ok
+    change predicts q v.y at phys
+    exact ⟨rfl,ok,phys,short⟩
+
+theorem first_cell (q : Query) (d : Data) (ok : Pass q d) (p : ℕ) :
+    let r := {q with T := q.T / 2^(d.stages.length-1), p := p}
+    ∃ v, recover r = some v ∧ predicts r v.y := by
+  intro r
+  have hit : (recover r).isSome = true :=
+    ((OneStage.success r).trans (OneStage.complete r).symm).mpr (OneStage.first_cell ok p)
+  obtain ⟨v,h⟩ := Option.isSome_iff_exists.mp hit
+  exact ⟨v,h,((one_stage r).2.2 v h).2.2.1⟩
 
 -- Fixed masses, positive dates. The minimum has no trial, grid or
 -- retention restriction. Require both a small witness and eventual

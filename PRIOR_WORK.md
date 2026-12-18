@@ -1182,6 +1182,42 @@ and the lift drift, so no sharpened geometric-series lemma is needed.
 counter and every halted sequential TM2 execution. It does not transfer
 the Resolution theorem or decide the general search problem.
 
+**One-stage recovery, before implementation (TB-108, R20a-s).**
+Can we derive a passing record directly from `q` whenever *any* record
+with `top = 0` passes? This is the base case of every doubling ladder.
+[Kawamura–Müller–Rösnick–Ziegler Thm 3.3(a)](https://arxiv.org/pdf/1211.4974#page=24)
+evaluates an analytic name in time polynomial in precision, `K` and
+`log A`; the name and parameters are not a raw launch. The pinned
+[SpaceMeterData](foundation/three-body-lean/ThreeBody/SpaceMeterData.lean)
+controls a physical clock and `SpatialForecast` provides different
+certificates. Neither selects this verifier's rational `R`.
+Here [gate_iff](ThreeBody/EndpointSignCheck.lean) and launch room force
+`A(1+x)^5 ≤ 1` with `A = 20 |T| Cell.scale(m)` and `x` the lift norm.
+Both `A` and `u=x²` are rational. Split the slack as `a-bx` and use
+`a²-b²u`: at equality recover `x` exactly; otherwise use
+[radical_error](ThreeBody/BlockLaunch.lean) and the common denominator
+of [field_grid](ThreeBody/EndpointJetGrid.lean) to budget upward
+rounding. Pin the physical singleton and box the rational
+[Taylor leaf](ThreeBody/EndpointTaylor.lean). Target an exact domain
+test and linear record size, separately from machine cost.
+
+For a runnable plan, compare the collected `Signs.scale` to the
+uncollected weight used by [TB-119](ThreeBody/EndpointGuardRun.lean).
+`EndpointPolynomial.scale_le` has only the sufficient direction.
+For positive masses choose a unit-box corner per coordinate attaining
+the full absolute sum. This would prove that replacing the collected
+scale preserves even a tight test, with no support enumeration.
+
+**Result v9.** [One-stage recovery](research/R20a.md#9-direct-recovery-for-one-stage)
+proves that the weak safety inequality at the minimum real launch
+radius is necessary and sufficient. `EndpointPolynomial.sharp`
+verifies the exact weight on positive masses. `OneStage.run` computes
+the packet on `q` alone; `verified` gives acceptance and linear size
+after expansion. `first_cell` applies at arbitrary depth and precision.
+Unlike the analytic-name theorem no name is supplied; this local
+result relies on the verifier's fifth-power condition. Higher-level
+coverage and an end-to-end binary clock remain separate.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of
