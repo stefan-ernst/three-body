@@ -30,6 +30,7 @@ import ThreeBody.PhaseExample
 import ThreeBody.PinnedTorus
 import ThreeBody.PlanetaryBlocks
 import ThreeBody.Prediction
+import ThreeBody.PredictionLaunch
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
@@ -89,6 +90,19 @@ open ThreeBody
 #print axioms BlockLearn.Slack.tube
 #print axioms BlockLearn.launch_error
 #print axioms BlockLearn.Cell.endpoint_error
+
+#print PredictionTarget.R16c
+#print PredictionTarget.Predicts
+#print PredictionTarget.Paid
+#print PredictionTarget.Constructs
+#check PredictionTarget.of_spatial_family
+#print axioms PredictionTarget.center_zero
+#print axioms PredictionTarget.relative
+#print axioms PredictionTarget.first_row
+#print axioms PredictionTarget.graph_transfer
+#print axioms PredictionTarget.interval_of_checks
+#print axioms PredictionTarget.of_local_family
+#print axioms PredictionTarget.of_spatial_family
 
 #print axioms TorusBlocks.fiber_iff
 #print axioms TorusBlocks.finite_fiber

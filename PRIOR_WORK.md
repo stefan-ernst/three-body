@@ -94,6 +94,28 @@ theorem needs the physical family, uniform analytic tubes and charts,
 TB-68's common approximants and TB-70's bit-level construction (TB-68
 comment 6501); a conditional implication will not discharge these.
 
+**Interface update before the launch proof.** [TB-70 `6228a99`](https://github.com/stefan-ernst/three-body/tree/6228a997d4b60ca296624aaa49ec074fe897845a/ThreeBody)
+now supplies `BlockLearn.launch_error` and `Promise.fit`, not a timed
+constructor. Match [TB-71 `Sun`](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/kam/SpatialKAM/Sun.lean)
+by a coordinate permutation and Haar null-set equivalence. Use
+`Spatial.change_bound` on the centered positions, then the difference
+of reciprocals, to transfer a fourth-power tube on the 21-dimensional
+exact graph to relative inputs. Pay separately for the integer-root
+rounding at the first learned row. No change of field or time units.
+
+**Conditional result.** [R16-integration](research/R16-integration.md)
+fixes the [closed statement](ThreeBody/PredictionTarget.lean).
+[`of_spatial_family`](ThreeBody/PredictionLaunch.lean) proves it from
+positive outer volume of ordinary references with countably budgeted
+local timed success. Precision-zero trial samples alone suffice for
+uniform real bounds **given acceptance**. The matched launch graph
+has displacement at most `(2+16/δ²)r` for relative displacement
+`r ≤ δ/16`. The [optional proof](kam/Prediction.lean) applies TB-71's
+actual `spatial_five_tori`. It still takes `Secular`, `Chart` and the
+local construction theorem. Neither CP's measure statement nor TB-70's
+first-row fit supplies this construction. The grid horizon
+`2^⌊B/5⌋` remains conditional; no R16d machine bound is proved.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
