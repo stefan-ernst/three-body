@@ -1,6 +1,8 @@
 module
 
 public import ThreeBody.EndpointSquare
+import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -254,5 +256,112 @@ theorem cost_length_ge_succ (e j : ℕ) :
   change 2 ^ M ≤ ((build quadratic e (j + 1)).cost c0).length
   rw [hcost]
   omega
+
+
+section CircuitDegree
+
+noncomputable section
+open Polynomial
+
+/-- The scalar quadratic polynomial `x + x²`. -/
+def quadP : Polynomial ℚ := X + X ^ 2
+
+theorem quadP_natDegree : quadP.natDegree = 2 := by
+  unfold quadP
+  rw [add_comm, natDegree_add_eq_left_of_natDegree_lt]
+  · simp
+  · simp
+
+/-- `N`-fold composition of `x ↦ x + x²`. -/
+def iterPoly : ℕ → Polynomial ℚ
+  | 0 => X
+  | n + 1 => quadP.comp (iterPoly n)
+
+theorem iterPoly_natDegree (n : ℕ) : (iterPoly n).natDegree = 2 ^ n := by
+  induction n with
+  | zero => simp [iterPoly]
+  | succ n ih =>
+    rw [iterPoly, natDegree_comp, quadP_natDegree, ih, pow_succ]
+    ring
+
+/-- A binary arithmetic expression over `ℚ` in one variable. -/
+inductive Expr where
+  | const (a : ℚ)
+  | var
+  | add (p q : Expr)
+  | mul (p q : Expr)
+
+namespace Expr
+
+def poly : Expr → Polynomial ℚ
+  | .const a => C a
+  | .var => X
+  | .add p q => poly p + poly q
+  | .mul p q => poly p * poly q
+
+def size : Expr → ℕ
+  | .const _ => 1
+  | .var => 1
+  | .add p q => size p + size q + 1
+  | .mul p q => size p + size q + 1
+
+/-- A circuit of `s` nodes has degree at most `2^s`. -/
+theorem natDegree_le_pow (e : Expr) :
+    e.poly.natDegree ≤ 2 ^ e.size := by
+  induction e with
+  | const a => simp [poly, size, natDegree_C]
+  | var => simp [poly, size, natDegree_X]
+  | add p q hp hq =>
+    have hmax := natDegree_add_le p.poly q.poly
+    have hsum : p.poly.natDegree + q.poly.natDegree ≤
+        2 ^ p.size + 2 ^ q.size := add_le_add hp hq
+    have hle1 : 2 ^ p.size ≤ 2 ^ (p.size + q.size) :=
+      Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) (Nat.le_add_right _ _)
+    have hle2 : 2 ^ q.size ≤ 2 ^ (p.size + q.size) :=
+      Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) (Nat.le_add_left _ _)
+    calc
+      (p.poly + q.poly).natDegree
+          ≤ max p.poly.natDegree q.poly.natDegree := hmax
+      _ ≤ p.poly.natDegree + q.poly.natDegree := max_le (Nat.le_add_right _ _) (Nat.le_add_left _ _)
+      _ ≤ 2 ^ p.size + 2 ^ q.size := hsum
+      _ ≤ 2 ^ (p.size + q.size) + 2 ^ (p.size + q.size) := add_le_add hle1 hle2
+      _ = 2 ^ ((p.size + q.size) + 1) := by
+        rw [pow_succ]
+        ring
+      _ = 2 ^ (size (.add p q)) := by simp [size]
+  | mul p q hp hq =>
+    have hprod := natDegree_mul_le (p := p.poly) (q := q.poly)
+    have hsum : p.poly.natDegree + q.poly.natDegree ≤
+        2 ^ p.size + 2 ^ q.size := add_le_add hp hq
+    have hle1 : 2 ^ p.size ≤ 2 ^ (p.size + q.size) :=
+      Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) (Nat.le_add_right _ _)
+    have hle2 : 2 ^ q.size ≤ 2 ^ (p.size + q.size) :=
+      Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) (Nat.le_add_left _ _)
+    calc
+      (p.poly * q.poly).natDegree
+          ≤ p.poly.natDegree + q.poly.natDegree := hprod
+      _ ≤ 2 ^ p.size + 2 ^ q.size := hsum
+      _ ≤ 2 ^ (p.size + q.size) + 2 ^ (p.size + q.size) := add_le_add hle1 hle2
+      _ = 2 ^ ((p.size + q.size) + 1) := by
+        rw [pow_succ]
+        ring
+      _ = 2 ^ (size (.mul p q)) := by simp [size]
+
+end Expr
+
+/-- Any arithmetic expression computing the `N`-fold quadratic iterate
+as a polynomial has at least `N` nodes. -/
+theorem circuit_size_ge (N : ℕ) (e : Expr) (h : e.poly = iterPoly N) :
+    N ≤ e.size := by
+  by_contra hlt
+  have hN : e.size < N := Nat.lt_of_not_ge hlt
+  have hdeg := e.natDegree_le_pow
+  rw [h, iterPoly_natDegree] at hdeg
+  have hstrict : 2 ^ e.size < 2 ^ N :=
+    Nat.pow_lt_pow_right (by norm_num : 1 < 2) hN
+  omega
+
+end
+end CircuitDegree
 
 end ThreeBody.EndpointCompression
