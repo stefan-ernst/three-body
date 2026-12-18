@@ -1288,6 +1288,77 @@ This specializes to finite, graph-constrained relations; it uses no
 converse barrier theorem or supplied flowpipe. No synthesis of short
 signs from disturbed reachability alone has been proved.
 
+**Learning all levels together, before implementation (TB-108, v12).**
+Fix depth, radius, order and a finite dictionary of rational weak
+signs in the two lifted states. Can one recover the least domains
+and links compatible with any passing positive DNF over these signs,
+without knowing rows, midpoints, the answer or a sign sample?
+
+* [Flanagan–Leino §2](https://cormacflanagan.com/papers/fme01.pdf)
+  and [Boogie Houdini](https://github.com/boogie-org/boogie/blob/master/Source/Houdini/Houdini.cs)
+  delete refuted conjuncts. [Horn-ICE §3](https://madhu.cs.illinois.edu/HornICELearning-OOPSLA18.pdf)
+  learns trees from Horn samples. [Eldarica's predicate abstraction](https://github.com/uuverifiers/eldarica/commit/12472f346e6ea9bf0933a048312b72f70d303658)
+  includes disjunctions of conjunctions and multiple premises. We need
+  exact completeness in the **positive** language of `Pass`, using
+  only existential decision bits, including on zero sets.
+* [Basu–Pollack–Roy, (3.3), Thm 5.1](https://arxiv.org/pdf/math/0603256)
+  bound realizable ternary signs including zeros. Use the explicit
+  sum (3.3) with `i=0`, ambient dimension 42, degree at least one;
+  collapsing zero with positive only decreases the count. This
+  external bound concerns pair patterns, not the 63-variable tests
+  priced separately by Basu Thm 2.27 above. No corresponding sign
+  count was located in the pinned Mathlib. The pinned spatial
+  ribbon proof above and R16-learn do not supply this saturation.
+
+Decision: start with empty tables. Use launch, nest, middle, base
+and double as positive rules. For a missing conclusion, refine the
+existential question one dictionary bit at a time, then add just
+the true signs as a row. Every positive DNF containing the required
+point contains this row. Charge a distinct realized pair pattern
+at its target level and kind. Room and output can then be checked
+on the least tables. Keep vocabulary generation, answer selection,
+the real solver and machine costs distinct from table recovery.
+
+**Exact answer selection, before implementation (TB-108).**
+The least-table theorem leaves one closed interval per output
+coordinate, possibly a singleton. Given only a height bound `b`
+on some passing answer, test each proposed value for upper and lower
+violations using the pinned top relation. A failed test cuts the
+remaining interval in half. [Wang–Pan, Problem 1.2a and §5](http://comet.lehman.cuny.edu/vpan/pdf/40863.pdf)
+and Schrijver, *Theory of Linear and Integer Programming*, Cor. 6.3a
+recover a bounded-denominator rational near a given rational. Here
+the nearby rational itself must be learned. [CPython Fraction](https://github.com/python/cpython/blob/3.13/Lib/fractions.py)
+uses convergents and semiconvergents for closest approximation.
+Pinned Mathlib `Real.exists_rat_eq_convergent` proves Legendre's
+strict criterion, without an index bound. No such selector located
+in the pinned three-body foundation. Decision: bisect to strictly
+less than `1/(2·2^(2b))`, use ordinary convergents of the signed
+dyadic midpoint, and bound their indices by the two-step Euclidean
+decrease. Test candidates exactly; no interior slack is assumed.
+
+**Eliminating the radius, before implementation (TB-108).** Use
+the same directional search, with one whole dictionary trial as
+a comparison. Global acceptance need not be monotone in radius.
+Instead compare with *each* hidden `b`-bit solution at this depth.
+For any safe radius between its radius and `2^b`, the same tables
+should pass at order `2b+1` by the §11 quarter bound. Thus failure
+of a complete trial at such a safe radius certifies a strict lower
+cut, whereas failure of the rational safety bound certifies a strict
+upper cut. This is the extra implication required to use the exact
+rational selection theorem above. Use no real search over radii,
+and charge rejected dictionary trials as well as successful ones.
+
+**Result v12.** [R20a §12](research/R20a.md#12-r20a-v--recovering-a-proof-from-its-vocabulary)
+proves recovery from an ungrouped vocabulary, including the radius
+and exact output cuts and a prefix interaction bound. The positive
+rule argument is a specialization of predicate abstraction, not a
+claim of a new generic Horn learner. The polynomial bound on pair
+patterns is external (Basu–Pollack–Roy (3.3), not just a fixed-degree
+asymptotic). The scan does not pay for producing the vocabulary,
+testing oversized lists or local compilation. The exact decisions
+and full machine price remain separate. R20a-v isolates the missing
+query-only generator.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of

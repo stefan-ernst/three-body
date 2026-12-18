@@ -45,6 +45,7 @@ import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
 import ThreeBody.EndpointRobustSize
+import ThreeBody.EndpointVocabulary
 import ThreeBody.BlockLaunchCost
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
@@ -237,6 +238,17 @@ open ThreeBody
 #print axioms EndpointDomain.Pass.middle_ball
 #print axioms EndpointDomain.Pass.disturbed
 #print axioms EndpointDiscovery.robust_size
+#print axioms EndpointDiscovery.Patterns.complete
+#print axioms EndpointDiscovery.Rounding.recover_ok
+#print axioms EndpointDiscovery.Patterns.success
+#print axioms EndpointDiscovery.Patterns.sound
+#print axioms EndpointDiscovery.Patterns.solve_cost
+#print axioms EndpointDiscovery.Patterns.Reads.transcript
+#print axioms EndpointDiscovery.Patterns.enlarge
+#print axioms EndpointDiscovery.Patterns.search_success
+#print axioms EndpointDiscovery.Patterns.recover
+#print axioms EndpointDiscovery.Patterns.shortest_cover
+#print axioms EndpointDiscovery.Patterns.uniform
 #print axioms EndpointDiscovery.noise_floor
 #print axioms BlockLearn.Binary.launch_cost
 #print axioms EndpointProbe.Pairs.locate

@@ -120,6 +120,14 @@ flow ball and the jet test. `middle_room` checks inclusion of graph
 balls at every level for every admitted start. `disturbances` requires actual signed
 cells, domain membership, room and terminal accuracy for arbitrary
 valid perturbations after each cell at a scale set by record length.
+`dictionary` recovers all levels and a rational answer from an
+ungrouped vocabulary of signs, with inclusion in every compatible
+passing ladder. `dictionary_price` bounds calls, tape width and
+the expanded result even for unsuccessful trials.
+`vocabulary` also recovers the radius and chooses order and depth.
+`vocabulary_size` relates the dictionary to the unrestricted minimum;
+`vocabulary_price` charges the complete prefix of decision requests,
+including retries, without a truthful-answer assumption for cost.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

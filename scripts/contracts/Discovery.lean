@@ -13,6 +13,7 @@ import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
 import ThreeBody.EndpointRobustSize
+import ThreeBody.EndpointVocabulary
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -351,6 +352,92 @@ theorem counterexample (q : Query) (x v : History)
   refine ⟨o,fun a => (ho a).trans (agrees a).symm,?_⟩
   filter_upwards [Mesh.obstruction q ⟨x,v,(arc ..).mpr h⟩ P] with n cost
   exact ⟨Mesh.linear q n,cost o ho⟩
+
+-- One list of possible inequalities, including arbitrary distractors.
+-- Neither the DNF rows nor the answer can occur as learner inputs.
+theorem dictionary (q : Query) (m : ℕ) (R : ℚ) (order : ℕ)
+    (ps : List Storage.SignPoly) (b fuel : ℕ) (o : Tape → Bool)
+    (ok : ∀ a, o (Signs.wire.put a) = true ↔ ∃ v, eval v a)
+    (enough : 2*(m+1)*(Patterns.realized ps).card < fuel)
+    (e : Data) (pass : Pass q e) (depth : e.stages.length-1 = m)
+    (rad : e.R = R) (deg : e.order = order)
+    (uses : ∀ t ∈ e.stages, ∀ r ∈ t.1 ++ t.2, ∀ p ∈ r, p ∈ ps)
+    (small : ∀ i, (e.answer i).num.natAbs ≤ 2^b ∧ (e.answer i).den ≤ 2^b) :
+    ∃ d, Patterns.solve ⟨m,R,order,ps⟩ q b fuel o = some d ∧ Pass q d ∧
+      predicts q d.answer ∧ d.stages.length = m+1 ∧
+      (∀ j ≤ m, ∀ x, domain d j x → domain e j x) ∧
+      (∀ j ≤ m, ∀ x y, link d j x y → link e j x y) := by
+  have truth : Signs.Answers o := fun a => (ok a).trans (agrees a)
+  let c : Patterns.Plan := ⟨m,R,order,ps⟩
+  have fit : Patterns.Fits c e := by
+    refine ⟨depth,rad,deg,fun k _ r hr => ?_⟩
+    unfold Patterns.field at hr
+    cases eq : e.stages[k.1]? with
+    | none => simp [eq] at hr
+    | some t =>
+      apply uses _ (List.mem_of_getElem? eq)
+      simp only [eq,Option.getD_some] at hr
+      split at hr
+      · exact List.mem_append_right _ hr
+      · exact List.mem_append_left _ hr
+  obtain ⟨hit,found,least⟩ := Patterns.success (c := c) (b := b) (fuel := fuel) truth enough fit pass
+    (fun i => ⟨(small i).1,(small i).2⟩)
+  refine ⟨_,hit,found,domains _ _ found,?_,?_,?_⟩
+  · simp [Patterns.candidate,Patterns.Plan.data,c]
+  · simpa only [Patterns.candidate,Patterns.depth,c] using least.dom
+  · simpa only [Patterns.candidate,Patterns.depth,c] using least.rel
+
+theorem dictionary_price :
+    ∃ W S : Polynomial ℕ, ∀ (c : Patterns.Plan) (q : Query) (b fuel : ℕ),
+      let k := (query.put q).length + ((Wire.rat.put c.R).length + (c.order+1 +
+        (c.m + (Storage.polyWire.list.put c.signs).length +
+          ((Wire.rat.indexed Storage.physical).put 0).length + fuel))) + 18*(4*(3*b+2)+7)
+      let n := fuel*(2*(c.m+1)+c.signs.length) + (18*(2*(2*(2*b+2)+2)+2*(3*b+2))+1)
+      Patterns.Reads (W.eval k) n (Patterns.solve c q b fuel) ∧
+      ∀ o, (query.put q).length + (Storage.recordWire.put
+        (Patterns.candidate c q o b fuel)).length ≤ S.eval k := by
+  refine ⟨Patterns.messages,Patterns.expanded,fun c q b fuel => ?_⟩
+  obtain ⟨tree,out⟩ := Patterns.solve_cost c q b fuel
+  refine ⟨tree,fun o => ?_⟩
+  have h := out o
+  rw [Request.checkWire,Wire.pair_len] at h
+  exact h
+
+-- No radius, depth, jet order, answer, grouping, or shortest length
+-- passed to the scan. Every earlier index and size cap is included.
+theorem vocabulary (q : Query) (v : ℕ → List Storage.SignPoly)
+    (n : ℕ) (o : Tape → Bool) (ok : ∀ a, o (Signs.wire.put a) = true ↔ ∃ z, eval z a)
+    (d : Data) (pass : Pass q d) (j : ℕ) (idx : j ≤ n)
+    (uses : ∀ t ∈ d.stages, ∀ r ∈ t.1 ++ t.2, ∀ p ∈ r, p ∈ v j)
+    (words : (Storage.polyWire.list.put (v j)).length ≤ n)
+    (size : (Storage.recordWire.put d).length ≤ n)
+    (fuel : 2*(d.stages.length-1+1)*(Patterns.realized (v j)).card < n) :
+    ∃ e, Patterns.scan q v n o = some e ∧ Pass q e ∧ predicts q e.answer := by
+  have truth : Signs.Answers o := fun a => (ok a).trans (agrees a)
+  obtain ⟨e,hit,good,_⟩ := Patterns.recover (v := v) truth pass (j := j) uses idx words size fuel
+  exact ⟨e,hit,good,domains q e good⟩
+
+theorem vocabulary_size (q : Query) (d : Data) (ok : Pass q d) :
+    let s := sInf {i | ∃ e, Pass q e ∧ (Storage.recordWire.put e).length = i}
+    ∃ e ps, Pass q e ∧ (Storage.recordWire.put e).length = s ∧
+      (∀ t ∈ e.stages, ∀ r ∈ t.1 ++ t.2, ∀ p ∈ r, p ∈ ps) ∧
+      (Storage.polyWire.list.put ps).length ≤ s :=
+  Patterns.shortest_cover ok
+
+theorem vocabulary_price (P : Polynomial ℕ) :
+    ∃ W N S : Polynomial ℕ, ∀ (q : Query) (v : ℕ → List Storage.SignPoly) (n : ℕ),
+      let k := (query.put q).length+n
+      Patterns.Reads (W.eval k) (N.eval k) (Patterns.scan q v n) ∧
+      (∀ o d, Patterns.scan q v n o = some d → (Storage.recordWire.put d).length ≤ S.eval k) ∧
+      ∀ (pay : Tape → ℕ), (∀ a, pay (Signs.wire.put a) ≤ P.eval (Signs.wire.put a).length) →
+      ∀ o, ∃ xs : List Signs.Formula,
+        (xs.map fun a => (Signs.wire.put a).length + 1 + pay (Signs.wire.put a)).sum ≤
+          N.eval k * (W.eval k + 1 + P.eval (W.eval k)) ∧
+        ∀ other, (∀ a ∈ xs, other (Signs.wire.put a) = o (Signs.wire.put a)) →
+          Patterns.scan q v n other = Patterns.scan q v n o := by
+  obtain ⟨W,N,S,h⟩ := Patterns.uniform
+  exact ⟨W,N,S,fun q v n => ⟨(h q v n).1,(h q v n).2,
+    fun pay rate o => (h q v n).1.transcript (pay := pay) (P := P) rate o⟩⟩
 
 end IntegerSigns
 
