@@ -176,6 +176,22 @@ chord reset estimates intrinsic derivatives from pairs of tested
 outputs; this correction instead removes the need for off-constraint
 derivatives in the discovery premise.
 
+**Result.** [R20c §§1–4](research/R20c.md) uses a real secant
+induction on the query ladder. The precision loss from narrowing
+the domains cancels in the ratio between the target label error
+and the bottom buffer. The rational correction fixes zeros but
+need not land on the zero set elsewhere. Only the residual response
+inside the kernel beyond the tangent needs separate width. In
+contrast to [R19d](research/R19d.md), these derivatives are proof
+data, not certified outputs. [§5](research/R20c.md#5-a-drifting-graph-at-arbitrary-accuracy)
+retains R16d's grid quantifiers by doubling the exact action and angle
+estimates and fitting the exact endpoints. The perturbation is not
+an output error. [Lean](ThreeBody/EndpointLadder.lean) checks the
+new reductions; analytic width and complexity are on paper. It is
+open whether a real size bound can replace residual width. These
+conclusions use neither the off-ladder estimates in R16g nor the
+arbitrary-date separators in R20b.
+
 ## TB-101 · Separation after frequency drift
 
 **Before implementation, 18 December 2026.** Can we dispense with
