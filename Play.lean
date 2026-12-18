@@ -43,6 +43,7 @@ import ThreeBody.ReturnChain
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.ReturnStrip
+import ThreeBody.ReturnTrace
 import ThreeBody.Scatter
 import ThreeBody.ShapeBlocks
 import ThreeBody.ShapeDrift
@@ -404,6 +405,9 @@ open ThreeBody
 #print axioms Survivor.packing
 #print axioms Survivor.rates
 #print axioms Survivor.clock
+#print axioms ReturnTrace.occupation
+#print axioms ReturnTrace.strip
+#print axioms ReturnTrace.staircase
 
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy

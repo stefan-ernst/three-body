@@ -23,6 +23,60 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-83 · A growing number of returns under the same law
+
+**Before implementation, 18 December 2026.** In [R18 v4 §6](research/R18-survivors.md)
+can we keep a positive conditional fraction for an unbounded minimum
+`k(T)`? The denominator includes every itinerary with the requisite
+alternations and a late inside witness. The fixed-`k` theorem gives
+no common lower constant.
+
+* [Manwadkar et al., §§2.3–4, 5.3 and Fig. 10](https://arxiv.org/html/2004.05475v2)
+  count scrambles and hierarchical excursions with **tsunami**.
+  Their mass choices, hierarchy threshold and duration cut differ
+  from our diameter crossings. A histogram dominated by short lists
+  supplies no bound conditional on long lists. [Meiss, §V.1, Lemma 1](https://arxiv.org/html/1501.04364v2)
+  relates mean transit counts to accessible volume for maps. It
+  explicitly distinguishes higher moments. We need control on
+  shrinking energy strips near escape, not only finite mean.
+* [Gorodetski–Kaloshin, introduction and Thm 2](https://arxiv.org/html/2610.25750)
+  distinguish full-volume final-motion questions from full Hausdorff
+  dimension in restricted models. Even an ambient null theorem such
+  as [Fleischer–Knauf 2.5](https://arxiv.org/pdf/1802.08564) for
+  collisions cannot be restricted to an incoming parabolic graph
+  by Fubini at a prescribed limiting speed of zero.
+* Pin `dcfa48c`: [AI1](foundation/three-body-lean/docs/drafts/final_motions.md)
+  controls distant legs; [AJ1](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  constructs finite-alphabet joins in compact tubes. [AL3](foundation/three-body-lean/docs/drafts/intrinsic_length.md)
+  prices a trajectory by integrated size; [AT5](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  can still charge linear physical time at negative energy.
+  [Six](foundation/three-body-lean/ThreeBody/SpaceFlyoutSix.lean)
+  supplies strict tests. Locally [Survivor](ThreeBody/Survivor.lean)
+  has no count variable and [ReturnChain](ThreeBody/ReturnChain.lean)
+  prices distortion only on prescribed families.
+
+**Decision.** Integrate diameter variation in a fixed annulus for an
+all-future count bound. Quantify the v4 lower construction with
+fixed-length joins and a moving comparison cut: exponential losses
+in `k` are affordable at logarithmic counts. To isolate what this
+misses, charge failed long-flight predictions to the two marginal
+parabolic sections, using flux rather than independence. Check the
+thin-strip and growing-count reductions in Lean. Do not assume an
+escape law on the limiting sections.
+
+**Result and comparison.** [R18 v5](research/R18-counts.md) proves
+on paper finite mean count by stopped annular variation and a
+conditional discovery lower bound `c exp(−Ck)` by quantitative
+transfer from a moving high section. Per-launch work is polynomial
+in `k+log T`, including rechecking. These estimates allow opposite
+answers about a uniform fraction even for abstract finite-mean
+populations. Resolving **R18-P** on ten-dimensional parabolic
+sections would give coverage tending to one for some growing
+minimum via two separate flux estimates. No ambient null theorem
+or measured histogram above supplies this hypothesis.
+[Lean](ThreeBody/ReturnTrace.lean) checks countable occupation,
+the normalized strip limit and a conditional diagonal argument.
+
 ## TB-81 · Physical-time survivors without an itinerary
 
 **Before implementation, 18 December 2026.** For a fixed open
