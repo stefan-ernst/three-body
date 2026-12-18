@@ -195,6 +195,14 @@ give this for Newtonian launches? A rational polynomial oscillator
 outside gravity needs exponential width despite linear growth.
 [Lean](ThreeBody/BitBlocks.lean) · [Comparison](PRIOR_WORK.md#tb-61--learning-blocks-from-their-starts).
 
+**TB-68 · From charts to common polynomials.** [R16-P](research/R16-P.md)
+proves the exact [constructor promise](ThreeBody/BlockPromise.lean)
+in Lean from uniform phase retractions, a bounded complex flow tube
+and tracking. One quadratic budget covers degree and log height.
+Use `Chart.mesh_promise` for R16c or `Chart.physical` for R16d.
+[Lean](ThreeBody/ChartPromise.lean) ·
+[Comparison](PRIOR_WORK.md#tb-68--from-two-analytic-radii-to-a-common-block-polynomial).
+
 **TB-63 · No frequency gap at full rank.** [R16a](research/R16a.md)
 proves the shared approximation on paper at R12 rank equality,
 including five frequencies with nonzero spin. Rational independence
