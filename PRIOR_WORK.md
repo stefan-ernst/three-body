@@ -190,6 +190,64 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Testing real derivatives at dyadic times
+
+**Before implementation, 18 December 2026.** [R16f](research/R16f.md)
+uses an approximately parallel connection on the residual bundle.
+Can real derivatives at just the doubling times replace that
+condition? Is the extra tangential control necessary for (P) when
+the mesh fills the analytic carrier quickly?
+
+* [Filbir–Mhaskar Thm 5.1](https://arxiv.org/pdf/1006.5123)
+  relates fill distance and sampling of diffusion polynomials on
+  manifolds. Here the functions include a composition with a short
+  time map on a possibly nonalgebraic carrier. Use a holomorphic
+  bound and its logarithm instead of a spectral cutoff. [Chebfun
+  `standardChop`](https://github.com/chebfun/chebfun/blob/7574c77680d7e82b79626300bf255498271a72df/standardChop.m)
+  chooses a tolerance-dependent truncation from computed coefficients;
+  it does not certify a long-time source identity from visited points.
+* [Figueras–Haro Prop 2.9](https://arxiv.org/pdf/2304.10205)
+  uses a translation parametrization. [Haro–Sandin Vidal Thm 3.4](https://arxiv.org/pdf/2403.18566)
+  corrects an approximate graph over a rotation using a hyperbolic
+  linear inverse. Neither is assumed in the finite source telescope.
+  [Gao §1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  shares curves over positive-volume sets, not the shrinking balls
+  of one ray. [Pinned AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  permits a computable real velocity, with no such derivative estimate.
+* [ReturnBoxes.product_error](ThreeBody/ReturnBoxes.lean) pays a
+  norm per factor. [ReturnConnection](ThreeBody/ReturnConnection.lean)
+  uses a small covariant derivative; [ChartDerivative](ThreeBody/ChartDerivative.lean)
+  and [ReturnPromise](ThreeBody/ReturnPromise.lean) start from complex
+  estimates. [R16a §5](research/R16a.md) assumes those estimates for
+  every duration. Real growth alone in [R14d](research/R14d.md)
+  does not supply the complex bound for general linear equations.
+
+**Decision.** On an analytic closure try one derivative order
+`ceil(n/log(n+2))` of the constrained response at dyadic durations,
+plus real polylogarithmic tangent growth. Compose local Taylor maps
+along at most `n+1` pieces, then use the *source* identity to bound
+the exact complex iterates and cocycle without a factor loss per
+step. Conversely, under fast mesh filling, norm the source defects
+of (P) and its finite differences by three-lines and Cauchy. Test
+whether a near return controls inverse tangents and recovers the
+transverse metric by averaging. Keep the general real-growth question
+separate from a converse with a filling hypothesis.
+
+**Result and recheck.** [R16g](research/R16g.md) establishes the
+real dyadic criterion on paper without a residual connection or
+translation. It is equivalent to (P) on a rapidly filled analytic
+closure. At rank equality this also recovers R16f's metric test.
+Unlike a spectral mesh bound, [the sampling estimate](ThreeBody/ReturnSampling.lean)
+prices the real-to-complex norm ratio of a source defect. Unlike a
+hyperbolic correction it uses [finite telescopes](ThreeBody/ReturnSource.lean)
+with no long inverse. [R19c](research/R19c.md) probes physical endpoints
+of a real relation; here finite differences of (P) on all 21 axes
+transfer the ambient derivative using the known real polynomial bound.
+The resulting tubes also meet [R20b §6](research/R20b.md#6-exact-constraints-and-a-fixed-launch);
+the non-dyadic witnesses there follow from the dyadic derivative
+hypothesis together with (T). No cited result derives either it or the
+polylogarithmic tangent estimate from TB-98's given real bound.
+
 ## TB-98 · Comparing nearby Newtonian returns
 
 **Before implementation, 18 December 2026.** [R16 §§1,3,6–8](research/R16.md)

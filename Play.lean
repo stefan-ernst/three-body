@@ -58,6 +58,8 @@ import ThreeBody.ReturnBoxes
 import ThreeBody.ReturnChain
 import ThreeBody.ReturnConnection
 import ThreeBody.ReturnPromise
+import ThreeBody.ReturnSampling
+import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
@@ -471,6 +473,17 @@ open ThreeBody
 #print axioms Chart.ambient_at
 #print axioms Chart.common_at
 #print axioms Chart.return_promise
+#print axioms ReturnSource.sweep
+#print axioms ReturnSource.state
+#print axioms ReturnSource.response
+#print axioms ReturnSource.pieces
+#print axioms ReturnSource.Vanishes.small
+#print axioms ReturnSource.from_jets
+#print axioms ReturnSampling.inside
+#print axioms ReturnSampling.disk
+#print axioms ReturnSampling.norming
+#print axioms ReturnSampling.uniform_return
+#print axioms ReturnSampling.average
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common
