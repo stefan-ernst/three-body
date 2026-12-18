@@ -144,6 +144,19 @@ small velocity perturbation and rejecting a larger one, a sign change
 and a mass change. No claim of resolving arbitrarily close launches
 at unbounded precision from a fixed candidate.
 
+**Outcome.** [R16-replay v1](research/R16-replay.md) gives the format,
+commands, measurements and trust boundary. Lean proves
+[`Collect.replay_eq` and `reuse_checked`](ThreeBody/BlockReplay.lean)
+for arbitrary depth-zero arrays and for retargeting after acceptance
+at any depth, respectively. The signed unit replays passed in 221.41
+and 207.14 seconds; the turn artifact is byte-identical to TB-88's Go
+output. Native replay checks data rather than elaborating source; file
+decoding and execution remain trusted. The local batch exercised a
+velocity change, two dates and rejection outside the reuse conditions.
+Unlike a step enclosure or disk tail this consumes an already finite
+two-time residual. Reuse buys readouts inside the verified budget;
+it does not prove a uniform spatial approximation across a large grid.
+
 ## TB-86 · One affordable spatial block
 
 **Before implementation, 18 December 2026.** Can one launch supply a

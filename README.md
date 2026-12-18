@@ -26,8 +26,9 @@ in grid depth, date length and precision. [R16d](research/R16d.md)
 extends the date range to `exp(c 2^(B/m))` on paper.
 
 **Try a spatial forecast:** [Go commands and two copyable launches](cmd/predict/README.md).
-Predict all 18 coordinates on one signed unit block and replay the
-certificate separately. This bounded trial can return inconclusive.
+Predict all 18 coordinates on one signed unit block. [Replay the
+certificate or reuse it across dates and nearby launches](research/R16-replay.md).
+This bounded trial can return inconclusive.
 
 **Rotating variations:** [Short extensions with a fresh launch condition](paper/interval-reset.pdf).
 For motion with three independent distance frequencies in space,

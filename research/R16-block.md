@@ -14,11 +14,11 @@ for the whole interval even though only the endpoint is requested.
 
 This is a paper derivation with a reproducible arithmetic witness.
 [BlockCheck.sound](../ThreeBody/BlockCheck.lean#L154-L174) is proved in
-Lean. The specialization and execution below are **not a Lean replay**
-of this instance. TB-85 needs an efficient equivalent evaluation of the
-same Boolean for portable replay. TB-88 needs the bounded Go producer
-and independent comparison. Neither an R16c grid membership test nor
-a speed advantage over numerical propagation follows.
+Lean. The original calculation below was external. **Follow-up:**
+[TB-85](R16-replay.md) proved equivalence and replayed this instance
+in Lean. [TB-88](../cmd/predict/README.md) gives the Go producer and
+independent comparison. Neither an R16c grid membership test nor a
+speed advantage over numerical propagation follows.
 
 ## 1. Query and physical scale
 

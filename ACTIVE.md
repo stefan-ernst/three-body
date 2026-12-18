@@ -319,7 +319,10 @@ gives a launch-only proposal for about 43° of inner orbital motion
 at `p=32`. The [integer check](research/r16_block.py) passes on one
 unit block. [TB-88's Go predictor](cmd/predict/README.md) produced
 this forecast and a second spatial one at `T=-13/16`. Both passed
-[TB-85's independent Lean replay](ThreeBody/BlockReplay.lean).
+[TB-85's independent Lean replay](research/R16-replay.md). A third
+configuration with different masses and a tilted velocity passed at
+`T=-1`. [reuse_checked](ThreeBody/BlockReplay.lean) lets nearby launches
+and other same-direction dates share a single residual check.
 
 **TB-66 · After frequency drift.** [R16d](research/R16d.md) extends
 the date scale to `exp(c 2^(B/m))` on paper. A finite Birkhoff
