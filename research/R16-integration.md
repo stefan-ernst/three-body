@@ -3,7 +3,8 @@
 [Register](../RESEARCH.md) · [R16c](R16c.md) · [R16d v2](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem)
 
-**TB-73, [version 1, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).** Can the real planetary family,
+**TB-73, version 2, 18 December 2026** · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
+Can the real planetary family,
 uniform local approximation and a finite verifier yield an unconditional
 Lean theorem for exact rational launches? The closed proposition is
 [`PredictionTarget.R16c`](../ThreeBody/PredictionTarget.lean).
@@ -20,21 +21,24 @@ fixed fraction works for **all** rational `|T| ≤ 2^⌊B/5⌋` and all
 natural `p`. One ordinary solution on the entire real interval witnesses
 all answers, including both endpoints and zero.
 
-`Tape.input` contains the masses, the two position and two velocity
-differences from body zero, `T` and `p`. `index` orders the entries
-by kind, planet and coordinate. `center_zero` and `relative` check
-the conversion to `BlockCheck.Query`. Each natural is little-endian
-binary with a terminator; rationals use a sign and the reduced magnitude
-and denominator. `Tape.certificate` lists widths, boundary vectors,
-layer matrices, powers, budgets and answer, never the `2^n` addresses.
-`Paid` charges the two finite-alphabet TM2 runs and the lengths of
-the input, certificate and readout against
-`Q(B + length(Tape.rat T) + p + 1)`. The second machine must implement
-`BlockCheck.check` on every encoded candidate, even on rejection.
-`B`, budgets selected by the proof, torus parameters and the successful
-subset are absent from the input. This is a promise bound. It requires
-a cost proof for the actual program; the bound alone does not specify
-its search strategy.
+Version 2 uses [TB-70's binary wires](../ThreeBody/BlockWire.lean)
+and **one** TM2 in place of the two independent tapes in v1. Its input
+is the masses, exact centered rational positions and velocities, signed
+rational `T` and unary `p`. The grid is indexed by relative coordinates;
+`center_zero` and `relative` prove that the supplied launch is centered
+and the grid coordinates can be recovered by subtraction. The theorem
+prices the centered launch **as input**. No binary preprocessing of a
+different relative-coordinate tape is assumed. `B`, torus data, budgets
+and the successful subset are absent from the tape.
+
+`Algorithm` requires a [binary trial implementation](../ThreeBody/BlockMachine.lean)
+on all queries and indices. Rejection restores the frame for the
+scheduler; acceptance halts with the entire `Candidate`, including
+all 18 outputs. `Paid` requires the first passing trial and charges
+machine steps, input length and the sum of all candidate lengths
+through acceptance against `Q(B + dateBits(T) + p + 1)`. The date
+size is the binary size of the reduced numerator magnitude and
+denominator plus one. No intervening state array is a machine input.
 
 ## Checked implications
 
@@ -48,17 +52,16 @@ its search strategy.
    `(2 + 16/δ²)r` in the 21-dimensional sup norm. This includes all
    reciprocal edges. The clearance is extracted pointwise from the
    graph norm and grouped by an integer bound.
-2. [Grid](../ThreeBody/PredictionGrid.lean). `Constructs` asks for a
-   paid passing certificate at each query when the **exact graph**
-   distance times `max(1,|T|)^4` is below a fixed radius. At `p=0`
-   also bound the 21 rational trial samples at `|T|` by an integer `C`.
-   A countable list of such plans may cover a positive-volume set.
-   `select_box` fixes one plan and one integer translate of the unit
-   box on an outer-positive subset. `PlanetaryBlocks.grid_theorem`
-   applies with base `23/20`: its fifth power exceeds two and its
-   fourth power is less than two. `mem_mesh` proves both directions
-   of membership in the **full** exact mesh. The resulting fraction
-   counts launches, not representations of unreduced fractions.
+2. [Grid](../ThreeBody/PredictionFamily.lean). The v1 fourth-power
+   transfer theorem does not by itself give the tracking estimate
+   after linear drift. `of_horizons` uses `PlanetaryBlocks.fraction`
+   directly at displacement `≤ 2⁻ᴮ`. Fix an integer unit cube, an
+   integer confinement bound and a starting depth by countable cover.
+   No measurable choice of torus, chart or approximant is required.
+   The fraction is the real outer volume of the selected class in the
+   unit cube. [The rational mesh](../ThreeBody/PredictionGrid.lean)
+   counts distinct launches including those with reduced denominators.
+   The predicate counted at each corner includes all dates and precisions.
 3. [Interval](../ThreeBody/PredictionInterval.lean). Apply
    [TB-69](R16-check.md) at the two rational endpoints. The ordinary
    domain contains the interval, and `Clip.maximal` gives a single
@@ -70,38 +73,79 @@ its search strategy.
    and the gaps are at least `1/(C+1)`. Uniqueness identifies every
    independently checked readout with this motion. The final error
    is Euclidean in 18 coordinates, not a component tolerance.
-4. [First learned row](../ThreeBody/PredictionLaunch.lean). Separately,
-   given `BlockLearn.Promise`, exact initialization of the mathematical
-   mesh and `‖z 0‖ + 2⁻ˢ ≤ 2^box`, `first_row` applies
-   [TB-70](https://github.com/stefan-ernst/three-body/tree/6228a997d4b60ca296624aaa49ec074fe897845a/ThreeBody)'s
-   `launch_error` and `Promise.fit` to the computed start. For each
-   duration and component **one** functional works at every launch
-   rounding depth `bits ≥ s`, with value error `≤ 2⁻⁴ˢ` against the
-   flow **from the rounded start**. Propagation to the exact launch
-   still needs a derivative estimate.
+4. [First acceptance](../ThreeBody/PredictionCells.lean). The successful
+   index used in the existence proof may be later than the answer.
+   Compare the signed trace of the ordinary arc from `BlockCheck.sound`
+   to each exact lifted IVP on the theoretical mesh. Uniqueness on the
+   compact union of the two path images suffices. The last cell may
+   be partial, including a zero-length prefix or the full final unit.
+   Thus an integer bound `C` on the lifted cells bounds the ordinary
+   graph at the requested date. `trial_of_arc` reverses the tracking
+   estimate to bound **any** passing trial's samples by `C+1`. Step 3
+   then gives a real graph bound `C+2`. This induction is in `Prop`.
+
+## From two signed flows to one polynomial
+
+[`RealTubes`](../ThreeBody/PredictionPhysical.lean) concerns exactly
+two directions, independent of date and precision. At graph displacement
+`≤ L/2ᴮ`, fix the input box exponent `k` before the dyadic step depth
+`d`. Choose `R = 2ᵏ+1`; `Cell.depth` makes both signed steps safe.
+Set `n = d+⌊B/5⌋`, `H = 2ⁿ/2ᵈ`. Since `H⁵ ≤ 2ᴮ`, tracking
+`2ᵐ H/2ᴮ` fits [TB-68](R16-P.md)'s `2ᵐ/H⁴` clearance. The physical
+assumption includes this tracking inside `Chart.Tubes`.
+
+[`RealFlow`](../ThreeBody/PredictionMotion.lean) requires true
+solutions in cell time from every start at distance at most
+`2^(-(n+1)²)` from a mesh point. Their integer samples must be the
+same real maps as in the complex tube. Uniqueness gives transport
+on the mesh. The complex Lipschitz bound `2^(3n+2m+1)` keeps the
+images of the much smaller learner balls within that restart radius,
+so uniqueness also proves composition there. On the box of radius `R`
+the step-scaled speed is at most `1/20` by `Cell.Safe`. The mean
+value estimate up to first exit pays less than the one-unit margin.
+This proves `Cell.Motion` without a separate bound on the paths.
+
+[`Restart.nearby`](../ThreeBody/PredictionTubes.lean) takes `t ≥
+(inputSize+4)²`, `u=t⁴`, reserve `t²`. For all sufficiently large `B`,
+`(n+1)² ≤ t`. [TB-74](R16-cell.md)'s `Cell.learner` supplies both
+`Analytic` and `Variation` on the same data. Its quadratic `P` is
+fixed before launch and order. [The range estimates](../ThreeBody/PredictionRange.lean)
+use `P(n+4t⁴) ≤ 25 P(1)t⁸ ≤ t⁹` and `80t⁴+1 ≤ t⁹`.
+Both `J ≤ 2^(7n+4m+8)` and a jet bound `2^(a(n+1))` fit `2ᵗ`
+eventually for fixed `a,m`. Hence `Uniform.Horizon` has the same
+exponents `9,2` at every reference, even with different thresholds.
+
+[Cost](../ThreeBody/PredictionCost.lean). For a fixed cube and mass
+scale choose `h` bounding the mass height and log box size. Reduced
+dyadic denominators divide `2ᴮ`; the centered components have height
+at most `3B+5h+4`. `Fixed.promised` reindexes [TB-70](R16-learn.md)'s
+height parameter. `paid_search` identifies the first index in the
+time and cumulative serialization theorems, adds the input charge
+and substitutes `3X+5h+4` in their sum. The resulting single polynomial
+is fixed before `B`. The uniform search theorem does not implement
+the body of a trial.
 
 ## What would finish the proof?
 
 [The optional bridge](../kam/Prediction.lean) applies the actual
 [TB-71 `spatial_five_tori`](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/kam/SpatialKAM.lean).
-`of_planetary_chart` chooses the rational mass scale via that theorem,
+`of_planetary_flows` chooses the rational mass scale via that theorem,
 obtains ordinariness at time zero from `Physical.motion`, and invokes
-`of_spatial_family`. Two obligations remain:
+the signed-flow reduction. Its outstanding inputs are:
 
 - **Planetary data.** Supply a matching `Secular` and `Chart` for
   the spatial moving-Sun problem. See [TB-71's precise missing lemma](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md#the-missing-spatial-lemma).
   The abstract theorem imported from LeanPool is insufficient by itself.
-- **`construct`.** For all sufficiently small rational scales, cover
-  the phases of physical five-tori by countably many `Constructs`
-  budgets. Derive a uniform complex restart tube and retractions for
-  the **undamped** signed field (R16d), with both derivative and
-  short-cell bounds. TB-68 must give the `BlockLearn.Promise` polynomials
-  for all starts together, with uniform degree and log height. TB-70
-  must turn these mathematical witnesses into accepted repaired cores,
-  including the sample bound, and prove the machine runs and cost.
-  The sampled trial bound is a proof obligation on returned data,
-  not an additional trajectory input. The adaptive call bound alone
-  does not price arithmetic, compilation or verification.
+- **`RealTubes`.** Construct the retractions, tracking, bounded complex
+  extensions and real signed IVPs for the undamped field at the physical
+  five-tori. This includes starts off the reciprocal graph.
+- **`JetLaw` (TB-75).** Derive the [coefficient-norm estimates](../ThreeBody/BlockReference.lean)
+  including backward transport and the diagonal inverse for the true
+  cell jets with a fixed exponential bound. Endpoint error alone is
+  insufficient.
+- **`Algorithm`.** Implement `Binary.Engine.Trial` with a polynomial
+  step bound, including verification and readout. The known operand
+  and output sizes do not prove this.
 
 The conditional horizon here is `2^⌊B/5⌋`. Neither this horizon nor
 the longer R16d bound has an unconditional Lean prediction proof.

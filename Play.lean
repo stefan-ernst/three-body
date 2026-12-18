@@ -32,7 +32,7 @@ import ThreeBody.PhaseExample
 import ThreeBody.PinnedTorus
 import ThreeBody.PlanetaryBlocks
 import ThreeBody.Prediction
-import ThreeBody.PredictionRange
+import ThreeBody.PredictionPhysical
 import ThreeBody.PrefixInverse
 import ThreeBody.PowerLogDFT
 import ThreeBody.PowerCertificate
@@ -250,6 +250,20 @@ open ThreeBody
 #print axioms PredictionTarget.Cells.arc_bound
 #print axioms PredictionTarget.quadratic_budget
 #print axioms PredictionTarget.of_horizons
+#print PredictionTarget.Window
+#print PredictionTarget.Restart
+#check PredictionTarget.of_tubes
+#print axioms PredictionTarget.cell_range
+#print axioms PredictionTarget.Restart.nearby
+#print axioms PredictionTarget.of_tubes
+#print PredictionTarget.RealFlow
+#print PredictionTarget.RealTubes
+#print PredictionTarget.JetLaw
+#check PredictionTarget.of_real_tubes
+#print axioms PredictionTarget.unit_bound
+#print axioms PredictionTarget.RealFlow.motion
+#print axioms PredictionTarget.RealTubes.restart
+#print axioms PredictionTarget.of_real_tubes
 
 #print axioms TorusBlocks.fiber_iff
 #print axioms TorusBlocks.finite_fiber

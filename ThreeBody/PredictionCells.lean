@@ -14,7 +14,7 @@ even if the winning trial uses a different partition and different cores. -/
 namespace ThreeBody.PredictionTarget
 open BlockArc BlockCheck Spatial Spatial.Clip Set
 
-private theorem smooth (m : Body → ℝ) (a : ℝ) :
+theorem smooth_field (m : Body → ℝ) (a : ℝ) :
     ContDiff ℝ 1 (fun z : Z => a • field m z) := by
   change ContDiff ℝ 1 ((fun _ : Z => a) • field m)
   apply contDiff_const.smul
@@ -27,7 +27,7 @@ private theorem smooth (m : Body → ℝ) (a : ℝ) :
     split <;> fun_prop
   · simp only [field,pos,BlockArc.vel]; fun_prop
 
-private theorem unique_cell {f : Z → Z} (hf : ContDiff ℝ 1 f)
+theorem unique_cell {f : Z → Z} (hf : ContDiff ℝ 1 f)
     {z w : ℝ → Z} {u : ℝ} (hu : 0 ≤ u)
     (dz : ∀ s ∈ Icc 0 u, HasDerivAt z (f (z s)) s)
     (dw : ∀ s ∈ Icc 0 u, HasDerivAt w (f (w s)) s)
@@ -64,7 +64,7 @@ private theorem Cells.bound (cells : Cells q n d z R) {t : ℝ} (ht : 0 ≤ t)
       ‖y (i+u)‖ ≤ R ∧ (u = 1 → y (i+u) = z (i+1)) := by
     obtain ⟨w,hw,hw',dw⟩ := cells.2 i hi
     have eq : y (i+u) = w u := by
-      apply unique_cell (smooth q.input.m ((q.σ / 2^d : ℚ):ℝ)) (z := fun s => y (i+s)) hu.1
+      apply unique_cell (smooth_field q.input.m ((q.σ / 2^d : ℚ):ℝ)) (z := fun s => y (i+s)) hu.1
       · intro s hs
         have ds := dy (i+s) ⟨add_nonneg (by positivity) hs.1,
           (add_le_add_right hs.2 _).trans endpt⟩

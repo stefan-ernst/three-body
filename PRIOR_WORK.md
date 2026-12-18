@@ -160,6 +160,31 @@ unit-cell normalization used above. Use `Chart.mesh_le` with equality
 in the horizon exponent. Neither result supplies `Form.Local` or
 constructs the complex tubes for the planetary family.
 
+**Real-flow reduction before implementation.** `Chart.Tubes.agrees`
+identifies a complex map with a real function only; it contains no ODE.
+Request one actual solution through the horizon from each real start
+in the chart tube, in cell time for each of the two signs. Use
+`Tubes.flow_lip` to keep the restarted point inside the same domain
+of realization and the compact-image uniqueness argument above to
+derive composition. `Cell.Safe.small` and `CellLie.eval_box` bound the
+step-scaled speed by `1/20` up to first exit from `R`. Apply Mathlib's
+convex derivative estimate and the closed-interval induction used in
+[`BlockArc.continuation`](ThreeBody/BlockArc.lean) to get the missing
+cell bound from `2^box + 1 ≤ R`. This should leave a physical premise
+independent of precision, setup and requested date, and a separate
+coefficient-norm lemma (TB-75).
+
+**Version 2 result.** [`of_real_tubes`](ThreeBody/PredictionPhysical.lean)
+and the optional `of_planetary_flows` now check this reduction. The
+physical family need only realize each sign on balls of radius
+`2^(-(n+1)²)` in addition to `Chart.Tubes`. `RealFlow.motion` supplies
+the real cell and composition hypotheses. `Cell.learner` handles (P),
+the local polynomials and variations but not the `JetLaw` estimates.
+The grid proof uses `r=9`, search exponent `2` and height `3B+5h+4`
+for fixed `h`; `paid_search` uses TB-70's first accepted binary output.
+The required `Engine.Trial` witness, physical tubes, `JetLaw` and
+TB-71 data are still missing. See [the proof map](research/R16-integration.md).
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,
