@@ -66,6 +66,10 @@ shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix
 ladder and arbitrary joins. The normal coordinates and application to
 the Newtonian monomial rows are on paper.
+For R20a-drift it also checks confinement between iterates,
+phase transport, the quartic angle from the reduced action estimates,
+integer clock misses and the whole-shell degree implication.
+The invariant curve argument is a paper dependency.
 [TidalClock](contracts/TidalClock.lean) requires the finite-launch phase
 coefficient from scalar differential inequalities, including the two
 oscillating moments. For returns it also checks the mode estimate with
