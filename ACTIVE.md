@@ -24,11 +24,19 @@ we avoid fitting every phase when their rates vary?
 [Lean soundness](ThreeBody/EndpointRelation.lean) ·
 [Comparison](PRIOR_WORK.md#tb-91--endpoint-relations-on-the-launch-constraints).
 
+**TB-96 · One endpoint branch.** [R19a](research/R19a.md) selects
+a regular germ from the launch, a guard scale and one of ten shears.
+The paper construction works on the ordinary domain, but the number
+of spatial modes can grow exponentially in duration. Can we compute
+the guard and local derivatives without resolving a whole phase box?
+[Lean reductions](ThreeBody/EndpointChart.lean) ·
+[Comparison](PRIOR_WORK.md#tb-96--select-a-single-endpoint-chart).
+
 **TB-93 · Endpoint generating functions.** [R19](research/R19.md)
 rules out a finite atlas of connected regular sheets on the whole
 ordinary domain even at `T=32`. On `N` rational launches one type II
-sheet needs at least `N−10` auxiliary variables. Can the launch
-select a small germ without constructing the atlas?
+sheet needs at least `N−10` auxiliary variables. This counts an
+expanded atlas; the R19a selector uses the launch as part of its label.
 [Lean reduction](ThreeBody/EndpointIndex.lean) ·
 [Comparison](PRIOR_WORK.md#tb-93--stationary-elimination-at-the-two-ends).
 
