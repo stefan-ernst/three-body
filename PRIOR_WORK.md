@@ -226,6 +226,17 @@ implicit starts and use a growing error tube for continuation.
 Prove the rational search and both implications in Lean. No
 polynomial size bound is expected for expanded substitution.
 
+**Result and recheck.** [R20f](research/R20f.md) proves both
+directions and the common physical limit in [Lean](ThreeBody/EndpointSearch.lean).
+There is one additive even-power polynomial per lifted coordinate.
+They control all starts without evaluating intermediate states.
+Unlike the checkpoint comparison, the short Jacobian estimate
+is only used to price the error; the physical proof establishes
+continuation. Unlike [R16j](research/R16j.md), the search requires
+no covering rate or response bound. The independent contract
+requires an actual first accepted trial and all requested precisions.
+No running-time estimate follows from counting substitutions.
+
 ## TB-112 · Recovering a carrier from a pinned graph
 
 **Before implementation, 18 December 2026.** Can the static tubes

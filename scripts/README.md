@@ -31,7 +31,10 @@ python3 scripts/regression.py
 The main suite includes `Grid` and [Endpoints](contracts/Endpoints.lean).
 The latter requires all four endpoint verifiers, including the algebraic
 constraint check, to give existence, uniqueness and joint position/velocity
-accuracy on the signed interval. [Rigidity](contracts/Rigidity.lean)
+accuracy on the signed interval. For R20f it also checks the executable
+search against the Cartesian equations in both directions, including
+the first passing trial and accuracy for one motion at every precision.
+[Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also
 checks the signed physical translation law from a constrained
