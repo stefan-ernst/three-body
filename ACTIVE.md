@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-100 · Derivatives from real endpoint pairs.** [R19c](research/R19c.md)
+replaces R19b's time arrays with R20a relations. The launch and
+18 small shifts suffice for one certified Jacobian when the two-copy
+tests pass. Can admissible probes replace the full frame on a
+constraint with exponential transverse growth?
+[Lean reductions](ThreeBody/EndpointProbe.lean) ·
+[Comparison](PRIOR_WORK.md#tb-100--endpoint-derivatives-from-real-pairs).
+
 **TB-98 · Comparing nearby returns.** [R16f](research/R16f.md)
 uses the Newtonian clock and a one-step transverse metric estimate
 to compare different starts. At rank equality this gives one
@@ -45,8 +53,8 @@ we avoid fitting every phase when their rates vary?
 **TB-99 · One phase for a whole launch cell.** [R19b](research/R19b.md)
 projects both ends together. On a positive fraction of R16e cells
 the paper proof obtains a uniform Hessian bound and polynomial work
-through `|T|≤2^⌊B/5⌋`. Can one certify the needed local data at one
-date without first learning a compressed history?
+through `|T|≤2^⌊B/5⌋`. [R19c](research/R19c.md) supplies the
+local data without first learning a compressed history.
 [Lean reductions](ThreeBody/EndpointCell.lean) ·
 [Comparison](PRIOR_WORK.md#tb-99--a-common-endpoint-phase-on-a-launch-cell).
 
