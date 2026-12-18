@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-101 · One future departure.** [R20b](research/R20b.md)
+uses a single violated polynomial test to exclude a start from a
+doubling domain. The paper proof gives endpoint-only construction
+through `exp(c 2^(B/m))` on the R16d grid and under the fixed-launch
+hypotheses of R16f. Can the proof dispense with non-dyadic witnesses?
+[Lean separation](ThreeBody/EndpointPeak.lean) ·
+[Exact leaf](ThreeBody/EndpointLeaf.lean) ·
+[Comparison](PRIOR_WORK.md#tb-101--separation-after-frequency-drift).
+
 **TB-100 · Derivatives from real endpoint pairs.** [R19c](research/R19c.md)
 replaces R19b's time arrays with R20a relations. The launch and
 18 small shifts suffice for one certified Jacobian when the two-copy
@@ -37,8 +46,8 @@ polynomial growth alone force enough regularity for prediction?
 constructs local start domains and endpoint relations from launch.
 The paper proof gives polynomial work through `|T|≤2^⌊B/5⌋` on a
 positive fraction of the R16c grid without time arrays. Powers of
-slowly drifting normal coordinates control the extra points. What
-replaces them when a symplectic pair remains?
+slowly drifting normal coordinates control the extra points. R20b
+replaces them with tests on a whole analytic tube.
 [Lean soundness](ThreeBody/EndpointDomain.lean) ·
 [Comparison](PRIOR_WORK.md#tb-97--discovering-the-domains-of-a-doubling-proof).
 
