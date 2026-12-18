@@ -3,8 +3,26 @@ package main
 import (
 	"io"
 	"math/big"
+	"os"
+	"strings"
 	"testing"
 )
+
+func TestWrongMethodAtLongDate(t *testing.T) {
+	read := func(path string) string {
+		raw, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return strings.TrimSpace(string(raw))
+	}
+	launch := read("../predict/testdata/turn.launch")
+	record := read("../arcforecast/turn8.state")
+	err := run(io.Discard, launch, strings.Replace(record, "Cheb.1", "R16.1", 1))
+	if err == nil || !strings.Contains(err.Error(), "unit block") {
+		t.Fatal("long forecast with a unit-block tag", err)
+	}
+}
 
 func TestComparisonGuards(t *testing.T) {
 	m := [3]*big.Rat{big.NewRat(1, 2), big.NewRat(1, 8), big.NewRat(1, 4)}

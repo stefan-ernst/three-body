@@ -23,6 +23,58 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-90 · One longer arc against direct propagation
+
+**Before implementation, 18 December 2026.** Can the original TB-88
+turn launch reach `T=8,p=32` in a single global coefficient solve?
+[TB-85](research/R16-replay.md) reuses a verified kernel only inside
+its horizon. Here that ends at one. At [dcfa48c](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialFormula.lean#L48-L70)
+disk evaluation charges the inverse clock; the [validated solver](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/checks/src/validated_three_body.py#L298-L321)
+certifies a tube per step. [Macomber et al. §§1.2–1.3](https://cdn.techscience.cn/files/CMES/2016/v111n1/cmes.2016.111.029.pdf)
+integrate Chebyshev acceleration twice from launch; [OrbitAR7](https://github.com/OrbitAR7/PicardChebyshevNRHO.jl/blob/cbd5bbdf857a6fc9d9c522b3a6249ffe0372863f/src/mcpi.jl)
+carries a restricted state across segments. Use one global Picard
+iteration scheme, no restart. It encodes the intervening arc and
+evaluates trial polynomials at nodes. This is a validation baseline
+for full-state prediction, not a sublinear time algorithm. Test exact
+coefficient residuals instead of iteration differences. As in
+[CappedDate.verify](ThreeBody/CappedDate.lean#L89-L134), use first exit;
+here use a moving tube and physical Cartesian acceleration.
+
+**Derivation.** For exact initial positions and velocities, total mass
+≤3/4, require per-component kinematic and acceleration residuals and
+`w²|xj−xi|²−1` bounded by `e=2^-88` in Chebyshev coefficient one-norm.
+Use `w³` in the proposed force, `w(0)>0`, `‖w‖₁≤9/8`. Thus the
+trial gaps exceed 7/8 and replacing `w³` by the physical factor changes
+each pair force per unit mass by ≤`2e/(7/8)²`. In maximum body
+Euclidean position error or one third velocity error, radius 1/16
+leaves gaps ≥3/4 on each joining line. The inverse-cube vector field
+has derivative norm `2/r³`, giving acceleration Lipschitz constant
+`4(3/4)/(3/4)³ < 9` and scaled system constant 3. Scaled residual
+≤`2e`; error ≤`2e(exp(24)−1)/3 < 2^-52`, preventing first exit
+or collision. Floor each output at 36 bits; even joint rounding
+plus the tube fits `2^-32`. Paper implication and Go arithmetic,
+not a new Lean replay.
+
+**One bounded comparison.** Same [turn](cmd/predict/testdata/turn.launch),
+`T=8,p=32`. One 256-degree, 224-bit trial, 80 whole-arc updates.
+Require the exact tests, save the forecast, recheck from saved data,
+then compare with independent Cartesian RK4 at 2048/4096/8192 steps.
+Require successive Euclidean differences to shrink by four or reach
+`10^-12`, discrepancy plus the last difference and `10^-12` to fit
+`2^-32`. This is empirical simulator uncertainty. Stop at failure,
+120 s per process, 2 GiB RSS, 32 MiB artifact or completion, no tuning
+or search. Time production, verification and direct propagation separately.
+
+**Result.** [Cheb.1 and the saved comparison](cmd/arcforecast/README.md)
+passed in one trial. Rechecking the written artifact gave residuals
+`<2^-204`. RK4 discrepancy plus estimated uncertainty `3.322·10^-11`
+fits the target. Production took 8.26 s, separate Go checking 0.25 s
+and all three direct integrations 2.505 ms. As in second-order MCPI,
+the approximation represents the whole arc, including trial values
+between launch and readout. This measures a longer physical interval
+than TB-88 but does not extend TB-85's formal checker or establish a
+speed advantage.
+
 ## TB-88 · A launch-only Go forecast
 
 **Before implementation, 18 December 2026.** Can a bounded producer

@@ -54,7 +54,14 @@ func (l Launch) String() string {
 }
 
 func (f Forecast) String() string {
-	s := fmt.Sprintf("TB1S R16.1 %s %d", f.Time.RatString(), f.P)
+	return f.text("R16.1")
+}
+
+// ArcString uses a separate formula tag. This is not a BlockCheck input.
+func (f Forecast) ArcString() string { return f.text("Cheb.1") }
+
+func (f Forecast) text(formula string) string {
+	s := fmt.Sprintf("TB1S %s %s %d", formula, f.Time.RatString(), f.P)
 	return appendRats(s, f.Answer[:]...) + " " + f.Launch.String()
 }
 
@@ -128,12 +135,24 @@ func ParseLaunch(s string) (Launch, error) {
 }
 
 func ParseForecast(launch, s string) (Forecast, error) {
+	return parse(launch, s, "R16.1")
+}
+
+func ParseArc(launch, s string) (Forecast, error) {
+	f, err := parse(launch, s, "Cheb.1")
+	if err == nil && (f.Time.Cmp(big.NewRat(8, 1)) != 0 || f.P != 32) {
+		return Forecast{}, errors.New("Cheb.1 requires T=8 and p=32")
+	}
+	return f, err
+}
+
+func parse(launch, s, formula string) (Forecast, error) {
 	var f Forecast
 	if len(s) > 8192 {
 		return f, ErrLimit
 	}
 	v := strings.SplitN(s, " ", 23)
-	if len(v) != 23 || v[0] != "TB1S" || v[1] != "R16.1" {
+	if len(v) != 23 || v[0] != "TB1S" || v[1] != formula {
 		return f, errors.New("unsupported forecast")
 	}
 	if v[22] != launch {

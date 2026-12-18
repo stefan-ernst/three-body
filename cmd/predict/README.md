@@ -7,6 +7,9 @@ to stderr and a separate binary certificate. The launch, forecast and
 certificate can travel separately. Run proof replay on the actual saved
 records; the decimal display is not the claim.
 
+[Longer comparison at T=8](../arcforecast/README.md) uses the same
+turn launch with a different global polynomial and a Go residual check.
+
 ## Reproduce
 
 From the module root with Go 1.24 or later:
