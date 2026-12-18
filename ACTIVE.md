@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-93 · Endpoint generating functions.** [R19](research/R19.md)
+rules out a finite atlas of connected regular sheets on the whole
+ordinary domain even at `T=32`. On `N` rational launches one type II
+sheet needs at least `N−10` auxiliary variables. Can the launch
+select a small germ without constructing the atlas?
+[Lean reduction](ThreeBody/EndpointIndex.lean) ·
+[Comparison](PRIOR_WORK.md#tb-93--stationary-elimination-at-the-two-ends).
+
 **TB-95 · The missing radial sign.** [R18-sign](research/R18-sign.md)
 pairs rational launches that agree on positions, outer motion, energy
 and spin. Reversing the binary radial speed changes the last visit by
