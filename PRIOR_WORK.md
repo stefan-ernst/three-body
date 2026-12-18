@@ -70,6 +70,66 @@ and clock reductions. Signed [formula and replay checks](cmd/tidalclock/main_tes
 passed at `R=2^101`. The proof uses coplanarity and small eccentricity,
 not general secular stability or a fixed launch at unbounded dates.
 
+## TB-132 · Arbitrary precision on the inverse-square kick window
+
+**Before implementation, 18 December 2026.** Complement TB-131:
+at `|T|e²≤14` can one get all `p` bits even below any fixed
+normal-form error? Require one procedure from the rational launch
+and date; include all constrained starts when joining two blocks.
+
+* [Santos (3)–(6)](https://arxiv.org/pdf/2501.03517) gives the
+  isosceles reduction. [Grotta-Ragazzo–Liu–Salomão §5](https://arxiv.org/pdf/2503.03226)
+  treats the elliptic equilibrium through quartic Hamiltonian order.
+  A fixed normal form alone cannot price unbounded output precision.
+* [Amini et al. Thms 3.1, 3.4](https://arxiv.org/pdf/2207.07755)
+  give geometric finite-section convergence with a restricted time
+  or dissipativity. [Boreale–Collodi §3](https://arxiv.org/pdf/2606.24473)
+  track degree increments of polynomial fields. Here the two
+  oscillators are neutral, the reduced field analytic, and absolute
+  estimates on its quadratic part lose the inverse-square scale.
+  [Taylor–Fourier (8)–(14)](https://arxiv.org/pdf/2406.03124)
+  compares a periodic time expansion with averaging. Our two linear
+  frequencies are incommensurable. No periodic mesh is given.
+* [TaylorSeries.jl `pow!`](https://github.com/JuliaDiff/TaylorSeries.jl/blob/master/src/arithmetic/power.jl)
+  supplies the usual nonzero-constant power recurrence, not a
+  long-time disk. The pin's [SpatialAxisExpansion](foundation/three-body-lean/ThreeBody/SpatialAxisExpansion.lean)
+  treats pair expansion; [PlanetaryBlocks.normal_tail](ThreeBody/PlanetaryBlocks.lean)
+  needs a complex bound. [TB-125](research/R20a-ellipse.md) keeps
+  the triangle shape fixed. [TB-127](research/R16w.md) uses an
+  additional high-order hypothesis or a different planetary grid.
+
+**Decision.** Prove a uniform complex disk in scaled starts by
+opposite-mode cancellation in the reversible cubic normal form.
+Use it to bound all powers of the original finite jet matrix, with
+a linear orientation sector. Round after each square. Check the
+product drift, the angle integral, the exact energy domain, arbitrary
+joins and intermediate word lengths: losing any one would invalidate
+this route. No numerical experiment is needed.
+
+**Result and review.** [R20a-window](research/R20a-window.md)
+gives polynomial bit cost on paper for all `p`, both signs,
+`0<|ε|≤1/4`, `|T|ε²≤14`. The symmetry, spin, center and energy
+equations keep all valid intermediate states in the same real
+domain. The proof gets the same clockwise rate `1−ε²/14` as
+TB-131, but uses neither that approximation nor a computed normal
+form as data. The essential extra step over the finite-section
+comparisons is a complex start disk through this entire window.
+An arbitrary complex pair need not be conjugate: bound its product
+**before** its amplitudes, and subtract `2u'` in the orientation
+rate before estimating its integral. A real energy bound alone
+would not suffice. Matrix overflow constants may depend badly on
+time for exact low-jet identification; only the disk bounds enter
+the precision estimate. Substituting a generic exponential matrix
+norm estimate here would lose polynomial cost.
+
+[Lean](ThreeBody/KickWindow.lean) checks these reductions including
+the coefficient implication and rounded ladder. Six residuals
+per level close enlarged joins, with changing polynomial features.
+The complex normalization, physical table construction and bit
+counts remain paper proofs. This does not treat a fixed nonzero
+kick at unbounded dates or remove the need for an invariant
+reduction in general motion.
+
 ## TB-125 · Four features on an eccentric Euler ellipse
 
 **Before implementation, 18 December 2026.** TB-108 review 6985 asks

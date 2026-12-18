@@ -129,6 +129,7 @@ import ThreeBody.SquareRoots
 import ThreeBody.Survivor
 import ThreeBody.TidalClock
 import ThreeBody.ReturningClock
+import ThreeBody.KickWindow
 import ThreeBody.TorusBlocks
 import ThreeBody.TurnIndex
 import ThreeBody.UniformError
@@ -143,6 +144,14 @@ open ThreeBody
 #print axioms ReturningClock.spin
 #print axioms ReturningClock.radial
 #print axioms ReturningClock.phase
+#print axioms KickWindow.conserved
+#print axioms KickWindow.shell
+#print axioms KickWindow.clock
+#print axioms KickWindow.modes
+#print axioms KickWindow.squares
+#print axioms KickWindow.section_jet
+#print axioms KickWindow.fit
+#print axioms KickWindow.join
 
 #print axioms PredictionTarget.wide_node_fraction
 #print axioms EndpointCell.reciprocal

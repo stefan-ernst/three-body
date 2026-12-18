@@ -57,6 +57,11 @@ one subset for all horizons under the local prediction implication.
 Its `scaledGrid` contract replaces the frequency bands with R22a's
 mixed overlap, first moments and two-match bounds, and checks the
 transfer at the `3/2` exponent.
+[KickWindow](contracts/KickWindow.lean) checks the isosceles energy
+shell, rotation defect, slow-time bounds from opposite mode equations,
+exact low jets from a degree bound on discarded terms, rounded matrix
+ladder and arbitrary joins. The normal coordinates and application to
+the Newtonian monomial rows are on paper.
 [TidalClock](contracts/TidalClock.lean) requires the finite-launch phase
 coefficient from scalar differential inequalities, including the two
 oscillating moments. For returns it also checks the mode estimate with
