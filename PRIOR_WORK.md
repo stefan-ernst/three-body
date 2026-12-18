@@ -449,6 +449,61 @@ grid implication and the two Taylor estimates. The assembly and
 cost proof remain on paper. This counts launches at each depth,
 without averaging the work or obtaining one infinite-time example.
 
+## TB-75 · Reference residuals in coefficient norm
+
+**Before implementation, 18 December 2026.** Target
+[`Form.Local`](ThreeBody/BlockReference.lean) for the actual
+`Cell.data` and `Cell.slope` of [R16-cell](research/R16-cell.md),
+with height at most `2^(a(n+1))` for fixed `a`, uniformly in the
+cell index, sign and all larger orders. Compare TB-73's
+[JetLaw](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/ThreeBody/PredictionPhysical.lean).
+
+- [Walawska–Wilczak, (1), Algorithm 1 and Lemma 2](https://arxiv.org/abs/1509.07388)
+  enclose state and variation on one step from a rough enclosure.
+  [CAPD `BasicOdeSolver`](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/dynsys/BasicOdeSolver.hpp)
+  computes state and matrix coefficients starting with a supplied
+  derivative. Sequential propagation or an endpoint enclosure does
+  not bound the collected coefficients of the source-inverse defect.
+- [Jaquette–Lessard–Takayasu, Taylor–Fourier product after (11)](https://arxiv.org/abs/2109.00159)
+  and [van den Berg–Breden–Lessard–Murray, Lemma 8](https://arxiv.org/abs/1702.07412)
+  give the algebra principle. Here the time variable is one-sided,
+  the weights are `2^j`, and a first derivative must be paid for.
+  [BlockVolume](ThreeBody/BlockVolume.lean) proves the graph inverse
+  along a differentiable fundamental matrix. [BlockNear](ThreeBody/BlockNear.lean)
+  handles polynomial perturbations but assumes a reference. Pinned
+  flyryan `dcfa48c` [SpaceJet](foundation/three-body-lean/ThreeBody/SpaceJet.lean)
+  covers scalar products of analytic germs. Checked upstream `421224c`,
+  branches, issues, PRs and visible forks alongside CAPD and this project.
+- Mathlib [SmoothSeries](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Calculus/SmoothSeries.lean)
+  permits differentiation on an open interval under summable derivative
+  bounds. Its [absolute Cauchy product](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Normed/Ring/InfiniteSum.lean)
+  transfers polynomial identities to endpoints. The [formal derivative](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/RingTheory/PowerSeries/Derivative.lean)
+  permits coefficient induction independently of convergence.
+
+**Plan.** Differentiate the actual one-cell coefficient recurrence
+on the launch line. Use the summable bounds from R16-cell to identify
+the tangent at the next start. Propagate the graph and volume identities
+in formal series and pass them across the seam by absolute convergence.
+Differentiate the inverse identity to obtain backward transport.
+Match the finite polynomials through order `D`, losing one order at
+differentiation. Apply a weight-two first-jet bound to the remaining
+terms, using the order-uniform `4⁻ʲ` state and variation bounds.
+Control the nonlinear remainder separately by the product rule.
+No orbit enumeration or numerical experiment is needed.
+
+**Result.** [R16-jet](research/R16-jet.md) proves the entire reference
+contract. [Cell.local_jets](ThreeBody/JetUniform.lean) chooses `a` before
+the launch, order and tube witnesses. The time derivative costs one
+order, and dilation by two converts the remaining cancellation to a
+`2⁻ᴰ` factor in the collected coefficient norm. The inverse uses the
+original launch and the undamped reciprocal graph. Neither a general
+matrix inverse bound nor a numerical enclosure of a tangent endpoint
+supplies this identity. Checked the specialization to TB-73's `JetLaw`
+against its compiled Lean interface. The physical tube construction and
+the machine cost of the algorithm remain separate. On checking the PDFs
+again, the Taylor–Fourier algebra is after (11), before Lemma 2.1;
+(18) concerns a trapping region.
+
 ## TB-74 · Local polynomial data for the undamped lift
 
 **Before implementation, 18 December 2026.** Can one derive the
@@ -509,9 +564,9 @@ gives a true launch derivative bound `R 4⁻ʲ/δ`, including for
 off-graph perturbations. This fills the local and stencil premises
 of the existing program without adding a Taylor oracle. As in the
 comparison above, a local Taylor bound alone gives no fast long-time
-prediction theorem. [Form.Local](ThreeBody/BlockReference.lean),
-the physical source of the tubes and the bit cost of the trial
-program remain separate.
+prediction theorem. [TB-75](research/R16-jet.md) subsequently proved
+[Form.Local](ThreeBody/BlockReference.lean). The physical source of the
+tubes and the bit cost of the trial program remain separate.
 
 ## TB-68 · From two analytic radii to a common block polynomial
 

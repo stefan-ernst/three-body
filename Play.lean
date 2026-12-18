@@ -23,6 +23,7 @@ import ThreeBody.FixedTape
 import ThreeBody.FlightCertificate
 import ThreeBody.FlybyExample
 import ThreeBody.IntervalReset
+import ThreeBody.JetUniform
 import ThreeBody.Koopman
 import ThreeBody.LaunchRows
 import ThreeBody.LaunchVariation
@@ -118,6 +119,27 @@ open ThreeBody
 #print axioms BlockLearn.Cell.label_disk
 #print axioms BlockLearn.Cell.variation
 #print axioms BlockLearn.Cell.learner
+#check BlockLearn.Reference.Cells.mk
+#check BlockLearn.Reference.Cells.inverse
+#check BlockLearn.Reference.Cells.transport_cancel
+#check BlockLearn.Cell.local_jets
+#print axioms BlockLearn.JetLinear.formal_ode
+#print axioms BlockLearn.JetSeam.U_sum
+#print axioms BlockLearn.JetSeam.U_tail
+#print axioms BlockLearn.JetInv.graph
+#print axioms BlockLearn.JetInv.volume
+#print axioms BlockLearn.JetInv.inverse
+#print axioms BlockLearn.JetInv.transport
+#print axioms BlockLearn.JetTail.Agree.tail
+#print axioms BlockLearn.JetTail.jet_dbl_series
+#print axioms BlockLearn.JetQuadratic.quadratic
+#print axioms BlockLearn.Reference.Cells.valid
+#print axioms BlockLearn.Reference.ode_cancel
+#print axioms BlockLearn.Reference.Cells.transport_cancel
+#print axioms BlockLearn.Reference.Cells.diagonal_cancel
+#print axioms BlockLearn.Reference.Cells.assemble
+#print axioms BlockLearn.Reference.uniform_budget
+#print axioms BlockLearn.Cell.local_jets
 #check BlockLearn.Setup.Data.Bounds.mk
 #check BlockLearn.Setup.state_column
 #check BlockLearn.Setup.Data.tangent
