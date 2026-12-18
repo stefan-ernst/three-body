@@ -472,6 +472,47 @@ theorem circuit_size_ge_guard {p : Polynomial ℚ} (hd : 2 ≤ p.natDegree)
     Nat.pow_lt_pow_right (by norm_num : 1 < 2) hj
   omega
 
+
+/-- An affine polynomial `a X + b`. -/
+def affinePoly (a b : ℚ) : Polynomial ℚ := C a * X + C b
+
+/-- Coefficients of the `n`-fold affine iterate. -/
+def affinePair (a b : ℚ) : ℕ → ℚ × ℚ
+  | 0 => (1, 0)
+  | n + 1 =>
+      let p := affinePair a b n
+      (a * p.1, a * p.2 + b)
+
+theorem iteratePol_affine (a b : ℚ) (n : ℕ) :
+    iteratePol (affinePoly a b) n =
+      C (affinePair a b n).1 * X + C (affinePair a b n).2 := by
+  induction n with
+  | zero => simp [iteratePol, affinePair]
+  | succ n ih =>
+    rw [iteratePol, ih, affinePoly]
+    simp [Polynomial.add_comp, Polynomial.mul_comp, Polynomial.C_comp, affinePair]
+    ring
+
+/-- A constant-node expression for an affine iterate. -/
+def affineExpr (a b : ℚ) (n : ℕ) : Expr :=
+  let p := affinePair a b n
+  .add (.mul (.const p.1) .var) (.const p.2)
+
+theorem affineExpr_poly (a b : ℚ) (n : ℕ) :
+    (affineExpr a b n).poly = iteratePol (affinePoly a b) n := by
+  simp [affineExpr, Expr.poly, iteratePol_affine]
+
+theorem affineExpr_size (a b : ℚ) (n : ℕ) :
+    (affineExpr a b n).size = 5 := by
+  simp [affineExpr, Expr.size]
+
+/-- Degree zero/one maps have a constant-node symbolic expression,
+in contrast with the `N`-node lower bound for degree at least two.
+The node count does not charge coefficient bit lengths. -/
+theorem affine_circuit_size_five (a b : ℚ) (n : ℕ) :
+    ∃ e : Expr, e.poly = iteratePol (affinePoly a b) n ∧ e.size = 5 :=
+  ⟨affineExpr a b n, affineExpr_poly a b n, affineExpr_size a b n⟩
+
 end
 end CircuitDegree
 
