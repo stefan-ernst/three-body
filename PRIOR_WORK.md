@@ -23,6 +23,36 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-116 · Arbitrary affine probes after fixing the date
+
+**Before implementation, 18 December 2026.** Can an executable
+derivative query have exactly the ordinary signed domain, even
+for two arbitrary rational perturbations of the physical state?
+[R19g](research/R19g.md) checks derivative tickets but the witness
+changes the time interval with precision. The complete direct
+[five-integer guard](ThreeBody/ClippedState.lean) covers states
+and uses real tests. The newly merged [R20f](research/R20f.md)
+instead gives an executable rational state search. Its
+`Plan.guarded` bounds every implicit polynomial start and
+`Budget.advance` compares with an exact cell, but neither conclusion
+by itself bounds the derivative of the terminal physical map.
+
+As in TB-113, [Wilczak–Zgliczyński (27)](https://arxiv.org/pdf/0704.0720)
+and [CAPD's Hessian call](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/TimeMap.hpp#L185-L197)
+propagate jets; the [pinned local flow](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/UniformFlow.lean#L17-L25)
+provides continuity on a short interval. We need a radius computed
+from the launch and a successful test, not a propagated jet or an
+unspecified neighbourhood.
+
+**Decision.** Use R20f at the center. Transfer its guard to exact
+mesh starts, apply Schwarz on unit balls there and pay a geometric
+loss per cell. Bound the complex reciprocal lift of an affine plane
+on a smaller explicit ball. Identify every real point by prefix
+continuation. Use R19g's Cauchy bound to choose a rational rectangle
+and four higher-precision R20f calls. Prove termination on the full
+ordinary domain and the physical error, without pricing this fallback
+as a solution of R19f's polynomial width problem.
+
 ## TB-113 · From signed endpoint tests to an actual mixed derivative
 
 **Before implementation, 18 December 2026.** Does an accepted
