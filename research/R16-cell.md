@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [R16-P](R16-P.md) · [R16-learn](R16-learn.md) ·
 [Prior work](../PRIOR_WORK.md#tb-74--local-polynomial-data-for-the-undamped-lift)
 
-**Version 1, 18 December 2026 (TB-74).** Do bounded real one-cell
+**[Version 1, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/e0c134377e790cb95ae56145c82e3a9d3471827f/research/R16-cell.md) (TB-74).** Do bounded real one-cell
 solutions, the real flow identities and the same complex tubes used
 for (P) imply the learner's local polynomial, endpoint and true
 launch-derivative assumptions? The learner perturbs all 21 coordinates

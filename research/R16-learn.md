@@ -55,6 +55,11 @@ also requires:
   and `2+bM+2b(C+1)`. These are inequalities on the budgets. They
   make no reference to the learned labels.
 
+[R16-cell](R16-cell.md) derives the flow and local Taylor bounds
+and the true launch-variation estimate in Lean under the hypotheses
+of `Cell.learner`. The reference residual bounds in `Form.Local`
+remain separate.
+
 Here `b=(d+ld+1)^21`. By [Budget.compose](../ThreeBody/BlockCompose.lean),
 substituting a mesh polynomial into a local polynomial takes log height
 at most `A′=A+B+l(A+21(d+1))+21(l+1)`. Multiply by one inner polynomial
