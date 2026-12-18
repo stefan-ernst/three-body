@@ -127,13 +127,12 @@ theorem launch_bound (ok : launchTest q c) (nn : 0 ≤ c.δ) :
     rw [graph,square_eq]
     exact bracket_sound (by exact_mod_cast ok.2.1 _ _ ne) (ok.2.2.2 e)
 
-/-- The only premise is the actual return value of a decidable test.
-Uniqueness means agreement everywhere on the signed closed segment. -/
-theorem sound {answer : Answer} (ok : check q c = some answer) :
-    ∃ x v, Spatial.Clip.Arc q.input x v (q.T : ℝ) ∧
-      (∀ y u, Spatial.Clip.Arc q.input y u (q.T : ℝ) →
-        ∀ s ∈ uIcc 0 (q.T : ℝ), x s = y s ∧ v s = u s) ∧
-      Real.sqrt (∑ i, (physical (x q.T) (v q.T) i - (answer i:ℝ))^2) ≤ 1/2^q.p := by
+/-- Retain the lift certificate for clients that need the reciprocal
+coordinates as well as the physical readout. -/
+theorem evidence {answer : Answer} (ok : check q c = some answer) :
+    budget q c ∧ launchTest q c ∧ rounding q c ∧ answer = c.answer ∧
+    Nonempty (Residual q.input (decide ((q.T : ℝ) < 0)) c.horizon c.r
+      (c.cores.state c.rate)) := by
   unfold check at ok
   split at ok
   · rename_i h
@@ -146,22 +145,32 @@ theorem sound {answer : Answer} (ok : check q c = some answer) :
       by_cases ht : q.T < 0
       · simp [Query.σ,sign,ht]
       · simp [Query.σ,sign,ht]
-    have cert := c.cores.residual tests (input := q.input) rfl σ rate len
+    exact ⟨⟨date,hr,rad,nn,hm,he,hb,test⟩,start,round,rfl,
+      ⟨c.cores.residual tests (input := q.input) rfl σ rate len
       (by exact_mod_cast hr) (by exact_mod_cast hm) (by exact_mod_cast he)
-      (by exact_mod_cast hb) (launch_bound q c start nn) (by exact_mod_cast test)
-    have tol : (q.tolerance:ℝ) = 1/(10*2^q.p) := by simp [Query.tolerance]
-    refine BlockArc.sound ?_ ?_ (by exact_mod_cast date) cert
-      (by rw [← tol]; exact_mod_cast rad) ?_
-    · intro i
-      change 0 < (q.m i:ℝ)
-      exact_mod_cast start.1 i
-    · intro i j ij
-      rw [square_eq]
-      exact Real.sqrt_pos.mpr (by exact_mod_cast start.2.1 i j ij)
-    · intro i
-      rw [← Rat.cast_abs,← sample_eq c _ (abs_nonneg _)]
-      rw [← tol]
-      exact_mod_cast round i
+      (by exact_mod_cast hb) (launch_bound q c start nn) (by exact_mod_cast test)⟩⟩
   · contradiction
+
+/-- The only premise is the actual return value of a decidable test.
+Uniqueness means agreement everywhere on the signed closed segment. -/
+theorem sound {answer : Answer} (ok : check q c = some answer) :
+    ∃ x v, Spatial.Clip.Arc q.input x v (q.T : ℝ) ∧
+      (∀ y u, Spatial.Clip.Arc q.input y u (q.T : ℝ) →
+        ∀ s ∈ uIcc 0 (q.T : ℝ), x s = y s ∧ v s = u s) ∧
+      Real.sqrt (∑ i, (physical (x q.T) (v q.T) i - (answer i:ℝ))^2) ≤ 1/2^q.p := by
+  obtain ⟨⟨date,_,rad,_⟩,start,round,rfl,⟨cert⟩⟩ := evidence q c ok
+  have tol : (q.tolerance:ℝ) = 1/(10*2^q.p) := by simp [Query.tolerance]
+  refine BlockArc.sound ?_ ?_ (by exact_mod_cast date) cert
+    (by rw [← tol]; exact_mod_cast rad) ?_
+  · intro i
+    change 0 < (q.m i:ℝ)
+    exact_mod_cast start.1 i
+  · intro i j ij
+    rw [square_eq]
+    exact Real.sqrt_pos.mpr (by exact_mod_cast start.2.1 i j ij)
+  · intro i
+    rw [← Rat.cast_abs,← sample_eq c _ (abs_nonneg _)]
+    rw [← tol]
+    exact_mod_cast round i
 
 end ThreeBody.BlockCheck

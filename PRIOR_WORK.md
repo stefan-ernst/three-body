@@ -56,6 +56,44 @@ Then connect (P) to the label estimates, compile, verify and cost the
 actual program. The shared interface uses scaled ambient monomials,
 one polynomial per duration, per TB-68 comment 6501.
 
+## TB-73 · From local checks to one spatial prediction theorem
+
+**Before implementation, 18 December 2026.** Which parts of the
+[R16c statement](research/R16c.md) follow from uniform *local* success
+of a costed constructor? In particular, must the interface assume a
+single true trajectory or separation at irrational times?
+
+- [Chierchia–Pinzari, Thm 11.2 and Remark 11.2](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  gives the same real family on the passive leaves, unlike the
+  four-frequency fully reduced result. It does not count rational
+  launches. [TB-71 at `5f9ceeb`](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md)
+  still needs matching spatial `Secular` and `Chart`. Use its moving
+  Sun convention `(1,μ,μ)`, two position differences followed by two
+  velocity differences, and the **undamped** lift of [R16d](research/R16d.md).
+  The damped R16c construction cannot be passed directly to TB-69.
+- [flyryan `dcfa48c`, SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives clock inversion and conditional velocity readout, not a
+  polynomial machine. [TB-69](ThreeBody/BlockCheck.lean) checks a
+  single rational date; [PlanetaryBlocks](ThreeBody/PlanetaryBlocks.lean)
+  counts real corners for an abstract predicate.
+  [Mathlib `fc4f59e5`, Computable](https://github.com/leanprover-community/mathlib4/blob/fc4f59e5/Mathlib/Computability/TuringMachine/Computable.lean)
+  counts TM2 steps. Its polytime function structure requires every
+  input; `FinTM2` only bundles finiteness for the input stack alphabet.
+  Require finite alphabets on **all** stacks, fixed encodings and
+  bounded runs on promised queries, including a separately timed check.
+
+**Plan.** Fix the closed target first. Use a countable cover to fix
+budgets and an integer unit cube, identify the exact rational mesh,
+and apply the fourth-power grid estimate with an explicit base covering
+`2^⌊B/5⌋`. Use accepted endpoint queries and `Clip.maximal` for one
+real motion. Recover the reciprocal graph bound from bounded rational
+trial samples at precision zero by tracking and continuity, then use
+`BlockCheck.sound` and uniqueness for every readout. Neither the
+selection nor the depth is machine input. The missing local success
+theorem needs the physical family, uniform analytic tubes and charts,
+TB-68's common approximants and TB-70's bit-level construction (TB-68
+comment 6501); a conditional implication will not discharge these.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed
