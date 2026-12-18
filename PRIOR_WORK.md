@@ -409,6 +409,24 @@ tangents to all complex vectors with no offset. This is a static
 choice of coordinates, independent of the dyadic cell, and avoids a
 numerical frame transport or a commutation hypothesis on rotations.
 
+**Version 6 result and upstream comparison.** The [physical cell](ThreeBody/PredictionGraphFlow.lean)
+stays on the positive graph. [Mixed differentiation](ThreeBody/PredictionMixed.lean)
+gives the spatial (VE) with the signed time factor; undoing that factor
+on the open cell gives [the actual endpoint pairing](ThreeBody/PredictionWronskian.lean)
+by continuity. [Zero torque](ThreeBody/PredictionTorque.lean) also holds
+off the graph. Together they prove [the middle row](ThreeBody/PredictionStamp.lean)
+for any calibrated chart reading out those static rows. Constructing
+such a chart still requires proving rank, isotropy and analytic
+coordinate existence. This comparison does not supply those steps.
+
+For integration use [TB-71 `dd942a8`](https://github.com/stefan-ernst/three-body/blob/dd942a85af3aa6295bd32f3eb2b74d20b76d4faa/kam/SpatialKAM/Assembly.lean)
+`RPS.Normalization.secular` and `.chart` in place of independently
+supplied data. They use the same `ψ` and perturbation; the secular
+jet and torsion are still inputs. [TB-70 `f9fd675`](ThreeBody/BlockReadout.lean)
+now supplies `Trial.roundedReadout` and `Trial.verifier` from the
+expanded `Tests` predicate. Apply these actual programs in the bridge;
+`Columns` and `Tests` remain, with costs on all inputs.
+
 ## TB-70 · Uniform success and the binary scheduler
 
 **Undamped case, before specializing the learner.** [Teschl,

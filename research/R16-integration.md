@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [R16c](R16c.md) · [R16d v2](R16d.md) ·
 [Prior work](../PRIOR_WORK.md#tb-73--from-local-checks-to-one-spatial-prediction-theorem)
 
-**TB-73, version 5, 18 December 2026** · [Version 4](https://github.com/stefan-ernst/three-body/blob/1c224dd8e1635e9527a0d0fa9945f2872938866c/research/R16-integration.md) · [Version 3](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/research/R16-integration.md) · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
+**TB-73, version 6, 18 December 2026** · [Version 5](https://github.com/stefan-ernst/three-body/blob/1599604af44f3eaa54a012c4807e5dc52cbd83c9/research/R16-integration.md) · [Version 4](https://github.com/stefan-ernst/three-body/blob/1c224dd8e1635e9527a0d0fa9945f2872938866c/research/R16-integration.md) · [Version 3](https://github.com/stefan-ernst/three-body/blob/ff508b83c8fae35fd1f889b503706a44cd8f921b/research/R16-integration.md) · [Version 2](https://github.com/stefan-ernst/three-body/blob/634e533b9bb3342df4b31b5d732267bcb61e1ae1/research/R16-integration.md) · [Version 1](https://github.com/stefan-ernst/three-body/blob/9c2cea49930e366fcb9ffff1ccae7ed377fe8223/research/R16-integration.md).
 Can the real planetary family,
 uniform local approximation and a finite verifier yield an unconditional
 Lean theorem for exact rational launches? The closed proposition is
@@ -171,7 +171,7 @@ for all sufficiently small real a and all complex u with u.o = 0,
     (DU(a,0,0) u).y = u.y.
 ```
 
-This is the missing `MiddleTest`. It is a derivative identity at a real
+This is `MiddleTest`. It is a derivative identity at a real
 point, with no bound over a growing interval. Compare the continuous
 Hamiltonian frame in [Figueras–Haro Prop. 2.9](https://arxiv.org/pdf/2304.10205)
 and the transverse rotation argument in [R16a §1](R16a.md). The
@@ -217,6 +217,57 @@ two other rows and the long estimates follow in Lean as follows.
    constant times `H`. [CellFrames.dynamics](../ThreeBody/PredictionFrames.lean)
    joins the two arguments. The induction describes proof witnesses,
    not a step-by-step method of computing the requested state.
+
+## Version 6: static coordinates suffice
+
+Write `G_t(a)` for the translated sheet in version 5, `Ω` for the
+mass-weighted position/velocity pairing and `J` for total angular
+momentum. At `x=G_t(a)` record the following data about a real variation
+`v` (the three independent reciprocal entries of `v` are ignored):
+
+```
+stamp(t,a,v) = (b ↦ Ω(DG_t(a)b, v), DJ(x)v).
+```
+
+[`StaticRows`](../ThreeBody/PredictionStamp.lean) asks for a single
+readout from these data to the middle ten coordinates of `DP_t(x)`
+on the corresponding **graph** variation. It must work for every
+real `t` and all real `a` sufficiently close to zero. The intended
+readout evaluates the first part on eight basis vectors and uses
+two transverse components of the second part. There is no cell,
+date or frequency in `StaticGeometry`.
+
+1. [Joint series](../ThreeBody/PredictionJoint.lean). Insert `sʲ`
+   in the divided Lie series. In the complex unit ball around any
+   `s ∈ [0,1]`, `|s| ≤ 2` for the varying time, leaving the summable
+   bound `R/2ʲ`. The real restriction is jointly twice differentiable.
+   [Translate the remainder](../ThreeBody/PredictionPartial.lean) to
+   `[1−s,1]` to identify every partial time with the real IVP. The
+   polynomial defect in version 5 stays zero at every time; continuity
+   selects the [positive graph](../ThreeBody/PredictionGraphFlow.lean).
+2. [Variation](../ThreeBody/PredictionMixed.lean). Differentiate the
+   time equation in a real launch direction and commute the two
+   derivatives. `LaunchVariation.linear_rate` gives the full spatial
+   force derivative, as in [Chenciner–Féjoz §1.1](https://arxiv.org/pdf/0807.0427).
+   Divide the time variable by the nonzero signed step inside the
+   cell and use `LaunchVariation.wronskian` there. Continuity gives
+   [`step_symplectic`](../ThreeBody/PredictionWronskian.lean) at the
+   endpoints for either sign. This applies to `realStep ∘ liftState`,
+   not arbitrary directions of the independent reciprocal lift.
+3. [Torque](../ThreeBody/PredictionTorque.lean). Opposite forces use
+   the same reciprocal, so torque vanishes even off the graph.
+   Differentiating its endpoint consequence gives the momentum rows.
+   Differentiate translation of `G_t` to transport the first argument
+   of `Ω`. Thus [both parts of the stamp](../ThreeBody/PredictionSheet.lean)
+   agree before and after the step.
+4. [Complex span](../ThreeBody/PredictionSpan.lean). Subtract the
+   complex combination of two graph variations matching the real
+   and imaginary parts of the physical entries. The difference has
+   only reciprocal entries. If the offset derivative kills it, each
+   entry vanishes because `wₑ ≠ 0`. [Atlas.middle](../ThreeBody/PredictionStamp.lean)
+   uses the calibrated inverse and this span to prove `MiddleTest`.
+   No reality of the middle basis is assumed. The remaining question
+   is existence of static analytic coordinates with the stated rows.
 
 ## From discrete bounds to signed flows
 
@@ -331,22 +382,22 @@ the body of a trial.
 
 [The optional bridge](../kam/Prediction.lean) applies the actual
 [TB-71 `spatial_five_tori`](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/kam/SpatialKAM.lean).
-`of_planetary_geometry` uses `Physical.motion` for ordinariness and
+`of_normalization` uses `Physical.motion` for ordinariness and
 translation, and its analytic immersion and fiber conditions for the
 complex patches. The theorem chooses the
 rational mass scale and the positive-volume family. Its inputs are:
 
-- **Planetary data.** Supply a matching `Secular` and `Chart` for
-  the spatial moving-Sun problem. See [TB-71's precise missing lemma](https://github.com/stefan-ernst/three-body/blob/5f9ceeb923a5ba24516a1eaa023a8fd0cda33093/research/R16-kam.md#the-missing-spatial-lemma).
-  The abstract theorem imported from LeanPool is insufficient by itself.
-- **`Geometry`.** For every sufficiently small positive rational
+- **Planetary data.** [TB-71 v2](https://github.com/stefan-ernst/three-body/blob/dd942a85af3aa6295bd32f3eb2b74d20b76d4faa/research/R16-kam.md#the-missing-spatial-lemma)
+  constructs matching `Secular` and `Chart` from `RPS.Normalization`.
+  The canonical change, averaged jet and nonvanishing torsion for the
+  specified perturbation remain to be proved.
+- **`StaticGeometry`.** For every sufficiently small positive rational
   mass scale and every physical torus, construct the uniform calibrated
-  chart with the prescribed sliding layer and prove `MiddleTest`.
-- **Three binary programs.** [TB-70 v6](R16-learn.md#remaining-implication)
-  implements control, decoding and scalar assembly. `algorithm_of_programs`
-  uses [`Trial.assemble`](../ThreeBody/BlockPack.lean) to obtain the
-  actual `Algorithm` given `Columns`, `Readout` and `Verifier`, each
-  with polynomial bit cost, including the unsuccessful trials.
+  chart with the prescribed sliding layer and `StaticRows`.
+- **Two binary programs.** [TB-70 v8](R16-learn.md#remaining-implication)
+  proves [`Trial.roundedReadout` and `Trial.verifier`](../ThreeBody/BlockReadout.lean)
+  with the latter taking `Tests`. Supply `Columns` and `Tests` with
+  polynomial bit cost, including the unsuccessful trials.
 
 The conditional horizon here is `2^⌊B/5⌋`. Neither this horizon nor
 the longer R16d bound has an unconditional Lean prediction proof.
@@ -361,7 +412,7 @@ Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`):
 
 ```sh
 git fetch origin tb-71
-git archive b248089ba1f5a8fe4d86bb437de6d305e9fbe556 lakefile.kam.toml kam/SpatialKAM.lean kam/SpatialKAM kam/fetch.sh | tar -x
+git archive dd942a85af3aa6295bd32f3eb2b74d20b76d4faa lakefile.kam.toml kam/SpatialKAM.lean kam/SpatialKAM kam/fetch.sh | tar -x
 sh kam/fetch.sh
 lake -f lakefile.kam.toml build
 lake -f lakefile.kam.toml env lean kam/Prediction.lean

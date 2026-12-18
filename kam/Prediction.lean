@@ -1,6 +1,7 @@
 module
 
-public import SpatialKAM
+public import SpatialKAM.Assembly
+public import ThreeBody.BlockReadout
 public import ThreeBody.PredictionStamp
 import Mathlib.Tactic.FinCases
 
@@ -139,5 +140,16 @@ theorem of_planetary_static (d : Secular) (A : SpatialKAM.Chart d)
 
 #check of_planetary_static
 #print axioms of_planetary_static
+
+theorem of_normalization (n : RPS.Normalization)
+    (cols : BlockLearn.Binary.Trial.Columns) (tests : BlockLearn.Binary.Trial.Tests)
+    {cap : ℝ} (hc : 0 < cap)
+    (geom : ∀ μ : ℚ, 0 < μ → (μ : ℝ) < cap →
+      ∀ w K, Physical μ w K → StaticGeometry μ K) : R16c :=
+  of_planetary_static n.secular n.chart cols BlockLearn.Binary.Trial.roundedReadout
+    (BlockLearn.Binary.Trial.verifier tests) hc geom
+
+#check of_normalization
+#print axioms of_normalization
 
 end ThreeBody.PredictionTarget
