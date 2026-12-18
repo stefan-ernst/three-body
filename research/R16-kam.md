@@ -4,7 +4,7 @@
 [Prior work](../PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori) ·
 [Generator comparison](../PRIOR_WORK.md#tb-79--realizing-the-spatial-quartic-generator)
 
-**Version 9, 18 December 2026 (TB-79).** Can we prove the spatial
+**[Version 9, 18 December 2026](https://github.com/stefan-ernst/three-body/blob/f1d33d259bcd14465f641adb8bdf53da771177b6/research/R16-kam.md) (TB-79).** Can we prove the spatial
 planetary existence theorem for the fixed unit-Kepler chart in Lean?
 
 **Yes.** [newtonian_five_tori](../kam/SpatialKAM/Newtonian.lean)
