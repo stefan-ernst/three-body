@@ -228,6 +228,32 @@ tube approximations; derive its existence from a metric on the
 normal quotient. Price separately certificate size, finding a
 certificate, and what is missing under a real norm bound alone.
 
+**Before the state construction.** Use the same separating cuts
+for the state coefficients as for the scalar. Compare with every
+old middle within a small radius of the old fit, inside the static
+tube. The old coefficients are frozen, so the new inequalities
+are linear. [R16h §§2–4](research/R16h.md) now controls the paired
+quotient before testing the residual. Use a discounted sum there
+and rescale a metric on the residual to accommodate coupling.
+The [R20b v2](research/R20b.md) law extension is independent of
+this change; use rational laws here.
+
+**Result.** [R20d](research/R20d.md) proves exponential real sign
+complexity on R14d's abstract rotation. Even an arbitrarily narrow
+input fibre family exhibits the obstruction if the required error
+is smaller than half its radius. This does not decide the Newtonian
+case. The positive direction uses a scalar on the normal quotient
+and a state fit with **larger** error than the input thickness.
+It gives short physical certificates under a metric hypothesis
+including rotating residuals. The separating-cut search needs
+efficient static tube descriptions, unlike R20c; the existence
+of short certificates does not. [R19e](research/R19e.md)'s finer
+probe accuracy does not follow from these bands. [Lean](ThreeBody/EndpointGuard.lean)
+checks the scalar and state composition, secant reduction and
+real root count; analytic transfer and complexity are on paper.
+Growth alone still does not give a proved scalar budget for a
+general Newtonian residual.
+
 ## TB-103 · Only the doubling dates
 
 **Before implementation, 18 December 2026.** [R20b](research/R20b.md)
