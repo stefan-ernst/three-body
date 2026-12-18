@@ -53,6 +53,17 @@ to the chart composition. Use the exact-law lemma and the prefix
 argument to connect it to signed physical motion. Include a
 nonconstant passing family and an independent statement check.
 
+**Result and recheck.** [R19g](research/R19g.md) proves the
+implication and compiles a nonconstant local family to finite data.
+Unlike a propagated jet, the two derivatives in the independent
+[contract](scripts/contracts/ProbeArea.lean) come from the unique
+physical map on an open rectangle. No `flow_family` regularity upgrade
+or learner hypotheses are assumed. The chart language uses guarded
+radicals and the law has rational coefficients. Acceptance is semantic,
+not an implemented real decision procedure. The nonzero local witness
+uses chart acceleration and its interval may depend on precision.
+R19f's width-to-search and bit estimates remain paper results.
+
 ## TB-110 · Second derivatives from a thin endpoint fit
 
 **Before implementation, 18 December 2026.** Can [R19e §6](research/R19e.md)

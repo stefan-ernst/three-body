@@ -16,6 +16,13 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-113 · Physical mixed derivatives in Lean.** [R19g](research/R19g.md)
+proves signed existence, uniqueness, differentiability and accuracy
+from finite endpoint tests. A passing family works at every depth and
+precision on a two-sided interval that may shrink with precision.
+[Cartesian contract](scripts/contracts/ProbeArea.lean) ·
+[Proof](ThreeBody/EndpointTicket.lean).
+
 **TB-110 · Second derivatives in a shrinking tube.** [R19f](research/R19f.md)
 uses unequal probe lengths when one direction is tangent to the
 carrier. A polynomial tangent bound at every mesh duration gives

@@ -42,7 +42,10 @@ of every ordinary rational launch at any requested depth. The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery
 of a mixed derivative from four independent noisy samples, including a
-nonzero bilinear instance. It assumes the enclosures and derivative bounds.
+nonzero bilinear instance. `signed_mixed` checks the complete physical
+readout from rational signs and `actual_mixed` requires one passing
+certificate and a nonzero readout for both signs near every ordinary
+rational launch, at arbitrary precision and depth.
 The optional external PaperLib proof remains source-scanned only by default.
 
 **Protecting a new result.** Put an independent statement in `contracts/`
