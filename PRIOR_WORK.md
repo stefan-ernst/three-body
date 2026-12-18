@@ -463,6 +463,25 @@ same round. Derive a polynomial in input length plus either success
 index, and use compactness only to pay for the tensor branch at fixed
 dates. This does not give a small cap as physical time grows.
 
+Converse check: `Engine.restart` spends a step per rejection. In
+Mathlib's deterministic semantics a terminal configuration cannot
+precede a longer successful prefix. Hence a return in `t` steps has
+a hit by index `t`. With the chosen preflight, a tensor hit needs
+`|T| ≤ 2^n ≤ cap ≤ index`. This would force an early block success
+for any sub-`|T|` run of this scheduler; it is specific to the schedule.
+The concurrent TB-108 `Mesh.first` uses exact real sign decisions
+and does not provide a binary time bound for those decisions.
+
+Result: [R20i](research/R20i.md) pays for the arithmetic, indexing,
+control flow and output in the finite-stack model. Unlike the field
+operation and serialization bounds, `Machine.universal` relates
+the physical endpoint to a timed run. `PredictionTarget.full_grid`
+uses TB-73's Lean theorem, including its charge for all attempted
+certificates, to transfer the R16c date range to that same machine.
+`tensor_only` isolates the table program. The lower bound on its
+schedule explains why fixed-date polynomial time alone cannot give
+the growing-date result.
+
 ## TB-117 · Exact endpoint tables at fixed dates
 
 **Before implementation, 18 December 2026.** Can the same signed

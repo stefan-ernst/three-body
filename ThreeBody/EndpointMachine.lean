@@ -1,12 +1,25 @@
 module
 public import ThreeBody.EndpointFallback
 public import ThreeBody.PredictionTarget
+import Mathlib.Tactic.Positivity
 
 /-! TB-119. One finite machine, ordinary domain and either cost bound.
 The machine does not receive an index, branch, or cost polynomial. -/
 @[expose] public section
 namespace ThreeBody.EndpointTensor.Machine
 open BlockArc BlockLearn BlockLearn.Binary Wire BlockCheck Polynomial Spatial.Clip Turing
+
+theorem tensor_sound {q : Query} {i : ℕ} {y : Answer} (ok : fallback q i = some y) :
+    Correct q.input q.T q.p (fun j => (y j:ℝ)) := by
+  unfold fallback at ok
+  split at ok
+  · rw [EndpointTensor.trial_eq] at ok
+    split at ok
+    · rename_i pass
+      cases ok
+      exact EndpointSquare.Plan.sound pass.2
+    · contradiction
+  · contradiction
 
 theorem sound {q : Query} {i : ℕ} {y : Answer} (ok : race fallback q i = some y) :
     Correct q.input q.T q.p (fun j => (y j:ℝ)) := by
@@ -18,30 +31,32 @@ theorem sound {q : Query} {i : ℕ} {y : Answer} (ok : race fallback q i = some 
     obtain ⟨a,h⟩ := Option.isSome_iff_exists.mp pass
     obtain ⟨_,_,_,rfl,_⟩ := evidence _ _ h
     exact BlockCheck.sound _ _ h
-  · unfold fallback at ok
-    split at ok
-    · rw [EndpointTensor.trial_eq] at ok
-      split at ok
-      · rename_i pass
-        cases ok
-        exact EndpointSquare.Plan.sound pass.2
-      · contradiction
-    · contradiction
+  · exact tensor_sound ok
+
+theorem delay {q : Query} {i : ℕ} {y : Answer} (ok : fallback q i = some y) :
+    |q.T| ≤ (i:ℚ) := by
+  unfold fallback at ok
+  split at ok
+  · rename_i ready
+    let a := task (i,q)
+    have unit : |q.T / 2^a.n| ≤ 1 := ready.1
+    rw [abs_div,abs_of_pos (show (0:ℚ) < 2^a.n by positivity),
+      div_le_iff₀ (by positivity),one_mul] at unit
+    have le : 2^a.n ≤ i := (covers ..).2.2.trans (ready.2.trans (Nat.unpair_right_le i))
+    exact unit.trans (by exact_mod_cast le)
+  · contradiction
 
 theorem tensor_hit {q : Query} {i : ℕ} (ok : EndpointTensor.trial q i ≠ none) :
-    race fallback q (Nat.pair i (price q (plan i q.p))) ≠ none := by
+    fallback q (Nat.pair i (price q (plan i q.p))) ≠ none := by
   have unit : |(plan i q.p).h q| ≤ 1 := by
     rw [EndpointTensor.trial_eq] at ok
     split at ok
     · exact (by assumption : |(plan i q.p).h q| ≤ 1 ∧ (plan i q.p).Test q).1
     · contradiction
-  unfold race
-  split
-  · exact Option.some_ne_none _
-  · simpa only [fallback,Ready,task,Nat.unpair_pair,unit,le_refl,and_self,↓reduceIte] using ok
+  simpa only [fallback,Ready,task,Nat.unpair_pair,unit,le_refl,and_self,↓reduceIte] using ok
 
 theorem fixed_stop (q : Query) (ordinary : (q.T:ℝ) ∈ domain q.input) :
-    ∃ P : ℕ[X], ∀ p, ∃ i ≤ P.eval p, race fallback {q with p := p} i ≠ none := by
+    ∃ P : ℕ[X], ∀ p, ∃ i ≤ P.eval p, fallback {q with p := p} i ≠ none := by
   obtain ⟨b,n,d,unit,all⟩ := EndpointSquare.Plan.uniform q ordinary
   let i := Nat.pair b (Nat.pair n d)
   obtain ⟨P,h⟩ := polynomial (scale q.m (q.T/2^n)) d (2*(n+1)) n
@@ -64,33 +79,31 @@ theorem more {e : Engine} {q : Query} {t u : ℕ} (h : Answered e q t) (le : t �
   obtain ⟨y,run,ok⟩ := h
   exact ⟨y,Engine.Steps.mono (e := e) run le,ok⟩
 
-structure Guarantees (e : Engine) (P : ℕ[X]) : Prop where
+structure General (e : Engine) (P : ℕ[X]) : Prop where
   halts : ∀ (q : Query) (z : e.machine.Cfg),
     StateTransition.EvalsTo e.machine.step (initList e.machine (query.put q)) (some z) →
     e.machine.step z = none → ∃ y, z = haltList e.machine (answers.put y) ∧
       Correct q.input q.T q.p (fun j => (y j:ℝ))
-  valid : ∀ (q : Query) (out : Tape), Nonempty (TM2Outputs e.machine (query.put q) (some out)) →
-    ∃ y, out = answers.put y ∧ Correct q.input q.T q.p (fun j => (y j:ℝ))
   fixed : ∀ q : Query, (q.T:ℝ) ∈ domain q.input →
     ∃ Q : ℕ[X], ∀ p, Answered e {q with p := p} (Q.eval p)
-  block : ∀ q i, check q (Search.trial q i) ≠ none → Answered e q (P.eval (query.len q+i))
   tensor : ∀ q i, EndpointTensor.trial q i ≠ none →
     Answered e q (P.eval (query.len q + Nat.pair i (price q (plan i q.p))))
 
-theorem universal : ∃ (e : Engine) (P : ℕ[X]), Guarantees e P := by
-  obtain ⟨e,U,a⟩ := implementation
+variable {e : Engine} {P : ℕ[X]}
+
+theorem general {f : AttemptFn} {U : ℕ[X]} (a : BodyRuns f e U)
+    (ok : ∀ {q i y}, f q i = some y → Correct q.input q.T q.p (fun j => (y j:ℝ)))
+    (keep : ∀ {q i}, fallback q i ≠ none → f q i ≠ none) :
+    General e (U+X*(1+U)) := by
   let P := U+X*(1+U)
-  have early (q : Query) (i : ℕ) (hit : race fallback q i ≠ none) :
+  have early (q : Query) (i : ℕ) (hit : fallback q i ≠ none) :
       Answered e q (P.eval (query.len q+i)) := by
-    obtain ⟨_,_,y,ok,r⟩ := paid a i hit
-    exact ⟨y,r,sound ok⟩
-  refine ⟨e,P,?_,?_,?_,?_,fun q i ok => early _ _ (tensor_hit ok)⟩
+    obtain ⟨_,_,y,h,r⟩ := paid a i (keep hit)
+    exact ⟨y,r,ok h⟩
+  refine ⟨?_,?_,fun q i h => early _ _ (tensor_hit h)⟩
   · intro q z run stop
-    obtain ⟨_,y,h,eq⟩ := terminal a run stop
-    exact ⟨y,eq,sound h⟩
-  · intro q out run
-    obtain ⟨_,y,h,eq⟩ := only a run
-    exact ⟨y,eq,sound h⟩
+    obtain ⟨_,_,y,h,eq⟩ := terminal a run stop
+    exact ⟨y,eq,ok h⟩
   · intro q ordinary
     obtain ⟨Q,k⟩ := fixed_stop q ordinary
     refine ⟨P.comp (C (query.len q)+X+Q),fun p => ?_⟩
@@ -102,14 +115,14 @@ theorem universal : ∃ (e : Engine) (P : ℕ[X]), Guarantees e P := by
     refine Nat.add_le_add ?_ le
     simp only [query,via_len,pair_len,unary_len]
     omega
-  · intro q i ok
-    apply early
-    have pass : Trial.accepted (i,q) = true := Option.isSome_iff_ne_none.mpr ok
-    rw [race,ite_eq_left pass]
-    exact Option.some_ne_none _
 
-variable {e : Engine} {P : ℕ[X]}
-theorem Guarantees.domain_iff (a : Guarantees e P) (q : Query) :
+theorem General.valid (a : General e P) (q : Query) (out : Tape)
+    (h : Nonempty (TM2Outputs e.machine (query.put q) (some out))) :
+    ∃ y, out = answers.put y ∧ Correct q.input q.T q.p (fun j => (y j:ℝ)) := by
+  obtain ⟨y,eq,ok⟩ := a.halts q (haltList e.machine out) h.some rfl
+  exact ⟨y,halt_injective _ eq,ok⟩
+
+theorem General.domain_iff (a : General e P) (q : Query) :
     (q.T:ℝ) ∈ domain q.input ↔ ∃ out, Nonempty (TM2Outputs e.machine (query.put q) (some out)) := by
   constructor
   · intro h
@@ -119,6 +132,51 @@ theorem Guarantees.domain_iff (a : Guarantees e P) (q : Query) :
   · rintro ⟨out,r⟩
     obtain ⟨_,_,x,v,sol,_⟩ := a.valid q out r
     exact ⟨x,v,sol⟩
+
+/-- The table-only program never calls the block learner. Its unary
+schedule alone costs at least the magnitude of the date. -/
+theorem tensor_only : ∃ (e : Engine) (P : ℕ[X]), General e P ∧
+    ∀ q y t, Outputs e q y t → |q.T| ≤ (t:ℚ) := by
+  obtain ⟨e,U,a⟩ := link fallback_run
+  refine ⟨e,_,general a tensor_sound (fun h => h),fun q y t r => ?_⟩
+  obtain ⟨i,le,_,ok,_⟩ := terminal a (q := q) (z := haltList e.machine (answers.put y))
+    r.some.toEvalsTo rfl
+  exact (delay ok).trans (by exact_mod_cast le.trans r.some.steps_le_m)
+
+structure Guarantees (e : Engine) (P : ℕ[X]) : Prop extends General e P where
+  block : ∀ q i, check q (Search.trial q i) ≠ none → Answered e q (P.eval (query.len q+i))
+  fast : ∀ q y t, Outputs e q y t → (t:ℚ) < |q.T| →
+    ∃ i ≤ t, check q (Search.trial q i) = some y
+
+theorem universal : ∃ (e : Engine) (P : ℕ[X]), Guarantees e P := by
+  obtain ⟨e,U,a⟩ := implementation
+  refine ⟨e,_,general a sound ?_,?_,?_⟩
+  · intro q i hit
+    unfold race
+    split
+    · exact Option.some_ne_none _
+    · exact hit
+  · intro q i ok
+    have pass : Trial.accepted (i,q) = true := Option.isSome_iff_ne_none.mpr ok
+    have hit : race fallback q i ≠ none := by rw [race,ite_eq_left pass]; exact Option.some_ne_none _
+    obtain ⟨_,_,y,h,r⟩ := paid a i hit
+    exact ⟨y,r,sound h⟩
+  · intro q y t r lt
+    obtain ⟨i,le,z,hit,eq⟩ := terminal a (q := q) (z := haltList e.machine (answers.put y))
+      r.some.toEvalsTo rfl
+    have bound := le.trans r.some.steps_le_m
+    unfold race at hit
+    split at hit
+    · rename_i pass
+      have same := halt_injective _ eq
+      have parse := answers.parse y []
+      rw [same,answers.parse] at parse
+      obtain rfl := (Prod.mk.inj parse).1
+      cases hit
+      obtain ⟨_,h⟩ := Option.isSome_iff_exists.mp pass
+      obtain ⟨_,_,_,rfl,_⟩ := evidence _ _ h
+      exact ⟨i,bound,h⟩
+    · exact (not_lt.mpr ((delay hit).trans (by exact_mod_cast bound)) lt).elim
 
 theorem Guarantees.horizons (a : Guarantees e P) (r d : ℕ) :
     ∃ Q : ℕ[X], ∀ B q, Uniform.Promised r d B q → Answered e q (Q.eval (Uniform.inputSize B q)) := by

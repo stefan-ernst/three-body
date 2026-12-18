@@ -277,7 +277,8 @@ open ThreeBody
 #print axioms EndpointTensor.smaller
 #print axioms EndpointTensor.representation
 #print axioms EndpointTensor.Machine.universal
-#print axioms EndpointTensor.Machine.Guarantees.domain_iff
+#print axioms EndpointTensor.Machine.General.domain_iff
+#print axioms EndpointTensor.Machine.tensor_only
 #print axioms EndpointTensor.Machine.Guarantees.horizons
 #print axioms EndpointTensor.Machine.grid
 #print axioms EndpointSquare.representation

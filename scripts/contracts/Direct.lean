@@ -15,7 +15,7 @@ def timed (e : Binary.Engine) (q : Query) (t : ℕ) :=
 
 -- Quantify over every terminal configuration, even one with leftover
 -- scratch data. The converse must work at all precisions for one motion.
-def direct (e : Binary.Engine) :=
+def ordinary (e : Binary.Engine) :=
   (∀ (q : Query) (c : e.machine.Cfg),
     StateTransition.EvalsTo e.machine.step (initList e.machine (Binary.query.put q)) (some c) →
     e.machine.step c = none →
@@ -24,7 +24,12 @@ def direct (e : Binary.Engine) :=
         x t = y t ∧ v t = u t) ∧ accurate (x q.T) (v q.T) z q.p) ∧
   (∀ q x v, solves q x v → ∃ Q : Polynomial ℕ, ∀ p : ℕ, ∃ z,
     Nonempty (TM2OutputsInTime e.machine (Binary.query.put {q with p := p})
-      (some (encode z)) (Q.eval p)) ∧ accurate (x q.T) (v q.T) z p) ∧
+      (some (encode z)) (Q.eval p)) ∧ accurate (x q.T) (v q.T) z p)
+
+def direct (e : Binary.Engine) :=
+  ordinary e ∧
+  (∀ q z t, Nonempty (TM2OutputsInTime e.machine (Binary.query.put q) (some (encode z)) t) →
+    (t:ℚ) < |q.T| → ∃ i ≤ t, check q (Search.trial q i) = some z) ∧
   (∃ P : Polynomial ℕ, ∀ q i, check q (Search.trial q i) ≠ none →
     timed e q (P.eval ((Binary.query.put q).length + i)))
 
@@ -34,8 +39,8 @@ theorem result {e q t} (h : Answered e q t) : timed e q t := by
   obtain ⟨z,r,x,v,s,_,err⟩ := h
   exact ⟨z,r,x,v,(arc ..).mp s,(readout ..).mp err⟩
 
-theorem contract {e P} (h : Guarantees e P) : direct e := by
-  refine ⟨?_,?_,P,fun q i ok => result (h.block q i ok)⟩
+theorem base {e P} (h : General e P) : ordinary e := by
+  constructor
   · intro q c r stop
     obtain ⟨z,eq,x,v,s,uniq,err⟩ := h.halts q c r stop
     exact ⟨z,eq,x,v,(arc ..).mp s,fun y u g => uniq y u ((arc ..).mpr g),(readout ..).mp err⟩
@@ -47,6 +52,15 @@ theorem contract {e P} (h : Guarantees e P) : direct e := by
     obtain ⟨ex,ev⟩ := uniq x v s _ Set.right_mem_uIcc
     rw [← ex,← ev]
     exact ⟨z,r,(readout ..).mp err⟩
+
+theorem contract {e P} (h : Guarantees e P) : direct e :=
+  ⟨base h.toGeneral,h.fast,P,fun q i ok => result (h.block q i ok)⟩
+
+theorem tables : ∃ e, ordinary e ∧ ∀ q z t,
+    Nonempty (TM2OutputsInTime e.machine (Binary.query.put q) (some (encode z)) t) →
+      |q.T| ≤ (t:ℚ) := by
+  obtain ⟨e,_,h,cost⟩ := tensor_only
+  exact ⟨e,base h,cost⟩
 
 theorem checked : Function.Injective encode ∧ ∃ e, direct e := by
   obtain ⟨e,_,h⟩ := universal

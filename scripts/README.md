@@ -43,6 +43,11 @@ the first passing trial and accuracy for one motion at every precision.
 For R20h the same signed output is required with one stop and one
 polynomial bounding the sum of binary table lengths over all levels and
 attempts through that stop, for every precision on a fixed ordinary query.
+[Direct](contracts/Direct.lean) checks actual TM2 time for R20i, all
+reachable terminal configurations, joint physical accuracy at every
+precision and the two implications between short runs and early block
+success. The [KAM suite](contracts/VerifiedGrid.lean) requires the
+same machine to meet the long-date grid bound.
 [Rigidity](contracts/Rigidity.lean)
 requires one earlier date for all 18 coordinates and tangent probes
 under the stated filling, remainder and growth budgets. It also

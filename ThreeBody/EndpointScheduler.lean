@@ -76,7 +76,7 @@ private theorem before {σ : Type} {step : σ → Option σ} {x y z : σ}
   rw [stop,Function.iterate_fixed (show flip bind step none = none from rfl)] at r
   contradiction
 
-private theorem halt_injective (tm : FinTM2) : Function.Injective (haltList tm) := by
+theorem halt_injective (tm : FinTM2) : Function.Injective (haltList tm) := by
   intro x y h
   have same := congrArg (fun c : tm.Cfg => c.stk tm.k₁) h
   simp only [haltList] at same
@@ -87,37 +87,32 @@ private theorem halt_injective (tm : FinTM2) : Function.Injective (haltList tm) 
 theorem terminal (a : BodyRuns f e P) {z : e.machine.Cfg}
     (r : EvalsTo e.machine.step (initList e.machine (query.put q)) (some z))
     (stop : e.machine.step z = none) :
-    ∃ j y, f q j = some y ∧ z = haltList e.machine (answers.put y) := by
-  have hit : ∃ i, f q i ≠ none := by
+    ∃ j ≤ r.steps, ∃ y, f q j = some y ∧ z = haltList e.machine (answers.put y) := by
+  have hit : ∃ i ≤ r.steps, f q i ≠ none := by
     by_contra! no
-    have many (j : ℕ) : ∃ w : EvalsTo e.machine.step (initList e.machine (query.put q))
+    have many (j : ℕ) (hj : j ≤ r.steps+1) :
+        ∃ w : EvalsTo e.machine.step (initList e.machine (query.put q))
         (some (e.frame (query.put q) j (some e.start))), j ≤ w.steps := by
       induction j with
       | zero => rw [e.init]; exact ⟨EvalsTo.refl ..,le_rfl⟩
       | succ j ih =>
-        obtain ⟨w,le⟩ := ih
+        obtain ⟨w,le⟩ := ih (by omega)
         have v := a q j
-        rw [no j] at v
+        rw [no j (by omega)] at v
         obtain ⟨u⟩ := v
         refine ⟨EvalsTo.trans _ _ _ _ (EvalsTo.trans _ _ _ _ w u.toEvalsTo)
           ⟨1,e.restart _ _⟩,?_⟩
         change j+1 ≤ 1+(u.steps+w.steps)
         omega
-    obtain ⟨w,le⟩ := many (r.steps+1)
+    obtain ⟨w,le⟩ := many (r.steps+1) le_rfl
     exact Nat.not_succ_le_self _ (le.trans (before r w stop))
-  obtain ⟨i,hi⟩ := hit
-  obtain ⟨j,_,y,hy,⟨v⟩⟩ := paid a i hi
+  obtain ⟨i,le,hi⟩ := hit
+  obtain ⟨j,hj,y,hy,⟨v⟩⟩ := paid a i hi
   have u := v.toEvalsTo
   change EvalsTo _ _ (some (haltList e.machine (answers.put y))) at u
   have eq := Nat.le_antisymm (before u r rfl) (before r u stop)
   have t := r.evals_in_steps
   rw [eq,u.evals_in_steps] at t
-  exact ⟨j,y,hy,Option.some.inj t.symm⟩
-
-theorem only (a : BodyRuns f e P) {out : Tape}
-    (h : Nonempty (TM2Outputs e.machine (query.put q) (some out))) :
-    ∃ j y, f q j = some y ∧ out = answers.put y := by
-  obtain ⟨j,y,hy,eq⟩ := terminal a (q := q) (z := haltList e.machine out) h.some rfl
-  exact ⟨j,y,hy,halt_injective _ eq⟩
+  exact ⟨j,hj.trans le,y,hy,Option.some.inj t.symm⟩
 
 end ThreeBody.EndpointTensor.Machine

@@ -41,6 +41,14 @@ directions without that extra hypothesis?
 [Lean reductions](ThreeBody/EndpointArea.lean) ·
 [Comparison](PRIOR_WORK.md#tb-110--second-derivatives-from-a-thin-endpoint-fit).
 
+**TB-119 · One binary machine.** [R20i](research/R20i.md) proves
+termination exactly on the ordinary domain, polynomial time in precision
+at each fixed rational launch and date, and the R16c grid bound on the
+same machine. A run faster than `|T|` steps must have an early block
+certificate. Can such certificates be found at slowly recurrent launches,
+or can a different endpoint branch bypass that cost?
+[Lean](ThreeBody/EndpointMachine.lean) · [Contract](scripts/contracts/Direct.lean).
+
 **TB-117 · Polynomial table bits in precision.** [R20h](research/R20h.md)
 replaces the two expanded maps by exact rational interpolation on a
 grid independent of the launch. At each fixed ordinary query, all
