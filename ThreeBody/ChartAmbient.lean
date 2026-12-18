@@ -74,18 +74,15 @@ private theorem diagonal_mass (hz : ‖z‖ ≤ 1) :
 
 end Diagonal
 
-/-- A real polynomial common to the whole inner box. The order and the
-outer value bound may vary; only the radius and dimension enter `C`. -/
-theorem ambient {r : ℝ} (hr : 0 < r) :
-    ∃ C : ℕ, ∀ (b J : ℕ) (z : ι → ℝ) (f : (ι → ℂ) → ℂ),
+/-- TB-98: expose the radius cost when the chart shrinks with the horizon. -/
+theorem ambient_at {r : ℝ} (hr : 0 < r) (K : ℕ)
+    (hK : Real.exp (r⁻¹ * (2 * Fintype.card ι)) ≤ (2:ℝ)^K) :
+    ∀ (b J : ℕ) (z : ι → ℝ) (f : (ι → ℂ) → ℂ),
       ‖z‖ ≤ 1 → AnalyticOnNhd ℂ f (closedBall (embed z) (2*r)) →
       (∀ u ∈ closedBall (embed z) (2*r), ‖f u‖ ≤ (2 : ℝ)^b) →
-      ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ J ∧ mass p ≤ (2 : ℝ)^(b+C*(J+1)) ∧
+      ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ J ∧ mass p ≤ (2 : ℝ)^(b+K*(J+1)) ∧
         ∀ x : ι → ℝ, ‖x-z‖ ≤ r →
           |eval x p - (f (embed x)).re| ≤ 2*2^b / (2 : ℝ)^J := by
-  obtain ⟨K,hK⟩ := pow_unbounded_of_one_lt (Real.exp (r⁻¹ * (2 * Fintype.card ι)))
-    (by norm_num : (1 : ℝ) < 2)
-  refine ⟨K, ?_⟩
   intro b J z f hz hf bd
   let A (j : ℕ) := (j.factorial : ℂ)⁻¹ • iteratedFDeriv ℂ j f (embed z)
   refine ⟨∑ j ∈ range J, diagonal (A j) z, ?_, ?_, ?_⟩
@@ -99,7 +96,7 @@ theorem ambient {r : ℝ} (hr : 0 < r) :
     have hδ : Real.exp a ≤ (2:ℝ)^(K*(J+1)) := by
       unfold a δ
       rw [inv_div, div_eq_mul_inv, mul_assoc, Real.exp_nat_mul, pow_mul]
-      exact pow_le_pow_left₀ (Real.exp_pos _).le hK.le _
+      exact pow_le_pow_left₀ (Real.exp_pos _).le hK _
     apply (mass_sum _ _).trans
     rw [pow_add]
     have ha : 0 ≤ a := by unfold a; positivity
@@ -138,5 +135,17 @@ theorem ambient {r : ℝ} (hr : 0 < r) :
     simp only [map_sum, diagonal_eval]
     have e := (Complex.abs_re_le_norm _).trans tail
     simpa only [Complex.sub_re, Complex.re_sum, radial_coeff hc, A, v] using e
+
+/-- For fixed chart width the same coefficient budget works at all orders. -/
+theorem ambient {r : ℝ} (hr : 0 < r) :
+    ∃ C : ℕ, ∀ (b J : ℕ) (z : ι → ℝ) (f : (ι → ℂ) → ℂ),
+      ‖z‖ ≤ 1 → AnalyticOnNhd ℂ f (closedBall (embed z) (2*r)) →
+      (∀ u ∈ closedBall (embed z) (2*r), ‖f u‖ ≤ (2 : ℝ)^b) →
+      ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ J ∧ mass p ≤ (2 : ℝ)^(b+C*(J+1)) ∧
+        ∀ x : ι → ℝ, ‖x-z‖ ≤ r →
+          |eval x p - (f (embed x)).re| ≤ 2*2^b / (2 : ℝ)^J := by
+  obtain ⟨K,hK⟩ := pow_unbounded_of_one_lt (Real.exp (r⁻¹ * (2 * Fintype.card ι)))
+    (by norm_num : (1 : ℝ) < 2)
+  exact ⟨K,ambient_at hr K hK.le⟩
 
 end ThreeBody.Chart

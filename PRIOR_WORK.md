@@ -82,6 +82,67 @@ soundness, the dictionary bound, enclosure and local inequalities.
 The new bit theorem is on paper. Short separators and endpoint
 width for general recurrent launches remain open.
 
+## TB-98 · Comparing nearby Newtonian returns
+
+**Before implementation, 18 December 2026.** [R16 §§1,3,6–8](research/R16.md)
+controls thin balls separately. Can *one-step* geometry on their
+common real carrier give the simultaneous approximation (P), without
+a parametrization or a long complex transport hypothesis?
+
+* [Bravetti–Jackman–Sloan, n-body scaling](https://arxiv.org/pdf/2206.09911)
+  compute `−2q·dp−p·dq` and reduce by scale with a time change.
+  [R2](research/R2.md), [LaunchVariation.endpoint](ThreeBody/LaunchVariation.lean)
+  and [R18 §4](research/R18-section.md#4-the-characteristic-and-the-time-of-flight)
+  give its fixed-energy invariance and section clock. [Nozawa–Royo
+  Prieto Thm 4.2](https://aif.centre-mersenne.org/item/10.5802/aif.2885.pdf)
+  concerns exact Riemannian foliations and leaf closures on a frame
+  bundle, not quantitative estimates for approximate metrics in
+  physical time. [Figueras–Haro Prop 2.9](https://arxiv.org/pdf/2304.10205)
+  and [R16a](research/R16a.md) start with a translation embedding;
+  [R14d](research/R14d.md) can check rotating normal pairs without
+  implying complex control. A preserved fibre norm alone does not
+  compare products starting on different fibres.
+* [Gao Thm 1](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/temporal-rank.tex)
+  uses a positive-volume family of launches; one ray with shrinking
+  balls does not supply this. [R20 §5](research/R20.md) also varies scale.
+  [Pin `dcfa48c` AJ](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  codes a computable real velocity without the tangent bound;
+  [MomentTrace.second](foundation/three-body-lean/ThreeBody/MomentTrace.lean)
+  supplies the ordinary virial identity, not recurrence geometry.
+  [ChaosTools.jl](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/local_growth_rates.jl)
+  evolves sampled perturbations separately. [R19a](research/R19a.md)
+  can pay exponential operator width. [R16c](research/R16c.md) and
+  [R16e](research/R16e.md) give finite windows on changing grids.
+* [R16-P](research/R16-P.md) fixes chart width; [R16-learn](research/R16-learn.md)
+  consumes a shared promise. Use the three-lines bound in
+  [SliceBlocks](ThreeBody/SliceBlocks.lean), retaining the explicit
+  radius costs in ambient truncation and Bernstein localization.
+
+**Decision.** Complete an almost invariant transverse metric by the
+Newtonian clock row. Test only a fixed short arc. Continue the small
+real defect to a thin strip, telescope its connection defect and
+bootstrap spatial derivatives there. Use the symplectic filtration
+and, for a nonzero residual, a separate connection comparison. Derive
+the union estimate, accounting for damping, the normal tube and
+shrinking chart radii. Separate this conditional implication from the
+question whether polynomial real growth supplies the geometry.
+
+**Result and recheck.** [R16f](research/R16f.md) replaces R16a's
+translation at rank equality by an analytic isotropic orbit closure
+and finite-order real transverse metrics with exponentially small
+one-step defect. A connection test covers a nonzero residual. The
+[clock](ThreeBody/VirialClock.lean), [product comparison](ThreeBody/ReturnConnection.lean)
+and [changing-width implication to (P)](ThreeBody/ReturnPromise.lean)
+have Lean proofs; the passage from geometry to the tubes is on paper.
+Section 6 changes the amplitudes in [R14d §10](paper/interval-reset.pdf)
+and uses a circle extension (compare [Rouhani, proof of Thm 2.1](https://doi.org/10.4153/CMB-1990-052-7))
+to separate approximate metrics from translations for abstract
+Hamiltonian flows. [R20a](research/R20a.md) discovers domains for
+finite windows near five-tori. Neither that window result nor the
+scaling identity proves the transverse estimate, which would imply
+tangent growth polynomial in **log** duration. TB-98's implication
+under the original hypotheses remains open.
+
 ## TB-91 · Endpoint relations on the launch constraints
 
 **Before implementation, 18 December 2026.** Can a finite test bound

@@ -62,23 +62,32 @@ private theorem sum_poly_mass [DecidableEq ι] (n : ℕ) :
 
 end Bits
 
-/-- At any fixed positive radius, one family of polynomial weights works
-on the whole unit cube. The nodes can repeat and need not be enumerated
-to evaluate the resulting glued polynomial in its monomial basis. -/
-theorem weights [Fintype ι] [DecidableEq ι] {r : ℝ} (hr : 0 < r) :
-    ∃ C : ℕ, ∀ t : ℕ, ∃ (α : Type) (_ : Fintype α) (node : α → ι → ℝ)
+def WeightBound (ι : Type) [Fintype ι] [DecidableEq ι] (r : ℝ) (C : ℕ) :=
+    ∀ t : ℕ, ∃ (α : Type) (_ : Fintype α) (node : α → ι → ℝ)
       (w : α → MvPolynomial ι ℝ),
       (∀ a, (w a).totalDegree ≤ C * (t + 1)) ∧
       (∑ a, mass (w a)) ≤ (2 : ℝ) ^ (C * (t + 1)) ∧
       ∀ x : ι → ℝ, ‖x‖ ≤ 1 →
         (∀ a, 0 ≤ eval x (w a)) ∧ (∑ a, eval x (w a)) = 1 ∧
-        (∑ a, if r ≤ ‖x - node a‖ then eval x (w a) else 0) ≤ 1 / (2 : ℝ) ^ t := by
-  obtain ⟨k, hk⟩ := Bits.concentration (ι := ι) hr
-  refine ⟨Fintype.card ι * k, fun t =>
-    ⟨ι → Fin (k * (t + 1)) → Bool, inferInstance, Bits.node, Bits.poly, ?_⟩⟩
+        (∑ a, if r ≤ ‖x - node a‖ then eval x (w a) else 0) ≤ 1 / (2 : ℝ) ^ t
+
+theorem weights_at [Fintype ι] [DecidableEq ι] {r : ℝ} {R : ℕ} (hR : 0 < R)
+    (hr : 1/(R:ℝ) ≤ r) :
+    WeightBound ι r (Fintype.card ι * Bits.rate (Fintype.card ι) R) := by
+  intro t
+  let k := Bits.rate (Fintype.card ι) R
+  refine ⟨ι → Fin (k * (t + 1)) → Bool, inferInstance, Bits.node, Bits.poly, ?_⟩
   rw [Nat.mul_assoc]
   refine ⟨Bits.poly_degree, Bits.sum_poly_mass _, fun x hx => ?_⟩
   simp only [Bits.eval_poly]
-  exact ⟨Bits.weight_nonneg hx, Bits.weight_sum _ _, hk t x hx⟩
+  exact ⟨Bits.weight_nonneg hx, Bits.weight_sum _ _, Bits.concentration_at hR hr t x hx⟩
+
+/-- A single weight family works on the whole signed cube. -/
+theorem weights [Fintype ι] [DecidableEq ι] {r : ℝ} (hr : 0 < r) :
+    ∃ C : ℕ, WeightBound ι r C := by
+  obtain ⟨R,hR⟩ := exists_nat_gt r⁻¹
+  have pos : 0 < (R:ℝ) := (inv_pos.mpr hr).trans hR
+  exact ⟨_,weights_at (by exact_mod_cast pos : 0 < R)
+    (by rw [one_div]; exact (inv_le_comm₀ pos hr).mpr hR.le)⟩
 
 end ThreeBody.Chart

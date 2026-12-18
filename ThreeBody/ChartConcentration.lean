@@ -165,34 +165,59 @@ private theorem tensor_tail {x : ι → ℝ} (hx : ‖x‖ ≤ 1) {d r : ℝ}
       rw [marginal (fun j (b : Fin n → Bool) => law (x j) b) (fun _ => law_sum _ _) i (g i)]
       simpa [g, mul_ite] using scalar_tail (coord hx i) hd hd' hn
 
-private theorem scale {q : ℝ} (hq : 0 ≤ q) (hq' : q < 1) (m : ℕ) :
-    ∃ k : ℕ, 0 < k ∧ ∀ t : ℕ, (m : ℝ) * (2 * q ^ (k * (t + 1))) ≤ 1 / 2 ^ t := by
-  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (by positivity : (0 : ℝ) < 1 / (2 * (m + 1))) hq'
-  have h := (lt_div_iff₀ (by positivity : (0 : ℝ) < 2 * (m + 1))).mp hk
+private theorem scale {q : ℝ} (hq : 0 ≤ q) (m k : ℕ)
+    (h : q^k * (2*((m:ℝ)+1)) ≤ 1) (t : ℕ) :
+    (m : ℝ) * (2 * q ^ (k * (t + 1))) ≤ 1 / 2 ^ t := by
   have hpow := pow_nonneg hq k
   have hm : (m : ℝ) * (2 * q ^ k) ≤ 1 := by linarith
   have hhalf : q ^ k ≤ 1 / 2 := by nlinarith [Nat.cast_nonneg (α := ℝ) m]
-  refine ⟨k, Nat.pos_of_ne_zero ?_, fun t => ?_⟩
-  · rintro rfl
-    norm_num at hhalf
-  · rw [pow_mul, pow_succ, ← one_pow t (M := ℝ), ← div_pow]
-    calc
-      _ = m * (2 * q ^ k) * (q ^ k) ^ t := by ring
-      _ ≤ 1 * (1 / 2 : ℝ) ^ t :=
-        mul_le_mul hm (pow_le_pow_left₀ hpow hhalf t) (by positivity) zero_le_one
-      _ = _ := one_mul _
+  rw [pow_mul, pow_succ, ← one_pow t (M := ℝ), ← div_pow]
+  calc
+    _ = m * (2 * q ^ k) * (q ^ k) ^ t := by ring
+    _ ≤ 1 * (1 / 2 : ℝ) ^ t :=
+      mul_le_mul hm (pow_le_pow_left₀ hpow hhalf t) (by positivity) zero_le_one
+    _ = _ := one_mul _
+
+def rate (m R : ℕ) := 36 * R^2 * (2*m+2)
+
+/-- TB-98: quadratic dependence on the inverse chart radius. -/
+theorem concentration_at {r : ℝ} {R : ℕ} (hR : 0 < R) (hr : 1/(R:ℝ) ≤ r)
+    (t : ℕ) (x : ι → ℝ) (hx : ‖x‖ ≤ 1) :
+    (∑ a : ι → Fin (rate (Fintype.card ι) R * (t + 1)) → Bool,
+      if r ≤ ‖x - node a‖ then weight x a else 0) ≤ 1 / 2 ^ t := by
+  let d := 1/(R:ℝ)
+  have hd : 0 < d := by unfold d; positivity
+  have hd' : d ≤ 1 := div_le_self zero_le_one (by exact_mod_cast hR : (1:ℝ) ≤ R)
+  let q := 1-d^2/36
+  have hq : 0 ≤ q := by unfold q; nlinarith
+  let m := Fintype.card ι
+  let k := rate m R
+  have hk : 0 < k := by unfold k rate; positivity
+  apply (tensor_tail hx hd hd' hr (Nat.mul_pos hk (Nat.succ_pos t))).trans
+  refine scale hq m k ?_ t
+  have h₁ : q^k ≤ Real.exp (-(2*((m:ℝ)+1))) := by
+    have le : q ≤ Real.exp (-(d^2/36)) := by
+      unfold q
+      linarith [Real.add_one_le_exp (-(d^2/36))]
+    apply (pow_le_pow_left₀ hq le k).trans_eq
+    rw [← Real.exp_nat_mul]
+    congr 1
+    unfold k rate d
+    push_cast
+    field_simp
+  rw [Real.exp_neg] at h₁
+  apply (mul_le_mul_of_nonneg_right h₁ (by positivity : 0 ≤ 2*((m:ℝ)+1))).trans
+  exact (inv_mul_le_iff₀ (Real.exp_pos _)).mpr (by
+    linarith [Real.add_one_le_exp (2*((m:ℝ)+1))])
 
 /-- A common number of bits per coordinate suffices at each precision. -/
 theorem concentration {r : ℝ} (hr : 0 < r) :
     ∃ k : ℕ, ∀ (t : ℕ) (x : ι → ℝ), ‖x‖ ≤ 1 →
       (∑ a : ι → Fin (k * (t + 1)) → Bool,
         if r ≤ ‖x - node a‖ then weight x a else 0) ≤ 1 / 2 ^ t := by
-  let d := min r 1
-  have hd : 0 < d := lt_min hr zero_lt_one
-  have hd' : d ≤ 1 := min_le_right _ _
-  obtain ⟨k, hk, ht⟩ := scale (q := 1 - d ^ 2 / 36)
-    (by nlinarith) (by nlinarith) (Fintype.card ι)
-  exact ⟨k, fun t _ hx =>
-    (tensor_tail hx hd hd' (min_le_left _ _) (Nat.mul_pos hk (Nat.succ_pos t))).trans (ht t)⟩
+  obtain ⟨R,hR⟩ := exists_nat_gt r⁻¹
+  have pos : 0 < (R:ℝ) := (inv_pos.mpr hr).trans hR
+  exact ⟨_,concentration_at (by exact_mod_cast pos : 0 < R)
+    (by rw [one_div]; exact (inv_le_comm₀ pos hr).mpr hR.le)⟩
 
 end ThreeBody.Chart.Bits

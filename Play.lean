@@ -53,6 +53,9 @@ import ThreeBody.Recenter
 import ThreeBody.RestartTube
 import ThreeBody.ReturnBoxes
 import ThreeBody.ReturnChain
+import ThreeBody.ReturnConnection
+import ThreeBody.ReturnPromise
+import ThreeBody.VirialClock
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
 import ThreeBody.ReturnSign
@@ -430,6 +433,24 @@ open ThreeBody
 #print axioms Chart.promise
 #print axioms Chart.physical
 #print axioms Chart.mesh_promise
+#print axioms VirialClock.force
+#print axioms VirialClock.virial
+#print axioms VirialClock.negative
+#print axioms VirialClock.speed
+#print axioms VirialClock.invariant
+#print axioms VirialClock.complete
+#print axioms ReturnConnection.length_control
+#print axioms ReturnConnection.defect_strip
+#print axioms ReturnConnection.chain
+#print axioms ReturnConnection.Word.telescope
+#print axioms ReturnConnection.Word.derivative
+#print axioms ReturnConnection.stay
+#print axioms ReturnConnection.products
+#print axioms Chart.Bits.concentration_at
+#print axioms Chart.weights_at
+#print axioms Chart.ambient_at
+#print axioms Chart.common_at
+#print axioms Chart.return_promise
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common
