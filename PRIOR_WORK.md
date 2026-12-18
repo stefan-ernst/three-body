@@ -301,6 +301,25 @@ result for given matrices does not supply the verifier's matrix-building
 algorithm. See [§12](research/R16-learn.md#12-exact-sampling-from-compact-arrays)
 and TB-70 comment 6599.
 
+**Network tests, before implementation.** [TT-Toolbox dot](https://github.com/oseledets/TT-Toolbox/blob/a8a27cca54a7dc8090d1395575c2f74d3004ea38/%40tt_tensor/dot.m)
+contracts two supplied trains, with optional QR; see also the Oseledets
+comparison below. [Net.contract_eq and Net.read_times](ThreeBody/BlockTrain.lean)
+identify the exact rational inner product. [Poly.test](ThreeBody/BlockPolynomial.lean)
+needs the square of a *sum* of equal-power terms. Expand this bilinearly
+over ordered term pairs, masking each factor. Keep all cross terms,
+even on failed trials. Use the pinned [ofFn_mul](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/List/OfFn.lean#L65-L77)
+for the product index order and [dedup_cons'](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/List/Dedup.lean#L45-L46)
+for the distinct-key count. These identities and the foundation pin
+provide no binary execution bound. Prove agreement with the existing
+checker and cost the construction of the digit sums before `Dense.run`.
+
+**Result.** [Models.test_eq](ThreeBody/BlockGram.lean) proves equality
+including the exact cardinality factor, repeated keys and cancellation.
+[Sites.passes](ThreeBody/BlockNetworks.lean) now charges all six sites
+on the parsed query and candidate. This is exact rational contraction;
+the optional QR of the numerical routine is unnecessary. The producer
+of the arrays is still required. See comment 6615.
+
 ## TB-69 · From a compressed residual to an ordinary arc
 
 **Before implementation, 17 December 2026.** Can the undamped signed

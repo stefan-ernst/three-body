@@ -2,7 +2,7 @@ module
 
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
-import ThreeBody.BlockReadout
+import ThreeBody.BlockNetworks
 import ThreeBody.CappedDate
 import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
@@ -296,6 +296,22 @@ open ThreeBody
 #print axioms BlockLearn.Binary.Trial.samples
 #print axioms BlockLearn.Binary.Trial.roundedReadout
 #print axioms BlockLearn.Binary.Trial.remaining
+#check BlockLearn.Binary.Tensor.times_eq
+#check BlockLearn.Binary.Tensor.Represents.inner_eq
+#check BlockLearn.Binary.Tensor.Models.gram_eq
+#check BlockLearn.Binary.Tensor.Models.test_eq
+#check BlockLearn.Binary.Tensor.test_fast
+#check BlockLearn.Binary.Sites.passes
+#check BlockLearn.Binary.Sites.tests
+#check BlockLearn.Binary.Trial.checked_program
+#check BlockLearn.Binary.Trial.from_columns
+#print axioms BlockLearn.Binary.Tensor.times_eq
+#print axioms BlockLearn.Binary.Tensor.Represents.inner_eq
+#print axioms BlockLearn.Binary.Tensor.Models.test_eq
+#print axioms BlockLearn.Binary.Tensor.test_fast
+#print axioms BlockLearn.Binary.Sites.passes
+#print axioms BlockLearn.Binary.Trial.checked_program
+#print axioms BlockLearn.Binary.Trial.from_columns
 
 #check Chart.Tubes.mk
 #check Chart.common
