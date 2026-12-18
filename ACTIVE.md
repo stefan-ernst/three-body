@@ -16,6 +16,13 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-78 · One long return.** [R18 v2](research/R18-strip.md) gives
+a paper argument for finding a factor-two last-exit window on at
+least 1% of a specified spatial launch grid. The delay grows without
+bound between two close encounters. [Lean](ThreeBody/ReturnStrip.lean)
+checks the block error and grid reductions. Can one control the
+joint fraction and conditioning across an unbounded chain?
+
 **TB-56 · Current result.** [R14d](research/R14d.md) fits the
 time interval with coarse frequencies and corrects each short
 extension against the original launch. For three independent spatial
@@ -235,6 +242,18 @@ in both directions, at every precision. The algorithm checks the
 actual launch. The proof needs no rational point on a torus.
 [Lean](ThreeBody/PlanetaryBlocks.lean) ·
 [Comparison](PRIOR_WORK.md#tb-65--exact-mesh-launches-near-planetary-tori).
+
+**TB-71 · Five-torus input.** [R16-kam](research/R16-kam.md) applies
+the checked cylinder theorem to two fast and three secular pairs.
+Lean checks the spatial RPS chart through zero inclination, including
+the canonical differential and moving-Sun field. The first canonical
+change diagonalizes the full spatial quadratic term. Lean checks the
+finite divisors and isolates the quartic inclination correction.
+[QuarticStep.five_tori](kam/SpatialKAM/QuarticStep.lean) reduces the
+physical conclusion to one canonical change and its cubic displacement
+equation with nonsingular spatial torsion. Construct these in TB-79.
+[Optional Lean build](research/R16-kam.md#reproduce) ·
+[Comparison](PRIOR_WORK.md#tb-71--from-the-cylinder-theorem-to-spatial-five-tori).
 
 **TB-70 · Learning from launch.** [R16-learn](research/R16-learn.md)
 proves [uniform success](ThreeBody/BlockUniform.lean) under (P), flow

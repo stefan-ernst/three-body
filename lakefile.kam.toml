@@ -1,0 +1,23 @@
+# Optional TB-71 build. Use the root manifest and the unmodified source
+# subtree extracted by kam/fetch.sh. Only build the import closure.
+name = "threebody"
+version = "0.1.0"
+defaultTargets = ["SpatialKAM"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LeanPool"
+srcDir = ".lake/lean-pool-44167a341e1a72c107bf50790045832b41a12247"
+leanOptions = { relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "ThreeBody"
+
+[[lean_lib]]
+name = "SpatialKAM"
+srcDir = "kam"
+globs = ["SpatialKAM", "SpatialKAM.+"]

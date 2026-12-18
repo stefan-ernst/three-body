@@ -43,6 +43,7 @@ import ThreeBody.RestartTube
 import ThreeBody.ReturnBoxes
 import ThreeBody.ReturnPrefix
 meta import ThreeBody.ReturnPrefix
+import ThreeBody.ReturnStrip
 import ThreeBody.Scatter
 import ThreeBody.ShapeBlocks
 import ThreeBody.ShapeDrift
@@ -513,6 +514,11 @@ end
 #print axioms PlanetaryBlocks.coefficient
 #print axioms PlanetaryBlocks.chart_bound
 #print axioms PlanetaryBlocks.normal_tail
+#print axioms ReturnStrip.block_add
+#print axioms ReturnStrip.turn_disk
+#print axioms ReturnStrip.power_tail
+#print axioms ReturnStrip.patch_grid
+#print axioms ReturnStrip.one_percent
 
 #print axioms DateMetric.feedback
 #print axioms DateMetric.energy
