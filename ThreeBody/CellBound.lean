@@ -115,15 +115,17 @@ theorem remaining {t : ℝ} (hz : HasDerivAt z (fun i => eval (z t) (v i)) t)
     simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
     ring
 
-theorem Small.tail [Fintype ι] (a : Small v M R)
+/-- Keep the factor from the first omitted power. This leaves room
+for independent perturbations in a certificate's base inclusion. -/
+theorem Small.quarter [Fintype ι] (a : Small v M R)
     (hz : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt z (fun i => eval (z t) (v i)) t)
     (bz : ∀ t ∈ Icc (0:ℝ) 1, ‖z t‖ ≤ R) (i : ι) (D : ℕ) :
-    |(∑ j ∈ range (D+1), eval (z 0) (term v j (X i))) - z 1 i| ≤ R * (1/2^D) := by
-  have h := unit_change (M := R * (1/2^D))
+    |(∑ j ∈ range (D+1), eval (z 0) (term v j (X i))) - z 1 i| ≤ R * (1/2^D) / 4 := by
+  have h := unit_change (M := R * (1/2^D) / 4)
     (fun t ht => remaining (v := v) (hz t ht) (X i) D)
   rw [abs_sub_comm]
   suffices bd : ∀ t ∈ Icc (0:ℝ) 1,
-      |(1-t)^D * ((D:ℝ)+1) * eval (z t) (term v (D+1) (X i))| ≤ R * (1/2^D) by
+      |(1-t)^D * ((D:ℝ)+1) * eval (z t) (term v (D+1) (X i))| ≤ R * (1/2^D) / 4 by
     have e : ∑ j ∈ range (D+1), (1-(1:ℝ))^j * eval (z 1) (term v j (X i)) = z 1 i := by
       rw [sum_range_succ']
       simp
@@ -135,7 +137,13 @@ theorem Small.tail [Fintype ι] (a : Small v M R)
   apply (mul_le_mul (mul_le_mul_of_nonneg_right first (by positivity : 0 ≤ (D:ℝ)+1))
     (a.value (bz t ht) i (D+1)) (abs_nonneg _) (by positivity)).trans
   rw [pow_succ]
-  nlinarith [mul_le_mul_of_nonneg_left (Small.reserve D) hr,
-    show 0 ≤ R*(1/2^D) by positivity]
+  linarith only [mul_le_mul_of_nonneg_left (Small.reserve D) hr]
+
+theorem Small.tail [Fintype ι] (a : Small v M R)
+    (hz : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt z (fun i => eval (z t) (v i)) t)
+    (bz : ∀ t ∈ Icc (0:ℝ) 1, ‖z t‖ ≤ R) (i : ι) (D : ℕ) :
+    |(∑ j ∈ range (D+1), eval (z 0) (term v j (X i))) - z 1 i| ≤ R * (1/2^D) := by
+  have hr := zero_le_one.trans a.box
+  exact (a.quarter hz bz i D).trans (div_le_self (by positivity) (by norm_num))
 
 end ThreeBody.CellLie

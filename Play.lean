@@ -44,6 +44,7 @@ import ThreeBody.EndpointMeshTime
 import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
+import ThreeBody.EndpointRobustSize
 import ThreeBody.BlockLaunchCost
 import ThreeBody.EndpointProbe
 import ThreeBody.EndpointLeaf
@@ -230,6 +231,13 @@ open ThreeBody
 #print axioms EndpointDiscovery.RationalRows.compute
 #print axioms EndpointDiscovery.OneStage.Clock.reply_eq
 #print axioms EndpointDiscovery.OneStage.Clock.resources
+#print axioms CellLie.Small.quarter
+#print axioms EndpointDomain.Pass.robust
+#print axioms EndpointDomain.Robust.raise
+#print axioms EndpointDomain.Pass.middle_ball
+#print axioms EndpointDomain.Pass.disturbed
+#print axioms EndpointDiscovery.robust_size
+#print axioms EndpointDiscovery.noise_floor
 #print axioms BlockLearn.Binary.launch_cost
 #print axioms EndpointProbe.Pairs.locate
 #print axioms EndpointProbe.descend

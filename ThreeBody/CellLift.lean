@@ -110,19 +110,25 @@ theorem Safe.budget (a : Safe m h R) {j D l B : ℕ} (hj : j ≤ D)
   ⟨(a.small.deg i j).trans (by omega),fun e => (coeff_le_mass _ e).trans
     ((a.small.unit_mass i j).trans (one_le_pow₀ (by norm_num)))⟩
 
+theorem Safe.quarter (a : Safe m h R) (arc : Arc m h R x y) (i : Coord) (D : ℕ) :
+    |(∑ k ∈ Finset.range (D+1), eval x (poly m h k i)) - y i| ≤ R * ulp D / 4 := by
+  obtain ⟨z,rfl,rfl,hz⟩ := arc
+  have dz (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+      HasDerivAt z (fun j => eval (z t) (vector m h j)) t := by
+    apply (hz t ht).2.congr_deriv
+    funext j
+    simp [vector,map_raw]
+  exact a.small.quarter dz (fun t ht => (hz t ht).1) i D
+
 theorem Safe.expansion (a : Safe m h R) (arc : Arc m h R x y) :
     Expansion m h x y R (formal m h x) := by
   refine ⟨fun i => ?_,fun i n => ?_,fun i D => ?_⟩
   · simp [formal]
   · rw [eq_div_iff (by positivity), ← PowerSeries.coeff_derivative, formal_ode,
       PowerSeries.coeff_C_mul]
-  · obtain ⟨z,rfl,rfl,hz⟩ := arc
-    have dz (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
-        HasDerivAt z (fun j => eval (z t) (vector m h j)) t := by
-      apply (hz t ht).2.congr_deriv
-      funext j
-      simp [vector,map_raw]
-    simpa only [formal, CellLie.coeff, ulp] using a.small.tail dz (fun t ht => (hz t ht).1) i D
+  · have hr := zero_le_one.trans a.1
+    simp only [formal, CellLie.coeff]
+    exact (a.quarter arc i D).trans (div_le_self (mul_nonneg hr (ulp_pos _).le) (by norm_num))
 
 theorem coeff_poly (m : Body → ℚ) (h : ℚ) (x : Z) (j : ℕ) (i : Coord) :
     PowerSeries.coeff j (formal m h x i) = eval x (poly m h j i) :=

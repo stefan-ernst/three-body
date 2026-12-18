@@ -12,6 +12,7 @@ import ThreeBody.EndpointMeshTime
 import ThreeBody.EndpointDistanceGap
 import ThreeBody.EndpointShortest
 import ThreeBody.EndpointOneTime
+import ThreeBody.EndpointRobustSize
 import ThreeBody.BlockLaunchCost
 
 namespace Review
@@ -419,6 +420,56 @@ theorem first_cell (q : Query) (d : Data) (ok : Pass q d) (p : ℕ) :
     ((OneStage.success r).trans (OneStage.complete r).symm).mpr (OneStage.first_cell ok p)
   obtain ⟨v,h⟩ := Option.isSome_iff_exists.mp hit
   exact ⟨v,h,((one_stage r).2.2 v h).2.2.1⟩
+
+-- Keep all higher tests; replace only the base inclusion. State the
+-- radius and signed step independently of the robustness predicate.
+def flowTest (q : Query) (d : Data) :=
+  Tests q d ∧ ∀ x y, domain d 0 x → valid y →
+    dist (PredictionTarget.realStep q.m (q.T / 2^(d.stages.length-1)) x) y ≤
+      3 * ((d.R:ℝ) * (1/2^d.order)) / 4 → link d 0 x y
+
+private theorem flow_eq (q : Query) (d : Data) : flowTest q d ↔ Robust q d :=
+  ⟨fun h => ⟨h.1,h.2⟩,fun h => ⟨h.toTests,h.ball⟩⟩
+
+theorem one_bit (q : Query) (d : Data) :
+    (Pass q d → flowTest q d) ∧
+    (flowTest q d → ∀ n > d.order, Pass q {d with order := n} ∧ predicts q d.answer) ∧
+    (Pass q d →
+      let l := fun u => (Storage.recordWire.put u).length
+      let s := sInf {k | ∃ u, Pass q u ∧ l u = k}
+      let r := sInf {k | ∃ u, flowTest q u ∧ l u = k}
+      (∃ u, flowTest q u ∧ l u = r) ∧ r ≤ s ∧ s ≤ r+1) := by
+  refine ⟨fun h => (flow_eq ..).mpr h.robust,fun h n hn => ?_,fun h => ?_⟩
+  · have ok := ((flow_eq q d).mp h).raise hn
+    exact ⟨ok,domains q {d with order := n} ok⟩
+  · simp only [flow_eq]
+    exact robust_size h
+
+open BlockArc in
+theorem middle_room (q : Query) (d : Data) (ok : Pass q d)
+    (j : ℕ) (lt : j < d.stages.length-1) (x : Z) (hx : domain d (j+1) x) :
+    let f := PredictionTarget.realStep q.m (q.T / 2^(d.stages.length-1))
+    let y := f^[2^j] x
+    valid y ∧ ∀ z, valid z → dist y z ≤ 1/2^(Storage.recordWire.put d).length →
+      domain d j z := by
+  obtain ⟨vy,ball⟩ := ok.middle_ball lt hx
+  exact ⟨vy,fun z vz hz => ball z vz (hz.trans (noise_floor ok le_rfl))⟩
+
+open BlockArc in
+theorem disturbances (q : Query) (d : Data) (ok : Pass q d)
+    (s : ℕ) (len : (Storage.recordWire.put d).length ≤ s)
+    (z : ℕ → Z) (init : z 0 = EndpointRelation.start q) :
+    let m := d.stages.length - 1
+    let f := PredictionTarget.realStep q.m (q.T / 2^m)
+    (∀ k < 2^m, valid (z (k+1)) ∧ dist (f (z k)) (z (k+1)) ≤ 1/2^s) →
+      (∀ k < 2^m, domain d 0 (z k) ∧ ‖z k‖+1 ≤ (d.R:ℝ) ∧
+        BlockLearn.Cell.Arc q.m (q.T / 2^m) d.R (z k) (f (z k))) ∧
+      ∀ i, |z (2^m) (.inl i) - (d.answer i:ℝ)| ≤ 1/(10*2^q.p) := by
+  intro m f h
+  have steps := fun k hk => And.intro (h k hk).1 ((h k hk).2.trans (noise_floor ok len))
+  have all := (ok.robust.covers _ le_rfl z (init.symm ▸ ok.launch) steps).1
+  obtain ⟨room,last⟩ := ok.disturbed z init steps
+  exact ⟨fun k hk => ⟨(all k hk).1,room k hk,(all k hk).2⟩,last⟩
 
 -- Fixed masses, positive dates. The minimum has no trial, grid or
 -- retention restriction. Require both a small witness and eventual

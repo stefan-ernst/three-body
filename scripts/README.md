@@ -107,6 +107,11 @@ passing record of arbitrary depth. `one_stage_machine` requires one
 polynomial-time binary machine emitting the full expanded record or
 a correct rejection, and a bound on the sum of stack lengths at
 every reachable configuration.
+`one_bit` compares the unrestricted shortest lengths for the exact
+flow ball and the jet test. `middle_room` checks inclusion of graph
+balls at every level for every admitted start. `disturbances` requires actual signed
+cells, domain membership, room and terminal accuracy for arbitrary
+valid perturbations after each cell at a scale set by record length.
 The KAM suite
 [supplies the actual R16c proof](contracts/VerifiedGrid.lean) to `Grid.target`.
 The main [ProbeArea contract](contracts/ProbeArea.lean) tests recovery

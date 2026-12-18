@@ -1258,6 +1258,36 @@ one-stage criterion excludes the fixed-date shrinking-clearance
 family; neither multistage coverage nor unrestricted search time
 follows. See [R20a §10](research/R20a.md#10-one-stage-time-and-space).
 
+**Exact-flow robustness, before implementation (TB-108, R20a-s v11).**
+For an arbitrary passing ladder, how much uncertainty in the exact
+signed cell endpoint must the same domains and relations already cover?
+[Liu, §IV, Def. 24, Prop. 25 and Thm. 31](https://www.math.uwaterloo.ca/~j49liu/papers/2022/liu2022converse.pdf)
+uses additive discrete disturbances, invariant safety and converse
+barriers with extra hypotheses. Here perturbations stay on the positive
+reciprocal graph, relations depend on dyadic level and the terminal
+test concerns one launch at one date. [JuliaReach TMJets21a](https://github.com/JuliaReach/ReachabilityAnalysis.jl/blob/master/src/Algorithms/TMJets/TMJets21a/post.jl)
+builds a flowpipe by validated integration. The pinned
+[SpatialRibbonUniform](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialRibbonUniform.lean)
+covers perturbed initial data in a fixed family. Neither prices a
+change of the base predicate of a shared doubling certificate.
+
+Decision: keep the factor `1/4` in [Small.tail](ThreeBody/CellBound.lean).
+Every passing base test must admit all valid states within
+`3R·2⁻ᵈ/4` of the exact endpoint. Conversely, that inclusion should
+imply the polynomial base test at any strictly higher order. Compare
+the two minima on the actual record wire and propagate the perturbed
+relation by the existing middle and double implications. This is a
+semantic comparison, not an exact-flow subroutine.
+
+**Result v11.** [R20a §11](research/R20a.md#11-what-a-short-record-must-tolerate)
+proves both transfers, the one-bit comparison and monotonicity in
+order. For every `s`-bit passing record, valid perturbations of
+size `2⁻ˢ` at every cell preserve room and terminal accuracy. The
+same radius is necessary about every admitted dyadic midpoint.
+This specializes to finite, graph-constrained relations; it uses no
+converse barrier theorem or supplied flowpipe. No synthesis of short
+signs from disturbed reachability alone has been proved.
+
 ## TB-97 · Discovering the domains of a doubling proof
 
 **Before implementation, 18 December 2026.** Does existence of

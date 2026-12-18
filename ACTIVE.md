@@ -95,6 +95,9 @@ computes a linear-size record whenever any one-stage record passes,
 including the exact safety boundary. [One binary machine](research/R20a.md#10-one-stage-time-and-space)
 writes that record or rejects in polynomial time and space. It covers
 the first cell of every passing ladder at any precision.
+At arbitrary depth, [R20a §11](research/R20a.md#11-what-a-short-record-must-tolerate)
+compares shortest jet and exact-flow robust records to one bit. Every
+`s`-bit record must cover valid balls of radius `2⁻ˢ` at every midpoint.
 [Independent checks](scripts/contracts/Discovery.lean).
 Standalone demonstration proofs are in [Examples](ThreeBody/Examples/);
 they still build and run through the audit.
