@@ -38,9 +38,11 @@ private theorem slide_add (x y : Slide) :
   congr 1
   funext i; simp
 
-theorem LocalCoordinates.recenter (l : LocalCoordinates m G read D P)
+theorem LocalCoordinates.recenterOn (l : LocalCoordinates m G read D P)
     (cont : ContinuousAt G 0) :
-    ∃ r : ℝ, 0 < r ∧ ∀ᶠ a in 𝓝 (0:Slide), Covered m read r (fun y => G (a+y)) := by
+    ∃ r : ℝ, 0 < r ∧ ∃ V ∈ 𝓝 (0:Slide), ∀ᶠ a in 𝓝 (0:Slide),
+      ∃ D' P', Panel m (fun y => G (a+y)) read r D' P' ∧
+        ∀ v ∈ V, (P' (Chart.embed (G v))).2 = 0 := by
   let x := Chart.embed (G 0)
   have start : D 0 = x := by simpa only [l.zero] using l.right.self_of_nhds
   have d : ∀ᶠ z in 𝓝 (0:Frame), AnalyticAt ℂ D z ∧ ‖D z - x‖ ≤ 1/2 ∧ P (D z) = z := by
@@ -60,7 +62,10 @@ theorem LocalCoordinates.recenter (l : LocalCoordinates m G read D P)
   have high : 2*r ≤ ε/2 := by unfold r; linarith [min_le_right δ ε]
   have cg : ContinuousAt (fun a => Chart.embed (G a)) 0 :=
     embedL.continuous.continuousAt.comp cont
-  refine ⟨r,by unfold r; positivity,?_⟩
+  have flat : ∀ᶠ v in 𝓝 (0:Slide), P (Chart.embed (G v)) = layer (Chart.embed v) := by
+    filter_upwards [l.ground,slide_near.eventually l.left] with v hv eq
+    exact (congrArg P hv.symm).trans eq
+  refine ⟨r,by unfold r; positivity,{v | P (Chart.embed (G v)) = layer (Chart.embed v)},flat,?_⟩
   filter_upwards [slide_near.eventually (closedBall_mem_nhds _ (by positivity :
       (0:ℝ) < min (δ/2) (1/2))),cg.eventually (closedBall_mem_nhds _ (by positivity :
       (0:ℝ) < min (ε/2) (1/2))),l.ground.eventually_nhds,l.row.eventually_nhds,
@@ -71,7 +76,7 @@ theorem LocalCoordinates.recenter (l : LocalCoordinates m G read D P)
     le_min_iff.mp (mem_closedBall_iff_norm.mp hb)
   have shift : Tendsto (fun y => a+y) (𝓝 0) (𝓝 a) := by
     simpa using (show Continuous (fun y => a+y) by fun_prop).tendsto 0
-  refine ⟨fun z => D (b+z),fun u => P u-b,?_,?_,?_,?_,?_⟩
+  refine ⟨fun z => D (b+z),fun u => P u-b,⟨?_,?_,?_,?_,?_⟩,?_⟩
   · intro z hz
     have mem : b+z ∈ closedBall 0 δ := mem_closedBall_zero_iff.mpr
       ((norm_add_le ..).trans (by linarith [ba.1]))
@@ -100,5 +105,19 @@ theorem LocalCoordinates.recenter (l : LocalCoordinates m G read D P)
     change (fderiv ℂ P _ _).2.1 = _
     simp only [stamp,fderiv_comp_add_left]
     exact h u
+  · intro v hv
+    change P (Chart.embed (G v)) = layer (Chart.embed v) at hv
+    change (P (Chart.embed (G v)) - b).2 = 0
+    rw [hv]
+    exact sub_self (0:Middle × Offset)
+
+theorem LocalCoordinates.recenter (l : LocalCoordinates m G read D P)
+    (cont : ContinuousAt G 0) :
+    ∃ r : ℝ, 0 < r ∧ ∀ᶠ a in 𝓝 (0:Slide), Covered m read r (fun y => G (a+y)) := by
+  obtain ⟨r,hr,_,_,near⟩ := l.recenterOn cont
+  refine ⟨r,hr,?_⟩
+  filter_upwards [near] with a h
+  obtain ⟨D',P',panel,_⟩ := h
+  exact ⟨D',P',panel⟩
 
 end ThreeBody.PredictionTarget

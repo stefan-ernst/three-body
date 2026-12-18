@@ -92,13 +92,13 @@ theorem axes_zero (m : Body → ℚ) (G : Slide → Z) (y : Slide) (u : Z) :
       · exact a
       · exact b
 
-theorem axes_read (m : Body → ℚ) (G : Slide → Z) (reg : ∀ y, Regular (G y)) :
+theorem axes_read_germ (m : Body → ℚ) (G : Slide → Z) (reg : ∀ᶠ y in 𝓝 0, Regular (G y)) :
     Readable m G axesRead (axes m G) := by
-  apply Eventually.of_forall
-  intro y u
+  filter_upwards [reg] with y hy
+  intro u
   have vert : Vertical (fderiv ℝ liftState (G y) u - u) := by
     intro i
-    exact sub_eq_zero.mpr (Complex.ofReal_injective (launchD_coord (reg y) u i))
+    exact sub_eq_zero.mpr (Complex.ofReal_injective (launchD_coord hy u i))
   have eq (a : Z) : massForm m a (fderiv ℝ liftState (G y) u) = massForm m a u :=
     sub_eq_zero.mp (by rw [← map_sub]; exact mass_vertical m vert a)
   funext i
@@ -108,5 +108,9 @@ theorem axes_read (m : Body → ℚ) (G : Slide → Z) (reg : ∀ y, Regular (G 
     fin_cases j
     · exact (transverse m (G y) u).1
     · exact (transverse m (G y) u).2
+
+theorem axes_read (m : Body → ℚ) (G : Slide → Z) (reg : ∀ y, Regular (G y)) :
+    Readable m G axesRead (axes m G) :=
+  axes_read_germ m G (Eventually.of_forall reg)
 
 end ThreeBody.PredictionTarget

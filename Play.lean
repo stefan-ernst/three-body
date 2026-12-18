@@ -86,6 +86,7 @@ import ThreeBody.ReturnRigidity
 import ThreeBody.ReturnFlight
 import ThreeBody.ReturnPredict
 import ThreeBody.ReturnPairings
+import ThreeBody.ReturnReal
 import ThreeBody.ReturnSource
 import ThreeBody.VirialClock
 import ThreeBody.ReturnSpin
@@ -708,6 +709,18 @@ open ThreeBody
 #print axioms ReturnRows.Sheets.carry
 #print axioms ReturnRows.Sheets.coordinates
 #print axioms ReturnRows.static_predict
+#print axioms PredictionTarget.section_of_germ
+#print axioms PredictionTarget.SectionRows.germChart
+#print axioms PredictionTarget.LocalCoordinates.recenterOn
+#print axioms ReturnRows.Pattern.propagate
+#print axioms ReturnRows.Pattern.shifts
+#print axioms ReturnRows.Pattern.stable
+#print axioms ReturnRows.Shifts.continuous
+#print axioms ReturnRows.Pattern.approaches
+#print axioms ReturnRows.Pattern.immersion
+#print axioms ReturnRows.Pattern.cover
+#print axioms ReturnRows.Pattern.charts
+#print axioms ReturnRows.real_predict
 
 #print PredictionTarget.R16c
 #print axioms PredictionTarget.Restart.common

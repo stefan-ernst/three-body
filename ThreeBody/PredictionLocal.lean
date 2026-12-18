@@ -49,8 +49,8 @@ private theorem include_line {f : Z → RealFrame} {P : CZ → Frame} {x : Z}
     ((hasDerivAt_pi.mpr fun i => (hasDerivAt_pi.mp s.snd.fst i).ofReal_comp).prodMk
       (hasDerivAt_pi.mpr fun i => (hasDerivAt_pi.mp s.snd.snd i).ofReal_comp))
 
-theorem SectionRows.localChart {m : Body → ℚ} {G : Slide → Z} {read : Reader} {B : RowField}
-    (s : SectionRows G B) (r : Readable m G read B) (fixed : ∀ y, liftState (G y) = G y) :
+theorem SectionRows.germChart {m : Body → ℚ} {G : Slide → Z} {read : Reader} {B : RowField}
+    (s : SectionRows G B) (r : Readable m G read B) (fixed : ∀ᶠ y in 𝓝 0, liftState (G y) = G y) :
     ∃ D P, LocalCoordinates m G read D P := by
   obtain ⟨q,a,b,rank,inv⟩ := s.real
   obtain ⟨Q,hq,eq⟩ := extend_real a
@@ -65,9 +65,9 @@ theorem SectionRows.localChart {m : Body → ℚ} {G : Slide → Z} {read : Read
     filter_upwards [eq,en] with z e₁ e₂
     simp only [P,e₁,e₂,embed_bias,includeFrame,f,coordinates]
   have onSheet : ∀ᶠ y in 𝓝 (0:Slide), P (Chart.embed (G y)) = layer (Chart.embed y) := by
-    filter_upwards [s.sheet.continuousAt.eventually real,inv] with y e hy
+    filter_upwards [s.sheet.continuousAt.eventually real,inv,fixed] with y e hy fix
     have zb : bias (G y) = 0 := by
-      rw [← fixed y]; exact funext (graph_bias _ _)
+      rw [← fix]; exact funext (graph_bias _ _)
     have zero {ι : Type} : Chart.embed (0:ι → ℝ) = 0 := by funext i; simp
     rw [e]
     simp [includeFrame,f,coordinates,normal,hy.1,zb,zero,layer]
@@ -91,5 +91,10 @@ theorem SectionRows.localChart {m : Body → ℚ} {G : Slide → Z} {read : Read
     have mid := an.differentiableAt.hasFDerivAt.snd.fst.unique hy.2
     rw [launchD,der,← ry]
     exact congrArg Chart.embed (DFunLike.congr_fun mid _)
+
+theorem SectionRows.localChart {m : Body → ℚ} {G : Slide → Z} {read : Reader} {B : RowField}
+    (s : SectionRows G B) (r : Readable m G read B) (fixed : ∀ y, liftState (G y) = G y) :
+    ∃ D P, LocalCoordinates m G read D P :=
+  s.germChart r (Eventually.of_forall fixed)
 
 end ThreeBody.PredictionTarget
