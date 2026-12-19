@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-144 · Burrau after escape.** [R7-burrau](research/R7-burrau.md)
+uses one state at 72 for a [distance prediction](research/r7_burrau.py)
+at 1,000 with no intervening steps. The width test fails at 10,000.
+[Lean](ThreeBody/BinaryMoment.lean) checks a radius bound through unit
+eccentricity and two cancellations. The physical estimates and arithmetic
+are outside Lean. Can the frequency error shrink with the requested date
+without moving the handoff by direct integration?
+[Comparison](PRIOR_WORK.md#tb-144--burrau-from-a-finite-escape-state).
+
 **TB-142 · Implicit equations with the halfway state.** [R26](research/R26.md)
 excludes regular implicit systems of fixed rational linear ODE functions
 for one component at an algebraically generic spatial launch. On paper,
