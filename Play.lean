@@ -127,6 +127,7 @@ import ThreeBody.Lambert
 import ThreeBody.Synchronized
 import ThreeBody.ScalarJet
 import ThreeBody.ImplicitGate
+import ThreeBody.ReturnIdentity
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -1433,6 +1434,11 @@ end
 #print axioms ImplicitGate.correction
 #print axioms ImplicitGate.stable
 #print axioms ImplicitGate.budget
+#print axioms ReturnIdentity.normal
+#print axioms ReturnIdentity.matrix
+#print axioms ReturnIdentity.separate
+#print axioms ReturnIdentity.detected
+#print axioms ReturnIdentity.survivesLoss
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer
