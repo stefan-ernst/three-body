@@ -1,10 +1,54 @@
 import ThreeBody.TidalClock
+import ThreeBody.BinaryMoment
 import ThreeBody.ReturningClock
 import ThreeBody.SecularClock
 import ThreeBody.LockedClock
 
 namespace Review
 open Set
+
+theorem allEccentricities (p q x y : ℝ) (h : p^2 + q^2 ≤ 1) :
+    |(1 + p*Real.sin y - q*Real.cos y) - (1 + p*Real.sin x - q*Real.cos x)|^3 ≤
+    9/2*((y - p*Real.cos y - q*Real.sin y) - (x - p*Real.cos x - q*Real.sin x))^2 :=
+  ThreeBody.BinaryMoment.holder h x y
+
+-- R7-burrau. Contract against any fixed direction, with e its projected
+-- eccentricity. Differentiate the fast part at one point.
+theorem physicalWeight {A B p : ℝ → ℝ} {t q e ω : ℝ}
+    (hA : HasDerivAt A (ω * B t) t) (hB : HasDerivAt B (-ω * A t) t)
+    (hp : HasDerivAt p (ω * q) t) (he : e = q * A t - p t * B t) :
+    HasDerivAt (fun z => -(A z*B z)/2 + 8/3*B z*e + p z*e^2 +
+      p z*A z*e + p z*A z^2/6 + p z*B z^2/2)
+      (ω*(1-q)*((A t-e)^2 - (A t^2+B t^2)/2 - 2*e^2)) t :=
+  ThreeBody.BinaryMoment.fast hA hB hp he
+
+-- The measured work law still contains the full oscillating xx.
+theorem quadrupole {T : ℝ} (ht : 0 ≤ T) (C R g : ℝ → ℝ)
+    (x : Fin 3 → ℝ → ℝ) (L M F : Fin 3 × Fin 3 → ℝ → ℝ)
+    (work : ∀ s ∈ Icc 0 T, HasDerivAt C
+      (R s - ∑ i, deriv (L i) s * (x i.1 s * x i.2 s)) s)
+    (smooth : ∀ s ∈ Icc 0 T, ∀ i, DifferentiableAt ℝ (L i) s ∧
+      DifferentiableAt ℝ (deriv (L i)) s ∧ DifferentiableAt ℝ (M i) s ∧
+      DifferentiableAt ℝ (F i) s)
+    (dg : ∀ s ∈ Icc 0 T, DifferentiableAt ℝ g s) (zero : 0 ≤ g 0)
+    (res : ∀ s ∈ Icc 0 T, |R s + ∑ i, (L i s * deriv (M i) s +
+      deriv (deriv (L i)) s * F i s +
+      deriv (L i) s * (deriv (F i) s - x i.1 s * x i.2 s + M i s))| ≤ deriv g s) :
+    let J := fun s => C s + ∑ i, (L i s * M i s + deriv (L i) s * F i s)
+    |J T - J 0| ≤ g T :=
+  ThreeBody.BinaryMoment.drift ht C R g L (fun i s => x i.1 s * x i.2 s) M F
+    work smooth dg zero res
+
+theorem meanResidual {T ν₀ b d : ℝ} (ht : 0 ≤ T) (θ p ν g : ℝ → ℝ) (q : ℝ)
+    (start : θ 0 = 0) (zero : 0 ≤ g 0)
+    (smooth : ∀ s ∈ Icc 0 T, DifferentiableAt ℝ θ s ∧
+      DifferentiableAt ℝ p s ∧ DifferentiableAt ℝ g s)
+    (rates : ∀ s ∈ Icc 0 T,
+      |deriv p s - deriv θ s + ν s| + |ν s - ν₀| ≤ b + deriv g s)
+    (frame : |p T - (p 0 * Real.cos (θ T) + q * Real.sin (θ T))| ≤ d) :
+    |θ T - (p 0 * Real.cos (θ T) + q * Real.sin (θ T)) - (ν₀*T - p 0)| ≤ d + b*T + g T :=
+  ThreeBody.BinaryMoment.mean ht θ p ν (fun z => p 0 * Real.cos z + q * Real.sin z)
+    g start zero smooth rates frame
 
 -- Neither the corrected momentum nor a bound on its drift is supplied.
 theorem tide {T M : ℝ} {θ d h p g b A E : ℝ → ℝ}

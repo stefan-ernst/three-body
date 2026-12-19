@@ -23,6 +23,67 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-144 · Burrau from a finite escape state
+
+**Before implementation, 19 December 2026.** Can a single outgoing
+spatial state give the binary distance at a prescribed time without a
+fixed eccentricity cap or fitted period?
+
+* [Szebehely–Peters (1967), Fig. 8 and Table II](https://articles.adsabs.harvard.edu/pdf/1967AJ.....72..876S)
+  estimate a period near 0.9 by integration. The pinned
+  [kernel ledger](foundation/three-body-lean/BurrauKernel.lean) proves
+  escape but its [terminal box](foundation/three-body-lean/ThreeBody/SpaceNewtonBurrauTest.lean)
+  allows errors `10⁻⁴`. The independent
+  [integer program](foundation/three-body-lean/checks/burrau/README.md)
+  retains a much tighter box before printing the exit test; charge
+  its 3,895 steps separately. The [timed Kepler theorem](foundation/three-body-lean/docs/Kepler.md)
+  gives eventual tracking, not explicit numerical phase data. Rechecked
+  upstream `c275f75a` and the pin's frame and perturbation identities.
+* [Chazy (1922), pp. 79–82](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=52)
+  uses the disturbing potential and convergence of elements.
+  [Luo–Katz–Dong, §§2–3](https://arxiv.org/pdf/1601.04345) expand the
+  potential and study short-period corrections to averaging for hierarchical
+  orbits, focusing on a test particle. Neither supplies a finite error
+  radius for this unequal-mass launch and date.
+* [Corrected tides](COST.md#corrected-tides-and-replay-tb-53-and-tb-54)
+  and [keplercert](cmd/keplercert) still charge cubic frequency drift
+  and restrict eccentricity. [R7-tide](research/R7-tide.md) resolves
+  the leading phase on a circular equal-mass binary with radial departure
+  at `R≥2²⁰`; [R7-spatial](research/R7-spatial.md) concerns two bound
+  orbits. [R7](research/R7.md) and the pin's [long-step draft](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  compress multiple turns. Here seek one correction and a scalar inverse.
+
+**Decision and failure test.** Subtract the instantaneous tidal potential,
+restore its inner Kepler average and integrate the oscillatory quadrupole
+by parts in a rotating frame. An anomaly average missing the physical
+time weight leaves a cubic frequency error. Bound remainders without
+inverse angular momentum and bracket the mean equation instead of
+dividing by `1−e`. Fix absolute dates 1,000 and 10,000; test full width
+below 0.25 at each from one integer prefix. Stop after these two queries,
+reporting failure too. No samples after 72, date selection or tuning.
+
+**Conditioning check before formalization.** The pin's
+[radial cosine bound](foundation/three-body-lean/ThreeBody/SpaceFlyoutRadialHolder.lean)
+has cubic constant 28 at eccentricity one. [Mean inversion](foundation/three-body-lean/ThreeBody/SpatialKeplerMean.lean)
+for ellipses charges the inverse minimum derivative in the angle.
+For the radius only, differentiate the normalized radius to power
+`3/2` with respect to anomaly. Its derivative is bounded by `3/√2`
+times the mean derivative, including at zero. The radial limit at
+periapsis tests sharpness. No change to the numerical protocol.
+
+**Result and recheck.** [R7-burrau](research/R7-burrau.md) gives a
+paper `O(R₀⁻⁴)` frequency allowance from a finite outgoing state
+under the stated expansion bounds. The [integer and rational replay](research/r7_burrau.py)
+starts at rest and encloses `r(1000)` in `[0.736547,0.749320]`;
+the width test fails at 10,000. Both include the same external 3,895
+steps through 72. [Lean](ThreeBody/BinaryMoment.lean) checks the fast
+primitive, integrated work and phase reductions and a radius inequality
+with cubic constant `9/2` for all eccentricities through one. The pin's
+radial inequality already gives the exponent at one. The Kepler mean
+and averaging method are classical. This check supplies neither a
+resolved nonzero rate shift nor an arbitrary-date algorithm at fixed
+clearance. The coefficient of elapsed time still dominates.
+
 ## TB-142 · Fixed linear equations at implicit arguments
 
 **Before implementation, 19 December 2026.** Can even one centered

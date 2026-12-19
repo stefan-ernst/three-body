@@ -101,7 +101,11 @@ from fractional action error, weighted stability and the nonradial
 bound from angular momentum. For R7-lock it checks the complex paired
 inverse with two derivatives gained and a unique solution on the
 explicit disk from large-ball holomorphy, a bound and a vanishing
-first jet. Newtonian inputs remain on paper.
+first jet. For R7-burrau it checks the physical-time weight of the
+projected quadrupole, cancellation of the oscillating moment in the
+energy bound, scalar mean residual and cubic radius estimate through
+unit eccentricity. Newtonian estimates and the
+time-72 numerical handoff remain outside these contracts.
 [KickClock](contracts/KickClock.lean) checks the two oscillator
 corrections, action freezing, signed angular shift and rounded join
 at arbitrary shared states. The energy and force bounds are on paper.

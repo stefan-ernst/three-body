@@ -134,6 +134,7 @@ import ThreeBody.SpatialCertificate
 import ThreeBody.SquareRoots
 import ThreeBody.Survivor
 import ThreeBody.TidalClock
+import ThreeBody.BinaryMoment
 import ThreeBody.ReturningClock
 import ThreeBody.SecularClock
 import ThreeBody.LockedClock
@@ -151,6 +152,10 @@ import Mathlib.Tactic.NormNum
 open ThreeBody
 
 #print axioms TidalClock.phase
+#print axioms BinaryMoment.fast
+#print axioms BinaryMoment.drift
+#print axioms BinaryMoment.mean
+#print axioms BinaryMoment.holder
 #print axioms ReturningClock.modes
 #print axioms ReturningClock.spin
 #print axioms ReturningClock.radial
