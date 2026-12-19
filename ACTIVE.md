@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-141 · One component through order eight.** [R25](research/R25.md)
+uses physical time derivatives at one endpoint, with energy and spin.
+On paper, seven gives generic finite inversion but can leave different
+positive answers on an open set. Eight recovers a generic state up to
+exchange of equal hidden masses. Can we construct a small, conditioned
+inverse? [Lean witness](ThreeBody/ScalarJet.lean) ·
+[Paper inputs](research/R25.md#9-scope-and-checks) ·
+[Comparison](PRIOR_WORK.md#tb-141--one-cartesian-time-jet-and-its-branches).
+
 **TB-140 · No algebraic doubling at generic launch.** [R24](research/R24.md)
 gives eight new transcendence degrees per distinct nonzero rational
 multiple of time, for every positive mass triple and algebraically
