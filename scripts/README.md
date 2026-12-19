@@ -78,6 +78,11 @@ chart and the identification with Taylor germs are on paper.
 from cubic numerator coefficients and spin variations, and the
 variable-axis and spin-sign implications. Rank persistence, the
 moving-place analysis and global branch count are paper proofs.
+[ImplicitGate](contracts/ImplicitGate.lean) checks R26's traceless
+jet generation, nonvanishing under deformation, constant correction
+and independent-row bound from the differentiated implicit equations.
+The Newtonian lower bound, passage to generic launch and assembly
+of the equations are on paper.
 [KickWindow](contracts/KickWindow.lean) checks the isosceles energy
 shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix

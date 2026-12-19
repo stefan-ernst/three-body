@@ -23,6 +23,68 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-142 · Fixed linear equations at implicit arguments
+
+**Before implementation, 19 December 2026.** Can even one centered
+coordinate at a generic launch be obtained locally by a regular implicit
+system of fixed rational linear ODE gates, given the full halfway state?
+
+* [Kirby §3](https://arxiv.org/abs/0810.4285) uses nonsingular implicit
+  exponential systems. Our gates allow arbitrary matrix systems and
+  ordinary initial matrices. [Casale Def. 3.4 and Thm. 3.6](https://doi.org/10.5802/aif.2501)
+  concern Liouvillian towers and [Casale–Weil Thm. 1](https://arxiv.org/abs/1504.08134)
+  assumes a threefold with invariant forms. Neither test directly
+  addresses this implicit class on the centered twelve-dimensional space.
+* [Mitschi–Singer Thms. 3.5, 4.2](https://singer.math.ncsu.edu/papers/monodromy.pdf)
+  put monodromy in a parameterized group over extended differential
+  constants and prove Kolchin density under regular singular hypotheses.
+  We need an ordinary Zariski calculation at **one** eccentricity,
+  relative to *all* jets of other samples. [R4 §2](paper/clock-obstruction.typ)
+  gives the transverse equation; its global clock test does not address
+  local implicit systems. [R24 §6](research/R24.md) separates states,
+  not their launch derivatives; [R25 §8](research/R25.md) recovers
+  branches given scalar readings, without constructing the scalar.
+* The [pinned series](foundation/three-body-lean/docs/Series.md)
+  uses a nonlinear recurrence and clock inversion;
+  [ore_algebra](https://github.com/mkauers/ore_algebra/blob/a9bce94221c11ae142a0e95e26baa8987783d246/src/ore_algebra/analytic/analytic_continuation.py)
+  needs an operator, path and accuracy for continuation.
+  [PaperLib PV](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/FieldTheory/DifferentialGalois/PicardVessiot.lean)
+  represents differential automorphisms by constant matrices for one
+  derivation. Mathlib's `Derivation.MapCoeffs` treats polynomial
+  coefficients; we need a second derivation moving even the complex
+  initial values. None supplies an evaluation cost for an implicit root.
+
+**Decision and falsifier.** Prove growth by the two pole loops of
+the Euler normal equation. A varying product trace should generate the
+whole truncated parameter ring by brackets. Express the second row
+using the undifferentiated normal equation to save one time derivative.
+Descend any generic relation by Taylor linear algebra, then take the
+lowest order of its collected coefficients on a launch line. Check
+that shorter samples have trivial loop action and absorb those leading
+terms. Conversely subtract the argument response from a gate derivative,
+then solve the augmented Jacobian. A constant trace, loss of a normal
+column, or failure of specialization would invalidate this route;
+finite relative transcendence degree would refute the growth claim.
+Check the bracket and differential algebra in Lean; use no numerical
+monodromy or inference from cost of printing derivatives.
+
+**Result and second check.** [R26](research/R26.md) proves on paper
+at least `3(N+1)` transcendence degrees for launch order `N+1`
+and time order **one**, relative to all orders at any finite list
+of shorter rational rates. Equation (2) reduces higher time derivatives
+before changing the parameter. Integer powers and an open product of
+shears replace the parameterized density theorem. At a single generic
+launch, arbitrary scalar constants give a constant matrix correction;
+the augmented Jacobian then bounds the number of independent rows.
+The rational system in §7 shows why varying the equation defeats that
+bound. Regular fixed formats at zero cannot cover a Zariski dense
+rational set. [Lean](ThreeBody/ImplicitGate.lean) and the
+[contract](scripts/contracts/ImplicitGate.lean) check the jet bracket,
+series specialization, correction and finite budget; physical realization,
+analytic continuation, generic transfer and constructibility remain
+paper arguments. Neither R25's readout nor a general runtime bound
+is needed.
+
 ## TB-141 · One Cartesian time jet and its branches
 
 **Before implementation, 19 December 2026.** For each fixed positive

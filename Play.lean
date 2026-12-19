@@ -126,6 +126,7 @@ import ThreeBody.TimeShiftGrid
 import ThreeBody.Lambert
 import ThreeBody.Synchronized
 import ThreeBody.ScalarJet
+import ThreeBody.ImplicitGate
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -1422,6 +1423,11 @@ end
 #print axioms ScalarJet.axis
 #print axioms ScalarJet.proper
 #print axioms ScalarJet.sign
+#print axioms ImplicitGate.loops
+#print axioms ImplicitGate.specialize
+#print axioms ImplicitGate.correction
+#print axioms ImplicitGate.stable
+#print axioms ImplicitGate.budget
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer
