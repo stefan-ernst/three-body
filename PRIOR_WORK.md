@@ -23,6 +23,68 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-140 · Algebraic relations at synchronized dates
+
+**Before implementation, 19 December 2026.** For each fixed positive
+mass triple and a generic centered spatial launch, does the pair at
+`t,2t` have *any* equation beyond the two separate orbit ideals?
+
+* [Villarino, Definition 1](https://arxiv.org/abs/1212.6471) uses
+  two independent arguments. [R16p](research/R16p.md) uses analytic
+  halving with other geometry, and [R23](research/R23.md) varies
+  endpoints for all durations. None requires algebraic duplication
+  in the original coordinates. [Ax's differential theorem](https://doi.org/10.2307/1970774)
+  ([statement](https://arxiv.org/abs/1603.04712), Thm 2.1) can test
+  eccentric Kepler phases, but generic Newtonian coordinates have
+  no supplied exponential presentation.
+* Use the [Julliard-Tosel statement of Bruns](https://doi.org/10.1023/A:1008346516349),
+  including **time**, for three bodies in dimension three. It controls
+  algebraic integrals on full phase space. Poincaré's small-parameter
+  obstruction ([Féjoz §9](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz_2014_nbp.pdf))
+  and the variational Galois test in [Maciejewski–Przybylska–Combot
+  §1](https://arxiv.org/abs/2502.01426) for planar levels concern
+  other integrability hypotheses. Even Bruns alone gives no theorem
+  on products at shared energy and angular momentum.
+* [Jaoui–Moosa §6](https://arxiv.org/abs/2207.07515) gives the
+  needed product criterion. The proof of Thm 6.2, Fact 6.4 and the
+  argument of Thm 6.8 give a translation factor in the nonorthogonal
+  case with no first integrals. [Eagles–Jimenez Cor. 3.8 and §5](https://arxiv.org/abs/2409.01863)
+  give the scalar tests on affine space; the constrained fiber is
+  not given as affine space. Check abelian targets separately by
+  projecting to configurations and then to lengths. Test additive
+  time by Bruns and exponential time by a valuation at spatial infinity.
+  Still needed: pass from **independent** products to the same seed.
+* [TB-124](#tb-124--selecting-orbit-equations-from-one-launch),
+  [Binyamini Cor. 1](https://arxiv.org/abs/1406.1858) and
+  [Post.py](https://github.com/micheleatunifi/postconditions/blob/cc6e9fff2ac5f607eec86ddbf59c07528dd38068/Post.py#L319-L355)
+  give bounded-template methods (contact bound or check ideal
+  stabilization). Use 42 variables and quotient by independent
+  one-copy rows. Neither a software cap nor a finite rank proves
+  all-degree absence. The [pin](foundation/three-body-lean/docs/SideRecord.md)
+  compares distance histories at equal rates. Mathlib's
+  [differential rings](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/RingTheory/Derivation/DifferentialRing.lean)
+  express a constants hypothesis; the product test needs an external proof.
+
+**Decision and falsifier.** On the generic fiber use both launch and
+time derivations. Freeze one sample by subtraction, then use absence
+of new constants on the shorter independent product to separate the
+frozen coefficients. Iterate; freeze the date last. A new rational
+constant on a required product breaks this argument; a nonzero mixed
+class for a generic seed refutes the conclusion. Check exact
+implications in Lean, stopping at the algebraic inputs. No orbit
+experiment or inference of evaluation cost.
+
+**Result.** [R24](research/R24.md) gives `d=r=8` on paper for each
+mass triple at launches algebraically generic over the masses. The
+same tensor argument works for every finite list of distinct rational
+rates, with the date separated last. It uses the **proof** of
+Jaoui–Moosa Thm 6.2 to obtain a fundamental image, not the
+no-fibrations hypothesis of Thm 6.8 on gravity. The valuation works
+at fixed generic energy and spin. The [contract](scripts/contracts/Synchronized.lean)
+checks independence of products conditional on the rational constants
+tests. The finite-degree version reaches dense rational inputs for
+rational masses; the all-degree generic theorem does not select one.
+
 ## TB-139 · Lambert vectors for spatial gravity
 
 **Before implementation, 19 December 2026.** At each fixed positive

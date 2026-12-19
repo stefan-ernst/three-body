@@ -69,6 +69,11 @@ positions and mass-weighted velocities against `Review.newton`'s equations.
 It passes the physical short-arc jets and the complex slice comparison as
 explicit premises. The rational determinant, two continuations, rigid
 directions and vanishing of both sets of side rates are checked in Lean.
+[Synchronized](contracts/Synchronized.lean) checks R24's exclusion of
+exponential clocks from local factorization data and independence of
+products of launch, first state, doubled state and date functions.
+The constants tests on independent products, the Newtonian infinity
+chart and the identification with Taylor germs are on paper.
 [KickWindow](contracts/KickWindow.lean) checks the isosceles energy
 shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix

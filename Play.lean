@@ -124,6 +124,7 @@ import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
 import ThreeBody.TimeShiftGrid
 import ThreeBody.Lambert
+import ThreeBody.Synchronized
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -1411,6 +1412,10 @@ end
 #print axioms Lambert.scalars
 #print axioms Lambert.real_minor
 #print axioms Lambert.no_shape
+#print axioms Synchronized.noEigen
+#print axioms Synchronized.separate
+#print axioms Synchronized.doubling
+#print axioms Synchronized.withDate
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer
