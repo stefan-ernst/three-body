@@ -125,6 +125,7 @@ import ThreeBody.FrequencyPairs
 import ThreeBody.TimeShiftGrid
 import ThreeBody.Lambert
 import ThreeBody.Synchronized
+import ThreeBody.ScalarJet
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -1416,6 +1417,11 @@ end
 #print axioms Synchronized.separate
 #print axioms Synchronized.doubling
 #print axioms Synchronized.withDate
+#print axioms ScalarJet.witness
+#print axioms ScalarJet.nullSpin
+#print axioms ScalarJet.axis
+#print axioms ScalarJet.proper
+#print axioms ScalarJet.sign
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer

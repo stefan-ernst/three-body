@@ -74,6 +74,10 @@ exponential clocks from local factorization data and independence of
 products of launch, first state, doubled state and date functions.
 The constants tests on independent products, the Newtonian infinity
 chart and the identification with Taylor germs are on paper.
+[ScalarJet](contracts/ScalarJet.lean) checks R25's free-flight kernel
+from cubic numerator coefficients and spin variations, and the
+variable-axis and spin-sign implications. Rank persistence, the
+moving-place analysis and global branch count are paper proofs.
 [KickWindow](contracts/KickWindow.lean) checks the isosceles energy
 shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix

@@ -23,6 +23,67 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-141 · One Cartesian time jet and its branches
+
+**Before implementation, 19 December 2026.** For each fixed positive
+mass triple, can a projected position through seven time derivatives
+plus energy and spin give finite inversion? Does one more derivative
+separate the positive-sheet branches?
+
+* [Sedoglavic §§2.3–2.4](https://arxiv.org/abs/math/0010045)
+  gives the differential-field argument and Jacobian test for local
+  observability. [Hong–Ovchinnikov–Pogudin–Yap §3.4](https://arxiv.org/abs/1801.08112)
+  reduces global identifiability to generic finite truncations for
+  rational ODEs. [The software comparison §§2–3](https://arxiv.org/abs/2207.09745),
+  including ObservabilityTest and STRIKE-GOLDD, and
+  [StructuralIdentifiability.jl](https://github.com/SciML/StructuralIdentifiability.jl)
+  distinguish local and global tests. Here the reciprocal graph
+  constrains initial values; a randomized generic-mass rank test
+  would not certify every mass ratio or positive real multiplicity.
+* [R1](research/R1.md) uses mixed launch derivatives for labeled
+  recovery; [R10](research/R10.md) concerns their output cost.
+  [R22b](research/R22b.md) uses the free limit for a Jacobi-field
+  minor. The [pin's congruence theorem](foundation/three-body-lean/docs/SameMotion.md)
+  uses three distance records and allows changes of frame. Here we
+  first need to force the distances to stay fixed as the projection
+  varies. Use [R16b §1](research/R16b.md) for the missing Gram entry
+  and [R24 §4](research/R24.md) with [Bruns–Julliard-Tosel](https://doi.org/10.1023/A:1008346516349)
+  for constants of the generic field, not a classification of
+  commuting vector fields. Compare [Morales-Ruiz–Simon §2](https://doi.org/10.3934/dcds.2009.24.1225)
+  on variational equations and first integrals.
+* Mathlib's [MapCoeffs](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/RingTheory/Derivation/MapCoeffs.lean)
+  handles differentiation across separable extensions. Use ordinary
+  [ramification of discrete valuations](https://stacks.math.columbia.edu/tag/0EXQ)
+  on an axis parameter curve and [regular functions on a proper
+  curve](https://stacks.math.columbia.edu/tag/0BUG) for its logarithmic
+  rates. These tools do not by themselves exclude moving collisions.
+
+**Decision and falsifier.** Adapt the Story's free-flight witness to
+zero axial spin, keeping full rank there by differentiating on that
+invariant hypersurface. Reflect and perturb to test real nonuniqueness
+at seven. For eight vary the projection in the generic correspondence.
+Use Jacobi fields at the fixed copy to control the other body's
+position at moving places. Exclude moving zeros and poles of lengths
+by angular momentum and the virial identity, then use Gram rigidity
+and the vector acceleration map. A surviving moving divisor breaks
+the route; an extra dominant conjugate refutes the branch claim.
+Check exact algebraic steps in Lean; no orbit or numerical rank
+experiment.
+
+**Result and second check.** [R25](research/R25.md) gives rank twelve
+and an open set of genuine positive ambiguity at seven, then complex
+degree one modulo equal hidden masses at eight, on paper. The finite
+truncation agrees with the identifiability criterion; the branch
+proof uses neither generic masses nor software output. For an
+independent check of the use of Bruns in the virial step, reuse
+[R22b's free-flight singularity comparison](research/R22b.md):
+differentiate the three virial rows once, divide by the gravity
+multiplier, and test each incident square-root singularity. A nonzero
+common annihilator in the free limit would invalidate that shortcut.
+The [contract](scripts/contracts/ScalarJet.lean) checks the physical
+free-row kernel and orientation implications, not the moving-place
+or generic degree arguments.
+
 ## TB-140 · Algebraic relations at synchronized dates
 
 **Before implementation, 19 December 2026.** For each fixed positive
