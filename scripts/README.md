@@ -83,6 +83,11 @@ jet generation, nonvanishing under deformation, constant correction
 and independent-row bound from the differentiated implicit equations.
 The Newtonian lower bound, passage to generic launch and assembly
 of the equations are on paper.
+[ReturnIdentity](contracts/ReturnIdentity.lean) checks R27's two
+homological equations, matrix alternation and a separating word for
+every width under the leading Witt bracket rule, including the
+descending-chain correction for bounded codimension. Analytic return,
+Galois comparison and recentering are on paper.
 [KickWindow](contracts/KickWindow.lean) checks the isosceles energy
 shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix

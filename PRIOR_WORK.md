@@ -23,6 +23,72 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-143 · Launch-dependent equations and nonlinear returns
+
+**Before implementation, 19 December 2026.** For the exact masses
+`(20/7,2/7,20/7)`, can the coefficients of every gate in
+[R26 §7](research/R26.md#7-differentiating-a-formula-chosen-at-just-one-launch)
+be arbitrary complex constants at one generic spatial launch?
+R26's counterexample rules out just counting parameter derivatives.
+
+* [Singer Thm. 1.3.9 and Cor. 1.3.21](https://arxiv.org/abs/0712.4124)
+  give Picard–Vessiot quotients and dimension over algebraically closed
+  constants. [Casale–Weil Appendix B](https://arxiv.org/abs/1504.08134)
+  compares higher variational representations.
+  [Casale Thm. 2.4, Lemmas 3.3, 3.8](https://doi.org/10.5802/aif.2501)
+  transfers solvability or bounded dimension via Malgrange isotropy.
+  We need identities on subspaces of bounded **codimension**, relative
+  to all shorter jets. [Gordienko §1 and Thm. 3](https://arxiv.org/abs/1106.3608)
+  discusses alternating identities of representations. Here the matrix
+  sizes stay fixed over growing commutative rings; insert arbitrary
+  additional adjoints between the alternating slots.
+* [Grotta-Ragazzo–Liu–Salomão (5.6)–(5.7)](https://arxiv.org/abs/2503.03226)
+  and [R20a-drift (3)](research/R20a-drift.md) supply the quartic
+  normal form. `KickDrift.twist` uses the opposite section. Recheck
+  the quartic via the cubic generator and take the **radial** return
+  with Cartesian vertical coordinates. Combine with the pole loops of
+  [R26 §§2–4](research/R26.md) and the [isosceles reduction](research/R20a-window.md).
+  [R25 §2](research/R25.md) already supplies a twelve-row rank witness
+  after rescaling; global branch recovery is unnecessary.
+* [Aparicio-Monforte–Weil §§3–5](https://arxiv.org/abs/0912.3538)
+  uses reduced systems and effective field operations for an abelianity
+  test. [ore_algebra](https://github.com/mkauers/ore_algebra/blob/a9bce94221c11ae142a0e95e26baa8987783d246/src/ore_algebra/analytic/analytic_continuation.py)
+  continues a supplied operator along a path. The [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives a nonlinear recurrence with a clock inverse;
+  [PaperLib PV](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/FieldTheory/DifferentialGalois/PicardVessiot.lean)
+  gives faithful constant matrix representations. Mathlib supplies
+  `Matrix.stdBasis` and `Module.Basis.ext_alternating`. No evaluation
+  of a particular monodromy matrix is required.
+
+**Decision and falsifiers.** Transport shifted gates back to fixed
+arguments before bounding their groups. Test the alternating identity
+on the odd symplectic jets forced by the radial twist and conjugated
+pole loops. Recenter via a constant-field isomorphism and differentiate
+only relations expanded in the displacement parameter, after clearing
+denominators. Reduce a maximal-minor basis before testing positive Witt
+words. A zero cubic resonance, nontrivial earlier monodromy, loss of
+bounded codimension or a surviving alternating identity would break
+this proof. Check the rank test and the noncancelling words in Lean.
+No extrapolation from the symmetric orbit alone.
+
+**Result and second check, 20 December.** [R27](research/R27.md)
+excludes the tunable class on paper for this one mass triple at
+each algebraically generic spatial launch. Shifted gates over a
+commutative jet ring give an alternating identity on a PV subalgebra
+of uniformly bounded codimension. The radial return has a nonzero
+cubic resonance. Its conjugated pole loops fix earlier data and
+generate all odd area-preserving section jets in Zariski closure.
+Recenter relations over a new constant field, losing at most twelve
+conditions, without assuming inclusion of specialized PV groups.
+After valuation reduction a descending chain of quotient spaces
+replaces the proposed pivot count. The [Lean proof](ThreeBody/ReturnIdentity.lean)
+and [contract](scripts/contracts/ReturnIdentity.lean) check the
+quartic reduction independently of the cited coefficients, the
+matrix identity, the separating words with higher errors and the
+chain argument. The analytic and differential Galois implications
+remain paper proofs. Neither arbitrary mass triples nor individual
+rational launches follow, and there is no cost conclusion.
+
 ## TB-142 · Fixed linear equations at implicit arguments
 
 **Before implementation, 19 December 2026.** Can even one centered
