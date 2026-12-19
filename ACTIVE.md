@@ -16,12 +16,21 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-143 · Equations chosen at launch.** [R27](research/R27.md)
+excludes even launch-dependent coefficients on paper for masses
+`(20/7,2/7,20/7)` and generic spatial data. The nonlinear return
+violates an alternating identity forced by fixed matrix sizes.
+Can one get the same obstruction for three unequal masses?
+[Lean algebra](ThreeBody/ReturnIdentity.lean) ·
+[Paper inputs](research/R27.md#10-scope-and-checks) ·
+[Comparison](PRIOR_WORK.md#tb-143--launch-dependent-equations-and-nonlinear-returns).
+
 **TB-142 · Implicit equations with the halfway state.** [R26](research/R26.md)
 excludes regular implicit systems of fixed rational linear ODE functions
 for one component at an algebraically generic spatial launch. On paper,
 launch derivatives of position and velocity give unbounded transcendence
 degree even over all jets at finitely many shorter rational rates.
-Can the equations themselves depend on launch?
+See R27 for equations chosen at launch.
 [Lean algebra](ThreeBody/ImplicitGate.lean) ·
 [Paper inputs](research/R26.md#9-checks-and-scope) ·
 [Comparison](PRIOR_WORK.md#tb-142--fixed-linear-equations-at-implicit-arguments).
