@@ -64,6 +64,11 @@ row-pair estimates. The geometric bounds are on paper.
 inequality from finite spectral models, including repeated rounded
 bins and arbitrary complex fits. The grid bound on the sum of
 squared bin counts is on paper.
+[Lambert](contracts/Lambert.lean) tests R23's obstruction in Cartesian
+positions and mass-weighted velocities against `Review.newton`'s equations.
+It passes the physical short-arc jets and the complex slice comparison as
+explicit premises. The rational determinant, two continuations, rigid
+directions and vanishing of both sets of side rates are checked in Lean.
 [KickWindow](contracts/KickWindow.lean) checks the isosceles energy
 shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix

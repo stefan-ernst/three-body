@@ -52,7 +52,7 @@ SUITES = {
     "core": CORE,
     "main": MAIN + ["Machine", "Grid", "Endpoints", "Direct", "Discovery", "Rigidity", "ProbeArea",
                     "Returns", "FixedLaunch", "TidalClock", "KickClock", "KickWindow",
-                    "SplitClock", "RotationGrid"],
+                    "SplitClock", "RotationGrid", "Lambert"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid"],
     "grid": MAIN + ["Grid"],

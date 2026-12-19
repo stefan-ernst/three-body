@@ -23,6 +23,61 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-139 · Lambert vectors for spatial gravity
+
+**Before implementation, 19 December 2026.** At each fixed positive
+mass triple, can the endpoint momenta of *all* ordinary connecting
+arcs annihilate a common change of triangle shape?
+
+* [Albouy–Zhao §§1a, 2a](https://arxiv.org/html/1910.05391v1) require
+  exactly this all-arc pairing (Def. 1.8). First variation gives
+  fixed-time action invariance; changing time or energy needs the
+  qualifications in Props. 1.10–14. Rotations are trivial (Def. 1.16).
+  Their (2.2) uses a conserved eccentricity vector for **one** centre.
+  [Darboux inversions §6 and discussion](https://arxiv.org/html/2201.00808v2)
+  concern reparametrized arcs, with energy and domain caveats.
+  [PyKEP's constructor](https://github.com/esa/pykep/blob/631c6ed33866e3df19f42b4609635349deafb6e0/src/lambert_problem.cpp)
+  uses both ends, time, sense and revolution cap to solve a numerical
+  Kepler problem. TB-1 does not supply the second end.
+* The chord average and higher short-action expansion are established:
+  [Makri–Miller](https://doi.org/10.1016/0009-2614(88)80058-7),
+  [de Gosson §2.2](https://www.mdpi.com/1099-4300/20/11/869),
+  [Gough, Thm 8](https://arxiv.org/pdf/2501.06979). Keep ends fixed
+  as time shrinks. Derive convergence locally off collision and the
+  vector force products directly; a scalar variance formula won't do.
+* [R19 §1](research/R19.md), [R2](research/R2.md) and
+  [LaunchVariation.endpoint](ThreeBody/LaunchVariation.lean) use a
+  graph or a tangent; [R3](research/R3.md), TB-6 and
+  [R16b](research/R16b.md) read one-time data. TB-4 tests two-time
+  commutation, TB-124 cuts off polynomial *launch* ideal tests. The
+  [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  supplies a series and clock inverse from initial state. None of
+  those implications determines the common two-end annihilator.
+
+**Decision.** Compute the endpoint rows by the rescaled Dirichlet
+equation and first variation. Midpoint reversal reduces the leading
+minor to constant and first displacement jets. To avoid an exceptional
+mass locus, take the algebraic limit of two nearly null complex edge
+directions with unbounded mutual product. Their shared-body force
+survives after mass scaling. The first missing implication is rank nine
+of this limit; transfer requires a justified polynomial identity from
+real triangles, not a claim of complex physical flights.
+
+**Result.** [R23](research/R23.md) gives a paper obstruction for
+**each** positive triple. The normalized diagonal minor of orders
+0–8 is nonzero in the limit. On a unit arc of the scale the midpoint
+Gram matrix has a real realization. Polynomial continuation in the
+test directions and analytic continuation in scale therefore force
+a nonzero real minor. The chord domain is connected. This is stronger
+than the order-two failure of the six Kepler readings: *any* common
+differentiable reduction of the short actions needs nine scalars.
+The force product at a shared body, absent from the one-center problem,
+survives in the limiting equations. [Lean](ThreeBody/Lambert.lean)
+checks the implications and the [exact arithmetic](ThreeBody/LambertJet.lean);
+the [contract](scripts/contracts/Lambert.lean) keeps the physical jets
+and complex comparison as premises. This does not address the cost
+of choosing or solving a fixed-time phase from launch.
+
 ## TB-136 · Fixed launch, two unknown frequencies
 
 **Before implementation.** Can we solve for the frequencies *to all

@@ -123,6 +123,7 @@ import ThreeBody.ShapeDrift
 import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
 import ThreeBody.TimeShiftGrid
+import ThreeBody.Lambert
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -1403,6 +1404,13 @@ end
 #print axioms FrequencyPairs.samples
 #print axioms TimeShiftGrid.third
 #print axioms TimeShiftGrid.moment
+#print axioms LambertJet.witness
+#print axioms LambertJet.mixed
+#print axioms Lambert.rotations
+#print axioms Lambert.only_rotations
+#print axioms Lambert.scalars
+#print axioms Lambert.real_minor
+#print axioms Lambert.no_shape
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer
