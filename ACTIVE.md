@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-140 · No algebraic doubling at generic launch.** [R24](research/R24.md)
+gives eight new transcendence degrees per distinct nonzero rational
+multiple of time, for every positive mass triple and algebraically
+generic spatial launch. Even with the date, there are no extra mixed
+equations. Can one certify this for a specified rational launch?
+[Lean separation](ThreeBody/Synchronized.lean) ·
+[Paper inputs](research/R24.md#8-checks-and-open-problem) ·
+[Comparison](PRIOR_WORK.md#tb-140--algebraic-relations-at-synchronized-dates).
+
 **TB-139 · No Lambert change of shape.** [R23](research/R23.md)
 finds nine independent endpoint action rows on an open dense set
 for every positive mass triple. Only simultaneous rotations survive
