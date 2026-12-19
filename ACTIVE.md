@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-139 · No Lambert change of shape.** [R23](research/R23.md)
+finds nine independent endpoint action rows on an open dense set
+for every positive mass triple. Only simultaneous rotations survive
+as continuous fields after centering. Can a representation using
+the requested duration or the launch momentum do better?
+[Lean reductions](ThreeBody/Lambert.lean) · [Exact minor](ThreeBody/LambertJet.lean) ·
+[Paper dependencies](research/R23.md#6-checks-and-scope).
+
 **TB-137 · One kick beyond the first clock.** [R20a-drift](research/R20a-drift.md)
 finds a positive `251ε⁴/144256` correction to clockwise drift.
 On paper, two invariant curves confine the actions for all time
