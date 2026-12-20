@@ -28,10 +28,14 @@ after testing. A failure stops the push. To run all suites while editing:
 python3 scripts/regression.py
 ```
 
-The main suite includes [CellScale](contracts/CellScale.lean), which
+The main suite includes [BinaryClearance](contracts/BinaryClearance.lean):
+the continuous-time tube tail, an inverse-square floor in both clocks,
+two-probe clock comparison and the velocity division bound. The volume
+and speed inputs, regularized dynamics and prediction algorithm are on paper.
+The [CellScale contract](contracts/CellScale.lean)
 checks the inverse-mesh implication from Cartesian torus motion to the
 ordinary signed orbit, independent complex restart balls, enlarged
-learner zones and a common polynomial per duration. It also includes
+learner zones and a common polynomial per duration. The suite also includes
 `Grid`, [Returns](contracts/Returns.lean)
 and [Endpoints](contracts/Endpoints.lean). The return contracts cover
 ordered products, the finite mesh bound, signed physical acceptance

@@ -114,6 +114,62 @@ does not supply the physical construction or its bit bound. R16d
 retains a larger precision range at long dates. On R17a the second
 route covers the remaining precisions by paying for full-window moments.
 
+## TB-148 · Predicting through arbitrarily small binary gaps
+
+**Before formalization, 20 December 2026.** Can the R16 construction
+give all-date prediction on a positive spatial volume without a fixed
+minimum distance? What would additionally certify the ordinary prefix?
+
+* [Zhao, Theorem 1.1 and §§3, 4.2, 6–7](https://arxiv.org/pdf/1308.2484)
+  ([published version](https://doi.org/10.1002/cpa.21539)) gives
+  positive-measure almost-collision motion. Use the construction:
+  analytic Diophantine reduced four-tori, the axial extension (possibly
+  resonant) and the KS circle **quotient**. Take unequal inner masses:
+  Lemma 7.2 uses octupole dependence and Appendix A's odd mass factor
+  vanishes at equality. Lemma 7.4 excludes exact hits a.e.; it does
+  not bound the closest passage. On a transverse torus a normal
+  radius `s` costs `O(s³)` in phase volume and `O(H/s)` samples.
+  Independently check the physical measure by using the energy shell
+  thickness in inner momentum and Lipschitz control of `r^(3/2)`.
+* Pin `dcfa48c`: [SpaceHopf](foundation/three-body-lean/ThreeBody/SpaceHopf.lean),
+  [SpaceOrbit](foundation/three-body-lean/ThreeBody/SpaceOrbit.lean)
+  and [SpaceSection](foundation/three-body-lean/ThreeBody/SpaceSection.lean)
+  prove the norm, fibre and section identities. The
+  [interval implementation](foundation/three-body-lean/checks/src/spatial_regularized.py)
+  uses a 17-coordinate KS chart and finite steps. Its time variable
+  grows; remove the clock and integrate it as a prefix. The pin's
+  [AT2](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  and [arithmetic](foundation/three-body-lean/checks/src/flux_budget.py)
+  concern small **system size**, allowing a tight binary. They do not
+  give the required inner-gap tail.
+* [R8](research/R8.md) prices explicit velocity bits for fixed rational
+  data. [R16e §7](research/R16e.md#7-fixed-real-launches-with-dyadic-oracles)
+  charges input uncertainty on separated physical tori. [R20i](research/R20i.md)
+  checks the full ordinary segment for rational queries; its general
+  cap depends on the date. Use [R16a §§2–6](research/R16a.md) on
+  polynomial circle invariants, with the initial energy as a constant
+  coordinate, and the [R16-eight](research/R16-eight.md) interval
+  allowance. Check axial reconstruction, ambient variations, clock
+  search and final division before claiming a promise result. Positive
+  endpoints alone cannot certify absence of earlier collisions.
+* For the separate cell scan, use the classical Hermite signature
+  test. [Nathanson, Lemma 1 and Theorem 1](https://arxiv.org/pdf/1911.01745)
+  gives the interpolation and power-sum argument for real-rootedness.
+  Count signs instead, so repeated real zeros are detected as well.
+  The test prices one address; it does not compress the all-address test.
+
+**Result.** [R16-close](research/R16-close.md) obtains a signed
+physical hit tail `O(ρ^(5/2)+Hρ)` and one inverse-square floor in both
+clocks on a positive-volume family. On paper the KS quotient gives a
+bounded 25-variable polynomial system, with at most quadratic transport
+growth including the energy probe. Clock prefix sums and one interval
+division give polynomial launch-only promise prediction. The separate
+ordinary test pays a linear number of cells in `1+|T|`; eliminating that
+factor is R16-close-V. [Lean](ThreeBody/BinaryClearance.lean) checks
+the sampling, measure, two-clock and readout implications under their
+explicit inputs. It does not prove Zhao's theorem, the Newtonian volume
+inputs or the bit algorithm.
+
 ## TB-150 · From the figure eight to physical launch volume
 
 **Before implementation, 20 December 2026.** Does a planar KAM island

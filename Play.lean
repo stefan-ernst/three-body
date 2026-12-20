@@ -1,5 +1,6 @@
 module
 
+import ThreeBody.BinaryClearance
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
 import ThreeBody.BlockReplay
@@ -1298,6 +1299,11 @@ end
 #print axioms PlanetaryBlocks.coefficient
 #print axioms PlanetaryBlocks.chart_bound
 #print axioms PlanetaryBlocks.normal_tail
+#print axioms BinaryClearance.hit
+#print axioms BinaryClearance.clearance
+#print axioms BinaryClearance.both
+#print axioms BinaryClearance.probe
+#print axioms BinaryClearance.velocity
 #print axioms EightSuspension.straighten
 #print axioms EightSuspension.no_period
 #print axioms EightSuspension.uniform
