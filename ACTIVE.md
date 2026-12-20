@@ -21,12 +21,11 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-179 · Nonperiodic vertical control.** [R20d-torus](research/R20d-torus.md)
-uses the external eight data and paper normalization of R16-tilt
-to fix a normal rotation via angular momentum on a positive-volume
-set of nonperiodic planar launches near the eight. The vertical
-response stays bounded at all dates, so spatial probes are allowed.
-Can a short normal metric survive resonances?
+**TB-179 · Resonant vertical control.** [R20d-resonance](research/R20d-resonance.md)
+uses quantitative analytic reduction and the [R20d-torus](research/R20d-torus.md)
+paper family near the eight. With Diophantine base frequencies,
+the vertical response grows at most linearly unless the remaining
+pair is uniformly hyperbolic. Does any instability interval open?
 [Lean contract](scripts/contracts/TidalTilt.lean) ·
 [Comparison](PRIOR_WORK.md#tb-179--a-curvature-test-on-a-bounded-variation).
 

@@ -2,6 +2,7 @@ import ThreeBody.TidalTilt
 import ThreeBody.TidalFrame
 import ThreeBody.TidalCycle
 import ThreeBody.TidalTorus
+import ThreeBody.TidalResonance
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
@@ -200,3 +201,39 @@ theorem full {E P V : Type*} [AddCommGroup E] [Module ℝ E]
   TidalTorus.lift F F' W W' L C C' U right tilt pair faithful normal x hx
 
 end Review.TorusReduction
+
+namespace Review.Resonance
+open ThreeBody
+
+-- s is the large singular value, d the sum of squared eigenvalue
+-- moduli, and b the modulus of the upper entry.
+theorem schur {b s d : ℝ} (hs : 1 ≤ s) (hd : 2 ≤ d)
+    (trace : d + b^2 = s^2 + (s⁻¹)^2) : b ≤ 2*(s-1) :=
+  TidalResonance.offdiag hs hd trace
+
+theorem powers (a b c : ℂ) (x : ℕ → ℂ) (r : ℝ) (hr : 1 ≤ r)
+    (ha : ‖a‖ ≤ r) (hc : ‖c‖ ≤ r) (zero : x 0 = 0)
+    (step : ∀ i, x (i+1) = a*x i + b*c^i) (n : ℕ) :
+    ‖x n‖ ≤ n * ‖b‖ * r^n :=
+  TidalResonance.shear a b c x r hr ha hc zero step n
+
+-- A different error at every step. Only the product of the two
+-- change-of-basis costs times the shear enters the linear term.
+theorem restore {A : Type*} [NormedRing A] (a L R : A) (e u : ℕ → A)
+    (n : ℕ) (C b ε S : ℝ) (hc : 0 ≤ C) (hb : 0 ≤ b) (he : 0 ≤ ε)
+    (p : ∀ k ≤ n, ‖a^k‖ ≤ C*(1+k*b)) (err : ∀ i < n, ‖e i‖ ≤ ε)
+    (start : u 0 = 1) (step : ∀ i < n, u (i+1) = (a + e i)*u i)
+    (small : n * (C*(1+n*b)) * ε ≤ 1/2) (cost : ‖L‖*‖R‖ ≤ S) :
+    ‖L * u n * R‖ ≤ 2*C*(S + n*(S*b)) := by
+  refine TidalResonance.product a L R e u n C b ε S _ hc hb he ?_ err start step small cost le_rfl
+  intro k hk
+  exact (p k hk).trans (mul_le_mul_of_nonneg_left
+    (add_le_add le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hk) hb)) hc)
+
+theorem gain {q q' t H N : ℝ} (hq : 0 ≤ q) (hh : 0 < H)
+    (hn : 1 ≤ N) (short : t*N ≤ H)
+    (shift : q' ≤ Real.exp (t/(16*H))*q) :
+    q' ≤ (1+1/(8*N))*q :=
+  TidalResonance.gain hq hh hn short shift
+
+end Review.Resonance

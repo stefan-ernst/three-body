@@ -359,6 +359,47 @@ finite [Lean reductions](ThreeBody/TidalTorus.lean) do not prove
 the analytic iteration, physical identification or costs. The
 correction is an existence witness, not a local jet formula.
 
+**Fifth test, before implementation.** Keep the Diophantine base in
+[R20d-torus §2](research/R20d-torus.md), but allow every spin in its
+interior band. Can one remove all *normal* divisor tests?
+
+* [Avila–Jitomirskaya Thm 6.3](https://arxiv.org/pdf/0805.1761)
+  gives a real polynomial estimate for Schrödinger matrices.
+  [Ge–You–Zhou v2 Prop. 3.2, (3.4)–(3.9) and §4](https://arxiv.org/pdf/2407.05490v2)
+  gives analytic changes on adjacent scales for near-constant
+  `SL(2,ℝ)` maps over a Diophantine translation. Our [date metric
+  §8](paper/date-metric.pdf) used weaker bounds for polynomial
+  growth. Try to keep the small off-diagonal in (3.4) when bounding
+  powers, interpolate the conjugacies, and pay for errors with (3.5).
+  The goal is linear growth on a **fixed** strip outside uniform
+  hyperbolicity, including the finite-resonance alternative.
+* [Leguil–You–Zhao–Zhou Thm 3.2, Remark 3.1](https://arxiv.org/pdf/1712.04700)
+  gives the parabolic reduction at exact resonances without uniform
+  hyperbolicity. Check actual levels by a monotone spin sweep.
+  [Figueras–Puig §2](https://arxiv.org/pdf/2410.18536) validate
+  hyperbolicity for a particular spectral problem. [Eulercheck](cmd/eulercheck)
+  encloses a periodic instability, not this quasiperiodic derivative.
+  [LaunchRows](ThreeBody/LaunchRows.lean), [DateMetric](ThreeBody/DateMetric.lean)
+  and the pin's angular identity give cone, discount and conservation
+  tools, not a growth bound for the intervening scales.
+
+Stop at the dichotomy and the resulting cost on the R16-tilt paper
+inputs. Do not assume a gap opens or supply products as query data.
+
+**Result and recheck.** [R20d-resonance](research/R20d-resonance.md)
+keeps (3.4) in the triangular power bound via the large singular
+value. On a narrower fixed strip (3.6)–(3.8) pay for both frames
+and (3.5) pays for all intervening errors. This sharpens the §8
+polynomial argument to at most linear under the stronger inputs.
+The physical application retains the base divisors and the paper
+premises of R20d-torus §§1–2. Uniform hyperbolicity forbids this
+metric; outside it the discounted integral is a proof witness.
+The monotone spin parameter and the LYZZ **map** theorem yield
+bounded singleton resonances or linear growth at the ends of an
+instability interval, without establishing that one opens. The
+[Lean checks](ThreeBody/TidalResonance.lean) concern the finite
+estimates, not the external reductions or the physical dichotomy.
+
 ## TB-176 · Polynomial amplitudes through resonances
 
 **Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)

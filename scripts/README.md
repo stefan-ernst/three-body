@@ -84,6 +84,8 @@ hypotheses. The sliding-cycle test checks slope margins, a conserved
 quadratic form, the residual lower bound and the weighted gain.
 The nonperiodic test checks frequency rank, Fourier division and
 mean correction, the clock change and the lift from the momentum kernel.
+The resonance test checks the small shear in triangular powers,
+perturbed products with both frame costs and the discounted step gain.
 The physical identifications and application to R20d are on paper.
 It checks [ScalarSamples](contracts/ScalarSamples.lean):
 fixed forward differences, shift selection and rounded correction under

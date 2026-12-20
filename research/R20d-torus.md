@@ -421,3 +421,7 @@ identification and algorithmic implication are paper arguments.
 launch on carriers for which (2) is not available? A near-resonant
 mode in (4) cannot simply be discarded. Even here, the analytic
 frame is an existence witness, not a supplied local tidal formula.
+
+**Follow-up.** [R20d-resonance](R20d-resonance.md) retains the
+base divisors alone. The spatial probe bound still applies outside
+uniform hyperbolicity, with at most linear vertical growth.
