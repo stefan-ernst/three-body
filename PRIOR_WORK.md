@@ -59,6 +59,17 @@ on both sides and align the leading distance with a dyadic by E.5
 This second observable permits an adjacent-bit test without needing
 the date of the minimum.
 
+**Result.** [R29-D](research/R29-D.md) uses three incoming distances
+and a rational discriminant to remove both timing and speed uncertainty.
+The uniform launch-based Kepler predictor works at coarser precision,
+including on these dates. A rational similarity gives an adjacent-bit
+transition for a physical minimum over an interval. Unlike the NASA
+and Orekit procedures, the three-date decision takes only scalar
+answers, with deterministic error bounds from the DAM construction.
+[Lean](scripts/contracts/EncounterAudit.lean) checks the finite
+implications; the dynamics and bit costs are on paper. A single
+predetermined date at this interior passage remains open.
+
 ## TB-179 · A curvature test on a bounded variation
 
 **Before implementation, 20 December 2026.** [Duval, Gibbons and
