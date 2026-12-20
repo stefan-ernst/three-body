@@ -23,6 +23,56 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-162 · The radial and vertical resonance at a rotating triangle
+
+**Before formalization, 20 December 2026.** Can we obtain an open
+set of spatial launches for the force-derived representation in
+[R17d](research/R17d.md), despite the exact radial/vertical 1:1?
+
+* [Çiftçi et al. §§3–4, (24)–(28), (59)–(85)](https://arxiv.org/abs/1211.5752)
+  reduce by rotations on the noncollinear chart. [Yu §5, (5.32)](https://arxiv.org/abs/1911.12269)
+  treats the planar spectrum and Birkhoff form. The fourth oscillator
+  matters here. [Chenciner–Féjoz §§3,8](https://www.ceremade.dauphine.fr/~fejoz/Articles/flow.pdf)
+  use TRIP or Maple at equal masses (unstable planar directions).
+  Their appendix gives periodic vertical variations for arbitrary
+  masses. Use this identity, not the equal-mass coefficients.
+* Compare the [spatial restricted Hamiltonian (1.1)–(1.4)](https://doi.org/10.1134/S156035472002001X).
+  Test detuning at zero third mass, then continue the **vector field**
+  in unweighted coordinates to positive mass. A singular limiting
+  canonical normalization would invalidate this step.
+* [Giorgilli et al. Thm 5.5](https://web.mat.upc.edu/amadeu.delshams/articles/GiorgilliDFGS87.pdf)
+  control a resonant remainder; the resonant dynamics can still move.
+  [Gallavotti §3 (3.7)–(3.16)](https://ipparco.roma1.infn.it/pagine/deposito/1980-1993/houches84.pdf)
+  gives the Hamilton–Jacobi recursion. We need a finite cutoff and
+  all phases at a specified launch, not convergence to an invariant
+  torus. [Circular](ThreeBody/Circular.lean) and the
+  [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  give the exact circle and general series respectively, and
+  [kickclock](cmd/kickclock/main.go) uses a different symmetry.
+* **Decision.** Test quartic exchange against the full vertical
+  monodromy. On a compact set of directions with nonzero quartic
+  splitting, try to bound the Hamilton–Jacobi gradient multiplier
+  by `O(e⁻²)` including slow labels. Check the differentiated map in
+  scaled Cartesian variables by R17c. Charge inversion, orientation
+  primitives and corrections below the normal-form error. Keep the
+  planar mass invariant `65/4356` fixed on a rational conic so the
+  fast divisor uses just four conjugates. Test the restricted
+  splitting from the constant and second harmonic horizontal response.
+
+**Result.** [R17e](research/R17e.md) uses the identity return on
+both vertical axes to eliminate the quartic exchange term. The
+restricted vertical shift `−9b/(48+27b)` per squared height amplitude
+is nonzero, and the resonant difference persists at positive mass.
+On open cones with four active modes and a nonzero quartic split,
+the paper construction reaches `exp(a/√e)` along the stated mass
+conic, `exp(a e^(−1/4))` for a dense set of fixed rational stable
+triples. The finite Hamilton–Jacobi gradient estimate covers the
+slow multiples. No all-time conjugacy or measure-theoretic selection
+of a torus is needed. [Lean](ThreeBody/TriangleSpectrum.lean)
+checks the algebra and scalar bounds; the analytic argument, mass
+transfer and bit cost remain on paper. Uniformity at a vanishing
+quartic split is open.
+
 ## TB-158 · Binary prediction at inverse-mesh time
 
 **Before implementation, 20 December 2026.** Can the *same* first-hit

@@ -149,6 +149,7 @@ import ThreeBody.LockedClock
 import ThreeBody.KickWindow
 import ThreeBody.KickDrift
 import ThreeBody.KickSpectrum
+import ThreeBody.TriangleSpectrum
 import ThreeBody.KickClock
 import ThreeBody.SplitClock
 import ThreeBody.TorusBlocks
@@ -201,6 +202,13 @@ open ThreeBody
 #print axioms KickSpectrum.transport
 #print axioms KickSpectrum.adjoint
 #print axioms KickSpectrum.clock
+#print axioms TriangleSpectrum.conic
+#print axioms TriangleSpectrum.exchange
+#print axioms TriangleSpectrum.projection
+#print axioms TriangleSpectrum.fast
+#print axioms TriangleSpectrum.moved
+#print axioms TriangleSpectrum.slow
+#print axioms TriangleSpectrum.hj
 #print axioms Kick.forced_law
 #print axioms Kick.normalize
 #print axioms Kick.azimuth
