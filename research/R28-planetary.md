@@ -1,6 +1,6 @@
 # R28-planetary · Exact time formulas at the fast-grid masses
 
-Version 1 · 20 December 2026 · TB-155 · [Register](../RESEARCH.md) ·
+[Version 1](https://github.com/stefan-ernst/three-body/blob/fd838b448979b19d1be521f2f77fd45057d95847/research/R28-planetary.md) · 20 December 2026 · TB-155 · [Register](../RESEARCH.md) ·
 [Comparison](../PRIOR_WORK.md#tb-155--mixed-gates-at-planetary-mass-ratios) ·
 [Parametric contract](../scripts/contracts/PlanetaryReturn.lean)
 

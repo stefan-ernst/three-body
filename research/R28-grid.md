@@ -21,8 +21,8 @@ The exceptional fraction is exponentially small in `B`.
   work through `2^⌊B/5⌋`.
 * For the **Lean-verified** fast grids through `2^(B−b₀)` we select
   masses `(1,μ,μ)`, `μ` rational, `0<μ<1/3`. The exact-formula
-  conclusion here still requires generic exclusion for those masses
-  (TB-155). Neither the first example nor generic mass ratios imply it.
+  conclusion requires generic exclusion for those masses, now proved
+  on paper in [R28-planetary](R28-planetary.md) (TB-155).
 
 ## 1. Quantifiers and model
 
@@ -305,8 +305,8 @@ precisions `p` in polynomial work in `B+bits(T)+p+1`, including
 failed trials. A result for `(μ,1,μ)` transfers by permuting the
 body label and invertibly changing the relative coordinates, which
 preserves independence and transports shorter derivatives. We
-count on the original grid. The missing step is (G) at the
-selected mass, not finding an intersection of two large sets.
+count on the original grid. [R28-planetary §7](R28-planetary.md#7-a-shared-witness-and-the-rational-row-conclusion)
+supplies (G) at that selected mass.
 
 For the lunar version choose exactly the first triple of R28 §1
 in [R16-lunar's statement](R16-lunar.md). The coordinates and
