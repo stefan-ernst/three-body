@@ -1,0 +1,92 @@
+import Newton
+import ThreeBody.EncounterWord
+import ThreeBody.EncounterAudit
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+namespace Review.Encounter
+open ThreeBody EncounterWord
+
+-- Consume bits in order by applying the two shears to an arbitrary column.
+def applyBit (z : ℚ × ℚ) (b : Bool) : ℚ × ℚ :=
+  if b then (z.1,z.2-z.1/6) else (z.1+z.2/6,z.2)
+
+private theorem column (w : List Bool) (z : ℚ × ℚ) :
+    w.foldl applyBit z =
+      ((run w).a*z.1 + (run w).b*z.2, (run w).c*z.1 + (run w).d*z.2) := by
+  induction w generalizing z with
+  | nil => simp [run,one]
+  | cons b w ih =>
+    rw [List.foldl_cons,ih]
+    cases b <;> simp [applyBit,run,mul,gen] <;> constructor <;> ring
+
+theorem evaluator (σ : ℕ → Bool) (φ : Formula) (x y : ℚ) :
+    (bits (compile σ φ) false).foldl applyBit (x,y) =
+      (if truth σ φ then x+y/6 else x, y) := by
+  rw [column,correct]
+  cases truth σ φ <;> simp [EncounterWord.code,gen,one]
+  ring
+
+theorem examples (σ : ℕ → Bool) :
+    let f := bits (compile σ (.all 0 (.var 0))) false
+    let t := bits (compile σ (.ex 0 (.var 0))) false
+    f.length = 3968 ∧ t.length = 4096 ∧
+      f.foldl applyBit (0,1) = (0,1) ∧ t.foldl applyBit (0,1) = (1/6,1) := by
+  dsimp only
+  rw [evaluator,evaluator]
+  simp only [compile,truth,Function.update_self]
+  decide +kernel
+
+theorem errors (e : ℕ → Fin 2 → ℝ) (seed : Fin 2 → ℝ)
+    (A : ℕ → (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ))
+    (P : ℕ → ℕ → (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ))
+    (N : ℕ) (K R d : ℝ) (hk : 0 ≤ K) (hd : 0 ≤ d)
+    (start : ‖e 0 - seed‖ ≤ d)
+    (step : ∀ i < N, ‖e i‖ ≤ R → ‖e (i+1) - A i (e i)‖ ≤ d)
+    (diag : ∀ j ≤ N, ∀ x, P j j x = x)
+    (next : ∀ j ≤ N, ∀ i < j, ∀ x, P i j x = P (i+1) j (A i x))
+    (bound : ∀ j ≤ N, ∀ i ≤ j, ∀ x, ‖P i j x‖ ≤ K * ‖x‖)
+    (small : K * ‖seed‖ + (N+1 : ℝ) * (K*d) ≤ R) :
+    ‖e N - P 0 N seed‖ ≤ (N+1 : ℝ) * (K*d) :=
+  (EncounterAudit.accumulate e seed A P N K R d hk hd start step diag next bound small N le_rfl).2
+
+theorem units (m : Fin 3 → ℝ) (x v : History) (a b F : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (sol : newton m (Set.Icc 0 (b*F)) x v) :
+    let y : History := fun t i k => a*x (b*t) i k
+    newton (fun i => a^3*b^2*m i) (Set.Icc 0 F) y (fun t i k => a*b*v (b*t) i k) ∧
+    distance (y F 0) (y F 1) = a * distance (x (b*F) 0) (x (b*F) 1) :=
+  ⟨(equations ..).mp (EncounterAudit.rescale ha hb ((equations ..).mpr sol)),
+    EncounterAudit.scale_length _ _ ha⟩
+
+-- D is in the original output units. In F.2 the scaled distance divided
+-- by the dyadic threshold lies in [D,2D); for the main theorem it is D.
+theorem threshold (V : Bool) (L n : ℕ) (u D D' : ℝ) (r y : ℚ)
+    (big : 7 ≤ n) (size : L ≤ n^5) (hr : 0 < r)
+    (last : let q := (2:ℝ)^n
+            1/2 ≤ (if V then q^12 else q^7)*|u| ∧ (if V then q^12 else q^7)*|u| ≤ 5)
+    (physical : 26 ≤ ((2:ℝ)^n)^9 * |u| * D ∧ ((2:ℝ)^n)^9 * |u| * D ≤ 28)
+    (ratio : D ≤ D' / r ∧ D' / r ≤ 2*D)
+    (approx : let ρ := (2:ℝ)^((L:ℝ)^(1/(5:ℝ)))
+              D'/ρ ≤ y ∧ (y:ℝ) ≤ ρ*D') : r < y ↔ V = true := by
+  have rp : 0 < (r:ℝ) := by exact_mod_cast hr
+  have dp : 0 ≤ D' / r := by linarith [ratio.1,ratio.2]
+  have pos : 0 ≤ D' := by simpa using (le_div_iff₀ rp).mp dp
+  have f := EncounterAudit.factor size
+  obtain ⟨lo,hi⟩ := approx
+  rw [div_le_iff₀ (by positivity)] at lo
+  have yp : 0 ≤ (y:ℝ) := nonneg_of_mul_nonneg_left (pos.trans lo) (by positivity)
+  rw [← Rat.cast_lt (K := ℝ),← one_lt_div rp]
+  apply EncounterAudit.readout V (q := (2:ℝ)^n) (u := |u|) (D := D) _ last physical
+  · constructor
+    · refine ratio.1.trans ?_
+      rw [← mul_div_assoc]
+      exact div_le_div_of_nonneg_right (lo.trans
+        ((mul_le_mul_of_nonneg_left f yp).trans_eq (mul_comm ..))) rp.le
+    · calc
+        _ ≤ (2:ℝ)^n * (D'/r) := by
+          rw [← mul_div_assoc]
+          exact div_le_div_of_nonneg_right (hi.trans (mul_le_mul_of_nonneg_right f pos)) rp.le
+        _ ≤ _ := by linarith [mul_le_mul_of_nonneg_left ratio.2 (by positivity : 0 ≤ (2:ℝ)^n)]
+  · exact (show (128:ℝ) ≤ 2^7 by norm_num).trans (pow_le_pow_right₀ (by norm_num) big)
+
+end Review.Encounter

@@ -32,6 +32,11 @@ The main suite checks [ScalarSamples](contracts/ScalarSamples.lean):
 fixed forward differences, shift selection and rounded correction under
 explicit derivative, polynomial and margin bounds. The R25 degree theorem,
 Newtonian grid application and bit-cost argument are on paper.
+It checks [EncounterAudit](contracts/EncounterAudit.lean):
+the quantified formula word, two explicit examples, propagation of local
+errors, Newtonian scaling and the conditional distance comparison. The
+[audit note](../research/TB-175.md) explains the independent integer
+enclosures and the missing physical reduction.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the
