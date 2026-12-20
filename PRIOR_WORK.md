@@ -23,6 +23,51 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-183 · One date on the incoming arc
+
+**Before implementation, 20 December 2026.** [R29-D](research/R29-D.md)
+uses three distances to eliminate the clock. Its minimum result changes
+the length scale. For one sample on the original launch, use the two
+coordinates in [R29-C](research/R29-C.md) and
+[Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1) (100),
+(187), (209), (224)–(226), (236), C.17, C.26, C.35, (339), D.14,
+(444)–(445), E.1–2 and F.2 as inputs. The phase integrals control
+prefixes if estimated in absolute value; their terminal readout is
+at another encounter. The secant of (236) may expose a velocity
+direction change much larger than the radial gap.
+
+[Schaub, 2002](https://hanspeterschaub.info/Papers/RelativeOrbit.pdf)
+maps orbital element differences to linearized relative positions at
+small relative radius. Here the motions are counter-rotating and the
+input is a launch, not the later elements. [Orekit](https://github.com/CS-SI/Orekit/blob/develop/src/main/java/org/orekit/propagation/events/ExtremumApproachDetector.java)
+uses propagated velocities and positions. The [pinned hodograph](foundation/three-body-lean/ThreeBody/SpatialSightProjection.lean)
+projects a Kepler velocity. [TB-179](ThreeBody/TidalFrame.lean)
+uses signed tidal data for variations. None of those operations
+alone reads the hidden perturbation from a single distance.
+
+Test a lookback of order `h³δ` where `δ=2^(−7n)`. Anchor the
+Kepler phase at the common radial direction, bound its error by
+integrating (339) and C.35, and compare the incoming conic with
+the two launch Kepler orbits. The leading velocity perturbation
+is perpendicular to the relative motion. Keep the first tidal
+term in the squared-distance difference and a remainder proportional
+to the perturbation. If nonzero, tune the date to three fine error
+units and compare adjacent precisions using a launch-only baseline.
+No orbit experiments.
+
+**Result.** [R29-E](research/R29-E.md) uses a longer incoming
+lookback `h³/L` up to constant factors, `L=log₂ H`, so the Taylor
+terms are better separated from the error in the proxy derivative.
+The missing phase bound follows by applying the absolute integral
+argument of DAM D.20(a) to both bodies and using C.35. The first
+visible range correction is cubic in scaled lookback. Tuning the
+date gives adjacent easy and PSPACE-hard precisions for one ordinary
+distance without changing the launch. Unlike a state transition
+matrix from supplied elements, the cheap reference here comes
+from the raw launch. [Lean](scripts/contracts/EncounterAudit.lean)
+checks the finite response under expansion bounds; the physical
+argument is on paper and uses DAM's external estimates.
+
 ## TB-157 · Identifying one promised frequency row
 
 **Before implementation, 20 December 2026.** Can the label of the

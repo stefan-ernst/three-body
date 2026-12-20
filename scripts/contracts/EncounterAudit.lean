@@ -3,6 +3,7 @@ import ThreeBody.EncounterWord
 import ThreeBody.EncounterAudit
 import ThreeBody.EncounterSignal
 import ThreeBody.EncounterRange
+import ThreeBody.EncounterBend
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -195,5 +196,42 @@ theorem minimum (φ : Formula) (σ : Env) (L n : ℕ) (t k D : ℝ)
   rw [← Rat.cast_lt (K := ℝ)]
   push_cast
   exact hard y hy
+
+-- TB-183. State the expansions in components, without importing the
+-- polynomial used in the proof. Only one physical reading is needed.
+theorem single (φ : Formula) (σ : Env) (X : History) (T B : ℚ) (p : ℕ)
+    (x y dx dy R D a q b : ℝ)
+    (hq : 0 < q) (small : q ≤ 1/10000) (hb : 0 < b) (tiny : b ≤ q^3)
+    (radial : |x+2*q+2*q^3/3| ≤ q^3/10000)
+    (side : |y+2*q-q^3/3| ≤ q^3/10000)
+    (dr : |dx-(if truth σ φ then b*(q/2+q^3/6) else 0)| ≤ b*q^3/10000)
+    (ds : |dy-(if truth σ φ then b*(-q/2+q^3/12) else 0)| ≤ b*q^3/10000)
+    (ref : R^2 = x^2+y^2) (obs : D^2 = (x+dx)^2+(y+dy)^2)
+    (pos : 0 < R+D) (ha : 0 < a)
+    (units : distance (X T 0) (X T 1) = a*D)
+    (tune : let e := 1/(2:ℝ)^p
+            29/10*e*(R+D) ≤ 2*a*b*q^4 ∧ 2*a*b*q^4 ≤ 31/10*e*(R+D))
+    (base : |B-a*R| ≤ (1/(2:ℝ)^p)/32) :
+    let e := 1/(2:ℚ)^p
+    let mid := B-3/2*e
+    let d := distance (X T 0) (X T 1)
+    |(mid:ℝ)-d| ≤ 2*(e:ℝ) ∧ ∀ z : ℚ, |(z:ℝ)-d| ≤ e → (z < mid ↔ truth σ φ = true) := by
+  have model := EncounterBend.drop (truth σ φ) (x := x) (y := y) (dx := dx) (dy := dy)
+    hq small hb tiny
+    (by convert radial using 2; unfold EncounterBend.arc; ring)
+    (by convert side using 2; unfold EncounterBend.arc; ring)
+    (by cases h : truth σ φ <;> rw [h] at dr <;> convert dr using 2 <;>
+        simp [EncounterBend.arc]; ring)
+    (by cases h : truth σ φ <;> rw [h] at ds <;> convert ds using 2 <;>
+        simp [EncounterBend.arc]; ring)
+  rw [← ref,← obs] at model
+  obtain ⟨cheap,hard⟩ := EncounterBend.readout (truth σ φ) ha (by positivity) pos model tune base
+  dsimp only
+  rw [units]
+  push_cast
+  refine ⟨cheap,fun z hz => ?_⟩
+  rw [← Rat.cast_lt (K := ℝ),← hard z hz]
+  push_cast
+  constructor <;> intro <;> linarith
 
 end Review.Encounter
