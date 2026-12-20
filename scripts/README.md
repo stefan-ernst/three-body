@@ -88,6 +88,10 @@ homological equations, matrix alternation and a separating word for
 every width under the leading Witt bracket rule, including the
 descending-chain correction for bounded codimension. Analytic return,
 Galois comparison and recentering are on paper.
+[ScalarGate](contracts/ScalarGate.lean) checks R28's nilpotent transport,
+particular solution in a common constant field, scalar identity and
+nonzero Poisson word at every width and scale. The substitution group,
+physical realization and joint mass/launch transfer are paper arguments.
 [KickWindow](contracts/KickWindow.lean) checks the isosceles energy
 shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix

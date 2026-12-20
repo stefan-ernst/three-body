@@ -128,6 +128,7 @@ import ThreeBody.Synchronized
 import ThreeBody.ScalarJet
 import ThreeBody.ImplicitGate
 import ThreeBody.ReturnIdentity
+import ThreeBody.ScalarGate
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -1439,6 +1440,12 @@ end
 #print axioms ReturnIdentity.separate
 #print axioms ReturnIdentity.detected
 #print axioms ReturnIdentity.survivesLoss
+#print axioms ScalarGate.transport
+#print axioms ScalarGate.particular
+#print axioms ScalarGate.truncate
+#print axioms ScalarGate.scalarWord
+#print axioms ScalarGate.plane
+#print axioms ScalarGate.mixed
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer

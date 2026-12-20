@@ -23,6 +23,68 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-145 · Scalar nonlinear gates and generic mass ratios
+
+**Before implementation, 20 December 2026.** Can first-order scalar
+equations with arbitrary constant parameters, jointly with R27's
+linear gates and regular implicit arguments, supply one component?
+Can one move the masses in the proof but supply no mass derivatives?
+
+* [Pogudin–Razmyslov §2 Prop. 1](https://arxiv.org/abs/1507.06675)
+  gives the degree-five standard identity for special derivations of
+  commutative differential algebras. The positive Witt algebra used in
+  [R27 §9](research/R27.md) satisfies it too. We need the **whole**
+  Hamiltonian section of R27 §6. Use the paired-commutator form in
+  the terminal of the spaced word, not alternation of more Witt letters.
+* [Singer Def. 1.3.2, Thm. 1.3.9, Cor. 1.3.21](https://arxiv.org/abs/0712.4124)
+  gives the simple-ring test, PV quotients and dimension. [Simon
+  Props. 4.3, 4.5](https://arxiv.org/abs/1304.0130) linearizes higher
+  variations. [Casale–Weil Defs. 2–3, Thm. 1 and Appendix B](https://arxiv.org/abs/1504.08134)
+  treats towers of extensions and a threefold criterion, rather than
+  jointly implicit couplings at one launch. The new check is to keep
+  **all parameter coordinates fixed** in a fundamental jet matrix
+  and include a given particular solution without enlarging constants.
+* [TaylorIntegration.jl](https://github.com/PerezHz/TaylorIntegration.jl)
+  integrates given equations by Taylor methods. The [pinned formula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  uses a coupled nonlinear recurrence and clock. [PaperLib PV](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/FieldTheory/DifferentialGalois/PicardVessiot.lean)
+  proves existence via a maximal differential ideal in general matrix
+  coordinates. We need a quotient imposing vertical substitution.
+  Use Mathlib derivations and reuse the [R27 contract](scripts/contracts/ReturnIdentity.lean).
+
+**Decision and falsifiers.** Back-transport by the Taylor series of
+`∂u+R∂v`; telescope its time derivative before solving the implicit
+rows. Truncate jointly in parameter and vertical displacement. Check
+the scalar identity and its proposed nonzero Hamiltonian value in
+Lean. Recenter with two extra frozen mass variables and restrict again
+to launch directions. A moving parameter coordinate, a new constant
+in the common PV field, a zero terminal, or a mass derivative needed
+in the supplied field would break the argument. No numerical tests.
+
+**Result.** [R28 §§3–5](research/R28.md#3-moving-the-argument-back)
+uses a product of substitution groups over `ℂ((t))` before taking
+the smaller PV field. Thus the particular transported jets share
+constants with the fundamental matrices even for singular Laurent
+germs. The coefficient of `∂z` can have pure parameter terms; only
+the **joint** origin ideal is necessarily preserved. The
+[Lean calculations](ThreeBody/ScalarGate.lean) and [contract](scripts/contracts/ScalarGate.lean)
+check the moving-source sum, constant coordinates, bracket descent,
+scalar cancellation and the nonzero Poisson word at all scales.
+[§7](research/R28.md#7-vary-the-reference-masses-not-the-supplied-derivatives)
+uses fixed mass coordinates in the reference holonomy to transfer
+the obstruction to two independent ratios. The target variation
+field still uses twelve directions.
+
+On rechecking, Casale–Weil explicitly allow transcendence-degree-one
+steps in a tower; their criterion uses a threefold, invariant curve
+and variational group hypotheses. It does not put the jointly implicit
+system here into such a tower. Simon's linearization alone would give
+matrices of growing size, losing the uniform identity. The
+[TaylorIntegration stability matrix](https://github.com/PerezHz/TaylorIntegration.jl/blob/9f64c6a057096f74dff2df40d5aa94deeb6d3fc9/src/lyapunovspectrum.jl)
+propagates variations of supplied equations. Neither that calculation
+nor the pin's coupled recurrence is excluded. The PV construction,
+physical return and mass transfer remain paper proofs. No conclusion
+for specified algebraic unequal triples or cost of evaluation.
+
 ## TB-144 · Burrau from a finite escape state
 
 **Before implementation, 19 December 2026.** Can a single outgoing
