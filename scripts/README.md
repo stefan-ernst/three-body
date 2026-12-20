@@ -153,6 +153,10 @@ physical-time and angle change, nonperiodicity from finite fibres, and
 selection of one launch budget and grid fraction from positive section
 slices. The return tori, compact cover, change of measure and both local
 cost implications in R16-eight are paper inputs.
+[MassSplit](contracts/MassSplit.lean) checks the restricted-edge
+physical split obstruction and simultaneous exclusion for countably
+many finite code books. Physical projection, parameter derivatives,
+sheet estimates, grid transfer and prediction are paper arguments.
 [SaddleEnds](contracts/SaddleEnds.lean) checks exponential localization
 and launch width from the differential inequalities for actual
 differences, the normalized inverse, absolute data ambiguity,

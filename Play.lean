@@ -161,6 +161,7 @@ import ThreeBody.ResonanceLayer
 import ThreeBody.SexticExchange
 import ThreeBody.SaddleBand
 import ThreeBody.SaddleEnds
+import ThreeBody.MassSplit
 import ThreeBody.KickClock
 import ThreeBody.SplitClock
 import ThreeBody.TorusBlocks
@@ -243,6 +244,10 @@ open ThreeBody
 #print axioms SaddleEnds.ambiguous
 #print axioms SaddleEnds.face
 #print axioms SaddleEnds.subdate
+#print axioms MassSplit.clear
+#print axioms MassSplit.common
+#print axioms MassSplit.restricted
+#print axioms MassSplit.simultaneous
 #print axioms Kick.forced_law
 #print axioms Kick.normalize
 #print axioms Kick.azimuth

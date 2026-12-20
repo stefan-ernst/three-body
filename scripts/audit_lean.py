@@ -55,7 +55,7 @@ SUITES = {
                     "SplitClock", "RotationGrid", "Lambert", "Synchronized", "ScalarJet",
                     "ImplicitGate", "ReturnIdentity", "ScalarGate", "EightSuspension", "CellScale",
                     "BinaryClearance", "TriangleSpectrum", "ResonanceLayer", "SexticExchange",
-                    "SaddleBand", "SaddleEnds", "LunarGrid", "SectionClock", "StripGrid",
+                    "SaddleBand", "SaddleEnds", "MassSplit", "LunarGrid", "SectionClock", "StripGrid",
                     "PlanetaryReturn"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",

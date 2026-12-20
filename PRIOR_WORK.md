@@ -199,6 +199,56 @@ TB-155 is still needed there. At the R27 masses, R28 and
 `2^⌊B/5⌋`, using exactly the same twelve relative coordinates. No
 runtime lower bound or singular-format exclusion follows.
 
+## TB-168 · Mass variation at a fixed physical launch
+
+**Before formalization, 20 December 2026.** Can the R17i logarithm
+be priced for *every* binary launch at almost every mass? Can
+finite mass grids and R17h's full prediction use the same proof?
+
+* [Cárcamo-Díaz et al. (1.1)–(1.8)](https://academica-e.unavarra.es/server/api/core/bitstreams/a52c87d5-b097-492a-a135-32ac13a4f404/content)
+  give restricted spatial **action** coefficients. [Shevchenko's
+  NP package](https://arxiv.org/pdf/1312.7102) treats the planar
+  normal form through degree six. Neither holds the unweighted
+  physical perturbation fixed while varying both masses. Try to
+  rule out a common zero of the detuning via the two signed Routh
+  collisions of the rational restricted expression. Test the
+  exceptional radial plane explicitly.
+* [Kleinbock–Margulis Thm A and §3](https://arxiv.org/pdf/math/9810036)
+  give extremality on a nondegenerate manifold and local power
+  bounds for small values. Use the circular arc for fast divisors.
+  For the moving saddle sheets we need a lower derivative bound
+  surviving a **growing** normalization and fast phase variation,
+  not just nondegeneracy of a limiting function. Try a larger
+  mark radius and an exponentially small mixed-boundary correction
+  before slicing the mass plane.
+* [R17h](research/R17h.md) counts launches at one mass; [R17i](research/R17i.md)
+  charges the signed displacement one launch at a time. The
+  [pinned spatial series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  uses arbitrary masses without this width estimate. Compare
+  [BinaryClearance](ThreeBody/BinaryClearance.lean) and Mathlib's
+  outer-measure Borel–Cantelli lemma for simultaneity. Count all
+  lengths and horizons before taking a null set. A mass oracle
+  cannot be treated as a finite input; check the dyadic version
+  separately. No orbit experiment.
+
+**Result and review.** [R17j](research/R17j.md) subtracts the
+equilateral completion of the binary before varying the masses.
+Clearing the two restricted projections gives a degree-at-most-six
+polynomial. Both collision signs force zero internal data. The
+finite-type estimate persists in two mass dimensions, and along
+intervals with any sufficiently small fixed third mass. The large
+mark disk controls finitely many derivatives despite shrinking
+divisor disks. For the full mixed sheet the moving reference itself
+is exponentially small on a smaller mass disk. Sum over all codes
+before selecting masses: almost every regular mass gives linear
+slow duration to first exit (or horizon) in input length, and
+whole-interval prediction when that length fits the normalization
+cutoff. The dyadic version requires enough mass bits relative to
+the other inputs. Neither version settles a specified rational
+triple at unbounded heights. [Lean](scripts/contracts/MassSplit.lean)
+checks the restricted algebra and the countable selection step;
+continuation, uniform sublevels and prediction are on paper.
+
 ## TB-167 · Two ends and one launch subtraction
 
 **Before formalization, 20 December 2026.** Can a mixed boundary
