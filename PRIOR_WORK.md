@@ -23,6 +23,55 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-165 · Resolving and counting the saddle band
+
+**Before formalization, 20 December 2026.** Can we move the R17g
+`O(e)` exclusion to the accuracy of a finite normalization without
+supplying an orbit-dependent energy or crossing time?
+
+* [Biasco–Chierchia Def. 2.2 and Thm 3.1 (27)–(36)](https://arxiv.org/abs/2306.00875)
+  describe logarithmic singularities in generic standard form;
+  their reference critical values are distinct. Our leading extrema
+  repeat. Use vertical parity for the finite model, and a local
+  product chart for each saddle. [Marín–Villadelprat Thm A](https://doi.org/10.1016/j.jde.2020.11.020)
+  and [the coefficient paper §1](https://arxiv.org/abs/2105.09785)
+  concern planar passage times between sections. Here the initial
+  energy must also control a rapidly forced motion with drifting
+  actions through a binary horizon. Bound that error by the
+  unremoved Hamiltonian and invert log distance only on resolved gaps.
+* [R17f §§4–7](research/R17f.md) has an exact block method and a
+  one-cycle check. [R17g](research/R17g.md) excludes one small frame
+  near sufficiently long saddle stays. Price a larger frame in bits
+  for a logarithmic stay. Do not integrate the fast phase as part of
+  the slow solver. [kickclock](cmd/kickclock/main.go) uses three
+  launch clocks, not this model; the [pin's time inverse](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  has no such bit bound.
+* [PlanetaryBlocks.fraction](ThreeBody/PlanetaryBlocks.lean) and
+  [CellInterior](ThreeBody/CellInterior.lean) charge grid collars.
+  Use one reference amplitude per shell and a uniform product-tube
+  estimate after physical mesh thickening. A gap defined by a
+  different model at every point could invalidate the count.
+  Check confinement even in the undecided band, then price slow
+  blocks there and test for a polynomial **mean** on fine grids.
+  A grid coarser than the needed collar or a period exponential in
+  the gap bit count would defeat that argument. No orbit experiments.
+
+**Result and review.** [R17h](research/R17h.md) uses period `π`
+from the exact finite recursion, so neighboring maxima agree.
+The signed gap to the moving saddle drifts by less than the test
+slack. In log coordinates the passage cost is polynomial in gap
+bits. This permits a larger frame than R17g's excluded class when
+the gap budget is large. The exceptional count charges a physical
+cube width `h/ρ²` in the saddle variables, without multiplying it
+by the logarithmic area loss. The old band has its own denominator
+proof including the cubic launch shift. Confinement pays for a
+slower branch even on unresolved points: polynomial mean work
+on sufficiently fine full and conditional grids, not a worst-case
+direct bound. The [contract](scripts/contracts/SaddleBand.lean)
+checks drift and the decision, transit error, thickened product
+area and averaging. Physical transfer and the cost bounds of the
+two algorithms are on paper.
+
 ## TB-151 · A clock on the rotation quotient
 
 **Before formalization, 20 December 2026.** For a fixed rational launch
