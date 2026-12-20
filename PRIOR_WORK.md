@@ -23,6 +23,45 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-155 · Mixed gates at planetary mass ratios
+
+**Before implementation, 20 December 2026.** Does [R28](research/R28.md)
+hold pointwise for the actual algebraic masses of the verified fast
+rows? [R28-grid](research/R28-grid.md) needs this for regular germs;
+the stronger test allows the same Laurent class as R28.
+
+* [Grotta-Ragazzo–Liu–Salomão §5](https://arxiv.org/pdf/2503.03226#page=31)
+  reduce at fixed spin, scale energy and coordinates, and give the
+  general mass quartic in (5.1),(5.6) and combinations in (5.7).
+  Their Theorem 5.1 is about a Hopf link, not the jets of a subgroup
+  fixing shorter inputs. Compute the Hamiltonian from Newton, use
+  canonical relative height and **radial** return in physical time.
+  [ReturnIdentity.normal](ThreeBody/ReturnIdentity.lean) only checks
+  mass ratio ten. [KickDrift.twist](ThreeBody/KickDrift.lean) uses the
+  other clock. The [pinned isosceles estimates](foundation/three-body-lean/ThreeBody/SpatialAxisExpansion.lean)
+  control a pair in a tidal regime, not a nonlinear holonomy.
+  [ore_algebra](https://github.com/mkauers/ore_algebra/blob/a9bce94221c11ae142a0e95e26baa8987783d246/src/ore_algebra/analytic/analytic_continuation.py)
+  continues a supplied linear operator on given paths; numerical
+  connection coefficients would not prove the uniform statement.
+* [R26 §§2–4](research/R26.md), [R27 §§4–9](research/R27.md),
+  [R28 §§2–6](research/R28.md) and their cited sources give the pole
+  calculation, section test, fixed-mass recentering and mixed word.
+  [R25 §§2–3](research/R25.md) supplies the local observation minor
+  for all positive masses. The [fast-row contract](scripts/contracts/FormatRows.lean)
+  fixes a rational ratio below `1/3` before depth.
+
+**Adversarial review and decision.** Irrationality fails already at
+`μ=11/41` (`ω=6/5`). Check only orders one through four by
+`1<ω<5/4`; allow no uniform eccentricity as `μ↓0`. Reject a zero
+isoenergetic derivative, lost factors from time or action scaling,
+coincident shear lines, counting a period as an earlier-fixing loop,
+or specializing a generic formula to a symmetric orbit. Derive
+polynomial generators for `λ=4(1+2μ)/(4+μ)` with denominators
+`λ,4λ−1`, check both homological equations and the radial multiplier
+in Lean. Retest `μ=10` exactly, and review the section closure and
+codimension transfer at fixed mass before applying the grid count.
+No experiments.
+
 ## TB-154 · Exact formats on fast rational rows
 
 **Before implementation, 20 December 2026.** Assuming the [R28](research/R28.md)
