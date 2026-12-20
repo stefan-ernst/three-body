@@ -63,6 +63,26 @@ private theorem ready {μ : ℚ} (hm : 0 < μ) {x : Relative}
   rw [div_eq_mul_one_div]
   exact mul_le_mul_of_nonneg_left near hl.le
 
+/-- The program and its polynomial are fixed before selecting any grid
+points. This also applies when another property restricts that selection. -/
+theorem ready_through (A : Algorithm) {μ : ℚ} (hm : 0 < μ) (a : Anchor) :
+    ∃ Q : Polynomial ℕ, ∀ {D : ℕ → ℚ} {C start : ℕ} {x : Space},
+      GridReady D μ C start x → ∀ B ≥ start, 0 < D B →
+      ∀ y, embed y ∈ box a → dyadic B y → ‖x-embed y‖ ≤ 1/2^B →
+        Through A Q μ (((C+1:ℕ):ℝ)+1) (1/(((C+1:ℕ):ℝ)+1)) B y (D B) := by
+  obtain ⟨h,fix⟩ := fixed μ a
+  obtain ⟨Q,paid⟩ := paid_search A h 9 2
+  refine ⟨Q,?_⟩
+  intro D C start x ready B hB date y hy grid near
+  apply interval_through (C := C+1) date
+  intro T ht p
+  obtain ⟨apart,theory,cells⟩ := ready B hB y grid near T ht p
+  obtain ⟨c,run⟩ := paid B μ y T p (fix.promised hm hy grid apart theory)
+  refine ⟨c,run,fun zero => ?_⟩
+  obtain ⟨n,d,w,time,paths⟩ := cells zero
+  obtain ⟨u,v,arc,_⟩ := BlockCheck.sound (query μ y T p) c run.1
+  exact trial_of_arc (q := query μ y T p) (C := C) run.1 arc (paths.arc_bound time arc)
+
 /-- Select one date law from a countable list before choosing any
 depth. The selected class need not itself be measurable. -/
 theorem grid_through (A : Algorithm) {μ : ℚ} (hm : 0 < μ) {S : Set Relative}
@@ -88,8 +108,7 @@ theorem grid_through (A : Algorithm) {μ : ℚ} (hm : 0 < μ) {S : Set Relative}
   have positive := hj.trans_le (measure_mono inter_subset_right)
   have inside : classes j ⊆ box a := inter_subset_left
   have finite : volume (box a) ≠ ⊤ := by simp [box,cube,Real.volume_pi_Ico]
-  obtain ⟨h,fix⟩ := fixed μ a
-  obtain ⟨Q,paid⟩ := paid_search A h 9 2
+  obtain ⟨Q,paid⟩ := ready_through A hm a
   refine ⟨b,μ,hm,a,positive.trans_le (measure_mono inside),volume.real (classes j),
     ((C+1:ℕ):ℝ)+1,1/(((C+1:ℕ):ℝ)+1),
     ENNReal.toReal_pos positive.ne' (measure_ne_top_of_subset inside finite),
@@ -101,14 +120,7 @@ theorem grid_through (A : Algorithm) {μ : ℚ} (hm : 0 < μ) {S : Set Relative}
     Through A Q μ (((C+1:ℕ):ℝ)+1) (1/(((C+1:ℕ):ℝ)+1)) B y (D b B)
   have transfer (x) (hx : x ∈ classes j) (z) (near : ‖x-z‖ ≤ 1/2^B) : good z := by
     rintro y rfl hy grid
-    apply interval_through (C := C+1) (positiveDate b B)
-    intro T ht p
-    obtain ⟨apart,theory,cells⟩ := hx.2 B hB y grid near T ht p
-    obtain ⟨c,run⟩ := paid B μ y T p (fix.promised hm hy grid apart theory)
-    refine ⟨c,run,fun zero => ?_⟩
-    obtain ⟨n,d,w,date,paths⟩ := cells zero
-    obtain ⟨u,v,arc,_⟩ := BlockCheck.sound (query μ y T p) c run.1
-    exact trial_of_arc (q := query μ y T p) (C := C) run.1 arc (paths.arc_bound date arc)
+    exact paid hx.2 B hB (positiveDate b B) y hy grid near
   obtain ⟨G,works,count⟩ := fraction (2^B) (by positivity) fits good transfer
   rw [side,one_pow,mul_one] at count
   refine ⟨mesh a B,G.image (point a B),mem_mesh a B,mesh_card a B,

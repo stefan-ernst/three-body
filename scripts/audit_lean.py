@@ -57,7 +57,7 @@ SUITES = {
                     "BinaryClearance", "TriangleSpectrum", "ResonanceLayer"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
-            "ClosedCells"],
+            "ClosedCells", "CellDegree"],
     "grid": MAIN + ["Grid"],
 }
 

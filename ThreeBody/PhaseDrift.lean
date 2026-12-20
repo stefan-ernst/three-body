@@ -21,10 +21,9 @@ def vel (v : Path 3) (a t : ℝ) : Triple := a • v (a^3*t)
 
 variable {m : Body → ℝ} {x v : Path 3} {H a b t : ℝ}
 
-theorem similarity (sol : Solves m (Ici 0) x v) (ha : 0 < a) :
-    Solves m (Ici 0) (pos x a) (vel v a) := by
-  have ht : ∀ u ∈ Ici (0:ℝ), a^3*u ∈ Ici (0:ℝ) :=
-    fun _ hu => mul_nonneg (by positivity) hu
+theorem similarity_on {I : Set ℝ} (sol : Solves m I x v) (ha : 0 < a)
+    (ht : ∀ u ∈ I, a^3*u ∈ I) :
+    Solves m I (pos x a) (vel v a) := by
   refine ⟨sol.positive,?_,?_,?_⟩
   · intro u hu i j ij
     rw [pos,scaled _ (by positivity : 0 < a^2)]
@@ -44,6 +43,10 @@ theorem similarity (sol : Solves m (Ici 0) x v) (ha : 0 < a) :
     · ring
     · simp only [Pi.smul_apply,smul_eq_mul]
       field_simp
+
+theorem similarity (sol : Solves m (Ici 0) x v) (ha : 0 < a) :
+    Solves m (Ici 0) (pos x a) (vel v a) :=
+  similarity_on sol ha fun _ hu => mul_nonneg (by positivity) hu
 
 /-- Bounds on the reference orbit. Distances, not the position of the
 center of mass, are bounded. `H` can be enlarged to an integer. -/

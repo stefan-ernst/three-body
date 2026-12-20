@@ -79,12 +79,12 @@ private theorem normalized {b B d k : ℕ} {r : ℝ} {g : CLaunch → Chart.CZ} 
     rwa [domain,mem_closedBall_iff_norm,← Chart.embed_sub,Chart.norm_embed,← mem_closedBall_iff_norm]
   simpa only [mem_closedBall_iff_norm,← Chart.embed_sub,Chart.norm_embed] using fits mem
 
-theorem prepare (hm : 0 < μ) (turn : Turns μ K w)
+theorem prepare_after (lower : ℕ) (hm : 0 < μ) (turn : Turns μ K w)
     (hol : ∀ t, AnalyticAt ℝ K t) (rank : ∀ t, Function.Injective (fderiv ℝ K t))
     (period : PeriodOne K)
     (fibers : ∀ t u, K t = K u → ∃ j : Fin 5 → ℤ, u = t + fun i => (j i : ℝ))
     (geometry : StaticGeometry μ K) (θ : Five) :
-    ∃ b : ℕ, ∀ᶠ B : ℕ in atTop, ∀ z : Space, ‖flatten (K θ)-z‖ ≤ 1/2^B →
+    ∃ b ≥ lower, ∀ᶠ B : ℕ in atTop, ∀ z : Space, ‖flatten (K θ)-z‖ ≤ 1/2^B →
       Prepared μ b B z := by
   obtain ⟨k,all⟩ := controlledMargin hm turn hol rank period fibers geometry
   obtain ⟨d,_,m,large,Q,deg,ctrl,run⟩ := all 0
@@ -111,9 +111,9 @@ theorem prepare (hm : 0 < μ) (turn : Turns μ K w)
     · rw [mul_comm,← div_le_iff₀ hδ]
       exact (le_max_right ..).trans big
     · exact ((le_max_left ..).trans big).trans (pow_le_pow_right₀ (by norm_num) (by omega))
-  obtain ⟨s,sm,good⟩ := ((eventually_ge_atTop (m+1)).and scales).exists
+  obtain ⟨s,sm,good⟩ := ((eventually_ge_atTop (m+1+lower)).and scales).exists
   let b := s+d
-  refine ⟨b,?_⟩
+  refine ⟨b,by unfold b; omega,?_⟩
   obtain ⟨onset,clear⟩ := eventually_atTop.1 (clear_grid ordinary)
   have continuous : ContinuousAt (reference μ) (K θ) := by
     have eq : (fun x => scaled 0 (reference μ (id x))) = reference μ := by
@@ -173,6 +173,16 @@ theorem prepare (hm : 0 < μ) (turn : Turns μ K w)
     exact ⟨apart,(learn n (by unfold n; omega) B (by omega) q rfl apart date
       (by rw [sign]; exact safe rev) _ _ _ _ _ (by unfold rad; positivity)
       (by rw [init,sign]; exact real) (tube.localTubes dm km hn inside) fit).2 t prec⟩
+
+theorem prepare (hm : 0 < μ) (turn : Turns μ K w)
+    (hol : ∀ t, AnalyticAt ℝ K t) (rank : ∀ t, Function.Injective (fderiv ℝ K t))
+    (period : PeriodOne K)
+    (fibers : ∀ t u, K t = K u → ∃ j : Fin 5 → ℤ, u = t + fun i => (j i : ℝ))
+    (geometry : StaticGeometry μ K) (θ : Five) :
+    ∃ b : ℕ, ∀ᶠ B : ℕ in atTop, ∀ z : Space, ‖flatten (K θ)-z‖ ≤ 1/2^B →
+      Prepared μ b B z := by
+  obtain ⟨b,_,ready⟩ := prepare_after 0 hm turn hol rank period fibers geometry θ
+  exact ⟨b,ready⟩
 
 open MeasureTheory PlanetaryBlocks in
 theorem prepared_fraction {S : Set Relative} (pos : 0 < volume S)

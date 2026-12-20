@@ -69,6 +69,10 @@ address on the inverse-mesh grid. `Closed.checked` takes the collected
 estimates transfer and two binary bodies explicitly, then requires a
 single first hit before all real addresses and dates, joint error,
 cumulative training and storage charges, and exact priced readout.
+[CellDegree](contracts/CellDegree.lean) checks the unconditional signed
+degree lower bound on a globally ordinary similarity arc strictly inside
+each selected cell. The same indices and offset must give whole-cell
+training, ordinary bounds and the charged binary corner machine.
 [RotationGrid](contracts/RotationGrid.lean) checks the transfer from
 R22's frequency bands, open-set tests, row bounds and proximity to
 one subset for all horizons under the local prediction implication.

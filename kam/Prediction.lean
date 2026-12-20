@@ -3,6 +3,7 @@ module
 public import SpatialKAM.Assembly
 public import SpatialKAM.SpatialTorsion
 public import ThreeBody.BlockComplete
+public import ThreeBody.CellObstruction
 public import ThreeBody.CellScaleCost
 public import ThreeBody.CellScaleMixed
 public import ThreeBody.EndpointMachine
@@ -248,6 +249,29 @@ theorem inverse_cells :
     phys.rank phys.period phys.fibers (physical_static hm phys) θ
 
 #print axioms inverse_cells
+
+/-- TB-159. One uniform component and one positive fraction, with
+both the closed-cell training budgets and the all-date obstruction. -/
+theorem inverse_degree : ∃ μ : ℚ, 0 < μ ∧ CellDegree.Joint μ := by
+  obtain ⟨e,P,impl⟩ := BlockLearn.Binary.Trial.implementation
+  obtain ⟨n⟩ := RPS.Projected.normalization RPS.Hierarchy.mixed_limits
+  obtain ⟨μ,hm,_,S,_,pos,tori⟩ := n.five_tori (cap := 1) zero_lt_one
+  refine ⟨μ,hm,CellDegree.select ⟨e,P,impl⟩ hm pos ?_⟩
+  intro x hx
+  obtain ⟨w,K,phys,⟨θ,rfl⟩,_⟩ := tori x hx
+  have hol := fun t => phys.analytic t trivial
+  refine ⟨CellDegree.visible (physical_turns phys) (continuous_iff_continuousAt.mpr
+    fun t => (hol t).continuousAt) phys.period θ ?_,
+    CellScale.grid_ready hm (physical_turns phys) hol phys.rank phys.period phys.fibers
+      (physical_static hm phys) θ,
+    fun l => CellScale.prepare_after l hm (physical_turns phys) hol phys.rank phys.period phys.fibers
+      (physical_static hm phys) θ⟩
+  have mass : SpatialKAM.masses μ = fun j => (PredictionTarget.masses μ j : ℝ) := by
+    funext j
+    fin_cases j <;> simp [SpatialKAM.masses,PredictionTarget.masses]
+  simpa only [axial,mass,SpatialKAM.centered,absolute] using phys.spin θ
+
+#print axioms inverse_degree
 
 /-- TB-67. Common training budgets for every rational point of a
 positive fraction of closed cells. No input torus or mesh oracle. -/

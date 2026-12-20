@@ -23,6 +23,52 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-159 · Degree on the same inverse-mesh cells
+
+**Before implementation, 20 December 2026.** For one fixed centered
+position component, must even a different real polynomial for each
+cell and signed date have total launch degree `Ω(|T|/2^B)−O(1)`?
+
+* [R20a-drift §5](research/R20a-drift.md#5-cost-of-keeping-every-join-on-the-same-shell)
+  clears a rational kick shell and counts turns of a pair of outputs.
+  [R17](research/R17.md) and the [temporal rank proof, Appendix B](https://github.com/glq32x/incompressibility-without-chaos/blob/235cbd75ddda33fb58427d93a785b64ef305af3a/sections/appendix-b.tex)
+  constrain shared linear representations; neither a common library nor
+  a common date polynomial is required here. [R22a §4](research/R22a.md#4-longer-signed-physical-prediction)
+  exploits similarity to reach individual grid launches. The [R16e](research/R16e.md)
+  and [TB-156](research/R16e-cell-scale.md) upper bounds instead fit
+  one closed cell at a time. Use the latter's `Prepared` on the same
+  indices, retaining its explicit formal acceptance and cost assumptions.
+* [PhaseDrift](ThreeBody/PhaseDrift.lean) scales forward solutions;
+  [EndpointGuard](ThreeBody/EndpointGuard.lean) counts disjoint sign
+  changes. The [pinned shape theorem](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/EscapeSimilarity.lean#L69)
+  concerns configurations, not this time sweep. [SymPy polynomial tools](https://github.com/sympy/sympy/blob/master/sympy/polys/polytools.py)
+  can check individual degrees; use Mathlib `MvPolynomial.le_totalDegree`
+  and real polynomial root counting for arbitrary coefficients.
+
+**Derivation and falsifiers.** Use spin to see motion and a finite net
+of the reduced *orbit* to return to two levels with bounded gaps, even
+without minimality. Group component, gap, accuracy and upper budgets
+before depth. Bound total strip volume before selecting cells (positive
+outer measure suffices). Restrict to `D_s=(s²q,v/s)` inside each cell,
+clear `s^d` in the midpoint comparison and count disjoint crossings
+in the time sweep for either sign. Reject a proof needing all late
+launches ordinary, an intersection of unrelated positive fractions,
+unpriced denominators or a shared decoder across dates. No numerical
+experiments or single-query lower bound.
+
+**Recheck.** [R16-cell-degree](research/R16-cell-degree.md) proves
+`d+1 ≥ (r/96L)|T|/2^B` in Lean for arbitrary real coefficients and
+both time signs. It uses a finite net of actual reduced orbit points;
+no sampling nonresonance is needed for the crossing count. The shell
+of R20a-drift is replaced by a strictly interior ordinary segment,
+and the output is one centered position, not a clock pair. Unlike the
+rank question, rebuilding the polynomial at each date is allowed.
+`prepare_after` lets the cell and charged corner machine share the
+same offset. [The independent contract](scripts/contracts/CellDegree.lean)
+requires all three conclusions on one set of indices. Neither TB-156
+paper assumption enters this result. At `|T|=O(2^B)` it gives no
+growing degree lower bound.
+
 ## TB-156 · One inverse-mesh record for a closed cell
 
 **Before implementation, 20 December 2026.** Can one checked record of

@@ -10,6 +10,7 @@ import ThreeBody.BoxTransform
 import ThreeBody.BoxDomain
 import ThreeBody.CappedDate
 import ThreeBody.CellScalePhysical
+import ThreeBody.CellObstruction
 import ThreeBody.CellScaleCost
 import ThreeBody.CellScaleMixed
 import ThreeBody.CellVariation
@@ -1145,6 +1146,12 @@ open ThreeBody
 #print axioms PredictionTarget.CellScale.Control.disk
 #print axioms PredictionTarget.CellScale.prepare
 #print axioms PredictionTarget.CellScale.prepared_fraction
+#print axioms PredictionTarget.CellDegree.restrict
+#print axioms PredictionTarget.CellDegree.degree
+#print axioms PredictionTarget.CellDegree.visible
+#print axioms PredictionTarget.CellDegree.scaled_motion
+#print axioms PredictionTarget.CellDegree.interior
+#print axioms PredictionTarget.CellDegree.select
 #print axioms BoxInterpolation.mixed
 #print axioms BoxCheck.Build.ordinary
 #print axioms BoxCheck.Build.schedule
