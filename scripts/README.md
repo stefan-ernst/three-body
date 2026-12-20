@@ -94,6 +94,10 @@ enclosures and the missing physical reduction.
 For [R29-C](../research/R29-C.md) the same contract checks a cut in
 the word, a two-window rank test and the one-bit threshold under an
 explicit physical response estimate.
+For [R29-D](../research/R29-D.md) it checks the rational decision
+from three noisy pair distances and the adjacent precisions for a window
+minimum under the respective error models.
+The construction of the dates and the Newtonian estimates are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

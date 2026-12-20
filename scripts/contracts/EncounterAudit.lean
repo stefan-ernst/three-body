@@ -2,6 +2,7 @@ import Newton
 import ThreeBody.EncounterWord
 import ThreeBody.EncounterAudit
 import ThreeBody.EncounterSignal
+import ThreeBody.EncounterRange
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -128,5 +129,71 @@ theorem resolution (φ : Formula) (σ : Env) (θ t u : ℝ) (b : ℚ) (n : ℕ)
   obtain ⟨cheap,hard⟩ := EncounterSignal.one_bit (truth σ φ)
     (by positivity) (EncounterSignal.coefficient lo hi root).2 base physical
   exact ⟨cheap,fun z => hard z⟩
+
+-- TB-181. Use only rational dates, thresholds and distance answers in
+-- the decision. The line, center, scales and response are hypotheses.
+theorem ranges (φ : Formula) (σ : Env) (X : History)
+    (T step cut : ℚ) (answer : ℚ → ℚ) (p : ℕ)
+    (A z S M u t k d R : ℝ)
+    (ht : 2/3 ≤ t ∧ t ≤ 3/4) (hd : 0 < d) (small : d ≤ 1/128)
+    (hk : 7/2 ≤ k ∧ k ≤ 127/32)
+    (response : |u+t-(if truth σ φ then k*d else 0)| ≤ d/256)
+    (projection : |M-u^2| ≤ d/8) (rounding : |cut/S-(t^2-2*d)| ≤ d/8)
+    (scale : 0 < S) (fast : 100*(S*d/32) ≤ A) (center : |z| ≤ 1/4)
+    (budget : (1/2^p)*(2*R+1/2^p) ≤ S*d/64)
+    (samples : ∀ i ∈ ({1,2,3} : Finset ℚ),
+      let date := T-i*step
+      let D := distance (X date 0) (X date 1)
+      |D| ≤ R ∧ |D^2 - (A*(i-z)^2+S*M)| ≤ S*d/64 ∧
+        |(answer date : ℝ)-D| ≤ 1/2^p) :
+    let y (i : ℚ) := (answer (T-i*step))^2 - cut
+    let a := (y 1 - 2*y 2 + y 3)/2
+    let b := y 2 - y 1 - 3*a
+    4*a*(y 1-a-b) < b^2 ↔ truth σ φ = true := by
+  intro y a b
+  obtain ⟨margin,sign⟩ := EncounterRange.separation (truth σ φ)
+    ht hd small hk response projection rounding
+  have eq : S*M-cut = S*(M-cut/S) := by rw [mul_sub,mul_div_cancel₀ _ scale.ne']
+  have room : 18*(S*d/32) ≤ |S*M-cut| := by
+    rw [eq,abs_mul,abs_of_pos scale]
+    linarith [mul_le_mul_of_nonneg_left margin scale.le,mul_pos scale hd]
+  have err (i : ℚ) (hi : i ∈ ({1,2,3} : Finset ℚ)) :
+      |(y i : ℝ)-(A*(i-z)^2+(S*M-cut))| ≤ S*d/32 := by
+    obtain ⟨bound,model,read⟩ := samples i hi
+    obtain ⟨l,h⟩ := abs_le.mp ((EncounterRange.squared bound read).trans budget)
+    obtain ⟨l',h'⟩ := abs_le.mp model
+    unfold y
+    rw [Rat.cast_sub,Rat.cast_pow]
+    apply abs_le.mpr
+    constructor <;> linarith
+  have test := EncounterRange.discriminate (y₁ := y 1) (y₂ := y 2) (y₃ := y 3)
+    (by positivity) fast center room (by simpa using err 1 (by simp))
+    (by simpa using err 2 (by simp)) (by simpa using err 3 (by simp))
+  have result : S*M-cut < 0 ↔ truth σ φ = true := by
+    rw [eq,← sign]
+    simpa only [mul_zero] using
+      (mul_lt_mul_iff_right₀ scale : S*(M-cut/S) < S*0 ↔ M-cut/S < 0)
+  unfold b a
+  exact_mod_cast test.trans result
+
+theorem minimum (φ : Formula) (σ : Env) (L n : ℕ) (t k D : ℝ)
+    (ht : 2/3 ≤ t ∧ t ≤ 3/4) (hk : 7/2 ≤ k ∧ k ≤ 127/32)
+    (model : let e := 1/(2:ℝ)^(7*L+7*n)
+             |1/2^(7*L+1)-D-(if truth σ φ then k/(2*t)*e else 0)| ≤ e/16) :
+    let B := 1/(2:ℚ)^(7*L+1)
+    let e := 1/(2:ℚ)^(7*L+7*n)
+    |((B-3/2*e : ℚ) : ℝ)-D| ≤ 2*(e:ℝ) ∧
+      ∀ y : ℚ, |(y:ℝ)-D| ≤ e → (7/6*e < B-y ↔ truth σ φ = true) := by
+  have tp : 0 < 2*t := by linarith [ht.1]
+  have size : 7/3 ≤ k/(2*t) ∧ k/(2*t) ≤ 3 := by
+    rw [le_div_iff₀ tp,div_le_iff₀ tp]
+    constructor <;> linarith [ht.1,ht.2,hk.1,hk.2]
+  obtain ⟨cheap,hard⟩ := EncounterRange.window (truth σ φ) (by positivity) size model
+  dsimp only
+  push_cast
+  refine ⟨cheap,fun y hy => ?_⟩
+  rw [← Rat.cast_lt (K := ℝ)]
+  push_cast
+  exact hard y hy
 
 end Review.Encounter
