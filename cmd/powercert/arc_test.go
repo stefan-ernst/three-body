@@ -88,6 +88,9 @@ func (a arcRun) propose(t *testing.T, file string) {
 }
 
 func TestArcCertificate(t *testing.T) {
+	if testing.Short() {
+		t.Skip("runs the Lean arc checker through Lake")
+	}
 	if _, err := os.Stat("../../foundation/.lake/build/lib/lean/WholeArc.olean"); os.IsNotExist(err) {
 		t.Skip("run lake build in foundation first")
 	}

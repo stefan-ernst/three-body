@@ -29,6 +29,9 @@ func TestLaunchJump(t *testing.T) {
 }
 
 func TestSimultaneousForecast(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires the Lean flight checker")
+	}
 	checker := filepath.Join("..", "..", ".lake", "build", "bin", "checkFlight")
 	if _, err := os.Stat(checker); os.IsNotExist(err) {
 		t.Skip("lake build checkFlight to run the cross-language test")
@@ -65,6 +68,9 @@ func TestSimultaneousForecast(t *testing.T) {
 }
 
 func TestLeanReplay(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires the Lean flight checker")
+	}
 	checker := filepath.Join("..", "..", ".lake", "build", "bin", "checkFlight")
 	if _, err := os.Stat(checker); os.IsNotExist(err) {
 		t.Skip("lake build checkFlight to run the cross-language test")

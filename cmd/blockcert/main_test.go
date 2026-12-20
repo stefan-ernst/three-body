@@ -50,6 +50,9 @@ func TestRecords(t *testing.T) {
 }
 
 func TestReplay(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires the Lean block checker")
+	}
 	checker := filepath.Join("..", "..", ".lake", "build", "bin", "checkBlock")
 	if _, err := os.Stat(checker); os.IsNotExist(err) {
 		t.Skip("lake build checkBlock for independent Lean replay")

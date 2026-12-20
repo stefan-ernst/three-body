@@ -53,7 +53,7 @@ def main():
     if args.pre_push:
         push_changes(head)
         check_checkout(head)
-        run("go", "test", "./...")
+        run("go", "test", "-short", "./...")
         check_checkout(head)
         return
 

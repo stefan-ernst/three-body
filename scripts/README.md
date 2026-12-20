@@ -12,7 +12,8 @@ This selects the repository's hooks. If you already use a custom
 hooks directory, call `.githooks/pre-push` from your existing hook with Git's
 stdin intact instead. Linked worktrees share the config.
 
-`git push` runs `go test ./...` only. Lean checks are manual.
+`git push` runs `go test -short ./...` only. Short mode skips integration
+tests that invoke Lake or a compiled Lean checker. Lean checks are manual.
 A deletion-only push needs no checks. Push the checked-out commit from
 a clean worktree; the hook refuses other revisions and checks cleanliness again
 after testing. A failure stops the push.

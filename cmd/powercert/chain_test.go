@@ -11,6 +11,9 @@ import (
 )
 
 func TestChainCertificate(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires the Lean chain checker")
+	}
 	check := filepath.Join("..", "..", ".lake", "build", "bin", "checkChain")
 	if _, err := os.Stat(check); os.IsNotExist(err) {
 		t.Skip("lake build checkChain to run the cross-language test")

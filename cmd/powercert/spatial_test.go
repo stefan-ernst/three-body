@@ -14,6 +14,9 @@ import (
 // Exercise the actual handoff: a separately supplied launch, untrusted
 // tables, and exact rational answers printed by the Lean executable.
 func TestSpatialCertificate(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires the Lean spatial checker")
+	}
 	check := filepath.Join("..", "..", ".lake", "build", "bin", "checkSpatial")
 	if _, err := os.Stat(check); os.IsNotExist(err) {
 		t.Skip("lake build checkSpatial to run the cross-language test")

@@ -54,6 +54,9 @@ func TestShootingLaunch(t *testing.T) {
 }
 
 func TestLeanDistance(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires the Lean distance checker")
+	}
 	check := filepath.Join("..", "..", ".lake", "build", "bin", "checkPower")
 	if _, err := os.Stat(check); os.IsNotExist(err) {
 		t.Skip("lake build checkPower to run the cross-language test")
