@@ -23,6 +23,42 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-181 · Recovering a gap from physical distances
+
+**Before implementation, 20 December 2026.** [R29-C §4](research/R29-C.md)
+gives the response at a specified regular encounter. Use
+[Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1) B.1,
+B.7–9, (122), B.33 (187), C.9 (226), (239), E.1–2 and F.2 as
+external inputs. The nominal clock uncertainty `P H⁻²` exceeds the
+gap scale `H^(−3+o(1))`. The authors' final distance uses a later
+phase drift, not the distance at this encounter.
+
+[NASA handbook II, App. N pp. 63–64](https://www.nasa.gov/wp-content/uploads/2026/08/ca-handbook-volume2-nasa-sp-20205011318-rev2-vol2.pdf)
+projects a rectilinear encounter for collision probability given
+relative state and uncertainty. [Orekit's detector](https://github.com/CS-SI/Orekit/blob/develop/src/main/java/org/orekit/propagation/events/ExtremumApproachDetector.java)
+tests relative position dotted with relative velocity during propagation.
+The [foundation at dcfa48c](foundation/three-body-lean/ThreeBody/SpatialRibbonMeasured.lean)
+defines measurements at actual visits; [R25a](research/R25a.md)
+uses a fixed stencil on separated launches. Here neither state,
+event times nor a propagated trajectory are supplied.
+
+Derivation to test: take three equally spaced dates before the
+nominal alignment at a spacing slightly larger than the clock error.
+Use (187b) on the incoming side and the difference of the two Kepler
+accelerations to control the error in **squared** range. Fit all
+three coefficients (two dates would require a sharper speed bound).
+Bound interpolation error on a short interval containing the unknown
+vertex and minimize there. Check that projection and rounding errors
+are smaller than the R29-C signal after scaling. No orbit experiments.
+
+Two controls using the same argument: (294) and D.14 suggest a
+coarser arbitrary-date predictor using the Kepler motions started at
+the given launch. For a minimum over a prescribed interval use (187b)
+on both sides and align the leading distance with a dyadic by E.5
+([rescaling contract](scripts/contracts/EncounterAudit.lean)).
+This second observable permits an adjacent-bit test without needing
+the date of the minimum.
+
 ## TB-179 · A curvature test on a bounded variation
 
 **Before implementation, 20 December 2026.** [Duval, Gibbons and
