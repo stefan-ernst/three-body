@@ -62,6 +62,20 @@ in Lean. Retest `μ=10` exactly, and review the section closure and
 codimension transfer at fixed mass before applying the grid count.
 No experiments.
 
+**Result.** [R28-planetary](research/R28-planetary.md) supplies (G)
+for each fixed rational `0<μ<1/3`, in fact in R28's Laurent model.
+Using length scale `(1+μ/4)^(1/3)` leaves time unchanged. Converting
+(5.6) back from the two normalized actions gives the independently
+derived coefficients; the radial angle derivative is `2πω²` times
+`−279μ(4+μ)/(32(12+31μ))`. The shorter rates stay inside the
+ordinary strip on all translated pole loops. The period normalizes
+their group and its surviving cubic forces the full quartic kernel.
+Fixed-mass transfer costs the same twelve conditions as in R27.
+[Parametric checks](scripts/contracts/PlanetaryReturn.lean) and the
+[same-mass grid check](scripts/contracts/FormatRows.lean) leave
+the physical and Galois steps on paper. R28-grid now applies to the
+inverse-mesh rows on paper, still only for ordinary formats there.
+
 ## TB-152 · Fixed time windows and thin frequency strips
 
 **Before formalization, 20 December 2026.** At the prescribed denominator

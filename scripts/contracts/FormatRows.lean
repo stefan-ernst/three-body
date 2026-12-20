@@ -72,6 +72,11 @@ def corner (a : Fin 12 → ℤ) (B : ℕ) (i : Fin 12 → Fin (2^B)) :=
 -- must refer to the same corner, depth, G and mass as the machine.
 theorem checked :
     ∃ μ : ℚ, 0 < μ ∧ (μ:ℝ) < 1/3 ∧
+    (let m : ℝ := μ; let l := (4+8*m)/(4+m)
+     1 < l ∧ l < (5/4)^2 ∧
+       2*PlanetaryReturn.cross l - 2*PlanetaryReturn.square l (1+2*m) - 3 =
+         -(279*m*(4+m))/(32*(12+31*m)) ∧
+       -(279*m*(4+m))/(32*(12+31*m)) < 0) ∧
     ∃ (a : Fin 12 → ℤ) (b : ℕ) (η : ℝ) (e : BlockLearn.Binary.Engine) (Q : Polynomial ℕ),
       0 < η ∧ ∀ᶠ B : ℕ in atTop, ∃ G : Finset (Fin 12 → Fin (2^B)),
       η * ((2:ℝ)^B)^12 ≤ G.card ∧
@@ -90,7 +95,10 @@ theorem checked :
         ∃ H ⊆ G, η * 2^(B-B/2) * H.card ≤ (G.card:ℝ) ∧
           ∀ i ∈ G, i ∉ H → ∀ f ∈ F, ¬ matchesRow f (fun j => (corner a B i j:ℂ))) := by
   obtain ⟨μ,hm,lt,a,b,η,_,_,A,Q,hη,_,_,ev⟩ := fast_rows
-  refine ⟨μ,hm,lt,a,b,η,A.engine,Q,hη,ev.mono fun B h => ?_⟩
+  have pos : 0 < (μ:ℝ) := by exact_mod_cast hm
+  obtain ⟨lo,hi⟩ := PlanetaryReturn.interval pos lt
+  obtain ⟨eq,neg⟩ := PlanetaryReturn.twist pos
+  refine ⟨μ,hm,lt,⟨lo,hi,eq,eq ▸ neg⟩,a,b,η,A.engine,Q,hη,ev.mono fun B h => ?_⟩
   obtain ⟨G,big,run,fixed,growing⟩ := h
   refine ⟨G,big,?_,fixed,?_⟩
   · intro i hi y H

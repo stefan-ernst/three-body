@@ -141,6 +141,13 @@ Galois comparison and recentering are on paper.
 particular solution in a common constant field, scalar identity and
 nonzero Poisson word at every width and scale. The substitution group,
 physical realization and joint mass/launch transfer are paper arguments.
+[PlanetaryReturn](contracts/PlanetaryReturn.lean) checks the parametric
+homological equations, opposite shears, physical angle derivative and
+finite-order nonresonance. The scaled eigenvalue and cubic limits are
+explicit inputs to persistence. [FormatRows](contracts/FormatRows.lean)
+requires the slope and frequency bounds at the same rational mass as
+the charged machine. The physical holonomy and generic exclusion are
+on paper.
 [EightSuspension](contracts/EightSuspension.lean) checks the simultaneous
 physical-time and angle change, nonperiodicity from finite fibres, and
 selection of one launch budget and grid fraction from positive section

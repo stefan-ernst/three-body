@@ -5,6 +5,7 @@ public import SpatialKAM.SpatialTorsion
 public import ThreeBody.BlockComplete
 public import ThreeBody.CellObstruction
 public import ThreeBody.FormatGrid
+public import ThreeBody.PlanetaryReturn
 public import ThreeBody.CellScaleCost
 public import ThreeBody.CellScaleMixed
 public import ThreeBody.EndpointMachine

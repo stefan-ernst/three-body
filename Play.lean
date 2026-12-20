@@ -141,6 +141,7 @@ import ThreeBody.ScalarJet
 import ThreeBody.ImplicitGate
 import ThreeBody.ReturnIdentity
 import ThreeBody.ScalarGate
+import ThreeBody.PlanetaryReturn
 import ThreeBody.SliceBlocks
 import ThreeBody.SourceMoments
 import ThreeBody.SpatialBoundary
@@ -1559,6 +1560,15 @@ end
 #print axioms ScalarGate.scalarWord
 #print axioms ScalarGate.plane
 #print axioms ScalarGate.mixed
+#print axioms PlanetaryReturn.third
+#print axioms PlanetaryReturn.fourth
+#print axioms PlanetaryReturn.interval
+#print axioms PlanetaryReturn.twist
+#print axioms PlanetaryReturn.reference
+#print axioms PlanetaryReturn.shears
+#print axioms PlanetaryReturn.radial
+#print axioms PlanetaryReturn.orders
+#print axioms PlanetaryReturn.survives
 #print axioms SharedCurves.label
 #print axioms SharedCurves.slab
 #print axioms SharedCurves.transfer
