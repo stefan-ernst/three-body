@@ -28,7 +28,11 @@ after testing. A failure stops the push. To run all suites while editing:
 python3 scripts/regression.py
 ```
 
-The main suite checks [LunarGrid](contracts/LunarGrid.lean) from a positive
+The main suite checks [SectionClock](contracts/SectionClock.lean): a
+one-step metric defect after changing speed, the conserved angular row,
+vertical oscillator bounds, time shear and noisy-prefix endpoint error.
+The reduced geometry and binary construction are on paper.
+It checks [LunarGrid](contracts/LunarGrid.lean) from a positive
 volume of stable physical reference graphs for any fixed positive rational
 masses. It checks the centered inputs, a single machine, full-grid density,
 Cartesian equations, joint error and cumulative cost. Existence of the

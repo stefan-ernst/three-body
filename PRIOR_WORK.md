@@ -23,6 +23,76 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-151 · A clock on the rotation quotient
+
+**Before formalization, 20 December 2026.** For a fixed rational launch
+on a safe bounded signed ray, does polynomial constrained variation
+growth give a polynomial date-bit algorithm? Try to derive a dyadic
+estimate without presupposing the long physical map.
+
+* [TB-98/R16g](research/R16g.md) needs high chart derivatives (J)
+  and polylog tangent growth (T) for its direct implication.
+  [R16v](research/R16v.md) still needs a static cut and cancellations;
+  [TB-127/R16w §§2–3](research/R16w.md) drops (T) for one endpoint
+  but (J) still controls dyadic time shear. [R16f §§1–3](research/R16f.md)
+  completes a transverse metric with a virial row on the full carrier.
+  On the rotation quotient that row loses the term `J dφ`.
+  [R16b §§2–6](research/R16b.md) learns a physical translation on the
+  section and integrates spin. [R16-close §§1–2](research/R16-close.md)
+  instead uses regularization with a Diophantine primitive.
+* [Blanes–Iserles §§2–3, (6),(16)](https://www.damtp.cam.ac.uk/user/na/NA_papers/NA2012_02.pdf)
+  distinguish direct time scaling from Hamiltonian extension. Use
+  direct scaling, pairing only energy-tangent variations.
+  [Fayad, pp. 437–440](https://webusers.imj-prg.fr/~bassam.fayad/mixing.pdf)
+  exhibits analytic positive time changes even with mixing; an
+  orbit foliation does not specify its time dynamics.
+  [Nozawa–Royo Prieto Thm 4.2](https://arxiv.org/pdf/1206.4965)
+  uses an exact Riemannian foliation and a frame lift, not finite
+  metric defects or an effective phase algorithm.
+  [Santos §2, (3)–(6)](https://arxiv.org/html/2501.03517v2#S2)
+  treats the spatial isosceles reduction. Use [R17d (1)](research/R17d.md)
+  to test a vertical clock at fixed amplitude, without its finite
+  normal-form horizon.
+* [Doron-Arad–Mossel Thm 1 and physical rescaling](https://arxiv.org/abs/2612.22767)
+  (local TeX `th:main`, `lm:physical-instances`, `cor:physical-scales`)
+  give PSPACE-hard multiplicative distance for varying rational
+  instances, even at a fixed date; the constructed mass ratio grows
+  at least exponentially in formula length. TB-60 freezes masses,
+  here the launch too. At [the pin](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec)
+  draft AJ (`docs/drafts/fixed_orbit.md`) uses a computable-real
+  velocity; `SpaceNewtonSecLag.time_change` bounds a secant error
+  at a monitored hit. [REBOUND gravity.c](https://github.com/hannorein/rebound/blob/main/src/gravity.c)
+  evaluates accelerations and variations, not a verified binary
+  endpoint. [R7](research/R7.md), [R18](research/R18.md) and
+  [R20 §5](research/R20.md) charge particular representations.
+  None of these comparisons decides growth alone.
+
+**Decision.** On a compact analytic reduced Lagrangian carrier with
+a positive circle clock, average the one-physical-step transverse
+metric defect over one step, change speed and complete with the
+closed clock differential. Derive (J) in this clock by the connection
+estimate and fixed-energy pairing. Search rational polynomial circle
+pairs, certify a reciprocal graph, integrate two prefixes and invert
+elapsed time. Check cancellation, the physical vertical example and
+readout independently. Test the distinction from physical (J) on a
+small-divisor model; a gravitational realization would be separate.
+
+**Result.** [R16x §§2–3](research/R16x.md) derives clock (T),(J)
+from the short test: the derivative of a sliding metric integral is
+the one-step difference times the speed. Pair on `ker dH`, not on
+the whole retimed tangent space. On this class physical reduced (J)
+is equivalent to polylog growth of one elapsed-time derivative
+(§5); §7 has no such requirement. The explicit homogeneous Hamiltonian
+in §6 violates it even with the two virial phase identities. This
+separates the tests abstractly, not on a known Newtonian launch.
+The vertical oscillator supplies the clock on nonplanar isosceles
+surfaces; the transverse density and carrier do not follow from
+bounded motion. [Lean](scripts/contracts/SectionClock.lean) checks the
+sliding comparison, angular row, speed, time shear and noisy readout.
+The geometry and bit algorithm are on paper. The fixed rational
+growth-only question and the distinctions from AJ and worst-case
+hardness stand.
+
 ## TB-156 · One inverse-mesh record for a closed cell
 
 **Before implementation, 20 December 2026.** Can one checked record of
