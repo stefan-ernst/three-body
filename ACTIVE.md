@@ -24,6 +24,11 @@ rational inverse. Can a scalar predictor supply these readings directly?
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
+**TB-175 · Independent hardness audit.** [Two quantified examples](research/TB-175.md)
+pass the nonlinear encounter rules with the allowed errors. The
+[Lean checks](scripts/contracts/EncounterAudit.lean) include the Boolean
+compiler and conditional readout. The physical reduction remains external.
+
 **TB-169 · Distance at a start plus a delay.** [R29](research/R29.md)
 derives polynomial shift width from the block hypotheses on paper.
 The fixed-date hard construction needs exponential width already at
