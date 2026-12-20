@@ -76,6 +76,49 @@ it requires neither a polynomial length hypothesis nor a clock
 inversion estimate. It does not establish the R16d regime or a
 shared-rank bound on these rows.
 
+## TB-161 · A launch jet instead of a nearby torus
+
+**Before formalization, 20 December 2026.** Does the R17c test admit
+cheap discovery for changing-shape launches that are given by an exact
+symmetry, without any hypothesis that their dynamics lies on tori?
+
+* [Santos (3)–(6)](https://arxiv.org/html/2501.03517v2),
+  [R20a-window §1](research/R20a-window.md) and
+  [KickWindow](ThreeBody/KickWindow.lean) give the reduction and real
+  shell. [R20a-drift](research/R20a-drift.md) uses fixed orders and
+  invariant curves to control actions, not arbitrary phase precision.
+  [kickclock](cmd/kickclock/main.go) stops at `14/e²`. The
+  [pinned formula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives neither an elliptic spectrum nor this cost estimate.
+* [Iooss–Lombardi Thms 1.1, 1.4](https://math.univ-cotedazur.fr/u/iooss/publis1/IoLo03.pdf)
+  give reversible polynomial normal forms and exponentially small
+  remainders. [Bounemoura–Fayad–Niederman Prop 3.5](https://webusers.imj-prg.fr/~bassam.fayad/BFN_Advances.pdf)
+  uses a radius proportional to `1/(D Ψ(D))`. Their main stability
+  result is about confinement; it does not price a phase forecast.
+  [Computer-assisted Birkhoff estimates §§2.3, 4](https://doi.org/10.3934/jcd.2020017)
+  optimize action drift. [R17c](research/R17c.md) checks an integral
+  correction but uses a near-torus hypothesis for fast discovery.
+* **Decision.** Remove quadratic terms first and bound the truncated
+  conjugacy in coefficient norm at radius `c/D` using the cubic start.
+  Construct two rates and a shear frame from jets of the force; use
+  [RateRefinement](ThreeBody/RateRefinement.lean) on the exact reduced
+  variables only. Test the order dependence, the inverse of a possibly
+  noncanonical frame, and the third clock's small divisors. Charge
+  coefficient heights and all precision below the defect floor.
+
+**Result.** [R17d](research/R17d.md) derives a checked spectrum on
+paper for every sufficiently small rational reduced launch at fixed
+normalized rational masses with irrational `√(8−7μ)`, including equal
+masses. The cubic-start prefix bound uses `D²ρ²` rather than `D²ρ`;
+it supports `log H=O(1/e)` with a sufficiently small constant. The
+two shape rates come directly from the force jet. The third is the
+mean of a truncated clock, corrected within the interval. This is
+phase prediction, distinct from the action stability results above.
+[Lean](ThreeBody/KickSpectrum.lean) checks finite estimates; the
+normalization, application and bit cost remain on paper. Section 7
+states the transferable nonresonant criterion and leaves the spatial
+resonance problem open.
+
 ## TB-160 · Refine a single coarse spectrum
 
 **Before formalization, 20 December 2026.** Can an interval certificate

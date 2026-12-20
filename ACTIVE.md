@@ -23,6 +23,14 @@ Can complex physical launch bounds give one certificate per closed cell?
 [Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
 
+**TB-161 · Clocks from the force.** [R17d](research/R17d.md) derives
+all-precision interval lists on paper through `exp(a/e)` at small
+isosceles deviations `e`, including equal masses. No orbit fit or
+torus is supplied. Can the [elliptic criterion](research/R17d.md#7-what-transfers-beyond-this-symmetry)
+handle the resonances of a spatial rotation reduction?
+[Lean estimates](ThreeBody/KickSpectrum.lean) ·
+[Comparison](PRIOR_WORK.md#tb-161--a-launch-jet-instead-of-a-nearby-torus).
+
 **TB-160 · One spectrum for all precisions.** [R17c](research/R17c.md)
 uses the exact force to refine a checked coarse spectrum on the whole
 interval. On paper the short-window distance now depends on the horizon

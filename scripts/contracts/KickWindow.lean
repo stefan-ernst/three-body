@@ -1,5 +1,6 @@
 import ThreeBody.KickWindow
 import ThreeBody.KickDrift
+import ThreeBody.KickSpectrum
 
 namespace Review.IsoscelesJets
 open ThreeBody Set
@@ -115,5 +116,50 @@ theorem full_turns {n : ℕ} {f : ℝ → ℝ} {b : ℝ} (hb : 0 ≤ b)
   classical
   simpa using KickDrift.degree hb cont init last {P} (fun x => 0 ≤ P.eval x)
     (fun _ _ h => (h P (by simp)).mp) yes (fun x hx e => (no x hx e).not_ge)
+
+-- R17d. Allow all normalized masses and any quadratic irrational
+-- vertical rate in the indicated range. The jet inequalities and
+-- the label bounds must still be established on paper.
+theorem accelerations (μ r d z : ℝ) (hr : 0 < r) (hd : 0 < d) (hμ : μ < 1) :
+    let m := 4*(1-μ)
+    let c := μ/(2*m+μ)
+    let du := 1/r^3 - (1-μ)/r^2 - μ*r/d^3
+    let dw := -(8-7*μ)*z/d^3
+    du - 1/r^3 = m*(-2*r)/(2*r)^3 - μ*r/d^3 ∧
+    -c*dw = μ*z/d^3 ∧ (1-c)*dw = -2*m*z/d^3 :=
+  KickSpectrum.forces μ r d z hr hd hμ
+
+theorem cubic_start {C D r : ℝ} (hc : 0 < C) (hd : 1 ≤ D) (hr : 0 < r)
+    (small : 16*C*D^2*r^2 ≤ 1) (u z g : ℕ → ℝ)
+    (u0 : u 0 = 0) (z0 : z 0 = 0)
+    (step : ∀ j, u j ≤ r → 0 ≤ u j → 0 ≤ z j →
+      g j ≤ C*r^3 ∧ 0 ≤ u (j+1) ∧ 0 ≤ z (j+1) ∧
+      u (j+1) ≤ 4*D*(g j + D/r*u j*z j) ∧
+      z (j+1) ≤ g j + D/r*u j*z j) (n : ℕ) :
+    u n ≤ 8*D*C*r^3 ∧ z n ≤ 2*C*r^3 :=
+  (KickSpectrum.jet_budget hc hd hr small u z g u0 z0 step n).2.2
+
+theorem square_zero (x y : Fin 2 → ℂ) (B : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 → ℂ))
+    (v : (Fin 2 → ℂ) × (Fin 2 → ℂ)) :
+    let d := fun w : (Fin 2 → ℂ) × (Fin 2 → ℂ) => fun i => w.1 i*y i + x i*w.2 i
+    let S := fun w => (fun i => x i * B (d w) i, fun i => -y i * B (d w) i)
+    S (S v) = 0 :=
+  KickSpectrum.nilpotent x y B v
+
+theorem inverse_residual {A : Type*} [NormedRing A] (P Q P' Q' L : A)
+    (left : ‖1-Q*P‖ ≤ 1/2) :
+    ‖Q'+Q*L‖ ≤ 2*‖Q‖*(‖P'*Q+P*Q'‖ + ‖P'-L*P‖*‖Q‖ + 2*‖L‖*‖1-P*Q‖) :=
+  KickSpectrum.adjoint P Q P' Q' L left
+
+theorem angle_primitive {p q : ℤ} {w : ℝ} {ι : Type*}
+    (s : Finset ι) (a b : ι → ℤ) (c : ι → ℂ)
+    (irr : Irrational w) (hw : |w| ≤ 3) (hq : 0 < q) (sq : q*w^2 = (p:ℝ))
+    {D x y δ : ℝ} (nz : ∀ i ∈ s, a i ≠ 0 ∨ b i ≠ 0)
+    (len : ∀ i ∈ s, |(a i:ℝ)|+|(b i:ℝ)| ≤ D)
+    (hx : |x-1| ≤ δ) (hy : |y-w| ≤ δ) (small : 6*q*D^2*δ ≤ 1) (t : ℝ) :
+    let f := fun i => (a i:ℝ)*x + b i*y
+    ‖∑ i ∈ s, c i * (Complex.exp (↑(f i*t) * Complex.I) - 1) /
+      (↑(f i) * Complex.I)‖ ≤ 12*q*D*∑ i ∈ s, ‖c i‖ :=
+  KickSpectrum.clock s a b c irr hw hq sq nz len hx hy small t
 
 end Review.IsoscelesJets
