@@ -46,13 +46,14 @@ This theorem covers individual rational queries.
 [Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
 
-**TB-162 · Spatial triangles.** [R17e](research/R17e.md) handles
-the radial/vertical 1:1 on open launch cones with nonzero quartic
-splitting. On paper the horizon is `exp(a/√e)` on a mass conic and
-`exp(a e^(−1/4))` for a dense set of fixed rational stable triples.
-What replaces the slow divisor estimate near zero splitting?
-[Lean estimates](ThreeBody/TriangleSpectrum.lean) ·
-[Comparison](PRIOR_WORK.md#tb-162--the-radial-and-vertical-resonance-at-a-rotating-triangle).
+**TB-163 · Spatial triangles at zero splitting.** [R17f](research/R17f.md)
+retains the slow radial–vertical cycle. Under its energy test the
+[R17e](research/R17e.md) horizons `exp(a/√e)` and `exp(a e^(−1/4))`
+still hold on paper. Every direction gets inverse-cubic time times
+any fixed logarithmic power. Does the sextic harmonic produce a
+separatrix? Can prediction include critical levels on the longer scale?
+[Lean estimates](ThreeBody/ResonanceLayer.lean) ·
+[Comparison](PRIOR_WORK.md#tb-163--prediction-inside-the-radialvertical-layer).
 
 **TB-161 · Clocks from the force.** [R17d](research/R17d.md) derives
 all-precision interval lists on paper through `exp(a/e)` at small

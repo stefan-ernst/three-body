@@ -129,6 +129,10 @@ physical-time and angle change, nonperiodicity from finite fibres, and
 selection of one launch budget and grid fraction from positive section
 slices. The return tori, compact cover, change of measure and both local
 cost implications in R16-eight are paper inputs.
+[ResonanceLayer](contracts/ResonanceLayer.lean) checks the restricted
+signs and interior cancellation, scaled product constraint, regular
+energy test, substitution budget and periodic shear. Transfer to
+positive masses, normal forms, cycle recovery and costs are on paper.
 [TriangleSpectrum](contracts/TriangleSpectrum.lean) checks the mass
 conic, two-axis cancellation, restricted frequency shift from the
 forced equations, fast and slow gradient multipliers, and the scalar

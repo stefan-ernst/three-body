@@ -153,6 +153,7 @@ import ThreeBody.KickWindow
 import ThreeBody.KickDrift
 import ThreeBody.KickSpectrum
 import ThreeBody.TriangleSpectrum
+import ThreeBody.ResonanceLayer
 import ThreeBody.KickClock
 import ThreeBody.SplitClock
 import ThreeBody.TorusBlocks
@@ -212,6 +213,14 @@ open ThreeBody
 #print axioms TriangleSpectrum.moved
 #print axioms TriangleSpectrum.slow
 #print axioms TriangleSpectrum.hj
+#print axioms ResonanceLayer.sidebands
+#print axioms ResonanceLayer.signs
+#print axioms ResonanceLayer.interior
+#print axioms ResonanceLayer.lifted
+#print axioms ResonanceLayer.layer
+#print axioms ResonanceLayer.margin
+#print axioms ResonanceLayer.budget
+#print axioms ResonanceLayer.shear
 #print axioms Kick.forced_law
 #print axioms Kick.normalize
 #print axioms Kick.azimuth

@@ -77,6 +77,54 @@ arguments. The independent [contract](scripts/contracts/ClosedCells.lean)
 retains them in the priced conclusion. This does not close TB-109,
 the R19b phase-variation question or the fixed-real oscillation gate.
 
+## TB-163 · Prediction inside the radial–vertical layer
+
+**Before formalization, 20 December 2026.** Does a zero in R17e's
+quartic gap test occur away from the action axes, and what replaces
+the division by that gap?
+
+* The [restricted fourth-order coefficients (1.7)–(1.8)](https://doi.org/10.1134/S156035472002001X)
+  give opposite signs for the vertical and mixed terms. Transfer
+  signs using **unweighted** mode amplitudes as in [R17e §4](research/R17e.md).
+  [Chenciner–Féjoz §§3,8](https://www.ceremade.dauphine.fr/~fejoz/Articles/flow.pdf)
+  explain the degeneracy on the homographic family. Their center
+  calculation at equal masses is not a four-mode stable calculation.
+* [Biasco–Chierchia Thm 3.1](https://arxiv.org/abs/2306.00875)
+  give logarithmic action singularities in generic standard form.
+  Do not presume regular action angles through a separatrix or even
+  a nonconstant leading potential. Modify [Gallavotti §3](https://ipparco.roma1.infn.it/pagine/deposito/1980-1993/houches84.pdf)
+  to retain the whole resonance module; price the angular substitution
+  on the right. Try computing one period in **scaled slow time** on
+  compact regular levels and differentiating the return including the
+  three fast drifts. Check the physical clock for a hidden `1/e` cost.
+* [TaylorFourier.jl `integrate!`](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl)
+  uses sampled phases, one supplied frequency and floating arithmetic.
+  [kickclock](cmd/kickclock/main.go) stops at inverse-square dates;
+  [KickWindow](ThreeBody/KickWindow.lean) controls opposite products.
+  The [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  has no resonant cost bound. For arbitrary directions, including
+  stationary slow points, adjoin action differences divided by `e`
+  and use [RateRefinement](ThreeBody/RateRefinement.lean) with exact
+  labelled primitives on `e³t` blocks. Test initial reachability,
+  joins and guard bits, without orbit experiments.
+
+**Result and review.** [R17f §§1–2](research/R17f.md) recompute the
+mixed signs by vertical sidebands. The canonical coefficients themselves
+can diverge at zero mass; multiplying by the third mass gives the
+restricted limits. The cubic action correction varies on a fast
+phase fiber, so even raw cancellation can give a regular energy.
+At fixed positive masses the shorter construction covers all directions
+through inverse-cubic time times any fixed logarithmic power. For the
+longer bound require four active modes and the explicit energy margin
+(1), not a supplied period. A logarithmically growing slow period
+requires a larger Fourier table and a differentiated period in the
+frame. Subtracting the oscillatory clock terms through degree two
+keeps the physical primitive polynomial. The [contract](scripts/contracts/ResonanceLayer.lean)
+checks scalar reductions and the lifted constraint. Transfer to positive
+masses, cycle location, normalization and polynomial work including
+checks and joins remain on paper. No uniform long-time bound at
+critical energies or proof of a nonzero sextic harmonic follows.
+
 ## TB-162 · The radial and vertical resonance at a rotating triangle
 
 **Before formalization, 20 December 2026.** Can we obtain an open

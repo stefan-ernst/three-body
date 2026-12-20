@@ -54,7 +54,7 @@ SUITES = {
                     "Returns", "FixedLaunch", "TidalClock", "KickClock", "KickWindow",
                     "SplitClock", "RotationGrid", "Lambert", "Synchronized", "ScalarJet",
                     "ImplicitGate", "ReturnIdentity", "ScalarGate", "EightSuspension", "CellScale",
-                    "BinaryClearance", "TriangleSpectrum", "LunarGrid"],
+                    "BinaryClearance", "TriangleSpectrum", "ResonanceLayer", "LunarGrid"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells"],
