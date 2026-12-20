@@ -32,8 +32,11 @@ python3 scripts/regression.py
 
 The main suite checks [TidalTilt](contracts/TidalTilt.lean): the physical
 oscillator, signed invariant and unavoidable loss for a form depending
-only on scalar tide, uniformly over equal subdivisions. The Newtonian
-quotient identification and application to R20d are on paper.
+only on scalar tide, uniformly over equal subdivisions. It also checks
+the signed edge reconstruction from dyads, conserved pairing derivative
+and four-dimensional vertical gain under explicit frame and short-step
+hypotheses. The physical identifications and application to R20d are
+on paper.
 It checks [ScalarSamples](contracts/ScalarSamples.lean):
 fixed forward differences, shift selection and rounded correction under
 explicit derivative, polynomial and margin bounds. The R25 degree theorem,
