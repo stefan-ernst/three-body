@@ -58,7 +58,7 @@ SUITES = {
                     "SaddleBand", "LunarGrid", "SectionClock", "StripGrid"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
-            "ClosedCells", "CellDegree"],
+            "ClosedCells", "CellDegree", "FormatRows"],
     "grid": MAIN + ["Grid"],
 }
 

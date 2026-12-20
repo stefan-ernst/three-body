@@ -92,6 +92,60 @@ and the [contract](scripts/contracts/StripGrid.lean) check the capped
 charge, sums and transfer with those inputs external. The endpoint
 second moment for arbitrary sets remains [R22d-V](research/R22d.md#6-proof-boundary-and-open-question).
 
+## TB-154 · Exact formats on fast rational rows
+
+**Before implementation, 20 December 2026.** Assuming the [R28](research/R28.md)
+generic exclusion at the **same** planetary mass triple, how many
+successful rows can have a small regular-at-zero format? Can the size
+grow with depth? This is about equality of analytic germs, not a
+polynomial fit at one date as in [TB-159](research/R16-cell-degree.md).
+
+* [R26 §8](research/R26.md#8-fixed-formats-and-the-kepler-control) and
+  [R27 §10](research/R27.md#10-scope-and-checks) localize fixed formats.
+  [Chevalley](https://stacks.math.columbia.edu/tag/054K) gives constructible
+  images, not degree control. The scalar chain rule still needs the
+  total Jacobian. R28's proved mass cases do not imply the planetary
+  hypothesis (TB-155). [ScalarGate](ThreeBody/ScalarGate.lean) checks
+  transport and Lie algebra, not the generic theorem.
+* [Binyamini (1), Cor. 1](https://arxiv.org/pdf/1406.1858#page=4)
+  bounds **finite** contact at a nonsingular point in affine space,
+  `d≥n−1`. Use `t′=1` before clearing, not a stationary initial field.
+  [Helfgott Lemma 2.4](https://arxiv.org/pdf/0807.2027) bounds component
+  degrees under intersection. Cut only noncontained components and
+  project by a coordinate transcendence basis to avoid a dependence
+  on the number of equations. [SymPy's `groebner`](https://github.com/sympy/sympy/blob/sympy-1.14.0/sympy/polys/polytools.py)
+  supports lex elimination on explicit polynomials; no claim about
+  algorithmic elimination cost follows. The [pin's Bézout witness](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceRarityBezout.lean)
+  checks a univariate identity. Mathlib's [Schwartz–Zippel](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Algebra/MvPolynomial/SchwartzZippel.lean)
+  allows different sets on the twelve axes.
+
+**Decision and falsifiers.** Charge full shorter jet rectangles,
+free constant slots, gates, wires and discrete codes. Test whether
+the differentiated equations admit a linear-size ambient system of
+polynomial degree, even with repeated squaring. Reject spurious
+components at denominators, a wrong reciprocal sheet, a cutoff that
+tests fewer than all possible finite orders, or an exponential number
+of auxiliary jet variables. Target `exp(O(s² log(s+1)))` total degree.
+Check the passage to counts and growing budgets on the very same
+charged machine rows in Lean; keep generic exclusion, contact and
+geometric elimination explicit. No experiments.
+
+**Result.** [R28-grid](research/R28-grid.md) obtains the proposed
+rate with the stated charge. Keeping slope and arithmetic wires in
+the differentiated system gives degree `≤2r+5` for `r` dynamic
+implicit coordinates. The common reciprocal lift and its irreducibility
+([R24 §4](research/R24.md#4-the-generic-newtonian-level)) rule out
+dense spurious coverage on other sheets under (G). Binyamini's `d,δ`
+are upper bounds in (1); use `d=s, δ=s²` and test through the cutoff
+inclusive. The Bézout sum is over components, not all contact orders.
+[Lean](ThreeBody/FormatContact.lean) takes both external estimates and
+properness explicitly. The [contract](scripts/contracts/FormatRows.lean)
+requires one paid grid with `0<μ<1/3` before any exceptional tests.
+TB-155 is still needed there. At the R27 masses, R28 and
+[R16-lunar](research/R16-lunar.md) already overlap on paper at
+`2^⌊B/5⌋`, using exactly the same twelve relative coordinates. No
+runtime lower bound or singular-format exclusion follows.
+
 ## TB-165 · Resolving and counting the saddle band
 
 **Before formalization, 20 December 2026.** Can we move the R17g
