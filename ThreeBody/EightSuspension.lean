@@ -22,20 +22,20 @@ abbrev SectionPoint := Fin 4 → ℝ
 abbrev Launch := Fin 8 → ℝ
 
 section Suspension
-variable {X : Type*} (state : Phase → ℝ → ℝ → X)
-  (ω : Phase) (τ β : ℝ) (u v : Phase → ℝ)
+variable {d : ℕ} {X : Type*} (state : (Fin d → ℝ) → ℝ → ℝ → X)
+  (ω : Fin d → ℝ) (τ β : ℝ) (u v : (Fin d → ℝ) → ℝ)
 
 /-- `state θ s a` means elapsed physical time `s` from the section,
 rotated by `a` turns. `y` below is a *uniform* phase, not `s / roof θ`. -/
-def lift (x : Phase) (y z : ℝ) : X :=
+def lift (x : Fin d → ℝ) (y z : ℝ) : X :=
   let θ := x - y • ω
   state θ (τ*y - u θ) (z - β*y + v θ)
 
-theorem seam (roof turn : Phase → ℝ)
+theorem seam (roof turn : (Fin d → ℝ) → ℝ)
     (ret : ∀ θ s a, state θ (s + roof θ) a = state (θ + ω) s (a + turn θ))
     (clock : ∀ θ, roof θ = τ + u (θ + ω) - u θ)
     (angle : ∀ θ, turn θ = β + v (θ + ω) - v θ)
-    (x : Phase) (y z : ℝ) :
+    (x : Fin d → ℝ) (y z : ℝ) :
     lift state ω τ β u v x (y+1) z = lift state ω τ β u v x y z := by
   let θ := x - (y+1) • ω
   have step : θ + ω = x - y • ω := by
@@ -55,15 +55,15 @@ theorem straighten (flow : ℝ → X → X) (rot : ℝ → X → X)
     (time : ∀ θ s a t, flow t (state θ s a) = state θ (s+t) a)
     (spin : ∀ θ s a b, rot b (state θ s a) = state θ s (a+b))
     (period : ∀ θ s a, state θ s (a+1) = state θ s a)
-    (base : ∀ θ s a (m : Fin 2 → ℤ), state (θ + fun i => (m i : ℝ)) s a = state θ s a)
-    (roof turn : Phase → ℝ)
+    (base : ∀ θ s a (m : Fin d → ℤ), state (θ + fun i => (m i : ℝ)) s a = state θ s a)
+    (roof turn : (Fin d → ℝ) → ℝ)
     (ret : ∀ θ s a, state θ (s + roof θ) a = state (θ + ω) s (a + turn θ))
     (clock : ∀ θ, roof θ = τ + u (θ + ω) - u θ)
     (angle : ∀ θ, turn θ = β + v (θ + ω) - v θ)
-    (pu : ∀ θ (m : Fin 2 → ℤ), u (θ + fun i => (m i : ℝ)) = u θ)
-    (pv : ∀ θ (m : Fin 2 → ℤ), v (θ + fun i => (m i : ℝ)) = v θ) :
+    (pu : ∀ θ (m : Fin d → ℤ), u (θ + fun i => (m i : ℝ)) = u θ)
+    (pv : ∀ θ (m : Fin d → ℤ), v (θ + fun i => (m i : ℝ)) = v θ) :
     let K := lift state ω τ β u v
-    (∀ x y z (m : Fin 2 → ℤ), K (x + fun i => (m i : ℝ)) y z = K x y z) ∧
+    (∀ x y z (m : Fin d → ℤ), K (x + fun i => (m i : ℝ)) y z = K x y z) ∧
     (∀ x y z, K x (y+1) z = K x y z) ∧
     (∀ x y z, K x y (z+1) = K x y z) ∧
     (∀ x y z t b, rot b (flow t (K x y z)) =
@@ -155,15 +155,17 @@ theorem slices {A B : Type*} [MeasurableSpace A] [MeasurableSpace B]
     (ae_restrict_of_ae ae)
   exact (fibres x hx).ne' hzero
 
-/-- The levels and the time-angle patch are two-dimensional each.
+/-- Levels, reduced section and patch have dimensions (2,4,2) in
+the plane and (2,6,4) in space, including two spin directions.
 `null` is the nonsingular flow-box change of variables, and `classes`
 are compact launch sets with a common analytic budget per index. -/
-theorem uniform (levels patch : Set Phase) (island : Phase → Set SectionPoint)
-    (launch : Phase × SectionPoint × Phase → Launch)
-    (classes : ℕ → Set Launch)
+theorem uniform {r s d : ℕ} (levels : Set Phase) (patch : Set (Fin r → ℝ))
+    (island : Phase → Set (Fin s → ℝ))
+    (launch : Phase × (Fin s → ℝ) × (Fin r → ℝ) → (Fin d → ℝ))
+    (classes : ℕ → Set (Fin d → ℝ))
     (hl : 0 < volume levels) (hp : 0 < volume patch)
     (hi : ∀ l ∈ levels, 0 < volume (island l))
-    (null : ∀ S : Set Launch, volume S = 0 → volume (launch ⁻¹' S) = 0)
+    (null : ∀ S : Set (Fin d → ℝ), volume S = 0 → volume (launch ⁻¹' S) = 0)
     (cover : ∀ l ∈ levels, ∀ q ∈ island l, ∀ a ∈ patch, ∃ j, launch (l,q,a) ∈ classes j) :
     ∃ j, 0 < volume (classes j) := by
   by_contra! h
@@ -176,13 +178,13 @@ theorem uniform (levels patch : Set Phase) (island : Phase → Set SectionPoint)
   exact hp.trans_le (measure_mono fun a ha => mem_iUnion.mpr (cover l hl' q hq a ha))
 
 /-- The fourth-power restart condition holds for the exact integer
-horizon of R16c. Use the full eight-dimensional denominator. -/
-theorem grid {a : Launch} {S : Set Launch} {ε : ℝ}
+horizon of R16c. Use the full launch dimension in the denominator. -/
+theorem grid {d : ℕ} {a : Fin d → ℝ} {S : Set (Fin d → ℝ)} {ε : ℝ}
     (box : S ⊆ cube a 1) (pos : 0 < volume S) (he : 0 < ε)
-    (Good : ℕ → Launch → Prop)
+    (Good : ℕ → (Fin d → ℝ) → Prop)
     (transfer : ∀ x ∈ S, ∀ B : ℕ, ∀ y, ((2:ℝ)^(B/5))^4 * ‖x-y‖ < ε → Good B y) :
     ∃ η : ℝ, 0 < η ∧ ∀ᶠ B : ℕ in atTop,
-      ∃ G : Finset (Fin 8 → Fin (2^B)), η * ((2:ℝ)^B)^8 ≤ G.card ∧
+      ∃ G : Finset (Fin d → Fin (2^B)), η * ((2:ℝ)^B)^d ≤ G.card ∧
         ∀ i ∈ G, Good B (corner a (1/2^B) i) := by
   have finite : volume (cube a 1) ≠ ⊤ := by simp [cube, Real.volume_pi_Ico]
   refine ⟨volume.real S, ENNReal.toReal_pos pos.ne' (measure_ne_top_of_subset box finite), ?_⟩

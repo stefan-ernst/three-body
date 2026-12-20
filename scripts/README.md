@@ -176,6 +176,14 @@ physical-time and angle change, nonperiodicity from finite fibres, and
 selection of one launch budget and grid fraction from positive section
 slices. The return tori, compact cover, change of measure and both local
 cost implications in R16-eight are paper inputs.
+For [R16-tilt](../research/R16-tilt.md) the same contract checks the
+pole signs and block determinants, mixed coefficients from two
+invariances, the quartic derivative and the spatial `(2,6,4)` slice
+transfer. `python3 scripts/eight_match.py` (Python 3.10+) separately
+checks the twelve shooting coordinates against interior targets in
+the Kapela–Simó archive using the published Maissouradze contraction.
+It uses integer intervals. The two external computations, reduction
+and KAM argument are outside Lean.
 [MassSplit](contracts/MassSplit.lean) checks the restricted-edge
 physical split obstruction and simultaneous exclusion for countably
 many finite code books. Physical projection, parameter derivatives,

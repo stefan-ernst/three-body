@@ -1,4 +1,5 @@
 import ThreeBody.EightSuspension
+import ThreeBody.EightTilt
 
 namespace Review.Eight
 open MeasureTheory Filter ThreeBody.EightSuspension
@@ -65,3 +66,66 @@ theorem common (L A : Set (Fin 2 → ℝ)) (I : (Fin 2 → ℝ) → Set (Fin 4 �
     (fun x hx i _ => box j x hx i) hj he (GridDates j) h⟩
 
 end Review.Eight
+
+namespace Review.SpatialEight
+open ThreeBody.EightSuspension MeasureTheory Filter
+
+-- TB-171. Use the wider full-return brackets of Maissouradze §12.4.
+-- Signs refer to the transverse Hessian determinant, not the action index.
+theorem poles {x y z s p q r : ℝ}
+    (first : x < -223/1000) (second : 603/1000 < y)
+    (third : -62/1000 < z ∧ z < -61/1000)
+    (scale : 0 < s) (rank : p*r - q^2 ≠ 0) :
+    let a := s/x
+    let b := s/y
+    let c := s/z
+    (b-a)*(c-a) < 0 ∧ 0 < (a-b)*(c-b) ∧ 0 < (a-c)*(b-c) ∧
+      Matrix.det !![p,q,0; q,r,0; 0,0,-((a-b)+(c-b))/2] ≠ 0 ∧
+      Matrix.det !![p,q,0; q,r,0; 0,0,-((a-c)+(b-c))/2] ≠ 0 := by
+  obtain ⟨h,i,j,_⟩ := ThreeBody.EightTilt.axes (x := x) (y := y) (z := z)
+    (by linarith) (by linarith) (by linarith) scale
+  simp only [div_eq_mul_inv s]
+  exact ⟨h,i,j,ThreeBody.EightTilt.twist rank i,ThreeBody.EightTilt.twist rank j⟩
+
+theorem no_mixed (a b c : ℝ)
+    (invariant : ∀ x y z : ℝ,
+      a*x+b*y+c*z = a*(-x)+b*(-y)+c*z ∧ a*x+b*y+c*z = a*x+b*(-y)+c*(-z)) :
+    a = 0 ∧ b = 0 ∧ c = 0 :=
+  ThreeBody.EightTilt.mixed (fun x y z => (invariant x y z).1)
+    (fun x y z => (invariant x y z).2)
+
+theorem oscillator (a b ν u v : ℝ) (hu : ν*u = b) (hv : ν*v = a)
+    (X Y : ℝ → ℝ) (dx : ∀ t, HasDerivAt X (Y t) t)
+    (dy : ∀ t, HasDerivAt Y (-X t) t) :
+    ∃ F : ℝ → ℝ → ℝ, ∀ t, HasDerivAt (fun s => F (X s) (Y s))
+      (-ν/8 * (X t^2 + Y t^2) * (u*X t^2 + v*Y t^2) -
+        (-((a+b)/2)/2) * ((X t^2 + Y t^2)/2)^2) t :=
+  ⟨fun x y => (b-a)/16 * (x^2+y^2) * (x*y),
+    fun t => ThreeBody.EightTilt.quartic hu hv (dx t) (dy t)⟩
+
+-- Levels (energy and spin magnitude), six section coordinates, time,
+-- axial angle and two spin directions. The local analytic inputs are explicit.
+theorem common (L : Set (Fin 2 → ℝ)) (A : Set (Fin 4 → ℝ))
+    (I : (Fin 2 → ℝ) → Set (Fin 6 → ℝ))
+    (f : (Fin 2 → ℝ) × (Fin 6 → ℝ) × (Fin 4 → ℝ) → (Fin 12 → ℝ))
+    (S : ℕ → Set (Fin 12 → ℝ)) (a : ℕ → Fin 12 → ℤ)
+    (hl : 0 < volume L) (ha : 0 < volume A) (hi : ∀ l ∈ L, 0 < volume (I l))
+    (change : ∀ U, volume U = 0 → volume (f ⁻¹' U) = 0)
+    (cover : ∀ l ∈ L, ∀ q ∈ I l, ∀ b ∈ A, ∃ j, f (l,q,b) ∈ S j)
+    (compact : ∀ j, IsCompact (S j))
+    (box : ∀ j, ∀ x ∈ S j, ∀ i, (a j i : ℝ) ≤ x i ∧ x i < a j i + (1:ℝ))
+    (RealDates : ℕ → (Fin 12 → ℝ) → Prop)
+    (GridDates : ℕ → ℕ → (Fin 12 → ℝ) → Prop)
+    (localReal : ∀ j, ∀ x ∈ S j, RealDates j x)
+    (near : ∀ j, ∃ ε : ℝ, 0 < ε ∧ ∀ x ∈ S j, ∀ B : ℕ, ∀ y,
+      ((2:ℝ)^(B/5))^4 * ‖x-y‖ < ε → GridDates j B y) :
+    ∃ j, IsCompact (S j) ∧ 0 < volume (S j) ∧ (∀ x ∈ S j, RealDates j x) ∧
+      ∃ η : ℝ, 0 < η ∧ ∀ᶠ B : ℕ in atTop,
+        ∃ G : Finset (Fin 12 → Fin (2^B)), η * ((2:ℝ)^B)^12 ≤ G.card ∧
+          ∀ i ∈ G, GridDates j B (fun k => (a j k : ℝ) + (i k).val * (1/2^B)) := by
+  obtain ⟨j,hj⟩ := uniform L A I f S hl ha hi change cover
+  obtain ⟨ε,he,h⟩ := near j
+  exact ⟨j, compact j, hj, localReal j, grid (a := fun i => a j i)
+    (fun x hx i _ => box j x hx i) hj he (GridDates j) h⟩
+
+end Review.SpatialEight
