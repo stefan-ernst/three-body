@@ -23,6 +23,14 @@ alone. Can recurrent launches outside that domain supply a passing
 frame cheaply? [Lean reductions](ThreeBody/RateRefinement.lean) ·
 [Comparison](PRIOR_WORK.md#tb-160--refine-a-single-coarse-spectrum).
 
+**TB-150 · Equal masses near the figure eight.** [R16-eight](research/R16-eight.md)
+gives a paper proof of polynomial prediction on a fixed positive-volume
+set of nonperiodic planar launches and on a positive fraction of exact
+dyadic launches through `2^⌊B/5⌋`. Time and rotation together give
+the full torus. What controls the remaining vertical pair for spatial
+launches? [Lean reductions](ThreeBody/EightSuspension.lean) ·
+[Comparison](PRIOR_WORK.md#tb-150--from-the-figure-eight-to-physical-launch-volume).
+
 **TB-147 · Matched frequencies from launch.** [R17b](research/R17b.md)
 recovers a separate label per term for all 18 coordinates on paper.
 Near physical five-tori two finite moments per frequency cell suffice;

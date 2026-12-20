@@ -114,6 +114,62 @@ does not supply the physical construction or its bit bound. R16d
 retains a larger precision range at long dates. On R17a the second
 route covers the remaining precisions by paying for full-window moments.
 
+## TB-150 · From the figure eight to physical launch volume
+
+**Before implementation, 20 December 2026.** Does a planar KAM island
+at equal masses support the R16c grid and a single polynomial oracle
+bound on a fixed positive-volume set for all signed rational dates?
+
+* [Kapela–Simó §§3, 5.2–5.3](https://arxiv.org/pdf/1105.3235)
+  reduce by translations and the planar angle. Use §5.2's local
+  full-cycle fixed point, simple elliptic spectrum, finite nonresonance
+  and invertible cubic twist. The three individual levels in §§5.2–3
+  have zero ambient volume. The plot in §3 does not certify an interval.
+  The authors' [CAPD instructions](https://ww2.ii.uj.edu.pl/~kapela/papers/KAM/README.html)
+  and [archive](https://ww2.ii.uj.edu.pl/~kapela/papers/KAM/KAMstability.tar.gz)
+  supply `EightProof`, the third positive section return (`data/eight.txt`),
+  `normalFormComputation.h:checkTwistConditionEight` and
+  `result/eight.tex`. The last gives real determinant part in
+  `[-15.413,-15.332]`; use nonsingularity only. The code divides the
+  resonant ratios by `2π`; (8)→(9) with ordinary conjugate variables
+  would require `2πi`. A common nonzero factor, or nonzero rescaling
+  of conjugate pairs, preserves rank. The archive's energy differs
+  slightly from the preprint's; Newtonian scaling preserves the test.
+  These are external results, inspected, not rerun. No proof program
+  or approximate orbit is an input to prediction.
+* [Ding–Shang §4, Theorem 4.1](https://arxiv.org/pdf/1805.03425)
+  treats analytic generating functions, with a positive-measure
+  conjugacy and map divisors (4.3). Use a large fixed iterate on a
+  rescaled annulus so its twist is fixed, then continue the **finite**
+  test in energy and momentum. Correct both roof and angle on each
+  return torus; check multiple coverings, isotropy and measurability
+  before extracting uniform bounds.
+* [R14c](research/R14c.md) and [R16b §4](research/R16b.md)
+  control a maximal slice, but assuming three visible distance
+  frequencies would add an obligation. Use all rotations of the
+  suspended torus instead. [R16c §§2–6](research/R16c.md) give the
+  damped transfer and [R16e §7](research/R16e.md) charges uncertainty.
+  Adapt the former to a planar polynomial field, including interval
+  launch error in the Green test for oracle replies. The
+  [binary target](ThreeBody/PredictionTarget.lean) and
+  [checked planetary proof](kam/Prediction.lean) use spatial probes:
+  setting vertical launch entries to zero does not justify their cost
+  here. The [pinned spatial series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives ordinary readout via a clock, without this date-length bound.
+
+**Result.** [R16-eight](research/R16-eight.md) uses a fixed rescaled
+iterate to get strict map-theorem slack on an open level rectangle,
+then lifts each return torus to a Lagrangian four-torus. Joint density
+of time and rotation suffices even if the time translation alone is
+resonant. Compact classes retain a finite symmetry group and a divisor
+bound to prevent degeneration to periodic motions. The paper proof
+uses the 15-variable damped planar learner with launch uncertainty
+charged directly in the Green test. The [contract](scripts/contracts/EightSuspension.lean)
+checks the change of phases, nonperiodicity implication, scalar margin
+and measure/grid transfer. The KAM input and its continuation, full
+physical and analytic estimates, and prediction cost are paper steps.
+This does not enlarge the proven spatial grid of TB-73.
+
 ## TB-145 · Scalar nonlinear gates and generic mass ratios
 
 **Before implementation, 20 December 2026.** Can first-order scalar

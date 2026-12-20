@@ -81,6 +81,7 @@ import ThreeBody.ParityBlock
 import ThreeBody.Examples.PhaseExample
 import ThreeBody.PinnedTorus
 import ThreeBody.PlanetaryBlocks
+import ThreeBody.EightSuspension
 import ThreeBody.Prediction
 import ThreeBody.PredictionIntrinsic
 import ThreeBody.PredictionFeatures
@@ -1289,6 +1290,11 @@ end
 #print axioms PlanetaryBlocks.coefficient
 #print axioms PlanetaryBlocks.chart_bound
 #print axioms PlanetaryBlocks.normal_tail
+#print axioms EightSuspension.straighten
+#print axioms EightSuspension.no_period
+#print axioms EightSuspension.uniform
+#print axioms EightSuspension.grid
+#print axioms EightSuspension.margin
 #print axioms ReturnStrip.block_add
 #print axioms ReturnStrip.turn_disk
 #print axioms ReturnStrip.power_tail

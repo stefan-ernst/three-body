@@ -101,6 +101,11 @@ Galois comparison and recentering are on paper.
 particular solution in a common constant field, scalar identity and
 nonzero Poisson word at every width and scale. The substitution group,
 physical realization and joint mass/launch transfer are paper arguments.
+[EightSuspension](contracts/EightSuspension.lean) checks the simultaneous
+physical-time and angle change, nonperiodicity from finite fibres, and
+selection of one launch budget and grid fraction from positive section
+slices. The return tori, compact cover, change of measure and both local
+cost implications in R16-eight are paper inputs.
 [KickWindow](contracts/KickWindow.lean) checks the isosceles energy
 shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix
