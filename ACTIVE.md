@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-174 · Fixed samples of one component.** [R25a](research/R25a.md)
+uses energy, spin and a fixed stencil of one light body's position
+to recover all 18 entries at every signed inverse-mesh date on a
+positive fraction of each fine grid. The paper reduction uses R25's
+rational inverse. Can a scalar predictor supply these readings directly?
+[Lean contract](scripts/contracts/ScalarSamples.lean) ·
+[Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
+
 **TB-169 · Distance at a start plus a delay.** [R29](research/R29.md)
 derives polynomial shift width from the block hypotheses on paper.
 The fixed-date hard construction needs exponential width already at
