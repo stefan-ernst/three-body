@@ -23,6 +23,59 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-158 · Binary prediction at inverse-mesh time
+
+**Before implementation, 20 December 2026.** Can the *same* first-hit
+binary learner certify an entire positive fraction of each fine full
+grid for all signed dates through `2^(B−b₀)`, for fixed `b₀`?
+
+* [TB-73](research/R16-integration.md#version-8-closing-the-proof)
+  proves the full machine theorem at `2^⌊B/5⌋`. [TB-119](ThreeBody/EndpointMachine.lean)
+  transfers early block hits to an ordinary-domain machine; it doesn't
+  give earlier hits. [TB-153](research/R16-cell-scale.md) gives a
+  quadratic common-polynomial budget, a disk at every true restart and
+  the actual enlarged-zone bound, but no `Uniform.Horizon` yet.
+  [R16d](research/R16d.md) treats much longer dates by a normal form
+  on paper. [R17](research/R17.md) prices a shared table representation,
+  not a single binary query. See TB-1 review 1073, R16-cell-scale.
+* [Bournez–Graça–Pouly](https://arxiv.org/abs/1601.05360) relate
+  polynomial computation to polynomial **length**. No short arclength
+  is given here. [TaylorIntegration.jl `jetcoeffs!`](https://github.com/PerezHz/TaylorIntegration.jl/blob/9f64c6a057096f74dff2df40d5aa94deeb6d3fc9/src/integrator/jetcoeffs.jl)
+  computes finite coefficients from the current state. The [pin
+  `dcfa48c`](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives a unique clock inverse and a disk tail for one launch, without
+  uniform cost. Use Mathlib's `TM2OutputsInTime`, [BlockComplete](ThreeBody/BlockComplete.lean)
+  and [paid_search](ThreeBody/PredictionCost.lean) for actual steps,
+  centered input and cumulative lengths, including failed attempts.
+
+**Decision and falsifiers.** Retain a half-box margin by reserving a
+quarter box on the torus. Use identity patches at the mesh itself
+with width one quarter of the independent disk for local estimates:
+`2r + radius m d n ≤ 2^−(2n+m)` once `n≥3d+1`. These shrinking
+patches only feed motion, variation and jets. Supply the polynomial
+separately from the fixed-width chord construction. A hidden positive
+constant width requirement in the local estimates would break this
+argument. Check the inflated starts and all stencils against the same
+setup and sign. Take `b₀≥d` so `n=d+B−b₀≤B`; select the offset,
+confinement and threshold together by a countable cover of the
+positive-volume KAM family. A depth-dependent offset, an uncovered
+endpoint, or a threshold chosen after the date would fail the target.
+Use a closed Cartesian contract and the optional KAM audit. No orbit
+experiments.
+
+**Result.** [Version 2](research/R16-cell-scale.md#4-from-disks-to-the-binary-machine)
+closes `inverse_grid` and `full_inverse_grid`. The only fixed lower
+width was for the common polynomial. Using the exact mesh centers
+with zero tracking error gives the local estimates, including the
+fourfold stencil and the second variation bound. Relative launch
+coordinates give `m+n=B` with `b₀=m+d`. The original search exponents
+`(9,2)` and TB-119's transfer suffice. The [closed contract](scripts/contracts/VerifiedGrid.lean)
+specifies the centered input, all 18 Cartesian components, first-hit
+cost and full grid independently. This extends the TB-73 bit bound;
+it requires neither a polynomial length hypothesis nor a clock
+inversion estimate. It does not establish the R16d regime or a
+shared-rank bound on these rows.
+
 ## TB-161 · A launch jet instead of a nearby torus
 
 **Before formalization, 20 December 2026.** Does the R17c test admit

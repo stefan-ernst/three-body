@@ -70,27 +70,35 @@ def dyadic (B : ℕ) (y : Launch) := ∀ i, ∃ z : ℤ, y i = z / (2:ℚ)^B
 def horizon (B : ℕ) : ℚ := 2^(B/5)
 
 /-- One motion, fixed before choosing the signed date or the precision. -/
-def Predicts (A : Algorithm) (Q : Polynomial ℕ) (μ : ℚ) (M δ : ℝ)
-    (B : ℕ) (y : Launch) : Prop :=
+def Through (A : Algorithm) (Q : Polynomial ℕ) (μ : ℚ) (M δ : ℝ)
+    (B : ℕ) (y : Launch) (D : ℚ) : Prop :=
   let a := (query μ y 0 0).input
-  let H : ℝ := horizon B
+  let H : ℝ := D
   ∃ x v, Solves a.m (Icc (-H) H) x v ∧ x 0 = a.p ∧ v 0 = a.v ∧
     (∀ t ∈ Icc (-H) H, ‖physical (x t) (v t)‖ ≤ M ∧
       ∀ i j, i ≠ j → δ ≤ separation (x t i) (x t j)) ∧
-    ∀ T : ℚ, |T| ≤ horizon B → ∀ p : ℕ, ∃ c,
+    ∀ T : ℚ, |T| ≤ D → ∀ p : ℕ, ∃ c,
       Paid A Q B μ y T p c ∧
       Real.sqrt (∑ i, (physical (x T) (v T) i - (c.answer i : ℝ))^2) ≤ 1/2^p
 
-/-- TB-73 acceptance target. The full mesh is specified extensionally;
+def Predicts (A : Algorithm) (Q : Polynomial ℕ) (μ : ℚ) (M δ : ℝ)
+    (B : ℕ) (y : Launch) : Prop := Through A Q μ M δ B y (horizon B)
+
+/-- The full mesh is specified extensionally;
 in particular the denominator cannot be a chosen subgrid. -/
-def R16c : Prop :=
+def GridThrough (D : ℕ → ℚ) : Prop :=
   ∃ μ : ℚ, 0 < μ ∧ ∃ a : Anchor, 0 < MeasureTheory.volume (box a) ∧
   ∃ η M δ : ℝ, 0 < η ∧ 0 < M ∧ 0 < δ ∧
   ∃ (A : Algorithm) (Q : Polynomial ℕ), ∀ᶠ B : ℕ in atTop,
     ∃ mesh G : Finset Launch,
       (∀ y, y ∈ mesh ↔ embed y ∈ box a ∧ dyadic B y) ∧
       mesh.card = (2^B)^12 ∧ G ⊆ mesh ∧ η * mesh.card ≤ G.card ∧
-      ∀ y ∈ G, Predicts A Q μ M δ B y
+      ∀ y ∈ G, Through A Q μ M δ B y (D B)
+
+def R16c : Prop := GridThrough horizon
+
+/-- TB-158. The integer offset is fixed before all grid depths. -/
+def InverseGrid : Prop := ∃ b₀ : ℕ, GridThrough (fun B => 2^(B-b₀))
 
 end
 end ThreeBody.PredictionTarget

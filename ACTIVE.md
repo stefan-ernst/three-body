@@ -24,6 +24,13 @@ exclude earlier collisions without checking every cell?
 [Lean reductions](ThreeBody/BinaryClearance.lean) ·
 [Comparison](PRIOR_WORK.md#tb-148--predicting-through-arbitrarily-small-binary-gaps).
 
+**TB-158 · Inverse-mesh time.** [R16-cell-scale](research/R16-cell-scale.md)
+extends the checked binary machine to every signed rational date through
+`2^(B−b₀)` on a positive fraction of each sufficiently fine full grid.
+Can complex physical launch bounds give one certificate per closed cell?
+[Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
+[Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
+
 **TB-161 · Clocks from the force.** [R17d](research/R17d.md) derives
 all-precision interval lists on paper through `exp(a/e)` at small
 isosceles deviations `e`, including equal masses. No orbit fit or
@@ -31,13 +38,6 @@ torus is supplied. Can the [elliptic criterion](research/R17d.md#7-what-transfer
 handle the resonances of a spatial rotation reduction?
 [Lean estimates](ThreeBody/KickSpectrum.lean) ·
 [Comparison](PRIOR_WORK.md#tb-161--a-launch-jet-instead-of-a-nearby-torus).
-
-**TB-153 · Inverse-mesh time.** [R16-cell-scale](research/R16-cell-scale.md)
-proves the signed long maps and common polynomial through `2^(B−b₀)`
-near a physical five-torus. Can the local learner and jet estimates
-use the new restart balls to reach this horizon on the grid?
-[Lean](ThreeBody/CellScalePhysical.lean) · [Contract](scripts/contracts/CellScale.lean) ·
-[Comparison](PRIOR_WORK.md#tb-153--inverse-mesh-cells-and-the-complex-chord).
 
 **TB-160 · One spectrum for all precisions.** [R17c](research/R17c.md)
 uses the exact force to refine a checked coarse spectrum on the whole

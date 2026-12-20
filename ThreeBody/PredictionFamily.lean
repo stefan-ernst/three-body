@@ -9,7 +9,8 @@ import Mathlib.Tactic.Positivity
 
 /-! TB-73. Count the exact mesh at its actual scale. All pointwise
 thresholds, including the onset of uniform polynomial budgets, can
-depend on the reference. Only two integers survive into the count. -/
+depend on the reference. Select the threshold, confinement and date
+law together by a countable cover. -/
 @[expose] public noncomputable section
 namespace ThreeBody.PredictionTarget
 open BlockLearn BlockArc BlockCheck PlanetaryBlocks MeasureTheory Filter Set
@@ -27,15 +28,15 @@ def Nearby (μ : ℚ) (x : Relative) :=
     (∀ i j, i ≠ j → 0 < q.square i j) →
     ‖reference μ x - graph q.input.p q.input.v‖ ≤ L / 2^B → Admissible B C q
 
-private def Ready (μ : ℚ) (C start : ℕ) (x : Space) :=
+def GridReady (D : ℕ → ℚ) (μ : ℚ) (C start : ℕ) (x : Space) :=
   ∀ B ≥ start, ∀ y : Launch, dyadic B y → ‖x - embed y‖ ≤ 1/2^B →
-    ∀ T : ℚ, |T| ≤ horizon B → ∀ p : ℕ, let q := query μ y T p
+    ∀ T : ℚ, |T| ≤ D B → ∀ p : ℕ, let q := query μ y T p
     (∀ i j, i ≠ j → 0 < q.square i j) ∧ Admissible B C q
 
 private theorem ready {μ : ℚ} (hm : 0 < μ) {x : Relative}
     (ordinary : ∀ i j : Body, i ≠ j →
       0 < separation (absolute μ (x 0) i) (absolute μ (x 0) j))
-    (nearby : Nearby μ x) : ∃ C start, Ready μ C start (flatten x) := by
+    (nearby : Nearby μ x) : ∃ C start, GridReady horizon μ C start (flatten x) := by
   let δ := 1/(‖reference μ x‖+1)
   have hd : 0 < δ := by unfold δ; positivity
   have safe : Clear μ x δ := by
@@ -62,42 +63,46 @@ private theorem ready {μ : ℚ} (hm : 0 < μ) {x : Relative}
   rw [div_eq_mul_one_div]
   exact mul_le_mul_of_nonneg_left near hl.le
 
-/-- Integrate the signed mathematical horizon hypotheses, with no
-assumption about any accepted index, answer, or sample. -/
-theorem of_horizons (A : Algorithm) {μ : ℚ} (hm : 0 < μ) {S : Set Relative}
+/-- Select one date law from a countable list before choosing any
+depth. The selected class need not itself be measurable. -/
+theorem grid_through (A : Algorithm) {μ : ℚ} (hm : 0 < μ) {S : Set Relative}
     (pos : 0 < volume S)
-    (ordinary : ∀ x ∈ S, ∀ i j : Body, i ≠ j →
-      0 < separation (absolute μ (x 0) i) (absolute μ (x 0) j))
-    (cover : ∀ x ∈ S, Nearby μ x) : R16c := by
-  obtain ⟨f,onto⟩ := exists_surjective_nat (Anchor × ℕ × ℕ)
-  let classes := fun j => box (f j).1 ∩ {x | Ready μ (f j).2.1 (f j).2.2 x}
+    (D : ℕ → ℕ → ℚ) (positiveDate : ∀ b B, 0 < D b B)
+    (cover : ∀ x ∈ S, ∃ b C start, GridReady (D b) μ C start (flatten x)) :
+    ∃ b, GridThrough (D b) := by
+  obtain ⟨f,onto⟩ := exists_surjective_nat (Anchor × ℕ × ℕ × ℕ)
+  let classes := fun j => box (f j).1 ∩
+    {x | GridReady (D (f j).2.1) μ (f j).2.2.1 (f j).2.2.2 x}
   have sub : flatten '' S ⊆ ⋃ j, classes j := by
     rintro _ ⟨x,hx,rfl⟩
-    obtain ⟨C,start,works⟩ := ready hm (ordinary x hx) (cover x hx)
-    obtain ⟨j,hj⟩ := onto (fun i => ⌊flatten x i⌋,C,start)
+    obtain ⟨b,C,start,works⟩ := cover x hx
+    obtain ⟨j,hj⟩ := onto (fun i => ⌊flatten x i⌋,b,C,start)
     refine mem_iUnion.mpr ⟨j,?_⟩
     unfold classes
     rw [hj]
     exact ⟨fun i _ => ⟨Int.floor_le _,Int.lt_floor_add_one _⟩,works⟩
   obtain ⟨j,hj⟩ := budget (flatten_positive pos) classes sub
   let a := (f j).1
-  let C := (f j).2.1
+  let b := (f j).2.1
+  let C := (f j).2.2.1
   have positive := hj.trans_le (measure_mono inter_subset_right)
   have inside : classes j ⊆ box a := inter_subset_left
   have finite : volume (box a) ≠ ⊤ := by simp [box,cube,Real.volume_pi_Ico]
   obtain ⟨h,fix⟩ := fixed μ a
   obtain ⟨Q,paid⟩ := paid_search A h 9 2
-  refine ⟨μ,hm,a,positive.trans_le (measure_mono inside),volume.real (classes j),
+  refine ⟨b,μ,hm,a,positive.trans_le (measure_mono inside),volume.real (classes j),
     ((C+1:ℕ):ℝ)+1,1/(((C+1:ℕ):ℝ)+1),
     ENNReal.toReal_pos positive.ne' (measure_ne_top_of_subset inside finite),
     by positivity,by positivity,A,Q,?_⟩
-  filter_upwards [eventually_ge_atTop (f j).2.2] with B hB
+  filter_upwards [eventually_ge_atTop (f j).2.2.2] with B hB
   have side : ((2^B : ℕ):ℝ) * (1/2^B) = 1 := by push_cast; field_simp
   have fits : classes j ⊆ cube (origin a) (((2^B : ℕ):ℝ) * (1/2^B)) := by rwa [side]
   let good := fun z => ∀ y, embed y = z → embed y ∈ box a → dyadic B y →
-    Successful A Q μ (C+1) B y
+    Through A Q μ (((C+1:ℕ):ℝ)+1) (1/(((C+1:ℕ):ℝ)+1)) B y (D b B)
   have transfer (x) (hx : x ∈ classes j) (z) (near : ‖x-z‖ ≤ 1/2^B) : good z := by
-    rintro y rfl hy grid T ht p
+    rintro y rfl hy grid
+    apply interval_through (C := C+1) (positiveDate b B)
+    intro T ht p
     obtain ⟨apart,theory,cells⟩ := hx.2 B hB y grid near T ht p
     obtain ⟨c,run⟩ := paid B μ y T p (fix.promised hm hy grid apart theory)
     refine ⟨c,run,fun zero => ?_⟩
@@ -113,6 +118,16 @@ theorem of_horizons (A : Algorithm) {μ : ℚ} (hm : 0 < μ) {S : Set Relative}
   · intro y hy
     obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hy
     obtain ⟨mem,grid⟩ := (mem_mesh a B _).mp (Finset.mem_image.mpr ⟨i,Finset.mem_univ i,rfl⟩)
-    exact interval_of_checks (works i hi _ (embed_point a B i) mem grid)
+    exact works i hi _ (embed_point a B i) mem grid
+
+theorem of_horizons (A : Algorithm) {μ : ℚ} (hm : 0 < μ) {S : Set Relative}
+    (pos : 0 < volume S)
+    (ordinary : ∀ x ∈ S, ∀ i j : Body, i ≠ j →
+      0 < separation (absolute μ (x 0) i) (absolute μ (x 0) j))
+    (cover : ∀ x ∈ S, Nearby μ x) : R16c := by
+  obtain ⟨_,h⟩ := grid_through A hm pos (fun _ => horizon)
+    (fun _ _ => by unfold horizon; positivity)
+    (fun x hx => ⟨0,ready hm (ordinary x hx) (cover x hx)⟩)
+  exact h
 
 end ThreeBody.PredictionTarget

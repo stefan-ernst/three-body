@@ -15,7 +15,8 @@ has no parameters:
 ThreeBody.PredictionTarget.r16c : ThreeBody.PredictionTarget.R16c
 ```
 
-The verified horizon is `2^⌊B/5⌋`. [Version 8](#version-8-closing-the-proof)
+The verified horizon here is `2^⌊B/5⌋`; [TB-158](R16-cell-scale.md)
+extends it to `2^(B−b₀)`. [Version 8](#version-8-closing-the-proof)
 constructs the Newtonian normalization and integrates the binary trial
 implementation. The longer R16d horizon remains a paper result.
 

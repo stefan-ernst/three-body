@@ -1,6 +1,22 @@
-# R16-cell-scale · Inverse-mesh long maps
+# R16-cell-scale · Binary prediction at inverse-mesh time
 
-Version 1, 20 December 2026 · TB-153 · [contract](../scripts/contracts/CellScale.lean)
+Version 2, 20 December 2026 · TB-153, TB-158 ·
+[Version 1](https://github.com/stefan-ernst/three-body/blob/50b981c0685fad20a8dee3fdaf70f2420fcf0e88/research/R16-cell-scale.md) ·
+[Disk contract](../scripts/contracts/CellScale.lean) ·
+[Machine contract](../scripts/contracts/VerifiedGrid.lean)
+
+**Closed result.** [PredictionTarget.inverse_grid](../kam/Prediction.lean)
+proves the [R16c](R16c.md) binary guarantee through `2^(B−b₀)` for one
+fixed natural number `b₀`. Each extra bit of grid depth doubles the
+guaranteed horizon. The proof selects a positive rational `μ` for masses
+`(1,μ,μ)`, a half-open unit cube with integer corner in the 12 relative
+coordinates, a positive fraction, confinement and separation bounds,
+one machine and one polynomial. On **every** sufficiently fine full
+dyadic grid in this cube, at least that fraction of the `2^(12B)`
+distinct launches work for **all** signed rational dates in the closed
+interval and **all** precisions. The running time is polynomial in
+`B + bits(T) + p`, with joint Euclidean error at most `2⁻ᵖ` in the
+18 centered position and velocity coordinates. See [§4](#4-from-disks-to-the-binary-machine).
 
 **Question.** For the spatial tori of [R16-integration](R16-integration.md),
 can a physical launch error of order `1/L` support `L` signed cells
@@ -111,7 +127,7 @@ same mesh in the disk, enlarged zone and polynomial conclusions.
    chooses `q` before either signed patch radius. An ambient ball
    of order `1/L` would permit first-order reciprocal errors.
 
-## 3. Learner checks and boundary
+## 3. Learner checks
 
 For [R16-learn §§1,8](R16-learn.md) use `R=2^k+1`,
 `b=3n+2m+4` and `J=R·2^(2b)` as in [Cell.margins](../ThreeBody/CellVariation.lean).
@@ -125,14 +141,85 @@ index and duration. The extra factor four is inside the analytic
 domain. For `u=t⁴`, `t≥(n+1)²`, the precision condition holds;
 `log₂ J` grows only linearly in `n` with `k,m` fixed.
 
-This resolves the **long-map and common-polynomial** question. It
-does not assert a new binary running time. To transfer the horizon to
-the machine, instantiate the local coefficient, variation and jet
-interfaces on these disks, check the common schedule and transfer
-the constants to the grid. The all-real certificate of [R16e](R16e.md)
-also needs complex **physical launch** estimates. The already verified
-machine result remains [R16c](R16-integration.md) at `2^⌊B/5⌋`.
+## 4. From disks to the binary machine
 
-Reproduce with `lake build`, `lake env lean Play.lean` and
-`python3 scripts/audit_lean.py --claims main`. See the
-[source comparison](../PRIOR_WORK.md#tb-153--inverse-mesh-cells-and-the-complex-chord).
+**Two uses of a chart.** The [old proof](R16-integration.md) used
+one fixed patch width for both approximation and local estimates.
+Here the rephased chord supplies `Promise` before we construct the
+local charts. [physicalMargin](../ThreeBody/CellScalePhysical.lean)
+puts the scaled torus in the quarter box. Its cover then puts the
+actual mesh in the half box. For the local estimates take that mesh
+itself as the set of centers, tracking error zero, and the identity
+as retraction. For `D = 2^−(2n+m)` choose width `r = D/4`. The entire
+outer patch and the additional complex disk fit since
+
+`2r + 2^−(m+3(n−d)) ≤ D` for `n ≥ 3d+1`.
+
+[Tubular.localTubes](../ThreeBody/CellScaleLearner.lean) proves
+`Chart.Tubes` for every duration from every center. A width of this
+size does **not** qualify for `Chart.promise`'s fixed minimum.
+[Cell.learner_of_promise](../ThreeBody/CellVariation.lean) factors
+out exactly the part that needs only nonnegative width. It uses
+`RealFlow.motion` and the margins in §3 for the inflated starts and
+the full launch stencil, including the second variation price
+`R/ulp(b)² = J`. [Cell.local_jets](../ThreeBody/JetUniform.lean)
+uses the same tubes and signed step, with a single exponent `a` chosen
+before the setup, mesh and Taylor order.
+
+**Schedule.** Put `b₀ = m+d`, `n = d+(B−b₀)`. For large `B`, `m+n=B`
+and the physical duration is exactly `2^n/2^d = 2^(B−b₀)`. Flattening
+permutes the relative coordinates, so a grid displacement `≤ 2⁻ᴮ`
+meets §1 exactly. The rational centered launch casts to the required
+graph by `cast_center`. The initial separation check follows from
+`graph_transfer` once every reference gap exceeds `16·2⁻ᴮ`.
+
+Write `N = B + size(|num T|) + size(den T) + 1 + p + 1`.
+For every `t ≥ (N+4)²`, `n ≤ B` gives `(n+1)² ≤ t`. Use `u=t⁴`,
+training budget `t²`, and common degree and log-height `q(n+4u)`.
+Once `n ≥ max(81,25q(1),a,20m+10)` and `R ≤ 2ⁿ`,
+[cell_range](../ThreeBody/PredictionTubes.lean) bounds the budgets
+by `t⁹` and the jet bound `2^(a(n+1))` by `2ᵗ`. This proves
+`Uniform.Horizon` at the actual query, including either endpoint.
+The precision-zero cells also bound the accepted trajectory by
+uniqueness even if the first passing trial used another partition.
+
+**Uniformity and cost.** The [KAM proof](../kam/Prediction.lean)
+starts with the spatial family from the mixed Newtonian torsion limits.
+[grid_through](../ThreeBody/PredictionFamily.lean) selects a cube,
+offset, integer confinement price and onset together by a countable
+cover. One class has positive outer volume. Counting intersected cells
+at each depth gives the fraction on the full grid. The rows precede
+the dates. [interval_through](../ThreeBody/PredictionInterval.lean)
+uses the two endpoint calls and the precision-zero bounds at rational
+dates to get one ordinary motion with uniform bounds at every real time.
+
+The [compiled learner](../ThreeBody/BlockComplete.lean) reads the
+centered rational query only. `B`, the torus, phase, samples, setup
+and successful index are absent from the input. The fixed cube and
+mass bound the centered coordinate bit sizes linearly in `B`.
+[paid_search](../ThreeBody/PredictionCost.lean) charges TM2 steps for
+construction, checking, rejected trials and readout, plus input length
+and the sum of all candidate lengths through the same first hit.
+[full_inverse_grid](../kam/Prediction.lean) transfers this to the
+[ordinary-domain machine](R20i.md) by polynomial composition.
+
+This proof concerns individual rational queries. The [R16e](R16e.md)
+all-real cell certificate still needs complex physical launch estimates.
+[R16d](R16d.md)'s longer normal-form regime is a paper result, and
+the [R17](R17.md) shared time-rank argument has its own row selection.
+
+## 5. Reproduction
+
+Use the [pinned dependencies](R16-integration.md#reproduction):
+
+```sh
+lake build
+lake env lean Play.lean
+sh kam/fetch.sh
+lake -f lakefile.kam.toml build
+python3 scripts/audit_lean.py --claims main
+python3 scripts/audit_lean.py --lakefile lakefile.kam.toml --root kam --claims kam
+```
+
+See the comparisons for [the chord](../PRIOR_WORK.md#tb-153--inverse-mesh-cells-and-the-complex-chord)
+and [the machine](../PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).

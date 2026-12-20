@@ -113,25 +113,37 @@ def Result (μ h : ℚ) (k m n : ℕ) (q : Polynomial ℕ) (y : Relative) : Prop
   Tubular μ h k m n z ∧ Zones μ h k m n z ∧
   ∀ s ≥ (n+1)^2, Promise z flow n s k (q.eval (n+s)) (q.eval (n+s))
 
-theorem physical (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt ℝ K t)
+/-- TB-158. Reserve a quarter box for the torus itself. The cover of
+required starts then puts the exact mesh inside the half box required
+by the local variation and jet estimates. -/
+theorem physicalMargin (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt ℝ K t)
     (rank : ∀ t, Function.Injective (fderiv ℝ K t)) (period : PeriodOne K)
     (fibers : ∀ t u, K t = K u → ∃ j : Fin 5 → ℤ, u = t + fun i => (j i : ℝ))
-    (nr : Nonresonant w) (spin : 0 < moment (masses μ) (reference μ (K 0)) 2) :
+    (geometry : StaticGeometry μ K) :
     ∃ k : ℕ, ∀ d₀ : ℕ, ∃ d ≥ d₀, ∃ m ≥ max d k, ∃ q : Polynomial ℕ,
       q.natDegree ≤ 2 ∧ ∀ n ≥ 20*m+10, ∀ t y, ‖y-K t‖ ≤ 1/2^(m+n) →
-      ∀ σ : ℚ, |σ| = 1 → Result μ (σ/2^d) k m n q y := by
+      ∀ σ : ℚ, |σ| = 1 → Result μ (σ/2^d) k m n q y ∧
+        ∀ i ≤ 2^n, ‖scaled k (samples (masses μ) (σ/2^d) i (reference μ y))‖ ≤ 1/2 := by
   have apart (t : Five) : ∀ i j : Body, i ≠ j →
       0 < separation (absolute μ (K t 0) i) (absolute μ (K t 0) j) := by
     simpa using (turn t).apart 0 (mem_univ _)
   have image (k) := angles_periodic k hol apart rank period fibers
-  obtain ⟨J,D,P,ρ,a,ground,cal,test⟩ :=
-    (turn.static hm (image 0) period nr spin).geometry turn (image 0)
+  obtain ⟨J,D,P,ρ,a,ground,cal,test⟩ := geometry.geometry turn (image 0)
   obtain ⟨k₀,bd⟩ := angles_bound (image 0)
-  obtain ⟨k,hk,inside⟩ := ((eventually_ge_atTop (k₀+2)).and (angles_inside (image 0))).exists
-  have bound (t) : ‖reference μ (K t)‖ ≤ 2^k/2 := by
-    have big := pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (show k₀+1 ≤ k by omega)
-    rw [pow_succ] at big
+  let k := k₀+2
+  have quarter (t) : ‖reference μ (K t)‖ ≤ 2^k/4 := by
+    unfold k
+    rw [pow_add]
     linarith [bd t]
+  have bound (t) : ‖reference μ (K t)‖ ≤ 2^k/2 := by linarith [quarter t,norm_nonneg (reference μ (K t))]
+  have inside : ∀ u ∈ range (angles μ k K), ‖u‖ ≤ 1/4 := by
+    rintro _ ⟨t,rfl⟩
+    apply (pi_norm_le_iff_of_nonneg (by norm_num)).mpr
+    intro i
+    rw [angles,scaled,Real.norm_eq_abs,abs_div,abs_of_pos (by positivity : (0:ℝ) < 2^k),
+      div_le_iff₀ (by positivity),← Real.norm_eq_abs]
+    linarith [norm_le_pi_norm (reference μ (K t)) i,quarter t]
+  have hk : 2 ≤ k := by unfold k; omega
   refine ⟨k,fun d₀ => ?_⟩
   obtain ⟨b,safe⟩ := Cell.depth (masses μ)
     (show 1 ≤ (2:ℝ)^k+1 from le_add_of_nonneg_left (by positivity))
@@ -141,7 +153,7 @@ theorem physical (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt �
     obtain ⟨R,_,step⟩ := exactStep a turn cal ground (by omega) (ok σ unit) bound (mid σ unit)
     have c : Control μ (σ/2^d) K w J D P k ρ R :=
       ⟨a,turn,ground,cal,step,ok σ unit,by omega,bound⟩
-    exact c.ready hm hol period apart (image k) inside
+    exact c.ready hm hol period apart (image k) (fun u hu => (inside u hu).trans (by norm_num))
   obtain ⟨m,large,pos,neg⟩ := ((eventually_ge_atTop (max d k)).and
     ((sign 1 (by simp)).and (sign (-1) (by simp)))).exists
   obtain ⟨q,dq,fit⟩ := promise m
@@ -155,8 +167,28 @@ theorem physical (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt �
   have both := all n hn t y hy
   have tube := (both _ le_rfl).1
   have km := (le_max_right d k).trans large
-  exact ⟨tube.solve hn (ok σ unit) (fun _ _ => rfl),tube,tube.zones km hn,
-    fun s hs => fit hr km (ok σ unit) (both s hs).2⟩
+  refine ⟨⟨tube.solve hn (ok σ unit) (fun _ _ => rfl),tube,tube.zones km hn,
+    fun s hs => fit hr km (ok σ unit) (both s hs).2⟩,?_⟩
+  intro i hi
+  let v := samples (masses μ) (σ/2^d) i (reference μ y)
+  have chart := (both _ le_rfl).2
+  obtain ⟨u,hu,dist⟩ := chart.cover (scaled k v)
+    ⟨i,hi,v,by change ‖v-v‖ ≤ _; rw [sub_self,norm_zero]; exact (ulp_pos _).le,rfl⟩
+  exact (norm_le_norm_sub_add _ u).trans (by linarith [chart.small,inside _ hu])
+
+theorem physical (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt ℝ K t)
+    (rank : ∀ t, Function.Injective (fderiv ℝ K t)) (period : PeriodOne K)
+    (fibers : ∀ t u, K t = K u → ∃ j : Fin 5 → ℤ, u = t + fun i => (j i : ℝ))
+    (nr : Nonresonant w) (spin : 0 < moment (masses μ) (reference μ (K 0)) 2) :
+    ∃ k : ℕ, ∀ d₀ : ℕ, ∃ d ≥ d₀, ∃ m ≥ max d k, ∃ q : Polynomial ℕ,
+      q.natDegree ≤ 2 ∧ ∀ n ≥ 20*m+10, ∀ t y, ‖y-K t‖ ≤ 1/2^(m+n) →
+      ∀ σ : ℚ, |σ| = 1 → Result μ (σ/2^d) k m n q y := by
+  have image := angles_periodic (μ := μ) 0 hol (fun t => by
+    simpa using (turn t).apart 0 (mem_univ _)) rank period fibers
+  obtain ⟨k,h⟩ := physicalMargin hm turn hol rank period fibers (turn.static hm image period nr spin)
+  refine ⟨k,fun d₀ => ?_⟩
+  obtain ⟨d,hd,m,hm',q,dq,run⟩ := h d₀
+  exact ⟨d,hd,m,hm',q,dq,fun n hn t y hy σ unit => (run n hn t y hy σ unit).1⟩
 
 /-- Identify the nominal mesh with an ordinary solution in physical
 time. Off-graph probes instead solve the full polynomial lift. -/
