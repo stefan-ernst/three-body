@@ -16,10 +16,11 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-179 · Directional tides and signed rates.** [R20d-frame](research/R20d-frame.md)
-gives R20d's vertical metric on compact planar carriers of changing
-shape at zero spin, and through an inverse-spin horizon with uniform
-margins. Can the residual pair be controlled at fixed nonzero spin?
+**TB-179 · One rotating cycle.** [R20d-cycle](research/R20d-cycle.md)
+uses one bounded labelled return for R20d's vertical metric at all
+dates on the planar rotating eight near zero spin. At fixed nonzero
+spin the vertical response stays bounded. Can one replace exact
+recurrence by a short correction on a nonperiodic carrier?
 [Lean contract](scripts/contracts/TidalTilt.lean) ·
 [Comparison](PRIOR_WORK.md#tb-179--a-curvature-test-on-a-bounded-variation).
 

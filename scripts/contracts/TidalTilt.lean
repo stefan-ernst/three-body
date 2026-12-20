@@ -1,5 +1,6 @@
 import ThreeBody.TidalTilt
 import ThreeBody.TidalFrame
+import ThreeBody.TidalCycle
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
@@ -88,3 +89,62 @@ theorem one_step (F F' B : P →L[ℝ] E) (A W A' W' : E →L[ℝ] P) (U : E →
   rwa [scale] at bound
 
 end Review.TidalFrame
+
+namespace Review.TidalCycle
+open ThreeBody
+open scoped RealInnerProductSpace
+
+theorem slopes (x y z : ℝ) (hx : x < -0.223) (hy : 0.603 < y)
+    (hz : -0.062 < z) (hz' : z < -0.061) :
+    -6 < x⁻¹ ∧ -6 < y⁻¹ ∧ -18 < z⁻¹ ∧ z⁻¹ < -15 :=
+  TidalCycle.margins hx hy hz hz'
+
+variable {E P : Type*} [AddCommGroup E] [Module ℝ E]
+  [NormedAddCommGroup P] [InnerProductSpace ℝ P]
+
+-- At the marked phase the two independent measured responses give
+-- the complementary quadratic form in the limit of vanishing spin.
+theorem limit (ω : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (M : E →ₗ[ℝ] E)
+    (F B : P →ₗ[ℝ] E) (D : P →ₗ[ℝ] P)
+    (skew : ∀ x y, ω x y = -ω y x)
+    (dual : ∀ a b, ω (F a) (B b) = ⟪a,b⟫)
+    (turn : ∀ b, M (B b) = B b + F (D b)) (b : P) :
+    -ω (B b) (M (B b)) = ⟪D b,b⟫ :=
+  TidalCycle.shear ω M F B D skew dual turn b
+
+-- M and M' are the forward period maps at the two ends of a single
+-- signed step U. No inequality tying angular momentum to N is supplied.
+theorem weighted (ω : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (M M' U : E →ₗ[ℝ] E)
+    (F B : P →ₗ[ℝ] E) (A A' W W' : E →ₗ[ℝ] P) (c r R N : ℝ)
+    (hr : 0 < R) (hn : 1 ≤ N) (lo : -18 ≤ r) (hi : r ≤ -15)
+    (skew : ∀ x y, ω x y = -ω y x)
+    (cycle : ∀ x y, ω (M x) (M y) = ω x y)
+    (symp : ∀ x y, ω (U x) (U y) = ω x y)
+    (turn : ∀ x, M' (U x) = U (M x)) (pair : ∀ x, W' (U x) = W x)
+    (span : ∀ x, ∃ a b, x = F a + B b)
+    (read : ∀ a b, A (F a + B b) = a)
+    (transport : ∀ a, A' (U (F a)) = a)
+    (rows : ∀ a x, ω (F a) x = ⟪a, W x⟫)
+    (dual : ∀ b, W (B b) = b)
+    (forward : ∀ a, M (F a) = F (c • a + r • W (F a)))
+    (back : ∀ a, M (F (c • a - r • W (F a))) = F a)
+    (test : ∀ b, -6*‖b‖^2 ≤ -ω (B b) (M (B b)))
+    (bound : ∀ b, ‖A' (U (B b))‖ ≤ R/(64*N)*‖b‖) (x : E) (hx : x ≠ 0) :
+    let Q := -ω x (M x) + 32 * ‖W x‖^2
+    let Q' := -ω (U x) (M' (U x)) + 32 * ‖W' (U x)‖^2
+    Q' = Q ∧ 9*‖W x - W (F (A x))‖^2 + 14*‖W x‖^2 ≤ Q ∧
+      0 < ‖A x‖^2 + R^2*Q ∧
+      ‖A' (U x)‖^2 + R^2*Q' ≤ (1+1/(8*N)) * (‖A x‖^2 + R^2*Q) :=
+  by
+    refine ⟨TidalCycle.slide ω M M' U W W' symp turn pair x, ?_,
+      TidalCycle.certified ω M M' U F B A A' W W' c r R N hr hn lo hi skew cycle symp
+        turn pair span read transport rows dual forward back test bound x hx⟩
+    obtain ⟨a,b,rfl⟩ := span x
+    have h : W (F a + B b) - W (F (A (F a + B b))) = b := by
+      rw [read, map_add, dual, add_sub_cancel_left]
+    rw [h]
+    exact TidalCycle.lower (test b)
+      (TidalCycle.split ω M F B W c r skew cycle rows dual forward back a b)
+      (sq_nonneg _) (sq_nonneg _) lo hi
+
+end Review.TidalCycle

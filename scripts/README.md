@@ -80,8 +80,9 @@ oscillator, signed invariant and unavoidable loss for a form depending
 only on scalar tide, uniformly over equal subdivisions. It also checks
 the signed edge reconstruction from dyads, conserved pairing derivative
 and four-dimensional vertical gain under explicit frame and short-step
-hypotheses. The physical identifications and application to R20d are
-on paper.
+hypotheses. The sliding-cycle test checks slope margins, a conserved
+quadratic form, the residual lower bound and the weighted gain.
+The physical identifications and application to R20d are on paper.
 It checks [ScalarSamples](contracts/ScalarSamples.lean):
 fixed forward differences, shift selection and rounded correction under
 explicit derivative, polynomial and margin bounds. The R25 degree theorem,

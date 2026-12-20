@@ -183,6 +183,37 @@ estimate. The physical identification and analytic budgets are on
 paper. This removes the vertical metric hypothesis in the stated
 regime, not the planar one or the carrier search.
 
+**Third test, before formalization.** [Chenciner–Féjoz–Montgomery](https://www.ceremade.dauphine.fr/~fejoz/Articles/rotatingEights.pdf)
+derive the planar Hénon branch with a numerical nondegeneracy input.
+[Maissouradze Thm 7, Table 3 and §§12.2–4](https://arxiv.org/pdf/2612.29181)
+give a computer-assisted analytic branch at fixed period, angular
+momentum slopes per radian and the zero-spin return shear. The
+response programs use a short transition; symmetry gives the exact
+mixed zeros. [R16-tilt §5](research/R16-tilt.md) already derives
+ellipticity at pole 3. [PaperLib Floquet](research/proof-reuse.md)
+and [cmd/eulercheck](cmd/eulercheck) address iterates given a
+return or enclosure. The pin's angular conservation and spatial
+series do not provide a well-scaled quadratic form at a Jordan limit.
+
+Use a single bounded labelled return `M` starting at the current
+phase. Try `−Ω(x,Mx)+32|Wx|²` as a conserved charge controlling the
+complementary pair, then add the short tilt readout at date scale.
+Check the sign of the co-rotation, degeneracy at zero spin and
+access to the period without a future-state oracle. Stop at the
+bounded-period implication and its planar eight application.
+
+**Result.** [R20d-cycle](research/R20d-cycle.md) uses the one-period
+form at the current phase. Co-rotation is by the **negative** angle.
+The inverse horizontal slopes and the normal slope give strict slack
+for the residual pair, uniformly through zero spin. This goes beyond
+R16-tilt's spectral sign by constructing a conserved expression and
+a uniformly scaled date metric. [Lean](ThreeBody/TidalCycle.lean)
+checks the linear implication. The orbit is Maissouradze's external
+input; the application and local period refinement are on paper.
+It costs a bounded solve per probe, not the intervening revolutions.
+Neither poles on other branches nor a nonperiodic flow are inferred
+from this test.
+
 ## TB-176 · Polynomial amplitudes through resonances
 
 **Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)
