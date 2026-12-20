@@ -1539,6 +1539,8 @@ end
 #print axioms CellSpectrum.gate
 #print axioms CellSpectrum.pairing
 #print axioms CellSpectrum.reverse
+#print axioms CellSpectrum.primitive_eq
+#print axioms CellSpectrum.crossing
 #print axioms TimeShiftGrid.third
 #print axioms TimeShiftGrid.moment
 #print axioms StripGrid.charge

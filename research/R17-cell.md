@@ -1,6 +1,6 @@
 # R17-cell · Fit the frequencies before taking the phases
 
-Version 1 · 20 December 2026 · TB-173 · [Comparison](../PRIOR_WORK.md#tb-173--one-spectrum-for-a-whole-launch-cell)
+Version 1.1 · 20 December 2026 · TB-173 · [Comparison](../PRIOR_WORK.md#tb-173--one-spectrum-for-a-whole-launch-cell)
 · [Lean estimates](../ThreeBody/CellSpectrum.lean) · [Independent checks](../scripts/contracts/Spectrum.lean)
 
 At date `N²` a polynomial in launch alone needs degree `Ω(N)` on
@@ -373,6 +373,20 @@ divisions. There is no need to enumerate all joint branch patterns.
 Distinct labels coinciding in rate need not be merged. This gives
 a polynomial-size common program constructed by truncated convolutions.
 
+**Crossing a zero rate (v1.1).** Write `Jⱼ(λ,t)` for this guarded
+recurrence. Its derivative is `t^j exp(iλt)` on each branch and
+its value at zero time vanishes. Subtract the zero-rate integral:
+
+```
+|Jⱼ(λ,t) − t^(j+1)/(j+1)| ≤ |λ| |t|^(j+2).
+```
+
+Indeed `|exp(iλs)−1|≤|λs|` and `|s|≤|t|` along the signed interval.
+The [independent contract](../scripts/contracts/Spectrum.lean)
+checks the formula and this bound at every real rate and date.
+This is a bound on the *combined value*; the nonzero branch can
+still have large individual coefficients.
+
 At a rational address the rates are rational with polynomial bit
 length including the address. Nonzero inverses have this same
 property even near a crossing. Multiply the denominators of all
@@ -429,8 +443,9 @@ density bounds is used.
 The [Lean file](../ThreeBody/CellSpectrum.lean) and
 [independent contract](../scripts/contracts/Spectrum.lean) prove
 the weak-line inequality, the collected-row estimate with arbitrary
-real frequency functions on twelve offsets, and the pairing and
-inverse estimates from the two differential defects. R17c checks
+real frequency functions on twelve offsets, the pairing and
+inverse estimates from the two differential defects, and the exact
+signed primitive including its zero-rate limit. R17c checks
 the abstract operator refinement separately. The physical chart,
 uniform approximation, recovery of the strong labels, differential
 identification, passing search, bit cost and joint application are

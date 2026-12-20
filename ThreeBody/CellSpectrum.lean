@@ -3,6 +3,9 @@ module
 public import ThreeBody.MatchedRates
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
@@ -125,4 +128,82 @@ theorem reverse [FiniteDimensional ℂ E] {p q : E →L[ℂ] E}
       (mul_le_mul_of_nonneg_left (low x) hd)) hm).trans_eq (by ring))
 
 end Frame
+
+section Readout
+open Complex
+
+/-- The guarded primitive at a specialized angular rate. The constant
+of integration has label zero, including for negative dates. -/
+def primitive (w : ℝ) : ℕ → ℝ → ℂ
+  | 0, t => if w = 0 then t else (exp (I * w * t) - 1) / (I * w)
+  | j+1, t => if w = 0 then (t : ℂ)^(j+2) / (j+2) else
+      ((t : ℂ)^(j+1) * exp (I * w * t) - (j+1) * primitive w j t) / (I * w)
+
+private theorem atZero (w : ℝ) (j : ℕ) : primitive w j 0 = 0 := by
+  induction j with
+  | zero => simp [primitive]
+  | succ j ih => simp [primitive, ih]
+
+private theorem primitive_deriv (w : ℝ) (j : ℕ) (t : ℝ) :
+    HasDerivAt (primitive w j) ((t : ℂ)^j * exp (I * w * t)) t := by
+  have dt := (hasDerivAt_id' t).ofReal_comp
+  by_cases hw : w = 0
+  · subst w
+    have eq : primitive 0 j = fun x : ℝ => (x : ℂ)^(j+1) / (j+1) := by
+      funext x
+      cases j with
+      | zero => simp [primitive]
+      | succ j => simp [primitive, show (j:ℂ)+1+1 = j+2 by ring]
+    rw [eq]
+    apply ((dt.fun_pow (j+1)).div_const _).congr_deriv
+    simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, ofReal_one, ofReal_zero,
+      mul_one, mul_zero, zero_mul, exp_zero]
+    rw [div_eq_iff (by exact_mod_cast Nat.succ_ne_zero j : (j:ℂ)+1 ≠ 0)]
+    ring
+  have nz : I * w ≠ 0 := mul_ne_zero I_ne_zero (ofReal_ne_zero.mpr hw)
+  have de := (dt.const_mul (I * w)).cexp
+  induction j with
+  | zero =>
+    rw [show primitive w 0 = fun x : ℝ => (exp (I*w*x) - 1) / (I*w) by
+      funext x; simp [primitive, hw]]
+    apply ((de.sub_const 1).div_const _).congr_deriv
+    rw [div_eq_iff nz]
+    simp
+  | succ j ih =>
+    rw [show primitive w (j+1) = fun x : ℝ =>
+      ((x : ℂ)^(j+1) * exp (I*w*x) - (j+1) * primitive w j x) / (I*w) by
+        funext x; simp [primitive, hw]]
+    apply ((((dt.fun_pow (j+1)).fun_mul de).sub
+      (ih.const_mul ((j:ℂ)+1))).div_const _).congr_deriv
+    rw [div_eq_iff nz]
+    simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, ofReal_one]
+    ring
+
+theorem primitive_eq (w : ℝ) (j : ℕ) (t : ℝ) :
+    primitive w j t = ∫ x in (0:ℝ)..t, (x : ℂ)^j * exp (I * w * x) := by
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun x _ => primitive_deriv w j x) (Continuous.intervalIntegrable (by fun_prop) _ _),
+    atZero, sub_zero]
+
+/-- The *value* has a removable singularity, even when separate
+coefficients in the nonzero branch grow without bound. -/
+theorem crossing (w : ℝ) (j : ℕ) (t : ℝ) :
+    ‖primitive w j t - primitive 0 j t‖ ≤ |w| * |t|^(j+2) := by
+  rw [primitive_eq, primitive_eq, ← intervalIntegral.integral_sub
+    (Continuous.intervalIntegrable (by fun_prop) _ _)
+    (Continuous.intervalIntegrable (by fun_prop) _ _)]
+  refine (intervalIntegral.norm_integral_le_of_norm_le_const
+    (C := |t|^j * (|w| * |t|)) ?_).trans_eq (by rw [sub_zero]; ring)
+  intro x hx
+  have ht : |x| ≤ |t| := abs_le.mpr (uIcc_subset_Icc
+    (show (0:ℝ) ∈ Icc (-|t|) |t| from ⟨neg_nonpos.mpr (abs_nonneg _), abs_nonneg _⟩)
+    (abs_le.mp le_rfl) (uIoc_subset_uIcc hx))
+  rw [ofReal_zero, mul_zero, zero_mul, exp_zero, ← mul_sub, mul_assoc,
+    ← ofReal_mul, norm_mul, norm_pow, norm_real, Real.norm_eq_abs]
+  refine mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) ht _) ?_ (norm_nonneg _) (by positivity)
+  refine Real.norm_exp_I_mul_ofReal_sub_one_le.trans ?_
+  rw [Real.norm_eq_abs, abs_mul]
+  exact mul_le_mul_of_nonneg_left ht (abs_nonneg _)
+
+end Readout
 end ThreeBody.CellSpectrum

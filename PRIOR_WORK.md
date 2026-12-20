@@ -55,6 +55,14 @@ learn the frequencies *as functions of launch* through `H=2^(2B)`?
   action shear, products at unrelated phases, exact resonances in
   refinement, and selection on the *same* cells as the degree bound.
 
+**Readout contract.** In Mathlib v4.36.0,
+[`integral_exp_mul_complex`](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean)
+requires a nonzero divisor and treats degree zero. Check the two
+branches of R17c §3 for every time degree by differentiating the
+recursion and applying `intervalIntegral.integral_eq_sub_of_hasDerivAt`.
+Bound the difference from the zero branch inside the integral using
+`Real.norm_exp_I_mul_ofReal_sub_one_le`; this requires no gap.
+
 **Result.** [R17-cell](research/R17-cell.md) gives a paper construction
 through `N²` with one precision-independent seed, using the physical
 five-tori of [R16-kam](research/R16-kam.md) and the [R16d](research/R16d.md)
@@ -64,7 +72,7 @@ even though the passive extension need not be symplectic. R17c's
 primitive divisions are specialized at rational addresses; for oracles
 reserve half the launch tolerance and compare two contractions with
 the *same* rounded seed. The TB-159 degree obstruction remains on
-these cells. Lean checks [three reductions](scripts/contracts/Spectrum.lean),
+these cells. Lean checks [four reductions](scripts/contracts/Spectrum.lean),
 not the grid or bit theorem. The high-order readout still branches
 on zero rates; it is not a list of polynomial amplitudes at all orders.
 

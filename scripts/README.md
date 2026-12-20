@@ -116,7 +116,9 @@ The physical disk estimates, discovery and bit bounds are on paper.
 For TB-173 it checks the weak-line estimate, a collected row at arbitrary
 real cell addresses and signed dates with five address-dependent rates,
 and the inverse test from two differential defects and the initial
-pairing. Common-label discovery and the physical cell theorem are on paper.
+pairing. It also checks the guarded primitive against the signed integral
+and bounds its difference from the zero-rate value. Common-label
+discovery and the physical cell theorem are on paper.
 [Lambert](contracts/Lambert.lean) tests R23's obstruction in Cartesian
 positions and mass-weighted velocities against `Review.newton`'s equations.
 It passes the physical short-arc jets and the complex slice comparison as

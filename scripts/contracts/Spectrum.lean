@@ -220,4 +220,35 @@ theorem cell_inverse {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
   exact ThreeBody.CellSpectrum.reverse hp hq
     (ThreeBody.CellSpectrum.pairing hm he init rows t ht) margin
 
+/- Specify the recurrence independently, testing zero once before
+the recursive divisions. The reference integral is signed. -/
+section
+open Complex
+
+private def divided (v t : ℂ) : ℕ → ℂ
+  | 0 => (exp (v*t) - 1) / v
+  | j+1 => (t^(j+1) * exp (v*t) - (j+1) * divided v t j) / v
+
+theorem cell_primitive (w t : ℝ) (j : ℕ) :
+    let value := if w = 0 then (t:ℂ)^(j+1) / (j+1) else divided (I*w) t j
+    value = (∫ x in (0:ℝ)..t, (x:ℂ)^j * exp (I * w * x)) ∧
+      ‖value - (t:ℂ)^(j+1) / (j+1)‖ ≤ |w| * |t|^(j+2) := by
+  have zero (n : ℕ) : ThreeBody.CellSpectrum.primitive 0 n t = (t:ℂ)^(n+1) / (n+1) := by
+    cases n with
+    | zero => simp [ThreeBody.CellSpectrum.primitive]
+    | succ n => simp [ThreeBody.CellSpectrum.primitive, add_assoc, one_add_one_eq_two]
+  have eq : ThreeBody.CellSpectrum.primitive w j t =
+      if w = 0 then (t:ℂ)^(j+1) / (j+1) else divided (I*w) t j := by
+    split
+    · subst w; exact zero j
+    · next hw =>
+        induction j with
+        | zero => simp [ThreeBody.CellSpectrum.primitive, divided, hw]
+        | succ j ih => simp [ThreeBody.CellSpectrum.primitive, divided, hw, ih]
+  dsimp only
+  rw [← eq]
+  exact ⟨ThreeBody.CellSpectrum.primitive_eq w j t,
+    by rw [← zero]; exact ThreeBody.CellSpectrum.crossing w j t⟩
+
+end
 end Review
