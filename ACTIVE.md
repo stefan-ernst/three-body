@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-148 · Arbitrarily close encounters.** [R16-close](research/R16-close.md)
+gives polynomial promise prediction on paper for a positive spatial
+volume with inner gap at least `c/H²` through each horizon `H≥1`
+but infimum zero. Can [R16-close-V](research/R16-close.md#7-what-an-independent-ordinary-check-costs)
+exclude earlier collisions without checking every cell?
+[Lean reductions](ThreeBody/BinaryClearance.lean) ·
+[Comparison](PRIOR_WORK.md#tb-148--predicting-through-arbitrarily-small-binary-gaps).
+
 **TB-153 · Inverse-mesh time.** [R16-cell-scale](research/R16-cell-scale.md)
 proves the signed long maps and common polynomial through `2^(B−b₀)`
 near a physical five-torus. Can the local learner and jet estimates
