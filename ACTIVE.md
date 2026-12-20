@@ -31,11 +31,19 @@ Can complex physical launch bounds give one certificate per closed cell?
 [Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
 
+**TB-162 · Spatial triangles.** [R17e](research/R17e.md) handles
+the radial/vertical 1:1 on open launch cones with nonzero quartic
+splitting. On paper the horizon is `exp(a/√e)` on a mass conic and
+`exp(a e^(−1/4))` for a dense set of fixed rational stable triples.
+What replaces the slow divisor estimate near zero splitting?
+[Lean estimates](ThreeBody/TriangleSpectrum.lean) ·
+[Comparison](PRIOR_WORK.md#tb-162--the-radial-and-vertical-resonance-at-a-rotating-triangle).
+
 **TB-161 · Clocks from the force.** [R17d](research/R17d.md) derives
 all-precision interval lists on paper through `exp(a/e)` at small
 isosceles deviations `e`, including equal masses. No orbit fit or
-torus is supplied. Can the [elliptic criterion](research/R17d.md#7-what-transfers-beyond-this-symmetry)
-handle the resonances of a spatial rotation reduction?
+torus is supplied. See R17e for a resonant extension of the
+[elliptic criterion](research/R17d.md#7-what-transfers-beyond-this-symmetry).
 [Lean estimates](ThreeBody/KickSpectrum.lean) ·
 [Comparison](PRIOR_WORK.md#tb-161--a-launch-jet-instead-of-a-nearby-torus).
 
