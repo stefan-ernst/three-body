@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-176 · One scalar list for a closed cell.** [R17-cell-A](research/R17-cell-amplitudes.md)
+removes frequency tests at readout through `|t|≤N²` on paper. Five
+phase laws and polynomial amplitudes suffice across the cell at every
+precision. On the same cells R25a recovers the state through `N²/2`.
+Can the seed itself be learned from one component's moments?
+[Lean checks](scripts/contracts/PhaseAmplitude.lean) ·
+[Comparison](PRIOR_WORK.md#tb-176--polynomial-amplitudes-through-resonances).
+
 **TB-174 · Fixed samples of one component.** [R25a](research/R25a.md)
 uses energy, spin and a fixed stencil of one light body's position
 to recover all 18 entries at every signed inverse-mesh date on a
