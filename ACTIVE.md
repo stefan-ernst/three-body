@@ -23,6 +23,13 @@ use the new restart balls to reach this horizon on the grid?
 [Lean](ThreeBody/CellScalePhysical.lean) · [Contract](scripts/contracts/CellScale.lean) ·
 [Comparison](PRIOR_WORK.md#tb-153--inverse-mesh-cells-and-the-complex-chord).
 
+**TB-160 · One spectrum for all precisions.** [R17c](research/R17c.md)
+uses the exact force to refine a checked coarse spectrum on the whole
+interval. On paper the short-window distance now depends on the horizon
+alone. Can recurrent launches outside that domain supply a passing
+frame cheaply? [Lean reductions](ThreeBody/RateRefinement.lean) ·
+[Comparison](PRIOR_WORK.md#tb-160--refine-a-single-coarse-spectrum).
+
 **TB-150 · Equal masses near the figure eight.** [R16-eight](research/R16-eight.md)
 gives a paper proof of polynomial prediction on a fixed positive-volume
 set of nonperiodic planar launches and on a positive fraction of exact
@@ -35,8 +42,8 @@ launches? [Lean reductions](ThreeBody/EightSuspension.lean) ·
 recovers a separate label per term for all 18 coordinates on paper.
 Near physical five-tori two finite moments per frequency cell suffice;
 integrating squared defects checks the interval despite close fitted
-rates. Can we avoid paying for the full window at very high precision
-on longer horizons? [Lean reductions](ThreeBody/MatchedRates.lean) ·
+rates. R17c removes the precision cutoff on longer horizons.
+[Lean reductions](ThreeBody/MatchedRates.lean) ·
 [Comparison](PRIOR_WORK.md#tb-147--recover-matched-frequency-labels-from-launch).
 
 **TB-146 · Two libraries for the same dates.** [R17a](research/R17a.md)

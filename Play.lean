@@ -126,6 +126,7 @@ import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
 import ThreeBody.PairedCurves
 import ThreeBody.MatchedRates
+import ThreeBody.RateRefinement
 import ThreeBody.TimeShiftGrid
 import ThreeBody.Lambert
 import ThreeBody.Synchronized
@@ -1440,6 +1441,12 @@ end
 #print axioms MatchedRates.uniform
 #print axioms MatchedRates.verify
 #print axioms MatchedRates.matched
+#print axioms RateRefinement.bound
+#print axioms RateRefinement.integral_iff
+#print axioms RateRefinement.refine_disk
+#print axioms RateRefinement.refine_frame
+#print axioms RateRefinement.snap
+#print axioms RateRefinement.sums
 #print axioms TimeShiftGrid.third
 #print axioms TimeShiftGrid.moment
 #print axioms LambertJet.witness

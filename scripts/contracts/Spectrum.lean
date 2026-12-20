@@ -2,6 +2,7 @@ import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
 import ThreeBody.PairedCurves
 import ThreeBody.MatchedRates
+import ThreeBody.RateRefinement
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -140,5 +141,51 @@ theorem energy_frame {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Comp
     (test : 2*M*(M*δ + H*(ε*r + M*(η+C*r^2))) < r) :
     ∀ t ∈ Icc 0 H, ‖e t‖ < r :=
   ThreeBody.MatchedRates.verify ht hr hm he hd hc ce dq de init ep eq inv adj defect rem test
+
+/- R17c. The primitive J and multiplication operators act on one complex
+path space. The contract asks for the integral equation itself and for
+the actual Taylor polynomial of each finite iterate. -/
+private def pass {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (P Q J A : E →L[ℂ] E) (b : E) (N : ℂ × E → E) : ℕ → ℂ → E
+  | 0, _ => 0
+  | n+1, z =>
+    let v := pass P Q J A b N n z
+    z • ((1-P*Q) v + P (b + J (A v + Q (N (z,v)))))
+
+theorem refine_spectrum {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] {P Q J A : E →L[ℂ] E} {b : E} {N : ℂ × E → E}
+    {R d M H ε δ B : ℝ} (hr : 0 < R) (inj : Function.Injective P)
+    (hd : ‖1-P*Q‖ ≤ d) (hp : ‖P‖ ≤ M) (hq : ‖Q‖ ≤ M)
+    (hj : ‖J‖ ≤ H) (ha : ‖A‖ ≤ ε) (hb : ‖b‖ ≤ M*δ)
+    (hn : ∀ u : ℂ × E, ‖u.1‖ ≤ 2 → ‖u.2‖ ≤ 4*R →
+      DifferentiableAt ℂ N u ∧ ‖N u‖ ≤ B)
+    (test : 2*(d*(4*R) + M*(M*δ + H*(ε*(4*R)+M*B))) ≤ R/4) :
+    ∃ e : E, ‖e‖ ≤ R ∧ Q e = b + J (A e + Q (N (1,e))) ∧
+      ∀ n : ℕ, ‖(∑ j ∈ Finset.range n,
+        (j.factorial : ℂ)⁻¹ • iteratedDeriv j (pass P Q J A b N n) 0) - e‖ ≤ 3*R/2^n := by
+  obtain ⟨e,he,eq,acc⟩ :=
+    ThreeBody.RateRefinement.refine_frame hr inj hd hp hq hj ha hb hn test
+  refine ⟨e,he,eq,fun n => ?_⟩
+  have same : pass P Q J A b N n = ThreeBody.RateRefinement.stage
+      (ThreeBody.RateRefinement.update (1-P*Q) P Q J A b N) n := by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      funext z
+      rw [pass, ThreeBody.RateRefinement.stage, ih]
+      rfl
+  rw [same]
+  exact acc n
+
+theorem cubic_error {v u : ℂ} {a : ℝ} (hv : ‖v‖ ≤ a) (hu : ‖u‖ ≤ a) (ha : a ≤ 1)
+    {j : ℕ} (hj : j ≤ 2) :
+    ‖v^j * (Complex.exp u - ∑ k ∈ Finset.range (4-j), u^k / k.factorial)‖ ≤ 2*a^4 :=
+  ThreeBody.RateRefinement.snap hv hu ha hj
+
+theorem rate_count {r m L : ℕ} (g : Fin r → ℚ) (s : Finset ℚ)
+    (rep : ∀ x ∈ s, ∃ k : Fin m → Fin r → ℤ,
+      (∀ i j, |k i j| ≤ L) ∧ x = ∑ i, ∑ j, (k i j : ℚ)*g j) :
+    s.card ≤ (2*m*L+1)^r :=
+  ThreeBody.RateRefinement.sums g s rep
 
 end Review
