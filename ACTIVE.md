@@ -32,6 +32,13 @@ Do polynomial variations alone suffice for a rational launch?
 [Lean contract](scripts/contracts/SectionClock.lean) ·
 [Comparison](PRIOR_WORK.md#tb-151--a-clock-on-the-rotation-quotient).
 
+**TB-173 · Five frequencies for a closed cell.** [R17-cell](research/R17-cell.md)
+reaches `|T|≤N²` on paper with one record for all addresses and
+precisions on a positive fraction of a planetary grid. Interpolate
+rates before taking phases. The same cells have the TB-159 lower bound.
+[Lean estimates](scripts/contracts/Spectrum.lean) ·
+[Comparison](PRIOR_WORK.md#tb-173--one-spectrum-for-a-whole-launch-cell).
+
 **TB-159 · Degree beyond inverse-mesh time.** [R16-cell-degree](research/R16-cell-degree.md)
 proves `d+1 ≥ c|T|/2^B` for one polynomial in launch coordinates at
 one signed date, even on a globally ordinary arc inside each selected
