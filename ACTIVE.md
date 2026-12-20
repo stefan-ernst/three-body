@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-146 · Two libraries for the same dates.** [R17a](research/R17a.md)
+uses arithmetic tensor geometry to bound the combined widths of two
+different pairings on changing-shape rational launches. The omitted
+pairing compresses the chosen Fourier line. Can we find matching labels
+from launch for the whole signal? [Finite Lean estimates](ThreeBody/PairedCurves.lean) ·
+[Paper inputs](research/R17a.md#5-scope-and-next-test) ·
+[Comparison](PRIOR_WORK.md#tb-146--two-competing-endpoint-libraries).
+
 **TB-145 · One evolving variable.** [R28](research/R28.md) rules out
 finite mixtures of first-order scalar rational equations and arbitrary
 linear systems for one component at generic spatial launches, on paper.
