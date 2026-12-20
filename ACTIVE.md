@@ -48,11 +48,20 @@ rational inverse (TB-177) and charges the scalar calls separately.
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
+**TB-199 · Precision at every date.** [R29-F](research/R29-F.md)
+gives separate thresholds for all three pair distances on the bounded
+launch family, conditional on DAM and the paper estimates. Between
+the all-date algorithm and one-date PSPACE-hardness bounds there is
+at most one undecided binary precision per pair. Can we locate the
+threshold before the exceptional impulse?
+[Contracts](scripts/contracts/EncounterAudit.lean) ·
+[Comparison](PRIOR_WORK.md#tb-199--uniform-distance-precision).
+
 **TB-183 · One distance before the encounter.** [R29-E](research/R29-E.md)
 uses the central field's effect on a velocity rotation. Under DAM's
 estimates one predetermined date gives adjacent easy and PSPACE-hard
 precisions on the same launch. The fine request becomes easy halfway
-closer to alignment. How much precision is cheap at **every** date?
+closer to alignment.
 [Contract](scripts/contracts/EncounterAudit.lean) ·
 [Comparison](PRIOR_WORK.md#tb-183--one-date-on-the-incoming-arc).
 
