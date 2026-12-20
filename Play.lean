@@ -1,6 +1,7 @@
 module
 
 import ThreeBody.BinaryClearance
+import ThreeBody.LunarGrid
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
 import ThreeBody.BlockReplay
@@ -228,6 +229,7 @@ open ThreeBody
 #print axioms Split.join
 
 #print axioms PredictionTarget.wide_node_fraction
+#print axioms PredictionTarget.Lunar.machine
 #print axioms EndpointCell.reciprocal
 #print axioms EndpointCell.unshear
 #print axioms EndpointCell.inverse_gain

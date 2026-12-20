@@ -87,16 +87,14 @@ private theorem same_first {q : Query} {i j : ℕ}
 
 /-- One polynomial chosen before depth and query. The independent
 time and cumulative length proofs must refer to the same stopping index. -/
-theorem paid_search (A : Algorithm) (h r d : ℕ) :
-    ∃ Q : ℕ[X], ∀ (B : ℕ) (μ : ℚ) (y : Launch) (T : ℚ) (p : ℕ),
-      Uniform.Promised r d (height h B) (query μ y T p) →
-      ∃ c, Paid A Q B μ y T p c := by
+theorem paid_query (A : Algorithm) (h r d : ℕ) :
+    ∃ Q : ℕ[X], ∀ (B : ℕ) (q : Query), Uniform.Promised r d (height h B) q →
+      ∃ c, PaidQuery A Q B q c := by
   obtain ⟨P,machine⟩ := A.engine.compose A.implements r d
   obtain ⟨W,wire⟩ := Binary.written r d
   let R := P + (22*(4*X+7)+(X+1)) + W
   refine ⟨R.comp (3*X+C (5*h+4)),?_⟩
-  intro B μ y T p good
-  let q := query μ y T p
+  intro B q good
   let N := Uniform.inputSize (height h B) q
   obtain ⟨j,res,run⟩ := machine _ q good
   obtain ⟨k,other,_,bytes⟩ := wire _ q good
@@ -110,8 +108,15 @@ theorem paid_search (A : Algorithm) (h r d : ℕ) :
     omega
   apply le_trans _ (Binary.Engine.monotone R size)
   have input : Binary.query.len q ≤ 22*(4*N+7)+(N+1) :=
-    (Binary.query_len good.bits).trans (Nat.add_le_add_left (by unfold N Uniform.inputSize q; omega) _)
+     (Binary.query_len good.bits).trans (Nat.add_le_add_left (by unfold N Uniform.inputSize; omega) _)
   simp only [R,eval_add,eval_mul,eval_ofNat,eval_X,eval_one]
   exact Nat.add_le_add (Nat.add_le_add le_rfl input) bytes
+
+theorem paid_search (A : Algorithm) (h r d : ℕ) :
+    ∃ Q : ℕ[X], ∀ (B : ℕ) (μ : ℚ) (y : Launch) (T : ℚ) (p : ℕ),
+      Uniform.Promised r d (height h B) (query μ y T p) →
+      ∃ c, Paid A Q B μ y T p c := by
+  obtain ⟨Q,run⟩ := paid_query A h r d
+  exact ⟨Q,fun B μ y T p => run B (query μ y T p)⟩
 
 end ThreeBody.PredictionTarget

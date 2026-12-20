@@ -52,32 +52,28 @@ theorem Tubular.localTubes (tube : Tubular μ h k m n z)
 
 /-- The scheduler needs one choice of constants before the precision,
 time sign and launch. The horizon witness is mathematical only. -/
-theorem training (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
+theorem training_input (mass : Body → ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
     (Q : Polynomial ℕ) (deg : Q.natDegree ≤ 2) :
     let R := (2:ℝ)^k+1
-    ∃ C N : ℕ, ∀ n ≥ N, ∀ B ≥ n, ∀ q : Query, q.m = masses μ →
+    ∃ C N : ℕ, ∀ n ≥ N, ∀ B ≥ n, ∀ q : Query, q.m = mass →
       (∀ i j, i ≠ j → 0 < q.square i j) →
       |q.T| ≤ (2:ℚ)^n/2^d → Cell.Safe q.m (q.σ/2^d) R →
       ∀ (z : ℕ → Z) (flow : ℕ → Z → Z) (r : ℝ) (G : Set Z) (φ : ℕ → Chart.CZ → Chart.CZ),
       0 ≤ r → RealFlow q.m (q.σ/2^d) (graph q.input.p q.input.v) n z flow →
-      Chart.Tubes m d k n r 0 z flow G φ →
+      ∀ ρ ≤ Chart.clearance m d n, Chart.Tubes m d k n r ρ z flow G φ →
       (∀ s ≥ (n+1)^2, Promise z flow n s k (Q.eval (n+s)) (Q.eval (n+s))) →
       Admissible B C q ∧ ∀ t ≥ (Uniform.inputSize B q + 4)^2,
         Trained (Cell.setup n (t^4) d k (Q.eval (n+4*t^4))) q t := by
   intro R
   have hr : 1 ≤ R := le_add_of_nonneg_left (by positivity)
-  obtain ⟨a,jets⟩ := Cell.local_jets (masses μ) m d R hr
+  obtain ⟨a,jets⟩ := Cell.local_jets mass m d R hr
   obtain ⟨C,hC⟩ := exists_nat_gt R
   obtain ⟨threshold,ready⟩ := Uniform.threshold 9
   refine ⟨C,20*m+10+a+C+81+25*Q.eval 1+threshold,?_⟩
-  intro n big B hB q mass apart date safe z flow r G φ width real tubes promise
+  intro n big B hB q eq apart date safe z flow r G φ width real ρ clear tubes promise
   have hn : 20*m+10 ≤ n := by omega
   have cap : R ≤ 2^n := hC.le.trans (by exact_mod_cast
     (show C ≤ 2^n from (show C ≤ n by omega).trans Nat.lt_two_pow_self.le))
-  have clear : 0 ≤ Chart.clearance m d n := by
-    have := Chart.horizon_pos d n
-    unfold Chart.clearance
-    positivity
   have motion (t : ℕ) (ht : (n+1)^2 ≤ 2*t^4) (b : ℕ) :
       Cell.Motion (Cell.setup n (t^4) d k b) q z flow R :=
     RealFlow.motion (c := Cell.setup n (t^4) d k b) real tubes width clear hd hn ht safe le_rfl
@@ -93,7 +89,7 @@ theorem training (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
     have mo := motion t hu b
     obtain ⟨analytic,variation⟩ := Cell.learner_of_promise hd hn hu (t^2) le_rfl cap safe mo
       width clear tubes (promise _ (by change (n+1)^2 ≤ 4*t^4; omega))
-    have localData := jets c rfl hd hn le_rfl q mass apart safe z flow mo r width 0 clear G φ
+    have localData := jets c rfl hd hn le_rfl q eq apart safe z flow mo r width ρ clear G φ
       tubes (Cell.loss m n R) (t^2)
     have range := cell_range (a := a) (k := k) deg (by omega) (by omega)
       hd hn (by omega) (by omega) scale hr cap (by positivity) le_rfl q z flow
@@ -115,6 +111,25 @@ theorem training (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
     intro i hi
     obtain ⟨w,start,stop,eq⟩ := mo.at_mesh i hi
     exact ⟨w,start,stop,fun s hs => ⟨(eq s hs).1.trans hC.le,(eq s hs).2⟩⟩
+
+theorem training (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
+    (Q : Polynomial ℕ) (deg : Q.natDegree ≤ 2) :
+    let R := (2:ℝ)^k+1
+    ∃ C N : ℕ, ∀ n ≥ N, ∀ B ≥ n, ∀ q : Query, q.m = masses μ →
+      (∀ i j, i ≠ j → 0 < q.square i j) →
+      |q.T| ≤ (2:ℚ)^n/2^d → Cell.Safe q.m (q.σ/2^d) R →
+      ∀ (z : ℕ → Z) (flow : ℕ → Z → Z) (r : ℝ) (G : Set Z) (φ : ℕ → Chart.CZ → Chart.CZ),
+      0 ≤ r → RealFlow q.m (q.σ/2^d) (graph q.input.p q.input.v) n z flow →
+      Chart.Tubes m d k n r 0 z flow G φ →
+      (∀ s ≥ (n+1)^2, Promise z flow n s k (Q.eval (n+s)) (Q.eval (n+s))) →
+      Admissible B C q ∧ ∀ t ≥ (Uniform.inputSize B q + 4)^2,
+        Trained (Cell.setup n (t^4) d k (Q.eval (n+4*t^4))) q t := by
+  obtain ⟨C,N,h⟩ := training_input (masses μ) k d m hd hk Q deg
+  refine ⟨C,N,fun n hn B hB q eq a t s z f r G φ w real =>
+    h n hn B hB q eq a t s z f r G φ w real 0 ?_⟩
+  have := Chart.horizon_pos d n
+  unfold Chart.clearance
+  positivity
 
 theorem learner (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
     (Q : Polynomial ℕ) (deg : Q.natDegree ≤ 2) :
