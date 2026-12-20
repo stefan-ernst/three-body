@@ -1,6 +1,6 @@
 # R28-grid · How short can an exact formula be on a fast row?
 
-Version 1 · 20 December 2026 · TB-154 · [Register](../RESEARCH.md) ·
+[Version 1](https://github.com/stefan-ernst/three-body/blob/1302074e7e40d8c46ab2116f6d3472053f523877/research/R28-grid.md) · 20 December 2026 · TB-154 · [Register](../RESEARCH.md) ·
 [Comparison](../PRIOR_WORK.md#tb-154--exact-formats-on-fast-rational-rows) ·
 [Independent contract](../scripts/contracts/FormatRows.lean)
 
