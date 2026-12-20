@@ -16,6 +16,22 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-151 · Time shear.** [R16x](research/R16x.md) derives polynomial
+endpoint cost on paper from one short transverse metric test and a
+positive circle clock on a reduced Lagrangian carrier. Physical (J)
+then amounts to a polylog bound on one elapsed-time derivative.
+Do polynomial variations alone suffice for a rational launch?
+[Lean contract](scripts/contracts/SectionClock.lean) ·
+[Comparison](PRIOR_WORK.md#tb-151--a-clock-on-the-rotation-quotient).
+
+**TB-159 · Degree beyond inverse-mesh time.** [R16-cell-degree](research/R16-cell-degree.md)
+proves `d+1 ≥ c|T|/2^B` for one polynomial in launch coordinates at
+one signed date, even on a globally ordinary arc inside each selected
+cell. The same indices support the binary corner machine and TB-156
+training. The bound concerns degree, not single-query work.
+[Contract](scripts/contracts/CellDegree.lean) ·
+[Comparison](PRIOR_WORK.md#tb-159--degree-on-the-same-inverse-mesh-cells).
+
 **TB-149 · Arbitrary rational masses.** [R16-lunar](research/R16-lunar.md)
 gives a positive fraction of every fine spatial grid in a fixed box
 for each positive rational mass triple, including equal masses.

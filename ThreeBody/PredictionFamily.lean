@@ -66,6 +66,42 @@ private theorem ready {μ : ℚ} (hm : 0 < μ) {x : Relative}
   rw [div_eq_mul_one_div]
   exact mul_le_mul_of_nonneg_left near hl.le
 
+/-- The program and its polynomial are fixed before selecting any grid
+points. This also applies when another property restricts that selection. -/
+theorem ready_input (A : Algorithm) (mass : Body → ℚ) (center : Launch → Fin 2 → Points)
+    (a : Anchor) (sizes : ∃ h : ℕ, ∀ B y, embed y ∈ box a → dyadic B y →
+      ∀ T p, let q : Query := ⟨mass,center y 0,center y 1,T,p⟩
+      (∀ i j, i ≠ j → 0 < q.square i j) →
+      (∀ t, (Uniform.inputSize B q+4)^2 ≤ t → Uniform.Horizon q 9 t) →
+      Uniform.Promised 9 2 (height h B) q) :
+    ∃ Q : Polynomial ℕ, ∀ {D : ℕ → ℚ} {C start : ℕ} {x : Space},
+      InputReady D mass center C start x → ∀ B ≥ start, 0 < D B →
+      ∀ y, embed y ∈ box a → dyadic B y → ‖x-embed y‖ ≤ 1/2^B →
+        ThroughInput A Q mass (((C+1:ℕ):ℝ)+1) (1/(((C+1:ℕ):ℝ)+1)) B
+          (center y 0) (center y 1) (D B) := by
+  obtain ⟨h,fix⟩ := sizes
+  obtain ⟨Q,paid⟩ := paid_query A h 9 2
+  refine ⟨Q,?_⟩
+  intro D C start x ready B hB date y hy grid near
+  apply interval_input (C := C+1) date
+  intro T ht p
+  obtain ⟨apart,theory,cells⟩ := ready B hB y grid near T ht p
+  let q : Query := ⟨mass,center y 0,center y 1,T,p⟩
+  obtain ⟨c,run⟩ := paid B q (fix B y hy grid T p apart theory)
+  refine ⟨c,run,fun zero => ?_⟩
+  obtain ⟨n,d,w,time,paths⟩ := cells zero
+  obtain ⟨u,v,arc,_⟩ := BlockCheck.sound q c run.1
+  exact trial_of_arc (q := q) (C := C) run.1 arc (paths.arc_bound time arc)
+
+theorem ready_through (A : Algorithm) {μ : ℚ} (hm : 0 < μ) (a : Anchor) :
+    ∃ Q : Polynomial ℕ, ∀ {D : ℕ → ℚ} {C start : ℕ} {x : Space},
+      GridReady D μ C start x → ∀ B ≥ start, 0 < D B →
+      ∀ y, embed y ∈ box a → dyadic B y → ‖x-embed y‖ ≤ 1/2^B →
+        Through A Q μ (((C+1:ℕ):ℝ)+1) (1/(((C+1:ℕ):ℝ)+1)) B y (D B) := by
+  obtain ⟨h,f⟩ := fixed μ a
+  exact ready_input A (masses μ) (centered μ) a
+    ⟨h,fun _ _ inside grid T p => f.promised (T := T) (p := p) hm inside grid⟩
+
 /-- Select one date law from a countable list before choosing any
 depth. The selected class need not itself be measurable. -/
 theorem grid_input (A : Algorithm) (mass : Body → ℚ) (center : Launch → Fin 2 → Points)
@@ -96,8 +132,7 @@ theorem grid_input (A : Algorithm) (mass : Body → ℚ) (center : Launch → Fi
   have positive := hj.trans_le (measure_mono inter_subset_right)
   have inside : classes j ⊆ box a := inter_subset_left
   have finite : volume (box a) ≠ ⊤ := by simp [box,cube,Real.volume_pi_Ico]
-  obtain ⟨h,fix⟩ := sizes a
-  obtain ⟨Q,paid⟩ := paid_query A h 9 2
+  obtain ⟨Q,paid⟩ := ready_input A mass center a (sizes a)
   refine ⟨b,a,positive.trans_le (measure_mono inside),volume.real (classes j),
     ((C+1:ℕ):ℝ)+1,1/(((C+1:ℕ):ℝ)+1),
     ENNReal.toReal_pos positive.ne' (measure_ne_top_of_subset inside finite),
@@ -110,15 +145,7 @@ theorem grid_input (A : Algorithm) (mass : Body → ℚ) (center : Launch → Fi
       (center y 0) (center y 1) (D b B)
   have transfer (x) (hx : x ∈ classes j) (z) (near : ‖x-z‖ ≤ 1/2^B) : good z := by
     rintro y rfl hy grid
-    apply interval_input (C := C+1) (positiveDate b B)
-    intro T ht p
-    obtain ⟨apart,theory,cells⟩ := hx.2 B hB y grid near T ht p
-    let q : Query := ⟨mass,center y 0,center y 1,T,p⟩
-    obtain ⟨c,run⟩ := paid B q (fix B y hy grid T p apart theory)
-    refine ⟨c,run,fun zero => ?_⟩
-    obtain ⟨n,d,w,date,paths⟩ := cells zero
-    obtain ⟨u,v,arc,_⟩ := BlockCheck.sound q c run.1
-    exact trial_of_arc (q := q) (C := C) run.1 arc (paths.arc_bound date arc)
+    exact paid hx.2 B hB (positiveDate b B) y hy grid near
   obtain ⟨G,works,count⟩ := fraction (2^B) (by positivity) fits good transfer
   rw [side,one_pow,mul_one] at count
   refine ⟨mesh a B,G.image (point a B),mem_mesh a B,mesh_card a B,
