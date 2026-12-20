@@ -112,6 +112,19 @@ bound on a fixed positive-volume set for all signed rational dates?
   here. The [pinned spatial series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
   gives ordinary readout via a clock, without this date-length bound.
 
+**Result.** [R16-eight](research/R16-eight.md) uses a fixed rescaled
+iterate to get strict map-theorem slack on an open level rectangle,
+then lifts each return torus to a Lagrangian four-torus. Joint density
+of time and rotation suffices even if the time translation alone is
+resonant. Compact classes retain a finite symmetry group and a divisor
+bound to prevent degeneration to periodic motions. The paper proof
+uses the 15-variable damped planar learner with launch uncertainty
+charged directly in the Green test. The [contract](scripts/contracts/EightSuspension.lean)
+checks the change of phases, nonperiodicity implication, scalar margin
+and measure/grid transfer. The KAM input and its continuation, full
+physical and analytic estimates, and prediction cost are paper steps.
+This does not enlarge the proven spatial grid of TB-73.
+
 ## TB-145 · Scalar nonlinear gates and generic mass ratios
 
 **Before implementation, 20 December 2026.** Can first-order scalar
