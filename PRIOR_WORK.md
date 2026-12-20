@@ -69,6 +69,67 @@ requires all three conclusions on one set of indices. Neither TB-156
 paper assumption enters this result. At `|T|=O(2^B)` it gives no
 growing degree lower bound.
 
+## TB-164 · Is the critical level a Newtonian obstruction?
+
+**Before implementation, 20 December 2026.** In [R17f](research/R17f.md)
+the mechanical potential could vanish identically on the zero-split
+plane. A nonzero coefficient in one gauge would not settle this.
+
+* [Chenciner–Féjoz §3 and appendix](https://www.ceremade.dauphine.fr/~fejoz/Articles/flow.pdf)
+  use TRIP/Maple and exhibit the vertical degeneracy, but the two
+  shape modes at equal masses are unstable. [Marchesiello–Pucacco
+  (11)–(26)](https://arxiv.org/html/1512.00707) give the Lie series
+  and the usual quartic exchange for a symmetric two-mode model.
+  Here that coefficient is zero. [Markeev 2026](https://pmm.ipmnet.ru/ru/Issues/2026/1/28)
+  treats degree four and second order in eccentricity in the elliptic
+  restricted problem (abstract only); the eccentricity here is a
+  dynamical mode and all three masses are positive.
+* Use the original reduced Hamiltonian of R17e, with a scalar finite
+  field image of the two Lie exponentials. Test rank two of the
+  quartic split and the sextic exchange row; a resonant quartic
+  change adds a multiple of the former to the latter. At `t=−1/65`
+  take the first prime above 1000 admitting the required roots,
+  units and no accidental low resonances. Stop at that certificate;
+  a zero minor is inconclusive, a failed quartic identity or Poisson
+  check rejects the calculation. No numerical trajectories.
+  The two exchange minors at that specialization are `15,88`.
+  To distinguish a generic from an **every-interior-direction**
+  result, include the opposite harmonic of the same jet. Test the
+  full three-row determinant once; if zero retain only rank two.
+* [Pinned Burrau software](foundation/three-body-lean/checks/burrau/spatial/README.md)
+  uses finite variational enclosures for escape. [R17f's contract](scripts/contracts/ResonanceLayer.lean)
+  assumes a differentiated cycle. Test actual **finite-time** growth
+  instead: use a fixed higher jet, shoot between the two outgoing
+  faces, and use an expanding cone to challenge the small-adjoint
+  test of R17e. Include neutral variables, physical scaling and the
+  number of bits in a rational launch. A model saddle alone would
+  prove neither growth for the original field nor prediction hardness.
+* **Center extension, before derivation.** The opposite wave gives
+  determinant `948` modulo `1033`. With nonvanishing amplitude,
+  separate the two critical values. [Buzzi–Carvalho–Gasull Thm 1.1
+  and (8)–(9)](https://arxiv.org/abs/2008.02316) compute analytic
+  periods near a nondegenerate center, including a Maple procedure.
+  Try a fixed-circle integral in Morse coordinates for the period
+  **and three drifts**, differentiating in Cartesian launch coordinates
+  even at radius zero. R17f's transverse-section derivative fails
+  there; a cost depending on inverse oscillation amplitude would
+  defeat the extension.
+
+**Result and review.** [R17g](research/R17g.md) uses the nonzero
+image to prove a rational-function nonidentity, not to infer exact
+zeros or real inequalities. The radial column vanishes separately
+by vertical monodromy. With the R17f active-action floor, the long
+prediction proof now excludes only an `O(e)` band at the saddle
+energy for masses passing the rank test. The period and drift
+integral stays regular at the center. Near the saddle, shooting
+in a shrinking box and dyadic rounding give actual finite-time
+growth. The [contract](scripts/contracts/SexticExchange.lean)
+bounds variations even for an adjoint tested on a nearby seed.
+This excludes a polynomial-size-in-horizon frame norm in the
+examples, not a polynomial-bit predictor. The force jet is
+[external exact arithmetic](research/r17g.py); the transfer to
+positive masses, prediction extension and shooting are on paper.
+
 ## TB-156 · One inverse-mesh record for a closed cell
 
 **Before implementation, 20 December 2026.** Can one checked record of
