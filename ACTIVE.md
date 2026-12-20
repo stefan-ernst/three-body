@@ -70,16 +70,16 @@ This theorem covers individual rational queries.
 [Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
 
-**TB-167 · Spatial triangles near a saddle.** [R17i](research/R17i.md)
-reduces prediction up to first exit to one signed logarithm of a
-launch displacement. Any fixed earlier fraction of a promised stay
-is cheap on paper. Can the log be computed efficiently on exact
-binary launches, even when absolute subtraction loses a bit per
-unit of slow time? [R17h](research/R17h.md) gives polynomial mean
-work on sufficiently fine active grids. [R17f](research/R17f.md)
-still covers every direction through inverse-cubic time times any
-fixed logarithmic power. [Lean estimates](ThreeBody/SaddleEnds.lean) ·
-[Comparison](PRIOR_WORK.md#tb-167--two-ends-and-one-launch-subtraction).
+**TB-168 · Spatial triangles near a saddle.** [R17j](research/R17j.md)
+prices the [R17i](research/R17i.md) signed logarithm for all eligible
+binary launches at almost every regular mass, on paper. Whole-interval
+prediction covers all active launches whose length and horizon bits
+fit the normal order. A finite grid version uses longer mass inputs.
+Can the first-exit bound hold at a specified rational triple? Can
+one handle longer launch codes through repeated returns?
+[R17h](research/R17h.md) gives mean work at fixed masses.
+[Lean estimates](ThreeBody/MassSplit.lean) ·
+[Comparison](PRIOR_WORK.md#tb-168--mass-variation-at-a-fixed-physical-launch).
 
 **TB-161 · Clocks from the force.** [R17d](research/R17d.md) derives
 all-precision interval lists on paper through `exp(a/e)` at small
