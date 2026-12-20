@@ -23,6 +23,75 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-152 · Fixed time windows and thin frequency strips
+
+**Before formalization, 20 December 2026.** At the prescribed denominator
+`N=2^B`, can [R22c](research/R22c.md)'s real witness average over
+similarities and a **fixed** short physical interval reach `N^(−12/7)`?
+The five-parameter cost per physical pair is right, but the Fourier
+cutoff `K=N^(5/7)` now gives tolerance comparable to `K`. Even the
+zero-source exclusion fails. Grouping by rational matrices and ignoring
+the displacement over the time window loses the fine pair count.
+
+* [Srivastava §1, Thm 1.4](https://arxiv.org/pdf/2407.03078) assumes
+  curvature (CC) and sums over denominators up to a height. [R22b
+  §§4–5](research/R22b.md) controls pairs for one curved scalar line,
+  not all five-frequency resonances. [R22a §2](research/R22a.md)
+  supplies a second moment at radius `N^(−3/2)` even for dependent
+  rotation/scale matches; R22c supplies one at `N^(−188/125)`.
+  A fixed time average at either **coarse** radius follows by translation
+  in time and Jensen. Neither proves the fine moment.
+* [Biasco–Chierchia Thms 1–2, §§6.3–6.5, (41),(47),(50–51)](https://arxiv.org/pdf/1612.01903)
+  give more than a measure estimate for a nondegenerate, sufficiently
+  small analytic perturbation: the rescaled embedding extends close
+  to identity in Lipschitz norm over a whole parameter patch. Use
+  [R16-lunar §§1–4](research/R16-lunar.md)'s full five-action twist,
+  with fixed divisor exponent **5** (allowed since `5>4`). Verify the
+  ambient chart, the boundary margin and uniform budgets on the
+  entire retained Diophantine set; arbitrary further measurable
+  selection would lose the strip description.
+* [Bounemoura–Farré Thm 1 and its proof](https://arxiv.org/pdf/2105.01297),
+  [Jorba–Villanueva Thm 3.8, (3.27–33)](https://web.mat.upc.edu/jordi.villanueva/publications/normal_behaviour.pdf)
+  give the analytic first normalization, with fixed width, norm and
+  divisor budgets. Only the quadratic comparison is needed, not the
+  higher nondegeneracy data of Theorem A. [R16d](research/R16d.md)
+  and [R20b §5](research/R20b.md#5-after-frequency-drift) add the
+  off-graph controls and priced rational endpoint search. The analytic
+  theorems by themselves have no binary discovery guarantee.
+* In LeanPool `44167a34`, `Planetary/WeakMeasure/Diophantine`,
+  `PGMeasure/ResonanceFast` and `TwoScale/LimitMapReal` handle
+  continuous strip measures and parameter embeddings. The [checked
+  planetary theorem](kam/SpatialKAM.lean) exports existence, not the
+  required chart for this lattice count. The [pinned upstream series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  inverts ordinary time. [TimeShiftGrid](ThreeBody/TimeShiftGrid.lean)
+  and [RotationGrid](ThreeBody/RotationGrid.lean) reduce moments and
+  charge each row once. None of these routines estimates fine strip
+  mass from a coarse moment.
+
+**Decision.** For a mode of size `K`, charge at most
+`min(1,K^−6/r)` of a fine bump of radius `r` to a coarse bump whose
+support lies in the strip widened by `O(d)`. Cap the sum at one
+*before* using the second moment. With `O(K^5)` modes per octave the
+tail from `L` should cost `O(1/L+d r^(−5/6))` in ordinary volume.
+Check the two sums, weighted transfer and simultaneous horizon
+implication. Try `r=N^(−12/7)` with R22a and `N^(−9/5)` with R22c;
+keep `m=6` throughout. This tests sampling on a structured family,
+not a prediction lower bound or a novelty claim.
+
+**Result.** [R22d](research/R22d.md) proves both scales on paper for
+each fixed positive rational mass triple. The fixed window at coarse
+radius is covered by translated short windows. A whole pulled-back
+coarse bump fits in every charged enlargement, so the capped sum
+works even at repeated hits. The tail cost above tends to zero
+after taking the grid limit and then `L→∞`. At `9/5` the fine
+second moment actually grows at least as `N^(3/5)`; the first moment
+on this structured set suffices for signed `exp(c N^(3/10))` at
+`m=6`. BC's extension across the excluded frequencies matters here,
+as do the uniform first-normalization estimates. [Lean](ThreeBody/StripGrid.lean)
+and the [contract](scripts/contracts/StripGrid.lean) check the capped
+charge, sums and transfer with those inputs external. The endpoint
+second moment for arbitrary sets remains [R22d-V](research/R22d.md#6-proof-boundary-and-open-question).
+
 ## TB-154 · Exact formats on fast rational rows
 
 **Before implementation, 20 December 2026.** Assuming the [R28](research/R28.md)

@@ -96,6 +96,10 @@ transfer at the `3/2` exponent.
 `shiftedGrid` checks R22c's `188/125` transfer with the three-length
 tail, coarse fourth moments, disjoint cluster balls and individual
 row-pair estimates. The geometric bounds are on paper.
+[StripGrid](contracts/StripGrid.lean) checks the capped strip charge
+and the `9/5` transfer at `m=6` from finite-cutoff sampling, a coarse
+moment, widened strip estimates, row support and the local implication.
+The KAM chart, physical comparison and long-horizon costs are on paper.
 [Spectrum](contracts/Spectrum.lean) checks R22b's shared-rank
 inequality from finite spectral models, including repeated rounded
 bins and arbitrary complex fits. The grid bound on the sum of

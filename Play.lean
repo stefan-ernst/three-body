@@ -134,6 +134,7 @@ import ThreeBody.PairedCurves
 import ThreeBody.MatchedRates
 import ThreeBody.RateRefinement
 import ThreeBody.TimeShiftGrid
+import ThreeBody.StripGrid
 import ThreeBody.Lambert
 import ThreeBody.Synchronized
 import ThreeBody.ScalarJet
@@ -1529,6 +1530,9 @@ end
 #print axioms RateRefinement.sums
 #print axioms TimeShiftGrid.third
 #print axioms TimeShiftGrid.moment
+#print axioms StripGrid.charge
+#print axioms StripGrid.budget
+#print axioms StripGrid.capture
 #print axioms LambertJet.witness
 #print axioms LambertJet.mixed
 #print axioms Lambert.rotations
