@@ -169,6 +169,14 @@ rates. R17c removes the precision cutoff on longer horizons.
 [Lean reductions](ThreeBody/MatchedRates.lean) ·
 [Comparison](PRIOR_WORK.md#tb-147--recover-matched-frequency-labels-from-launch).
 
+**TB-157 · Reading a promised row.** [R17a-label](research/R17a-label.md)
+uses `O(B)` fixed-precision predictions to recover both frequency
+digits. A modified positive fraction also gives a reversible center
+tag and depth from launch alone. The paper cost uses distant R16d
+queries. Can short windows near launch suffice?
+[Lean contract](scripts/contracts/RowLabel.lean) ·
+[Comparison](PRIOR_WORK.md#tb-157--identifying-one-promised-frequency-row).
+
 **TB-146 · Two libraries for the same dates.** [R17a](research/R17a.md)
 uses arithmetic tensor geometry to bound the combined widths of two
 different pairings on changing-shape rational launches. The omitted
