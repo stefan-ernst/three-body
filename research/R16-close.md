@@ -41,13 +41,14 @@ this extra factor for that check is open. This is neither an answer to
 [R8](R8.md) for each rational launch nor a grid-density assertion.
 The exact-grid question is TB-170.
 
-**Physical input under review (TB-185, TB-198).** The linear truncation
+**Physical input (TB-185, TB-198).** The linear truncation
 in Zhao Appendix B, Lemma B.1 does not control the quadratic action
 term in the Hessian determinant. The [one-sided calculation](premise-audit.md#two-different-torsion-tests)
 still gives nonzero torsion for large `β` in the limit from regular
-coordinates. Its identification at the degenerate ellipse and the
-isoenergetic family remain to be verified. Unequal masses address
-the octupole cancellation, not this issue.
+coordinates. [R16-close-T](R16-close-T.md) gives a paper repair in
+a regular section and a separate zero-energy family argument.
+Lean checks the limiting algebra. Unequal masses avoid the octupole
+cancellation; they do not justify the truncation.
 
 ## 1. What is transported
 
@@ -75,16 +76,15 @@ there `|w|²=8μm₀m₁`. The KS fibre circle is removed **before**
 studying spatial rotations. A horizontal lift need not itself be a
 linear torus motion.
 
-Here is the external dynamical input. Use the positive-measure
-construction in Zhao §§6.1–7.2, not just an abstract almost-collision
-orbit. At fixed nonzero angular momentum vector `J`, quotient by its
+Here is the dynamical input required from [R16-close-T](R16-close-T.md),
+which replaces the torsion and family selection in Zhao §§6–7.
+At fixed nonzero angular momentum vector `J`, quotient by its
 axial rotations. The resulting eight-dimensional symplectic space
 has analytic invariant Lagrangian four-tori with linear Diophantine
 flow `θ'=ω` from the isoenergetic theorem. Take the ones meeting the
 collision locus after reconstruction. The measure statement uses
 variation of `|J|`, direction and energy, not the volume of one reduced
-level. We invoke that KAM and intersection result as published input,
-not a new verification of the secular calculation. In particular we
+level. The predictor assumes this KAM and intersection result. We
 avoid the vanishing odd mass factor in Appendix A at equal inner
 masses when using the octupole term of Lemma 7.2.
 
@@ -557,7 +557,8 @@ does not give this cost.
 check the signed sampling estimate and almost-everywhere implication,
 the common physical and regularized floor given speed, one-time
 volume and an upper clock bound, the two-probe comparison and the
-division inequality. The KAM input, physical volume and differential
+division inequality. They also check the polynomial cancellation and
+limiting determinant in R16-close-T. The KAM input, physical volume and differential
 estimates, quotient construction and transport, learner specialization,
 oracle and bit analysis, and ordinary scan are paper arguments. In
 particular the contract does not turn a real launch into a verified

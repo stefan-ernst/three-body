@@ -118,7 +118,9 @@ Cartesian equations, joint error and cumulative cost. Existence of the
 lunar family is on paper.
 The suite also includes [BinaryClearance](contracts/BinaryClearance.lean):
 the continuous-time tube tail, an inverse-square floor in both clocks,
-two-probe clock comparison and the velocity division bound. The volume
+two-probe clock comparison and the velocity division bound. For TB-198
+it compares the limiting action coefficient with the quartic average
+and checks the sign of the full scaled determinant. The volume
 and speed inputs, regularized dynamics and prediction algorithm are on paper.
 The [CellScale contract](contracts/CellScale.lean)
 checks the inverse-mesh implication from Cartesian torus motion to the

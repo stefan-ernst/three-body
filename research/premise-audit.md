@@ -4,8 +4,8 @@
 
 **Decision.** Keep the checked planetary results. Do not cite the
 extensions below as unconditional consequences of them. In particular,
-put the physical almost-collision premise of R16-close on hold pending
-TB-198. The check below finds a missing term in the cited proof, but
+the physical almost-collision premise of R16-close needs the
+[TB-198 paper repair](R16-close-T.md). The check below finds a missing term in the cited proof, but
 the corrected one-sided determinant is still nonzero in the hierarchical
 regime. No counterexample to a prediction theorem was found.
 
@@ -123,12 +123,12 @@ q → 7/2 + 25/(16β²),      Φ″ → (20−2β²)/β⁵,
 The omitted contribution is even of larger order at large `β`.
 The full limit is negative there. This is an iterated limit at `I=0`
 from the regular side, **not** a proof in nonsingular coordinates
-through `d=0`. TB-198 needs that identification and the transfer to
-the isoenergetic family, or an independent source supplying the same
-input. This finding concerns the cited arXiv argument, not every
+through `d=0`. [TB-198](R16-close-T.md) supplies a regular section,
+an independent quartic check and a zero-energy transfer on paper.
+This finding concerns the cited arXiv argument, not every
 version of the theorem.
 
-Until then [R16-close](R16-close.md) assumes the described family.
+[R16-close](R16-close.md) assumes the described family.
 Its [clearance reductions](../scripts/contracts/BinaryClearance.lean)
 do not supply it. Prediction uses a dyadic launch oracle and an
 ordinary-motion promise. Independent ordinary verification still costs

@@ -19,6 +19,35 @@ noncomputable section
 namespace ThreeBody.BinaryClearance
 open MeasureTheory Filter Set
 
+/-- TB-198. With `x=1/β`, `a=A/d`, `c=d C`, `e=d² E`, the apparent
+pole in the quadratic action coefficient cancels *before* taking a
+limit. The denominator after cancellation is `8 a c`. -/
+theorem removePole (d x : ℝ) :
+    let a := 4 + 2*d*x
+    let c := d^2*a + 10*(1-d^2)*(1+d*x)
+    let D := -(1+d*x)*(2-d*x)
+    let e := D*d^2 + 5*((1-d^2)*(3+3*d*x+d^2*x^2)+4*d^2*(1+d*x))
+    D*(3*c^2 + a*c*d^2) + e*(3*d^2*a^2 + a*c) =
+      d^2*(c*(48+50*x^2+88*d*x+40*d*x^3-2*d^2*x^2-32*d^3*x^3) +
+        D*a*c + 3*e*a^2) := by
+  dsimp
+  ring
+
+/-- The regular-side quotient at zero agrees with the three quartic
+oscillator averages on the signed cylinder. -/
+theorem quartic (x : ℝ) :
+    (10*(48+50*x^2)-2*4*10+3*15*4^2)/(8*4*10) =
+      x^2/4*(15/4) + 5/3*(3/5) + 5*(1+x^2/4)*(1/2) := by ring
+
+/-- Hessian determinant after removing the positive `β⁻⁶` factor.
+The passage to canonical actions is a separate analytic argument. -/
+theorem torsion {x : ℝ} (hx : x^2 ≤ 1) :
+    let q := 7/2 + 25*x^2/16
+    2*q*(20*x^2-2) - 1125*x^2/2 =
+      -(56+1715*x^2-250*x^4)/4 ∧ -(56+1715*x^2-250*x^4)/4 < 0 := by
+  refine ⟨by ring, ?_⟩
+  nlinarith [sq_nonneg x, mul_nonneg (sq_nonneg x) (sub_nonneg.mpr hx)]
+
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} {S : Set X}
   {u : X → ℝ → ℝ} {L C : ℝ}
 

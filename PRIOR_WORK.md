@@ -18,6 +18,42 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-198 · From collision torsion to a zero-energy family
+
+**Before the repair.** [Zhao §§3–7 and Appendix B](https://arxiv.org/pdf/1308.2484)
+gives the regularization, quadrupole and the coplanar octupole test.
+Its linear truncation loses the quadratic action term. Also, integrating
+just in the outer periapse in §4.3 does not account for the other
+component of the secular vector field. A positive-measure set at fixed
+hierarchy need not hit a shrinking transverse strip.
+[Delshams–Gutiérrez, Theorem E](https://web.mat.upc.edu/amadeu.delshams/articles/nkjde.pdf)
+preserves energy, but its displayed volume estimate is in the full
+domain. Instead solve for the inner action, bend the suspension energy,
+use [Biasco–Chierchia, Theorem 1, (27), (35), (38)](https://arxiv.org/pdf/1612.01903)
+on a block inside the crossing region and translate the extra action
+back. `kam/SpatialKAM` and pin `dcfa48c` do not implement these KS
+coordinates or this zero-energy transfer.
+
+Test the local action by an independent quartic calculation on the
+signed cylinder. Retain the entire slow rotor after averaging the
+faster secular oscillator: an octupole divided by a small frequency
+may displace the action by the width of the crossing region. Require
+nonzero twist, all intersections transverse and a measure argument
+on the prescribed energy, not just a surviving nearby torus. These
+are existence witnesses, not inputs to the prediction algorithm.
+
+**Result, 21 December.** [R16-close-T](research/R16-close-T.md)
+identifies the area action through the rectilinear ellipse. The
+signed-cylinder quartic gives the same `7/2+25/(16β²)`; the scaled
+determinant tends to `−14`, not zero. The
+[contract](scripts/contracts/BinaryClearance.lean) checks the pole
+cancellation and limiting algebra. The paper argument retains a
+rotating slow level with two simple crossings, applies the full-volume
+theorem to a bent suspension inside that region and projects along
+the free inner action. The chart, analytic estimates, KAM and measure
+transfer are paper results. The unequal-mass octupole and dyadic
+oracle restrictions remain essential to this route.
+
 ## TB-184–198 · Which conclusions survive the premise audit?
 
 The [claim-by-claim review](research/premise-audit.md) qualifies the

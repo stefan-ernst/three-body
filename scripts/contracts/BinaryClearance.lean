@@ -3,6 +3,29 @@ import ThreeBody.BinaryClearance
 namespace Review.BinaryClearance
 open ThreeBody.BinaryClearance MeasureTheory Filter Set
 
+-- TB-198: use the two sides of the action calculation, then test the
+-- full Hessian, including the term lost by linear truncation.
+theorem regularSide (d x : ℝ) :
+    let a := 4 + 2*d*x
+    let c := 10 + 10*d*x - 6*d^2 - 8*d^3*x
+    let D := -2-d*x+d^2*x^2
+    let e := 15+15*d*x+(3+5*x^2)*d^2+4*d^3*x-4*d^4*x^2
+    3*D*c^2 + (d^2*D+e)*a*c + 3*e*d^2*a^2 =
+      d^2*(c*(48+50*x^2+d*(88*x+40*x^3-2*d*x^2-32*d^2*x^3)) +
+        D*a*c + 3*e*a^2) := by
+  dsimp
+  convert removePole d x using 1 <;> ring
+
+theorem collisionLimit (x : ℝ) (small : x^2 ≤ 1) :
+    let q := 15/4*(x^2/4) + 3/5*(5/3) + 1/2*(5*(1+x^2/4))
+    q = (1120+500*x^2)/320 ∧ 2*q*(20*x^2-2) - 1125*x^2/2 < 0 := by
+  intro q
+  constructor
+  · dsimp [q]
+    convert (quartic x).symm using 1 <;> ring
+  · rw [show q = 7/2 + 25*x^2/16 by dsimp [q]; ring, (torsion small).1]
+    exact (torsion small).2
+
 -- TB-148. Require the entire signed interval, not just the mesh.
 variable {X : Type*} [MeasurableSpace X] (μ : Measure X) (S : Set X)
   (a : X → ℝ → ℝ) (L C : ℝ)
