@@ -123,6 +123,7 @@ import ThreeBody.ShapeDrift
 import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
 import ThreeBody.PairedCurves
+import ThreeBody.MatchedRates
 import ThreeBody.TimeShiftGrid
 import ThreeBody.Lambert
 import ThreeBody.Synchronized
@@ -1419,6 +1420,12 @@ end
 #print axioms PairedCurves.correlation
 #print axioms PairedCurves.bank
 #print axioms PairedCurves.obstruction
+#print axioms MatchedRates.ratio
+#print axioms MatchedRates.weighted
+#print axioms MatchedRates.readout
+#print axioms MatchedRates.uniform
+#print axioms MatchedRates.verify
+#print axioms MatchedRates.matched
 #print axioms TimeShiftGrid.third
 #print axioms TimeShiftGrid.moment
 #print axioms LambertJet.witness

@@ -1,6 +1,7 @@
 import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
 import ThreeBody.PairedCurves
+import ThreeBody.MatchedRates
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -98,5 +99,46 @@ theorem competing {d R S : ℕ} [NeZero d] [NeZero R] [NeZero S]
       (Real.log_nonneg (by norm_num))
   exact ThreeBody.PairedCurves.obstruction v f y amp ha unit large line size fit hn
     circle hx first second (price y p q u w banks)
+
+/- R17b. Raw moments, the fitted test and the signed split are specified
+independently of the choices of names in the implementation. -/
+theorem local_rate (w u v : ℂ) {x ε M L : ℝ} (hx : |x| ≤ 4)
+    (hu : ‖u-w‖ ≤ ε) (hv : ‖v-w*(1-Complex.I*x)⁻¹‖ ≤ ε)
+    (F : ℝ → ℂ) (size : ∀ y : ℝ, ‖F y‖ ≤ M) (hl : 0 ≤ L)
+    (lip : ∀ y : ℝ, ‖F y - F x‖ ≤ L * |x-y|) :
+    ‖u*F (max (-4) (min 4 (-(u/v).im))) - w*F x‖ ≤ (M+70*L)*ε :=
+  ThreeBody.MatchedRates.readout w u v hx hu hv F (size _) hl (lip _)
+
+private def turn (x : ℝ) := Complex.exp (↑(2*Real.pi*x) * Complex.I)
+
+theorem separated_rate (a l : ℤ) {d b k : ℝ} (hd : 0 < d)
+    (hb : b ∈ Set.Icc 0 d) (hk : k ∈ Set.Icc 0 d) {n : ℕ} (hn : 16 ≤ n) :
+    ‖turn ((d*a+b)*(k+d*l)/d^2) -
+      ∑ j ∈ Finset.range n, (turn (a*k/d) * ((2*Real.pi*(k/d) : ℝ) * Complex.I)^j) *
+        (turn (b*l/d) * (↑(b/d) : ℂ)^j / j.factorial)‖ ≤
+      (8:ℝ)^n / n.factorial * 2 :=
+  ThreeBody.MatchedRates.matched a l hd hb hk hn
+
+private def energyTest {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f : ℝ → E) (H B : ℝ) :=
+  ∃ (v : ℝ → E) (g : ℝ → ℝ) (a : ℝ), Continuous v ∧ Continuous g ∧
+    (∀ t, HasDerivAt f (v t) t) ∧ (∀ t, ‖v t‖^2 ≤ g t) ∧ 0 < a ∧
+    (∫ t in (0:ℝ)..H, g t) ≤ H*a^2 ∧ ‖f 0‖ + H*a ≤ B
+
+open Set in
+theorem energy_frame {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {Q P A : ℝ → E →L[ℝ] E} {e d : ℝ → E}
+    {H M r δ ε η C : ℝ} (ht : 0 ≤ H) (hr : 0 < r) (hm : 0 ≤ M)
+    (he : 0 ≤ ε) (hd : 0 ≤ η) (hc : 0 ≤ C)
+    (ce : ContinuousOn e (Icc 0 H)) (dq : Differentiable ℝ Q)
+    (de : ∀ t ∈ Ico 0 H, HasDerivAt e (deriv e t) t)
+    (init : ‖e 0‖ ≤ δ)
+    (ep : energyTest P H M) (eq : energyTest Q H M)
+    (inv : energyTest (fun t => 1 - P t * Q t) H (1/2))
+    (adj : energyTest (fun t => deriv Q t + Q t * A t) H ε) (defect : energyTest d H η)
+    (rem : ∀ t ∈ Ico 0 H, ‖e t‖ < r → ‖deriv e t - A t (e t) - d t‖ ≤ C*r^2)
+    (test : 2*M*(M*δ + H*(ε*r + M*(η+C*r^2))) < r) :
+    ∀ t ∈ Icc 0 H, ‖e t‖ < r :=
+  ThreeBody.MatchedRates.verify ht hr hm he hd hc ce dq de init ep eq inv adj defect rem test
 
 end Review

@@ -67,6 +67,10 @@ squared bin counts is on paper.
 For R17a, `competing` tests the finite two-library bound after offset
 averaging. Newtonian row selection and the tensor correlation price
 for the two displayed pairings are explicit paper inputs.
+For R17b it tests the clipped two-moment decoder, signed matched
+factorization and adjoint argument from derivative integrals. Obtaining
+and enclosing those integrals and producing a passing spectrum remain
+paper arguments.
 [Lambert](contracts/Lambert.lean) tests R23's obstruction in Cartesian
 positions and mass-weighted velocities against `Review.newton`'s equations.
 It passes the physical short-arc jets and the complex slice comparison as

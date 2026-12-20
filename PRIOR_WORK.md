@@ -23,6 +23,52 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-147 · Recover matched frequency labels from launch
+
+**Before implementation, 20 December 2026.** [R17a §5](research/R17a.md#5-scope-and-next-test)
+matches one known line. Can we produce the labels for **all** components
+at the actual rounded launch and check the resulting sum?
+
+* [Candès–Demanet–Ying, §1 and Thm 3.1](https://arxiv.org/pdf/0809.0719)
+  separate an oscillatory kernel after factoring out large phases.
+  Their inputs include the phase. [NAFFlib](https://github.com/xsuite/nafflib/blob/main/nafflib/naff.py)
+  uses sampled data and a windowed frequency search. Neither certifies
+  an unsampled Newtonian interval. The [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives a convergent formula, not such labels.
+* [Bounemoura–Farré Thm 1, (3.1)–(3.3)](https://doi.org/10.1007/s00023-023-01302-4)
+  give an analytic change and exponentially small remainder, not an
+  exact invariant graph for each launch. [R16d](research/R16d.md)
+  uses this for a bit-addressed approximation; [BlockCheck](ThreeBody/BlockCheck.lean)
+  checks a two-time kernel. [R11 §§3–7](paper/cluster-window.typ)
+  needs a ray promise for its gamma moments. [ClusterWindow](ThreeBody/ClusterWindow.lean)
+  checks the moment comparison, not the existence of the model.
+  [R9 §6](paper/pinned-torus.typ) and [PinnedTorus.verify](ThreeBody/PinnedTorus.lean)
+  give an adjoint test. Summing absolute coefficients as on a common
+  torus can lose cancellations between independently fitted rates.
+* **Decision.** Try radius `κ q⁻ᵐ` with `q` proportional to horizon
+  bits, launch bits and precision. First verify that all significant
+  lines remain separated at this radius even after twelve tiny physical
+  shifts. Use two **finite** moments per frequency cell, then check
+  integrated squared derivatives of the defects on the actual interval.
+  Division by tiny amplitudes, an uncontrolled derivative loss after
+  differencing or unresolved near-equal rates would defeat the estimate.
+  If `q` is too large for the action radius on R17a, price a separate
+  full-window construction when the horizon is polynomial in precision.
+  Multiple labels per launch are allowed; this is not a row permutation.
+
+**Result.** [R17b](research/R17b.md) gives the launch-only construction
+on paper at distance `O(s⁻ᵐ)` with a sufficiently small constant, `s`
+including precision and horizon bits. The normal-form change in a
+retained divisor is `O(κ q^(1−m))`, precisely the order affordable at
+`τ=m−1`. A clipped ratio replaces elimination for one line per cell.
+Difference quotients of the resulting sums need cancellation between
+nearby rates: integrate squared derivatives of the defects before taking
+bounds. [Lean](ThreeBody/MatchedRates.lean) checks local readout, this
+energy implication and the signed factorization. The [contract](scripts/contracts/Spectrum.lean)
+does not supply the physical construction or its bit bound. R16d
+retains a larger precision range at long dates. On R17a the second
+route covers the remaining precisions by paying for full-window moments.
+
 ## TB-145 · Scalar nonlinear gates and generic mass ratios
 
 **Before implementation, 20 December 2026.** Can first-order scalar
