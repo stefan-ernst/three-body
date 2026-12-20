@@ -46,7 +46,8 @@ This is a promise theorem. The proof uses an external computer-assisted
 return calculation and the analytic map KAM theorem. The predictor
 sees neither certificate, periods, levels, tori, phases, samples nor
 a membership decision. Section 6 specifies which implications have
-Lean proofs. The extension to positive spatial volume is open.
+Lean proofs. See [R16-tilt](R16-tilt.md) for the subsequent spatial
+argument using the angular momentum response.
 
 ## 2. A positive four-volume on each of an open set of levels
 

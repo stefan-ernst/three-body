@@ -131,12 +131,19 @@ alone. Can recurrent launches outside that domain supply a passing
 frame cheaply? [Lean reductions](ThreeBody/RateRefinement.lean) ·
 [Comparison](PRIOR_WORK.md#tb-160--refine-a-single-coarse-spectrum).
 
+**TB-171 · Spatial equal masses.** [R16-tilt](research/R16-tilt.md)
+derives positive twelve-volume near the eight and a positive fraction
+of spatial grid launches through `2^⌊B/5⌋` on paper. The reciprocal
+rotation responses give the tilt twist; two symmetries remove the
+leading coupling. [Orbit match](scripts/eight_match.py) ·
+[Lean reductions](ThreeBody/EightTilt.lean) ·
+[Comparison](PRIOR_WORK.md#tb-171--the-spatial-pair-near-the-eight).
+
 **TB-150 · Equal masses near the figure eight.** [R16-eight](research/R16-eight.md)
 gives a paper proof of polynomial prediction on a fixed positive-volume
 set of nonperiodic planar launches and on a positive fraction of exact
 dyadic launches through `2^⌊B/5⌋`. Time and rotation together give
-the full torus. What controls the remaining vertical pair for spatial
-launches? [Lean reductions](ThreeBody/EightSuspension.lean) ·
+the full planar torus. [Lean reductions](ThreeBody/EightSuspension.lean) ·
 [Comparison](PRIOR_WORK.md#tb-150--from-the-figure-eight-to-physical-launch-volume).
 
 **TB-147 · Matched frequencies from launch.** [R17b](research/R17b.md)
