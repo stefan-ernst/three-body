@@ -140,6 +140,7 @@ import ThreeBody.StripGrid
 import ThreeBody.Lambert
 import ThreeBody.Synchronized
 import ThreeBody.ScalarJet
+import ThreeBody.ScalarSamples
 import ThreeBody.ImplicitGate
 import ThreeBody.ReturnIdentity
 import ThreeBody.ScalarGate
@@ -1568,6 +1569,10 @@ end
 #print axioms ScalarJet.axis
 #print axioms ScalarJet.proper
 #print axioms ScalarJet.sign
+#print axioms ScalarSamples.analytic_window
+#print axioms ScalarSamples.noise
+#print axioms ScalarSamples.secant
+#print axioms ScalarSamples.correct
 #print axioms ImplicitGate.loops
 #print axioms ImplicitGate.specialize
 #print axioms ImplicitGate.correction

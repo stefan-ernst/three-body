@@ -125,6 +125,57 @@ these cells. Lean checks [four reductions](scripts/contracts/Spectrum.lean),
 not the grid or bit theorem. The high-order readout still branches
 on zero rates; it is not a list of polynomial amplitudes at all orders.
 
+## TB-174 · Fixed samples of one light body
+
+**Before implementation, 20 December 2026.** Can one fixed rational
+stencil of a centered component, with energy and spin, replace the
+18-output query on a common positive fraction through inverse-mesh time?
+
+* [Hong–Ovchinnikov–Pogudin–Yap Thm 3.16](https://arxiv.org/pdf/1801.08112)
+  uses dominance and a generic fiber of truncated Taylor data for
+  rational models. [StructuralIdentifiability.jl](https://github.com/SciML/StructuralIdentifiability.jl/blob/master/README.md)
+  tests generic identifiability and computes identifiable functions.
+  Neither supplies a noisy all-phase inverse on the positive reciprocal
+  graph. [R25 §§7–9](research/R25.md#7-a-reflection-cannot-hide-in-the-scalar-observation)
+  supplies a rational readout on paper for unequal hidden masses;
+  [ScalarJet](ThreeBody/ScalarJet.lean) checks parts of its argument,
+  not the degree theorem. [Binyamini Cor. 1](https://arxiv.org/pdf/1406.1858)
+  bounds finite vanishing order at nonsingular points of polynomial
+  fields. Neither that bound nor the [ideal test](research/R20a-jet.md#2-a-stopping-test-using-two-linear-solves)
+  gives a lower bound on a nonzero coefficient.
+* [Delay embedding of periodic orbits, Thms 8,14–15](https://arxiv.org/pdf/1710.00128)
+  allows perturbing signals or fields on periodic orbits. We must fix
+  Newton's field, sensor and spacing and invert across different orbits.
+  The [pin, SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  goes from full launch to a clock and state. [R16-cell-scale §§2,4](research/R16-cell-scale.md)
+  supplies real rephasing and paid signed predictions from launch;
+  [R16d](research/R16d.md) uses additional normal-form estimates for
+  longer dates. Use only the inverse-mesh scale.
+
+**Decision and countertests.** Analyticity and minimality give a short
+forward shift with nonzero denominator from every reference phase.
+Compactness gives finitely many rational shifts. Align them on a finer
+mesh and maximize the absolute denominator on noisy forward differences.
+Correct their bias by subtracting the candidate's own difference error
+before each rational inversion. Its Lipschitz constant must tend to
+zero, not just its size. Check the seed, rounding, branch choice and
+local backward flight. Axial rotations and the zero-axial-spin reflection
+can persist forever; remove null sets **before** selecting the grid.
+Any loss of uniform margin, growing guard bits or supplied good phase
+would break the reduction. No numerical test.
+
+**Result and second check.** [R25a](research/R25a.md) gives the
+reduction on paper assuming R25's rational inverse. The noisy proxy
+chooses a shift; applying the mean value theorem to a *difference* of
+two signals makes the correction contract even below the fixed bias.
+The [contract](scripts/contracts/ScalarSamples.lean) checks the analytic
+cover and sample-to-error estimates with explicit local hypotheses.
+Real rephasing is used before counting cells, so there is no intersection
+of independently positive fractions. The polynomial charge includes the
+fixed calls when implemented by R16-cell-scale. The scalar data themselves
+do not establish ordinary existence. Neither generic identifiability nor
+periodic delay embedding alone supplies those guarantees.
+
 ## TB-169 · Reusing one orbit across time shifts
 
 **Before implementation, 20 December 2026.** Can one distinguish the
