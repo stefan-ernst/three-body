@@ -137,6 +137,11 @@ physical-time and angle change, nonperiodicity from finite fibres, and
 selection of one launch budget and grid fraction from positive section
 slices. The return tori, compact cover, change of measure and both local
 cost implications in R16-eight are paper inputs.
+[SexticExchange](contracts/SexticExchange.lean) checks the final
+modular determinant, invariance, survival on the split plane, cone
+growth and a necessary variational bound for an approximate adjoint.
+The [degree-six jet](../research/r17g.py) is external. Its identification,
+mass transfer, shooting and physical growth estimates are on paper.
 [ResonanceLayer](contracts/ResonanceLayer.lean) checks the restricted
 signs and interior cancellation, scaled product constraint, regular
 energy test, substitution budget and periodic shear. Transfer to

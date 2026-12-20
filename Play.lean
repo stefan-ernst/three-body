@@ -155,6 +155,7 @@ import ThreeBody.KickDrift
 import ThreeBody.KickSpectrum
 import ThreeBody.TriangleSpectrum
 import ThreeBody.ResonanceLayer
+import ThreeBody.SexticExchange
 import ThreeBody.KickClock
 import ThreeBody.SplitClock
 import ThreeBody.TorusBlocks
@@ -222,6 +223,11 @@ open ThreeBody
 #print axioms ResonanceLayer.margin
 #print axioms ResonanceLayer.budget
 #print axioms ResonanceLayer.shear
+#print axioms SexticExchange.residue
+#print axioms SexticExchange.gauge
+#print axioms SexticExchange.survives
+#print axioms SexticExchange.doubling
+#print axioms SexticExchange.adjoint
 #print axioms Kick.forced_law
 #print axioms Kick.normalize
 #print axioms Kick.azimuth

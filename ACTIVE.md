@@ -62,14 +62,16 @@ This theorem covers individual rational queries.
 [Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
 
-**TB-163 · Spatial triangles at zero splitting.** [R17f](research/R17f.md)
-retains the slow radial–vertical cycle. Under its energy test the
-[R17e](research/R17e.md) horizons `exp(a/√e)` and `exp(a e^(−1/4))`
-still hold on paper. Every direction gets inverse-cubic time times
-any fixed logarithmic power. Does the sextic harmonic produce a
-separatrix? Can prediction include critical levels on the longer scale?
-[Lean estimates](ThreeBody/ResonanceLayer.lean) ·
-[Comparison](PRIOR_WORK.md#tb-163--prediction-inside-the-radialvertical-layer).
+**TB-164 · Spatial triangles at zero splitting.** [R17g](research/R17g.md)
+finds a separatrix in the slow model. For the masses passing the rank
+test, the long [R17f](research/R17f.md) prediction bound now includes
+the center and excludes only an `O(e)` band at the saddle energy on
+active cones. Actual variations near the saddle can defeat a single
+bounded frame. Can a two-ended calculation recover the exit time?
+R17f still covers every direction through inverse-cubic time times
+any fixed logarithmic power. [Exact jet](research/r17g.py) ·
+[Lean estimates](ThreeBody/SexticExchange.lean) ·
+[Comparison](PRIOR_WORK.md#tb-164--is-the-critical-level-a-newtonian-obstruction).
 
 **TB-161 · Clocks from the force.** [R17d](research/R17d.md) derives
 all-precision interval lists on paper through `exp(a/e)` at small
