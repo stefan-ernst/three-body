@@ -23,6 +23,72 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-169 · Reusing one orbit across time shifts
+
+**Before implementation, 20 December 2026.** Can one distinguish the
+two families on the same labelled distance, independently of the cost
+of a particular algorithm?
+
+* [Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1), Def. 1,
+  Thm 1, Lemma 1.3, F.2–F.5: varying planar rational instances, ordinary
+  through readout. The fixed-date gap uses a computed dyadic threshold;
+  their sampler is a separate conditional result. For the actual orbit
+  use (92)–(95), (107), (119), (224), (298), (449), Lemma E.2 and
+  (486), not a symbolic encounter or a presumed Lyapunov exponent.
+* [TB-158](research/R16-cell-scale.md), [VerifiedGrid](scripts/contracts/VerifiedGrid.lean)
+  and the local TB-166 `Review.Paper.checked` supplement at base
+  `ebc26afc` distinguish depth cost from actual input length.
+  [TB-108](ThreeBody/EndpointDistanceGap.lean) decides a gap, not a
+  rational distance approximation. [BlockRoot](ThreeBody/BlockRoot.lean)
+  implements the integer root. [R16-learn](research/R16-learn.md)
+  charges trials; `Setup.Data.Analytic` shares a polynomial across
+  starts, and `Cell.Expansion.tail` holds for **every** order.
+  [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  at `dcfa48c` gives an exact clock, and
+  [draft AL](foundation/three-body-lean/docs/drafts/intrinsic_length.md)
+  charges intrinsic duration on compact mass ranges. Neither gives this
+  uniform date-bit test.
+* [Andersson–Carlsson §§2,5–6](https://arxiv.org/html/1705.07892v2)
+  factor sampled exponential sums and recover modes from supplied
+  noiseless data. [R21 §§4–5](research/R21.md) uses squared gaps and
+  precision depending on rank. [R17](research/R17.md) shares curves
+  across launches; [TB-159](research/R16-cell-degree.md) varies launch
+  within a cell. Here both axes are times on **one** orbit. Mathlib
+  supplies the strict diagonal dominance and matrix rank lemmas.
+* For the control family, [Pouly Thm 7](https://arxiv.org/pdf/1608.00135)
+  charges the integral of the coefficient sum times the capped state
+  norm to the field degree, not its logarithm. A small physical interval
+  alone does not control the reciprocal lift. Use a hyperbolic-sine
+  clock and scale only the approaching relative vector; bound the
+  transformed coefficients, state, duration and oracle costs separately.
+
+**Decision and falsifiers.** Extend the mesh factorization to fractional
+dates by splitting the start fraction before adding a delay; derive a
+geometric tail by subtracting consecutive endpoint sums. Use the cubic
+lifted readout, not rank preservation under square root. At the first
+proxy crossing compare the actual distance with a rounded V, then take
+second column differences. Require polynomial-bit rational dates and
+accuracy after physical scaling, and challenge necessity on a weak
+flyby with the very same masses. Check the binary scalar decoder and
+the robust finite-width implication independently. A carry-dependent
+choice of start features, an unpriced threshold, or ordinary motion
+only at sample points would break the argument. No simulations.
+
+**Result.** [R29](research/R29.md) gives polynomial shift width on
+the inverse-mesh rows and exponential width at linear precision on
+every sufficiently large F.2 launch. This contradicts polynomial
+`Uniform.Horizon` budgets there, independently of `P` versus `PSPACE`.
+The same masses admit a fast, bounded-variation flyby with exponential
+width in physical time but polynomial width after a clock change.
+The [Lean contract](scripts/contracts/ShiftWidth.lean) checks binary
+readout and the finite width implication. The continuous bridge, DAM
+estimates and transformed IVP argument are paper dependencies. Rechecked
+[Chierchia–Pinzari Thm 11.2](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+and [Vasiliev–Pavlov](https://arxiv.org/pdf/1704.08762): neither real
+torus volume nor hardness with oracle initial values resolves the
+rational comparison. The first pass tests representation, not logical
+depth. R29-C asks for an encounter-indexed comparison.
+
 ## TB-155 · Mixed gates at planetary mass ratios
 
 **Before implementation, 20 December 2026.** Does [R28](research/R28.md)

@@ -28,7 +28,11 @@ after testing. A failure stops the push. To run all suites while editing:
 python3 scripts/regression.py
 ```
 
-The main suite checks [SectionClock](contracts/SectionClock.lean): a
+The main suite checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
+binary distance readout from a joint state and a start/lag width lower
+bound under a physical near-passage estimate. The application to the
+external reduction and the analytic upper bound are on paper.
+It checks [SectionClock](contracts/SectionClock.lean): a
 one-step metric defect after changing speed, the conserved angular row,
 vertical oscillator bounds, time shear and noisy-prefix endpoint error.
 The reduced geometry and binary construction are on paper.
