@@ -16,11 +16,11 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-179 · One rotating cycle.** [R20d-cycle](research/R20d-cycle.md)
-uses one bounded labelled return for R20d's vertical metric at all
-dates on the planar rotating eight near zero spin. At fixed nonzero
-spin the vertical response stays bounded. Can one replace exact
-recurrence by a short correction on a nonperiodic carrier?
+**TB-179 · Nonperiodic vertical control.** [R20d-torus](research/R20d-torus.md)
+uses angular momentum to fix a normal rotation on a positive-volume
+set of nonperiodic planar launches near the eight. The vertical
+response stays bounded at all dates, so spatial probes are allowed.
+Can a short normal metric survive resonances?
 [Lean contract](scripts/contracts/TidalTilt.lean) ·
 [Comparison](PRIOR_WORK.md#tb-179--a-curvature-test-on-a-bounded-variation).
 

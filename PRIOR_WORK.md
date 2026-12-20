@@ -301,6 +301,47 @@ It costs a bounded solve per probe, not the intervening revolutions.
 Neither poles on other branches nor a nonperiodic flow are inferred
 from this test.
 
+**Fourth test, before implementation.** Can the response stay bounded
+on positive planar volume with no relative period? [R16-eight §§2–5](research/R16-eight.md)
+left vertical probes open. [R16-tilt §§2–5](research/R16-tilt.md)
+matches [Kapela–Simó §5.2](https://arxiv.org/pdf/1105.3235) and the
+CAPD archive to [Maissouradze §§12–12.4](https://arxiv.org/pdf/2612.29181),
+and gives the weighted return. Its spatial tori use an annulus away
+from the planar pole. One cannot set the last polar action to zero
+in its torus theorem.
+
+* [Figueras–Haro–Luque Thm 2.5, Lemmas 2.8–10](https://arxiv.org/pdf/1601.00084)
+  give the fixed-frequency Lagrangian step for exact maps and a
+  Fourier validation method, not control of the transverse pair.
+  [Caracciolo–Figueras–Haro §§2–3](https://arxiv.org/pdf/2405.06432)
+  adjust parameters to fix elliptic frequencies in a Hamiltonian
+  flow algorithm. Here we need convergence and measure for a map
+  on a family of Newtonian levels, with **map** divisors.
+* The [pinned angular identity](foundation/three-body-lean/ThreeBody/SpatialReserve.lean),
+  [EightTilt](ThreeBody/EightTilt.lean), [EightSuspension](ThreeBody/EightSuspension.lean)
+  and [DateMetric](ThreeBody/DateMetric.lean) supply conservation,
+  finite signs, suspension and conditional tests. They do not give a
+  reducible normal pair on the planar Cantor set.
+
+Use reflection at pole 3 and scale `j=ρu` with **independent** `u`.
+On a single fixed iterate seek the model frequencies `tAI,tνu`.
+Solve first for the planar torus at fixed shape frequencies, then
+use `u` to cancel the mean rotation error. Check the doubled normal
+divisors, Lipschitz losses, descent and spatial probe cost. Stop at
+the nonperiodic implication; no product growing with the query date.
+
+**Result and comparison.** [R20d-torus](research/R20d-torus.md)
+uses the reflection-fixed pole, not a limiting spatial annulus.
+The planar Newton solve leaves spin free. The elliptic solve uses
+that parameter for the diagonal mean and divides the other two
+entries at **twice** the target angle. Fixed map divisors give a
+Lipschitz family on a positive-measure set. A corrected roof clock
+yields bounded complex vertical transport, hence spatial probes by
+[R16c](research/R16c.md) even around these planar carriers. The
+finite [Lean reductions](ThreeBody/TidalTorus.lean) do not prove
+the analytic iteration, physical identification or costs. The
+correction is an existence witness, not a local jet formula.
+
 ## TB-176 · Polynomial amplitudes through resonances
 
 **Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)

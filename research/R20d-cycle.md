@@ -241,3 +241,7 @@ involves two different short transitions, one a return length later.
 Can a static correction make their discrepancy small enough for the
 same budget on genuinely nonperiodic carriers without paying for a
 long approximate return?
+
+**Follow-up.** [R20d-torus](R20d-torus.md) replaces the time
+rectangle by a phase-dependent rotation frame on a positive-volume
+set of nonperiodic planar launches. The frame is an analytic witness.
