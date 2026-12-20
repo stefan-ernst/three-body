@@ -1,5 +1,6 @@
 /.lake/
 /foundation/.lake/
+/scripts/__pycache__/
 /three-body-2612.22767.*
 /ws.toml
 /WINDSHIFT.md
