@@ -135,6 +135,7 @@ import ThreeBody.PairedCurves
 import ThreeBody.MatchedRates
 import ThreeBody.RateRefinement
 import ThreeBody.CellSpectrum
+import ThreeBody.PhaseAmplitude
 import ThreeBody.TimeShiftGrid
 import ThreeBody.StripGrid
 import ThreeBody.Lambert
@@ -1548,6 +1549,12 @@ end
 #print axioms CellSpectrum.reverse
 #print axioms CellSpectrum.primitive_eq
 #print axioms CellSpectrum.crossing
+#print axioms PhaseAmplitude.horizon
+#print axioms PhaseAmplitude.reciprocal
+#print axioms PhaseAmplitude.low_mass
+#print axioms PhaseAmplitude.mass
+#print axioms PhaseAmplitude.error
+#print axioms PhaseAmplitude.truncate
 #print axioms TimeShiftGrid.third
 #print axioms TimeShiftGrid.moment
 #print axioms StripGrid.charge

@@ -55,6 +55,53 @@ radius. Unlike a growing Euler mode the true response is bounded.
 The quotient and the comparison to the R20d budget are on paper.
 No improvement in general prediction cost follows.
 
+## TB-176 · Polynomial amplitudes through resonances
+
+**Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)
+produce one polynomial list at each accuracy, with the same five phase
+laws before all addresses and no test of a specialized rate? Can it
+supply the [R25a](research/R25a.md) scalar windows on the same cells?
+
+* [Taylor–Fourier (12)–(14), §5.2](https://arxiv.org/pdf/2406.03124)
+  iterates primitives with given nonresonant generators.
+  [TaylorFourier.jl, `integrate!`](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl)
+  separates the constant and divides by `ikω`. Even one separate
+  coefficient can have a pole when the integrated value is regular.
+  [CellSpectrum.primitive_eq and crossing](ThreeBody/CellSpectrum.lean)
+  check that value at a given rate. The [pinned spatial formula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives an exact clock inverse from launch, not an offset-polynomial
+  phase representation.
+* [Bounemoura–Farré Thm 1](https://arxiv.org/pdf/2105.01297) supplies
+  the nearby normal form in the R17-cell existence proof. A Diophantine
+  reference does not by itself test a learned record. Use [Lenstra,
+  pp. 538–539](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1983i/art.pdf)
+  for fixed-variable integer linear feasibility in the five *label*
+  coordinates to check a finite gap box in polynomial bit time.
+
+**Decision and attempted falsification.** Strengthen seed acceptance
+before the first hit. At low correction orders expand only the reciprocals
+in the offset perturbation, leaving all phase factors untouched. At high
+orders the horizon is bounded by a fixed power of the order. Use entire
+primitives relative to the outgoing phase, without a frequency division.
+Use one auxiliary series degree across a whole correction so that nested
+primitives cannot multiply truncation degrees. Check the time degree,
+denominators, total majorant, failed trials and a possible bad earlier
+seed. Expanding all phases at coarse precision, assuming all rational
+rates nonresonant, or using separate positive fractions would fail.
+
+**Result and second check.** [R17-cell-A](research/R17-cell-amplitudes.md)
+gives a paper construction for uniform error on the whole cell, not
+polynomial identities for the old exact divided coefficients. The
+integer test has five variables and ten cases, independent of the
+size of the label box. The large-order rule retains the incoming
+phase, even at a zero; its exponential mass costs only polynomially
+many **bits** because that rule starts above the tested cutoff.
+The [contract](scripts/contracts/PhaseAmplitude.lean) checks the two
+primitive estimates, the budget switch and the shared tail implication.
+The scalar decoder uses the good seed's all-phase comparison for
+the longer tube, not an extrapolation of inverse-mesh tracking.
+The short-window construction still uses other components.
+
 ## TB-171 · The spatial pair near the eight
 
 **Before implementation, 20 December 2026.** Does the fixed-energy
@@ -207,6 +254,39 @@ of independently positive fractions. The polynomial charge includes the
 fixed calls when implemented by R16-cell-scale. The scalar data themselves
 do not establish ordinary existence. Neither generic identifiability nor
 periodic delay embedding alone supplies those guarantees.
+
+## TB-178 · Schedule or accumulated response?
+
+**Before implementation, 20 December 2026.** [R29-C](research/R29.md#5-interpretation-and-a-joint-paper)
+asks for a stable rank test on normalized gaps after reindexing by
+encounter. Take [Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1)
+A.1, A.3, (52)–(61) and E.1 as external results. They bound the error
+and provide a bit and grid index in polynomial time. They do not charge
+for answering a normalized gap query by random access to a bit.
+[Andersson–Carlsson §§2,5–6](https://arxiv.org/html/1705.07892v2)
+factor structured sums on supplied samples. [R21](research/R21.md)
+and [R29](research/R29.md) use physical dates. The [foundation](foundation/three-body-lean/docs/Prediction.md)
+distinguishes uniform prediction from a fixed input. `ShiftWidth`
+and Mathlib supply a dominance argument; [EncounterWord](ThreeBody/EncounterWord.lean)
+supplies the shear identities.
+
+Test `F∨Φ` with a long, always false left operand. Subtract two
+windows in the commutator with matched flanks and different centers.
+For cumulative computation use the first ordinary kick of `F` after
+the right operand: the preceding inverse commutator has identity
+derivative. Compare the precision needed for this displacement with
+the cost of predicting the unperturbed schedule. No orbit experiments.
+
+**Result.** [R29-C](research/R29-C.md) finds a robust identity minor
+at `p=n` even though all normalized gaps are cheap at that precision.
+For one specified interior gap of the same wrapped family a rational
+midpoint suffices at `7n−1`, but at `7n` every valid answer recovers
+the truth bit. Easy subformula evaluation suffices for all indices at
+the finer request by skipping complete children. These conclusions
+use DAM's physical estimates. [Lean](scripts/contracts/EncounterAudit.lean)
+checks the two-window test, compiler cut and conditional threshold.
+Neither the index nor the auxiliary Kepler alignment is a prescribed
+rational date. R29-D asks for a local physical readout.
 
 ## TB-175 · Checking the hardness construction
 

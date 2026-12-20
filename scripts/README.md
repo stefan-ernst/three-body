@@ -2,29 +2,30 @@
 
 ## Pre-push regression checks
 
-Once per clone, from the root (requires Python 3, Go, Git and the pinned Lean
-toolchain):
+Once per clone, from the root (requires Python 3, Go and Git):
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+This selects the repository's hooks. If you already use a custom
+hooks directory, call `.githooks/pre-push` from your existing hook with Git's
+stdin intact instead. Linked worktrees share the config.
+
+`git push` runs `go test ./...` only. Lean checks are manual.
+A deletion-only push needs no checks. Push the checked-out commit from
+a clean worktree; the hook refuses other revisions and checks cleanliness again
+after testing. A failure stops the push.
+
+## Manual Lean checks
+
+To run the full suite, including Go tests, the root Lean build, `Play.lean`,
+the dependency audit, contracts, foundation and KAM checks, use the pinned
+Lean toolchain and prepare the sources once per worktree:
 
 ```sh
 git submodule update --init foundation/three-body-lean
 sh kam/fetch.sh
-git config --local core.hooksPath .githooks
-```
-
-The last command selects this repository's hooks. If you already use a custom
-hooks directory, call `.githooks/pre-push` from your existing hook with Git's
-stdin intact instead. Linked worktrees share the config; prepare the submodule
-and LeanPool sources in each worktree that needs them.
-
-`git push` now runs `go test ./...`, the root Lean build including `Play.lean`,
-the transitive dependency audit and the main claim contracts. It also checks
-`foundation` and `kam` when their files or local Lean imports change. New refs,
-unavailable remote bases, shared build inputs and audit changes run both extra
-suites. A deletion-only push needs no checks. Push the checked-out commit from
-a clean worktree; the hook refuses other revisions and checks cleanliness again
-after testing. A failure stops the push. To run all suites while editing:
-
-```sh
 python3 scripts/regression.py
 ```
 
@@ -41,6 +42,9 @@ the quantified formula word, two explicit examples, propagation of local
 errors, Newtonian scaling and the conditional distance comparison. The
 [audit note](../research/TB-175.md) explains the independent integer
 enclosures and the missing physical reduction.
+For [R29-C](../research/R29-C.md) the same contract checks a cut in
+the word, a two-window rank test and the one-bit threshold under an
+explicit physical response estimate.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the
@@ -130,6 +134,10 @@ and enclosing those integrals and producing a passing spectrum remain
 paper arguments. For R17c the contract specifies the preconditioned
 iteration and its Taylor readout independently and counts sums of rates.
 The physical disk estimates, discovery and bit bounds are on paper.
+For TB-176 [PhaseAmplitude](contracts/PhaseAmplitude.lean) checks the
+finite five-label gap implication, alternative primitive at any signed
+rate and date, horizon charge, coefficient weights and shared truncation.
+The search, full polynomial compiler and grid transfer remain on paper.
 For TB-173 it checks the weak-line estimate, a collected row at arbitrary
 real cell addresses and signed dates with five address-dependent rates,
 and the inverse test from two differential defects and the initial

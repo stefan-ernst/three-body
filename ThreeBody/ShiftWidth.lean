@@ -28,7 +28,7 @@ private theorem corner (i j : Fin N) :
       abs_of_nonneg (by linarith)]
     ring
 
-private theorem wide (U : Matrix (Fin N) (Fin r) ℝ) (V : Matrix (Fin r) (Fin N) ℝ)
+theorem wide (U : Matrix (Fin N) (Fin r) ℝ) (V : Matrix (Fin r) (Fin N) ℝ)
     {A ε : ℝ} (he : 0 ≤ ε) (gap : (N:ℝ)*ε + ε < 2*A)
     (close : ∀ i j, |(U*V) i j - (if i = j then 2*A else 0)| ≤ ε) : N ≤ r := by
   have det : (U*V).det ≠ 0 := by

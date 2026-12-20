@@ -51,9 +51,9 @@ Run `lake build` and `lake env lean Play.lean` for proof changes. Keep the
 domain and quantifiers explicit, distinguish simulations from proofs, and
 update [the prior-work comparison](PRIOR_WORK.md) when making research claims.
 
-Protect shared results with [independent Lean contracts](scripts/README.md#pre-push-regression-checks).
+Protect shared results with [independent Lean contracts](scripts/README.md#manual-lean-checks).
 Keep paper-only dependencies explicit until proved. Enable the versioned
-pre-push hook once per clone with `git config --local core.hooksPath .githooks`.
+Go-only pre-push hook once per clone with `git config --local core.hooksPath .githooks`.
 
 For upstream comparisons, initialize `foundation/three-body-lean` with
 `git submodule update --init foundation/three-body-lean`. Run `lake build`

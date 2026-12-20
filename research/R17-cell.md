@@ -451,7 +451,9 @@ uniform approximation, recovery of the strong labels, differential
 identification, passing search, bit cost and joint application are
 paper arguments. No numerical experiment is used.
 
-**Open.** Can the integrated amplitudes themselves be prepared as
+**Update.** [R17-cell-A](R17-cell-amplitudes.md) answers the following
+question on paper for uniform error by changing the primitive at high
+orders. Can the integrated amplitudes themselves be prepared as
 polynomials in the launch offset with polynomial total size at all
 precisions, retaining five phases and dispensing with branching on
 specialized rates? The integral is regular at zero; the separate
