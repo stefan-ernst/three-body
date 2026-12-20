@@ -23,6 +23,38 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-179 · A curvature test on a bounded variation
+
+**Before implementation, 20 December 2026.** [Duval, Gibbons and
+Horváthy §5.1](https://arxiv.org/pdf/hep-th/0512188) lift the Newtonian
+problem off collisions to a Ricci-flat metric. The directional Jacobi
+operator still sees the potential Hessian. [Cariñena et al. §4.1](https://arxiv.org/pdf/0803.1824)
+give an exact oscillator invariant given a positive auxiliary solution.
+Neither supplies a short metric on the constrained normal quotient
+from instantaneous scalar tidal data. The [pinned series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+supplies physical states via a clock. [TB-125](ThreeBody/EndpointEllipse.lean)
+and [cmd/ellipse](cmd/ellipse) already give an eccentric rational test
+orbit and readout. [TB-151](ThreeBody/SectionClock.lean) bounds oscillator
+angular speed, not near-preservation of squared length.
+
+Test [R20d §2](research/R20d.md) on the antisymmetric vertical tilt
+without fixing the spin vector. At equal scalar tide identify the
+forms at times ±3/4. Compose the two resulting forward inequalities
+at periapsis. Reject this obstruction if the product fails to expand
+or the quotient removes the tilt. Stop at the exact two-leg test and
+its signed radial correction. The two legs need not be consecutive
+on any orbit; a failure would concern the metric restriction alone.
+
+**First result.** [R20d-tide](research/R20d-tide.md) identifies the
+two-dimensional quotient using energy and two Runge–Lenz rows on
+the symmetric subspace, without fixing the spin. [Lean](ThreeBody/TidalTilt.lean)
+checks the physical oscillator, a uniform loss over every subdivision
+for scalar-tide-only forms and an exact invariant using signed radial
+speed. This recovers the classical invariant with a locally available
+radius. Unlike a growing Euler mode the true response is bounded.
+The quotient and the comparison to the R20d budget are on paper.
+No improvement in general prediction cost follows.
+
 ## TB-173 · One spectrum for a whole launch cell
 
 **Before implementation, 20 December 2026.** Can a common record

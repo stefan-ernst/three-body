@@ -16,6 +16,13 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-179 · Tidal strength and error growth.** [R20d-tide](research/R20d-tide.md)
+rules out scalar tide alone for a bounded tilt on the TB-125 ellipse.
+Signed radial speed gives an exact invariant. Can local directional
+tides and their signed rates supply R20d's metric for changing shape?
+[Lean contract](scripts/contracts/TidalTilt.lean) ·
+[Comparison](PRIOR_WORK.md#tb-179--a-curvature-test-on-a-bounded-variation).
+
 **TB-174 · Fixed samples of one component.** [R25a](research/R25a.md)
 uses energy, spin and a fixed stencil of one light body's position
 to recover all 18 entries at every signed inverse-mesh date on a
