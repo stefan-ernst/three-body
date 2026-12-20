@@ -199,6 +199,54 @@ TB-155 is still needed there. At the R27 masses, R28 and
 `2^⌊B/5⌋`, using exactly the same twelve relative coordinates. No
 runtime lower bound or singular-format exclusion follows.
 
+## TB-167 · Two ends and one launch subtraction
+
+**Before formalization, 20 December 2026.** Can a mixed boundary
+calculation for the full field replace R17h's blocks during one
+unresolved saddle stay? Charge recovery of the terminal coordinate.
+
+* [Bolotin–Negrini §§4–5, especially Thms 4.2–4.3](https://arxiv.org/pdf/1308.4604)
+  use Shilnikov boundary conditions, an exponentially small twist
+  and fixed-energy connection near a symplectic manifold of equilibria.
+  Here three fast phases run, the external actions drift and the
+  boundary values must come from a launch. Their asymptotics do
+  not give a bit algorithm for inverting this relation.
+* [Murray–Mireles James §§2–4](https://arxiv.org/pdf/2405.12446)
+  validate periodic-orbit manifold charts and connecting Chebyshev
+  arcs. [BoundaryValueDiffEq](https://github.com/SciML/BoundaryValueDiffEq.jl)
+  supplies collocation and shooting solvers. Neither supplies the
+  required bound polynomial in **log** duration. The pinned
+  [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives a unique stamp inverse on ordinary dates, without that cost.
+* Use [R17h §§2–3](research/R17h.md) for an exact saddle plus a
+  small analytic forcing, [refine_disk](ThreeBody/RateRefinement.lean)
+  for marked integral equations, and
+  [growOn](ThreeBody/PowerStability.lean) for scalar comparison.
+  Try a backward unstable integral and forward remaining integrals,
+  keeping the two decay factors separate. For differences multiply
+  by the inverse outgoing decay **in the equation**. A large neutral
+  phase shear, unbounded primitive coefficients or a hidden terminal
+  input would defeat the claim. Test normalized secants, a buffered
+  interior readout and the price of absolute subtraction separately.
+  No experiment.
+
+**Result and review.** [R17i](research/R17i.md) uses the mixed
+condition to keep the two real exponential factors decaying from
+their respective ends. The running fast phases cost a bounded
+integral after subtraction of the saddle carrier; the external
+actions use a duration weight. The response is computed from a
+normalized linear equation, not by subtracting rounded launches.
+For the given launch there is still a different subtraction.
+One signed log of this difference at the horizon is equivalent
+to the stopped time and state and supplies all earlier stopped
+queries. Absolute precision can cost linear slow duration to
+exit; the overlap bound applies to real enclosures, not arbitrary
+algorithms on binary inputs. On a promised stay, a fixed earlier
+fraction is cheap without that log. The [contract](scripts/contracts/SaddleEnds.lean)
+checks differential estimates, scalar accuracy, overlap, exit
+log and subdate arithmetic. Mixed existence, Newtonian transfer
+and polynomial list evaluation are paper arguments.
+
 ## TB-165 · Resolving and counting the saddle band
 
 **Before formalization, 20 December 2026.** Can we move the R17g
