@@ -16,10 +16,11 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-179 · Directional tides and signed rates.** [R20d-frame](research/R20d-frame.md)
-gives R20d's vertical metric on compact planar carriers of changing
-shape at zero spin, and through an inverse-spin horizon with uniform
-margins. Can the residual pair be controlled at fixed nonzero spin?
+**TB-179 · One rotating cycle.** [R20d-cycle](research/R20d-cycle.md)
+uses one bounded labelled return for R20d's vertical metric at all
+dates on the planar rotating eight near zero spin. At fixed nonzero
+spin the vertical response stays bounded. Can one replace exact
+recurrence by a short correction on a nonperiodic carrier?
 [Lean contract](scripts/contracts/TidalTilt.lean) ·
 [Comparison](PRIOR_WORK.md#tb-179--a-curvature-test-on-a-bounded-variation).
 
@@ -176,11 +177,18 @@ rates. R17c removes the precision cutoff on longer horizons.
 [Lean reductions](ThreeBody/MatchedRates.lean) ·
 [Comparison](PRIOR_WORK.md#tb-147--recover-matched-frequency-labels-from-launch).
 
+**TB-182 · Early scalar observations.** [R17a-short](research/R17a-short.md)
+recovers the exact frequency label from one coordinate on a window
+of length `T=O(B^(τ+1))`. On paper the worst-case tolerable noise is
+`Θ(T/H)` for that window. Can the window be fixed independently of `B`?
+[Lean contract](scripts/contracts/ShortLabel.lean) ·
+[Comparison](PRIOR_WORK.md#tb-182--short-scalar-samples-for-the-exact-bin).
+
 **TB-157 · Reading a promised row.** [R17a-label](research/R17a-label.md)
 uses `O(B)` fixed-precision predictions to recover both frequency
 digits. A modified positive fraction also gives a reversible center
 tag and depth from launch alone. The paper cost uses distant R16d
-queries. Can short windows near launch suffice?
+queries. TB-182 replaces these with more precise early observations.
 [Lean contract](scripts/contracts/RowLabel.lean) ·
 [Comparison](PRIOR_WORK.md#tb-157--identifying-one-promised-frequency-row).
 

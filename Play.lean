@@ -134,6 +134,7 @@ import ThreeBody.FrequencyPairs
 import ThreeBody.PairedCurves
 import ThreeBody.MatchedRates
 import ThreeBody.RowLabel
+import ThreeBody.ShortLabel
 import ThreeBody.RateRefinement
 import ThreeBody.CellSpectrum
 import ThreeBody.PhaseAmplitude
@@ -1545,6 +1546,17 @@ end
 #print axioms RowLabel.tag
 #print axioms RowLabel.depth
 #print axioms RowLabel.displacement
+#print axioms ShortLabel.chord
+#print axioms ShortLabel.attenuation
+#print axioms ShortLabel.stop
+#print axioms ShortLabel.pass
+#print axioms ShortLabel.locate
+#print axioms ShortLabel.quotient
+#print axioms ShortLabel.rotated
+#print axioms ShortLabel.sign
+#print axioms ShortLabel.bisect
+#print axioms ShortLabel.recover
+#print axioms ShortLabel.indistinguishable
 #print axioms RateRefinement.bound
 #print axioms RateRefinement.integral_iff
 #print axioms RateRefinement.refine_disk

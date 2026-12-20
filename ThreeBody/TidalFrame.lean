@@ -118,7 +118,8 @@ theorem wronskian {x y p q z w u v : ℝ → ℝ} {a b c t : ℝ}
   apply (((dx.mul du).add (dy.mul dv)).sub ((dp.mul dz).add (dq.mul dw))).congr_deriv
   ring
 
-private theorem budget {x y z d : ℝ} (hz : 0 ≤ z)
+/-- A short displacement paid for by a second, conserved reading. -/
+theorem budget {x y z d : ℝ} (hz : 0 ≤ z)
     (hd : 0 ≤ d) (small : d ≤ 1) (step : z ≤ x + d*(x+y)) :
     z^2 + y^2 ≤ (1+8*d)*(x^2+y^2) := by
   have h₁ := pow_le_pow_left₀ hz step 2

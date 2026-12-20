@@ -198,3 +198,6 @@ bound, analytic extension and bit accounting are paper arguments.
 `b=w−Ka` obeys `b₊=(I−K A₊ U B)b`. Can a local positive form
 control these two entries on changing-shape carriers beyond the
 inverse-spin horizon, without supplying long products?
+
+**Follow-up.** [R20d-cycle](R20d-cycle.md) answers this for the
+planar rotating eight near zero spin by using one bounded return.
