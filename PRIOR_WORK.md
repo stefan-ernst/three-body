@@ -23,6 +23,53 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-176 · Polynomial amplitudes through resonances
+
+**Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)
+produce one polynomial list at each accuracy, with the same five phase
+laws before all addresses and no test of a specialized rate? Can it
+supply the [R25a](research/R25a.md) scalar windows on the same cells?
+
+* [Taylor–Fourier (12)–(14), §5.2](https://arxiv.org/pdf/2406.03124)
+  iterates primitives with given nonresonant generators.
+  [TaylorFourier.jl, `integrate!`](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl)
+  separates the constant and divides by `ikω`. Even one separate
+  coefficient can have a pole when the integrated value is regular.
+  [CellSpectrum.primitive_eq and crossing](ThreeBody/CellSpectrum.lean)
+  check that value at a given rate. The [pinned spatial formula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives an exact clock inverse from launch, not an offset-polynomial
+  phase representation.
+* [Bounemoura–Farré Thm 1](https://arxiv.org/pdf/2105.01297) supplies
+  the nearby normal form in the R17-cell existence proof. A Diophantine
+  reference does not by itself test a learned record. Use [Lenstra,
+  pp. 538–539](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1983i/art.pdf)
+  for fixed-variable integer linear feasibility in the five *label*
+  coordinates to check a finite gap box in polynomial bit time.
+
+**Decision and attempted falsification.** Strengthen seed acceptance
+before the first hit. At low correction orders expand only the reciprocals
+in the offset perturbation, leaving all phase factors untouched. At high
+orders the horizon is bounded by a fixed power of the order. Use entire
+primitives relative to the outgoing phase, without a frequency division.
+Use one auxiliary series degree across a whole correction so that nested
+primitives cannot multiply truncation degrees. Check the time degree,
+denominators, total majorant, failed trials and a possible bad earlier
+seed. Expanding all phases at coarse precision, assuming all rational
+rates nonresonant, or using separate positive fractions would fail.
+
+**Result and second check.** [R17-cell-A](research/R17-cell-amplitudes.md)
+gives a paper construction for uniform error on the whole cell, not
+polynomial identities for the old exact divided coefficients. The
+integer test has five variables and ten cases, independent of the
+size of the label box. The large-order rule retains the incoming
+phase, even at a zero; its exponential mass costs only polynomially
+many **bits** because that rule starts above the tested cutoff.
+The [contract](scripts/contracts/PhaseAmplitude.lean) checks the two
+primitive estimates, the budget switch and the shared tail implication.
+The scalar decoder uses the good seed's all-phase comparison for
+the longer tube, not an extrapolation of inverse-mesh tracking.
+The short-window construction still uses other components.
+
 ## TB-173 · One spectrum for a whole launch cell
 
 **Before implementation, 20 December 2026.** Can a common record

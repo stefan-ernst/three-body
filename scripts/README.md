@@ -121,6 +121,10 @@ and enclosing those integrals and producing a passing spectrum remain
 paper arguments. For R17c the contract specifies the preconditioned
 iteration and its Taylor readout independently and counts sums of rates.
 The physical disk estimates, discovery and bit bounds are on paper.
+For TB-176 [PhaseAmplitude](contracts/PhaseAmplitude.lean) checks the
+finite five-label gap implication, alternative primitive at any signed
+rate and date, horizon charge, coefficient weights and shared truncation.
+The search, full polynomial compiler and grid transfer remain on paper.
 For TB-173 it checks the weak-line estimate, a collected row at arbitrary
 real cell addresses and signed dates with five address-dependent rates,
 and the inverse test from two differential defects and the initial
