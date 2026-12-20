@@ -142,6 +142,10 @@ physical-time and angle change, nonperiodicity from finite fibres, and
 selection of one launch budget and grid fraction from positive section
 slices. The return tori, compact cover, change of measure and both local
 cost implications in R16-eight are paper inputs.
+[SaddleBand](contracts/SaddleBand.lean) checks the launch flag with
+drift, outgoing-face timing error, thickened product area and mean
+cost transfer. Normalization, the physical chart, cycle computation,
+grid transfer and the two individual cost bounds are on paper.
 [SexticExchange](contracts/SexticExchange.lean) checks the final
 modular determinant, invariance, survival on the split plane, cone
 growth and a necessary variational bound for an approximate adjoint.

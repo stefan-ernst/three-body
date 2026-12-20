@@ -62,16 +62,15 @@ This theorem covers individual rational queries.
 [Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
 
-**TB-164 · Spatial triangles at zero splitting.** [R17g](research/R17g.md)
-finds a separatrix in the slow model. For the masses passing the rank
-test, the long [R17f](research/R17f.md) prediction bound now includes
-the center and excludes only an `O(e)` band at the saddle energy on
-active cones. Actual variations near the saddle can defeat a single
-bounded frame. Can a two-ended calculation recover the exit time?
-R17f still covers every direction through inverse-cubic time times
-any fixed logarithmic power. [Exact jet](research/r17g.py) ·
-[Lean estimates](ThreeBody/SexticExchange.lean) ·
-[Comparison](PRIOR_WORK.md#tb-164--is-the-critical-level-a-newtonian-obstruction).
+**TB-165 · Spatial triangles near a saddle.** [R17h](research/R17h.md)
+uses a finite launch energy to resolve passages inside the
+[R17g](research/R17g.md) band. On paper prediction has polynomial
+mean bit cost on sufficiently fine active grids, even conditioned
+on that band. Can the remaining sequential slow blocks be avoided
+for each binary launch? [R17f](research/R17f.md) still covers every
+direction through inverse-cubic time times any fixed logarithmic power.
+[Lean estimates](ThreeBody/SaddleBand.lean) ·
+[Comparison](PRIOR_WORK.md#tb-165--resolving-and-counting-the-saddle-band).
 
 **TB-161 · Clocks from the force.** [R17d](research/R17d.md) derives
 all-precision interval lists on paper through `exp(a/e)` at small
