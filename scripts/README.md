@@ -113,6 +113,10 @@ and enclosing those integrals and producing a passing spectrum remain
 paper arguments. For R17c the contract specifies the preconditioned
 iteration and its Taylor readout independently and counts sums of rates.
 The physical disk estimates, discovery and bit bounds are on paper.
+For TB-173 it checks the weak-line estimate, a collected row at arbitrary
+real cell addresses and signed dates with five address-dependent rates,
+and the inverse test from two differential defects and the initial
+pairing. Common-label discovery and the physical cell theorem are on paper.
 [Lambert](contracts/Lambert.lean) tests R23's obstruction in Cartesian
 positions and mass-weighted velocities against `Review.newton`'s equations.
 It passes the physical short-arc jets and the complex slice comparison as

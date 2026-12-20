@@ -133,6 +133,7 @@ import ThreeBody.FrequencyPairs
 import ThreeBody.PairedCurves
 import ThreeBody.MatchedRates
 import ThreeBody.RateRefinement
+import ThreeBody.CellSpectrum
 import ThreeBody.TimeShiftGrid
 import ThreeBody.StripGrid
 import ThreeBody.Lambert
@@ -1534,6 +1535,10 @@ end
 #print axioms RateRefinement.refine_frame
 #print axioms RateRefinement.snap
 #print axioms RateRefinement.sums
+#print axioms CellSpectrum.weak
+#print axioms CellSpectrum.gate
+#print axioms CellSpectrum.pairing
+#print axioms CellSpectrum.reverse
 #print axioms TimeShiftGrid.third
 #print axioms TimeShiftGrid.moment
 #print axioms StripGrid.charge

@@ -3,6 +3,7 @@ import ThreeBody.FrequencyPairs
 import ThreeBody.PairedCurves
 import ThreeBody.MatchedRates
 import ThreeBody.RateRefinement
+import ThreeBody.CellSpectrum
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -187,5 +188,36 @@ theorem rate_count {r m L : ℕ} (g : Fin r → ℚ) (s : Finset ℚ)
       (∀ i j, |k i j| ≤ L) ∧ x = ∑ i, ∑ j, (k i j : ℚ)*g j) :
     s.card ≤ (2*m*L+1)^r :=
   ThreeBody.RateRefinement.sums g s rep
+
+/- TB-173. The frequency functions are chosen before the address.
+Neither rational independence nor an inverse estimate along the
+interval is assumed. Time reversal is incorporated in A. -/
+theorem cell_amplitude {u c : ℂ} {x ε : ℝ} (q : ℕ)
+    (hu : ‖u - c * ((1 - Complex.I * x)⁻¹ : ℂ) ^ q‖ ≤ ε) :
+    ‖u - c‖ ≤ ε + ‖c‖ * (q * |x|) :=
+  ThreeBody.CellSpectrum.weak q hu
+
+theorem cell_defect {m : ℕ} (c : Fin m → ℂ) (a : Fin m → Fin 12 → ℕ)
+    (j : Fin m → ℕ) (k : Fin m → Fin 5 → ℤ) (Ω : (Fin 12 → ℝ) → Fin 5 → ℝ)
+    {H L : ℝ} (budget : ∑ i, ‖c i‖ * H ^ j i ≤ L) :
+    ∀ u : Fin 12 → ℝ, (∀ b, |u b| ≤ 1) → ∀ t : ℝ, |t| ≤ H →
+      ‖∑ i, c i * t ^ j i * (∏ b, (u b : ℂ) ^ a i b) *
+        Complex.exp (Complex.I * ((t * ∑ b, (k i b : ℝ) * Ω u b : ℝ) : ℂ))‖ ≤ L :=
+  ThreeBody.CellSpectrum.gate Finset.univ c a j k Ω budget
+
+open Set in
+theorem cell_inverse {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] (A P Q : ℝ → E →L[ℂ] E) {H M ε δ : ℝ}
+    (hm : 0 ≤ M) (he : 0 ≤ ε) (init : ‖1 - Q 0 * P 0‖ ≤ δ)
+    (rows : ∀ t ∈ Icc 0 H, DifferentiableAt ℝ P t ∧ DifferentiableAt ℝ Q t ∧
+      ‖P t‖ ≤ M ∧ ‖Q t‖ ≤ M ∧ ‖deriv P t - A t * P t‖ ≤ ε ∧
+      ‖deriv Q t + Q t * A t‖ ≤ ε)
+    (margin : δ + 2*M*ε*H ≤ 1/2) :
+    ∀ t ∈ Icc 0 H, Function.Injective (P t) ∧
+      ‖1 - P t * Q t‖ ≤ 2*M^2*(δ + 2*M*ε*H) := by
+  intro t ht
+  obtain ⟨_,_,hp,hq,_⟩ := rows t ht
+  exact ThreeBody.CellSpectrum.reverse hp hq
+    (ThreeBody.CellSpectrum.pairing hm he init rows t ht) margin
 
 end Review

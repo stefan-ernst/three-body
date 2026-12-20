@@ -23,6 +23,51 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-173 · One spectrum for a whole launch cell
+
+**Before implementation, 20 December 2026.** Can a common record
+learn the frequencies *as functions of launch* through `H=2^(2B)`?
+
+* [Chierchia–Pinzari Thm 11.2](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  gives a positive-measure family of five-dimensional analytic
+  translations for two planets on leaves, suspended in the passive
+  pair. [Bounemoura–Farré Thm 1 (3.1–3.3)](https://arxiv.org/pdf/2105.01297)
+  gives a symplectic change on a fixed angle strip and shrinking action
+  ball with exponentially small remainder. Neither supplies the chart
+  to a rational-input program. Use [R16d](research/R16d.md) at radius
+  `N^(-1/2)`, `N=2^B`, retaining a growing **unwound** offset disk.
+* [TaylorFourier.jl](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl)
+  takes `omega` in `PeriodicODEProblem`, uses floating FFT interpolation
+  and divides by multiples of that frequency in `integrate!`. See the
+  [TB-160 comparison](#tb-160--refine-a-single-coarse-spectrum).
+  [R17b](research/R17b.md) and [R17c](research/R17c.md) learn individual
+  lists; even accurate independent lists can use incompatible labels.
+  The [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives a launch series with a clock, not a uniform short cell seed.
+* [CellDegree](scripts/contracts/CellDegree.lean) forces linear degree in
+  `N` at our target date on selected cells. [Spectrum](scripts/contracts/Spectrum.lean)
+  checks weighted tone recovery and refinement given operator tests.
+  **Decision:** retain five strong lines across a fixed tensor stencil,
+  decode weak tones at predicted centers, interpolate before winding
+  and differentiate the resulting seed to obtain the frame. Test
+  defects at formal labels and recover the inverse test by transporting
+  the pairing from time zero. Check loss of labels at amplitude zeros,
+  action shear, products at unrelated phases, exact resonances in
+  refinement, and selection on the *same* cells as the degree bound.
+
+**Result.** [R17-cell](research/R17-cell.md) gives a paper construction
+through `N²` with one precision-independent seed, using the physical
+five-tori of [R16-kam](research/R16-kam.md) and the [R16d](research/R16d.md)
+spin section. The five visible rows need only be independent, not a
+unimodular basis. The forward and adjoint defects control the inverse
+even though the passive extension need not be symplectic. R17c's
+primitive divisions are specialized at rational addresses; for oracles
+reserve half the launch tolerance and compare two contractions with
+the *same* rounded seed. The TB-159 degree obstruction remains on
+these cells. Lean checks [three reductions](scripts/contracts/Spectrum.lean),
+not the grid or bit theorem. The high-order readout still branches
+on zero rates; it is not a list of polynomial amplitudes at all orders.
+
 ## TB-155 · Mixed gates at planetary mass ratios
 
 **Before implementation, 20 December 2026.** Does [R28](research/R28.md)
