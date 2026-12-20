@@ -148,6 +148,7 @@ import ThreeBody.SecularClock
 import ThreeBody.LockedClock
 import ThreeBody.KickWindow
 import ThreeBody.KickDrift
+import ThreeBody.KickSpectrum
 import ThreeBody.KickClock
 import ThreeBody.SplitClock
 import ThreeBody.TorusBlocks
@@ -192,6 +193,14 @@ open ThreeBody
 #print axioms KickDrift.local_gap
 #print axioms KickDrift.miss
 #print axioms KickDrift.degree
+#print axioms KickSpectrum.forces
+#print axioms KickSpectrum.divisor
+#print axioms KickSpectrum.shifted
+#print axioms KickSpectrum.jet_budget
+#print axioms KickSpectrum.nilpotent
+#print axioms KickSpectrum.transport
+#print axioms KickSpectrum.adjoint
+#print axioms KickSpectrum.clock
 #print axioms Kick.forced_law
 #print axioms Kick.normalize
 #print axioms Kick.azimuth

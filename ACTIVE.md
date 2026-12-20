@@ -24,6 +24,14 @@ exclude earlier collisions without checking every cell?
 [Lean reductions](ThreeBody/BinaryClearance.lean) ·
 [Comparison](PRIOR_WORK.md#tb-148--predicting-through-arbitrarily-small-binary-gaps).
 
+**TB-161 · Clocks from the force.** [R17d](research/R17d.md) derives
+all-precision interval lists on paper through `exp(a/e)` at small
+isosceles deviations `e`, including equal masses. No orbit fit or
+torus is supplied. Can the [elliptic criterion](research/R17d.md#7-what-transfers-beyond-this-symmetry)
+handle the resonances of a spatial rotation reduction?
+[Lean estimates](ThreeBody/KickSpectrum.lean) ·
+[Comparison](PRIOR_WORK.md#tb-161--a-launch-jet-instead-of-a-nearby-torus).
+
 **TB-153 · Inverse-mesh time.** [R16-cell-scale](research/R16-cell-scale.md)
 proves the signed long maps and common polynomial through `2^(B−b₀)`
 near a physical five-torus. Can the local learner and jet estimates
