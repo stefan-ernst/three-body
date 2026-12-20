@@ -176,6 +176,43 @@ fixed calls when implemented by R16-cell-scale. The scalar data themselves
 do not establish ordinary existence. Neither generic identifiability nor
 periodic delay embedding alone supplies those guarantees.
 
+## TB-175 · Checking the hardness construction
+
+**Before implementation, 20 December 2026.** [Doron-Arad–Mossel
+v1](https://arxiv.org/pdf/2612.22767v1) pp. 3, 9–12, A.1–A.5, E and
+F.2–3. The authors report Lean verification on pp. 1 and 12. The
+[v1 source](https://arxiv.org/src/2612.22767v1) contains TeX and
+metadata. No corresponding Lean files located in it or via GitHub
+and web searches. [Lax434930](https://github.com/EdouardBonnet/classical-complexity/blob/main/concepts/Lax434930/PolynomialSpace.lean)
+defines PSPACE via deterministic work space; neither it nor the
+foundation pin above supplies this reduction. `ThreeBody.Solves`,
+[Newton](scripts/contracts/Newton.lean) and `PhaseDrift.similarity_on`
+cover ordinary dynamics and a fixed-mass similarity. TB-108 and TB-169
+check output operations, not the truth-to-distance implication.
+
+Check `∀X₀ X₀` and `∃X₀ X₀`. Reconstruct the actual 64-bit
+substitutions of A.3 and test the products in encounter order, including
+inverses. Prove the Boolean compiler identity by structural induction;
+use exact prefix bounds to control the nonlinear remainder in (52)
+and then check the conditional readout. Wrong products, excessive
+growth, undefined updates or failure to separate the output intervals
+would invalidate the corresponding check. Stop after the two words.
+The asymptotic `n₀≥3120` is not a concrete cutoff for the physical
+theorem. No sampling of trajectories. As an independent check of the
+linearization, use [GMP directed integer division](https://gmplib.org/manual/Integer-Division.html)
+and integer square roots to enclose the original reciprocal recurrence
+on these same two words. At `n=16384` even interval widening by a
+factor below 4 per kick can fit the `2n` spare bits (use the actual
+component bounds). Check the signed bands with the full allowed
+per-step errors. Stop at a failed domain, rounding or band check.
+
+**Result.** [Two worked examples](research/TB-175.md) pass the exact
+prefix and nonlinear interval checks. [Lean](scripts/contracts/EncounterAudit.lean)
+checks the arbitrary-formula shear identity, example lengths, abstract
+error accumulation, Newtonian scaling and the final threshold implication.
+The examples do not establish that the rational launches realize the
+allowed errors, or prove (477). Treat hardness as an external dependency.
+
 ## TB-169 · Reusing one orbit across time shifts
 
 **Before implementation, 20 December 2026.** Can one distinguish the

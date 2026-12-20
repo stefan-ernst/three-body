@@ -56,7 +56,7 @@ SUITES = {
                     "ImplicitGate", "ReturnIdentity", "ScalarGate", "EightSuspension", "CellScale",
                     "BinaryClearance", "TriangleSpectrum", "ResonanceLayer", "SexticExchange",
                     "SaddleBand", "SaddleEnds", "MassSplit", "LunarGrid", "SectionClock", "StripGrid",
-                    "PlanetaryReturn", "ShiftWidth", "ScalarSamples"],
+                    "PlanetaryReturn", "ShiftWidth", "ScalarSamples", "EncounterAudit"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells", "CellDegree", "FormatRows"],
