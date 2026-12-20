@@ -18,6 +18,23 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-184–198 · Which conclusions survive the premise audit?
+
+The [claim-by-claim review](research/premise-audit.md) qualifies the
+results below. The two Zhao papers use **different** expansions.
+[1308.5529, Appendix C](https://arxiv.org/pdf/1308.5529) does not
+control the mixed Hessian term by comparing separate determinants.
+R16-lunar §2 instead inverts the averaged action on a circulating patch.
+[1308.2484, §6.2.2 and Appendix B](https://arxiv.org/pdf/1308.2484)
+uses linear truncation near the degenerate ellipse. The nonzero
+quadratic action coefficient can affect the limiting torsion there
+even for unequal masses (TB-198). Before using that family, expand the
+displayed quadrupole to second order at fixed positive `α−β`, invert
+the mean action as in R16-lunar, then examine the one-sided limit.
+That check alone cannot justify passing to the collision chart.
+Pin `dcfa48c` supplies neither KAM input. Keep the two physical
+premises explicit. Neither enters the planetary `inverse_grid` proof.
+
 The [publication review at `0bcaabf`](paper/publication-review.md) compares
 the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates

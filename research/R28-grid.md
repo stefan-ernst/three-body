@@ -9,9 +9,11 @@ without giving one short implicit formula for the entire time germ.
 Can we separate these tasks on the **same rational inputs**? Generic
 exclusion alone says nothing directly about even one rational launch.
 
-**Result.** Fix the masses, labeled body and real unit axis. Suppose
-the generic exclusion in §1 holds. Among any positive fraction of the
-full grid, each fixed regular format succeeds on at most `O(2⁻ᴮ)` of
+**Conditional paper result.** Fix the masses, labeled body and real
+unit axis. Assume same-mass `(G)` in §1 and the paper compiler,
+properness, finite-contact and projection arguments below. Among any
+positive fraction of the full grid, each fixed format regular at zero
+succeeds on at most `O(2⁻ᴮ)` of
 those rows. Even choosing the format separately at each launch, almost
 all those rows require size `Ω(√(B/log B))` in the encoding below.
 The exceptional fraction is exponentially small in `B`.
@@ -21,8 +23,8 @@ The exceptional fraction is exponentially small in `B`.
   work through `2^⌊B/5⌋`.
 * For the **Lean-verified** fast grids through `2^(B−b₀)` we select
   masses `(1,μ,μ)`, `μ` rational, `0<μ<1/3`. The exact-formula
-  conclusion requires generic exclusion for those masses, now proved
-  on paper in [R28-planetary](R28-planetary.md) (TB-155).
+  conclusion requires the separate generic exclusion argument in
+  [R28-planetary](R28-planetary.md) (TB-155).
 
 ## 1. Quantifiers and model
 

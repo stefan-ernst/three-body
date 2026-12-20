@@ -9,7 +9,10 @@ become positive spatial volume without separating the bodies into
 two distance scales? Rotating a planar open set supplies only ten
 of the required twelve dimensions.
 
-**Answer on paper, using two external computer-assisted results.**
+**Conditional paper result.** The [Python match](../scripts/eight_match.py)
+uses Maissouradze's contraction and the Kapela–Simó archive. It does
+not establish the response or twist data. The weighted normalization,
+symmetry argument, KAM, spatial volume and cost transfer are on paper.
 The relevant coefficients are the *reciprocals* of the three angular
 momentum responses. At small spin the missing mode is an Euler top.
 Two symmetries rule out its leading coupling with the planar actions.

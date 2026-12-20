@@ -7,6 +7,11 @@ containing launch. Seek a representation that can be evaluated efficiently
 without reconstructing the intervening orbit. Treat positions at binary
 contact and triple collision separately.
 
+**[Premise audit, TB-184–198](research/premise-audit.md).** TB-158
+and TB-159 stand independently. Keep R16-close conditional on the
+almost-collision family while TB-198 checks the collision limit.
+The audit identifies the external and paper inputs for each extension.
+
 ## Current question: what happens when the bodies keep returning?
 
 Start with the [public problem register](RESEARCH.md). The leading
@@ -27,16 +32,18 @@ recurrence by a short correction on a nonperiodic carrier?
 **TB-176 · One scalar list for a closed cell.** [R17-cell-A](research/R17-cell-amplitudes.md)
 removes frequency tests at readout through `|t|≤N²` on paper. Five
 phase laws and polynomial amplitudes suffice across the cell at every
-precision. On the same cells R25a recovers the state through `N²/2`.
+precision, conditional on the R17-cell seed. On the same cells the
+R25a promise reduction applies through `N²/2`.
 Can the seed itself be learned from one component's moments?
 [Lean checks](scripts/contracts/PhaseAmplitude.lean) ·
 [Comparison](PRIOR_WORK.md#tb-176--polynomial-amplitudes-through-resonances).
 
 **TB-174 · Fixed samples of one component.** [R25a](research/R25a.md)
 uses energy, spin and a fixed stencil of one light body's position
+with error at most `2^−(p+C)` per reading
 to recover all 18 entries at every signed inverse-mesh date on a
 positive fraction of each fine grid. The paper reduction uses R25's
-rational inverse. Can a scalar predictor supply these readings directly?
+rational inverse (TB-177) and charges the scalar calls separately.
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
@@ -69,23 +76,26 @@ compiler and conditional readout. The physical reduction remains external.
 
 **TB-169 · Distance at a start plus a delay.** [R29](research/R29.md)
 derives polynomial shift width from the block hypotheses on paper.
-The fixed-date hard construction needs exponential width already at
-the first pass, as do fast flybys with the same masses. Can normalized
+Under Doron-Arad–Mossel (DAM) v1's estimates the fixed-date hard
+construction needs exponential width already at the first pass,
+as do fast flybys with the same masses. Can normalized
 encounter gaps distinguish the computation from a single close pass?
 [Lean contract](scripts/contracts/ShiftWidth.lean) ·
 [Comparison](PRIOR_WORK.md#tb-169--reusing-one-orbit-across-time-shifts).
 
 **TB-152 · Fixed physical time windows.** [R22d](research/R22d.md)
 reaches `N^(−9/5)` proximity and signed `exp(c N^(3/10))` prediction
-on paper at `m=6`, for each positive rational mass triple. The proof
-charges fine resonance strips to a coarser lattice average. Can
+on paper at `m=6`, conditional on the R16-lunar hierarchy for each
+positive rational mass triple. The proof charges fine resonance strips
+to a coarser lattice average. Can
 [R22d-V](research/R22d.md#6-proof-boundary-and-open-question) reach
 `12/7` from volume alone? [Lean contract](scripts/contracts/StripGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-152--fixed-time-windows-and-thin-frequency-strips).
 
 **TB-151 · Time shear.** [R16x](research/R16x.md) derives polynomial
 endpoint cost on paper from one short transverse metric test and a
-positive circle clock on a reduced Lagrangian carrier. Physical (J)
+positive circle clock on a compact analytic Lagrangian carrier, with
+the derivative and preservation bounds of §1. Physical (J)
 then amounts to a polylog bound on one elapsed-time derivative.
 Do polynomial variations alone suffice for a rational launch?
 [Lean contract](scripts/contracts/SectionClock.lean) ·
@@ -93,8 +103,9 @@ Do polynomial variations alone suffice for a rational launch?
 
 **TB-173 · Five frequencies for a closed cell.** [R17-cell](research/R17-cell.md)
 reaches `|T|≤N²` on paper with one record for all addresses and
-precisions on a positive fraction of a planetary grid. Interpolate
-rates before taking phases. The same cells have the TB-159 lower bound.
+precisions on a positive fraction of a fixed `(1,μ,μ)` grid, assuming
+the chart, normal form and paid seed search. The same cells have the
+TB-159 lower bound.
 [Lean estimates](scripts/contracts/Spectrum.lean) ·
 [Comparison](PRIOR_WORK.md#tb-173--one-spectrum-for-a-whole-launch-cell).
 
@@ -107,32 +118,32 @@ training. The bound concerns degree, not single-query work.
 [Comparison](PRIOR_WORK.md#tb-159--degree-on-the-same-inverse-mesh-cells).
 
 **TB-149 · Arbitrary rational masses.** [R16-lunar](research/R16-lunar.md)
-gives a positive fraction of every fine spatial grid in a fixed box
-for each positive rational mass triple, including equal masses.
-The five-torus family and patch estimates are on paper. The
+assumes `Family m` for each fixed positive rational mass triple.
+The five-torus family and patch estimates are on paper. Box, fraction
+and polynomial can depend on the masses. The
 [Lean contract](scripts/contracts/LunarGrid.lean) checks the transfer
 to one paid binary machine through `2^⌊B/5⌋`.
 [Comparison](PRIOR_WORK.md#tb-149--arbitrary-masses-on-a-spatial-lunar-grid).
 
 **TB-156 · Closed inverse-mesh cells.** [R16e-cell-scale](research/R16e-cell-scale.md)
-gives one checked record per cell and precision through `2^(B−b₀)`
-on paper. Lean proves selection, ordinary bounds and training with
-complex radius `2^129`. The [priced contract](scripts/contracts/ClosedCells.lean)
-still requires the collected estimates transfer and two binary bodies.
+gives one record per cell and precision through `2^(B−b₀)` on paper
+assuming `Transfer` and `Bodies`. Lean proves selection, ordinary bounds
+and training with complex radius `2^129`.
+[Priced contract](scripts/contracts/ClosedCells.lean) ·
 [Comparison](PRIOR_WORK.md#tb-156--one-inverse-mesh-record-for-a-closed-cell).
 
 **TB-148 · Arbitrarily close encounters.** [R16-close](research/R16-close.md)
-gives polynomial promise prediction on paper for a positive spatial
-volume with inner gap at least `c/H²` through each horizon `H≥1`
-but infimum zero. Can [R16-close-V](research/R16-close.md#7-what-an-independent-ordinary-check-costs)
-exclude earlier collisions without checking every cell?
+assumes Zhao's almost-collision family with unequal inner masses
+(TB-198). The paper predictor uses a dyadic oracle and an ordinary
+motion promise. [Independent verification](research/R16-close.md#7-what-an-independent-ordinary-check-costs)
+still scans the interval. Exact grids are TB-170.
 [Lean reductions](ThreeBody/BinaryClearance.lean) ·
 [Comparison](PRIOR_WORK.md#tb-148--predicting-through-arbitrarily-small-binary-gaps).
 
 **TB-158 · Inverse-mesh time.** [R16-cell-scale](research/R16-cell-scale.md)
 extends the checked binary machine to every signed rational date through
 `2^(B−b₀)` on a positive fraction of each sufficiently fine full grid.
-This theorem covers individual rational queries.
+This theorem covers individual rational queries at one selected `(1,μ,μ)`.
 [Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
 
@@ -163,15 +174,17 @@ frame cheaply? [Lean reductions](ThreeBody/RateRefinement.lean) ·
 [Comparison](PRIOR_WORK.md#tb-160--refine-a-single-coarse-spectrum).
 
 **TB-171 · Spatial equal masses.** [R16-tilt](research/R16-tilt.md)
-derives positive twelve-volume near the eight and a positive fraction
-of spatial grid launches through `2^⌊B/5⌋` on paper. The reciprocal
+argues for positive twelve-volume near the eight and a positive fraction
+of spatial grid launches through `2^⌊B/5⌋` on paper, assuming Maissouradze
+and Kapela–Simó's external inputs. The reciprocal
 rotation responses give the tilt twist; two symmetries remove the
-leading coupling. [Orbit match](scripts/eight_match.py) ·
+leading coupling. [Python orbit match](scripts/eight_match.py) ·
 [Lean reductions](ThreeBody/EightTilt.lean) ·
 [Comparison](PRIOR_WORK.md#tb-171--the-spatial-pair-near-the-eight).
 
 **TB-150 · Equal masses near the figure eight.** [R16-eight](research/R16-eight.md)
-gives a paper proof of polynomial prediction on a fixed positive-volume
+uses the external Kapela–Simó return and Ding–Shang theorem in a
+paper argument for polynomial prediction on a fixed positive-volume
 set of nonperiodic planar launches and on a positive fraction of exact
 dyadic launches through `2^⌊B/5⌋`. Time and rotation together give
 the full planar torus. [Lean reductions](ThreeBody/EightSuspension.lean) ·
@@ -209,16 +222,17 @@ labels per term. [Finite Lean estimates](ThreeBody/PairedCurves.lean) ·
 [Comparison](PRIOR_WORK.md#tb-146--two-competing-endpoint-libraries).
 
 **TB-155, TB-154 · Exact formulas on fast rows.**
-[R28-planetary](research/R28-planetary.md) proves generic exclusion
-on paper for `(1,μ,μ)` with rational `0<μ<1/3`. Thus
-[R28-grid](research/R28-grid.md) gives a size lower bound
-`Ω(√(B/log B))` for regular mixed formats on almost all of the
-verified inverse-mesh rows. Can the count include singular germs?
+[R28-grid](research/R28-grid.md) gives a conditional `Ω(√(B/log B))`
+size bound for exact formats regular at zero on almost all selected
+rows. It requires the compiler, contact and projection arguments and
+same-mass `(G)` from [R28-planetary](research/R28-planetary.md),
+whose physical return and Galois transfer are on paper.
 [Return](scripts/contracts/PlanetaryReturn.lean) ·
 [Grid](scripts/contracts/FormatRows.lean) ·
 [Comparison](PRIOR_WORK.md#tb-155--mixed-gates-at-planetary-mass-ratios).
 
-**TB-145 · One evolving variable.** [R28](research/R28.md) rules out
+**TB-145 · One evolving variable.** Subject to the R27 return and
+paper transport arguments, [R28](research/R28.md) rules out
 finite mixtures of first-order scalar rational equations and arbitrary
 linear systems for one component at generic spatial launches, on paper.
 This holds for the R27 masses and for two independent mass ratios.
@@ -237,17 +251,17 @@ without moving the handoff by direct integration?
 [Comparison](PRIOR_WORK.md#tb-144--burrau-from-a-finite-escape-state).
 
 **TB-143 · Equations chosen at launch.** [R27](research/R27.md)
-excludes even launch-dependent coefficients on paper for masses
+conditionally excludes launch-dependent coefficients for masses
 `(20/7,2/7,20/7)` and generic spatial data. The nonlinear return
-violates an alternating identity forced by fixed matrix sizes.
+and its transfer to generic launches are paper inputs.
 See R28 for generic unequal masses and scalar nonlinear gates.
 [Lean algebra](ThreeBody/ReturnIdentity.lean) ·
 [Paper inputs](research/R27.md#10-scope-and-checks) ·
 [Comparison](PRIOR_WORK.md#tb-143--launch-dependent-equations-and-nonlinear-returns).
 
 **TB-142 · Implicit equations with the halfway state.** [R26](research/R26.md)
-excludes regular implicit systems of fixed rational linear ODE functions
-for one component at an algebraically generic spatial launch. On paper,
+conditionally excludes regular implicit systems of fixed rational linear
+ODE functions at an algebraically generic spatial launch. On paper,
 launch derivatives of position and velocity give unbounded transcendence
 degree even over all jets at finitely many shorter rational rates.
 See R27 for equations chosen at launch.

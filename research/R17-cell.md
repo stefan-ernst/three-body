@@ -7,7 +7,8 @@ At date `N²` a polynomial in launch alone needs degree `Ω(N)` on
 the cells below. Yet on the **same cells**, five polynomials of
 **constant degree** suffice for the angular rates of a convergent
 state formula. Its coefficients are learned before the launch
-address, date or precision is known. This is a paper result.
+address, date or precision is known. This is conditional on the paper
+normal form, label recovery, seed search and cost argument in §§3–6.
 
 The key is to interpolate neither long flights nor sorted spectra.
 Measure five strong lines at the same five window centers across

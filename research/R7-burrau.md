@@ -10,10 +10,12 @@ eccentricity cutoff? How much time does that buy at Burrau's escape?
 This tests the phase needed for the long flights in [R18](R18.md).
 Unlike [R7](R7.md), there is no compressed turn history after handoff.
 
-**Result.** Starting from rest in Burrau's triangle, the calculation
+**Worked example with external arithmetic.** Starting from rest in
+Burrau's triangle, the calculation
 encloses the distance of masses 4 and 5 at time 1,000 in
 `[0.736547,0.749320]`. The same test misses its width target at 10,000.
-The arithmetic and some estimates are outside Lean. Independently, Lean
+The time-72 frequency allowance exceeds the computed shift (§5).
+The physical estimates are outside Lean. Independently, Lean
 checks a uniform conversion from mean error to radius error for every
 Kepler eccentricity up to and including one.
 

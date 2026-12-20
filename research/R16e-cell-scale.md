@@ -3,7 +3,8 @@
 Version 1, 20 December 2026 · TB-156 · [Comparison](../PRIOR_WORK.md#tb-156--one-inverse-mesh-record-for-a-closed-cell) ·
 [Independent contract](../scripts/contracts/ClosedCells.lean)
 
-**Answer on paper: yes.** Take the spatial mass convention, centering,
+**Paper result conditional on `Transfer` and `Bodies`.** Take the
+spatial mass convention, centering,
 units and 12 coordinates of [R16e §1](R16e.md#1-a-common-complex-neighborhood).
 There exist a rational `μ>0` for masses `(1,μ,μ)`, an integer corner
 `a` of a unit cube, an integer `b≥0`, and `η>0`. For every sufficiently

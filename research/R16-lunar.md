@@ -5,11 +5,13 @@
 
 **[Version 1, 20 December 2026](https://github.com/stefan-ernst/three-body/blob/4d8657da356787a614769ff0ef6cd5d29e6b11e6/research/R16-lunar.md) (TB-149).** Can a sufficiently distant
 third body replace the small planet masses in [R16c](R16c.md)?
-Yes, for each fixed positive rational mass triple, including three
-equal masses. The physical family is proved on paper in §§1–5.
-Section 6 is a Lean theorem conditional on that family.
+The proposed extension to each fixed positive rational mass triple,
+including three equal masses, depends on the paper construction in
+§§1–5. Section 6 proves the transfer in Lean assuming `Family m`.
+See the [mixed-term check and remaining premises](premise-audit.md#two-different-torsion-tests).
 
-**Statement.** Set the gravitational constant to one. Use the two
+**Statement conditional on the physical family.** Set the gravitational
+constant to one. Use the two
 differences from body zero, first positions then velocities, three
 components each. There is one binary program such that for **every**
 `m ∈ ℚ³`, `m_i > 0`, there exist an integer translate of `[0,1)¹²`,

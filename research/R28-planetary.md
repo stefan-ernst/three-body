@@ -4,12 +4,15 @@
 [Comparison](../PRIOR_WORK.md#tb-155--mixed-gates-at-planetary-mass-ratios) ·
 [Parametric contract](../scripts/contracts/PlanetaryReturn.lean)
 
-**The same masses work.** For every rational `0<μ<1/3`, the
+**Conditional paper result.** Assuming the physical return, continuation,
+group closure and R25–R28 transport arguments in §§2–6, for every
+rational `0<μ<1/3` the
 [R28](R28.md) mixed scalar and linear exclusion holds at generic
 spatial launches for `(μ,1,μ)`. On the **rational** rows selected by
 the verified long-date machine, a different conclusion follows:
-almost all require growing size for regular exact formulas. The
-exclusion and the passage to formula size are paper theorems.
+almost all require growing size for exact formulas regular at zero.
+This additionally requires same-mass `(G)` and the R28-grid compiler,
+contact and projection steps. See [the audit](premise-audit.md#other-inputs-and-decisions).
 
 ## 1. Statement and proof strategy
 

@@ -2,7 +2,9 @@
 
 Version 1 · 20 December 2026 · TB-176 · [Comparison](../PRIOR_WORK.md#tb-176--polynomial-amplitudes-through-resonances)
 
-**Paper result.** The [question at the end of R17-cell](R17-cell.md#6-joint-selection-and-proof-boundary)
+**Paper result conditional on R17-cell's seed construction.** Learning
+the seed still uses moments of the full state and reciprocals.
+The [question at the end of R17-cell](R17-cell.md#6-joint-selection-and-proof-boundary)
 has a positive answer for uniform absolute error. The separate exact
 amplitudes obtained there by division can have poles. Change how the
 primitive is represented **before** approximating the amplitudes.

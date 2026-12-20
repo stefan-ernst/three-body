@@ -11,6 +11,10 @@ section at one energy and angular momentum would have zero launch volume.
 
 ## 1. Two conclusions on paper
 
+Both planar claims depend on Kapela–Simó's CAPD return at the archive
+energy `−1.292970857122000`, Ding–Shang's map theorem and the paper
+volume and cost transfers. See the [normalization check](premise-audit.md#other-inputs-and-decisions).
+
 Set `G=1` and all three masses to one. Use the two position differences
 from body 3 and the two velocity differences, in that order, in a fixed
 oriented plane. Lebesgue measure below is in these **eight** coordinates.

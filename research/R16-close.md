@@ -9,9 +9,10 @@ date length and precision on a fixed positive volume of spatial launches
 whose inner separation has infimum zero? What does it cost to certify
 that the calculation has not continued through an earlier collision?
 
-**Paper theorem (promise).** Fix `G=1` and positive rational masses
-with unequal inner masses, for example `(1,2,1)`. Using the lunar
-family of [Zhao, Theorem 1.1, §§3, 4.2, 6–7](https://arxiv.org/pdf/1308.2484),
+**Conditional paper theorem (promise).** Fix `G=1` and positive rational
+masses with unequal inner masses, for example `(1,2,1)`. Assuming the
+lunar family described in §1 from
+[Zhao, Theorem 1.1, §§3, 4.2, 6–7](https://arxiv.org/pdf/1308.2484),
 there is a compact set of positive Lebesgue measure in the twelve
 relative launch coordinates of [R16e](R16e.md) with the following
 properties. One can also take the product with a bounded closed box
@@ -38,6 +39,15 @@ separate sound check of the **whole ordinary segment** below costs
 `O((1+|T|) poly(1+bits(T)+p))` on the same family. Getting rid of
 this extra factor for that check is open. This is neither an answer to
 [R8](R8.md) for each rational launch nor a grid-density assertion.
+The exact-grid question is TB-170.
+
+**Physical input under review (TB-185, TB-198).** The linear truncation
+in Zhao Appendix B, Lemma B.1 does not control the quadratic action
+term in the Hessian determinant. The [one-sided calculation](premise-audit.md#two-different-torsion-tests)
+still gives nonzero torsion for large `β` in the limit from regular
+coordinates. Its identification at the degenerate ellipse and the
+isoenergetic family remain to be verified. Unequal masses address
+the octupole cancellation, not this issue.
 
 ## 1. What is transported
 
