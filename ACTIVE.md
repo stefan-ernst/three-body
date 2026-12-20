@@ -40,11 +40,19 @@ rational inverse. Can a scalar predictor supply these readings directly?
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
+**TB-183 · One distance before the encounter.** [R29-E](research/R29-E.md)
+uses the central field's effect on a velocity rotation. Under DAM's
+estimates one predetermined date gives adjacent easy and PSPACE-hard
+precisions on the same launch. The fine request becomes easy halfway
+closer to alignment. How much precision is cheap at **every** date?
+[Contract](scripts/contracts/EncounterAudit.lean) ·
+[Comparison](PRIOR_WORK.md#tb-183--one-date-on-the-incoming-arc).
+
 **TB-181 · Reading the response in physical distances.** [R29-D](research/R29-D.md)
 recovers the bit from three predetermined dates before the encounter
 using DAM's bounds. Coarser predictions are cheap throughout the horizon.
 The minimum over a window has an adjacent-bit transition after rescaling.
-Can one prescribed date suffice? [Contract](scripts/contracts/EncounterAudit.lean) ·
+[Contract](scripts/contracts/EncounterAudit.lean) ·
 [Comparison](PRIOR_WORK.md#tb-181--recovering-a-gap-from-physical-distances).
 
 **TB-178 · Schedule or accumulated response?** [R29-C](research/R29-C.md)
