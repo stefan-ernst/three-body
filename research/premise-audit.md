@@ -155,7 +155,9 @@ proof. Conditional algorithm work can continue.
   planar (eight-volume); [R16-tilt](R16-tilt.md) additionally needs
   weighted normalization, symmetry, KAM, volume and cost proofs for
   twelve-volume. [R20d-cycle §3](R20d-cycle.md) uses the external
-  branch directly, not that spatial conclusion.
+  branch directly, not that spatial conclusion. The subsequent
+  [R20d-torus](R20d-torus.md) at `1839e109` uses R16-tilt §§2–4
+  and the planar suspension, not the spatial volume claim.
 * **TB-189.** [R16x §1](R16x.md) already requires a compact embedded
   invariant analytic Lagrangian carrier, positive circle clock and
   quantitative `q_l` bounds through order `l` with `2⁻ˡ` preservation
@@ -233,8 +235,10 @@ proof. Conditional algorithm work can continue.
 
 Both `scripts/audit_lean.py --claims main` and
 `scripts/audit_lean.py --lakefile lakefile.kam.toml --root kam --claims kam`
-passed (715 and 55 files respectively; only `propext`, `Classical.choice`,
-`Quot.sound`). This checks the implications as written. The following
+passed at `0213431d` (715 and 55 files respectively; only `propext`,
+`Classical.choice`, `Quot.sound`). The main audit also passed with
+`1839e109` integrated (716 files). This checks the implications as
+written. The following
 bounded replays matched the published values:
 
 ```

@@ -296,6 +296,9 @@ The details below specify the field, why its required uniform estimates
 hold, and the additional oracle test. In particular we do **not** run
 the spatial learner with a planar launch: its probes include vertical
 directions for which the preceding proof gives no bound.
+For the additional normal-frequency test permitting spatial probes
+on a positive-volume subset of the planar region near the eight,
+see [R20d-torus](R20d-torus.md).
 
 ### Physical and ambient transport
 

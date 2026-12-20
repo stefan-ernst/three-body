@@ -1,6 +1,7 @@
 import ThreeBody.TidalTilt
 import ThreeBody.TidalFrame
 import ThreeBody.TidalCycle
+import ThreeBody.TidalTorus
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
@@ -148,3 +149,54 @@ theorem weighted (ω : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (M M' U : E →ₗ[ℝ] 
       (sq_nonneg _) (sq_nonneg _) lo hi
 
 end Review.TidalCycle
+
+namespace Review.TorusReduction
+open ThreeBody
+
+theorem rank {p q r a b ν t : ℝ} (fast : p*r-q^2 ≠ 0)
+    (pole : 0 < a*b) (rate : ν^2 = a*b) (time : 0 < t) :
+    Matrix.det !![t*p,t*q,0; t*q,t*r,0; 0,0,t*ν] ≠ 0 :=
+  TidalTorus.rank fast pole rate time
+
+-- Check the actual conjugation equation, including the change in both
+-- off-diagonal components caused by the single parameter correction.
+theorem mode {l m d : ℂ} (unit : l*m = 1) (base : 1-d ≠ 0)
+    (up : 1-d*m^2 ≠ 0) (dn : 1-d*l^2 ≠ 0) (a b c : ℂ) :
+    let X := !![a/(1-d),b/(1-d*m^2); c/(1-d*l^2),-(a/(1-d))]
+    X - d • (!![m,0;0,l] * X * !![l,0;0,m]) = !![a,b;c,-a] :=
+  TidalTorus.mode unit base up dn a b c
+
+theorem mean {l m g : ℂ} (unit : l*m = 1) (speed : g ≠ 0)
+    (up : 1-m^2 ≠ 0) (dn : 1-l^2 ≠ 0) (a b c u v : ℂ) :
+    let δ := a/g
+    let X := !![0,(b-δ*u)/(1-m^2); (c-δ*v)/(1-l^2),0]
+    X - (!![m,0;0,l] * X * !![l,0;0,m]) + δ • !![g,u;v,-g] = !![a,b;c,-a] := by
+  simpa only [TidalTorus.diff, one_smul] using TidalTorus.mean unit speed up dn a b c u v
+
+theorem loss {z w : ℂ} {γ : ℝ} (pos : 0 < γ) (hz : γ ≤ ‖z‖) (hw : γ ≤ ‖w‖) :
+    ‖z⁻¹-w⁻¹‖ ≤ ‖w-z‖ / γ^2 :=
+  TidalTorus.inverse_loss pos hz hw
+
+theorem seam {X : Type*} (R : ℝ → X → X)
+    (add : ∀ a b x, R a (R b x) = R (a+b) x)
+    (s r u u' τ β : ℝ) (ht : 0 < τ) (clock : r = τ+u'-u) (x : X) :
+    R (β*((s-r+u')/τ)) (R β x) = R (β*((s+u)/τ)) x :=
+  TidalTorus.seam R add s r u u' τ β ht clock x
+
+-- The reduction only sees momentum-preserving normal variations.
+-- Require the conclusion for every nonzero vertical vector.
+theorem full {E P V : Type*} [AddCommGroup E] [Module ℝ E]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (F F' : P →ₗ[ℝ] E) (W W' : E →ₗ[ℝ] P) (L : P →ₗ[ℝ] P)
+    (C C' : E →ₗ[ℝ] V) (U : E →ₗ[ℝ] E)
+    (right : ∀ p, W (F (L p)) = p)
+    (tilt : ∀ p, U (F p) = F' p) (pair : ∀ x, W' (U x) = W x)
+    (faithful : ∀ y, W y = 0 → C y = 0 → y = 0)
+    (normal : ∀ y, W y = 0 → ‖C' (U y)‖ = ‖C y‖) (x : E) (hx : x ≠ 0) :
+    let y := x - F (L (W x))
+    let y' := U x - F' (L (W' (U x)))
+    W y = 0 ∧ y' = U y ∧ 0 < ‖W x‖^2 + ‖C y‖^2 ∧
+      ‖W' (U x)‖^2 + ‖C' y'‖^2 = ‖W x‖^2 + ‖C y‖^2 :=
+  TidalTorus.lift F F' W W' L C C' U right tilt pair faithful normal x hx
+
+end Review.TorusReduction
