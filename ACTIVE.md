@@ -16,11 +16,19 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-147 · Matched frequencies from launch.** [R17b](research/R17b.md)
+recovers a separate label per term for all 18 coordinates on paper.
+Near physical five-tori two finite moments per frequency cell suffice;
+integrating squared defects checks the interval despite close fitted
+rates. Can we avoid paying for the full window at very high precision
+on longer horizons? [Lean reductions](ThreeBody/MatchedRates.lean) ·
+[Comparison](PRIOR_WORK.md#tb-147--recover-matched-frequency-labels-from-launch).
+
 **TB-146 · Two libraries for the same dates.** [R17a](research/R17a.md)
 uses arithmetic tensor geometry to bound the combined widths of two
 different pairings on changing-shape rational launches. The omitted
-pairing compresses the chosen Fourier line. Can we find matching labels
-from launch for the whole signal? [Finite Lean estimates](ThreeBody/PairedCurves.lean) ·
+pairing compresses the chosen Fourier line. R17b allows different
+labels per term. [Finite Lean estimates](ThreeBody/PairedCurves.lean) ·
 [Paper inputs](research/R17a.md#5-scope-and-next-test) ·
 [Comparison](PRIOR_WORK.md#tb-146--two-competing-endpoint-libraries).
 
