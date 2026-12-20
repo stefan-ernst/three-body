@@ -12,6 +12,7 @@ import ThreeBody.BoxDomain
 import ThreeBody.CappedDate
 import ThreeBody.CellScalePhysical
 import ThreeBody.CellObstruction
+import ThreeBody.FormatGrid
 import ThreeBody.CellScaleCost
 import ThreeBody.CellScaleMixed
 import ThreeBody.CellVariation
@@ -1160,6 +1161,15 @@ open ThreeBody
 #print axioms PredictionTarget.CellDegree.scaled_motion
 #print axioms PredictionTarget.CellDegree.interior
 #print axioms PredictionTarget.CellDegree.select
+#print axioms FormatGrid.Problem.jet_degree
+#print axioms FormatGrid.Problem.finite_test
+#print axioms FormatGrid.exceptional
+#print axioms FormatGrid.zeros
+#print axioms FormatGrid.fixed
+#print axioms FormatGrid.formats
+#print axioms FormatGrid.threshold_size
+#print axioms FormatGrid.threshold_budget
+#print axioms FormatGrid.growing
 #print axioms BoxInterpolation.mixed
 #print axioms BoxCheck.Build.ordinary
 #print axioms BoxCheck.Build.schedule

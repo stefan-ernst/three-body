@@ -112,6 +112,14 @@ labels per term. [Finite Lean estimates](ThreeBody/PairedCurves.lean) ·
 [Paper inputs](research/R17a.md#5-scope-and-next-test) ·
 [Comparison](PRIOR_WORK.md#tb-146--two-competing-endpoint-libraries).
 
+**TB-154 · Exact formulas on fast rows.** [R28-grid](research/R28-grid.md)
+gives a size lower bound `Ω(√(B/log B))` for regular mixed formats
+on almost all fast rows under generic exclusion at the same masses.
+The R27 masses work on paper at the lunar horizon. TB-155 is the
+missing mass step for the verified inverse-mesh rows.
+[Contract](scripts/contracts/FormatRows.lean) ·
+[Comparison](PRIOR_WORK.md#tb-154--exact-formats-on-fast-rational-rows).
+
 **TB-145 · One evolving variable.** [R28](research/R28.md) rules out
 finite mixtures of first-order scalar rational equations and arbitrary
 linear systems for one component at generic spatial launches, on paper.

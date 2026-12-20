@@ -40,8 +40,9 @@ theorem lie_mass (h : ∀ i, mass (v i) ≤ M) (hm : 0 ≤ M) (p : MvPolynomial 
   rw [mass_monomial, abs_of_nonneg (Nat.cast_nonneg _)]
   exact mul_le_mul_of_nonneg_left (h i) (by positivity)
 
-theorem lie_degree (h : ∀ i, (v i).totalDegree ≤ K) (p : MvPolynomial ι ℝ) :
-    (mkDerivation ℝ v p).totalDegree ≤ p.totalDegree + K := by
+theorem lie_degree {R : Type} [CommRing R] {v : ι → MvPolynomial ι R}
+    (h : ∀ i, (v i).totalDegree ≤ K) (p : MvPolynomial ι R) :
+    (mkDerivation R v p).totalDegree ≤ p.totalDegree + K := by
   classical
   conv_lhs => rw [p.as_sum, map_sum]
   apply totalDegree_finsetSum_le

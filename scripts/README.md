@@ -82,6 +82,11 @@ cumulative training and storage charges, and exact priced readout.
 degree lower bound on a globally ordinary similarity arc strictly inside
 each selected cell. The same indices and offset must give whole-cell
 training, ordinary bounds and the charged binary corner machine.
+[FormatRows](contracts/FormatRows.lean) fixes `0 < μ < 1/3` and the
+paid rows before counting zeros of any nonzero complex polynomial.
+Its growing-size test takes the contact and projection estimates and
+properness of the all-jet images explicitly. Compilation of R28 formats
+and the generic exclusion for these masses are separate dependencies.
 [RotationGrid](contracts/RotationGrid.lean) checks the transfer from
 R22's frequency bands, open-set tests, row bounds and proximity to
 one subset for all horizons under the local prediction implication.

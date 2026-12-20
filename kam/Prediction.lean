@@ -4,6 +4,7 @@ public import SpatialKAM.Assembly
 public import SpatialKAM.SpatialTorsion
 public import ThreeBody.BlockComplete
 public import ThreeBody.CellObstruction
+public import ThreeBody.FormatGrid
 public import ThreeBody.CellScaleCost
 public import ThreeBody.CellScaleMixed
 public import ThreeBody.EndpointMachine
@@ -252,11 +253,12 @@ theorem inverse_cells :
 
 /-- TB-159. One uniform component and one positive fraction, with
 both the closed-cell training budgets and the all-date obstruction. -/
-theorem inverse_degree : ∃ μ : ℚ, 0 < μ ∧ CellDegree.Joint μ := by
+theorem inverse_degree_below {cap : ℝ} (hc : 0 < cap) :
+    ∃ μ : ℚ, 0 < μ ∧ (μ:ℝ) < cap ∧ CellDegree.Joint μ := by
   obtain ⟨e,P,impl⟩ := BlockLearn.Binary.Trial.implementation
   obtain ⟨n⟩ := RPS.Projected.normalization RPS.Hierarchy.mixed_limits
-  obtain ⟨μ,hm,_,S,_,pos,tori⟩ := n.five_tori (cap := 1) zero_lt_one
-  refine ⟨μ,hm,CellDegree.select ⟨e,P,impl⟩ hm pos ?_⟩
+  obtain ⟨μ,hm,small,S,_,pos,tori⟩ := n.five_tori hc
+  refine ⟨μ,hm,small,CellDegree.select ⟨e,P,impl⟩ hm pos ?_⟩
   intro x hx
   obtain ⟨w,K,phys,⟨θ,rfl⟩,_⟩ := tori x hx
   have hol := fun t => phys.analytic t trivial
@@ -271,7 +273,37 @@ theorem inverse_degree : ∃ μ : ℚ, 0 < μ ∧ CellDegree.Joint μ := by
     fin_cases j <;> simp [SpatialKAM.masses,PredictionTarget.masses]
   simpa only [axial,mass,SpatialKAM.centered,absolute] using phys.spin θ
 
+theorem inverse_degree : ∃ μ : ℚ, 0 < μ ∧ CellDegree.Joint μ := by
+  obtain ⟨μ,hm,_,joint⟩ := inverse_degree_below zero_lt_one
+  exact ⟨μ,hm,joint⟩
+
+#print axioms inverse_degree_below
 #print axioms inverse_degree
+
+open FormatGrid in
+/-- TB-154. Select the masses, program and rows *before* any exceptional
+set. The unbounded exact-format question is separate from the bit cost. -/
+theorem fast_rows :
+    ∃ μ : ℚ, 0 < μ ∧ (μ:ℝ) < 1/3 ∧
+    ∃ (a : Anchor) (b : ℕ) (η M δ : ℝ) (A : Algorithm) (Q : Polynomial ℕ),
+      0 < η ∧ 0 < M ∧ 0 < δ ∧ ∀ᶠ B : ℕ in Filter.atTop,
+      ∃ G : Finset (Address B), η * ((2:ℝ)^B)^12 ≤ G.card ∧
+        (∀ i ∈ G, Through A Q μ M δ B (point a B i) (2^(B-b))) ∧
+        (∀ p : FormatGrid.Poly 12, p ≠ 0 → ∀ H ⊆ G,
+          (∀ i ∈ H, MvPolynomial.eval (row a B i) p = 0) →
+          η * 2^B * H.card ≤ (p.totalDegree:ℝ) * G.card) ∧
+        (Contact → Eliminate → ∀ F : Finset (Problem (threshold B)),
+          F.card ≤ 2^threshold B → (∀ f ∈ F, Proper f.hits) →
+          ∃ H ⊆ G, η * 2^(B-B/2) * H.card ≤ (G.card:ℝ) ∧
+            ∀ i ∈ G, i ∉ H → ∀ f ∈ F, ¬ f.hits (row a B i)) := by
+  obtain ⟨μ,hm,small,a,b,_,_,η,_,_,_,M,δ,hη,_,_,_,hM,hδ,A,Q,ev⟩ :=
+    inverse_degree_below (show (0:ℝ) < 1/3 by norm_num)
+  refine ⟨μ,hm,small,a,b,η,M,δ,A,Q,hη,hM,hδ,ev.mono fun B h => ?_⟩
+  obtain ⟨G,big,good⟩ := h
+  exact ⟨G,big,fun i hi => (good i hi).2.1,fun _ hp H _ => fraction a hη big hp H,
+    fun h₁ h₂ => growing h₁ h₂ a hη big⟩
+
+#print axioms fast_rows
 
 /-- TB-67. Common training budgets for every rational point of a
 positive fraction of closed cells. No input torus or mesh oracle. -/
