@@ -32,6 +32,13 @@ rational inverse. Can a scalar predictor supply these readings directly?
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
+**TB-178 · Schedule or accumulated response?** [R29-C](research/R29-C.md)
+shows that the encounter schedule alone can force exponential rank.
+Under the external estimates, one interior normalized gap is easy
+at `7n−1` bits and reveals the truth bit at `7n`. Can nearby
+physical dates do the same? [Contract](scripts/contracts/EncounterAudit.lean) ·
+[Comparison](PRIOR_WORK.md#tb-178--schedule-or-accumulated-response).
+
 **TB-175 · Independent hardness audit.** [Two quantified examples](research/TB-175.md)
 pass the nonlinear encounter rules with the allowed errors. The
 [Lean checks](scripts/contracts/EncounterAudit.lean) include the Boolean

@@ -1,6 +1,7 @@
 import Newton
 import ThreeBody.EncounterWord
 import ThreeBody.EncounterAudit
+import ThreeBody.EncounterSignal
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -88,5 +89,44 @@ theorem threshold (V : Bool) (L n : ℕ) (u D D' : ℝ) (r y : ℚ)
           exact div_le_div_of_nonneg_right (hi.trans (mul_le_mul_of_nonneg_right f pos)) rp.le
         _ ≤ _ := by linarith [mul_le_mul_of_nonneg_left ratio.2 (by positivity : 0 ≤ (2:ℝ)^n)]
   · exact (show (128:ℝ) ≤ 2^7 by norm_num).trans (pow_le_pow_right₀ (by norm_num) big)
+
+-- TB-178. A chronological cut strictly before the left word. Test it
+-- by direct application to arbitrary coordinates, not matrix equality.
+theorem cut (σ : Env) (f φ : Formula) (hf : truth σ f = false) :
+    ∃ w : List Bool,
+      bits (compile σ (.or f φ)) false = w ++ bits (compile σ f) false ∧
+      ∀ x y : ℚ, w.foldl applyBit (x,y) =
+        (if truth σ φ then x+y/6 else x,y) := by
+  obtain ⟨eq,h⟩ := EncounterSignal.incoming σ f φ hf
+  refine ⟨_,eq,fun x y => ?_⟩
+  rw [column,h]
+  cases truth σ φ <;> simp [EncounterWord.code,gen,one]
+  ring
+
+theorem windows {N r M : ℕ} (u : ℕ → ℝ) (s a b : Fin N → ℕ)
+    (U V : ℕ → Fin r → ℝ) (δ ε g : ℝ)
+    (hd : 0 ≤ δ) (he : 0 ≤ ε) (room : ((N:ℝ)+1)*(δ+2*ε) < g)
+    (inside : ∀ i j, ∀ t ∈ ({a j,b j} : Finset ℕ), s i+t ∈ Set.Icc 1 M)
+    (same : ∀ i j, i ≠ j → |u (s i+a j) - u (s i+b j)| ≤ δ)
+    (different : ∀ i, |u (s i+a i) - u (s i+b i) - g| ≤ δ)
+    (fit : ∀ x y, x+y ∈ Set.Icc 1 M →
+      |(∑ l, U x l * V y l) - u (x+y)| ≤ ε) : N ≤ r := by
+  apply EncounterSignal.marker u s a b U V hd he room _ (fun i j t h => fit _ _ (inside i j t h))
+  intro i j
+  by_cases eq : i = j
+  · subst j; simpa using different i
+  · simpa [eq] using same i j eq
+
+theorem resolution (φ : Formula) (σ : Env) (θ t u : ℝ) (b : ℚ) (n : ℕ)
+    (lo : 1 < θ) (hi : θ < 11/10) (root : 6*(θ-1)*(θ+1)^3 = θ^2)
+    (base : |(b:ℝ)-t| ≤ (1/2^(7*n))/256)
+    (physical : |u+t - (if truth σ φ then (1+1/θ)^2*(1/2^(7*n)) else 0)|
+      ≤ (1/2^(7*n))/256) :
+    |(-(b:ℝ)+127/64*(1/2^(7*n))) - u| ≤ 2*(1/2^(7*n)) ∧
+      ∀ z : ℚ, |(z:ℝ)-u| ≤ 1/2^(7*n) →
+        (7/4*(1/2^(7*n)) < (z:ℝ)+b ↔ truth σ φ = true) := by
+  obtain ⟨cheap,hard⟩ := EncounterSignal.one_bit (truth σ φ)
+    (by positivity) (EncounterSignal.coefficient lo hi root).2 base physical
+  exact ⟨cheap,fun z => hard z⟩
 
 end Review.Encounter
