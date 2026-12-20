@@ -40,6 +40,55 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-199 · Uniform distance precision
+
+**Before implementation, 20 December 2026.** [R29-E](research/R29-E.md)
+sees a rotation on a short arc. Can another date on these same launches
+expose the response at substantially lower precision, and how large is
+the worst response over **all** dates?
+
+* [Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1)
+  (108)–(117), B.33 (189), C.1, C.9, C.26, C.30, C.35,
+  (298)–(302), (339), D.14, E.1–2 and F.2 are external hypotheses.
+  Their last selected impulse dominates a terminal phase calculation;
+  it happens near half the horizon. The uniform state error (294)
+  loses powers of the small geometric parameter. R29-D's all-date
+  budget inherits that loss. Neither a terminal phase comparison nor
+  the local cubic expansion gives the leading all-date distance error.
+* [Schaub (2002), (13)–(14), (22)](https://hanspeterschaub.info/Papers/RelativeOrbit.pdf)
+  relates mean and eccentric anomaly variations and the along-track
+  effect of periapsis rotation. [Orekit `KeplerianOrbit`](https://github.com/CS-SI/Orekit/blob/develop/src/main/java/org/orekit/orbits/KeplerianOrbit.java)
+  implements element propagation, Cartesian position and Jacobians
+  numerically. These take orbital data as given. The pinned
+  [radial arc](foundation/three-body-lean/ThreeBody/KeplerArc.lean)
+  treats `u−sin u`; [Burrau anomaly rates](foundation/three-body-lean/ThreeBody/SpatialBurrauAnomalyMotion.lean)
+  keep perturbation terms for another mass family. We need a uniform
+  estimate as eccentricity tends to one and a bit algorithm from launch.
+
+Use (189) for the eccentricity vector and angular momentum, tracking
+the powers of `h` on the near grid. Combine the absolute phase estimate
+of R29-E with the eccentric-anomaly derivative to separate a rotation
+from changes in shape and phase. Test the regular cut before alignment
+and the exceptional kick afterward at radii of order one. For a matching
+predictor try a partial rotation chosen from the error allowance alone.
+For the central range, test cancellation at the phase anchor in (302)
+and use Schaub (22a) with a uniform error bound to retain the smaller
+shape change. No trajectory experiments.
+
+**Result.** [R29-F](research/R29-F.md) gives a conditional
+worst-date precision scale for each of the three distances. The
+two velocity signs reverse together, so the two orbital axes turn
+in the same sense with different amplitudes. The leading phase
+terms at the anchor cancel. This allows a smaller shape response
+to be read in each central distance. The all-date predictor uses
+the allowed error to set the correction; unlike a propagation
+from supplied orbital elements, it uses only the rational launch
+and query. A common date near apoapsis gives hardness within a
+vanishing relative margin in tolerance. The regular-cut probe
+also improves on R29-E without the exceptional impulse. The
+[contracts](scripts/contracts/EncounterAudit.lean) check finite
+implications; the uniform estimates use DAM on paper.
+
 ## TB-183 · One date on the incoming arc
 
 **Before implementation, 20 December 2026.** [R29-D](research/R29-D.md)

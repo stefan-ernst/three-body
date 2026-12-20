@@ -102,6 +102,8 @@ from three noisy pair distances and the adjacent precisions for a window
 minimum under the respective error models.
 For [R29-E](../research/R29-E.md) it checks the tidal coefficient and
 single-date decision given componentwise Kepler expansion errors.
+For [R29-F](../research/R29-F.md) it checks the uniform anomaly rate
+and both distance thresholds given a bounded rotation and residual.
 The construction of the dates and the Newtonian estimates are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
