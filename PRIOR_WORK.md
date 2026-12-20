@@ -127,6 +127,39 @@ fixed calls when implemented by R16-cell-scale. The scalar data themselves
 do not establish ordinary existence. Neither generic identifiability nor
 periodic delay embedding alone supplies those guarantees.
 
+## TB-178 · Schedule or accumulated response?
+
+**Before implementation, 20 December 2026.** [R29-C](research/R29.md#5-interpretation-and-a-joint-paper)
+asks for a stable rank test on normalized gaps after reindexing by
+encounter. Take [Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1)
+A.1, A.3, (52)–(61) and E.1 as external results. They bound the error
+and provide a bit and grid index in polynomial time. They do not charge
+for answering a normalized gap query by random access to a bit.
+[Andersson–Carlsson §§2,5–6](https://arxiv.org/html/1705.07892v2)
+factor structured sums on supplied samples. [R21](research/R21.md)
+and [R29](research/R29.md) use physical dates. The [foundation](foundation/three-body-lean/docs/Prediction.md)
+distinguishes uniform prediction from a fixed input. `ShiftWidth`
+and Mathlib supply a dominance argument; [EncounterWord](ThreeBody/EncounterWord.lean)
+supplies the shear identities.
+
+Test `F∨Φ` with a long, always false left operand. Subtract two
+windows in the commutator with matched flanks and different centers.
+For cumulative computation use the first ordinary kick of `F` after
+the right operand: the preceding inverse commutator has identity
+derivative. Compare the precision needed for this displacement with
+the cost of predicting the unperturbed schedule. No orbit experiments.
+
+**Result.** [R29-C](research/R29-C.md) finds a robust identity minor
+at `p=n` even though all normalized gaps are cheap at that precision.
+For one specified interior gap of the same wrapped family a rational
+midpoint suffices at `7n−1`, but at `7n` every valid answer recovers
+the truth bit. Easy subformula evaluation suffices for all indices at
+the finer request by skipping complete children. These conclusions
+use DAM's physical estimates. [Lean](scripts/contracts/EncounterAudit.lean)
+checks the two-window test, compiler cut and conditional threshold.
+Neither the index nor the auxiliary Kepler alignment is a prescribed
+rational date. R29-D asks for a local physical readout.
+
 ## TB-175 · Checking the hardness construction
 
 **Before implementation, 20 December 2026.** [Doron-Arad–Mossel

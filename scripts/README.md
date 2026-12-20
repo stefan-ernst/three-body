@@ -37,6 +37,9 @@ the quantified formula word, two explicit examples, propagation of local
 errors, Newtonian scaling and the conditional distance comparison. The
 [audit note](../research/TB-175.md) explains the independent integer
 enclosures and the missing physical reduction.
+For [R29-C](../research/R29-C.md) the same contract checks a cut in
+the word, a two-window rank test and the one-bit threshold under an
+explicit physical response estimate.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the
