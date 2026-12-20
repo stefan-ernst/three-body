@@ -80,6 +80,7 @@ theorem checked :
     exact ⟨u,w,Closed.physical (q := q) (z := z) sol hu hw stay⟩
   have mass : (query μ (point a B i) 0 0).input.m = ![1,(μ:ℝ),(μ:ℝ)] := by
     funext l; fin_cases l <;> simp [query,BlockCheck.Query.input,masses]
+  unfold query at mass
   rw [mass] at s
   intro H
   refine ⟨x,v,(equations ..).mp s,x0,v0,?_⟩

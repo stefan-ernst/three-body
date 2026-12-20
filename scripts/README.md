@@ -28,7 +28,12 @@ after testing. A failure stops the push. To run all suites while editing:
 python3 scripts/regression.py
 ```
 
-The main suite includes [BinaryClearance](contracts/BinaryClearance.lean):
+The main suite checks [LunarGrid](contracts/LunarGrid.lean) from a positive
+volume of stable physical reference graphs for any fixed positive rational
+masses. It checks the centered inputs, a single machine, full-grid density,
+Cartesian equations, joint error and cumulative cost. Existence of the
+lunar family is on paper.
+The suite also includes [BinaryClearance](contracts/BinaryClearance.lean):
 the continuous-time tube tail, an inverse-square floor in both clocks,
 two-probe clock comparison and the velocity division bound. The volume
 and speed inputs, regularized dynamics and prediction algorithm are on paper.

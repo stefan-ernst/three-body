@@ -18,10 +18,12 @@ structure StableAt (p : Body → ℚ) (h : ℚ) (k d n a : ℕ) (x : Z)
   along : ∀ i ≤ 2^n, scaled k (samples p h i x) ∈ G
   linear : ∀ i ≤ 2^n, Tangent k x (longMap p h k i) C (Chart.horizon d n)
 
-def Stable (μ : ℚ) (x : Relative) : Prop :=
+def StableGraph (mass : Body → ℚ) (z : Z) : Prop :=
   ∃ k : ℕ, ∀ d₀ : ℕ, ∃ d ≥ d₀, ∃ a : ℕ, ∃ C ≥ (0:ℝ),
     ∀ᶠ n : ℕ in atTop, ∀ σ : ℚ, |σ| = 1 → ∃ G : Set Z,
-      StableAt (masses μ) (σ / 2^d) k d n a (reference μ x) G C
+      StableAt mass (σ / 2^d) k d n a z G C
+
+def Stable (μ : ℚ) (x : Relative) : Prop := StableGraph (masses μ) (reference μ x)
 
 theorem StableAt.track {p : Body → ℚ} {h : ℚ} {k d n a m : ℕ} {x y : Z}
     {G : Set Z} {C D L S : ℝ} (b : StableAt p h k d n a x G C)
@@ -43,14 +45,21 @@ theorem StableAt.track {p : Body → ℚ} {h : ℚ} {k d n a m : ℕ} {x y : Z}
   exact e.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right cost hp.le)
     ((pow_pos hp 5).le.trans h5))
 
-theorem Stable.realTubes {μ : ℚ} {x : Relative} (s : Stable μ x)
-    (apart : ∀ i j : Body, i ≠ j →
-      0 < separation (absolute μ (x 0) i) (absolute μ (x 0) j)) : RealTubes μ x := by
+theorem StableGraph.tubes {mass : Body → ℚ} {x v : Body → Vec 3} (s : StableGraph mass (graph x v))
+    (apart : ∀ i j : Body, i ≠ j → 0 < separation (x i) (x j))
+    (L : ℝ) (hL : 0 < L) :
+    ∃ k : ℕ, ∀ d₀ : ℕ, ∃ d ≥ d₀, ∃ m ≥ d, k ≤ m ∧
+      ∃ r ≥ 1/(2:ℝ)^m, ∀ᶠ B : ℕ in atTop, ∀ q : Query,
+      let start := graph q.input.p q.input.v
+      let n := d+B/5
+      ‖graph x v - start‖ ≤ L / 2^B → ∀ σ : ℚ, |σ| = 1 →
+        ∃ (z : ℕ → Z) (flow : ℕ → Z → Z) (G : Set Z) (φ : ℕ → Chart.CZ → Chart.CZ),
+          RealFlow mass (σ / 2^d) start n z flow ∧
+          Chart.Tubes m d k n r (2^m * Chart.horizon d n / 2^B) z flow G φ := by
   obtain ⟨k,stable⟩ := s
-  obtain ⟨D,hD,δ,hδ,bend⟩ := graph_bend k (x := reference μ x) apart
-  obtain ⟨e,depth⟩ := Cell.depth (masses μ)
+  obtain ⟨D,hD,δ,hδ,bend⟩ := graph_bend k (x := graph x v) apart
+  obtain ⟨e,depth⟩ := Cell.depth mass
     (show 1 ≤ (2:ℝ)^k+1 from le_add_of_nonneg_left (by positivity))
-  intro L hL
   refine ⟨k,fun d₀ => ?_⟩
   obtain ⟨d,hd,a,C,hC,late⟩ := stable (max d₀ e)
   obtain ⟨N,hN⟩ := eventually_atTop.1 late
@@ -62,12 +71,12 @@ theorem Stable.realTubes {μ : ℚ} {x : Relative} (s : Stable μ x)
   have km : k ≤ m := by unfold m; omega
   have cost := hb.le.trans (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2)
     (show b ≤ m by unfold m; omega))
-  refine ⟨d,(le_max_left _ _).trans hd,m,dm,1/2^a,
+  refine ⟨d,(le_max_left _ _).trans hd,m,dm,km,1/2^a,
     one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ (by norm_num) am),?_⟩
   obtain ⟨j,hj⟩ := pow_unbounded_of_one_lt (2*2^a*L) (by norm_num : (1:ℝ) < 2)
   obtain ⟨l,hl⟩ := pow_unbounded_of_one_lt (L/δ) (by norm_num : (1:ℝ) < 2)
   filter_upwards [eventually_ge_atTop (5*(N+j+l+20*m+10))] with B big
-  intro y q start n _ near σ unit
+  intro q start n near σ unit
   obtain ⟨G,patch⟩ := hN n (by unfold n; omega) σ unit
   have safe := depth d ((le_max_right _ _).trans hd) σ unit.le
   have eq : Chart.horizon d n = 2^(B/5) := by
@@ -80,13 +89,23 @@ theorem Stable.realTubes {μ : ℚ} {x : Relative} (s : Stable μ x)
   have room : 2*2^a*L ≤ Chart.horizon d n ^ 2 := by
     rw [eq,← pow_mul]
     exact hj.le.trans (pow_le_pow_right₀ (by norm_num) (by omega))
-  have close : ‖start-reference μ x‖ ≤ L/2^B := by rwa [norm_sub_rev]
+  have close : ‖start-graph x v‖ ≤ L/2^B := by rwa [norm_sub_rev]
   have small : L/2^B ≤ δ := by
     rw [div_le_iff₀ (by positivity),mul_comm,← div_le_iff₀ hδ]
     exact hl.le.trans (pow_le_pow_right₀ (by norm_num) (by omega))
   have track := patch.track safe hC hD hL hH h5 room cost close (bend start (close.trans small))
   have tube := patch.tube safe am km (by unfold m; omega) track
   exact ⟨_,_,_,_,patch.real safe am dm (by unfold n; omega) (Chart.mesh_le le_rfl) tube,tube⟩
+
+theorem Stable.realTubes {μ : ℚ} {x : Relative} (s : Stable μ x)
+    (apart : ∀ i j : Body, i ≠ j →
+      0 < separation (absolute μ (x 0) i) (absolute μ (x 0) j)) : RealTubes μ x := by
+  intro L hl
+  obtain ⟨k,all⟩ := StableGraph.tubes (x := absolute μ (x 0)) (v := absolute μ (x 1))
+    (mass := masses μ) s apart L hl
+  refine ⟨k,fun e => ?_⟩
+  obtain ⟨d,hd,m,dm,_,r,hr,late⟩ := all e
+  exact ⟨d,hd,m,dm,r,hr,late.mono fun _ h y _ => h (query μ y 0 0)⟩
 
 theorem of_stable (A : Algorithm) {μ : ℚ} (hm : 0 < μ)
     {S : Set Relative} (pos : 0 < volume S)

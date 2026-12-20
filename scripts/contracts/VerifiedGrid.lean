@@ -87,6 +87,7 @@ theorem checked :
   have mass : (query μ y 0 0).input.m = ![1, (μ:ℝ), (μ:ℝ)] := by
     funext i
     fin_cases i <;> simp [query,Query.input,masses]
+  unfold query at mass
   rw [mass] at s
   refine ⟨x,v,(equations ..).mp s,x0,v0,fun t ht => ⟨?_,(stay t ht).2⟩,?_⟩
   · intro i k

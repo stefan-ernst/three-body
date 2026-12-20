@@ -89,12 +89,12 @@ def Successful (A : Algorithm) (Q : Polynomial ℕ) (μ : ℚ) (C B : ℕ) (y : 
 
 /-- In particular neither `Solves` nor a positive clearance on an
 existing interval is a premise. Two endpoint calls suffice for existence. -/
-theorem interval_through {A : Algorithm} {Q : Polynomial ℕ} {μ D : ℚ}
-    {C B : ℕ} {y : Launch} (pos : 0 < D)
+theorem interval_input {A : Algorithm} {Q : Polynomial ℕ} {mass : Body → ℚ} {D : ℚ}
+    {C B : ℕ} {x₀ v₀ : Points} (pos : 0 < D)
     (ok : ∀ T : ℚ, |T| ≤ D → ∀ p : ℕ, ∃ c,
-      Paid A Q B μ y T p c ∧ (p = 0 → TrialBound C T c)) :
-    Through A Q μ (C+1) (1/(C+1)) B y D := by
-  let a := (query μ y 0 0).input
+       PaidQuery A Q B ⟨mass,x₀,v₀,T,p⟩ c ∧ (p = 0 → TrialBound C T c)) :
+    ThroughInput A Q mass (C+1) (1/(C+1)) B x₀ v₀ D := by
+  let a := (⟨mass,x₀,v₀,0,0⟩ : Query).input
   let H : ℝ := D
   have hp : 0 < H := by unfold H; exact_mod_cast pos
   have mem (T : ℚ) (h : |T| ≤ D) : (T:ℝ) ∈ domain a := by
@@ -111,7 +111,7 @@ theorem interval_through {A : Algorithm} {Q : Polynomial ℕ} {μ D : ℚ}
     ⟨s.positive,fun t h => s.apart t (sub h),fun t h => s.velocity t (sub h),
       fun t h => s.gravity t (sub h)⟩
   have arc (T : ℚ) (h : |T| ≤ D) (p : ℕ) :
-      Arc (query μ y T p).input x v T :=
+      Arc (⟨mass,x₀,v₀,T,p⟩ : Query).input x v T :=
     restrict_motion s hx hv (prefix_mem (mem T h))
   refine ⟨x,v,sol,hx,hv,?_,?_⟩
   · intro t ht
@@ -136,6 +136,13 @@ theorem interval_through {A : Algorithm} {Q : Polynomial ℕ} {μ D : ℚ}
     obtain ⟨ex,ev⟩ := uniq _ _ (arc T ht p) _ right_mem_uIcc
     rw [ex,ev] at err
     exact ⟨c,paid,err⟩
+
+theorem interval_through {A : Algorithm} {Q : Polynomial ℕ} {μ D : ℚ}
+    {C B : ℕ} {y : Launch} (pos : 0 < D)
+    (ok : ∀ T : ℚ, |T| ≤ D → ∀ p : ℕ, ∃ c,
+       Paid A Q B μ y T p c ∧ (p = 0 → TrialBound C T c)) :
+    Through A Q μ (C+1) (1/(C+1)) B y D :=
+  interval_input (mass := masses μ) (x₀ := centered μ y 0) (v₀ := centered μ y 1) pos ok
 
 theorem interval_of_checks {A : Algorithm} {Q : Polynomial ℕ} {μ : ℚ}
     {C B : ℕ} {y : Launch} (ok : Successful A Q μ C B y) :

@@ -408,6 +408,59 @@ does not supply the physical construction or its bit bound. R16d
 retains a larger precision range at long dates. On R17a the second
 route covers the remaining precisions by paying for full-window moments.
 
+## TB-149 · Arbitrary masses on a spatial lunar grid
+
+**Before implementation, 20 December 2026.** Can a hierarchy replace
+small masses in [R16c](research/R16c.md), retaining all signed dates
+through `2^⌊B/5⌋` and all precisions on the same exact grid subset?
+
+* [Zhao §§2.3–4, 6, Appendix C](https://arxiv.org/pdf/1308.5529)
+  fixes masses arbitrarily. Theorem 6.1 supplies reduced four-tori,
+  not inertial Diophantine five-vectors. Appendix C reports Maple 16.
+  Its comparison of determinants of separate terms does not bound
+  their mixed term `2bΦ″` for `Φ+aJ+bJ²`. Check one circulating
+  patch instead of relying on that inference. [Féjoz, hierarchical
+  theorem and final torsion proposition](http://www.scholarpedia.org/article/KAM_theory_for_the_three-body_problem)
+  already describes positive volume and rank three at vertical
+  momentum, with the small outer secular frequency. No novelty of
+  hierarchical KAM existence is inferred.
+* [Bravetti–Jackman–Sloan Prop. 1](https://arxiv.org/pdf/2206.09911),
+  [R16w §1](research/R16w.md) and [R20a-drift §3](research/R20a-drift.md)
+  suggest removing axial drift by the virial primitive; retain its
+  periods. [R14c](research/R14c.md) avoids a fifth divisor for a
+  fixed launch but needs distance rank. [R16d v2](research/R16d.md)
+  uses a full Diophantine five-vector. Test the full slow Hessian
+  including the outer prefactor (predicted normalized determinants
+  `−68,32`). Average both slow angles together on a finite nonresonant
+  patch, then use [Biasco–Chierchia §§3–5, Theorem 1](https://arxiv.org/pdf/1612.01903)
+  with the actual determinant and domain losses. No long normal form
+  is needed for this grid horizon.
+* Pin `dcfa48c` has spatial Newtonian and tidal results, not this
+  lunar action construction. [SpatialKAM](kam/Prediction.lean) and
+  [TB-158](research/R16-cell-scale.md) give a closed machine theorem
+  at a selected `(1,μ,μ)` and a longer horizon. The actual
+  [binary compiler](ThreeBody/BlockComplete.lean), local jets and
+  [chart polynomial](ThreeBody/ChartPromise.lean) already accept
+  arbitrary masses. Generalize the centered input, cost and interval
+  interfaces; aim to derive the machine conclusion from physical
+  complex patch bounds and real tracking, with no learner assumption.
+  The analytic family and patch derivation will remain paper inputs.
+
+**Result.** [R16-lunar v1](research/R16-lunar.md) retains the axial
+action on the vertical section. Inverting the mean circulating action
+gives both determinants above, including the mixed term and the
+`G₂⁻³` factor. The full canonical Hessian determinant is of order
+`ε²⁴` for `L₂` of order `ε⁻¹`. Finite joint secular averaging and
+Biasco–Chierchia then supply five-tori, so no additional rotation
+condition or distance-rank test enters. The analytic family and
+complex patches remain on paper. [Lunar.machine](ThreeBody/LunarGrid.lean)
+checks the rest, including tracking from the reference, for one
+engine independent of the masses. The [independent contract](scripts/contracts/LunarGrid.lean)
+requires all signed dates and precisions on the same full-grid
+fraction. Compared with TB-158 and [TB-156](research/R16e-cell-scale.md),
+this exchanges horizon length and a closed physical proof for the
+universal mass quantifier.
+
 ## TB-148 · Predicting through arbitrarily small binary gaps
 
 **Before formalization, 20 December 2026.** Can the R16 construction

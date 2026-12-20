@@ -91,19 +91,17 @@ def Clear (μ : ℚ) (x : Relative) (δ : ℝ) : Prop :=
 
 def loss (δ : ℝ) := 2 + 16/δ^2
 
-theorem graph_transfer {μ : ℚ} {x : Relative} {δ : ℝ} (hm : 0 < μ)
-    (hd : 0 < δ) (safe : Clear μ x δ) {y : Launch}
-    (near : 16 * ‖flatten x - embed y‖ ≤ δ) (T : ℚ) (p : ℕ) :
-    let q := query μ y T p
+theorem input_graph_transfer {x v : Body → Vec 3} {δ r : ℝ} {q : Query}
+    (hd : 0 < δ) (safe : ∀ i j : Body, i ≠ j → δ ≤ separation (x i) (x j))
+    (nn : 0 ≤ r) (near : 16*r ≤ δ)
+    (px : ∀ i k, |x i k - q.input.p i k| ≤ 2*r)
+    (pv : ∀ i k, |v i k - q.input.v i k| ≤ 2*r) :
     (∀ i j, i ≠ j → 0 < q.square i j) ∧
-    ‖reference μ x - graph q.input.p q.input.v‖ ≤ loss δ * ‖flatten x - embed y‖ := by
-  let q := query μ y T p
-  let r := ‖flatten x - embed y‖
-  have nn : 0 ≤ r := norm_nonneg _
-  let a := fun i j => separation (absolute μ (x 0) i) (absolute μ (x 0) j)
+    ‖graph x v - graph q.input.p q.input.v‖ ≤ loss δ * r := by
+  let a := fun i j => separation (x i) (x j)
   let b := fun i j => separation (q.input.p i) (q.input.p j)
   have diff (i j) : |a i j - b i j| ≤ 8*r :=
-    (Spatial.change_bound _ _ _ _ (by positivity) (center_bound hm x y 0)).trans_eq (by ring)
+    (Spatial.change_bound _ _ _ _ (by positivity) px).trans_eq (by ring)
   have gap (i j) (h : i ≠ j) : δ/2 ≤ b i j := by
     have lo : δ ≤ a i j := safe i j h
     change 16*r ≤ δ at near
@@ -120,8 +118,8 @@ theorem graph_transfer {μ : ℚ} {x : Relative} {δ : ℝ} (hm : 0 < μ)
     exact_mod_cast h
   · apply (pi_norm_le_iff_of_nonneg ((by positivity : 0 ≤ 2*r).trans big)).mpr
     rintro ((⟨i,k⟩|⟨i,k⟩)|e)
-    · exact (center_bound hm x y 0 i k).trans big
-    · exact (center_bound hm x y 1 i k).trans big
+    · exact (px i k).trans big
+    · exact (pv i k).trans big
     have ne : left e ≠ right e := by fin_cases e <;> decide
     have lo : δ ≤ a (left e) (right e) := safe _ _ ne
     have hi := gap _ _ ne
@@ -134,6 +132,15 @@ theorem graph_transfer {μ : ℚ} {x : Relative} {δ : ℝ} (hm : 0 < μ)
       _ ≤ (8*r)/(δ*(δ/2)) := by gcongr; exact diff _ _
       _ = 16/δ^2*r := by field_simp; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by norm_num)) nn
+
+theorem graph_transfer {μ : ℚ} {x : Relative} {δ : ℝ} (hm : 0 < μ)
+    (hd : 0 < δ) (safe : Clear μ x δ) {y : Launch}
+    (near : 16 * ‖flatten x - embed y‖ ≤ δ) (T : ℚ) (p : ℕ) :
+    let q := query μ y T p
+    (∀ i j, i ≠ j → 0 < q.square i j) ∧
+    ‖reference μ x - graph q.input.p q.input.v‖ ≤ loss δ * ‖flatten x - embed y‖ :=
+  input_graph_transfer (q := query μ y T p) (v := absolute μ (x 1)) hd safe
+    (norm_nonneg _) near (center_bound hm x y 0) (center_bound hm x y 1)
 
 open BlockLearn in
 /-- Apply the same functional to the computed first row at every

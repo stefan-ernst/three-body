@@ -52,16 +52,17 @@ structure Algorithm where
 noncomputable section
 
 /-- Charge machine steps plus input and *all* trial wire lengths. -/
-def Paid (A : Algorithm) (Q : Polynomial ℕ) (B : ℕ) (μ : ℚ) (y : Launch)
-    (T : ℚ) (p : ℕ) (c : Candidate) : Prop :=
-  let q := query μ y T p
+def PaidQuery (A : Algorithm) (Q : Polynomial ℕ) (B : ℕ) (q : Query) (c : Candidate) : Prop :=
   check q c = some c.answer ∧
   ∃ j t, Search.First q 0 j ∧ c = Search.trial q j ∧
     Nonempty (Turing.TM2OutputsInTime A.engine.machine (Binary.query.put q)
       (some (Binary.candidate.put c)) t) ∧
     t + Binary.query.len q +
       (∑ i ∈ Finset.range (j+1), Binary.candidate.len (Search.trial q i)) ≤
-      Q.eval (Uniform.inputSize B q)
+       Q.eval (Uniform.inputSize B q)
+
+def Paid (A : Algorithm) (Q : Polynomial ℕ) (B : ℕ) (μ : ℚ) (y : Launch)
+    (T : ℚ) (p : ℕ) := PaidQuery A Q B (query μ y T p)
 
 def embed (y : Launch) : Space := fun i => y i
 def origin (a : Anchor) : Space := fun i => a i
@@ -70,22 +71,36 @@ def dyadic (B : ℕ) (y : Launch) := ∀ i, ∃ z : ℤ, y i = z / (2:ℚ)^B
 def horizon (B : ℕ) : ℚ := 2^(B/5)
 
 /-- One motion, fixed before choosing the signed date or the precision. -/
-def Through (A : Algorithm) (Q : Polynomial ℕ) (μ : ℚ) (M δ : ℝ)
-    (B : ℕ) (y : Launch) (D : ℚ) : Prop :=
-  let a := (query μ y 0 0).input
+def ThroughInput (A : Algorithm) (Q : Polynomial ℕ) (mass : Body → ℚ) (M δ : ℝ)
+    (B : ℕ) (x₀ v₀ : Points) (D : ℚ) : Prop :=
+  let a := (⟨mass,x₀,v₀,0,0⟩ : Query).input
   let H : ℝ := D
   ∃ x v, Solves a.m (Icc (-H) H) x v ∧ x 0 = a.p ∧ v 0 = a.v ∧
     (∀ t ∈ Icc (-H) H, ‖physical (x t) (v t)‖ ≤ M ∧
       ∀ i j, i ≠ j → δ ≤ separation (x t i) (x t j)) ∧
     ∀ T : ℚ, |T| ≤ D → ∀ p : ℕ, ∃ c,
-      Paid A Q B μ y T p c ∧
-      Real.sqrt (∑ i, (physical (x T) (v T) i - (c.answer i : ℝ))^2) ≤ 1/2^p
+       PaidQuery A Q B ⟨mass,x₀,v₀,T,p⟩ c ∧
+       Real.sqrt (∑ i, (physical (x T) (v T) i - (c.answer i : ℝ))^2) ≤ 1/2^p
+
+def Through (A : Algorithm) (Q : Polynomial ℕ) (μ : ℚ) (M δ : ℝ)
+    (B : ℕ) (y : Launch) (D : ℚ) : Prop :=
+  ThroughInput A Q (masses μ) M δ B (centered μ y 0) (centered μ y 1) D
 
 def Predicts (A : Algorithm) (Q : Polynomial ℕ) (μ : ℚ) (M δ : ℝ)
     (B : ℕ) (y : Launch) : Prop := Through A Q μ M δ B y (horizon B)
 
 /-- The full mesh is specified extensionally;
 in particular the denominator cannot be a chosen subgrid. -/
+def GridInput (D : ℕ → ℚ) (mass : Body → ℚ) (center : Launch → Fin 2 → Points)
+    (A : Algorithm) : Prop :=
+  ∃ a : Anchor, 0 < MeasureTheory.volume (box a) ∧
+  ∃ η M δ : ℝ, 0 < η ∧ 0 < M ∧ 0 < δ ∧
+  ∃ Q : Polynomial ℕ, ∀ᶠ B : ℕ in atTop,
+    ∃ mesh G : Finset Launch,
+      (∀ y, y ∈ mesh ↔ embed y ∈ box a ∧ dyadic B y) ∧
+      mesh.card = (2^B)^12 ∧ G ⊆ mesh ∧ η * mesh.card ≤ G.card ∧
+      ∀ y ∈ G, ThroughInput A Q mass M δ B (center y 0) (center y 1) (D B)
+
 def GridThrough (D : ℕ → ℚ) : Prop :=
   ∃ μ : ℚ, 0 < μ ∧ ∃ a : Anchor, 0 < MeasureTheory.volume (box a) ∧
   ∃ η M δ : ℝ, 0 < η ∧ 0 < M ∧ 0 < δ ∧

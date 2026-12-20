@@ -45,6 +45,7 @@ theorem target (h : R16c) :
   have mass : (query μ y 0 0).input.m = ![1, (μ:ℝ), (μ:ℝ)] := by
     funext i
     fin_cases i <;> simp [query,BlockCheck.Query.input,masses]
+  unfold query at mass
   rw [mass] at s
   refine ⟨fun i => boxy i trivial,den,x,v,(equations ..).mp s,x0,v0,fun T ht p => ?_⟩
   obtain ⟨c,⟨ok,_,t,_,_,run,cost⟩,err⟩ := dates T ht p

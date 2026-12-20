@@ -24,6 +24,14 @@ training. The bound concerns degree, not single-query work.
 [Contract](scripts/contracts/CellDegree.lean) ·
 [Comparison](PRIOR_WORK.md#tb-159--degree-on-the-same-inverse-mesh-cells).
 
+**TB-149 · Arbitrary rational masses.** [R16-lunar](research/R16-lunar.md)
+gives a positive fraction of every fine spatial grid in a fixed box
+for each positive rational mass triple, including equal masses.
+The five-torus family and patch estimates are on paper. The
+[Lean contract](scripts/contracts/LunarGrid.lean) checks the transfer
+to one paid binary machine through `2^⌊B/5⌋`.
+[Comparison](PRIOR_WORK.md#tb-149--arbitrary-masses-on-a-spatial-lunar-grid).
+
 **TB-156 · Closed inverse-mesh cells.** [R16e-cell-scale](research/R16e-cell-scale.md)
 gives one checked record per cell and precision through `2^(B−b₀)`
 on paper. Lean proves selection, ordinary bounds and training with
