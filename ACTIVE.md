@@ -16,6 +16,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-145 · One evolving variable.** [R28](research/R28.md) rules out
+finite mixtures of first-order scalar rational equations and arbitrary
+linear systems for one component at generic spatial launches, on paper.
+This holds for the R27 masses and for two independent mass ratios.
+Can the same test handle a specified algebraic unequal triple?
+[Lean algebra](ThreeBody/ScalarGate.lean) ·
+[Paper inputs](research/R28.md#8-scope-and-checks) ·
+[Comparison](PRIOR_WORK.md#tb-145--scalar-nonlinear-gates-and-generic-mass-ratios).
+
 **TB-144 · Burrau after escape.** [R7-burrau](research/R7-burrau.md)
 uses one state at 72 for a [distance prediction](research/r7_burrau.py)
 at 1,000 with no intervening steps. The width test fails at 10,000.
@@ -29,7 +38,7 @@ without moving the handoff by direct integration?
 excludes even launch-dependent coefficients on paper for masses
 `(20/7,2/7,20/7)` and generic spatial data. The nonlinear return
 violates an alternating identity forced by fixed matrix sizes.
-Can one get the same obstruction for three unequal masses?
+See R28 for generic unequal masses and scalar nonlinear gates.
 [Lean algebra](ThreeBody/ReturnIdentity.lean) ·
 [Paper inputs](research/R27.md#10-scope-and-checks) ·
 [Comparison](PRIOR_WORK.md#tb-143--launch-dependent-equations-and-nonlinear-returns).
