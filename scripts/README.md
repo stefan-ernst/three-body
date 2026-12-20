@@ -70,7 +70,9 @@ for the two displayed pairings are explicit paper inputs.
 For R17b it tests the clipped two-moment decoder, signed matched
 factorization and adjoint argument from derivative integrals. Obtaining
 and enclosing those integrals and producing a passing spectrum remain
-paper arguments.
+paper arguments. For R17c the contract specifies the preconditioned
+iteration and its Taylor readout independently and counts sums of rates.
+The physical disk estimates, discovery and bit bounds are on paper.
 [Lambert](contracts/Lambert.lean) tests R23's obstruction in Cartesian
 positions and mass-weighted velocities against `Review.newton`'s equations.
 It passes the physical short-arc jets and the complex slice comparison as

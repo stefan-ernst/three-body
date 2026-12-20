@@ -23,6 +23,51 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-160 · Refine a single coarse spectrum
+
+**Before formalization, 20 December 2026.** Can an interval certificate
+at one coarse accuracy pay for all subsequent precision, including
+requests below the normal-form remainder?
+
+* [Calvo–Makazaga–Murua §§1–2](https://doi.org/10.1007/s10915-025-02880-7)
+  use polynomial amplitudes on Fourier modes, including multifrequency
+  extensions. Their [Julia code](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl)
+  uses period samples and power series arithmetic. The oscillatory
+  splitting is given; uniformity in the fast frequency over a fixed
+  interval is different from polynomial cost in the bits of the date.
+  [Homotopy analysis, §3](https://arxiv.org/html/1006.4460v1) bounds
+  a parameter expansion given decay of coefficients. Here one must
+  derive a usable disk and price every coefficient.
+* [R16d](research/R16d.md) and [R20b](research/R20b.md) already reach
+  all precisions for state queries. [R17b](research/R17b.md) gives
+  short-window **lists** only with precision-dependent proximity.
+  Reuse [Bounemoura–Farré Thm 1](https://doi.org/10.1007/s00023-023-01302-4)
+  only at horizon accuracy. The [pinned formula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  uses a different clock. [MatchedRates](ThreeBody/MatchedRates.lean),
+  [LockedClock](ThreeBody/LockedClock.lean) and
+  [PlanetaryBlocks](ThreeBody/PlanetaryBlocks.lean) have the energy,
+  Schwarz and Taylor estimates, not a constructive frequency closure.
+* **Decision.** Fit a bounded integer dictionary before differencing,
+  certify one adjoint integral operator and expand its **correction**,
+  not time. Test the linear cancellation, growth of repeated sumsets,
+  exact resonances and common denominators. Arbitrary rounding of
+  individual rates could destroy the cost bound. No future spectral
+  information can be an algorithm input.
+
+**Result.** [R17c](research/R17c.md) removes precision from the
+short-window distance bound on paper. Across the thirteen probes,
+frequency drift of order the probe spacing permits one common box
+of five generators: retain the cubic in the rate difference before
+dividing by that spacing. The constant term of the binomial argument
+is zero because the correction parameter multiplies the reciprocal
+defect too. The new series uses the exact force on a verified interval;
+it does not imply that the actual flow has a finite frequency basis.
+[Lean](ThreeBody/RateRefinement.lean) and the [contract](scripts/contracts/Spectrum.lean)
+cover the abstract correction, cubic estimate and sum count. As in
+R16d, efficient discovery still has a horizon-dependent domain.
+Enumeration on arbitrary compact ordinary intervals gives existence,
+not a general speed bound in the date length.
+
 ## TB-147 · Recover matched frequency labels from launch
 
 **Before implementation, 20 December 2026.** [R17a §5](research/R17a.md#5-scope-and-next-test)
