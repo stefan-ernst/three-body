@@ -119,6 +119,10 @@ For R20a-drift it also checks confinement between iterates,
 phase transport, the quartic angle from the reduced action estimates,
 integer clock misses and the whole-shell degree implication.
 The invariant curve argument is a paper dependency.
+For R17d it checks the acceleration coefficients, cubic-start budget,
+nilpotent shear, inverse residual and the primitive of the nonzero
+clock labels. Constructing the normal jet, the physical application
+of the R17c disk test and the bit bound are paper arguments.
 [TidalClock](contracts/TidalClock.lean) requires the finite-launch phase
 coefficient from scalar differential inequalities, including the two
 oscillating moments. For returns it also checks the mode estimate with
