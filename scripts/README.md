@@ -28,7 +28,11 @@ after testing. A failure stops the push. To run all suites while editing:
 python3 scripts/regression.py
 ```
 
-The main suite checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
+The main suite checks [ScalarSamples](contracts/ScalarSamples.lean):
+fixed forward differences, shift selection and rounded correction under
+explicit derivative, polynomial and margin bounds. The R25 degree theorem,
+Newtonian grid application and bit-cost argument are on paper.
+It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the
 external reduction and the analytic upper bound are on paper.
