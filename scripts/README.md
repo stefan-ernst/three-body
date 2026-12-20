@@ -186,6 +186,10 @@ For [R17a-label](../research/R17a-label.md), [RowLabel](contracts/RowLabel.lean)
 checks an independent sign recursion with perturbed windows and rotations,
 the depth marker and inverse rounding for positions and velocities.
 The endpoint queries, uniform filter, grid and table transfer are on paper.
+For [R17a-short](../research/R17a-short.md), [ShortLabel](contracts/ShortLabel.lean)
+checks box attenuation and an independent half-bin reader from the
+two filtered values, including phase rounding. The physical spectrum,
+sample-to-filter estimates and short-query cost are paper inputs.
 For R17b it tests the clipped two-moment decoder, signed matched
 factorization and adjoint argument from derivative integrals. Obtaining
 and enclosing those integrals and producing a passing spectrum remain

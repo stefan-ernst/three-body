@@ -23,6 +23,48 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-182 · Short scalar samples for the exact bin
+
+**Before implementation, 20 December 2026.** Can the distant queries
+in [R17a-label](research/R17a-label.md) be removed, with all samples
+of just the specified real component and no frequency list as input?
+
+* [Tong–Li, Cor. 3.5](https://arxiv.org/pdf/2205.09496) give stretched
+  exponential convergence of weighted averages for analytic Diophantine
+  rotations. Their [frequency map Thm 1.2](https://arxiv.org/pdf/2608.02182v1)
+  gives error `O(exp(−cT^(1/(τ+β))))`, `β>1`, for a weighted
+  frequency estimate of an analytic quasiperiodic signal. [NAFFlib](https://github.com/xsuite/NAFFlib/blob/main/nafflib/naff.py)
+  windows samples, locates an FFT peak and refines it numerically.
+  Here a nearby rational orbit need not be quasiperiodic, the wanted
+  line need not be globally strongest, and a half-bin error matters.
+* [R17 §§2–3](paper/shared-curves.typ) give old-profile tracking,
+  [R17b §§2–4](research/R17b.md) use high-order gamma integrals and a
+  new graph for many tones. [R7 §1](paper/capped-date.typ) charges the
+  scaled size for a launch-only query. The [pinned series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  has a unique clock and a tail, without that short-date bit estimate.
+  [SharedCurves.leakage](ThreeBody/SharedCurves.lean) controls one
+  geometric sum; [RowLabel](ThreeBody/RowLabel.lean) uses dates to `H/2`.
+* **Decision.** Use `B` convolved short boxes against all retained
+  sidebands, one longer box for localization and a shift `S` comparable
+  to the support. Test half-integer thresholds by signed rotations.
+  The shift must buy back the `O(Sδ)` error of the old profile. Reject
+  the argument if aliases of retained modes survive, weak lines can
+  move the maximum outside the unambiguous arc, error needs `o(δ)`
+  in a short sample, or the threshold search scans exponentially many
+  labels. Compare two adjacent rows for a converse in the scalar oracle
+  model. No orbit experiment is needed.
+
+**Result and second check.** [R17a-short](research/R17a-short.md)
+uses a window of length `34S`, `S=C₁B^(τ+1)`, and error `cS/H`.
+The selected line is that of the old scaled witness, not a presumed
+Fourier line of the rational solution. A mesh rate proportional to `B`
+avoids aliases up to the analytic cutoff. The matched lower bound
+uses two neighboring actual rows and common midpoint observations.
+This sharpness concerns worst-case scalar noise, not sample count
+or prediction cost from exact launch. [Lean](scripts/contracts/ShortLabel.lean)
+checks the decoder from filtered bounds; the family comparison, R7
+cost and physical noise threshold are paper arguments.
+
 ## TB-157 · Identifying one promised frequency row
 
 **Before implementation, 20 December 2026.** Can the label of the

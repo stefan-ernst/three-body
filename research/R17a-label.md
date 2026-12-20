@@ -203,6 +203,8 @@ costs and table transfer are paper arguments. This makes the table
 labels computable on the promise; it does not impose either pairing
 on raw launch bits or lower-bound individual prediction cost.
 
-**Open.** Can the same digits be decoded from short-window launch data
+**Update.** [R17a-short](R17a-short.md) answers the following question
+on paper with a polynomial-length window and a matching noise bound.
+Can the same digits be decoded from short-window launch data
 without any distant endpoint query, at polynomial cost including the
 required precision?

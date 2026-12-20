@@ -177,11 +177,18 @@ rates. R17c removes the precision cutoff on longer horizons.
 [Lean reductions](ThreeBody/MatchedRates.lean) ·
 [Comparison](PRIOR_WORK.md#tb-147--recover-matched-frequency-labels-from-launch).
 
+**TB-182 · Early scalar observations.** [R17a-short](research/R17a-short.md)
+recovers the exact frequency label from one coordinate on a window
+of length `T=O(B^(τ+1))`. On paper the worst-case tolerable noise is
+`Θ(T/H)` for that window. Can the window be fixed independently of `B`?
+[Lean contract](scripts/contracts/ShortLabel.lean) ·
+[Comparison](PRIOR_WORK.md#tb-182--short-scalar-samples-for-the-exact-bin).
+
 **TB-157 · Reading a promised row.** [R17a-label](research/R17a-label.md)
 uses `O(B)` fixed-precision predictions to recover both frequency
 digits. A modified positive fraction also gives a reversible center
 tag and depth from launch alone. The paper cost uses distant R16d
-queries. Can short windows near launch suffice?
+queries. TB-182 replaces these with more precise early observations.
 [Lean contract](scripts/contracts/RowLabel.lean) ·
 [Comparison](PRIOR_WORK.md#tb-157--identifying-one-promised-frequency-row).
 
