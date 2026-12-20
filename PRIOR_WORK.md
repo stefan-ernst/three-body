@@ -23,6 +23,52 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-157 · Identifying one promised frequency row
+
+**Before implementation, 20 December 2026.** Can the label of the
+[R17a](research/R17a.md) table be decoded from a rational row with
+polynomial bit work, including the cost of obtaining the probes?
+
+* [Kimmel–Low–Yoder v3, Theorem I.1 and errata](https://arxiv.org/html/1502.02677v3)
+  use perturbed sine and cosine probabilities, charging time proportional
+  to the experiment index. Their errata replace the `π/(2k)` accuracy
+  event with `π/(3k)` for the unwrapping analysis. [pyGSTi's
+  `extract_rotation_hat`](https://github.com/pyGSTio/pyGSTi/blob/master/pygsti/extras/rpe/rpetools.py)
+  unwraps estimated angles against a previous estimate. [Hassanieh et
+  al., §3](https://groups.csail.mit.edu/netmit/wordpress/wp-content/themes/netmit/papers/SFFTstoc.pdf)
+  use two filtered samples and phase differences to locate isolated
+  coefficients of an exactly sparse transform. Here deterministic errors
+  are constant relative to a visible line, not small compared to a bin.
+* [R17 §§2–3](paper/shared-curves.typ) allow any fixed multiple of the
+  mesh distance and charge old-phase drift. [R16d v2](research/R16d.md)
+  supplies the longer **paper** query bound. Neither the
+  [pinned `SpatialFormula`](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  clock and tail nor the shorter R16c Lean theorem supply that cost.
+  [PairedCurves](ThreeBody/PairedCurves.lean) checks the competing arrays
+  and [MatchedRates](ThreeBody/MatchedRates.lean) fits many rates;
+  neither returns this row's exact two digits.
+* **Decision.** Follow TB-146 comment 7095 and TB-1 attachment 1073,
+  R17a-label addendum. Retain the entire mixed phase; use a dyadic
+  residue induction with a separate allowance for score arithmetic.
+  Snap normalized centers before the second similarity and mark one
+  denominator. Failure of a window at any low digit, loss of the
+  common phase across labels, insufficient inverse rounding margin,
+  or needing a supplied witness, depth or enumeration would defeat the
+  launch-only variant. Check the sign induction and tag arithmetic in
+  Lean; no sampling experiment can establish the uniform claim.
+
+**Result and second check.** [R17a-label](research/R17a-label.md)
+uses `KP(2n+1)` predicted values and a signed margin of at least
+`39|z|²/64` after both window and rotation errors. It works on the
+whole low-digit range before the rectangle argument restricts it.
+The modified family stays within `33δ` of the scaled witnesses.
+Cubing the rounding comparisons gives a polynomial inverse on valid
+tags even at ties. The cost is for exact dyadic bin recovery from
+certified point queries, not accuracy of a continuous angle estimator.
+[Lean](scripts/contracts/RowLabel.lean) checks the noisy recursion and
+tag estimates. The R16d call bound and R17a table transfer are on
+paper. No membership test or raw-coordinate lower bound follows.
+
 ## TB-179 · A curvature test on a bounded variation
 
 **Before implementation, 20 December 2026.** [Duval, Gibbons and

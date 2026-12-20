@@ -174,6 +174,10 @@ squared bin counts is on paper.
 For R17a, `competing` tests the finite two-library bound after offset
 averaging. Newtonian row selection and the tensor correlation price
 for the two displayed pairings are explicit paper inputs.
+For [R17a-label](../research/R17a-label.md), [RowLabel](contracts/RowLabel.lean)
+checks an independent sign recursion with perturbed windows and rotations,
+the depth marker and inverse rounding for positions and velocities.
+The endpoint queries, uniform filter, grid and table transfer are on paper.
 For R17b it tests the clipped two-moment decoder, signed matched
 factorization and adjoint argument from derivative integrals. Obtaining
 and enclosing those integrals and producing a passing spectrum remain

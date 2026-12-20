@@ -133,6 +133,7 @@ import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
 import ThreeBody.PairedCurves
 import ThreeBody.MatchedRates
+import ThreeBody.RowLabel
 import ThreeBody.RateRefinement
 import ThreeBody.CellSpectrum
 import ThreeBody.PhaseAmplitude
@@ -1537,6 +1538,13 @@ end
 #print axioms MatchedRates.uniform
 #print axioms MatchedRates.verify
 #print axioms MatchedRates.matched
+#print axioms RowLabel.cancel
+#print axioms RowLabel.product
+#print axioms RowLabel.rotate
+#print axioms RowLabel.recover
+#print axioms RowLabel.tag
+#print axioms RowLabel.depth
+#print axioms RowLabel.displacement
 #print axioms RateRefinement.bound
 #print axioms RateRefinement.integral_iff
 #print axioms RateRefinement.refine_disk

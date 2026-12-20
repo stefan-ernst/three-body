@@ -59,7 +59,7 @@ SUITES = {
                     "BinaryClearance", "TriangleSpectrum", "ResonanceLayer", "SexticExchange",
                     "SaddleBand", "SaddleEnds", "MassSplit", "LunarGrid", "SectionClock", "StripGrid",
                     "PlanetaryReturn", "ShiftWidth", "ScalarSamples", "EncounterAudit",
-                    "PhaseAmplitude", "TidalTilt"],
+                    "PhaseAmplitude", "TidalTilt", "RowLabel"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells", "CellDegree", "FormatRows"],
