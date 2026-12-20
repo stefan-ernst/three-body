@@ -23,6 +23,60 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-156 · One inverse-mesh record for a closed cell
+
+**Before implementation, 20 December 2026.** Can one checked record of
+rational polynomials in normalized launch and local time serve all real
+addresses through `2^(B−b₀)`, on a fixed positive fraction of cells?
+
+* [R16e §§1–6](research/R16e.md) uses an ambient `H⁻³` ball at
+  `H=2^⌊B/5⌋`. [R19b §§2–3](research/R19b.md) spends a fixed factor
+  64 for training but also needs small *derivative variation* for its
+  phase projection. [TB-158](research/R16-cell-scale.md) proves the
+  longer pointwise machine bound; the first accepted records need not
+  have compatible partitions. [BoxTransform](ThreeBody/BoxTransform.lean)
+  instead interpolates the repaired node products before search.
+* TB-109 concerns full formal acceptance at the earlier scale.
+  TB-120's [corrected boundary](https://github.com/stefan-ernst/three-body/blob/4c7f1b30/ThreeBody/AnalyticResidual.lean)
+  requires small **collected residuals**. The raw bound `1+BK` cannot
+  pass `1/42`. This branch uses the main-tree `Build.Paid` on each
+  collected family, not a dependency on the TB-109 development.
+* [Glau–Mahlstedt](https://arxiv.org/abs/1611.08706) study tensor
+  Chebyshev interpolation. Here the equispaced rational transform
+  loses `72L` bits in coefficient norm. [TaylorModels.jl](https://github.com/JuliaIntervals/TaylorModels.jl/blob/master/src/valid_integ/validated_integ.jl)
+  validates consecutive steps with interval remainders. The foundation
+  [uniform prediction draft](foundation/three-body-lean/docs/drafts/uniform_prediction.md)
+  fixes the time cap and includes collisions; [SpatialFormula at
+  dcfa48c](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  supplies one ordinary clock and series, without this cost bound.
+
+**Decision and falsifiers.** Continue the positive lift from the real
+slice, so its offsets vanish exactly. Use `Control.restart` with that
+complex point as zero-offset witness. Reserve `O(1/N)` for the physical
+launch but only `O(1/N²)` for independent ambient perturbations, where
+`N=2^d H`. This would fail for unrestricted complex offsets of first
+order. Choose the offset before depth so the normalized radius exceeds
+`2^128`. Test mixed tails including one source derivative, then cancel
+the exact constant, linear, backward and diagonal terms **before**
+absolute values. Reject a proof using only pointwise node errors,
+unmatched setups or the old checker horizon. Price failed branches
+and readout separately. The oracle gate would lose `8^(n/2)` against
+constant variation; do not transfer it. No simulations. Keep the
+mixed-to-collected and binary implementation boundaries explicit.
+
+**Recheck.** [R16e-cell-scale](research/R16e-cell-scale.md) obtains
+radius `2^129` with independent ambient derivative cost `O(N²)`,
+so the cofactor kernel costs `O(N⁴²)` on the complex domain. The
+weighted transform pays `72L` plus at most `4L` for summing node errors
+before local powers. The new check uses the requested date bound twice;
+the short-window check alone was insufficient. `Common` and ordinary
+confinement hold unconditionally on the selected cells. `Transfer`
+(including the initial and collected residual estimates) and `Bodies`
+(binary single-attempt and readout implementations) have paper
+arguments. The independent [contract](scripts/contracts/ClosedCells.lean)
+retains them in the priced conclusion. This does not close TB-109,
+the R19b phase-variation question or the fixed-real oscillation gate.
+
 ## TB-158 · Binary prediction at inverse-mesh time
 
 **Before implementation, 20 December 2026.** Can the *same* first-hit

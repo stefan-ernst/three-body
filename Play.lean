@@ -9,6 +9,8 @@ import ThreeBody.BoxTransform
 import ThreeBody.BoxDomain
 import ThreeBody.CappedDate
 import ThreeBody.CellScalePhysical
+import ThreeBody.CellScaleCost
+import ThreeBody.CellScaleMixed
 import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
@@ -1122,6 +1124,15 @@ open ThreeBody
 #print axioms PredictionTarget.CellScale.inverseMesh
 #print axioms PredictionTarget.CellScale.Result.orbit
 #print axioms PredictionTarget.CellScale.Tubular.stencil
+#print axioms PredictionTarget.CellScale.Control.disk
+#print axioms PredictionTarget.CellScale.prepare
+#print axioms PredictionTarget.CellScale.prepared_fraction
+#print axioms BoxInterpolation.mixed
+#print axioms BoxCheck.Build.ordinary
+#print axioms BoxCheck.Build.schedule
+#print axioms BoxCheck.Build.accepted
+#print axioms BoxCheck.Build.compose
+#print axioms BoxCheck.Build.certified
 #print axioms PredictionTarget.Restart.common
 #print axioms PredictionTarget.launch_germ
 #print axioms PredictionTarget.LaunchGerm.disk

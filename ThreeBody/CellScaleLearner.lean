@@ -1,6 +1,7 @@
 module
 public import ThreeBody.CellScalePhysical
 public import ThreeBody.JetUniform
+public import ThreeBody.PredictionNodes
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -51,7 +52,7 @@ theorem Tubular.localTubes (tube : Tubular μ h k m n z)
 
 /-- The scheduler needs one choice of constants before the precision,
 time sign and launch. The horizon witness is mathematical only. -/
-theorem learner (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
+theorem training (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
     (Q : Polynomial ℕ) (deg : Q.natDegree ≤ 2) :
     let R := (2:ℝ)^k+1
     ∃ C N : ℕ, ∀ n ≥ N, ∀ B ≥ n, ∀ q : Query, q.m = masses μ →
@@ -61,12 +62,14 @@ theorem learner (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
       0 ≤ r → RealFlow q.m (q.σ/2^d) (graph q.input.p q.input.v) n z flow →
       Chart.Tubes m d k n r 0 z flow G φ →
       (∀ s ≥ (n+1)^2, Promise z flow n s k (Q.eval (n+s)) (Q.eval (n+s))) →
-      Admissible B C q := by
+      Admissible B C q ∧ ∀ t ≥ (Uniform.inputSize B q + 4)^2,
+        Trained (Cell.setup n (t^4) d k (Q.eval (n+4*t^4))) q t := by
   intro R
   have hr : 1 ≤ R := le_add_of_nonneg_left (by positivity)
   obtain ⟨a,jets⟩ := Cell.local_jets (masses μ) m d R hr
   obtain ⟨C,hC⟩ := exists_nat_gt R
-  refine ⟨C,20*m+10+a+C+81+25*Q.eval 1,?_⟩
+  obtain ⟨threshold,ready⟩ := Uniform.threshold 9
+  refine ⟨C,20*m+10+a+C+81+25*Q.eval 1+threshold,?_⟩
   intro n big B hB q mass apart date safe z flow r G φ width real tubes promise
   have hn : 20*m+10 ≤ n := by omega
   have cap : R ≤ 2^n := hC.le.trans (by exact_mod_cast
@@ -78,8 +81,8 @@ theorem learner (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
   have motion (t : ℕ) (ht : (n+1)^2 ≤ 2*t^4) (b : ℕ) :
       Cell.Motion (Cell.setup n (t^4) d k b) q z flow R :=
     RealFlow.motion (c := Cell.setup n (t^4) d k b) real tubes width clear hd hn ht safe le_rfl
-  constructor
-  · intro t ht
+  have both (t) (ht : (Uniform.inputSize B q + 4)^2 ≤ t) :
+      Uniform.Horizon q 9 t ∧ Trained (Cell.setup n (t^4) d k (Q.eval (n+4*t^4))) q t := by
     have scale : (n+1)^2 ≤ t :=
       (Nat.pow_le_pow_left (by unfold Uniform.inputSize; omega) 2).trans ht
     have hu : (n+1)^2 ≤ 2*t^4 :=
@@ -92,9 +95,19 @@ theorem learner (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
       width clear tubes (promise _ (by change (n+1)^2 ≤ 4*t^4; omega))
     have localData := jets c rfl hd hn le_rfl q mass apart safe z flow mo r width 0 clear G φ
       tubes (Cell.loss m n R) (t^2)
-    exact ⟨c,F,Cell.slope F,_,cell_range (a := a) deg (by omega) (by omega)
-      hd hn (by omega) (by omega) scale hr cap (by positivity) le_rfl q z flow,
-      date,analytic,variation,localData⟩
+    have range := cell_range (a := a) (k := k) deg (by omega) (by omega)
+      hd hn (by omega) (by omega) scale hr cap (by positivity) le_rfl q z flow
+    have nt : n+1 ≤ t := (Nat.le_pow (by decide : 0 < 2)).trans scale
+    have start := ready ⟨t,c,F,_,range,0,le_rfl,zero_le_one⟩ (show threshold ≤ t by omega)
+    have bounds := Uniform.bounds range analytic start
+    have pos : 0 < c.u := by
+      change 0 < t^4
+      have : 0 < t := by omega
+      positivity
+    exact ⟨⟨c,F,Cell.slope F,_,range,date,analytic,variation,localData⟩,
+      F,_,range,bounds,variation,localData,(Uniform.small_error range start).2,
+        Form.close bounds variation localData pos apart⟩
+  refine ⟨⟨fun t ht => (both t ht).1,?_⟩,fun t ht => (both t ht).2⟩
   · intro _
     have mo := motion ((n+1)^2) (by
       exact (Nat.le_pow (by decide : 0 < 4)).trans (by omega)) 0
@@ -103,8 +116,23 @@ theorem learner (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
     obtain ⟨w,start,stop,eq⟩ := mo.at_mesh i hi
     exact ⟨w,start,stop,fun s hs => ⟨(eq s hs).1.trans hC.le,(eq s hs).2⟩⟩
 
+theorem learner (μ : ℚ) (k d m : ℕ) (hd : d ≤ m) (hk : k ≤ m)
+    (Q : Polynomial ℕ) (deg : Q.natDegree ≤ 2) :
+    let R := (2:ℝ)^k+1
+    ∃ C N : ℕ, ∀ n ≥ N, ∀ B ≥ n, ∀ q : Query, q.m = masses μ →
+      (∀ i j, i ≠ j → 0 < q.square i j) →
+      |q.T| ≤ (2:ℚ)^n/2^d → Cell.Safe q.m (q.σ/2^d) R →
+      ∀ (z : ℕ → Z) (flow : ℕ → Z → Z) (r : ℝ) (G : Set Z) (φ : ℕ → Chart.CZ → Chart.CZ),
+      0 ≤ r → RealFlow q.m (q.σ/2^d) (graph q.input.p q.input.v) n z flow →
+      Chart.Tubes m d k n r 0 z flow G φ →
+      (∀ s ≥ (n+1)^2, Promise z flow n s k (Q.eval (n+s)) (Q.eval (n+s))) →
+      Admissible B C q := by
+  obtain ⟨C,N,h⟩ := training μ k d m hd hk Q deg
+  exact ⟨C,N,fun n hn B hB q m a t s z f r G φ w real tube fit =>
+    (h n hn B hB q m a t s z f r G φ w real tube fit).1⟩
+
 open Topology in
-private theorem clear_grid {x : Relative} (ordinary : Regular (reference μ x)) :
+theorem clear_grid {x : Relative} (ordinary : Regular (reference μ x)) :
     ∀ᶠ B : ℕ in atTop, Clear μ x (16 * (1/2^B)) := by
   have small := tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num)
   unfold Clear

@@ -3,7 +3,8 @@ module
 public import SpatialKAM.Assembly
 public import SpatialKAM.SpatialTorsion
 public import ThreeBody.BlockComplete
-public import ThreeBody.CellScaleLearner
+public import ThreeBody.CellScaleCost
+public import ThreeBody.CellScaleMixed
 public import ThreeBody.EndpointMachine
 public import ThreeBody.PredictionIntrinsic
 public import ThreeBody.PredictionNodes
@@ -229,6 +230,24 @@ theorem full_inverse_grid :
 #print InverseGrid
 #print axioms inverse_grid
 #print axioms full_inverse_grid
+
+/-- TB-156. This selection needs neither an acceptance assumption nor
+binary bodies. `Prepared` includes the real paths' analytic data, a
+common signed complex graph and the trained columns at all precisions. -/
+theorem inverse_cells :
+    ∃ μ : ℚ, 0 < μ ∧ ∃ (a : Anchor) (b : ℕ) (η : ℝ), 0 < η ∧
+      ∀ᶠ B : ℕ in Filter.atTop, ∃ G : Finset (Address B),
+        η * ((2:ℝ)^B)^12 ≤ G.card ∧
+        ∀ i ∈ G, CellScale.Prepared μ b B (embed (point a B i)) := by
+  obtain ⟨n⟩ := RPS.Projected.normalization RPS.Hierarchy.mixed_limits
+  obtain ⟨μ,hm,_,S,_,pos,tori⟩ := n.five_tori (cap := 1) zero_lt_one
+  refine ⟨μ,hm,CellScale.prepared_fraction pos ?_⟩
+  intro x hx
+  obtain ⟨w,K,phys,⟨θ,rfl⟩,_⟩ := tori x hx
+  exact CellScale.prepare hm (physical_turns phys) (fun t => phys.analytic t trivial)
+    phys.rank phys.period phys.fibers (physical_static hm phys) θ
+
+#print axioms inverse_cells
 
 /-- TB-67. Common training budgets for every rational point of a
 positive fraction of closed cells. No input torus or mesh oracle. -/

@@ -116,12 +116,14 @@ def Result (μ h : ℚ) (k m n : ℕ) (q : Polynomial ℕ) (y : Relative) : Prop
 /-- TB-158. Reserve a quarter box for the torus itself. The cover of
 required starts then puts the exact mesh inside the half box required
 by the local variation and jet estimates. -/
-theorem physicalMargin (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt ℝ K t)
+theorem controlledMargin (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt ℝ K t)
     (rank : ∀ t, Function.Injective (fderiv ℝ K t)) (period : PeriodOne K)
     (fibers : ∀ t u, K t = K u → ∃ j : Fin 5 → ℤ, u = t + fun i => (j i : ℝ))
     (geometry : StaticGeometry μ K) :
     ∃ k : ℕ, ∀ d₀ : ℕ, ∃ d ≥ d₀, ∃ m ≥ max d k, ∃ q : Polynomial ℕ,
-      q.natDegree ≤ 2 ∧ ∀ n ≥ 20*m+10, ∀ t y, ‖y-K t‖ ≤ 1/2^(m+n) →
+      q.natDegree ≤ 2 ∧
+      (∀ σ : ℚ, |σ| = 1 → ∃ J D P ρ R, Control μ (σ/2^d) K w J D P k ρ R) ∧
+      ∀ n ≥ 20*m+10, ∀ t y, ‖y-K t‖ ≤ 1/2^(m+n) →
       ∀ σ : ℚ, |σ| = 1 → Result μ (σ/2^d) k m n q y ∧
         ∀ i ≤ 2^n, ‖scaled k (samples (masses μ) (σ/2^d) i (reference μ y))‖ ≤ 1/2 := by
   have apart (t : Five) : ∀ i j : Body, i ≠ j →
@@ -149,15 +151,16 @@ theorem physicalMargin (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, Analyti
     (show 1 ≤ (2:ℝ)^k+1 from le_add_of_nonneg_left (by positivity))
   obtain ⟨d,hd,mid⟩ := test (max b d₀)
   have ok (σ : ℚ) (unit : |σ| = 1) := safe d (by omega) σ unit.le
-  have sign (σ : ℚ) (unit : |σ| = 1) : ∀ᶠ m in atTop, Ready μ (σ/2^d) K k m := by
+  have ctrl (σ : ℚ) (unit : |σ| = 1) : ∃ R, Control μ (σ/2^d) K w J D P k ρ R := by
     obtain ⟨R,_,step⟩ := exactStep a turn cal ground (by omega) (ok σ unit) bound (mid σ unit)
-    have c : Control μ (σ/2^d) K w J D P k ρ R :=
-      ⟨a,turn,ground,cal,step,ok σ unit,by omega,bound⟩
+    exact ⟨R,a,turn,ground,cal,step,ok σ unit,by omega,bound⟩
+  have sign (σ : ℚ) (unit : |σ| = 1) : ∀ᶠ m in atTop, Ready μ (σ/2^d) K k m := by
+    obtain ⟨R,c⟩ := ctrl σ unit
     exact c.ready hm hol period apart (image k) (fun u hu => (inside u hu).trans (by norm_num))
   obtain ⟨m,large,pos,neg⟩ := ((eventually_ge_atTop (max d k)).and
     ((sign 1 (by simp)).and (sign (-1) (by simp)))).exists
   obtain ⟨q,dq,fit⟩ := promise m
-  refine ⟨d,by omega,m,large,q,dq,?_⟩
+  refine ⟨d,by omega,m,large,q,dq,fun σ u => ⟨J,D,P,ρ,ctrl σ u⟩,?_⟩
   intro n hn t y hy σ unit
   have good : Ready μ (σ/2^d) K k m := by
     rcases (abs_eq zero_le_one).mp unit with rfl|rfl
@@ -176,6 +179,19 @@ theorem physicalMargin (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, Analyti
     ⟨i,hi,v,by change ‖v-v‖ ≤ _; rw [sub_self,norm_zero]; exact (ulp_pos _).le,rfl⟩
   exact (norm_le_norm_sub_add _ u).trans (by linarith [chart.small,inside _ hu])
 
+theorem physicalMargin (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt ℝ K t)
+    (rank : ∀ t, Function.Injective (fderiv ℝ K t)) (period : PeriodOne K)
+    (fibers : ∀ t u, K t = K u → ∃ j : Fin 5 → ℤ, u = t + fun i => (j i : ℝ))
+    (geometry : StaticGeometry μ K) :
+    ∃ k : ℕ, ∀ d₀ : ℕ, ∃ d ≥ d₀, ∃ m ≥ max d k, ∃ q : Polynomial ℕ,
+      q.natDegree ≤ 2 ∧ ∀ n ≥ 20*m+10, ∀ t y, ‖y-K t‖ ≤ 1/2^(m+n) →
+      ∀ σ : ℚ, |σ| = 1 → Result μ (σ/2^d) k m n q y ∧
+        ∀ i ≤ 2^n, ‖scaled k (samples (masses μ) (σ/2^d) i (reference μ y))‖ ≤ 1/2 := by
+  obtain ⟨k,h⟩ := controlledMargin hm turn hol rank period fibers geometry
+  refine ⟨k,fun d₀ => ?_⟩
+  obtain ⟨d,hd,m,hm',q,dq,_,run⟩ := h d₀
+  exact ⟨d,hd,m,hm',q,dq,run⟩
+
 theorem physical (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt ℝ K t)
     (rank : ∀ t, Function.Injective (fderiv ℝ K t)) (period : PeriodOne K)
     (fibers : ∀ t u, K t = K u → ∃ j : Fin 5 → ℤ, u = t + fun i => (j i : ℝ))
@@ -192,13 +208,16 @@ theorem physical (hm : 0 < μ) (turn : Turns μ K w) (hol : ∀ t, AnalyticAt �
 
 /-- Identify the nominal mesh with an ordinary solution in physical
 time. Off-graph probes instead solve the full polynomial lift. -/
-theorem Result.orbit {m n : ℕ} {q : Polynomial ℕ} {y : Relative}
+theorem Result.bounded_orbit {m n : ℕ} {q : Polynomial ℕ} {y : Relative}
     (a : Result μ h k m n q y) (mass : ∀ i, 0 < (masses μ i:ℝ))
     (step : h ≠ 0) (regular : Regular (reference μ y)) :
     ∃ x v : Path 3, Solves (fun i => (masses μ i:ℝ))
       {t | t/(h:ℝ) ∈ Icc (0:ℝ) (2^n)} x v ∧
-      ∀ i : ℕ, i ≤ 2^n → graph (x (i*(h:ℝ))) (v (i*(h:ℝ))) =
-        samples (masses μ) h i (reference μ y) := by
+      (∀ i : ℕ, i ≤ 2^n → graph (x (i*(h:ℝ))) (v (i*(h:ℝ))) =
+        samples (masses μ) h i (reference μ y)) ∧
+      (Cell.Safe (masses μ) h (2^k+1) →
+       (∀ i ≤ 2^n, ‖samples (masses μ) h i (reference μ y)‖ ≤ 2^k) →
+       ∀ t : ℝ, t/(h:ℝ) ∈ Icc (0:ℝ) (2^n) → ‖graph (x t) (v t)‖ ≤ 2^k+1) := by
   let z := reference μ y
   obtain ⟨w,mesh,dw⟩ := a.1.solve 0 (Nat.zero_le _) z
     (by rw [a.1.initial,sub_self,norm_zero]; exact (ulp_pos _).le)
@@ -229,7 +248,7 @@ theorem Result.orbit {m n : ℕ} {q : Polynomial ℕ} {y : Relative}
     simpa [vector,f,smul_smul,hh] using!
       (dw _ ht).scomp t ((hasDerivAt_id' t).div_const (h:ℝ))
   refine ⟨pos ∘ f,vel ∘ f,⟨mass,fun t ht => (onGraph _ ht).2,
-    fun t ht i j => hasDerivAt_pi.mp (rate t ht) (.inl (.inl (i,j))),?_⟩,?_⟩
+    fun t ht i j => hasDerivAt_pi.mp (rate t ht) (.inl (.inl (i,j))),?_⟩,?_,?_⟩
   · intro t ht i j
     apply (hasDerivAt_pi.mp (rate t ht) (.inl (.inr (i,j)))).congr_deriv
     simp only [field,accel,Function.comp_apply]
@@ -244,6 +263,30 @@ theorem Result.orbit {m n : ℕ} {q : Polynomial ℕ} {y : Relative}
     have mem : (i:ℝ) ∈ Icc 0 N := ⟨by positivity,by unfold N; exact_mod_cast hi⟩
     simpa only [Function.comp_apply,f,mul_div_cancel_right₀ _ hh] using!
       (onGraph _ mem).1.trans (mesh i hi)
+  · intro safe small t ht
+    let s := t/(h:ℝ)
+    change ‖liftState (w s)‖ ≤ _
+    rw [(onGraph s ht).1]
+    let i := BlockMesh.idx (2^n) s
+    have hi : i < 2^n := BlockMesh.index (by positivity) _
+    have le : (i:ℝ)+1 ≤ N := by unfold N; exact_mod_cast hi
+    have unit := BlockMesh.unit (N := 2^n) (s := s) (by simpa [s] using ht)
+    have bound := unit_bound (w := fun u => w (i+u)) safe
+      (by rw [add_zero,mesh i hi.le]; exact add_le_add_left (small i hi.le) 1)
+      (fun u hu => by
+        simpa using! (dw (i+u) ⟨by linarith [hu.1,Nat.cast_nonneg (α := ℝ) i],
+          by linarith [hu.2]⟩).scomp u ((hasDerivAt_id' u).const_add (i:ℝ))) _ unit
+    simpa [BlockMesh.frac,i] using bound
+
+theorem Result.orbit {m n : ℕ} {q : Polynomial ℕ} {y : Relative}
+    (a : Result μ h k m n q y) (mass : ∀ i, 0 < (masses μ i:ℝ))
+    (step : h ≠ 0) (regular : Regular (reference μ y)) :
+    ∃ x v : Path 3, Solves (fun i => (masses μ i:ℝ))
+      {t | t/(h:ℝ) ∈ Icc (0:ℝ) (2^n)} x v ∧
+      ∀ i : ℕ, i ≤ 2^n → graph (x (i*(h:ℝ))) (v (i*(h:ℝ))) =
+        samples (masses μ) h i (reference μ y) := by
+  obtain ⟨x,v,sol,hit,_⟩ := a.bounded_orbit mass step regular
+  exact ⟨x,v,sol,hit⟩
 
 /-- With `L = 2^n` cells and signed depth `d`, the duration is
 `2^(B-b₀)`. The launch prefactor can be arbitrary but fixed. -/

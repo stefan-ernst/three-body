@@ -12,8 +12,9 @@ namespace ThreeBody.PredictionTarget
 open BlockArc BlockLearn Filter Topology Set Metric
 open Chart (CZ)
 
-theorem ambient_identity {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
-    {f g : CZ → E} {x : Z}
+theorem ambient_identity {ι E : Type} [Fintype ι]
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+    {f g : (ι → ℂ) → E} {x : ι → ℝ}
     (hf : AnalyticAt ℂ f (Chart.embed x)) (hg : AnalyticAt ℂ g (Chart.embed x))
     (eq : ∀ᶠ y in 𝓝 x, f (Chart.embed y) = g (Chart.embed y)) :
     f =ᶠ[𝓝 (Chart.embed x)] g := by

@@ -203,8 +203,9 @@ and the sum of all candidate lengths through the same first hit.
 [full_inverse_grid](../kam/Prediction.lean) transfers this to the
 [ordinary-domain machine](R20i.md) by polynomial composition.
 
-This proof concerns individual rational queries. The [R16e](R16e.md)
-all-real cell certificate still needs complex physical launch estimates.
+This proof concerns individual rational queries. [R16e-cell-scale](R16e-cell-scale.md)
+derives the complex physical launch estimates for the all-real cell
+certificate and identifies its remaining formal dependencies.
 [R16d](R16d.md)'s longer normal-form regime is a paper result, and
 the [R17](R17.md) shared time-rank argument has its own row selection.
 

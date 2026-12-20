@@ -59,6 +59,12 @@ contract tests the full mesh, signed inverse-mesh horizon `2^(B−b₀)`,
 real-time confinement and clearance, Cartesian accuracy, centered input,
 first success and cumulative cost. `Inverse.ordinary` requires that
 horizon on the ordinary-domain machine too.
+[ClosedCells](contracts/ClosedCells.lean) checks the common `2^129`
+launch domain, trained signed setup and ordinary bounds at every real
+address on the inverse-mesh grid. `Closed.checked` takes the collected
+estimates transfer and two binary bodies explicitly, then requires a
+single first hit before all real addresses and dates, joint error,
+cumulative training and storage charges, and exact priced readout.
 [RotationGrid](contracts/RotationGrid.lean) checks the transfer from
 R22's frequency bands, open-set tests, row bounds and proximity to
 one subset for all horizons under the local prediction implication.

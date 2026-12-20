@@ -55,7 +55,8 @@ SUITES = {
                     "SplitClock", "RotationGrid", "Lambert", "Synchronized", "ScalarJet",
                     "ImplicitGate", "ReturnIdentity", "ScalarGate", "EightSuspension", "CellScale"],
     "foundation": ["Exit", "EulerOrder"],
-    "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid"],
+    "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
+            "ClosedCells"],
     "grid": MAIN + ["Grid"],
 }
 

@@ -60,18 +60,20 @@ def start (rev : Bool) : Prop :=
 
 instance (rev : Bool) : Decidable (start q c rev) := by unfold start; infer_instance
 
-def accepts : Prop :=
+def acceptsAt (H : ℚ) : Prop :=
   0 < q.μ ∧ 0 < c.floor ∧
   (∀ i j, i ≠ j → c.floor^2 ≤ lower (gap (n := c.n) q i j)) ∧
-  horizon q.B * 2^c.d ≤ (2:ℚ)^c.n ∧
+  H * 2^c.d ≤ (2:ℚ)^c.n ∧
   0 < c.r ∧ c.r ≤ 1/(10*2^q.p) ∧
   0 ≤ c.δ ∧ 0 ≤ c.M ∧ 0 ≤ c.ε ∧ 0 ≤ c.defect ∧
-  2*(c.M*c.δ + horizon q.B*(c.ε*c.r+c.M*c.defect)) < c.r ∧
+  2*(c.M*c.δ + H*(c.ε*c.r+c.M*c.defect)) < c.r ∧
   ∀ rev, start q c rev ∧ (c.data rev).passes (masses q.μ) (direction rev)
     (2^c.d) c.r c.M c.ε c.defect
 
-instance : Decidable (accepts q c) := by unfold accepts; infer_instance
-def check := decide (accepts q c)
+instance (H : ℚ) : Decidable (acceptsAt q c H) := by unfold acceptsAt; infer_instance
+def checkAt (H : ℚ) := decide (acceptsAt q c H)
+abbrev accepts := acceptsAt q c (horizon q.B)
+def check := checkAt q c (horizon q.B)
 
 def atAddress (z : Launch) (s : ℚ) (p : Lines n) : ℚ :=
   let j := min ⌊s⌋₊ (2^n-1)
@@ -148,7 +150,7 @@ theorem reciprocal_bound {s w b δ : ℝ} (hb : 0 < b) (hs : b ≤ s) (hw : 0 �
   rwa [mul_comm,← abs_of_pos (hb.trans_le le),← abs_mul,key,abs_neg]
 
 variable {q c} {z : Param}
-theorem launch_bound (ok : accepts q c) (hz : ‖z‖ ≤ 1) (rev : Bool) :
+theorem launch_bound_at {H : ℚ} (ok : acceptsAt q c H) (hz : ‖z‖ ≤ 1) (rev : Bool) :
     (∀ i j, i ≠ j → 0 < separation ((input q z).p i) ((input q z).p j)) ∧
     ‖graph (input q z).p (input q z).v - (c.data rev).state z (2^c.d) 0‖ ≤ (c.δ:ℝ) := by
   obtain ⟨_,positive,gaps,_,_,_,nn,_,_,_,_,tests⟩ := ok
@@ -181,15 +183,21 @@ theorem launch_bound (ok : accepts q c) (hz : ‖z‖ ≤ 1) (rev : Bool) :
     rw [← gap_eq (n := c.n)]
     exact h
 
-theorem approximate (ok : check q c = true) (hz : ‖z‖ ≤ 1) (T : ℝ) (date : |T| ≤ horizon q.B)
+theorem launch_bound (ok : accepts q c) (hz : ‖z‖ ≤ 1) (rev : Bool) :
+    (∀ i j, i ≠ j → 0 < separation ((input q z).p i) ((input q z).p j)) ∧
+    ‖graph (input q z).p (input q z).v - (c.data rev).state z (2^c.d) 0‖ ≤ (c.δ:ℝ) :=
+  launch_bound_at ok hz rev
+
+theorem approximate_at {H : ℚ} (ok : checkAt q c H = true) (hz : ‖z‖ ≤ 1)
+    (T : ℝ) (date : |T| ≤ H)
     {out : Physical → ℝ} (close : ∀ i, |answer c z T i - out i| ≤ 1/(10*2^q.p)) :
     Correct (input q z) T q.p out := by
-  have all : accepts q c := of_decide_eq_true ok
+  have all : acceptsAt q c H := of_decide_eq_true ok
   let rev := decide (T < 0)
-  obtain ⟨apart,init⟩ := launch_bound all hz rev
+  obtain ⟨apart,init⟩ := launch_bound_at all hz rev
   obtain ⟨pos,_,_,len,hr,rad,_,hm,he,hb,test,tests⟩ := all
   have dir : sign rev = (direction rev:ℝ) := by simp [sign,direction,apply_ite Rat.cast]
-  have res := (c.data rev).residual (input := input q z) (H := horizon q.B)
+  have res := (c.data rev).residual (input := input q z) (H := H)
     (tests rev).2 hz rfl dir (by positivity) (by exact_mod_cast len)
     (by exact_mod_cast hr) (by exact_mod_cast hm) (by exact_mod_cast he)
     (by exact_mod_cast hb) (by simpa using init) (by exact_mod_cast test)
@@ -200,20 +208,27 @@ theorem approximate (ok : check q c = true) (hz : ‖z‖ ≤ 1) (T : ℝ) (date
   · intro i
     simpa only [answer,rev,Rat.cast_pow,Rat.cast_ofNat] using close i
 
+theorem approximate (ok : check q c = true) (hz : ‖z‖ ≤ 1) (T : ℝ) (date : |T| ≤ horizon q.B)
+    {out : Physical → ℝ} (close : ∀ i, |answer c z T i - out i| ≤ 1/(10*2^q.p)) :
+    Correct (input q z) T q.p out :=
+  approximate_at (H := horizon q.B) ok hz T date close
+
 theorem sound (ok : check q c = true) (hz : ‖z‖ ≤ 1) (T : ℝ) (date : |T| ≤ horizon q.B) :
     Correct (input q z) T q.p (answer c z T) :=
   approximate ok hz T date fun _ => by rw [sub_self,abs_zero]; positivity
 
 open Spatial Spatial.Clip in
-theorem interval (ok : check q c = true) (hz : ‖z‖ ≤ 1) :
+theorem interval_at {D : ℚ} (hd : 0 < D) (ok : checkAt q c D = true) (hz : ‖z‖ ≤ 1) :
     let a := input q z
-    let H : ℝ := horizon q.B
+    let H : ℝ := D
     ∃ x v, Solves a.m (Icc (-H) H) x v ∧ x 0 = a.p ∧ v 0 = a.v ∧
       ∀ t ∈ Icc (-H) H, distance (x t) (v t) (answer c z t) ≤ 1/2^q.p := by
   intro a H
-  have hp : 0 < H := by unfold H horizon; positivity
+  have hp : 0 < H := by unfold H; exact_mod_cast hd
+  have exactOut (t : ℝ) (ht : |t| ≤ H) : Correct a t q.p (answer c z t) :=
+    approximate_at ok hz t ht fun _ => by rw [sub_self,abs_zero]; positivity
   have mem (t : ℝ) (ht : |t| ≤ H) : t ∈ domain a := by
-    obtain ⟨x,v,arc,_⟩ := sound ok hz t ht
+    obtain ⟨x,v,arc,_⟩ := exactOut t ht
     exact ⟨x,v,arc⟩
   have sub : Icc (-H) H ⊆ domain a :=
     (Clip.interval a).out (mem (-H) (by rw [abs_neg,abs_of_pos hp])) (mem H (abs_of_pos hp).le)
@@ -221,9 +236,16 @@ theorem interval (ok : check q c = true) (hz : ‖z‖ ≤ 1) :
   refine ⟨x,v,⟨s.positive,fun t h => s.apart t (sub h),fun t h => s.velocity t (sub h),
     fun t h => s.gravity t (sub h)⟩,hx,hv,?_⟩
   intro t ht
-  obtain ⟨_,_,_,uniq,err⟩ := sound ok hz t (abs_le.mpr ht)
+  obtain ⟨_,_,_,uniq,err⟩ := exactOut t (abs_le.mpr ht)
   obtain ⟨ex,ev⟩ := uniq _ _ (restrict_motion s hx hv (prefix_mem (sub ht))) _ right_mem_uIcc
   rwa [ex,ev] at err
+
+theorem interval (ok : check q c = true) (hz : ‖z‖ ≤ 1) :
+    let a := input q z
+    let H : ℝ := horizon q.B
+    ∃ x v, Solves a.m (Icc (-H) H) x v ∧ x 0 = a.p ∧ v 0 = a.v ∧
+      ∀ t ∈ Icc (-H) H, distance (x t) (v t) (answer c z t) ≤ 1/2^q.p :=
+  interval_at (D := horizon q.B) (by unfold horizon; positivity) ok hz
 
 end
 end ThreeBody.BoxCheck
