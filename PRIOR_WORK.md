@@ -76,6 +76,55 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-199 · Uniform distance precision
+
+**Before implementation, 20 December 2026.** [R29-E](research/R29-E.md)
+sees a rotation on a short arc. Can another date on these same launches
+expose the response at substantially lower precision, and how large is
+the worst response over **all** dates?
+
+* [Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1)
+  (108)–(117), B.33 (189), C.1, C.9, C.26, C.30, C.35,
+  (298)–(302), (339), D.14, E.1–2 and F.2 are external hypotheses.
+  Their last selected impulse dominates a terminal phase calculation;
+  it happens near half the horizon. The uniform state error (294)
+  loses powers of the small geometric parameter. R29-D's all-date
+  budget inherits that loss. Neither a terminal phase comparison nor
+  the local cubic expansion gives the leading all-date distance error.
+* [Schaub (2002), (13)–(14), (22)](https://hanspeterschaub.info/Papers/RelativeOrbit.pdf)
+  relates mean and eccentric anomaly variations and the along-track
+  effect of periapsis rotation. [Orekit `KeplerianOrbit`](https://github.com/CS-SI/Orekit/blob/develop/src/main/java/org/orekit/orbits/KeplerianOrbit.java)
+  implements element propagation, Cartesian position and Jacobians
+  numerically. These take orbital data as given. The pinned
+  [radial arc](foundation/three-body-lean/ThreeBody/KeplerArc.lean)
+  treats `u−sin u`; [Burrau anomaly rates](foundation/three-body-lean/ThreeBody/SpatialBurrauAnomalyMotion.lean)
+  keep perturbation terms for another mass family. We need a uniform
+  estimate as eccentricity tends to one and a bit algorithm from launch.
+
+Use (189) for the eccentricity vector and angular momentum, tracking
+the powers of `h` on the near grid. Combine the absolute phase estimate
+of R29-E with the eccentric-anomaly derivative to separate a rotation
+from changes in shape and phase. Test the regular cut before alignment
+and the exceptional kick afterward at radii of order one. For a matching
+predictor try a partial rotation chosen from the error allowance alone.
+For the central range, test cancellation at the phase anchor in (302)
+and use Schaub (22a) with a uniform error bound to retain the smaller
+shape change. No trajectory experiments.
+
+**Result.** [R29-F](research/R29-F.md) gives a conditional
+worst-date precision scale for each of the three distances. The
+two velocity signs reverse together, so the two orbital axes turn
+in the same sense with different amplitudes. The leading phase
+terms at the anchor cancel. This allows a smaller shape response
+to be read in each central distance. The all-date predictor uses
+the allowed error to set the correction; unlike a propagation
+from supplied orbital elements, it uses only the rational launch
+and query. A common date near apoapsis gives hardness within a
+vanishing relative margin in tolerance. The regular-cut probe
+also improves on R29-E without the exceptional impulse. The
+[contracts](scripts/contracts/EncounterAudit.lean) check finite
+implications; the uniform estimates use DAM on paper.
+
 ## TB-183 · One date on the incoming arc
 
 **Before implementation, 20 December 2026.** [R29-D](research/R29-D.md)
@@ -108,7 +157,7 @@ to the perturbation. If nonzero, tune the date to three fine error
 units and compare adjacent precisions using a launch-only baseline.
 No orbit experiments.
 
-**Result.** [R29-E](research/R29-E.md) uses a longer incoming
+**Result under DAM v1 and the paper expansion bounds.** [R29-E](research/R29-E.md) uses a longer incoming
 lookback `h³/L` up to constant factors, `L=log₂ H`, so the Taylor
 terms are better separated from the error in the proxy derivative.
 The missing phase bound follows by applying the absolute integral
@@ -245,7 +294,7 @@ on both sides and align the leading distance with a dyadic by E.5
 This second observable permits an adjacent-bit test without needing
 the date of the minimum.
 
-**Result.** [R29-D](research/R29-D.md) uses three incoming distances
+**Result under DAM v1.** [R29-D](research/R29-D.md) uses three incoming distances
 and a rational discriminant to remove both timing and speed uncertainty.
 The uniform launch-based Kepler predictor works at coarser precision,
 including on these dates. A rational similarity gives an adjacent-bit
@@ -253,8 +302,8 @@ transition for a physical minimum over an interval. Unlike the NASA
 and Orekit procedures, the three-date decision takes only scalar
 answers, with deterministic error bounds from the DAM construction.
 [Lean](scripts/contracts/EncounterAudit.lean) checks the finite
-implications; the dynamics and bit costs are on paper. A single
-predetermined date at this interior passage remains open.
+implications; the dynamics and bit costs are on paper. See TB-183
+for the separate conditional one-date argument.
 
 ## TB-179 · A curvature test on a bounded variation
 
@@ -395,6 +444,47 @@ finite [Lean reductions](ThreeBody/TidalTorus.lean) do not prove
 the analytic iteration, physical identification or costs. The
 correction is an existence witness, not a local jet formula.
 
+**Fifth test, before implementation.** Keep the Diophantine base in
+[R20d-torus §2](research/R20d-torus.md), but allow every spin in its
+interior band. Can one remove all *normal* divisor tests?
+
+* [Avila–Jitomirskaya Thm 6.3](https://arxiv.org/pdf/0805.1761)
+  gives a real polynomial estimate for Schrödinger matrices.
+  [Ge–You–Zhou v2 Prop. 3.2, (3.4)–(3.9) and §4](https://arxiv.org/pdf/2407.05490v2)
+  gives analytic changes on adjacent scales for near-constant
+  `SL(2,ℝ)` maps over a Diophantine translation. Our [date metric
+  §8](paper/date-metric.pdf) used weaker bounds for polynomial
+  growth. Try to keep the small off-diagonal in (3.4) when bounding
+  powers, interpolate the conjugacies, and pay for errors with (3.5).
+  The goal is linear growth on a **fixed** strip outside uniform
+  hyperbolicity, including the finite-resonance alternative.
+* [Leguil–You–Zhao–Zhou Thm 3.2, Remark 3.1](https://arxiv.org/pdf/1712.04700)
+  gives the parabolic reduction at exact resonances without uniform
+  hyperbolicity. Check actual levels by a monotone spin sweep.
+  [Figueras–Puig §2](https://arxiv.org/pdf/2410.18536) validate
+  hyperbolicity for a particular spectral problem. [Eulercheck](cmd/eulercheck)
+  encloses a periodic instability, not this quasiperiodic derivative.
+  [LaunchRows](ThreeBody/LaunchRows.lean), [DateMetric](ThreeBody/DateMetric.lean)
+  and the pin's angular identity give cone, discount and conservation
+  tools, not a growth bound for the intervening scales.
+
+Stop at the dichotomy and the resulting cost on the R16-tilt paper
+inputs. Do not assume a gap opens or supply products as query data.
+
+**Result and recheck.** [R20d-resonance](research/R20d-resonance.md)
+keeps (3.4) in the triangular power bound via the large singular
+value. On a narrower fixed strip (3.6)–(3.8) pay for both frames
+and (3.5) pays for all intervening errors. This sharpens the §8
+polynomial argument to at most linear under the stronger inputs.
+The physical application retains the base divisors and the paper
+premises of R20d-torus §§1–2. Uniform hyperbolicity forbids this
+metric; outside it the discounted integral is a proof witness.
+The monotone spin parameter and the LYZZ **map** theorem yield
+bounded singleton resonances or linear growth at the ends of an
+instability interval, without establishing that one opens. The
+[Lean checks](ThreeBody/TidalResonance.lean) concern the finite
+estimates, not the external reductions or the physical dichotomy.
+
 ## TB-176 · Polynomial amplitudes through resonances
 
 **Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)
@@ -429,7 +519,7 @@ denominators, total majorant, failed trials and a possible bad earlier
 seed. Expanding all phases at coarse precision, assuming all rational
 rates nonresonant, or using separate positive fractions would fail.
 
-**Result and second check.** [R17-cell-A](research/R17-cell-amplitudes.md)
+**Conditional on the R17-cell seed.** [R17-cell-A](research/R17-cell-amplitudes.md)
 gives a paper construction for uniform error on the whole cell, not
 polynomial identities for the old exact divided coefficients. The
 integer test has five variables and ten cases, independent of the
@@ -478,7 +568,7 @@ with the Euler top and planar twist on a fixed annulus. A surviving
 coupling, singular twist, lost exactness or nonliftable angle would
 invalidate this route. No stability conclusion from simulations.
 
-**Result.** [R16-tilt](research/R16-tilt.md) derives the spatial
+**Conditional on Maissouradze and Kapela–Simó.** [R16-tilt](research/R16-tilt.md) derives the spatial
 extension on paper. The [interval certificate](scripts/eight_match.py)
 puts all twelve shooting coordinates strictly in the archived boxes
 after scaling, reversal and relabelling, using M's contraction estimate.
@@ -531,7 +621,8 @@ recursion and applying `intervalIntegral.integral_eq_sub_of_hasDerivAt`.
 Bound the difference from the zero branch inside the integral using
 `Real.norm_exp_I_mul_ofReal_sub_one_le`; this requires no gap.
 
-**Result.** [R17-cell](research/R17-cell.md) gives a paper construction
+**Conditional on the chart, normal form and paid seed search.**
+[R17-cell](research/R17-cell.md) gives a paper construction
 through `N²` with one precision-independent seed, using the physical
 five-tori of [R16-kam](research/R16-kam.md) and the [R16d](research/R16d.md)
 spin section. The five visible rows need only be independent, not a
@@ -584,7 +675,8 @@ Any loss of uniform margin, growing guard bits or supplied good phase
 would break the reduction. No numerical test.
 
 **Result and second check.** [R25a](research/R25a.md) gives the
-reduction on paper assuming R25's rational inverse. The noisy proxy
+promise reduction assuming R25's paper inverse (TB-177), energy, spin
+and scalar replies within `2^−(p+C)`. The noisy proxy
 chooses a shift; applying the mean value theorem to a *difference* of
 two signals makes the correction contract even below the fixed bias.
 The [contract](scripts/contracts/ScalarSamples.lean) checks the analytic
@@ -617,7 +709,7 @@ the right operand: the preceding inverse commutator has identity
 derivative. Compare the precision needed for this displacement with
 the cost of predicting the unperturbed schedule. No orbit experiments.
 
-**Result.** [R29-C](research/R29-C.md) finds a robust identity minor
+**Result under DAM v1.** [R29-C](research/R29-C.md) finds a robust identity minor
 at `p=n` even though all normalized gaps are cheap at that precision.
 For one specified interior gap of the same wrapped family a rational
 midpoint suffices at `7n−1`, but at `7n` every valid answer recovers
@@ -717,7 +809,8 @@ choice of start features, an unpriced threshold, or ordinary motion
 only at sample points would break the argument. No simulations.
 
 **Result.** [R29](research/R29.md) gives polynomial shift width on
-the inverse-mesh rows and exponential width at linear precision on
+the inverse-mesh rows and, assuming DAM v1 and the physical reduction,
+exponential width at linear precision on
 every sufficiently large F.2 launch. This contradicts polynomial
 `Uniform.Horizon` budgets there, independently of `P` versus `PSPACE`.
 The same masses admit a fast, bounded-variation flyby with exponential
@@ -770,7 +863,8 @@ in Lean. Retest `μ=10` exactly, and review the section closure and
 codimension transfer at fixed mass before applying the grid count.
 No experiments.
 
-**Result.** [R28-planetary](research/R28-planetary.md) supplies (G)
+**Conditional on the paper return, continuation, group and transport arguments.**
+[R28-planetary](research/R28-planetary.md) supplies (G)
 for each fixed rational `0<μ<1/3`, in fact in R28's Laurent model.
 Using length scale `(1+μ/4)^(1/3)` leaves time unchanged. Converting
 (5.6) back from the two normalized actions gives the independently
@@ -781,8 +875,9 @@ their group and its surviving cubic forces the full quartic kernel.
 Fixed-mass transfer costs the same twelve conditions as in R27.
 [Parametric checks](scripts/contracts/PlanetaryReturn.lean) and the
 [same-mass grid check](scripts/contracts/FormatRows.lean) leave
-the physical and Galois steps on paper. R28-grid now applies to the
-inverse-mesh rows on paper, still only for ordinary formats there.
+the physical and Galois steps on paper. Applying R28-grid to the
+inverse-mesh rows additionally requires regularity at zero and the
+compiler, contact, properness and projection arguments.
 
 ## TB-152 · Fixed time windows and thin frequency strips
 
@@ -839,7 +934,7 @@ implication. Try `r=N^(−12/7)` with R22a and `N^(−9/5)` with R22c;
 keep `m=6` throughout. This tests sampling on a structured family,
 not a prediction lower bound or a novelty claim.
 
-**Result.** [R22d](research/R22d.md) proves both scales on paper for
+**Conditional on R16-lunar and the §3 chart.** [R22d](research/R22d.md) argues for both scales for
 each fixed positive rational mass triple. The fixed window at coarse
 radius is covered by translated short windows. A whole pulled-back
 coarse bump fits in every charged enlargement, so the capped sum
@@ -891,7 +986,8 @@ Check the passage to counts and growing budgets on the very same
 charged machine rows in Lean; keep generic exclusion, contact and
 geometric elimination explicit. No experiments.
 
-**Result.** [R28-grid](research/R28-grid.md) obtains the proposed
+**Conditional on same-mass (G) and the paper elimination steps.**
+[R28-grid](research/R28-grid.md) obtains the proposed
 rate with the stated charge. Keeping slope and arithmetic wires in
 the differentiated system gives degree `≤2r+5` for `r` dynamic
 implicit coordinates. The common reciprocal lift and its irreducibility
@@ -1216,7 +1312,8 @@ plane. A nonzero coefficient in one gauge would not settle this.
   there; a cost depending on inverse oscillation amplitude would
   defeat the extension.
 
-**Result and review.** [R17g](research/R17g.md) uses the nonzero
+**Conditional on the external exact jet and paper growth transfer.**
+[R17g](research/R17g.md) uses the nonzero
 image to prove a rational-function nonidentity, not to infer exact
 zeros or real inequalities. The radial column vanishes separately
 by vertical monodromy. With the R17f active-action floor, the long
@@ -1281,7 +1378,8 @@ the short-window check alone was insufficient. `Common` and ordinary
 confinement hold unconditionally on the selected cells. `Transfer`
 (including the initial and collected residual estimates) and `Bodies`
 (binary single-attempt and readout implementations) have paper
-arguments. The independent [contract](scripts/contracts/ClosedCells.lean)
+arguments [reviewed against the gates and wires](research/R16e-cell-scale.md#5-contract-review).
+The independent [contract](scripts/contracts/ClosedCells.lean)
 retains them in the priced conclusion. This does not close TB-109,
 the R19b phase-variation question or the fixed-real oscillation gate.
 
@@ -1608,7 +1706,7 @@ through `2^⌊B/5⌋` and all precisions on the same exact grid subset?
   complex patch bounds and real tracking, with no learner assumption.
   The analytic family and patch derivation will remain paper inputs.
 
-**Result.** [R16-lunar v1](research/R16-lunar.md) retains the axial
+**Conditional on `Family m`.** [R16-lunar v1](research/R16-lunar.md) retains the axial
 action on the vertical section. Inverting the mean circulating action
 gives both determinants above, including the mixed term and the
 `G₂⁻³` factor. The full canonical Hessian determinant is of order
@@ -1630,8 +1728,10 @@ give all-date prediction on a positive spatial volume without a fixed
 minimum distance? What would additionally certify the ordinary prefix?
 
 * [Zhao, Theorem 1.1 and §§3, 4.2, 6–7](https://arxiv.org/pdf/1308.2484)
-  ([published version](https://doi.org/10.1002/cpa.21539)) gives
-  positive-measure almost-collision motion. Use the construction:
+  ([published version](https://doi.org/10.1002/cpa.21539)) states
+  positive-measure almost-collision motion. For the gap in the arXiv
+  argument and the replacement see [TB-198](research/R16-close-T.md).
+  The application requires:
   analytic Diophantine reduced four-tori, the axial extension (possibly
   resonant) and the KS circle **quotient**. Take unequal inner masses:
   Lemma 7.2 uses octupole dependence and Appendix A's odd mass factor
@@ -1667,12 +1767,14 @@ minimum distance? What would additionally certify the ordinary prefix?
   Count signs instead, so repeated real zeros are detected as well.
   The test prices one address; it does not compress the all-address test.
 
-**Result.** [R16-close](research/R16-close.md) obtains a signed
+**Conditional on [R16-close-T](research/R16-close-T.md) with unequal inner
+masses.** [R16-close](research/R16-close.md) obtains a signed
 physical hit tail `O(ρ^(5/2)+Hρ)` and one inverse-square floor in both
 clocks on a positive-volume family. On paper the KS quotient gives a
 bounded 25-variable polynomial system, with at most quadratic transport
 growth including the energy probe. Clock prefix sums and one interval
-division give polynomial launch-only promise prediction. The separate
+division give polynomial prediction given a dyadic launch oracle and
+ordinary-motion promise. Exact grid launches are TB-170. The separate
 ordinary test pays a linear number of cells in `1+|T|`; eliminating that
 factor is R16-close-V. [Lean](ThreeBody/BinaryClearance.lean) checks
 the sampling, measure, two-clock and readout implications under their
@@ -1722,7 +1824,8 @@ bound on a fixed positive-volume set for all signed rational dates?
   here. The [pinned spatial series](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
   gives ordinary readout via a clock, without this date-length bound.
 
-**Result.** [R16-eight](research/R16-eight.md) uses a fixed rescaled
+**Planar result conditional on Kapela–Simó/CAPD and Ding–Shang.**
+[R16-eight](research/R16-eight.md) uses a fixed rescaled
 iterate to get strict map-theorem slack on an open level rectangle,
 then lifts each return torus to a Lagrangian four-torus. Joint density
 of time and rotation suffices even if the time translation alone is
@@ -1821,7 +1924,8 @@ to launch directions. A moving parameter coordinate, a new constant
 in the common PV field, a zero terminal, or a mass derivative needed
 in the supplied field would break the argument. No numerical tests.
 
-**Result.** [R28 §§3–5](research/R28.md#3-moving-the-argument-back)
+**Conditional on the physical return, transport and codimension arguments.**
+[R28 §§3–5](research/R28.md#3-moving-the-argument-back)
 uses a product of substitution groups over `ℂ((t))` before taking
 the smaller PV field. Thus the particular transported jets share
 constants with the fundamental matrices even for singular Laurent
@@ -1946,7 +2050,8 @@ paper `O(R₀⁻⁴)` frequency allowance from a finite outgoing state
 under the stated expansion bounds. The [integer and rational replay](research/r7_burrau.py)
 starts at rest and encloses `r(1000)` in `[0.736547,0.749320]`;
 the width test fails at 10,000. Both include the same external 3,895
-steps through 72. [Lean](ThreeBody/BinaryMoment.lean) checks the fast
+steps through 72. The frequency error budget `8.23·10⁻⁶` exceeds
+the computed correction `2.79·10⁻⁶`. [Lean](ThreeBody/BinaryMoment.lean) checks the fast
 primitive, integrated work and phase reductions and a radius inequality
 with cubic constant `9/2` for all eccentricities through one. The pin's
 radial inequality already gives the exponent at one. The Kepler mean
@@ -2002,7 +2107,7 @@ bounded codimension or a surviving alternating identity would break
 this proof. Check the rank test and the noncancelling words in Lean.
 No extrapolation from the symmetric orbit alone.
 
-**Result and second check, 20 December.** [R27](research/R27.md)
+**Conditional on PV transport, physical section and recentering.** [R27](research/R27.md)
 excludes the tunable class on paper for this one mass triple at
 each algebraically generic spatial launch. Shifted gates over a
 commutative jet ring give an alternating identity on a PV subalgebra
@@ -2065,7 +2170,8 @@ finite relative transcendence degree would refute the growth claim.
 Check the bracket and differential algebra in Lean; use no numerical
 monodromy or inference from cost of printing derivatives.
 
-**Result and second check.** [R26](research/R26.md) proves on paper
+**Conditional on physical monodromy and transport of independence.**
+[R26](research/R26.md) argues on paper for
 at least `3(N+1)` transcendence degrees for launch order `N+1`
 and time order **one**, relative to all orders at any finite list
 of shorter rational rates. Equation (2) reduces higher time derivatives

@@ -1,5 +1,17 @@
 # Research drafts
 
+For new drafts and revisions use the [premise audit](../research/premise-audit.md)
+when quoting the extensions. In particular, R16-lunar assumes `Family m`
+at each fixed mass triple. R16-close assumes the [paper family](../research/R16-close-T.md)
+with unequal inner masses, a dyadic oracle and ordinary motion. Its
+independent verifier scans the interval; exact grids are TB-170.
+The priced all-real cell record needs `Transfer` and `Bodies`.
+R25a charges promised samples within `2^−(p+C)` and uses the paper
+inverse (TB-177). R26–R28 require physical and transport arguments;
+row size additionally needs same-mass `(G)` (TB-155), the elimination
+steps and regularity at zero. R29's physical hardness claims assume
+Doron-Arad–Mossel's estimates.
+
 ## R17 · Fast prediction can require many shared time curves
 
 [Version 1 PDF](https://github.com/stefan-ernst/three-body/blob/4c1e31dfd6d6e0dfc49e4e320649c4ebe854a1e1/paper/shared-curves.pdf) · [Typst source](shared-curves.typ) · [Finite Lean theorem](../ThreeBody/SharedCurves.lean)

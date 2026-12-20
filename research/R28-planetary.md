@@ -391,7 +391,8 @@ exactly (G) of [R28-grid](R28-grid.md#1-quantifiers-and-model)
 in the **original** coordinates. There is no need to transform
 the mesh. The proof is existential, not a numerical value of `μ`.
 
-Consequently the fraction of these same `G_B` admitting a **regular
+Assuming that same-mass (G) and the compiler, contact, properness
+and projection steps of R28-grid, the fraction of these same `G_B` admitting a **regular
 at zero** exact formula of charged size at most `s` is at most
 `(s+1)^(9s²)/(η 2ᴮ)`. Outside fraction `η⁻¹ 2^−⌈B/2⌉` every such
 formula has size greater than `√(B/(18(⌊log₂ B⌋+1)))`. This uses

@@ -8,8 +8,9 @@ without reconstructing the intervening orbit. Treat positions at binary
 contact and triple collision separately.
 
 **[Premise audit, TB-184–198](research/premise-audit.md).** TB-158
-and TB-159 stand independently. Keep R16-close conditional on the
-almost-collision family while TB-198 checks the collision limit.
+and TB-159 stand independently. [TB-198](research/R16-close-T.md)
+repairs the collision limit on paper. Lean checks the determinant
+algebra; R16-close still assumes the physical family.
 The audit identifies the external and paper inputs for each extension.
 
 ## Current question: what happens when the bodies keep returning?
@@ -21,12 +22,11 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-179 · Nonperiodic vertical control.** [R20d-torus](research/R20d-torus.md)
-uses the external eight data and paper normalization of R16-tilt
-to fix a normal rotation via angular momentum on a positive-volume
-set of nonperiodic planar launches near the eight. The vertical
-response stays bounded at all dates, so spatial probes are allowed.
-Can a short normal metric survive resonances?
+**TB-179 · Resonant vertical control.** [R20d-resonance](research/R20d-resonance.md)
+uses quantitative analytic reduction and the [R20d-torus](research/R20d-torus.md)
+paper family near the eight. With Diophantine base frequencies,
+the vertical response grows at most linearly unless the remaining
+pair is uniformly hyperbolic. Does any instability interval open?
 [Lean contract](scripts/contracts/TidalTilt.lean) ·
 [Comparison](PRIOR_WORK.md#tb-179--a-curvature-test-on-a-bounded-variation).
 
@@ -48,11 +48,20 @@ rational inverse (TB-177) and charges the scalar calls separately.
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
+**TB-199 · Precision at every date.** [R29-F](research/R29-F.md)
+gives separate thresholds for all three pair distances on the bounded
+launch family, conditional on DAM and the paper estimates. Between
+the all-date algorithm and one-date PSPACE-hardness bounds there is
+at most one undecided binary precision per pair. Can we locate the
+threshold before the exceptional impulse?
+[Contracts](scripts/contracts/EncounterAudit.lean) ·
+[Comparison](PRIOR_WORK.md#tb-199--uniform-distance-precision).
+
 **TB-183 · One distance before the encounter.** [R29-E](research/R29-E.md)
 uses the central field's effect on a velocity rotation. Under DAM's
 estimates one predetermined date gives adjacent easy and PSPACE-hard
 precisions on the same launch. The fine request becomes easy halfway
-closer to alignment. How much precision is cheap at **every** date?
+closer to alignment.
 [Contract](scripts/contracts/EncounterAudit.lean) ·
 [Comparison](PRIOR_WORK.md#tb-183--one-date-on-the-incoming-arc).
 
@@ -134,8 +143,8 @@ and training with complex radius `2^129`.
 [Comparison](PRIOR_WORK.md#tb-156--one-inverse-mesh-record-for-a-closed-cell).
 
 **TB-148 · Arbitrarily close encounters.** [R16-close](research/R16-close.md)
-assumes Zhao's almost-collision family with unequal inner masses
-(TB-198). The paper predictor uses a dyadic oracle and an ordinary
+assumes the [almost-collision family](research/R16-close-T.md) with
+unequal inner masses. The paper predictor uses a dyadic oracle and an ordinary
 motion promise. [Independent verification](research/R16-close.md#7-what-an-independent-ordinary-check-costs)
 still scans the interval. Exact grids are TB-170.
 [Lean reductions](ThreeBody/BinaryClearance.lean) ·
@@ -148,7 +157,9 @@ This theorem covers individual rational queries at one selected `(1,μ,μ)`.
 [Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
 
-**TB-168 · Spatial triangles near a saddle.** [R17j](research/R17j.md)
+**TB-168 · Spatial triangles near a saddle.** The physical applications
+of R17h–j depend on [R17g](research/R17g.md)'s external exact jet and
+paper transfer. [R17j](research/R17j.md)
 prices the [R17i](research/R17i.md) signed logarithm for all eligible
 binary launches at almost every regular mass, on paper. Whole-interval
 prediction covers all active launches whose length and horizon bits
@@ -225,7 +236,7 @@ labels per term. [Finite Lean estimates](ThreeBody/PairedCurves.lean) ·
 **TB-155, TB-154 · Exact formulas on fast rows.**
 [R28-grid](research/R28-grid.md) gives a conditional `Ω(√(B/log B))`
 size bound for exact formats regular at zero on almost all selected
-rows. It requires the compiler, contact and projection arguments and
+rows. It requires the compiler, contact, properness and projection arguments and
 same-mass `(G)` from [R28-planetary](research/R28-planetary.md),
 whose physical return and Galois transfer are on paper.
 [Return](scripts/contracts/PlanetaryReturn.lean) ·
@@ -247,7 +258,8 @@ uses one state at 72 for a [distance prediction](research/r7_burrau.py)
 at 1,000 with no intervening steps. The width test fails at 10,000.
 [Lean](ThreeBody/BinaryMoment.lean) checks a radius bound through unit
 eccentricity and two cancellations. The physical estimates and arithmetic
-are outside Lean. Can the frequency error shrink with the requested date
+are outside Lean. The rate allowance exceeds the computed correction.
+Can the frequency error shrink with the requested date
 without moving the handoff by direct integration?
 [Comparison](PRIOR_WORK.md#tb-144--burrau-from-a-finite-escape-state).
 

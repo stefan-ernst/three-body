@@ -40,6 +40,7 @@ prove all the analytic arguments in the papers.
   phase variation and fixed-real oscillation test must stay separate.
   **TB-159** uses preparation and the corner proof, not `checked`;
   its degree obstruction survives even without an efficient cell record.
+  See the [gate and wire cross-check](R16e-cell-scale.md#5-contract-review).
 
 ## Two different torsion tests
 
@@ -201,7 +202,8 @@ proof. Conditional algorithm work can continue.
   date under DAM and additional expansion bounds. Neither (477) nor
   the [finite decisions](../scripts/contracts/EncounterAudit.lean)
   alone gives that result. Keep the physical and cost reductions
-  conditional; there is no general classification.
+  conditional; there is no general classification. The subsequent
+  [R29-F](R29-F.md) also assumes DAM v1 and separate paper estimates.
 * **TB-194.** [R25a §1](R25a.md) requires energy, spin and a fixed
   stencil of one light body's component with absolute errors at most
   `2^−(p+C)`; nearest rounding is sufficient, not necessary.
@@ -251,3 +253,9 @@ The widths are from the printed outward endpoints. The one-sided
 algebra above was also checked by exact symbolic simplification, not
 by sampling trajectories. No independent CAPD, KAM or DAM proof is
 implied by these checks.
+
+**21 December follow-up.** [TB-198](R16-close-T.md) gives a paper
+argument for the missing physical family. The updated Lean audit
+including the new cancellation and determinant checks passed on 718
+files with the concurrent TB-179 and TB-199 results. The conditional
+statements above remain the scope of the prediction contracts.

@@ -335,3 +335,63 @@ dictionary across all cells or a general all-mass formula.
 Reproduce with `lake build`, `lake env lean Play.lean` and the
 [pinned optional audit](R16-cell-scale.md#5-reproduction), including
 `python3 scripts/audit_lean.py --lakefile lakefile.kam.toml --root kam --claims kam`.
+
+## 5. Contract review
+
+**TB-188.** The following cross-check is on paper. It is important that
+the two assumptions have different domains.
+
+* **Transfer.** Fix `μ>0,b` first. In [Common](../ThreeBody/CellScaleBox.lean)
+  the index decodes to `s=b+2`, `n=d+(B−b)`, `d,k≤b`. There is no
+  upper bound on the corner code length here. Uniform analytic
+  constants instead come from the real box and
+  [Disk](../ThreeBody/CellScaleComplex.lean), including the ambient
+  derivative bound `2ᵇN²`. At every node
+  [Trained](../ThreeBody/PredictionNodes.lean) contains
+  [Range](../ThreeBody/BlockGrowth.lean) with `c.u=L⁴` and `H≤2ᴸ`;
+  it is not necessary to assume the particular setup returned by
+  `schedule`. In [jet](../ThreeBody/BlockJetNorm.lean) the derivative
+  is in the source variable. Differentiating monomials with positive
+  source power is injective on their exponents, so the two masses
+  add to exactly the weight in §2. The launch tail costs
+  `O(2^(42B−129L))`; since `B≤√L`, this and the time and training
+  tails fit `2^(−120L)` eventually. Summing all node errors and
+  interpolating leaves at most `2^(−44L)+2^(−120L)≤R⁻⁴⁰`.
+* **Matching the gates.** [lower](../ThreeBody/BoxCheck.lean)
+  subtracts the mass *after* removing the constant. Thus the two
+  `O(h)` bounds in §3 are used only for positivity. The two `start`
+  budgets require the much smaller `O(R⁻⁴⁰)` errors, against
+  `δ₀` and `2^(−b−2)δ₀`. Multiplying the four residual masses of
+  [Data.passes](../ThreeBody/BoxResidual.lean) by `R⁸,1,R⁴⁰,R⁴⁰`
+  respectively leaves `O(1),O(N⁴²),O(N⁴²),O(1)`. The distinct key
+  counts, including zero coefficients left by cancellation, are
+  bounded by the full degree rectangles. Thus one can take a
+  common envelope `C=C₀(1+L)^k 2^(42B)` with fixed `C₀,k` large
+  enough also for `√(8ⁿ)` times both key counts. Its square divided
+  by `R` tends to zero uniformly as `B→∞`, even at unbounded `p`.
+  This gives the onset **before** `y,p,j` required by
+  [Transfer](../ThreeBody/CellScaleGate.lean).
+* **Bodies.** [The wires](../ThreeBody/BlockWire.lean) store a column
+  of width `w` by `2w+4nw²` rationals plus unary dimensions. In
+  `attempt` the bound must include the entire wire even if rejected.
+  With input length `s` and unary counter `j`, every loop dimension
+  in §4 is polynomial in `s+j+1`; the layerwise common denominator
+  for a contraction of width `w` with `h`-bit entries costs
+  `O((n+1)(w+1)²(h+1))` bits including boundary rows. The numerator
+  adds only the path-count logarithm and entry products. Doubling
+  for squares still uses polynomial dimensions. This permits scans
+  with saved input and counter, including restoration on rejection;
+  charging the successful path alone would not meet `attempt`.
+  `read` quantifies over **all** records. Even outside the horizon
+  [atAddress](../ThreeBody/BoxCheck.lean) clips the index, not the
+  local fraction. That fraction has `O(s+1)` bits for combined
+  record/address length `s`, since `n,d` are unary. Each exponent
+  is at most `s`, so direct powers have `O((s+1)²)` bits. Summing
+  over the listed terms by a product denominator also pays for
+  output length. Neither these estimates nor the point machine
+  implements the two required TM2 programs in Lean.
+
+Consequently [ClosedCells](../scripts/contracts/ClosedCells.lean)
+still exposes both assumptions for priced acceptance. The reviewed
+estimates concern that check alone, not the separate oscillation
+or phase-variation tests.

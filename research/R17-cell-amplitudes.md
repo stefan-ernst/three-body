@@ -267,7 +267,8 @@ The selected cells also retain R17-cell's interior degree obstruction.
 
 For `|T|≤H/2` use the scalar list at `T+jh` with the fixed R25a
 guard and round the replies, allowing an extra bit. Compute energy
-and spin from the actual centered launch. R25a now gives the labeled
+and spin from the actual centered launch. Assuming R25's paper inverse
+(TB-177) and R25a's conditioning argument, the decoder gives the labeled
 state at `T` using the one list. No new seed is needed, even at a
 zero of the R25 denominator. The grid, normal-form, search and
 bit-cost proofs are paper arguments. The [Lean checks](../ThreeBody/PhaseAmplitude.lean)

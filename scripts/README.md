@@ -84,6 +84,8 @@ hypotheses. The sliding-cycle test checks slope margins, a conserved
 quadratic form, the residual lower bound and the weighted gain.
 The nonperiodic test checks frequency rank, Fourier division and
 mean correction, the clock change and the lift from the momentum kernel.
+The resonance test checks the small shear in triangular powers,
+perturbed products with both frame costs and the discounted step gain.
 The physical identifications and application to R20d are on paper.
 It checks [ScalarSamples](contracts/ScalarSamples.lean):
 fixed forward differences, shift selection and rounded correction under
@@ -102,6 +104,8 @@ from three noisy pair distances and the adjacent precisions for a window
 minimum under the respective error models.
 For [R29-E](../research/R29-E.md) it checks the tidal coefficient and
 single-date decision given componentwise Kepler expansion errors.
+For [R29-F](../research/R29-F.md) it checks the uniform anomaly rate
+and both distance thresholds given a bounded rotation and residual.
 The construction of the dates and the Newtonian estimates are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower

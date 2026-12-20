@@ -11,8 +11,8 @@ that the calculation has not continued through an earlier collision?
 
 **Conditional paper theorem (promise).** Fix `G=1` and positive rational
 masses with unequal inner masses, for example `(1,2,1)`. Assuming the
-lunar family described in §1 from
-[Zhao, Theorem 1.1, §§3, 4.2, 6–7](https://arxiv.org/pdf/1308.2484),
+lunar family described in §1, with the [paper repair](R16-close-T.md)
+to the argument in [Zhao §§3, 4.2, 6–7](https://arxiv.org/pdf/1308.2484),
 there is a compact set of positive Lebesgue measure in the twelve
 relative launch coordinates of [R16e](R16e.md) with the following
 properties. One can also take the product with a bounded closed box
@@ -139,8 +139,13 @@ Changing the time-invariant probability on this torus to physical
 time weights Haar by `r/a`, which preserves null sets off collision.
 
 **Across tori.** A statement for each torus separately need not
-settle the ambient volume. Use Zhao's positive physical measure of
-ordinary launches. Off collision the KS quotient is a symplectic
+settle the ambient volume. Use the positive shell measure in
+[R16-close-T §4](R16-close-T.md#4-fixed-energy-selection). Remove
+all exact hits: flowing the codimension-three collision locus for
+one additional real parameter gives a null set by a countable
+cover of the smooth flow domain by compact patches. On the remaining
+tori's ordinary phases the bounded clock correction gives both
+infinite physical time directions. Off collision the KS quotient is a symplectic
 change of coordinates. In the energy-shell convention
 `δ(K_f) dvol = r⁻¹ δ(F+f) dvol` there, so passing back to the
 physical shell multiplies by `r`; equivalently restrict to launch
@@ -229,7 +234,7 @@ launch the larger component is uniformly safe; interval selection
 can take the larger certified lower bound. Only arithmetic and
 positive square roots on bounded, safe intervals are needed.
 
-**Uniform selection.** First cover the external family by countably
+**Uniform selection.** First cover the assumed family by countably
 many compact witness classes as in [R16-eight §4](R16-eight.md).
 Use embedded five-torus parametrizations `Z` in the graph coordinates.
 Bound on a common open complex strip, impose a positive lower
@@ -252,7 +257,7 @@ inverse function argument of R16-eight §4.
 
 Intersect with the Borel condition of ordinary existence on every
 bounded interval (countably many open domains). Some class retains
-positive measure by the external input. Apply the physical argument
+positive measure by the shell argument above. Apply the physical argument
 of §2 on this class. On a positive subset one dyadic onset works;
 all smaller dates are covered by that onset's interval. The floor
 conditions are Borel by continuity and rational time tests. Take a

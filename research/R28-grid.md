@@ -18,8 +18,8 @@ those rows. Even choosing the format separately at each launch, almost
 all those rows require size `Ω(√(B/log B))` in the encoding below.
 The exceptional fraction is exponentially small in `B`.
 
-* For `(20/7,2/7,20/7)` this gives a paper separation by
-  [R28](R28.md) and [R16-lunar](R16-lunar.md), with polynomial bit
+* For `(20/7,2/7,20/7)` the separation additionally assumes
+  [R28](R28.md) and the physical family of [R16-lunar](R16-lunar.md), with polynomial bit
   work through `2^⌊B/5⌋`.
 * For the **Lean-verified** fast grids through `2^(B−b₀)` we select
   masses `(1,μ,μ)`, `μ` rational, `0<μ<1/3`. The exact-formula
@@ -307,15 +307,17 @@ precisions `p` in polynomial work in `B+bits(T)+p+1`, including
 failed trials. A result for `(μ,1,μ)` transfers by permuting the
 body label and invertibly changing the relative coordinates, which
 preserves independence and transports shorter derivatives. We
-count on the original grid. [R28-planetary §7](R28-planetary.md#7-a-shared-witness-and-the-rational-row-conclusion)
-supplies (G) at that selected mass.
+count on the original grid. Assume (G) at that selected mass via the
+paper argument of [R28-planetary §7](R28-planetary.md#7-a-shared-witness-and-the-rational-row-conclusion)
+(TB-155). The machine theorem alone does not give (G).
 
 For the lunar version choose exactly the first triple of R28 §1
 in [R16-lunar's statement](R16-lunar.md). The coordinates and
 centering agree, and its positive fraction at every sufficiently
 fine depth is all the counting argument needs. Hence (1) applies
 there with no new mass hypothesis, at the lunar prediction horizon.
-This uses both paper theorems. It does not transfer that particular
+This assumes both the physical lunar family and R28's generic
+exclusion. It does not transfer that particular
 triple to the longer verified horizon.
 
 The lower bound is on regular **exact time germs**. It is neither
