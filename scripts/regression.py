@@ -1,9 +1,8 @@
-"""Run from the repository root. Git supplies ref updates on stdin to --pre-push."""
+"""Run all suites manually, or only Go tests for Git's pre-push hook."""
 
 import argparse
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 
@@ -21,40 +20,17 @@ def check_checkout(head):
 
 
 def push_changes(head):
-    """Check one source tree per push. An unknown remote base needs every suite."""
-    changed = set()
-    full = False
+    """Require the checked-out revision for every non-deletion update."""
     updates = False
     for line in sys.stdin:
-        _, new, ref, old = line.split()
+        _, new, ref, _ = line.split()
         if not new.strip("0"):  # deletion
             continue
         updates = True
         if git("rev-parse", new + "^{commit}") != head:
             sys.exit(f"Cannot check {ref} against this checkout. Push from its own worktree.")
-        if not old.strip("0") or subprocess.run(
-            ["git", "cat-file", "-e", old + "^{tree}"], stderr=subprocess.DEVNULL
-        ).returncode:
-            full = True
-        else:
-            changed.update(git("diff", "--no-renames", "--name-only", "-z", old, head).split("\0"))
     if not updates:
         sys.exit(0)
-    return None if full else changed
-
-
-def local_imports(roots):
-    """Follow the local ThreeBody imports used by the two extra Lake builds."""
-    pending = list(roots)
-    seen = set()
-    while pending:
-        path = pending.pop()
-        if path in seen:
-            continue
-        seen.add(path)
-        for name in re.findall(r"\bimport\s+(ThreeBody(?:\.\w+)*)", Path(path).read_text()):
-            pending.append(name.replace(".", "/") + ".lean")
-    return seen
 
 
 def run(*args, cwd="."):
@@ -74,35 +50,23 @@ def main():
     parser.add_argument("--pre-push", action="store_true")
     args = parser.parse_args()
     head = git("rev-parse", "HEAD")
-    changes = push_changes(head) if args.pre_push else None
     if args.pre_push:
+        push_changes(head)
         check_checkout(head)
+        run("go", "test", "./...")
+        check_checkout(head)
+        return
 
-    shared = {"ThreeBody.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json"}
-    full = changes is None or bool(changes & shared) or any(
-        p.startswith(("scripts/", ".githooks/")) for p in changes
-    )
-    foundation = full or any(p.startswith("foundation/") for p in changes) or bool(
-        changes & local_imports(["CheckBlock.lean", "ThreeBody/BlockReplay.lean",
-                                 "ThreeBody/EndpointSwitch.lean"])
-    )
-    kam = full or any(p.startswith(("kam/", "lakefile.kam.toml")) for p in changes) or bool(
-        changes & local_imports(str(p) for p in Path("kam").rglob("*.lean"))
-    )
-    if foundation and not git("submodule", "status", "foundation/three-body-lean").startswith(" "):
+    if not git("submodule", "status", "foundation/three-body-lean").startswith(" "):
         sys.exit("Run git submodule update --init foundation/three-body-lean before checking.")
-    if kam and not any(Path(".lake").glob("lean-pool-*/LeanPool/FixedSunPlanetaryKAM")):
+    if not any(Path(".lake").glob("lean-pool-*/LeanPool/FixedSunPlanetaryKAM")):
         sys.exit("Run sh kam/fetch.sh before checking the spatial KAM proof.")
 
     run("go", "test", "./...")
     run(sys.executable, "scripts/audit_lean.py", "--claims", "main")
-    if foundation:
-        run(sys.executable, "../scripts/audit_lean.py", "--claims", "foundation", cwd="foundation")
-    if kam:
-        run(sys.executable, "scripts/audit_lean.py", "--lakefile", "lakefile.kam.toml",
-            "--root", "kam", "--claims", "kam")
-    if args.pre_push:
-        check_checkout(head)
+    run(sys.executable, "../scripts/audit_lean.py", "--claims", "foundation", cwd="foundation")
+    run(sys.executable, "scripts/audit_lean.py", "--lakefile", "lakefile.kam.toml",
+        "--root", "kam", "--claims", "kam")
     print(f"Regression checks passed for {head[:12]}.")
 
 

@@ -200,10 +200,10 @@ lake exe orbit             # circular triangle with and without a vertical kick
 The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installed,
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
 
-Enable the [pre-push regression checks](scripts/README.md#pre-push-regression-checks)
+Enable [Go tests on push](scripts/README.md#pre-push-regression-checks)
 once per clone with `git config --local core.hooksPath .githooks`. Run
-`python3 scripts/regression.py` for the full suite, including the foundation
-and KAM builds after their setup.
+`python3 scripts/regression.py` manually for the [full Lean suite](scripts/README.md#manual-lean-checks),
+including the foundation and KAM builds after their setup.
 
 For a proof audit, run `python3 scripts/audit_lean.py` here and
 `python3 ../scripts/audit_lean.py` inside `foundation/` with its submodule
