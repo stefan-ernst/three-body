@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-159 · Degree beyond inverse-mesh time.** [R16-cell-degree](research/R16-cell-degree.md)
+proves `d+1 ≥ c|T|/2^B` for one polynomial in launch coordinates at
+one signed date, even on a globally ordinary arc inside each selected
+cell. The same indices support the binary corner machine and TB-156
+training. The bound concerns degree, not single-query work.
+[Contract](scripts/contracts/CellDegree.lean) ·
+[Comparison](PRIOR_WORK.md#tb-159--degree-on-the-same-inverse-mesh-cells).
+
 **TB-156 · Closed inverse-mesh cells.** [R16e-cell-scale](research/R16e-cell-scale.md)
 gives one checked record per cell and precision through `2^(B−b₀)`
 on paper. Lean proves selection, ordinary bounds and training with
