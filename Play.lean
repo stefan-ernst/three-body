@@ -89,6 +89,7 @@ import ThreeBody.Examples.PhaseExample
 import ThreeBody.PinnedTorus
 import ThreeBody.PlanetaryBlocks
 import ThreeBody.EightSuspension
+import ThreeBody.EightTilt
 import ThreeBody.Prediction
 import ThreeBody.PredictionIntrinsic
 import ThreeBody.PredictionFeatures
@@ -1391,6 +1392,11 @@ end
 #print axioms EightSuspension.uniform
 #print axioms EightSuspension.grid
 #print axioms EightSuspension.margin
+#print axioms EightTilt.axes
+#print axioms EightTilt.mixed
+#print axioms EightTilt.polar
+#print axioms EightTilt.quartic
+#print axioms EightTilt.twist
 #print axioms ReturnStrip.block_add
 #print axioms ReturnStrip.turn_disk
 #print axioms ReturnStrip.power_tail
