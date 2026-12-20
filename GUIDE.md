@@ -201,9 +201,11 @@ The project pins Lean and Mathlib 4.36.0. On a fresh checkout with Elan installe
 run `lake exe cache get` before building to fetch Mathlib's precompiled files.
 
 Enable [Go tests on push](scripts/README.md#pre-push-regression-checks)
-once per clone with `git config --local core.hooksPath .githooks`. Run
-`python3 scripts/regression.py` manually for the [full Lean suite](scripts/README.md#manual-lean-checks),
-including the foundation and KAM builds after their setup.
+once per clone with `git config --local core.hooksPath .githooks`.
+While editing, use `python3 scripts/audit_lean.py --claims main --contracts-only`
+for incremental contract checks. See [manual Lean checks](scripts/README.md#manual-lean-checks)
+to share a pinned Mathlib snapshot across worktrees and run the full
+`python3 scripts/regression.py` suite, including foundation and KAM.
 
 For a proof audit, run `python3 scripts/audit_lean.py` here and
 `python3 ../scripts/audit_lean.py` inside `foundation/` with its submodule

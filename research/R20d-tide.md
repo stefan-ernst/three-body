@@ -132,3 +132,7 @@ well-conditioned normal form satisfying R20d's defect and analytic
 bounds? A construction must specify the surviving quotient and charge
 the cost of finding and verifying the form. Solving an auxiliary
 oscillator along the unknown flight would not suffice.
+
+**Follow-up.** [R20d-frame](R20d-frame.md) treats all centered vertical
+variations of compact planar motion, including changes of shape and
+alignments, at zero spin and for a finite small-spin regime.

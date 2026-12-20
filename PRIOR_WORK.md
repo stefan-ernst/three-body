@@ -91,6 +91,41 @@ radius. Unlike a growing Euler mode the true response is bounded.
 The quotient and the comparison to the R20d budget are on paper.
 No improvement in general prediction cost follows.
 
+**Second test, before formalization.** [Chenciner–Féjoz–Montgomery
+§4.2](https://www.ceremade.dauphine.fr/~fejoz/Articles/rotatingEights.pdf)
+use commuting momenta and Jordan blocks for the periodic eight.
+[Fontich–de la Llave–Sire (45–48)](https://arxiv.org/pdf/0903.0311)
+complete an isotropic frame for torus transport. [R20d §6](research/R20d.md)
+already handles an analytic isometric flag. The [pinned angular
+identity](foundation/three-body-lean/ThreeBody/SpatialReserve.lean),
+[ShapeDrift](ThreeBody/ShapeDrift.lean) rows and [one-return
+checker](cmd/eulercheck/README.md) concern respectively spin, shape
+and a particular vertical mode. [R16-tilt](research/R16-tilt.md)
+uses return calculations and twist near the eight.
+
+Try the two actual horizontal position/velocity rows `F` as vertical
+solutions for any compact planar carrier, without a return assumption.
+Split in `[F,JF]`, use the conserved pairings and price the defect
+`FᵀJF` for spin of order `1/N`. Check recovery from three labelled
+tidal blocks and signed derivatives. Reject any estimate dividing by
+triangle area, using long transport as input, or controlling only rigid
+tilts. Stop at the one-step vertical test; the planar block is separate.
+
+**Result and recheck.** [R20d-frame](research/R20d-frame.md) gives
+the four-dimensional vertical bound for arbitrary dates at zero
+spin, or `64 C max(1,|T|) |j| ≤ 1` with a uniform frame margin.
+The [Chenciner–Montgomery eight](https://arxiv.org/pdf/math/0011268)
+supplies a changing-shape example through repeated alignments.
+The zero-spin mechanism is the known isometric flag, here expressed
+by local phase columns. The nonzero-spin calculation bounds its
+defect. The three labelled tides and signed rates themselves recover
+the centered state up to inversion, so their availability at the
+target cannot be assumed. [Lean](ThreeBody/TidalFrame.lean) checks
+the dyad reduction, frame algebra, pairing derivative and one-step
+estimate. The physical identification and analytic budgets are on
+paper. This removes the vertical metric hypothesis in the stated
+regime, not the planar one or the carrier search.
+
 ## TB-176 · Polynomial amplitudes through resonances
 
 **Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)

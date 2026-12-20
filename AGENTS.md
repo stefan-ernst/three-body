@@ -52,6 +52,8 @@ domain and quantifiers explicit, distinguish simulations from proofs, and
 update [the prior-work comparison](PRIOR_WORK.md) when making research claims.
 
 Protect shared results with [independent Lean contracts](scripts/README.md#manual-lean-checks).
+During development use `python3 scripts/audit_lean.py --claims main --contracts-only`
+for incremental checks. Reserve `python3 scripts/regression.py` for full checkpoints.
 Keep paper-only dependencies explicit until proved. Enable the versioned
 Go-only pre-push hook once per clone with `git config --local core.hooksPath .githooks`.
 
