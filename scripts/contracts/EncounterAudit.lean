@@ -4,6 +4,7 @@ import ThreeBody.EncounterAudit
 import ThreeBody.EncounterSignal
 import ThreeBody.EncounterRange
 import ThreeBody.EncounterBend
+import ThreeBody.EncounterOrbit
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -233,5 +234,60 @@ theorem single (φ : Formula) (σ : Env) (X : History) (T B : ℚ) (p : ℕ)
   rw [← Rat.cast_lt (K := ℝ),← hard z hz]
   push_cast
   constructor <;> intro <;> linarith
+
+-- TB-199. The correction used for prediction is independent
+-- of the hidden amplitude, whether or not the impulse has occurred.
+theorem signs (σ h b dr dt de : ℝ) (sign : σ^2 = 1)
+    (radial : dr = -σ*b/2) (side : dt = σ*b/2)
+    (eccentricity : de = -(σ*h)*(h*dt)) :
+    2*σ*dt = b ∧ σ*dt+σ*dr = 0 ∧ de = -h^2*b/2 ∧ -h^2*b = 2*de := by
+  obtain ⟨x,y,e,m⟩ := EncounterOrbit.impulse (h := h) (b := b) sign
+  subst de dr dt
+  exact ⟨x,by linarith,e,by linarith⟩
+
+theorem inverse_rate (e s c h b de dM du : ℝ)
+    (hh : 0 < h) (hb : 0 ≤ b) (circle : c^2+s^2 = 1)
+    (minor : h^2/4 ≤ 1-e^2) (gap : h^2/8 ≤ 1-e*c)
+    (shape : |de| ≤ h^2*b) (phase : |dM| ≤ h^3*b)
+    (rate : dM = (1-e*c)*du-s*de) : |du| ≤ 10*h*b :=
+  EncounterOrbit.anomaly hh hb circle minor gap shape phase (by linarith)
+
+theorem radial_rate (e s c de dM du : ℝ) (circle : c^2+s^2 = 1)
+    (elliptic : e^2 < 1)
+    (rate : dM = (1-e*c)*du-s*de) :
+    |e-c| ≤ 1-e*c ∧
+    (1-e*c)*(e*s*du-c*de) = (e-c)*de+e*s*dM :=
+  EncounterOrbit.radial circle (by linarith) (by linarith)
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem uniform_range (X : History) (T out : ℚ) (p : ℕ)
+    (z w y : E) (η A : ℝ) (slack : 0 < η)
+    (units : distance (X T 0) (X T 1) = ‖y‖)
+    (radius : ‖w‖ ≤ 2+η/4)
+    (budget : A ≤ (1-η)*(1/(2:ℝ)^p))
+    (response : ∃ k : ℝ, 0 ≤ k ∧ k ≤ A ∧ ‖y-(z+k • w)‖ ≤ η*(1/(2:ℝ)^p)/4)
+    (rounding : let e := 1/(2:ℝ)^p
+                |(out:ℝ)-‖z+((1-η)*e/2) • w‖| ≤ η*e/4) :
+    |(out:ℝ)-distance (X T 0) (X T 1)| ≤ 1/2^p := by
+  obtain ⟨k,lo,hi,model⟩ := response
+  rw [units]
+  exact EncounterOrbit.predict (by positivity) slack ⟨lo,hi.trans budget⟩ radius model rounding
+
+theorem outgoing (X : History) (T B cut : ℚ) (p : ℕ)
+    (φ : Formula) (σ : Env) (u w y : E) (A η r : ℝ)
+    (units : distance (X T 0) (X T 1) = ‖y‖)
+    (ha : 0 < A) (slack : 0 < η) (far : 2*A ≤ r)
+    (unit : ‖u‖ = 1) (direction : ‖w+(2:ℝ) • u‖ ≤ η/8)
+    (model : ‖y-(r • u+(if truth σ φ then A else 0) • w)‖ ≤ η*A/8)
+    (base : |B-r| ≤ η*A/8) (scale : |cut-A| ≤ η*A/8)
+    (budget : 1/(2:ℝ)^p ≤ (1-η)*A) :
+    ∀ z : ℚ, |(z:ℝ)-distance (X T 0) (X T 1)| ≤ 1/2^p →
+      (z < B-cut ↔ truth σ φ = true) := by
+  intro z hz
+  rw [units] at hz
+  rw [← Rat.cast_lt (K := ℝ),Rat.cast_sub]
+  exact EncounterOrbit.distinguish (truth σ φ) ha slack far unit direction model
+    base scale (hz.trans budget)
 
 end Review.Encounter
