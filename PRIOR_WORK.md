@@ -55,6 +55,55 @@ radius. Unlike a growing Euler mode the true response is bounded.
 The quotient and the comparison to the R20d budget are on paper.
 No improvement in general prediction cost follows.
 
+## TB-171 · The spatial pair near the eight
+
+**Before implementation, 20 December 2026.** Does the fixed-energy
+return twist in three actions at small nonzero spin?
+
+* [Chenciner–Féjoz–Montgomery §§4.3–4](https://www.ceremade.dauphine.fr/~fejoz/Articles/rotatingEights.pdf)
+  describe the neutral blocks and the two spatial reflections.
+  [Maissouradze Thms 2, 5, 7, §§7, 12](https://arxiv.org/pdf/2612.29181)
+  gives a shooting root, angular momentum per radian **per period**
+  and the vanishing mixed energy pairings. The [return code](https://arxiv.org/src/2612.29181v1/anc/response/returnmap.py)
+  checks a rank-eight minor and intervals on the diagonal; consistency
+  and the exact mixed zeros use the proof. Neither a Morse count nor
+  the existence of three branches is a three-action twist test.
+* [Kapela–Simó §§3, 5.2–3](https://arxiv.org/pdf/1105.3235) and the
+  [CAPD archive](https://ww2.ii.uj.edu.pl/~kapela/papers/KAM/KAMstability.tar.gz)
+  give the planar rank test. Use `BasicEightMap`'s positive section,
+  `data/eight.txt`'s energy and `result/eight.txt`'s parallel enclosures.
+  See [TB-150](#tb-150--from-the-figure-eight-to-physical-launch-volume)
+  on eigenvector normalization. Check the orbit identification by
+  interval Taylor bounds on one twelfth and the contraction matrix
+  in `response.cpp` (§7.1). Limit this check to four point residuals;
+  stop if a tube, contraction domain or final box inclusion fails.
+* [Ding–Shang Theorem 4.1](https://arxiv.org/pdf/1805.03425) needs
+  fixed analytic domains and quantitative nondegeneracy. The existing
+  [suspension contract](scripts/contracts/EightSuspension.lean)
+  uses two return angles and eight launch coordinates; the
+  [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean) gives
+  an ordinary clock readout without these volume or cost bounds.
+
+**Decision.** Give body momentum weight two on the full section.
+Test whether the two symmetries remove mixed action terms, then
+scale spin and fast actions together. Compare a recurrent iterate
+with the Euler top and planar twist on a fixed annulus. A surviving
+coupling, singular twist, lost exactness or nonliftable angle would
+invalidate this route. No stability conclusion from simulations.
+
+**Result.** [R16-tilt](research/R16-tilt.md) derives the spatial
+extension on paper. The [interval certificate](scripts/eight_match.py)
+puts all twelve shooting coordinates strictly in the archived boxes
+after scaling, reversal and relabelling, using M's contraction estimate.
+The zero mixed energy entry preserves the rotational shear at fixed
+energy. The plane and sixth-period symmetries kill the mixed terms
+in the resonant projection. On the scaled sphere the Euler-top
+twist is minus half the sum of the two transverse reciprocal
+differences. Use the in-plane elliptic axis 2. A recurrent iterate
+keeps the map theorem on fixed domains. The [contract](scripts/contracts/EightSuspension.lean)
+checks finite implications and the new dimensions; the chart,
+normalization, KAM, physical estimates and cost are paper arguments.
+
 ## TB-173 · One spectrum for a whole launch cell
 
 **Before implementation, 20 December 2026.** Can a common record
