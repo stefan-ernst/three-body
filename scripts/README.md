@@ -144,7 +144,8 @@ slices. The return tori, compact cover, change of measure and both local
 cost implications in R16-eight are paper inputs.
 [SaddleEnds](contracts/SaddleEnds.lean) checks exponential localization
 and launch width from the differential inequalities for actual
-differences, the normalized inverse and absolute data ambiguity.
+differences, the normalized inverse, absolute data ambiguity,
+exit log and subdate identity.
 The Newtonian bounds, mixed existence and list cost are on paper.
 [SaddleBand](contracts/SaddleBand.lean) checks the launch flag with
 drift, outgoing-face timing error, thickened product area and mean

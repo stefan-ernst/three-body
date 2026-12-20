@@ -108,6 +108,23 @@ unresolved saddle stay? Charge recovery of the terminal coordinate.
   interior readout and the price of absolute subtraction separately.
   No experiment.
 
+**Result and review.** [R17i](research/R17i.md) uses the mixed
+condition to keep the two real exponential factors decaying from
+their respective ends. The running fast phases cost a bounded
+integral after subtraction of the saddle carrier; the external
+actions use a duration weight. The response is computed from a
+normalized linear equation, not by subtracting rounded launches.
+For the given launch there is still a different subtraction.
+One signed log of this difference at the horizon is equivalent
+to the stopped time and state and supplies all earlier stopped
+queries. Absolute precision can cost linear slow duration to
+exit; the overlap bound applies to real enclosures, not arbitrary
+algorithms on binary inputs. On a promised stay, a fixed earlier
+fraction is cheap without that log. The [contract](scripts/contracts/SaddleEnds.lean)
+checks differential estimates, scalar accuracy, overlap, exit
+log and subdate arithmetic. Mixed existence, Newtonian transfer
+and polynomial list evaluation are paper arguments.
+
 ## TB-165 · Resolving and counting the saddle band
 
 **Before formalization, 20 December 2026.** Can we move the R17g

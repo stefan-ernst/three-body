@@ -2,6 +2,7 @@ module
 
 public import ThreeBody.PowerStability
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -137,5 +138,42 @@ theorem ambiguous {u v a b ε : ℝ}
   rw [abs_le] at bd
   rw [abs_le,abs_le]
   constructor <;> constructor <;> linarith
+
+/-- At an exit the reference is still in the inner quarter of the
+box. Thus the negative log of the initial displacement times the
+inverse saddle rate locates exit to within one fixed time constant. -/
+theorem face {r u v δ S : ℝ} (hr : 0 < r) (exit : |u| = r)
+    (ref : |v| ≤ r/4) (width : |exp (l*S)*δ-(u-v)| ≤ |u-v|/6) :
+    δ ≠ 0 ∧ |log (r/|δ|) - l*S| ≤ log 2 := by
+  have low := abs_sub_abs_le_abs_sub u v
+  have high := abs_sub u v
+  have p := abs_sub_abs_le_abs_sub (exp (l*S)*δ) (u-v)
+  have q := abs_sub_abs_le_abs_sub (u-v) (exp (l*S)*δ)
+  rw [abs_sub_comm (u-v)] at q
+  rw [abs_mul,abs_of_pos (exp_pos _)] at p q
+  have a : r/2 ≤ exp (l*S)*|δ| := by linarith
+  have b : exp (l*S)*|δ| ≤ 2*r := by linarith
+  have nz : δ ≠ 0 := by
+    intro h
+    rw [h,abs_zero,mul_zero] at a
+    linarith
+  refine ⟨nz,?_⟩
+  have h := log_le_log (by positivity) a
+  have k := log_le_log (by positivity) b
+  rw [log_div hr.ne' (by norm_num), log_mul (exp_pos _).ne' (abs_ne_zero.mpr nz),
+    log_exp] at h
+  rw [log_mul (exp_pos _).ne' (abs_ne_zero.mpr nz),log_exp,
+    log_mul (by norm_num) hr.ne'] at k
+  rw [log_div hr.ne' (abs_ne_zero.mpr nz),abs_le]
+  constructor <;> linarith
+
+/-- Recover the magnitude in the subdate formula from one log at T.
+The sign is carried separately. -/
+theorem subdate (l T S δ : ℝ) :
+    exp (log (1+exp (l*T)*|δ|) - l*(T-S)) - exp (-(l*(T-S))) =
+      exp (l*S)*|δ| := by
+  rw [sub_eq_add_neg (log _) _,exp_add,exp_log (by positivity)]
+  rw [show l*S = l*T + -(l*(T-S)) by ring,exp_add]
+  ring
 
 end ThreeBody.SaddleEnds

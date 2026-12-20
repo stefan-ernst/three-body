@@ -37,4 +37,16 @@ theorem overlap {u v a b ε l T : ℝ}
     ∃ w : ℝ, |a-w| ≤ ε ∧ |b-w| ≤ ε :=
   ThreeBody.SaddleEnds.ambiguous sec coarse
 
+theorem exit_log {d u v x b l S : ℝ} (hd : 0 < d) (exit : |u| = d)
+    (ref : |v| ≤ d/4)
+    (width : |exp (l*S)*(x-b)-(u-v)| ≤ |u-v|/6) :
+    x ≠ b ∧ |log (d/|x-b|)-l*S| ≤ log 2 := by
+  obtain ⟨nz,h⟩ := ThreeBody.SaddleEnds.face hd exit ref width
+  exact ⟨sub_ne_zero.mp nz,h⟩
+
+theorem earlier (l T S x b : ℝ) :
+    exp (log (1+exp (l*T)*|x-b|) - l*(T-S)) - exp (-(l*(T-S))) =
+      exp (l*S)*|x-b| :=
+  ThreeBody.SaddleEnds.subdate l T S (x-b)
+
 end Review.SaddleEnds
