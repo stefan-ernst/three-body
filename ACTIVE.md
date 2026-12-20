@@ -16,6 +16,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-169 · Distance at a start plus a delay.** [R29](research/R29.md)
+derives polynomial shift width from the block hypotheses on paper.
+The fixed-date hard construction needs exponential width already at
+the first pass, as do fast flybys with the same masses. Can normalized
+encounter gaps distinguish the computation from a single close pass?
+[Lean contract](scripts/contracts/ShiftWidth.lean) ·
+[Comparison](PRIOR_WORK.md#tb-169--reusing-one-orbit-across-time-shifts).
+
 **TB-152 · Fixed physical time windows.** [R22d](research/R22d.md)
 reaches `N^(−9/5)` proximity and signed `exp(c N^(3/10))` prediction
 on paper at `m=6`, for each positive rational mass triple. The proof
