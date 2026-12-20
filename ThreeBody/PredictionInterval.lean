@@ -89,27 +89,28 @@ def Successful (A : Algorithm) (Q : Polynomial ℕ) (μ : ℚ) (C B : ℕ) (y : 
 
 /-- In particular neither `Solves` nor a positive clearance on an
 existing interval is a premise. Two endpoint calls suffice for existence. -/
-theorem interval_of_checks {A : Algorithm} {Q : Polynomial ℕ} {μ : ℚ}
-    {C B : ℕ} {y : Launch} (ok : Successful A Q μ C B y) :
-    Predicts A Q μ (C+1) (1/(C+1)) B y := by
+theorem interval_through {A : Algorithm} {Q : Polynomial ℕ} {μ D : ℚ}
+    {C B : ℕ} {y : Launch} (pos : 0 < D)
+    (ok : ∀ T : ℚ, |T| ≤ D → ∀ p : ℕ, ∃ c,
+      Paid A Q B μ y T p c ∧ (p = 0 → TrialBound C T c)) :
+    Through A Q μ (C+1) (1/(C+1)) B y D := by
   let a := (query μ y 0 0).input
-  let H : ℝ := horizon B
-  have pos : 0 < horizon B := by unfold horizon; positivity
+  let H : ℝ := D
   have hp : 0 < H := by unfold H; exact_mod_cast pos
-  have mem (T : ℚ) (h : |T| ≤ horizon B) : (T:ℝ) ∈ domain a := by
+  have mem (T : ℚ) (h : |T| ≤ D) : (T:ℝ) ∈ domain a := by
     obtain ⟨c,paid,_⟩ := ok T h 0
     obtain ⟨x,v,arc,_⟩ := BlockCheck.sound _ _ paid.1
     exact ⟨x,v,arc⟩
   have left : -H ∈ domain a := by
-    simpa [H] using mem (-(horizon B)) (by rw [abs_neg,abs_of_pos pos])
-  have right := mem (horizon B) (abs_of_pos pos).le
+    simpa [H] using mem (-D) (by rw [abs_neg,abs_of_pos pos])
+  have right := mem D (abs_of_pos pos).le
   have sub : Icc (-H) H ⊆ domain a := (Clip.interval a).out left right
   have zero : 0 ∈ Icc (-H) H := ⟨neg_nonpos.mpr hp.le,hp.le⟩
   obtain ⟨x,v,s,hx,hv⟩ := Clip.maximal (sub zero)
   have sol : Solves a.m (Icc (-H) H) x v :=
     ⟨s.positive,fun t h => s.apart t (sub h),fun t h => s.velocity t (sub h),
       fun t h => s.gravity t (sub h)⟩
-  have arc (T : ℚ) (h : |T| ≤ horizon B) (p : ℕ) :
+  have arc (T : ℚ) (h : |T| ≤ D) (p : ℕ) :
       Arc (query μ y T p).input x v T :=
     restrict_motion s hx hv (prefix_mem (mem T h))
   refine ⟨x,v,sol,hx,hv,?_,?_⟩
@@ -117,7 +118,7 @@ theorem interval_of_checks {A : Algorithm} {Q : Polynomial ℕ} {μ : ℚ}
     have bound : ‖graph (x t) (v t)‖ ≤ (C : ℝ) + 1 := by
       refine real_bound hp sol ?_ t ht
       intro T h
-      have le : |T| ≤ horizon B := by unfold H at h; exact_mod_cast h
+      have le : |T| ≤ D := by unfold H at h; exact_mod_cast h
       obtain ⟨c,paid,small⟩ := ok T le 0
       exact graph_bound paid.1 (small rfl) (arc T le 0)
     constructor
@@ -135,5 +136,10 @@ theorem interval_of_checks {A : Algorithm} {Q : Polynomial ℕ} {μ : ℚ}
     obtain ⟨ex,ev⟩ := uniq _ _ (arc T ht p) _ right_mem_uIcc
     rw [ex,ev] at err
     exact ⟨c,paid,err⟩
+
+theorem interval_of_checks {A : Algorithm} {Q : Polynomial ℕ} {μ : ℚ}
+    {C B : ℕ} {y : Launch} (ok : Successful A Q μ C B y) :
+    Predicts A Q μ (C+1) (1/(C+1)) B y :=
+  interval_through (D := horizon B) (by unfold horizon; positivity) ok
 
 end ThreeBody.PredictionTarget

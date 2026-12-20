@@ -93,6 +93,23 @@ theorem margins {n u : ℕ} (hn : 20*m+10 ≤ n) (hu : (n+1)^2 ≤ 2*u)
       Nat.mul_comm 2, pow_mul]
     exact le_of_eq (by ring)
 
+/-- TB-158. Once the common polynomial has been paid for, the local
+calculations do not need a uniform lower bound on the patch width. -/
+theorem learner_of_promise {n u d box b : ℕ} (hd : d ≤ m)
+    (hn : 20*m+10 ≤ n) (hu : (n+1)^2 ≤ 2*u)
+    (g : ℕ) (hR : 2^box+1 ≤ R) (hR' : R ≤ 2^n)
+    (safe : Safe q.m ((setup n u d box b).step q) R)
+    (motion : Motion (setup n u d box b) q mesh flow R)
+    (hr : 0 ≤ r) (hρ : ρ ≤ clearance m d n)
+    (a : Tubes m d box n r ρ mesh flow G φ)
+    (fit : Promise mesh flow n (4*u) box b b) :
+    let F := data (setup n u d box b) q mesh flow R (loss m n R) g
+    F.Analytic q ∧ F.Variation (slope F) := by
+  obtain ⟨localJ,longJ,zone,stencil,second⟩ := margins hn hu safe.1 hR'
+  exact ⟨analytic (c := setup n u d box b) g a hr hρ hd hn hu (by change 2^box ≤ R; linarith)
+    localJ longJ zone le_rfl safe motion fit,
+    (variation (c := setup n u d box b) g a hr hρ hd hn stencil hR second safe motion).1⟩
+
 /-- Both analytic premises of `Uniform.Horizon` from the same tubes.
 All parameters including the depth, sign, and precision refer to the
 exact query and the same `Setup`. -/
@@ -105,12 +122,11 @@ theorem learner (m d box : ℕ) (hd : d ≤ m) {r : ℝ} (hr : 1/(2:ℝ)^m ≤ r
       2^box+1 ≤ R → R ≤ 2^n → Safe q.m (c.step q) R → Motion c q mesh flow R →
       ∀ ρ ≤ clearance m d n, ∀ (G : Set Z) (φ : ℕ → CZ → CZ),
         Tubes m d box n r ρ mesh flow G φ → F.Analytic q ∧ F.Variation (slope F) := by
-  obtain ⟨Q,dQ,h⟩ := from_tubes m d box hd hr
+  obtain ⟨Q,dQ,h⟩ := Chart.promise m d box hd hr
   refine ⟨Q,dQ,?_⟩
   intro n hn u hu q mesh flow R g c F hR hR' safe motion ρ hρ G φ a
-  obtain ⟨localJ,longJ,zone,stencil,second⟩ := margins hn hu safe.1 hR'
-  exact ⟨h n hn u hu q mesh flow R _ g (by linarith) localJ longJ zone safe motion ρ hρ G φ a,
-    (variation (c := c) g a ((by positivity : (0:ℝ) ≤ 1/2^m).trans hr) hρ hd hn stencil
-      hR second safe motion).1⟩
+  exact learner_of_promise hd hn hu g hR hR' safe motion
+    ((by positivity : (0:ℝ) ≤ 1/2^m).trans hr) hρ a
+    (h n hn (4*u) (by omega) ρ hρ mesh flow G φ a)
 
 end ThreeBody.BlockLearn.Cell

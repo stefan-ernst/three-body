@@ -229,17 +229,18 @@ open Filter
 
 /-- A single machine both on and off the spatial grid. The answer
 can come from either branch, even where a block certificate exists. -/
-def FullGrid : Prop :=
+def FullGridThrough (D : ℕ → ℚ) : Prop :=
   ∃ (e : Engine) (P : ℕ[X]), Guarantees e P ∧
   ∃ μ : ℚ, 0 < μ ∧ ∃ (a : PredictionTarget.Anchor) (η : ℝ), 0 < η ∧
   ∃ Q : ℕ[X], ∀ᶠ B : ℕ in atTop, ∃ G : Finset PredictionTarget.Launch,
     η * (((2:ℕ)^B)^12 : ℕ) ≤ (G.card:ℝ) ∧ ∀ y ∈ G,
     PredictionTarget.embed y ∈ PredictionTarget.box a ∧ PredictionTarget.dyadic B y ∧
-    ∀ T : ℚ, |T| ≤ 2^(B/5) → ∀ p : ℕ,
+    ∀ T : ℚ, |T| ≤ D B → ∀ p : ℕ,
       Answered e (PredictionTarget.query μ y T p)
         (Q.eval (B+(T.num.natAbs.size+T.den.size+1)+p+1))
 
-theorem grid (verified : PredictionTarget.R16c) : FullGrid := by
+theorem grid_through {D : ℕ → ℚ} (verified : PredictionTarget.GridThrough D) :
+    FullGridThrough D := by
   obtain ⟨e,P,h⟩ := universal
   obtain ⟨μ,hm,a,_,η,_,_,pos,_,_,_,Q,ev⟩ := verified
   refine ⟨e,P,h,μ,hm,a,η,pos,P.comp Q,ev.mono fun B hb => ?_⟩
@@ -251,5 +252,9 @@ theorem grid (verified : PredictionTarget.R16c) : FullGrid := by
   refine ⟨inside,dy,fun T ht p => ?_⟩
   obtain ⟨_,paid,_⟩ := dates T ht p
   exact h.transfer paid
+
+def FullGrid : Prop := FullGridThrough PredictionTarget.horizon
+
+theorem grid (verified : PredictionTarget.R16c) : FullGrid := grid_through verified
 
 end ThreeBody.EndpointTensor.Machine

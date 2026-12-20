@@ -16,10 +16,11 @@ accuracy of the answer and the computation needed to obtain it.
   builds a polynomial map before applying it to the launch. The combined
   error in all 18 coordinates is at most `2⁻ᵖ` for any requested precision `p`.
 - **Long-term prediction.** For certain fixed planetary masses, [one
-  algorithm](research/R16-integration.md) works on a positive fraction of
+  algorithm](research/R16-cell-scale.md) works on a positive fraction of
   every sufficiently fine `2⁻ᴮ` grid in a fixed region of initial states.
-  For those launches it handles every rational time `|T| ≤ 2^⌊B/5⌋` in
-  polynomial time in `B`, the bit length of `T` and `p`.
+  For those launches it handles every rational time `|T| ≤ 2^(B−b₀)`
+  for a fixed integer `b₀`. Its running time is polynomial in `B`,
+  the bit length of `T` and `p`.
 
 **Open question:** What properties of the motion make a distant prediction
 efficient, especially when the bodies keep returning to one another?

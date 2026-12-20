@@ -3,6 +3,7 @@ module
 public import SpatialKAM.Assembly
 public import SpatialKAM.SpatialTorsion
 public import ThreeBody.BlockComplete
+public import ThreeBody.CellScaleLearner
 public import ThreeBody.EndpointMachine
 public import ThreeBody.PredictionIntrinsic
 public import ThreeBody.PredictionNodes
@@ -195,6 +196,8 @@ theorem r16c : R16c := of_torsion_limits RPS.Hierarchy.mixed_limits
 
 #print R16c
 #print Predicts
+#print GridThrough
+#print Through
 #print Paid
 #check r16c
 #print axioms r16c
@@ -204,6 +207,28 @@ polynomial time, including the overhead of unsuccessful trials. -/
 theorem full_grid : EndpointTensor.Machine.FullGrid := EndpointTensor.Machine.grid r16c
 
 #print axioms full_grid
+
+/-- TB-158. Inverse-mesh time for the checked first-acceptance machine.
+The physical torus and the grid depth occur only in the proof. -/
+theorem inverse_grid : InverseGrid := by
+  obtain ⟨e,P,impl⟩ := BlockLearn.Binary.Trial.implementation
+  obtain ⟨n⟩ := RPS.Projected.normalization RPS.Hierarchy.mixed_limits
+  obtain ⟨μ,hm,_,S,_,pos,tori⟩ := n.five_tori (cap := 1) zero_lt_one
+  refine grid_through ⟨e,P,impl⟩ hm pos (fun b B => 2^(B-b)) (fun _ _ => by positivity) ?_
+  intro x hx
+  obtain ⟨w,K,phys,⟨θ,rfl⟩,_⟩ := tori x hx
+  exact CellScale.grid_ready hm (physical_turns phys) (fun t => phys.analytic t trivial)
+    phys.rank phys.period phys.fibers (physical_static hm phys) θ
+
+/-- The ordinary-domain machine inherits the same horizon. -/
+theorem full_inverse_grid :
+    ∃ b₀ : ℕ, EndpointTensor.Machine.FullGridThrough (fun B => 2^(B-b₀)) := by
+  obtain ⟨b₀,h⟩ := inverse_grid
+  exact ⟨b₀,EndpointTensor.Machine.grid_through h⟩
+
+#print InverseGrid
+#print axioms inverse_grid
+#print axioms full_inverse_grid
 
 /-- TB-67. Common training budgets for every rational point of a
 positive fraction of closed cells. No input torus or mesh oracle. -/

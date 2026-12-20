@@ -16,12 +16,12 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-153 · Inverse-mesh time.** [R16-cell-scale](research/R16-cell-scale.md)
-proves the signed long maps and common polynomial through `2^(B−b₀)`
-near a physical five-torus. Can the local learner and jet estimates
-use the new restart balls to reach this horizon on the grid?
-[Lean](ThreeBody/CellScalePhysical.lean) · [Contract](scripts/contracts/CellScale.lean) ·
-[Comparison](PRIOR_WORK.md#tb-153--inverse-mesh-cells-and-the-complex-chord).
+**TB-158 · Inverse-mesh time.** [R16-cell-scale](research/R16-cell-scale.md)
+extends the checked binary machine to every signed rational date through
+`2^(B−b₀)` on a positive fraction of each sufficiently fine full grid.
+Can complex physical launch bounds give one certificate per closed cell?
+[Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
+[Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
 
 **TB-160 · One spectrum for all precisions.** [R17c](research/R17c.md)
 uses the exact force to refine a checked coarse spectrum on the whole

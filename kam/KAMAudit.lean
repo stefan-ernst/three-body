@@ -13,7 +13,8 @@ run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let mut required := #[``KAM.Planetary.properlyDegenerateKAM,
     ``SpatialKAM.RPS.Hierarchy.spatial_quartic, ``SpatialKAM.RPS.Hierarchy.five_tori,
-    ``ThreeBody.PredictionTarget.r16c, ``ThreeBody.PredictionTarget.full_grid]
+    ``ThreeBody.PredictionTarget.r16c, ``ThreeBody.PredictionTarget.full_grid,
+    ``ThreeBody.PredictionTarget.inverse_grid, ``ThreeBody.PredictionTarget.full_inverse_grid]
   let mut checked : Nat := 0
   let mut modules : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
