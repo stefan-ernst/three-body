@@ -8,6 +8,7 @@ import ThreeBody.BoxSchedule
 import ThreeBody.BoxTransform
 import ThreeBody.BoxDomain
 import ThreeBody.CappedDate
+import ThreeBody.CellScalePhysical
 import ThreeBody.CellVariation
 import ThreeBody.ChainCertificate
 import ThreeBody.ChainMesh
@@ -1104,6 +1105,13 @@ open ThreeBody
 #print axioms ReturnRows.three_predict
 
 #print PredictionTarget.R16c
+#print axioms PredictionTarget.CellScale.exactStep
+#print axioms PredictionTarget.CellScale.Patches.rephase
+#print axioms PredictionTarget.CellScale.chord
+#print axioms PredictionTarget.CellScale.physical
+#print axioms PredictionTarget.CellScale.inverseMesh
+#print axioms PredictionTarget.CellScale.Result.orbit
+#print axioms PredictionTarget.CellScale.Tubular.stencil
 #print axioms PredictionTarget.Restart.common
 #print axioms PredictionTarget.launch_germ
 #print axioms PredictionTarget.LaunchGerm.disk

@@ -53,7 +53,7 @@ SUITES = {
     "main": MAIN + ["Machine", "Grid", "Endpoints", "Direct", "Discovery", "Rigidity", "ProbeArea",
                     "Returns", "FixedLaunch", "TidalClock", "KickClock", "KickWindow",
                     "SplitClock", "RotationGrid", "Lambert", "Synchronized", "ScalarJet",
-                    "ImplicitGate", "ReturnIdentity", "ScalarGate", "EightSuspension"],
+                    "ImplicitGate", "ReturnIdentity", "ScalarGate", "EightSuspension", "CellScale"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid"],
     "grid": MAIN + ["Grid"],

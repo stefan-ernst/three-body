@@ -16,7 +16,9 @@ open PlanetaryBlocks Metric
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   {f : E → E} {x v w : E} {R M : ℝ}
 
-theorem quadratic_tail (hr : 0 < R) (hm : 0 ≤ M)
+omit [CompleteSpace E] in
+theorem quadratic_tail {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
+    {f : E → F} (hr : 0 < R) (hm : 0 ≤ M)
     (hol : AnalyticOnNhd ℂ f (closedBall x R))
     (bound : ∀ z ∈ closedBall x R, ‖f z‖ ≤ M)
     {q : ℝ} (hq : 0 < q) (half : q ≤ 1/2) (small : ‖v‖ ≤ q*R) :

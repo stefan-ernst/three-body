@@ -52,7 +52,7 @@ private theorem line_mem {v a : E} {r R : ℝ} (room : r * ‖v‖ ≤ R)
 /-- Truncate at order `J` on the normal line based at `P y`. Radius `ρ`
 controls growth on all of `S`; radius two gives accuracy at the required
 points, without requiring `f` to be analytic throughout `S`. -/
-theorem two_radius {S : Set E} {P : E → E} {f : E → ℂ} {D R M ρ : ℝ}
+theorem two_radius_line {S : Set E} {P : E → E} {f : E → ℂ} {D R M ρ : ℝ}
     (hp : AnalyticOnNhd ℂ P S) (disp : ∀ y ∈ S, ‖y - P y‖ ≤ D)
     (hf : ∀ y ∈ S, AnalyticOnNhd ℂ f (closedBall (P y) R))
     (bound : ∀ y ∈ S, ∀ u ∈ closedBall (P y) R, ‖f u‖ ≤ M)
@@ -60,7 +60,9 @@ theorem two_radius {S : Set E} {P : E → E} {f : E → ℂ} {D R M ρ : ℝ}
     (J : ℕ) :
     ∃ U : E → ℂ, AnalyticOnNhd ℂ U S ∧
       (∀ y ∈ S, ‖U y‖ ≤ J * (M / ρ^J)) ∧
-      ∀ y ∈ S, 2 * ‖y - P y‖ ≤ R → ‖U y - f y‖ ≤ 2*M / 2^J := by
+      ∀ y ∈ S, DiffContOnCl ℂ (fun t : ℂ => f (P y + t • (y-P y))) (ball 0 2) →
+        (∀ t ∈ sphere (0:ℂ) 2, ‖f (P y + t • (y-P y))‖ ≤ M) →
+        ‖U y - f y‖ ≤ 2*M / 2^J := by
   let A := fun (n : ℕ) (y : E) => coeff (fun t : ℂ => f (P y + t • (y - P y))) n
   refine ⟨fun y => ∑ n ∈ Finset.range J, A n y, ?_, ?_, ?_⟩
   · apply Finset.analyticOnNhd_fun_sum
@@ -70,10 +72,20 @@ theorem two_radius {S : Set E} {P : E → E} {f : E → ℂ} {D R M ρ : ℝ}
     have small := (mul_le_mul_of_nonneg_left (disp y hy) hρ.le).trans room
     exact chart_bound hρ hρ' hm (line_hol (hf y hy) small)
       (fun _ ht => bound y hy _ (line_mem small (sphere_subset_closedBall ht))) J
-  · intro y hy large
-    -- With the displacement known, use the constant retraction onto this center.
-    exact Recenter.normal_tail (P := fun _ => P y) (x := y) (y := y) (z := P y)
-      (L := 0) (δ := 0) (ρ := ‖y - P y‖) le_rfl rfl (by simp) (by simp) le_rfl
-      (by simpa using large) (fun _ hv => line_hol (hf y hy) hv) (bound y hy) J
+  · intro y _ hol bd
+    simpa [A] using normal_tail hol bd J
+
+theorem two_radius {S : Set E} {P : E → E} {f : E → ℂ} {D R M ρ : ℝ}
+    (hp : AnalyticOnNhd ℂ P S) (disp : ∀ y ∈ S, ‖y - P y‖ ≤ D)
+    (hf : ∀ y ∈ S, AnalyticOnNhd ℂ f (closedBall (P y) R))
+    (bound : ∀ y ∈ S, ∀ u ∈ closedBall (P y) R, ‖f u‖ ≤ M)
+    (hρ : 0 < ρ) (hρ' : ρ ≤ 1) (room : ρ * D ≤ R) (hm : 0 ≤ M) (hr : 0 < R)
+    (J : ℕ) :
+    ∃ U : E → ℂ, AnalyticOnNhd ℂ U S ∧
+      (∀ y ∈ S, ‖U y‖ ≤ J * (M / ρ^J)) ∧
+      ∀ y ∈ S, 2 * ‖y - P y‖ ≤ R → ‖U y - f y‖ ≤ 2*M / 2^J := by
+  obtain ⟨U,h,b,t⟩ := two_radius_line hp disp hf bound hρ hρ' room hm hr J
+  exact ⟨U,h,b,fun y hy large => t y hy (line_hol (hf y hy) large)
+    (fun _ ht => bound y hy _ (line_mem large (sphere_subset_closedBall ht)))⟩
 
 end ThreeBody.Chart

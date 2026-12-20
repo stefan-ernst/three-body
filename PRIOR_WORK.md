@@ -125,6 +125,55 @@ and measure/grid transfer. The KAM input and its continuation, full
 physical and analytic estimates, and prediction cost are paper steps.
 This does not enlarge the proven spatial grid of TB-73.
 
+## TB-153 · Inverse-mesh cells and the complex chord
+
+**Before implementation, 20 December 2026.** Does a physical displacement
+of order `1/L` suffice for the signed long maps and common polynomial
+through `L` cells, despite independent reciprocal perturbations?
+
+* [Figueras–Haro Prop. 2.9](https://arxiv.org/abs/2304.10205) reduces
+  the linearization at an invariant torus to triangular form. It does
+  not control the nonlinear offset row. [TB-73, versions 4–6](research/R16-integration.md)
+  proves conservation as a germ, but uses only a derivative row and
+  cubic initial width. [TB-98](ThreeBody/ReturnRows.lean) already
+  continues the exact row for carrier charts; its [width induction](ThreeBody/ReturnWidth.lean)
+  is for a different initial budget. Use the R16c `Atlas` and `Flag.step`
+  at the current slide. [ReturnCenter](ThreeBody/ReturnCenter.lean)
+  has the exact mass-center update on a real signed arc.
+* [R16-P](research/R16-P.md) uses an ambient ball both to bound
+  coefficients and to contain the accuracy disk. [PlanetaryBlocks.normal_tail](ThreeBody/PlanetaryBlocks.lean)
+  only needs a scalar disk. [R16-learn §§1,8](research/R16-learn.md)
+  requires independent starts, enlarged by `J+1`, and every subinterval;
+  a result only for graph perturbations or the initial phase won't do.
+* The [pin `dcfa48c`](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives a clock and disk tail for an individual orbit.
+  [TaylorIntegration.jl stabilitymatrix!](https://github.com/PerezHz/TaylorIntegration.jl/blob/9f64c6a057096f74dff2df40d5aa94deeb6d3fc9/src/lyapunovspectrum.jl)
+  propagates variational data by integration. Neither supplies a
+  uniform signed restart disk or a degree and height guarantee.
+
+**Derivation and falsifiers.** Continue the calibrated equality, then
+sum `5C(ε/L)²` per step. Center the current complex layer and use a
+real analytic phase readout, extended by identity, to track a real
+phase. Do not assume the frame inverse is real. Subtract the two
+quadratic Taylor remainders of the offset at chord parameters `λ`
+and `1`. Keep separate tracking and restart budgets, the small
+coefficient disk and the existing gluing costs. A required first-order
+offset, loss of the uniform retraction margin, or failure on the
+enlarged learner zones would break this route. No orbit experiments.
+
+**Result.** [R16-cell-scale v1](research/R16-cell-scale.md) proves
+the implication from the physical torus hypotheses in Lean. The real
+tracking comparison is with a rephased, centered layer. The independent
+radius is `2^−m/L²`; the coefficient disk is `2^−m/L³`; only the
+accuracy line has parameter radius two. This extends the long-map
+and polynomial estimates of TB-73, using its physical frame, for both
+signs through `2^(B−b₀)` in physical time. The enlarged `J+1` zones
+and launch stencils fit. The [contract](scripts/contracts/CellScale.lean)
+checks Newtonian motion, the lifted restarts and one polynomial per
+duration. The machine schedule, grid and all-real certificate at the
+new horizon are separate questions. Neither the linear reduction nor
+an individual variational integration supplies this uniform implication.
+
 ## TB-145 · Scalar nonlinear gates and generic mass ratios
 
 **Before implementation, 20 December 2026.** Can first-order scalar

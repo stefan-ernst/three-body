@@ -94,13 +94,19 @@ def cost (m c w t : ℕ) := weightCost m c w t + degree m t + height m c t
 
 /-- TB-98. The constants in the approximation budget grow only
 polynomially in the inverse width, even on a changing atlas. -/
-theorem common_at {m d n R c : ℕ} {r : ℝ} (hr : 1/(2:ℝ)^m ≤ r)
+theorem common_on {m n R c : ℕ} {r : ℝ} (hr : 1/(2:ℝ)^m ≤ r)
     (hR : 0 < R) (width : 1/(R:ℝ) ≤ r)
-    (hc : Real.exp (2 * Fintype.card ι) ≤ (2:ℝ)^c) (hn : 20*m+10 ≤ n) (s : ℕ)
-    {G : Set (ι → ℝ)} {f : (ι → ℂ) → ℂ} (a : Atlas m d n r G f) :
+    (hc : Real.exp (2 * Fintype.card ι) ≤ (2:ℝ)^c) (s : ℕ)
+    {G S : Set (ι → ℝ)} {f : (ι → ℂ) → ℂ}
+    (inside : ∀ z ∈ G, ‖z‖ ≤ 1/2)
+    (point : ∀ x ∈ S, ‖x‖ ≤ 1 ∧ |(f (embed x)).re| ≤ 2^m)
+    (cover : ∀ x ∈ S, ∃ z ∈ G, ‖x-z‖ ≤ r/4)
+    (patch : ∀ z ∈ G, ∃ U : (ι → ℂ) → ℂ, AnalyticOnNhd ℂ U (closedBall (embed z) (2*r)) ∧
+      (∀ u ∈ closedBall (embed z) (2*r), ‖U u‖ ≤ 2^growth m (n+s)) ∧
+      ∀ x ∈ S, ‖x-z‖ ≤ r → ‖U (embed x) - f (embed x)‖ ≤ 1/2^(4*(n+s)+2)) :
     let B := cost m (c*R) (localization (Fintype.card ι) R) (n+s)
     ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ B ∧ mass p ≤ 2^B ∧
-        ∀ x ∈ required G n, |eval x p - (f (embed x)).re| ≤ 1/2^(4*s) := by
+        ∀ x ∈ S, |eval x p - (f (embed x)).re| ≤ 1/2^(4*s) := by
   classical
   have pos := lt_of_lt_of_le (by positivity) hr
   have inv : r⁻¹ ≤ (R:ℝ) := (inv_le_comm₀ pos (by positivity)).mpr (by rwa [one_div] at width)
@@ -118,11 +124,11 @@ theorem common_at {m d n R c : ℕ} {r : ℝ} (hr : 1/(2:ℝ)^m ≤ r)
   let t := n+s
   have local_fit (z) (hz : z ∈ G) :
       ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ degree m t ∧ mass p ≤ (2:ℝ)^height m C t ∧
-        ∀ x ∈ required G n, ‖x-z‖ ≤ r →
+         ∀ x ∈ S, ‖x-z‖ ≤ r →
           |eval x p - (f (embed x)).re| ≤ 1/2^(4*t+1) := by
-    obtain ⟨U,hu,bu,tail⟩ := a.truncate hn hr s hz
+    obtain ⟨U,hu,bu,tail⟩ := patch z hz
     obtain ⟨p,dp,mp,fit⟩ := ac (growth m t) (degree m t) z U
-      ((a.inside z hz).trans (by norm_num)) hu bu
+      ((inside z hz).trans (by norm_num)) hu bu
     refine ⟨p,dp,mp,?_⟩
     intro x hx h
     have e := (fit x h).trans_eq (tail_cost (growth m t) t)
@@ -135,10 +141,6 @@ theorem common_at {m d n R c : ℕ} {r : ℝ} (hr : 1/(2:ℝ)^m ≤ r)
     field_simp
     ring
   obtain ⟨α,fin,node,v,dv,mv,hv⟩ := wc (height m C t + 4*t + 2)
-  have point := fun x hx => a.bounded hn hr (x := x) hx
-  have cover : ∀ x ∈ required G n, ∃ z ∈ G, ‖x-z‖ ≤ r/4 := by
-    rintro x ⟨z,hz,h⟩
-    exact ⟨z,hz,h.trans (chart_room (d := d) hn hr).1⟩
   obtain ⟨p,dp,mp,fit⟩ := glue pos (fun x hx => (point x hx).1)
     (F := fun x => (f (embed x)).re)
     (fun x hx => (point x hx).2.trans (pow_le_pow_right₀ (by norm_num) (height_ge m C t)))
@@ -148,6 +150,18 @@ theorem common_at {m d n R c : ℕ} {r : ℝ} (hr : 1/(2:ℝ)^m ≤ r)
   · exact pow_le_pow_right₀ (by norm_num) (Nat.add_le_add_right (Nat.le_add_right _ _) _)
   · exact one_div_le_one_div_of_le (by positivity)
       (pow_le_pow_right₀ (by norm_num) (by unfold t; omega))
+
+theorem common_at {m d n R c : ℕ} {r : ℝ} (hr : 1/(2:ℝ)^m ≤ r)
+    (hR : 0 < R) (width : 1/(R:ℝ) ≤ r)
+    (hc : Real.exp (2 * Fintype.card ι) ≤ (2:ℝ)^c) (hn : 20*m+10 ≤ n) (s : ℕ)
+    {G : Set (ι → ℝ)} {f : (ι → ℂ) → ℂ} (a : Atlas m d n r G f) :
+    let B := cost m (c*R) (localization (Fintype.card ι) R) (n+s)
+    ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ B ∧ mass p ≤ 2^B ∧
+        ∀ x ∈ required G n, |eval x p - (f (embed x)).re| ≤ 1/2^(4*s) := by
+  refine common_on hr hR width hc s a.inside (fun _ hx => a.bounded hn hr hx) ?_
+    (fun _ hz => a.truncate hn hr s hz)
+  rintro x ⟨z,hz,h⟩
+  exact ⟨z,hz,h.trans (chart_room (d := d) hn hr).1⟩
 
 /-- Uniform scalar common-polynomial theorem. The polynomial budget
 precedes the graph and flow; the approximant follows them and is

@@ -22,9 +22,10 @@ theorem center_step (turn : Turns μ K w) (safe : Cell.Safe (masses μ) h (2^k+1
   simp only [Nat.cast_one,one_mul,zero_smul,add_zero] at eq
   exact (step_real _).trans (congrArg Chart.embed eq)
 
-theorem Atlas.last (a : Atlas μ K J D P ρ) (turn : Turns μ K w) (cal : Calibrated μ K P)
+theorem Atlas.frozenGerm (a : Atlas μ K J D P ρ) (turn : Turns μ K w) (cal : Calibrated μ K P)
     (safe : Cell.Safe (masses μ) h (2^k+1)) (bd : ∀ t, ‖reference μ (K t)‖ < 2^k) (t) :
-    ∀ᶠ x in 𝓝 (0:Frame), ∀ u, (fderiv ℂ (transition μ w D P h t) x u).2.2 = u.2.2 := by
+    AnalyticAt ℂ (transition μ w D P h t) 0 ∧
+    (fun x => (transition μ w D P h t x).2.2) =ᶠ[𝓝 0] fun x => x.2.2 := by
   let S := complexStep (masses μ) h
   let t' := t+(h:ℝ) • w
   let U := transition μ w D P h t
@@ -50,6 +51,12 @@ theorem Atlas.last (a : Atlas μ K J D P ρ) (turn : Turns μ K w) (cal : Calibr
     change (P t' (S (D t x))).2.2 = x.2.2
     change bias (S (D t x)) = bias (D t x) at same
     rw [after,same,← before,a.left _ _ (mem_closedBall_zero_iff.mp hx)]
+  exact ⟨hol,eq⟩
+
+theorem Atlas.last (a : Atlas μ K J D P ρ) (turn : Turns μ K w) (cal : Calibrated μ K P)
+    (safe : Cell.Safe (masses μ) h (2^k+1)) (bd : ∀ t, ‖reference μ (K t)‖ < 2^k) (t) :
+    ∀ᶠ x in 𝓝 (0:Frame), ∀ u, (fderiv ℂ (transition μ w D P h t) x u).2.2 = u.2.2 := by
+  obtain ⟨hol,eq⟩ := a.frozenGerm turn cal safe bd t
   filter_upwards [hol.eventually_analyticAt,eq.eventuallyEq_nhds] with x hx he
   have d := hx.differentiableAt.hasFDerivAt.snd.snd
   have id := (hasFDerivAt_id (𝕜 := ℂ) x).snd.snd

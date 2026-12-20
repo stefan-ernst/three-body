@@ -28,7 +28,11 @@ after testing. A failure stops the push. To run all suites while editing:
 python3 scripts/regression.py
 ```
 
-The main suite includes `Grid`, [Returns](contracts/Returns.lean)
+The main suite includes [CellScale](contracts/CellScale.lean), which
+checks the inverse-mesh implication from Cartesian torus motion to the
+ordinary signed orbit, independent complex restart balls, enlarged
+learner zones and a common polynomial per duration. It also includes
+`Grid`, [Returns](contracts/Returns.lean)
 and [Endpoints](contracts/Endpoints.lean). The return contracts cover
 ordered products, the finite mesh bound, signed physical acceptance
 and termination of the separate rational endpoint search on tori.

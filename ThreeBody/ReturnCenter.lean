@@ -76,7 +76,7 @@ private theorem still {g : ℝ → V3} (d : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt 
       simp) ht (left_mem_Icc.mpr zero_le_one)
   exact b
 
-private theorem center_arc {R : ℝ} {w : Z} (arc : Cell.Arc p h R z w) :
+theorem center_arc {R : ℝ} {w : Z} (arc : Cell.Arc p h R z w) :
     total p true w = total p true z ∧
     total p false w = total p false z + (h:ℝ) • total p true z := by
   obtain ⟨a,rfl,rfl,d⟩ := arc
