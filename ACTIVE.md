@@ -16,18 +16,41 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-156 · Closed inverse-mesh cells.** [R16e-cell-scale](research/R16e-cell-scale.md)
+gives one checked record per cell and precision through `2^(B−b₀)`
+on paper. Lean proves selection, ordinary bounds and training with
+complex radius `2^129`. The [priced contract](scripts/contracts/ClosedCells.lean)
+still requires the collected estimates transfer and two binary bodies.
+[Comparison](PRIOR_WORK.md#tb-156--one-inverse-mesh-record-for-a-closed-cell).
+
+**TB-148 · Arbitrarily close encounters.** [R16-close](research/R16-close.md)
+gives polynomial promise prediction on paper for a positive spatial
+volume with inner gap at least `c/H²` through each horizon `H≥1`
+but infimum zero. Can [R16-close-V](research/R16-close.md#7-what-an-independent-ordinary-check-costs)
+exclude earlier collisions without checking every cell?
+[Lean reductions](ThreeBody/BinaryClearance.lean) ·
+[Comparison](PRIOR_WORK.md#tb-148--predicting-through-arbitrarily-small-binary-gaps).
+
 **TB-158 · Inverse-mesh time.** [R16-cell-scale](research/R16-cell-scale.md)
 extends the checked binary machine to every signed rational date through
 `2^(B−b₀)` on a positive fraction of each sufficiently fine full grid.
-Can complex physical launch bounds give one certificate per closed cell?
+This theorem covers individual rational queries.
 [Lean](kam/Prediction.lean) · [Contract](scripts/contracts/VerifiedGrid.lean) ·
 [Comparison](PRIOR_WORK.md#tb-158--binary-prediction-at-inverse-mesh-time).
+
+**TB-162 · Spatial triangles.** [R17e](research/R17e.md) handles
+the radial/vertical 1:1 on open launch cones with nonzero quartic
+splitting. On paper the horizon is `exp(a/√e)` on a mass conic and
+`exp(a e^(−1/4))` for a dense set of fixed rational stable triples.
+What replaces the slow divisor estimate near zero splitting?
+[Lean estimates](ThreeBody/TriangleSpectrum.lean) ·
+[Comparison](PRIOR_WORK.md#tb-162--the-radial-and-vertical-resonance-at-a-rotating-triangle).
 
 **TB-161 · Clocks from the force.** [R17d](research/R17d.md) derives
 all-precision interval lists on paper through `exp(a/e)` at small
 isosceles deviations `e`, including equal masses. No orbit fit or
-torus is supplied. Can the [elliptic criterion](research/R17d.md#7-what-transfers-beyond-this-symmetry)
-handle the resonances of a spatial rotation reduction?
+torus is supplied. See R17e for a resonant extension of the
+[elliptic criterion](research/R17d.md#7-what-transfers-beyond-this-symmetry).
 [Lean estimates](ThreeBody/KickSpectrum.lean) ·
 [Comparison](PRIOR_WORK.md#tb-161--a-launch-jet-instead-of-a-nearby-torus).
 

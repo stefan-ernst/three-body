@@ -77,6 +77,56 @@ arguments. The independent [contract](scripts/contracts/ClosedCells.lean)
 retains them in the priced conclusion. This does not close TB-109,
 the R19b phase-variation question or the fixed-real oscillation gate.
 
+## TB-162 · The radial and vertical resonance at a rotating triangle
+
+**Before formalization, 20 December 2026.** Can we obtain an open
+set of spatial launches for the force-derived representation in
+[R17d](research/R17d.md), despite the exact radial/vertical 1:1?
+
+* [Çiftçi et al. §§3–4, (24)–(28), (59)–(85)](https://arxiv.org/abs/1211.5752)
+  reduce by rotations on the noncollinear chart. [Yu §5, (5.32)](https://arxiv.org/abs/1911.12269)
+  treats the planar spectrum and Birkhoff form. The fourth oscillator
+  matters here. [Chenciner–Féjoz §§3,8](https://www.ceremade.dauphine.fr/~fejoz/Articles/flow.pdf)
+  use TRIP or Maple at equal masses (unstable planar directions).
+  Their appendix gives periodic vertical variations for arbitrary
+  masses. Use this identity, not the equal-mass coefficients.
+* Compare the [spatial restricted Hamiltonian (1.1)–(1.4)](https://doi.org/10.1134/S156035472002001X).
+  Test detuning at zero third mass, then continue the **vector field**
+  in unweighted coordinates to positive mass. A singular limiting
+  canonical normalization would invalidate this step.
+* [Giorgilli et al. Thm 5.5](https://web.mat.upc.edu/amadeu.delshams/articles/GiorgilliDFGS87.pdf)
+  control a resonant remainder; the resonant dynamics can still move.
+  [Gallavotti §3 (3.7)–(3.16)](https://ipparco.roma1.infn.it/pagine/deposito/1980-1993/houches84.pdf)
+  gives the Hamilton–Jacobi recursion. We need a finite cutoff and
+  all phases at a specified launch, not convergence to an invariant
+  torus. [Circular](ThreeBody/Circular.lean) and the
+  [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  give the exact circle and general series respectively, and
+  [kickclock](cmd/kickclock/main.go) uses a different symmetry.
+* **Decision.** Test quartic exchange against the full vertical
+  monodromy. On a compact set of directions with nonzero quartic
+  splitting, try to bound the Hamilton–Jacobi gradient multiplier
+  by `O(e⁻²)` including slow labels. Check the differentiated map in
+  scaled Cartesian variables by R17c. Charge inversion, orientation
+  primitives and corrections below the normal-form error. Keep the
+  planar mass invariant `65/4356` fixed on a rational conic so the
+  fast divisor uses just four conjugates. Test the restricted
+  splitting from the constant and second harmonic horizontal response.
+
+**Result.** [R17e](research/R17e.md) uses the identity return on
+both vertical axes to eliminate the quartic exchange term. The
+restricted vertical shift `−9b/(48+27b)` per squared height amplitude
+is nonzero, and the resonant difference persists at positive mass.
+On open cones with four active modes and a nonzero quartic split,
+the paper construction reaches `exp(a/√e)` along the stated mass
+conic, `exp(a e^(−1/4))` for a dense set of fixed rational stable
+triples. The finite Hamilton–Jacobi gradient estimate covers the
+slow multiples. No all-time conjugacy or measure-theoretic selection
+of a torus is needed. [Lean](ThreeBody/TriangleSpectrum.lean)
+checks the algebra and scalar bounds; the analytic argument, mass
+transfer and bit cost remain on paper. Uniformity at a vanishing
+quartic split is open.
+
 ## TB-158 · Binary prediction at inverse-mesh time
 
 **Before implementation, 20 December 2026.** Can the *same* first-hit
@@ -263,6 +313,62 @@ energy implication and the signed factorization. The [contract](scripts/contract
 does not supply the physical construction or its bit bound. R16d
 retains a larger precision range at long dates. On R17a the second
 route covers the remaining precisions by paying for full-window moments.
+
+## TB-148 · Predicting through arbitrarily small binary gaps
+
+**Before formalization, 20 December 2026.** Can the R16 construction
+give all-date prediction on a positive spatial volume without a fixed
+minimum distance? What would additionally certify the ordinary prefix?
+
+* [Zhao, Theorem 1.1 and §§3, 4.2, 6–7](https://arxiv.org/pdf/1308.2484)
+  ([published version](https://doi.org/10.1002/cpa.21539)) gives
+  positive-measure almost-collision motion. Use the construction:
+  analytic Diophantine reduced four-tori, the axial extension (possibly
+  resonant) and the KS circle **quotient**. Take unequal inner masses:
+  Lemma 7.2 uses octupole dependence and Appendix A's odd mass factor
+  vanishes at equality. Lemma 7.4 excludes exact hits a.e.; it does
+  not bound the closest passage. On a transverse torus a normal
+  radius `s` costs `O(s³)` in phase volume and `O(H/s)` samples.
+  Independently check the physical measure by using the energy shell
+  thickness in inner momentum and Lipschitz control of `r^(3/2)`.
+* Pin `dcfa48c`: [SpaceHopf](foundation/three-body-lean/ThreeBody/SpaceHopf.lean),
+  [SpaceOrbit](foundation/three-body-lean/ThreeBody/SpaceOrbit.lean)
+  and [SpaceSection](foundation/three-body-lean/ThreeBody/SpaceSection.lean)
+  prove the norm, fibre and section identities. The
+  [interval implementation](foundation/three-body-lean/checks/src/spatial_regularized.py)
+  uses a 17-coordinate KS chart and finite steps. Its time variable
+  grows; remove the clock and integrate it as a prefix. The pin's
+  [AT2](foundation/three-body-lean/docs/drafts/forecast_probability.md)
+  and [arithmetic](foundation/three-body-lean/checks/src/flux_budget.py)
+  concern small **system size**, allowing a tight binary. They do not
+  give the required inner-gap tail.
+* [R8](research/R8.md) prices explicit velocity bits for fixed rational
+  data. [R16e §7](research/R16e.md#7-fixed-real-launches-with-dyadic-oracles)
+  charges input uncertainty on separated physical tori. [R20i](research/R20i.md)
+  checks the full ordinary segment for rational queries; its general
+  cap depends on the date. Use [R16a §§2–6](research/R16a.md) on
+  polynomial circle invariants, with the initial energy as a constant
+  coordinate, and the [R16-eight](research/R16-eight.md) interval
+  allowance. Check axial reconstruction, ambient variations, clock
+  search and final division before claiming a promise result. Positive
+  endpoints alone cannot certify absence of earlier collisions.
+* For the separate cell scan, use the classical Hermite signature
+  test. [Nathanson, Lemma 1 and Theorem 1](https://arxiv.org/pdf/1911.01745)
+  gives the interpolation and power-sum argument for real-rootedness.
+  Count signs instead, so repeated real zeros are detected as well.
+  The test prices one address; it does not compress the all-address test.
+
+**Result.** [R16-close](research/R16-close.md) obtains a signed
+physical hit tail `O(ρ^(5/2)+Hρ)` and one inverse-square floor in both
+clocks on a positive-volume family. On paper the KS quotient gives a
+bounded 25-variable polynomial system, with at most quadratic transport
+growth including the energy probe. Clock prefix sums and one interval
+division give polynomial launch-only promise prediction. The separate
+ordinary test pays a linear number of cells in `1+|T|`; eliminating that
+factor is R16-close-V. [Lean](ThreeBody/BinaryClearance.lean) checks
+the sampling, measure, two-clock and readout implications under their
+explicit inputs. It does not prove Zhao's theorem, the Newtonian volume
+inputs or the bit algorithm.
 
 ## TB-150 · From the figure eight to physical launch volume
 

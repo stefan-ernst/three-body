@@ -1,5 +1,6 @@
 module
 
+import ThreeBody.BinaryClearance
 import ThreeBody.BitBlocks
 import ThreeBody.BlockStart
 import ThreeBody.BlockReplay
@@ -150,6 +151,7 @@ import ThreeBody.LockedClock
 import ThreeBody.KickWindow
 import ThreeBody.KickDrift
 import ThreeBody.KickSpectrum
+import ThreeBody.TriangleSpectrum
 import ThreeBody.KickClock
 import ThreeBody.SplitClock
 import ThreeBody.TorusBlocks
@@ -202,6 +204,13 @@ open ThreeBody
 #print axioms KickSpectrum.transport
 #print axioms KickSpectrum.adjoint
 #print axioms KickSpectrum.clock
+#print axioms TriangleSpectrum.conic
+#print axioms TriangleSpectrum.exchange
+#print axioms TriangleSpectrum.projection
+#print axioms TriangleSpectrum.fast
+#print axioms TriangleSpectrum.moved
+#print axioms TriangleSpectrum.slow
+#print axioms TriangleSpectrum.hj
 #print axioms Kick.forced_law
 #print axioms Kick.normalize
 #print axioms Kick.azimuth
@@ -1318,6 +1327,11 @@ end
 #print axioms PlanetaryBlocks.coefficient
 #print axioms PlanetaryBlocks.chart_bound
 #print axioms PlanetaryBlocks.normal_tail
+#print axioms BinaryClearance.hit
+#print axioms BinaryClearance.clearance
+#print axioms BinaryClearance.both
+#print axioms BinaryClearance.probe
+#print axioms BinaryClearance.velocity
 #print axioms EightSuspension.straighten
 #print axioms EightSuspension.no_period
 #print axioms EightSuspension.uniform

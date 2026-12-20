@@ -28,10 +28,14 @@ after testing. A failure stops the push. To run all suites while editing:
 python3 scripts/regression.py
 ```
 
-The main suite includes [CellScale](contracts/CellScale.lean), which
+The main suite includes [BinaryClearance](contracts/BinaryClearance.lean):
+the continuous-time tube tail, an inverse-square floor in both clocks,
+two-probe clock comparison and the velocity division bound. The volume
+and speed inputs, regularized dynamics and prediction algorithm are on paper.
+The [CellScale contract](contracts/CellScale.lean)
 checks the inverse-mesh implication from Cartesian torus motion to the
 ordinary signed orbit, independent complex restart balls, enlarged
-learner zones and a common polynomial per duration. It also includes
+learner zones and a common polynomial per duration. The suite also includes
 `Grid`, [Returns](contracts/Returns.lean)
 and [Endpoints](contracts/Endpoints.lean). The return contracts cover
 ordered products, the finite mesh bound, signed physical acceptance
@@ -120,6 +124,11 @@ physical-time and angle change, nonperiodicity from finite fibres, and
 selection of one launch budget and grid fraction from positive section
 slices. The return tori, compact cover, change of measure and both local
 cost implications in R16-eight are paper inputs.
+[TriangleSpectrum](contracts/TriangleSpectrum.lean) checks the mass
+conic, two-axis cancellation, restricted frequency shift from the
+forced equations, fast and slow gradient multipliers, and the scalar
+Hamilton–Jacobi induction. The monodromy argument, positive-mass
+continuation, analytic construction and cost are on paper.
 [KickWindow](contracts/KickWindow.lean) checks the isosceles energy
 shell, rotation defect, slow-time bounds from opposite mode equations,
 exact low jets from a degree bound on discarded terms, rounded matrix
