@@ -62,11 +62,21 @@ def main():
     if not any(Path(".lake").glob("lean-pool-*/LeanPool/FixedSunPlanetaryKAM")):
         sys.exit("Run sh kam/fetch.sh before checking the spatial KAM proof.")
 
-    run("go", "test", "./...")
-    run(sys.executable, "scripts/audit_lean.py", "--claims", "main")
-    run(sys.executable, "../scripts/audit_lean.py", "--claims", "foundation", cwd="foundation")
-    run(sys.executable, "scripts/audit_lean.py", "--lakefile", "lakefile.kam.toml",
-        "--root", "kam", "--claims", "kam")
+    # Hold one lock across the entire run, including Lean-backed Go tests.
+    # Standalone audit commands acquire the same lock at their CLI boundary.
+    import audit_lean
+    from lean_workspace import audit_lock
+
+    with audit_lock():
+        run("go", "test", "./...")
+        audit_lean.main(["--claims", "main"])
+        root = Path.cwd()
+        try:
+            os.chdir("foundation")
+            audit_lean.main(["--claims", "foundation"])
+        finally:
+            os.chdir(root)
+        audit_lean.main(["--lakefile", "lakefile.kam.toml", "--root", "kam", "--claims", "kam"])
     print(f"Regression checks passed for {head[:12]}.")
 
 

@@ -20,6 +20,20 @@ after testing. A failure stops the push.
 
 ## Manual Lean checks
 
+For development, ask Lake to check the main contracts and their imports:
+
+```sh
+python3 scripts/audit_lean.py --claims main --contracts-only
+```
+
+The first run builds the selected contracts. Later runs use Lake's import
+traces to rebuild affected contracts, including dependents of a changed
+definition. This works for uncommitted edits without guessing a Git base.
+Use `--claims core` for just the Cartesian equations and ordinary interval.
+`--contracts-only` still scans sources but omits executable builds and the
+project-wide axiom audit. Use it with the foundation or KAM command below
+without `--review` to work on those contracts.
+
 To run the full suite, including Go tests, the root Lean build, `Play.lean`,
 the dependency audit, contracts, foundation and KAM checks, use the pinned
 Lean toolchain and prepare the sources once per worktree:
@@ -29,6 +43,37 @@ git submodule update --init foundation/three-body-lean
 sh kam/fetch.sh
 python3 scripts/regression.py
 ```
+
+The manual commands share a lock across linked Git worktrees. Lake uses
+`LEAN_NUM_THREADS=3` unless already set. An audit extends the selected
+Lake configuration in `.lake/audit/` and builds entry points, contracts
+and axiom checks as ordinary Lake targets. Contract elaboration still
+treats Lean warnings as errors. The generated axiom checks use plain
+imports so private proofs are dependencies too. Cached results are local
+to the evaluated worktree. The console summarizes Lake output; the full
+logs, including replayed `#print` messages, are in `.lake/audit/` in each
+workspace. `--review` and `--extra` always run their reports afresh.
+
+**Sharing Mathlib.** Once per clone and set of pins, from a prepared root
+with clean dependencies and a populated Mathlib cache, run:
+
+```sh
+python3 scripts/lean_workspace.py
+```
+
+This copies external Git packages and their build artifacts once into
+`lean-packages/` in the common Git directory (copy-on-write where supported).
+Manual audits in linked worktrees automatically use this snapshot via Lake
+`--packages` when the toolchain and package pins match. They check the
+revisions and clean status before use. A different key uses local packages
+until seeded. The foundation submodule, LeanPool, project outputs and
+ordinary `lake` commands stay local. To stop sharing, remove the printed
+snapshot directory when no audits are running. Don't run `lake update`
+inside the snapshot.
+
+Run `python3 scripts/test_audit.py` to check the pipeline on a temporary
+Lean project, including invalidation, rejection of private dependencies,
+warnings, statement review, worktree locking and snapshot isolation.
 
 The main suite checks [TidalTilt](contracts/TidalTilt.lean): the physical
 oscillator, signed invariant and unavoidable loss for a form depending
