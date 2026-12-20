@@ -85,6 +85,53 @@ nor the pin's coupled recurrence is excluded. The PV construction,
 physical return and mass transfer remain paper proofs. No conclusion
 for specified algebraic unequal triples or cost of evaluation.
 
+## TB-146 · Two competing endpoint libraries
+
+**Before implementation, 20 December 2026.** Can a second grouping
+of the same launch and date labels defeat the [R17](research/R17.md)
+linear-library obstruction?
+
+* OpenAI, [Arithmetic tensor geometry](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf),
+  Thms 5.8 and 8.3, gives a cost bound for **complex correlation**
+  with a product of shared indices. It does not require dyadic entries
+  in this form. Treat it as a paper input: the
+  [family 382 scope](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/382.md)
+  explicitly excludes general tensor bounds from its Comparator statements.
+  [Feng §14](https://arxiv.org/html/2612.21913v1#S14) uses internal sites
+  in a rectangle for two competing pairings of an equality table.
+  Use that geometry, without assuming modular decoding commutes with
+  Fourier transforms. Neither result provides a Newtonian table.
+* [Burrus, ch. 10](https://repository.rice.edu/server/api/core/bitstreams/01e9e0a5-fa6f-453d-a1b5-8209fa0a565c/content)
+  and [RustFFT](https://github.com/ejmahler/RustFFT/blob/master/src/algorithm/good_thomas_algorithm.rs)
+  separate Fourier factors for coprime lengths. For two **equal** radix
+  digits the mixed phase survives. Restrict one low digit to a fixed
+  fraction rather than performing a joint change of basis.
+  [Mathlib](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/ZMod.html)
+  and [SharedCurves](ThreeBody/SharedCurves.lean) supply finite Fourier
+  inversion and orthogonality. R17's projection budget is for one
+  grouping; the [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  constructs a series and clock inverse for a single launch.
+* **Decision.** Tune a visible line by similarity in steps `1/(Ld²)`,
+  split its number and the date into two base-`d` digits, and test the
+  resulting two Fourier factors. Target `ρ²+σ²≥4` for asymptotic width
+  exponents in `d`. First check that normalization and rounding leave
+  enough **distinct** rows, then that filtering keeps coherent amplitude
+  with bounded loss in RMS. A vanishing fraction, a joint operation
+  across sites or phase cancellation would invalidate the transfer.
+  The labelling is a proof witness, not a costed launch encoder.
+
+**Result.** [R17a](research/R17a.md) obtains the disk exclusion on
+paper. Normalizing one line costs one dimension of packing; distinct
+Fourier bins restore it after rounding. A short offset average and
+restriction to `1/32` of one digit suffice for constant correlation.
+The equal-radix mixed phase is small there. Feng's rectangle argument
+applies after a local Fourier change of basis, using Thm 8.3 rather
+than a congruence assumption on the physical data. Lean checks the
+[finite estimates](ThreeBody/PairedCurves.lean) conditional on the
+line and the external price comparison. The matched pairing already
+compresses the selected ideal line; recovering useful labels for the
+whole signal from launch remains open.
+
 ## TB-144 · Burrau from a finite escape state
 
 **Before implementation, 19 December 2026.** Can a single outgoing

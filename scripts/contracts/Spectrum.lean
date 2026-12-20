@@ -1,5 +1,7 @@
 import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
+import ThreeBody.PairedCurves
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
@@ -60,5 +62,41 @@ theorem repeated_bins {G ι : Type} [Fintype G] [Fintype ι] {n r : ℕ} [NeZero
         ((Finset.univ.filter fun g => (round (u g) : ZMod (8*n)) = j).card : ℝ)^2) * r) :=
   ThreeBody.FrequencyPairs.samples (N := 8*n) (by omega) (fun g => round (u g))
     z y c w fit (by positivity) hm size (fun g => (model g).hit) err
+
+open scoped ComplexInnerProductSpace
+
+private def lg (d : ℕ) := Real.log d / Real.log 2
+
+/-- R17a after restricting the low launch digit and averaging the
+offset. The rectangle comparison for these two pairings is external,
+as are the spectral model, its normalization and the row selection. -/
+theorem competing {d R S : ℕ} [NeZero d] [NeZero R] [NeZero S]
+    (v f y : EuclideanSpace ℂ (Fin d × Fin (d/32) × Fin d × Fin d))
+    (p : Fin R → Fin d → Fin (d/32) → ℂ) (q : Fin R → Fin d → Fin d → ℂ)
+    (u : Fin S → Fin d → Fin d → ℂ) (w : Fin S → Fin (d/32) → Fin d → ℂ)
+    (banks : ∀ a b k l, y (a,b,k,l) =
+      (∑ j, p j a b * q j k l) + ∑ j, u j a l * w j b k)
+    (amp : Fin d × Fin (d/32) × Fin d × Fin d → ℝ)
+    {A M : ℝ} (ha : 0 < A) (unit : ‖v‖ = 1)
+    (large : ∀ i, A ≤ amp i)
+    (line : ∀ i, ‖f i - amp i • v i‖ ≤ amp i / 2 * ‖v i‖)
+    (size : ‖f‖ ≤ M) (fit : ‖f-y‖ ≤ A/4)
+    {n c t x C : ℝ} (radix : n = lg d) (circle : c^2+t^2 = 1)
+    (hx : 0 ≤ x) (first : lg R ≤ (2*c-2*x)*n)
+    (second : lg S ≤ (2*t-2*x)*n)
+    (price : ∀ z : EuclideanSpace ℂ (Fin d × Fin (d/32) × Fin d × Fin d),
+      ∀ (p : Fin R → Fin d → Fin (d/32) → ℂ) (q : Fin R → Fin d → Fin d → ℂ)
+        (u : Fin S → Fin d → Fin d → ℂ) (w : Fin S → Fin (d/32) → Fin d → ℂ),
+      (∀ a b k l, z (a,b,k,l) = (∑ j, p j a b * q j k l) + ∑ j, u j a l * w j b k) →
+      0 < ‖z‖ → A * ‖z‖ ≤ (4*M+A) * ‖⟪v,z⟫‖ →
+      4*n ≤ C + max (4*n*Real.sqrt (1-2*c*x+x^2) + 2*x*lg R)
+                     (4*n*Real.sqrt (1-2*t*x+x^2) + 2*x*lg S)) :
+    2*n*x^2 ≤ C := by
+  have hn : 0 ≤ n := by
+    rw [radix, lg]
+    exact div_nonneg (Real.log_nonneg (by exact_mod_cast (NeZero.one_le : 1 ≤ d)))
+      (Real.log_nonneg (by norm_num))
+  exact ThreeBody.PairedCurves.obstruction v f y amp ha unit large line size fit hn
+    circle hx first second (price y p q u w banks)
 
 end Review

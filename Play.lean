@@ -122,6 +122,7 @@ import ThreeBody.ShapeBlocks
 import ThreeBody.ShapeDrift
 import ThreeBody.SharedCurves
 import ThreeBody.FrequencyPairs
+import ThreeBody.PairedCurves
 import ThreeBody.TimeShiftGrid
 import ThreeBody.Lambert
 import ThreeBody.Synchronized
@@ -1412,6 +1413,12 @@ end
 #print axioms SharedCurves.Line.hit
 #print axioms SharedCurves.spectral
 #print axioms FrequencyPairs.samples
+#print axioms PairedCurves.split
+#print axioms PairedCurves.twist
+#print axioms PairedCurves.distinct
+#print axioms PairedCurves.correlation
+#print axioms PairedCurves.bank
+#print axioms PairedCurves.obstruction
 #print axioms TimeShiftGrid.third
 #print axioms TimeShiftGrid.moment
 #print axioms LambertJet.witness

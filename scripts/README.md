@@ -64,6 +64,9 @@ row-pair estimates. The geometric bounds are on paper.
 inequality from finite spectral models, including repeated rounded
 bins and arbitrary complex fits. The grid bound on the sum of
 squared bin counts is on paper.
+For R17a, `competing` tests the finite two-library bound after offset
+averaging. Newtonian row selection and the tensor correlation price
+for the two displayed pairings are explicit paper inputs.
 [Lambert](contracts/Lambert.lean) tests R23's obstruction in Cartesian
 positions and mass-weighted velocities against `Review.newton`'s equations.
 It passes the physical short-arc jets and the complex slice comparison as
