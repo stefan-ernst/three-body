@@ -3,7 +3,7 @@
 [Register](../RESEARCH.md) · [Prior work](../PRIOR_WORK.md#tb-149--arbitrary-masses-on-a-spatial-lunar-grid) ·
 [Lean transfer](../ThreeBody/LunarGrid.lean) · [Independent contract](../scripts/contracts/LunarGrid.lean)
 
-**Version 1, 20 December 2026 (TB-149).** Can a sufficiently distant
+**[Version 1, 20 December 2026](https://github.com/stefan-ernst/three-body/blob/4d8657da356787a614769ff0ef6cd5d29e6b11e6/research/R16-lunar.md) (TB-149).** Can a sufficiently distant
 third body replace the small planet masses in [R16c](R16c.md)?
 Yes, for each fixed positive rational mass triple, including three
 equal masses. The physical family is proved on paper in §§1–5.
