@@ -261,6 +261,10 @@ checks compact normalized separation and the finite packing obstruction
 including launch rounding. `python3 scripts/label_rank.py` reproduces
 the two exact modular calculations in §3 (also in manual regression).
 The incidence, physical specialization and volume arguments are on paper.
+For [R17a-adapt](../research/R17a-adapt.md), [AdaptiveLabel](contracts/AdaptiveLabel.lean)
+checks invariant shifts, compact margins through two noisy decisions
+and a schedule-dependent word count. The dimension arguments, rational
+policy construction, physical specialization and cost are on paper.
 For R17b it tests the clipped two-moment decoder, signed matched
 factorization and adjoint argument from derivative integrals. Obtaining
 and enclosing those integrals and producing a passing spectrum remain

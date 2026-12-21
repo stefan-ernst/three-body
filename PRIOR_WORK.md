@@ -351,6 +351,55 @@ do we deduce small prices from those hypotheses. The [contract](scripts/contract
 checks soundness and finite inequalities. Search, sizes and physical
 application of the lower bound are paper arguments.
 
+## TB-218 · Switching dates after noisy replies
+
+**Before implementation, 21 December 2026.** Can one improve the
+23-date guarantee of [TB-204](research/R17a-count.md) by choosing
+some dates after seeing readings, keeping its arbitrary `c/H` errors?
+
+* [Krieg–Novak–Ullrich](https://arxiv.org/pdf/2412.06468) allow
+  designed continuous measurements of vectors. The pin's
+  `SpatialDimensionAdaptive.adaptive` (namespace `MeasurementDimension`)
+  and `SpatialWeighedLower.lower` use smooth fixed-history measurements
+  on open parameter sets and indistinguishable exact curves for impact
+  data. Here the only sensors are time evaluations; recovering a discrete
+  label from noisy replies on a grid need not recover a continuous state.
+* [Breiding et al., Answers 2–3](https://arxiv.org/pdf/2108.13208)
+  concern finite fibers of generic linear/polynomial measurements.
+  [Sontag Thm 1](https://arxiv.org/pdf/math/0111135v2) concerns exact
+  identification. Neither supplies uniform separation on the **limits**
+  of the normalized secants in TB-204 after conditioning on answers.
+  Use [Loi, §1](https://maths.anu.edu.au/files/CMAProc43_Loi1.pdf)
+  on restricted analytic functions, [Coste Thms 3.18, 3.22](https://arxiv.org/pdf/2611.32426)
+  for fiber and boundary dimensions. Use only existence of a finite
+  rational menu; keep TB-203's polynomial fits, without a subanalytic
+  decision oracle.
+* **Decision.** Try `2+1+17`: on the boundary, time and similarity
+  should spend two dimensions for the common values, and variation
+  of one endpoint two more for their normalized differences. A third
+  date should cut every positive-dimensional jet cell and lower the
+  boundary count once more. Use compact projection (Mathlib
+  `isClosedMap_fst_of_compactSpace`) for robustness. For a converse
+  use [Bostan–Dumas](https://arxiv.org/abs/1301.6598) on ten independent
+  analytic variations, then count quantized Newton coefficients
+  generated online, since the TB-204 eleven-date packing depends on
+  the entire schedule. No orbit simulations.
+
+**Result and second check.** [R17a-adapt](research/R17a-adapt.md)
+gives **11–20** adaptive readings on paper in sufficiently short
+windows. Two fixed dates, one switched date and seventeen final
+dates suffice in every window. The two common answers cut two
+parameters of the boundary by isolation on each time/scale orbit,
+even when the Jacobian is singular. The normalized difference imposes
+two further independent cuts. Compactness keeps the order of decisions
+under noise. Conversely, the Wronskian argument yields within-label
+separation simultaneously for all short ten-date designs on a positive
+subset of each family. Quantized Newton words give the adaptive
+contradiction. The previous eleven-date obstruction still requires a
+fixed design. [Lean](scripts/contracts/AdaptiveLabel.lean) checks
+the order argument for invariant shifts, noisy margins and finite
+word count; physical geometry, dimension and bit costs are on paper.
+
 ## TB-204 · Counting fixed scalar dates
 
 **Before implementation, 21 December 2026.** Can eleven fixed scalar
