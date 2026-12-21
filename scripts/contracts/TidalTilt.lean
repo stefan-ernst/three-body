@@ -4,6 +4,7 @@ import ThreeBody.TidalCycle
 import ThreeBody.TidalTorus
 import ThreeBody.TidalResonance
 import ThreeBody.TidalGap
+import ThreeBody.TidalWindow
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
@@ -264,3 +265,48 @@ theorem plateau {X : Type*} (f g : X → ℝ) (c K s d : ℝ)
   TidalGap.width f g c K s d speed cost edge advance same
 
 end Review.Gap
+
+namespace Review.Window
+open ThreeBody Metric
+open scoped NNReal
+
+theorem projective {l r : ℂ} (unit : l*r = 1) (a b c d v w : ℂ) :
+    w - l^2*v = l*(b+a*v-d*w-c*v*w) ↔
+      ((r+d)+c*v)*w = (l+a)*v+b := by
+  have nz : l ≠ 0 := left_ne_zero_of_mul (unit.trans_ne one_ne_zero)
+  rw [← sub_eq_zero, TidalWindow.disk unit, mul_eq_zero, or_iff_right nz, sub_eq_zero]
+
+-- The boundary solve must work even if the quotient has interior poles.
+theorem arc {z d e f g : ℂ} (h : ‖z‖ = 1) (hd : ‖d‖ = 1)
+    {s : ℝ} (hs : 0 < s) (small : 2*s ≤ 1)
+    (angle : ‖e‖ = Real.exp (-(2*s*z.im))) (apart : d ≠ e)
+    (eq : (d-e)*f = (1-z^2)*g) : ‖f‖ ≤ 2*‖g‖/s :=
+  TidalWindow.circle h hd hs small (norm_nonneg _) angle apart eq le_rfl
+
+theorem quotient (f E g : ℂ → ℂ) {d : ℂ} (hd : ‖d‖ = 1)
+    {s B : ℝ} (hs : 0 < s) (small : 2*s ≤ 1) (hb : 0 ≤ B)
+    (hol : DiffContOnCl ℂ f (ball 0 1))
+    (angle : ∀ z, ‖z‖ = 1 → ‖E z‖ = Real.exp (-(2*s*z.im)))
+    (apart : ∀ z, ‖z‖ = 1 → d ≠ E z)
+    (eq : ∀ z, ‖z‖ = 1 → (d-E z)*f z = (1-z^2)*g z)
+    (bound : ∀ z, ‖z‖ = 1 → ‖g z‖ ≤ B)
+    {w : ℂ} (hw : ‖w‖ < 1) : ‖f w‖ ≤ 2*B/s :=
+  TidalWindow.division f E g hd hs small hb hol angle apart eq bound
+    (subset_closure (by simpa [mem_ball] using hw))
+
+theorem finite {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]
+    {T : X → X} {q L : ℝ≥0} (ht : ContractingWith q T)
+    {c : X → ℂ} (hc : LipschitzWith L c) (x y : X) (hy : T y = y) :
+    c y ≠ 0 ↔ ∃ n : ℕ, L * (dist x (T x) * (q:ℝ)^n / (1-q)) < ‖c (T^[n] x)‖ := by
+  rw [ht.fixedPoint_unique hy]
+  exact TidalWindow.detect ht hc x
+
+theorem measure {X : Type*} [MetricSpace X] {T : X → X} {q : ℝ≥0}
+    (ht : ContractingWith q T) {c : X → ℂ} (hc : LipschitzWith 1 c)
+    (x y : X) (hy : T y = y) (v : ℂ) {err res total : ℝ}
+    (readout : dist v (c x) ≤ err) (step : dist x (T x) ≤ res)
+    (jump : Real.pi * ‖c y‖ ≤ total) :
+    Real.pi * (‖v‖ - err - res / (1-q)) ≤ total :=
+  TidalWindow.length ht hc x y hy v readout step Real.pi_pos.le jump
+
+end Review.Window

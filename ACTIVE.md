@@ -22,11 +22,11 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-179 · Which resonances can open?** [R20d-gap](research/R20d-gap.md)
-uses a third-circuit symmetry and fast divisors through 67 to
-restrict instability in the [R20d-torus](research/R20d-torus.md)
-paper family near the eight. The possible unstable fraction of
-the spin band tends to zero. Does any surviving label open?
+**TB-179 · Does any instability interval open?** [R20d-window](research/R20d-window.md)
+gives a two-way test on paper for the [near-eight family](research/R20d-gap.md).
+One nonzero moment gives a lower bound on total unstable spin
+length; simultaneous cancellation gives bounded vertical response
+on the whole window. Can a Newtonian moment be separated from zero?
 [Lean contract](scripts/contracts/TidalTilt.lean) ·
 [Comparison](PRIOR_WORK.md#tb-179--a-curvature-test-on-a-bounded-variation).
 

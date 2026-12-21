@@ -353,3 +353,8 @@ coefficient of the actual odd return with a remainder smaller than
 that coefficient, or an exact identity forcing it to vanish? The
 finite normalization only bounds the remainder from above. An
 abstract perturbation that opens a gap need not be Newtonian.
+
+**Follow-up.** [R20d-window](R20d-window.md) gives an all-orders
+test for simultaneous cancellation on a window with two good
+endpoints. One separated moment gives a lower bound on the total
+unstable length there.

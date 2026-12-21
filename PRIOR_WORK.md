@@ -667,6 +667,50 @@ the LYZZ shear with a frozen frame gives a total scaled width
 Diophantine base. Neither this estimate nor the external archive
 establishes that a surviving interval has positive length.
 
+**Seventh test, before implementation.** Is there a convergent test
+for simultaneous cancellation on a spin window? [Avila–Krikorian
+Thm 2.1, §§2.2–2.3, 2.9](https://arxiv.org/pdf/1310.0703) give a
+continuous rotation gauge analytic in a monotone parameter on an
+open zero-exponent interval, and disk contraction off the real axis.
+The [Herman–Avila–Bochi formula, Thm 2 here](https://arxiv.org/pdf/1004.4800)
+averages a full rotation twist of a fixed cocycle, not the changing
+Newtonian family. [Figueras–Puig Thm 2.1](https://arxiv.org/pdf/2410.18536)
+validates a candidate hyperbolic frame at a given parameter.
+[TidalTorus](ThreeBody/TidalTorus.lean) divides at good frequencies;
+the pin `dcfa48c` supplies angular conservation and Mathlib supplies
+maximum modulus and contraction estimates, not an all-label test.
+
+Try the third return itself. Straighten two good endpoints, subtract
+each resonant Fourier value before division on a complex spin disk,
+and bound the inverse by endpoint cancellation on its boundary.
+Check necessity by analytic continuation in spin. Seek an error
+bound for testing nonvanishing, without numerical orbit screening
+or assuming the existence of a gap.
+
+**Refinement before the length test.** AK Lemma 2.6(2), Prop 2.12
+and §2.9 also control boundary agreement almost everywhere where
+the exponent vanishes. Verify their circular-parameter hypotheses
+by a smooth extension. Use the same division directly on the circle,
+without subtraction, to compute negative Laurent coefficients. Try
+to bound those by the length of the real unstable set via the jump
+across the diameter, and fill the disk if they all vanish.
+
+**Result and recheck.** [R20d-window](research/R20d-window.md)
+normalizes the third return and interpolates the two endpoint frames.
+Their short translation differences cost `O(ρ^32/M)`, retaining
+the small short angle scale. Endpoint zeros bound division on the
+spin circle uniformly in the label. The inverse problem on that
+circle contracts by `O(ρ^32)`. AK Prop 2.12 and Lemma 2.6 apply
+after a smooth monotone extension around a turn. Their almost
+everywhere agreement at zero exponent supports a lower bound on
+total instability length by any negative Laurent coefficient.
+Conversely, if all vanish, the disk fills and the vertical response
+is bounded on the window. The geometric tail and finite mode
+cutoff concern given analytic return data. [Lean](ThreeBody/TidalWindow.lean)
+checks the division and finite detection implications; the jump
+argument and physical transfer are on paper. No nonzero Newtonian
+coefficient has been certified.
+
 ## TB-176 · Polynomial amplitudes through resonances
 
 **Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)
