@@ -61,9 +61,11 @@ rational inverse (TB-177) and charges the scalar calls separately.
 **TB-210 · One orbit or a neighborhood?** [R30-A](research/R30-A.md)
 derives short witnesses for either side of a gapped prediction from
 the orbit's aligned widths and size bounds. Nearby position histories
-can supply the missing response widths. Can a predictor find a witness
-from an isolated launch when those neighbors are absent?
-[Contracts](scripts/contracts/HistorySecant.lean) ·
+can supply the missing response widths. [R30-B](research/R30-B.md)
+learns a single record if its early shifts suffice. On the R29-G
+examples, identical response windows later diverge. Can a predictor
+use the exact launch when the early shifts do not suffice?
+[Secant](scripts/contracts/HistorySecant.lean) · [Delay](scripts/contracts/DelayFit.lean) ·
 [Comparison](PRIOR_WORK.md#tb-210--what-an-orbit-alone-certifies).
 
 **TB-205 · Discovering reusable stretches of motion.** [R30](research/R30.md)

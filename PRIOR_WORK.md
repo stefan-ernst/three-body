@@ -49,6 +49,17 @@ bounded weights from a short prefix of translates. No variations.
   and reference, without rechecking the external physical estimates.
   Stop at the visibility condition. No experiments.
 
+**Result.** [R30-B v1](https://github.com/stefan-ernst/three-body/blob/b64b15330a5eacfa919a0422ebaa685691e2023c/research/R30-B.md)
+transfers a bounded fit by exchanging the lag and start. Only one
+LP per binary digit is needed; no root recovery or long matrix
+power. The R17b paper tone estimates suffice for this promise.
+The discrete R29-H product repeats on two copies of the identity
+wrapper but differs at the amplified offset. The normalized distance
+conclusion uses R29-H's external estimates and bounded weights. The
+same obstruction on a syntactically easy family limits what this
+says about hardness. [Lean](scripts/contracts/DelayFit.lean) checks
+the finite refit, transfer, doubling and identical-window implications.
+
 ## TB-210 · What an orbit alone certifies
 
 **Before implementation, 21 December 2026.** Drop the first-variation
