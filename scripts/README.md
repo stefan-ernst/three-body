@@ -158,6 +158,10 @@ For [R30-D](../research/R30-D.md), [RadialTransport](contracts/RadialTransport.l
 checks the Newtonian mixed derivative, impulse duality and reciprocity,
 the similarity tangent, Gram kernel, spin-image and axial reconstruction, and vertical
 blindness. The six-date span, conditioning and bit bounds are on paper.
+For [R30-E](../research/R30-E.md), [ProjectedClock](contracts/ProjectedClock.lean)
+checks the projected Newtonian curvature, interior edge comparison and
+free-fall bound, and a common clock majorant from an approximate fit.
+The complex disk and resulting width and bit bounds are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

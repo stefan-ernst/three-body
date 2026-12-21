@@ -65,6 +65,61 @@ shared unknown link them. A same-size TQBF realization would imply
 frequency and sign estimates. Neither the terminal subtraction for
 one rational launch nor the case of repeated excursions is resolved.
 
+## TB-221 · How much motion fits in one projected order?
+
+**Before implementation, 21 December 2026.** [R30-D §6](research/R30-D.md#6-what-this-distinguishes)
+asks whether a wide pair response can hide on a narrow orbit. Test
+the necessary geometry without assuming width or stability.
+
+* [Boekholt–Vaillant–Correia §2.2, (3)–(6)](https://arxiv.org/pdf/2212.09745)
+  use free-fall and flyby rates for step choice. [Antoñana et al.,
+  Theorem 2, (11)–(14)](https://arxiv.org/pdf/2001.01221) bound
+  a complex physical disk via sums of absolute pulls. A distant heavy
+  source can accelerate a light pair together; exploit the **difference**
+  instead. The pinned [Arb checker](foundation/three-body-lean/checks/series/newton_disks.py)
+  validates proposed cells; [SpatialAverageSecant](foundation/three-body-lean/ThreeBody/SpatialAverageSecant.lean)
+  rationalizes the inverse-cube difference. None of these comparisons
+  bounds the number of cells by macroscopic direction changes.
+* [Montgomery Thm 1](https://people.ucsc.edu/~rmont/papers/LeviS.pdf)
+  concerns syzygies of bounded zero-spin motions. [R20d-frame §2](research/R20d-frame.md#2-a-rotation-frame-in-phase-space)
+  uses concavity of the outer separation on a fixed line. Here labels
+  keep order along an axis with projection margins in space, at
+  arbitrary spin. Outer concavity alone misses an inner binary.
+* Try the sum of the two adjacent log gaps and a large multiple of
+  the outside log gap. Prove from `Solves` that its negative second
+  derivative pays for all three free-fall rates squared, uniformly in
+  mass ratios, with the projected speed terms retained. Use nearby
+  axes and interior bounds to control analytic disks and tangent
+  width. Reject any argument requiring comparable gaps, ignoring a
+  common acceleration, or treating many turns as hardness. Test the
+  reverse implication on the [fast circle](research/R20a-circle.md).
+
+**Cut refinement, before implementation.** [Awerbuch–Kleinberg,
+Prop. 2.2](https://www.cs.cornell.edu/~rdk/papers/OLSP.pdf) select a
+maximum-volume basis of a compact spanning set. [BlockBasis](ThreeBody/BlockBasis.lean)
+uses Mathlib's `det_updateRow_sum` in a rational discovery algorithm;
+the pinned foundation's `SpaceSharedExtract` concerns mass centering,
+not selecting rows. Apply the existence result to *approximants* of
+the squared physical clock on any subset of the rows at one cut.
+Transfer domination back to the exact positive rates before taking
+square roots and integrating. Can this give one lag partition for all
+rows with few turns, even when the exceptional times drift and there
+are exponentially many rows? Neither a row oracle nor measurability of
+the approximants is available. Use this to locate a possible failure
+of R30-A, rather than counting only the total turns of the orbit.
+
+**Result.** [R30-E](research/R30-E.md) bounds both rates on the
+interior of a single projected order with margins. Comparing the
+two pulls also in the complex disk avoids the absolute-acceleration
+loss. The log-gap curvature and maximum-volume transfer are
+[verified](scripts/contracts/ProjectedClock.lean); the disk, common
+lag partition and width conclusions are paper arguments. The latter
+use no optimization oracle. Under R30-A's promises, at a cut with
+wide response the obstruction survives on rows with many turns
+*in each row*. The fast inverse-mesh family meets this necessary
+geometry too. The unresolved distinction is how successive turns
+affect one another, not how many can occur.
+
 ## TB-219 · Fixed masses for the schedule
 
 **Before implementation, 21 December 2026.** [DAM v1](https://arxiv.org/pdf/2612.22767v1)
