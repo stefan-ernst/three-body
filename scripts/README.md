@@ -218,6 +218,10 @@ derives a uniform stencil bound on a compact two-copy domain, checks
 the output budget with fresh representatives and tests the separated
 free-flight kernel. Physical specialization, effective fitting, exact
 algebraic recovery and the chart argument are on paper.
+For [R17a-sharp](../research/R17a-sharp.md), [SharpLabel](contracts/SharpLabel.lean)
+checks the finite seminorm bound, shared-carrier induction and exact
+integer readout from localized changes. Closedness of the smooth ideal,
+the analytic filter comparison, trial tests and bit costs are on paper.
 For R17b it tests the clipped two-moment decoder, signed matched
 factorization and adjoint argument from derivative integrals. Obtaining
 and enclosing those integrals and producing a passing spectrum remain

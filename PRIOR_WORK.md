@@ -18,6 +18,55 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-203 · Sharp precision without choosing a chart
+
+**Before implementation, 21 December 2026.** Does TB-201's fixed
+stencil work on every TB-182 row with error `c/H`, keeping even the
+old rounding budget `h`? Its algebraic reconstruction loses a constant
+factor in the bit count. Local Jacobian tests do not cover singular
+limits or two distant launches with the same trace.
+
+* [Malgrange VI §1, pp. 86–87](https://mathweb.tifr.res.in/Documents/Publications/Studies/SM_03-Ideals-of-Differentiable-Functions.pdf)
+  characterizes the smooth ideal of analytic generators by formal
+  membership at every point; [Bierstone–Milman Thm 10.1](https://www.numdam.org/item/AIF_1987__37_2_49_0.pdf)
+  treats matrices. Hence the ideal is closed. Uniform boundedness
+  (compare Mathlib `Analysis/LocallyConvex/Barrelled.lean`) should
+  control evaluations divided by the size of a two-copy jet by
+  finitely many smooth seminorms. This needs **membership**, not
+  equality on the zero set. The pinned `SpatialSignalCompare` and
+  [TB-201](research/R17a-fixed.md) supply finite equality and a
+  short-time Lipschitz test, without a long-time uniform constant.
+* [Bounemoura–Farré Thm 1](https://arxiv.org/pdf/2105.01297)
+  gives a translation normal form on shrinking tubes, not measured
+  frequencies. [Laskar analysis Thm 1.2](https://arxiv.org/pdf/2608.02182v1)
+  estimates a frequency of an analytic quasiperiodic input.
+  [NAFFlib](https://github.com/xsuite/NAFFlib/blob/main/nafflib/naff.py)
+  refines an FFT estimate numerically. Need uniform **derivative**
+  decay for differences of two estimators also off the tori, with
+  the same carriers for a measured and a trial launch.
+
+**Decision.** Compare neighboring TB-182 filters on one normal form.
+Localize the difference of their corrections on shrinking physical
+balls, then apply the fixed ideal estimate and sum. Test trial centers
+by finite variations and transition bounds, using TB-201's polynomial
+fit on a fine polynomial mesh. Require one trial near the unknown
+truth to pass, and prove correctness for every passing trial by
+induction on carriers. Keep the final TB-182 phase margin on the
+actual row. No new positive-measure selection or orbit experiment.
+
+**Result and second check.** [R17a-sharp](research/R17a-sharp.md)
+attains `B+O(1)` bits on the full promise on paper. A two-copy linear
+ODE gives actual ideal membership for localized changes of estimates.
+Malgrange gives closedness; Baire then bounds the cost by one fixed
+derivative order. Using a common finite normal form makes the changes
+flat on shrinking balls. Finite derivative and transition checks let
+a trial without known torus data use the same estimate. Complexity
+is polynomial with existential constants. The original endpoint
+margin, rather than a rate for an ideal quasiperiodic signal, pays
+for rounding. [Lean](scripts/contracts/SharpLabel.lean) composes
+finite loss, carrier induction and nearest-bin recovery; ideal
+closedness, physical bounds and algorithm costs are on paper.
+
 ## TB-201 · Fixed observations for the frequency bin
 
 **Before implementation, 21 December 2026.** Can the scalar reader
