@@ -128,6 +128,10 @@ It checks [HistoryFit](contracts/HistoryFit.lean): determinant growth
 for failed regularized fits, transfer to child joins, the prefix refit
 estimate and the separated peaks test. The discovery and Newtonian
 arguments of [R30](../research/R30.md) are on paper.
+For [R30-A](../research/R30-A.md), [HistorySecant](contracts/HistorySecant.lean)
+checks axis-pair selection, secant and quadrature width transfer, and
+one layer of a rounded witness. The ensemble and promise complexity
+theorems are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

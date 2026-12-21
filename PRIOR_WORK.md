@@ -18,6 +18,40 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-210 · What an orbit alone certifies
+
+**Before implementation, 21 December 2026.** Drop the first-variation
+width from [R30](research/R30.md). A rounded restart need not be
+the true state. Does the rank of just the true solution suffice?
+
+* [Bachmayr–Dahmen, Algorithm 5.1, Theorem 9](https://arxiv.org/pdf/1304.7796)
+  use an operator contraction and recompression. A polynomial bound
+  on **log** inverse norm gives no affordable Richardson count here.
+  [Bachmayr–Jin–Sachsenmaier–Vismara, §§4–5](https://arxiv.org/pdf/2608.06905)
+  control spatial ranks over successive time steps. [TT-Toolbox](https://github.com/oseledets/TT-Toolbox/blob/master/%40tt_tensor/tt_tensor.m)
+  sweeps SVDs through an input array. None supplies an implicit
+  chronological solve. [Kawamura, Thm 3.2](https://arxiv.org/pdf/1004.4622)
+  has a computable Lipschitz field with a PSPACE-hard solution, not
+  a width promise on these binary Newtonian inputs. Try proving
+  two-sided promise certificates by bounded row selection at every
+  cut and [R30's](research/R30.md#2-local-norms-and-budgets) residual
+  estimate. A short witness need not be deterministically discoverable.
+* [Féjoz §2](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz_2014_nbp.pdf)
+  gives the Galilean and scaling symmetries. [Yomdin Thm 1.3](https://arxiv.org/pdf/0911.1937)
+  controls polynomials from finite norming sets. For first differences
+  use a sharper elementary axis-pair count on a Cartesian grid, not
+  interpolation over a whole ball. [R19c §2](research/R19c.md#2-bootstrapping-the-true-variation)
+  and [EndpointProbe.frame](ThreeBody/EndpointProbe.lean) bootstrap a
+  full frame of secants via the mass form. The pinned `dcfa48c`
+  [transport projection](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportProjection.lean)
+  checks supplied local data. Neither derives aligned widths.
+  Use *pairs* of physical histories, possibly neither through the
+  center; recover transverse reciprocal offsets by variation of
+  constants, checking closure of width under integration even for
+  arbitrary nonmeasurable profile factors. Test the gap on the
+  [R16 §7](research/R16.md#7-why-a-proof-using-only-polynomial-variation-cannot-work)
+  variable rotation with its initial amplitude set to zero. No experiments.
+
 ## TB-204 · Counting fixed scalar dates
 
 **Before implementation, 21 December 2026.** Can eleven fixed scalar
