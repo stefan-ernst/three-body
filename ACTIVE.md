@@ -48,11 +48,18 @@ rational inverse (TB-177) and charges the scalar calls separately.
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
+**TB-210 · One orbit or a neighborhood?** [R30-A](research/R30-A.md)
+derives short witnesses for either side of a gapped prediction from
+the orbit's aligned widths and size bounds. Nearby position histories
+can supply the missing response widths. Can a predictor find a witness
+from an isolated launch when those neighbors are absent?
+[Contracts](scripts/contracts/HistorySecant.lean) ·
+[Comparison](PRIOR_WORK.md#tb-210--what-an-orbit-alone-certifies).
+
 **TB-205 · Discovering reusable stretches of motion.** [R30](research/R30.md)
 gives a launch-only polynomial bit algorithm on paper when the orbit
 and its first variations have polynomial aligned widths and polynomial
-log size. It covers the R29 flyby even in physical time. Can the orbit
-alone supply the profiles needed to correct and verify a long step?
+log size. It covers the R29 flyby even in physical time.
 [Contracts](scripts/contracts/HistoryFit.lean) ·
 [Comparison](PRIOR_WORK.md#tb-205--discovering-reusable-histories).
 

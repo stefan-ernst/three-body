@@ -52,6 +52,20 @@ the true state. Does the rank of just the true solution suffice?
   [R16 §7](research/R16.md#7-why-a-proof-using-only-polynomial-variation-cannot-work)
   variable rotation with its initial amplitude set to zero. No experiments.
 
+**Result.** [R30-A v1](https://github.com/stefan-ernst/three-body/blob/2fa87f69657de6aea59041173858f4fff1d9140d/research/R30-A.md)
+selects bounded row combinations independently at each cut. Rounding
+them gives a polynomial-size broken-residual witness without constructing
+the full table. With the size promise this gives both yes and no
+certificates for gapped prediction; the witness search remains open.
+For discovery the count `>M¹¹` in an `M¹²` launch grid supplies every
+relative axis, with different pairs allowed. R19c's symplectic bootstrap
+at an anchor and one integral for the independent offsets recover the
+full R30 condition from a physical ensemble. [Lean](scripts/contracts/HistorySecant.lean)
+checks the pair count, finite width transfers and one rounding layer.
+The complexity and Newtonian conclusions are on paper. The zero-amplitude
+example rules out inferring the variation width from the isolated
+state by polynomial-field arguments alone.
+
 ## TB-204 · Counting fixed scalar dates
 
 **Before implementation, 21 December 2026.** Can eleven fixed scalar
