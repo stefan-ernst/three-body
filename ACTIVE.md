@@ -31,6 +31,15 @@ mass ratio still grows with length. [R15](research/R15.md) asks for
 one launch across all lengths. [Lean contract](scripts/contracts/EncounterAddress.lean) ·
 [Comparison](PRIOR_WORK.md#tb-217--can-every-question-of-a-given-length-use-the-same-rational-orbit).
 
+**TB-216 · What makes a long block easy to skip?** [R30-C](research/R30-C.md)
+compares intervals on the same rational launch per size, at the same
+precision and with identical net linear action. Under DAM and R29-G/H,
+one common rule for combining successful branch choices gives fast
+prediction; failure gives PSPACE-hardness with unrestricted wiring.
+Can the interacting choices be found from return dynamics without
+a compiler layout? [Lean contract](scripts/contracts/EncounterBlock.lean) ·
+[Comparison](PRIOR_WORK.md#tb-216--reading-the-effect-of-a-whole-block).
+
 **TB-215 · What changes with an explicit rational launch?** On paper,
 using GMPS, [R31-A](research/R31-A.md) makes one distance at `Wk²`
 EXPTIME-complete for a fixed recurrent polynomial-time computable real
