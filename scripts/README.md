@@ -203,6 +203,11 @@ For [R17a-short](../research/R17a-short.md), [ShortLabel](contracts/ShortLabel.l
 checks box attenuation and an independent half-bin reader from the
 two filtered values, including phase rounding. The physical spectrum,
 sample-to-filter estimates and short-query cost are paper inputs.
+For [R17a-fixed](../research/R17a-fixed.md), [FixedLabel](contracts/FixedLabel.lean)
+derives a uniform stencil bound on a compact two-copy domain, checks
+the output budget with fresh representatives and tests the separated
+free-flight kernel. Physical specialization, effective fitting, exact
+algebraic recovery and the chart argument are on paper.
 For R17b it tests the clipped two-moment decoder, signed matched
 factorization and adjoint argument from derivative integrals. Obtaining
 and enclosing those integrals and producing a passing spectrum remain

@@ -18,6 +18,57 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-201 · Fixed observations for the frequency bin
+
+**Before implementation, 21 December 2026.** Can the scalar reader
+of TB-182 use a fixed interval and polynomial work on *all* its rows?
+Can a positive grid fraction attain the adjacent-label noise bound?
+
+* [Gerbet–Röbenack §§II–III](https://stccj.ucv.ro/index.php/stccj/article/download/15/11/149)
+  stabilize the two-copy Lie ideal to test distinguishability.
+  [Pegasus `Rank`](https://github.com/LS-Lab/KeYmaeraX-release/blob/2753f99b53cea5f946386998a39faded05ede677/keymaerax-core/src/main/resources/Pegasus/Primitives/LZZ.m#L57-L75)
+  tests next-derivative membership by polynomial reduction. The pin's
+  [finite_ideal](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialSignalFinite.lean)
+  and [compare_finitely](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialSignalCompare.lean)
+  give uniform exact finite determination even at singular evaluations.
+  Need quantitative control of the **next** derivative, inversion of
+  noisy samples, and efficient continuation without a unique state.
+* [Lenstra, p. 538](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1983i/art.pdf)
+  prices integer linear feasibility with fixed variable count;
+  [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534#page=16) prices
+  real polynomial decisions with fixed dimensions including bit sizes.
+  Use the former on coefficients of a bounded-degree annihilator
+  (compare [Kannan–Lenstra–Lovász](https://doi.org/10.1090/S0025-5718-1988-0917831-4)
+  on algebraic reconstruction), the latter on bounded real states.
+  Neither decides nonlinear integer launch feasibility here.
+* [Petrica–Popescu Thms 2.2, 3.3 and text after Ex. 2.3](https://arxiv.org/html/2408.14616v3)
+  transfer full sensitivity rank, including unknown initial states,
+  to short fixed designs with local stability. R25 §2 uses a free-flight
+  limit for a **centered** component plus conserved data. Need a new
+  rank proof for the relative component modulo axial rotations alone;
+  a local branch would not cover an arbitrary existing selection.
+
+**Decision.** Bound the two-copy ideal coefficients on a compact box.
+Absorb the finite-difference bias on secants of jets. Fit a representative
+by real feasibility, recover the initial algebraic jet by height, then
+choose fresh local representatives to continue only the jet out to
+TB-182's polynomial dates. Separately try all three free-flight edges
+and maximal differential rank for eleven samples on one chart.
+
+**Result and second check.** [R17a-fixed](research/R17a-fixed.md)
+uses a fixed stencil with `O(B)` bits on every TB-182 row. The ideal
+identity gives a Lipschitz bound for jets without any rank condition.
+Fixed-dimensional polynomial decisions fit noisy data and refresh
+representatives; integer **linear** decisions in at most nine variables
+recover the initial algebraic jet. Costs include polynomial internal
+time and precision. On a new positive-fraction selection, separating
+three branch pairs gives generic rank eleven modulo rotation; local
+inversion and the old tube estimate attain `B+O(1)` bits. The local
+rank theorem alone does not give the full-promise threshold.
+[Contract](scripts/contracts/FixedLabel.lean) checks the compact-domain
+sampling implication, restart budget and separated axial kernel.
+Physical transfer and complexity remain on paper.
+
 ## TB-198 · From collision torsion to a zero-energy family
 
 **Before the repair.** [Zhao §§3–7 and Appendix B](https://arxiv.org/pdf/1308.2484)
