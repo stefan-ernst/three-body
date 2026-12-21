@@ -66,6 +66,56 @@ The complexity and Newtonian conclusions are on paper. The zero-amplitude
 example rules out inferring the variation width from the isolated
 state by polynomial-field arguments alone.
 
+## TB-214 · One convex search for a signed endpoint
+
+**Before implementation, 21 December 2026.** Can [directional tides
+and rates](research/R20d-frame.md#1-recovering-the-local-data) give a
+static search at any ordinary spatial date, including the missing sign?
+
+* [Fantuzzi–Goluskin (2.5), Thm 2.1](https://arxiv.org/pdf/1907.10997)
+  use pointwise transport inequalities for peak bounds; their sharpness
+  theorem assumes compact confinement and existence from a neighborhood.
+  [Henrion–Korda (16), Thm 2](https://arxiv.org/pdf/1208.1751)
+  dualize a constrained region-of-attraction LP over measures. Neither
+  gives the binary date cost of deciding the branch of one launch.
+  [TMJets21a `post`](https://github.com/JuliaReach/ReachabilityAnalysis.jl/blob/00760867ac82bbf3aa448e34b9d2e5f4c998aa4c/src/Algorithms/TMJets/TMJets21a/post.jl)
+  calls validated integration and builds a flowpipe. The pinned
+  [spatial series and tail](foundation/three-body-lean/ThreeBody/SpatialFormula.lean#L48-L70)
+  use a disk clock; [BJ](foundation/three-body-lean/docs/drafts/polynomial_collapse.md#a-search-using-only-polynomial-bit-work)
+  gives rational ellipsoid arithmetic for a different feasibility problem.
+* [R20 §3](research/R20.md) searches one new graph row at a time;
+  [R20a](research/R20a.md) allows unknown start sets but joining two
+  unknown sign predicates is not linear in their coefficients. Reuse
+  [its checked continuation](ThreeBody/EndpointDomain.lean) and
+  [R20a-jet](research/R20a-jet.md) for exact restrictions (compare
+  [Binyamini Cor. 1](https://arxiv.org/pdf/1406.1858), finite order on a
+  nonsingular polynomial trajectory). [R20i](research/R20i.md) already
+  gives ordinary termination; [R30](research/R30.md) assumes small
+  aligned widths for the motion and variations. The target here is a
+  different sufficient cost condition, not termination alone.
+* **Decision.** Bound the cost of a bad prefix or a wrong endpoint by
+  adding the costs of its two halves. Test on all triples, jointly in
+  all coefficients and the answer. Use a mixed product of one edge at
+  the two ends to preserve relative sign. Test completeness by compact
+  path separation; use [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+  at fixed state dimension and BJ for discovery. Check the cost against
+  the [off-circle disturbance](research/R20a-circle.md) and distinguish
+  a small number of levels from a bound on polynomial degrees and bits.
+
+**Result.** [R31](research/R31.md) gives a joint affine search with a
+strict margin obtained by translating the prices. A bounded polynomial
+step and a sum of rim penalties replace the planned qualitative separation
+argument and give a polynomial precision bound at a fixed query. This
+does not imply an efficient date bound. Even with perfect cells,
+[EulerPrecision.common and separated](foundation/EulerPrecision.lean#L102-L123)
+force linear degree plus log height in the top unrestricted price.
+The automatic quadratic restriction removes the obstruction on that
+example. [R30-A](research/R30-A.md) gives witnesses for one history
+and discovery from an ensemble; neither is needed as input here, nor
+do we deduce small prices from those hypotheses. The [contract](scripts/contracts/EndpointPrice.lean)
+checks soundness and finite inequalities. Search, sizes and physical
+application of the lower bound are paper arguments.
+
 ## TB-204 · Counting fixed scalar dates
 
 **Before implementation, 21 December 2026.** Can eleven fixed scalar

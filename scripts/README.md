@@ -124,6 +124,10 @@ For [R29-H](../research/R29-H.md) it checks wire-column recovery,
 the single-flip order, near-boundary clock ambiguity, the distance
 error given a bounded signed correction and the reverse scalar readout.
 The construction of the dates and the Newtonian estimates are on paper.
+It checks [EndpointPrice](contracts/EndpointPrice.lean): physical
+soundness of the simultaneous affine tests, strict margins, relative
+sign, nearby-start obstruction and squared costs. The convex search
+and size estimates of [R31](../research/R31.md) are on paper.
 It checks [HistoryFit](contracts/HistoryFit.lean): determinant growth
 for failed regularized fits, transfer to child joins, the prefix refit
 estimate and the separated peaks test. The discovery and Newtonian
