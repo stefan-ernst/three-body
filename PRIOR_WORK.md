@@ -18,6 +18,74 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-210 · Which nearby histories still matter?
+
+**Synthesis plan, 21 December 2026.** Keep the [R30-A](research/R30-A.md)
+isolated state-width and size hypotheses in the intrinsic space of
+[R30-D](research/R30-D.md). Can a fixed list of rational launch
+displacements, testing relative positions only on the rows left by
+[R30-E](research/R30-E.md), characterize the missing tangent widths?
+
+* [Féjoz §2](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz_2014_nbp.pdf)
+  gives time translation, spatial isometries, boosts and scaling.
+  [Rein–Tamayo §§2–3](https://arxiv.org/pdf/1603.03424) and
+  [REBOUND](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/gravity.c#L552-L583)
+  propagate tangent columns with the orbit. The pinned
+  [projection estimates](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportProjection.lean)
+  verify local force variations. These inputs give neither common
+  time profiles nor a cost bound in binary date length.
+* [R16u](research/R16u.md) uses time and rotation on a minimal mesh.
+  [RadialTransport](ThreeBody/RadialTransport.lean) checks similarity.
+  R30-A §4 obtains coordinate secants from a count on a full grid;
+  R30-D tests infinitesimal radial impulses, with extra reciprocals
+  in two cases. Here complete the known columns **at launch** and
+  use physical displacements in the remaining directions. Check
+  dependence at rigid motion, conditioning, the accuracy lost in
+  differencing and whether all histories use the same rows. A test
+  equivalent to tangent width would focus the open question, not
+  prove that isolated state width implies it.
+
+**Cell comparison before extension.** [R17-cell §1](research/R17-cell.md)
+requires confinement, clearance and a verified common seed.
+[R17-cell-A §1](research/R17-cell-amplitudes.md) uses that seed to
+compile phase lists; [the contract](scripts/contracts/PhaseAmplitude.lean)
+checks finite estimates. For point prediction, test only existence
+of position fits on lines through launch. As in [R20c §1](research/R20c.md)
+one must justify derivative control from **values**. Use a univariate
+Chebyshev bound on polynomial truncations for this purpose, allowing
+exponential degree in launch length as required by the [TB-159
+comparison](research/R16-cell-degree.md). Use the unexpanded phases
+for time width. No Taylor polynomial of exponential degree may enter
+the algorithm.
+
+**Coarse seed comparison.** [R17c §§2–3](research/R17c.md) use
+exact rational rates for a delivered spectrum. [Spectrum](scripts/contracts/Spectrum.lean)
+checks the abstract refinement and finite steps. For a point query,
+try varying the initial defect in that contraction with the same
+seed. Cauchy estimates could supply tangent widths at the cost of
+the log radius. R30 accepts existential real profiles, so the
+primitive count matters but the heights of individual inverse rates
+need not. Check the true reciprocal graph before using this shortcut.
+
+**Result.** [R30-F](research/R30-F.md) gives a paper equivalence
+under the retained assumptions. In full space the three rotations,
+time and similarity are independent; in a plane use only one
+rotation, on a line no symmetry is needed. On the remaining rows
+one needs `⌊3s/2⌋` position bits for at most seven prescribed
+`2⁻ˢ` displacements. This tests histories, unlike a scalar readout.
+The shared lag coordinates and the quadratic remainder allow the
+transfer in both directions. It neither derives the extra bits from
+the undisplaced orbit nor replaces R30-A's separate argument deriving
+growth from a grid. [Section 5](research/R30-F.md#5-from-phase-laws-to-point-prediction)
+gives a different sufficient input: uniform position fits on launch
+lines imply growth as well as width. This bypasses **finding** the
+phase seed for point evaluation, conditional on the fits themselves.
+[Section 6](research/R30-F.md#6-a-shorter-route-from-a-coarse-seed)
+uses the coarse defects directly when available, without a separation
+or bit bound on the real frequencies. The predictor and its cost
+remain those of R30 on paper. There is no new formal or experimental
+evidence.
+
 ## TB-222 · Can the missing spatial direction remember the marks?
 
 **Before implementation, 21 December 2026.** [R15-B §7](research/R15-B.md#7-where-the-endpoint-problem-begins)

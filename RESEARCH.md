@@ -6,8 +6,14 @@ reduction proves its conclusion under the listed inputs. In particular,
 R16-cell-scale is independent of the two lunar arguments.
 
 **Can one compute a distant state without computing the states on the way?**
-The most concrete new target here is **one Cartesian coordinate as a
-function of the launch**. The calculation in [R1](research/R1.md) gives
+Use the [working map](ACTIVE.md#current-question-what-happens-when-the-bodies-keep-returning)
+to choose the next proof. [R20i](research/R20i.md) already covers
+ordinary rational queries. As the date grows, can we learn the
+accumulated response from one orbit ([R30-F](research/R30-F.md)),
+certify the endpoint directly ([R31](research/R31.md)), or force
+hard computation at fixed masses ([R15-C](research/R15-C.md))?
+
+**Earlier reductions.** The calculation in [R1](research/R1.md) gives
 an explicit way to recover all 18 coordinates from its derivatives at
 one point. [R7](research/R7.md) gives a conditioned series. Even a
 simple rotation can make the derivative list too large to write.

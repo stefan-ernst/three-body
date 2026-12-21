@@ -15,12 +15,124 @@ The audit identifies the external and paper inputs for each extension.
 
 ## Current question: what happens when the bodies keep returning?
 
-Start with the [public problem register](RESEARCH.md). The leading
-target is [R1](research/R1.md): a differentiable expression for one
-Cartesian component at one date. Its launch derivatives would reveal
-the other two gravitational sources. [R2](research/R2.md) gives a
-fixed-date identity and boundary condition for checking a candidate.
-For a distance-only approach see [R3](research/R3.md).
+**Which effects of many returns must a predictor remember?** We can
+already compute every ordinary rational query. The missing bound is
+the cost as the date grows. Start with the three questions below.
+The [research register](RESEARCH.md) and [item notes](#item-notes)
+retain the individual results and their qualifications.
+
+### What we can already combine
+
+* **One checked machine.** [R20i](research/R20i.md) pays for a general
+  fallback and the [R16 learner](research/R16-learn.md), including
+  failures. For positive rational masses, rational launch and signed
+  rational date, it halts exactly on ordinary segments and returns
+  all 18 entries to joint error `2⁻ᵖ`. Its general polynomial in `p`
+  can depend on the launch **and date**.
+* **One verified long-date comparison.** On that machine, for some
+  fixed `(1,μ,μ)` and one spatial cube, a positive fraction of every
+  sufficiently fine `2⁻ᴮ` grid works for **all** `|T|≤2^(B−b₀)` and
+  precisions in `poly(B+bits(T)+p)` time ([Lean contract](scripts/contracts/VerifiedGrid.lean)).
+  A changing selection at each depth does not give one fixed rational
+  launch for all dates. [TB-159](research/R16-cell-degree.md) limits
+  a polynomial across a cell, not the cost of an individual query.
+* **What counts as progress.** For a new family, state the mass,
+  launch and date quantifiers, then identify the existing theorem
+  whose premise it supplies. Charge discovery, failed guesses,
+  verification and readout. A compressed intervening history and a
+  certificate using only endpoints are different results.
+
+### 1. Can the motion itself control the response? · TB-210
+
+**First proof to try.** At each division of the flight into equal
+dyadic blocks, suppose the states and inverse distances fit a common
+polynomial number of time profiles, and their sizes and the growth
+of intrinsic variations have polynomial logarithms in input length.
+Can gravitational interactions create many more independent profiles
+in the response to a small displacement?
+
+* [R30-A](research/R30-A.md) gives short witnesses under the size
+  promise. [R30](research/R30.md) gives deterministic discovery on
+  paper **if** the variations fit too. Its algorithm constructs a
+  compressed history. [R30-D](research/R30-D.md) tests radial
+  responses with the stated reciprocal conditions.
+* [R30-F](research/R30-F.md) combines symmetry, physical secants and
+  [R30-E](research/R30-E.md). It suffices to control relative positions
+  for at most seven prescribed displacements per scale, on the remaining
+  many-turn blocks only. The displacements are proof witnesses.
+  Prove the extra accuracy there from the central motion, or exhibit
+  a rational family with large approximate rank there **and** the
+  central hypotheses. This is still open.
+* Use [R12](research/R12.md), [R14](research/R14.md) and
+  [R16h](research/R16h.md) to identify directions left after exact
+  constraints and phase drift. A bound on their size alone does not
+  supply common profiles. If the response is wide, test a scalar
+  error guard instead of fitting its direction.
+
+**A shorter proof for the five-phase cells.** For a point answer the
+paper chain is now:
+
+```
+R17-cell §§2–3 physical estimates → existence of an R17c coarse model
+→ R30-F §6 state and variation widths → R30 launch-only prediction.
+```
+
+The useful next check is the [physical defect estimate](research/R17-cell.md#3-why-small-formal-defects-exist).
+[R30-F §6](research/R30-F.md#6-a-shorter-route-from-a-coarse-seed)
+lets the model use unknown real rates. Without approximate frames,
+[§5](research/R30-F.md#5-from-phase-laws-to-point-prediction) instead
+uses uniform position fits along the selected launch lines. Neither
+route requires finding a common spectrum for point prediction.
+Delivering one formula for a whole cell still needs its own search.
+
+### 2. Can we certify just the requested endpoint? · TB-108 / TB-121
+
+[R20a-jet](research/R20a-jet.md) supplies launch equations on paper.
+Use them to restrict the starts tested by both searches. Compare on
+the **same** signed queries and first price the cost of the equations.
+
+| Search | What is available | First missing implication |
+|---|---|---|
+| [R20a](research/R20a.md) local domains and links | Lean bounds decision interaction from polynomial separation margins. [R20a-h](research/R20a-buffer.md) gives simultaneous room from a short record. | The resulting separation cost is exponential. Get polynomial separators or rule them out across replacement records. Charge real decisions and message generation. |
+| [R31](research/R31.md) joint endpoint and proof | Paper convex search polynomial in weak price size; Lean checks soundness. | Bound price size as the date grows. Try turning the [R20d](research/R20d.md) scalar guard into prices satisfying **every** join. Local safety around the orbit does not pay for unrelated starts. |
+
+Use the exact circle with and without constraints as a check. A
+general conversion must explain what fails on [R31-A](research/R31-A.md)'s
+computable-real example. No conversion from R30's history witnesses
+to these static inequalities is known here.
+
+### 3. Can one endpoint remember the order of returns? · TB-60
+
+[R29-G/H](research/R29-H.md) and [R30-C](research/R30-C.md) give
+matched easy and hard intervals on paper under Doron-Arad–Mossel
+and the encounter estimates. Even the net linear action can agree.
+[R15-A](research/R15-A.md) shares a launch per input length but
+changes mass ratios. With fixed masses [R15-B](research/R15-B.md)
+gets the schedule and hard visit counts while individual dates are
+easy. [R15-C](research/R15-C.md) obstructs that endpoint reduction
+inside one small Euler stay unless `P=PSPACE`.
+
+The next test is an excursion and return that **writes a distinguishable
+state change** at a prescribed date. Require explicit rational inputs,
+an error margin and the cost of addressing the date. Keep one launch
+per length separate from [R15](research/R15.md)'s single launch for
+all lengths. Wide histories alone cannot imply hardness: even the
+[fast eccentric control](research/R30.md#6-what-the-test-separates)
+has them. Conversely the verified fast grid has many turns per block.
+
+### Where the other results enter
+
+| Combine | Use it when it changes this step |
+|---|---|
+| [R16e](research/R16e-cell-scale.md) + [R17-cell](research/R17-cell-amplitudes.md) + [R22](research/R22d.md) | Test which starts share a description after phase drift. For the priced whole-cell proof reuse TB-109 estimates toward TB-206's `Transfer` and `Bodies`. Five-phase seed discovery and the lunar family are separate paper premises. Two positive fractions need a common selection proof. |
+| [R1–3](research/R1.md) + [R10](research/R10.md) + [R17a](research/R17a-adapt.md) + [R25a](research/R25a.md) | Decode a cheaper observable only after pricing its generation. A frequency label is not the required position stencil. The existing scalar list already uses full-state moments; deriving the seed from scalar data would change the cost comparison. |
+| [R18](research/R18-survivors.md) + [R7/R8](research/R7.md) | Connect a certified last exit to an expanding tail. Bound the cost of the prefix and the tail constants **under the same law** before drawing an average-cost conclusion. An exit bracket alone supplies no accurate handoff state. |
+| [R4–6](research/R6.md) + [R19](research/R19.md) + [R21](research/R21.md) + [R23–28](research/R28-grid.md) | Test a proposed shortcut against the matching prefix, sheet, symmetry or formula restriction. Keep the assumptions of the exclusion; a lower bound for one representation does not exclude a different evaluator. |
+
+## Item notes
+
+The questions below are local to each result. Use the three tests
+above to decide which ones to pursue together.
 
 **TB-221 · Where can a wide response hide?** [R30-E](research/R30-E.md)
 shows on paper that on a narrow orbit with controlled growth, a wide
