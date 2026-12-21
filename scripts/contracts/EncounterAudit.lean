@@ -5,6 +5,7 @@ import ThreeBody.EncounterSignal
 import ThreeBody.EncounterRange
 import ThreeBody.EncounterBend
 import ThreeBody.EncounterOrbit
+import ThreeBody.EncounterPrefix
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -289,5 +290,44 @@ theorem outgoing (X : History) (T B cut : ℚ) (p : ℕ)
   rw [← Rat.cast_lt (K := ℝ),Rat.cast_sub]
   exact EncounterOrbit.distinguish (truth σ φ) ha slack far unit direction model
     base scale (hz.trans budget)
+
+-- TB-200. A completed false program and an internal cut of its actual
+-- chronological expansion. State the projected modes in matrix entries.
+theorem transient (σ : Env) (f x z : Formula) (k : ℕ) (t : ℝ)
+    (hf : truth σ f = false) (hz : truth σ z = false) :
+    let φ := Formula.or f (.and x (EncounterPrefix.nest z k))
+    let w := bits (compile σ φ) false
+    run w = one ∧ ∃ pre tail, w = pre ++ bits (compile σ z) false ++ tail ∧
+      let M := run pre
+      27*((M.b-t*M.a)-(M.d-t*M.c)) =
+        2^k*(if truth σ x then 10*(t-3) else 15*(t-1)) -
+        (1/2)^k*(if truth σ x then 16*t+6 else 24*t+12) := by
+  obtain ⟨⟨tail,eq⟩,act,done⟩ := EncounterPrefix.inside σ f x z k hf hz
+  refine ⟨done,EncounterPrefix.cut σ f x z k,tail,eq,?_⟩
+  rw [act]
+  exact EncounterPrefix.contrast t (truth σ x) k
+
+theorem reciprocal_sum (a b u : ℕ → ℝ) (n : ℕ) (d : ℝ)
+    (step : ∀ j < n, |(b (j+1)-a (j+1))-(b j-a j)-1/u j| ≤ d) :
+    |(b n-a n)-(b 0-a 0)-∑ j ∈ Finset.range n, 1/u j| ≤ n*d :=
+  EncounterPrefix.telescope (fun j => b j-a j) u d n step
+
+theorem amplified (σ : Env) (x : Formula) (X : History) (T B : ℚ)
+    (p : ℕ) (t : ℝ) (lo : 1 < t) (hi : t < 11/10)
+    (model : let e := 1/(2:ℝ)^p
+             |distance (X T 0) (X T 1)-B-
+               (9*(t-1)/(t+3)-(if truth σ x then 3 else 0))*e| ≤ e/16) :
+    let e := 1/(2:ℚ)^p
+    let mid := B-3/2*e
+    let D := distance (X T 0) (X T 1)
+    |(mid:ℝ)-D| ≤ 2*(e:ℝ) ∧ ∀ z : ℚ, |(z:ℝ)-D| ≤ e → (z < mid ↔ truth σ x = true) := by
+  obtain ⟨cheap,hard⟩ := EncounterPrefix.decideBits (truth σ x)
+    (by positivity) (EncounterPrefix.offset lo hi) model
+  dsimp only
+  push_cast
+  refine ⟨cheap,fun z hz => ?_⟩
+  rw [← Rat.cast_lt (K := ℝ)]
+  push_cast
+  exact hard z hz
 
 end Review.Encounter

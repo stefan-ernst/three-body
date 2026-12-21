@@ -76,6 +76,50 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-200 · A hard prefix inside a false formula
+
+**Before implementation, 21 December 2026.** Can the regular part
+of [R29-F](research/R29-F.md) expose a larger response than at its
+chosen cut, with no exceptional encounter?
+
+* [Barrington, §4](https://mriedel.ece.umn.edu/wiki/images/3/3f/Barrington_Bounded-Width_Polynomial-Size_Branching_Programs_Recognize_Exactly_Those_Languages_in_NC1.pdf)
+  uses commutators of permutations to compute conjunction in a word
+  of length exponential in depth. [Boneh, §1](https://crypto.stanford.edu/~dabo/papers/barrington.html)
+  gives two-dimensional examples over fields. These completed-word
+  semantics do not quantify the size of a real intermediate signal.
+* [Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1)
+  (16), (23)–(36), A.3–4 give specific rational factors, indexed
+  bits and upper bounds on products and defects. E.1(b) compares
+  reciprocal gaps in (461). We use B.33, C.1, C.9, C.26, C.30,
+  C.35, D.14, E.1–2 and F.2 as external inputs as in R29-F.
+  [R29-C](research/R29-C.md) reads one completed operand. The
+  [exact script](scripts/encounter_words.py) expands two short words;
+  [Lean](ThreeBody/EncounterWord.lean) verifies the compiler semantics.
+  Neither gives a growing lower bound at a specified cut. The pinned
+  [transport tables](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportTable.lean)
+  compute supplied matrix products; [TB-179](ThreeBody/TidalResonance.lean)
+  bounds powers in a different, nonhyperbolic regime.
+
+Descend into the positive right operand of a conjunction with false
+right child. Use a chain of true-left conjunctions to repeat a suffix
+matrix with eigenvalues `2,1/2`. Check that both the seed and the
+gap contrast see its expanding component. Retain the signed sum
+of regular impulses in R29-F; telescope it using (16), (52) and
+(461). Price the physical distance at each cut and again after
+the full word cancels. No orbit experiments.
+
+**Result.** [R29-G](research/R29-G.md) realizes both modes in the
+actual 64-bit expansion. The expanding projection depends on a
+quantified subformula even though the completed program is identity.
+This intermediate effect is not a consequence of the completed
+commutator semantics alone. The signed sum of regular impulses
+telescopes up to the reciprocal and update defects. Under DAM's
+estimates the paper transfer gives an adjacent-bit decision at
+each of linearly many dates, saving one bit per level. At the later
+R29-F probe the reference suffices on this subfamily. [Lean](scripts/contracts/EncounterAudit.lean)
+checks the cut, projected growth, accumulation bound and conditional
+readout. The uniform worst-date threshold on this prefix is still open.
+
 ## TB-199 · Uniform distance precision
 
 **Before implementation, 20 December 2026.** [R29-E](research/R29-E.md)
