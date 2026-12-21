@@ -22,6 +22,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-217 · Can the masses be fixed too?** [R15-A](research/R15-A.md)
+uses one explicit rational launch per binary date length. On paper,
+conditional on DAM and R29-G, all same-length TQBF inputs can be
+read by varying only the integer observation date, at unit absolute
+accuracy. Even the sign of one Cartesian coordinate suffices. The
+mass ratio still grows with length. [R15](research/R15.md) asks for
+one launch across all lengths. [Lean contract](scripts/contracts/EncounterAddress.lean) ·
+[Comparison](PRIOR_WORK.md#tb-217--can-every-question-of-a-given-length-use-the-same-rational-orbit).
+
 **TB-215 · What changes with an explicit rational launch?** On paper,
 using GMPS, [R31-A](research/R31-A.md) makes one distance at `Wk²`
 EXPTIME-complete for a fixed recurrent polynomial-time computable real
