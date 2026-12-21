@@ -111,6 +111,22 @@ control for necessity, vary the rational eccentricity in
 the Kepler inverse loses bits as the minimal radius shrinks, but
 its logarithmic price is charged in the launch. No experiments.
 
+**Result.** [R30 v1](https://github.com/stefan-ernst/three-body/blob/924562a50f818cd44e156198aa08f70272518461/research/R30.md)
+uses the initial-value equation to choose coefficients without cross
+samples. A refit of the whole prefix pays for a quadratic predictor
+error rather than iterating a linear loss. The determinant bound on
+stored joins uses a common space only for the exact state and its
+first variations; it charges misses even at the rounded starts.
+[Lean](scripts/contracts/HistoryFit.lean) checks the finite reset,
+novelty, determinant growth and separated peaks implications. The
+rank-to-bit theorem and physical applications are on paper. TB-158's
+disk and polynomial estimates give the condition, as does TB-169's
+isolated flyby, despite its unrestricted shift width. Conditional on
+DAM's estimates its drifting central passages violate the condition;
+the fixed-mass eccentric control does so unconditionally while allowing
+fast inversion. This tests the representation, not hardness. R30-A
+asks whether the variation width assumption can be removed.
+
 ## TB-203 · Sharp precision without choosing a chart
 
 **Before implementation, 21 December 2026.** Does TB-201's fixed

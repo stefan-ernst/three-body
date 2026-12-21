@@ -48,6 +48,14 @@ rational inverse (TB-177) and charges the scalar calls separately.
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
+**TB-205 · Discovering reusable stretches of motion.** [R30](research/R30.md)
+gives a launch-only polynomial bit algorithm on paper when the orbit
+and its first variations have polynomial aligned widths and polynomial
+log size. It covers the R29 flyby even in physical time. Can the orbit
+alone supply the profiles needed to correct and verify a long step?
+[Contracts](scripts/contracts/HistoryFit.lean) ·
+[Comparison](PRIOR_WORK.md#tb-205--discovering-reusable-histories).
+
 **TB-202 · Direct access to regular encounters.** [R29-H](research/R29-H.md)
 recovers the schedule from the rational launch on paper. Under DAM
 and R29-G, uniform prediction through the regular probe is equivalent
