@@ -134,6 +134,9 @@ has them. Conversely the verified fast grid has many turns per block.
 The questions below are local to each result. Use the three tests
 above to decide which ones to pursue together.
 
+<details>
+<summary>Browse individual findings, open questions and proof links</summary>
+
 **TB-221 · Where can a wide response hide?** [R30-E](research/R30-E.md)
 shows on paper that on a narrow orbit with controlled growth, a wide
 response requires many time blocks each with many changes of edge
@@ -1268,6 +1271,10 @@ It tests one relative position component at rational dates. The
 bound leaves launch-dependent products and nonlinear decoders open.
 [Draft](paper/shared-curves.pdf) · [Lean](ThreeBody/SharedCurves.lean) ·
 [Comparison](PRIOR_WORK.md#tb-72--shared-time-curves-on-the-successful-grid).
+
+</details>
+
+## Exact baseline
 
 An exact general representation already exists. In the pinned
 [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean),
