@@ -124,6 +124,10 @@ For [R29-H](../research/R29-H.md) it checks wire-column recovery,
 the single-flip order, near-boundary clock ambiguity, the distance
 error given a bounded signed correction and the reverse scalar readout.
 The construction of the dates and the Newtonian estimates are on paper.
+It checks [HistoryFit](contracts/HistoryFit.lean): determinant growth
+for failed regularized fits, transfer to child joins, the prefix refit
+estimate and the separated peaks test. The discovery and Newtonian
+arguments of [R30](../research/R30.md) are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

@@ -68,6 +68,49 @@ with depth. [Lean](scripts/contracts/LabelCount.lean) checks compact
 separation and the finite decoding contradiction. The Newtonian
 specialization, dimension, volume and algorithm estimates are on paper.
 
+## TB-205 · Discovering reusable histories
+
+**Before implementation, 21 December 2026.** Return to the structural
+question of TB-169. Can low approximate rank of aligned blocks of the
+actual orbit and its first variation suffice without any feature map
+for predicting from a new state?
+
+* [Dolgov §3.4, Algorithm 1](https://arxiv.org/pdf/1403.8085) enriches
+  space-time tensor trains with residuals. [tAMEn](https://github.com/dolgov/tamen/blob/2179572837184fad0d1dfbb7f4837c011142e7e7/tamen.m)
+  uses adaptive intervals, limited sweeps and local solves. Neither
+  step counting nor convergence from a rank promise for this nonlinear
+  initial-value problem follows. [Qin et al., Thms 2–4](https://arxiv.org/pdf/2207.04327)
+  analyze cross interpolation with selected samples or their existence.
+  We have no sample oracle. [Cohen–Musco–Pachocki, Thm 2.2 and
+  Lemma 3.1](https://arxiv.org/pdf/1604.05448) bound online leverage
+  by determinant growth on supplied rows. Use that potential on
+  implicit chronological prefixes and separately on failed fits.
+* [R16-learn](research/R16-learn.md) uses known monomials in restart
+  states, with a common approximation on nearby balls. Its
+  [volume identity](ThreeBody/BlockVolume.lean) recovers the inverse
+  fundamental matrix. [R16-check](research/R16-check.md) contracts
+  residuals with monomial bounds. Compare the pinned `dcfa48c`
+  [transport check](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportProjection.lean)
+  on supplied local data. None locates an unknown temporal subspace.
+  [TB-158](research/R16-cell-scale.md) supplies restart fits; the
+  [TB-169 flyby](research/R29.md#4-same-masses-and-final-date-high-width-easy-queries)
+  defeats unrestricted shift rank. Test both. Use the external
+  [DAM v1](https://arxiv.org/pdf/2612.22767v1) estimates (92)–(95),
+  (107), (119), (224), (291), (449a), E.2 and F.2 to test a dyadic
+  cut on the hard family. A failed test is not a runtime lower bound.
+
+Try chronological linearized least squares in the span of previously
+split blocks. Extend only across small Gram determinant changes or
+one Taylor cell. Refit the entire prefix at each step to avoid
+compounding losses. An unsuccessful fit must add information even
+after rounding; store more accurate child joins, never the hits.
+Use first variations to cover the actual displaced starts and to
+check the final answer via independent launch probes. As a negative
+control for necessity, vary the rational eccentricity in
+[R20a-ellipse §1](research/R20a-ellipse.md#1-the-leaf-and-the-clock):
+the Kepler inverse loses bits as the minimal radius shrinks, but
+its logarithmic price is charged in the launch. No experiments.
+
 ## TB-203 · Sharp precision without choosing a chart
 
 **Before implementation, 21 December 2026.** Does TB-201's fixed
