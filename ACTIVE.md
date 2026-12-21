@@ -22,6 +22,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-221 · Where can a wide response hide?** [R30-E](research/R30-E.md)
+shows on paper that on a narrow orbit with controlled growth, a wide
+response requires many time blocks each with many changes of edge
+direction at the same cut. Even the fast inverse-mesh family has
+that geometry. Can successive tidal effects accumulate independently
+on the blocks with many distinct starts?
+[Lean contract](scripts/contracts/ProjectedClock.lean) ·
+[Comparison](PRIOR_WORK.md#tb-221--how-much-motion-fits-in-one-projected-order).
+
 **TB-222 · One unknown for a whole stay.** [R15-C](research/R15-C.md)
 gives direct spatial prediction near any circular Euler shape, up
 to one unknown terminal scalar per direction, for small `(1+T)ρ²`
