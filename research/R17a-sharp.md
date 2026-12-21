@@ -417,5 +417,6 @@ composes them from localized increments. Closedness via Malgrange,
 the physical ideal and localization, analytic filter estimates,
 trial construction and bit costs are paper dependencies. In particular
 the lower bound is for observation precision, not for exact-launch
-algorithms. **Open:** can the *number* of readings also be reduced
-to eleven on the full promise, without branch or invariant data?
+algorithms. [R17a-count](R17a-count.md) reduces the number to 23
+and shows that eleven nonadaptive readings cannot always suffice
+on short windows without branch or invariant data.

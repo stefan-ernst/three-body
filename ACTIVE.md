@@ -226,11 +226,19 @@ rates. R17c removes the precision cutoff on longer horizons.
 [Lean reductions](ThreeBody/MatchedRates.lean) ·
 [Comparison](PRIOR_WORK.md#tb-147--recover-matched-frequency-labels-from-launch).
 
+**TB-204 · How many scalar dates?** [R17a-count](research/R17a-count.md)
+gives 23 fixed rational dates at sharp precision for every TB-182
+family on paper. On one admissible family every eleven-date design
+in a sufficiently short window admits ambiguous labels, even with
+depth-dependent dates. Where in 12–23 is the worst-case nonadaptive
+count? Can adaptive dates help?
+[Lean contract](scripts/contracts/LabelCount.lean) ·
+[Comparison](PRIOR_WORK.md#tb-204--counting-fixed-scalar-dates).
+
 **TB-203 · Sharp precision on every row.** [R17a-sharp](research/R17a-sharp.md)
 recovers the bin with `B+O(1)` bits per reading on the entire TB-182
 promise on paper. Changes between successive estimates have summable
-sensitivity to the observed jet. Can eleven readings also suffice
-without selecting a regular chart?
+sensitivity to the observed jet. TB-204 bounds the observation count.
 [Lean contract](scripts/contracts/SharpLabel.lean) ·
 [Comparison](PRIOR_WORK.md#tb-203--sharp-precision-without-choosing-a-chart).
 
