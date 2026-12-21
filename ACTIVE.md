@@ -22,15 +22,16 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-214 · Can the signed endpoint search stay small?** [R31](research/R31.md)
-searches simultaneously for the physical answer, prefix bounds and
-two-end inequalities. The tidal data need one mixed edge product to
-carry relative sign. Even perfect short steps can force a large final
-polynomial if exact restrictions are omitted. Can the [finite weighted
-row test](research/R31.md#3-cost-of-finding-the-prices) still obstruct
-small prices after all affordable launch equations are imposed?
-[Lean contract](scripts/contracts/EndpointPrice.lean) ·
-[Comparison](PRIOR_WORK.md#tb-214--one-convex-search-for-a-signed-endpoint).
+**TB-215 · What changes with an explicit rational launch?** On paper,
+using GMPS, [R31-A](research/R31-A.md) makes one distance at `Wk²`
+EXPTIME-complete for a fixed recurrent polynomial-time computable real
+launch. At every long signed date the [joint endpoint search](research/R31.md)
+needs size at least linear in elapsed time even given all exact state
+equations. Can this happen for explicit rational inputs whose length
+is polynomial in date length? Rounding to linear precision spends
+the lower bound. See also [R15](research/R15.md) for one fixed launch.
+[Lean contract](scripts/contracts/ReturnClosure.lean) ·
+[Comparison](PRIOR_WORK.md#tb-215--when-the-other-start-is-in-the-same-orbit-closure).
 
 **TB-179 · Does any instability interval open?** [R20d-mirror](research/R20d-mirror.md)
 uses the Newtonian reversal to express total unstable spin length
