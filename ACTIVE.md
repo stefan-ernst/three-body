@@ -210,10 +210,18 @@ rates. R17c removes the precision cutoff on longer horizons.
 [Lean reductions](ThreeBody/MatchedRates.lean) ·
 [Comparison](PRIOR_WORK.md#tb-147--recover-matched-frequency-labels-from-launch).
 
+**TB-201 · Fixed-duration frequency readout.** [R17a-fixed](research/R17a-fixed.md)
+uses a fixed number of readings with `O(B)` bits on every TB-182 row
+on paper. A finite jet can be continued even when the launch is ambiguous.
+On one positive-fraction selection, eleven readings attain `B+O(1)`
+bits. Can we attain that precision on all the original rows?
+[Lean contract](scripts/contracts/FixedLabel.lean) ·
+[Comparison](PRIOR_WORK.md#tb-201--fixed-observations-for-the-frequency-bin).
+
 **TB-182 · Early scalar observations.** [R17a-short](research/R17a-short.md)
 recovers the exact frequency label from one coordinate on a window
 of length `T=O(B^(τ+1))`. On paper the worst-case tolerable noise is
-`Θ(T/H)` for that window. Can the window be fixed independently of `B`?
+`Θ(T/H)` for that window. TB-201 replaces the observations by a fixed stencil.
 [Lean contract](scripts/contracts/ShortLabel.lean) ·
 [Comparison](PRIOR_WORK.md#tb-182--short-scalar-samples-for-the-exact-bin).
 

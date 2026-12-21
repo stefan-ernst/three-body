@@ -263,7 +263,7 @@ filtered-value bounds. The analytic family, convolution construction,
 derivation of these bounds from the physical samples, adjacent-row
 comparison and bit costs are on paper.
 
-**Open.** Does a physical window of length bounded independently of
-`B` suffice for polynomial-bit identification from the one scalar
-on these rows, perhaps using their Newtonian dynamics? The midpoint
-bound would require at least `B−O(1)` bits; it does not show sufficiency.
+**Follow-up.** [R17a-fixed](R17a-fixed.md) gives a fixed window with
+`O(B)` bits on these rows on paper. The midpoint bound requires
+`B−O(1)` bits. Eleven readings attain that precision up to a constant
+on a new positive-fraction selection.
