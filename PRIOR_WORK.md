@@ -127,6 +127,55 @@ the candidate manuscripts, their closest precedents and proof coverage.
 For slow escape it distinguishes Chazy §13 and Lévy §19 from estimates
 on the actual separation of the surviving pair.
 
+## TB-202 · Recovering the regular schedule
+
+**Before implementation, 21 December 2026.** [R29-G §6](research/R29-G.md#6-what-remains-open)
+asks for the one unmatched reference kick from a rational launch and
+date, with no formula or event index.
+
+* [Doron-Arad–Mossel v1](https://arxiv.org/pdf/2612.22767v1)
+  A.8–9, (63)–(81), (90) evaluate a specified index given the
+  formula. B.1, (95), (100), (108), (111), B.21 and F.2 describe
+  the physical encoding and its rounding. Use these as external
+  inputs, together with C.9, E.1–2 and [R29-D §2](research/R29-D.md#2-locating-the-window-without-finding-the-event)
+  for the clock, and R29-G's signed estimate for prediction.
+* [Karp, p. 100](https://cs.umd.edu/~gasarch/BLOGPAPERS/Karp.pdf)
+  packs exact-cover incidences into radix digits. Here the digits
+  are gate incidences with repeated inputs, and neither wire labels
+  nor the packing scale are given separately. The pinned `dcfa48c`
+  [radix proofs](foundation/three-body-lean/ThreeBody/SpaceNewtonRadixDigits.lean)
+  use a supplied integer. Its [seek](foundation/three-body-lean/ThreeBody/SpatialFareySeek.lean)
+  and [CPython bisect_right](https://github.com/python/cpython/blob/v3.13.0/Lib/bisect.py)
+  count probes or locate an insertion point given a test or ordered
+  access. None supplies the missing map from launch to that test.
+
+Invert the launch by angular momentum, mass and polar radius.
+Read the first label using `ℓ₁=2`; use the prescribed coordinate
+slots in A.9 to unpack the wire columns. Determine the gate count
+from the total weight, contract repeated-input negations and order
+the free components by single flips at index one. Then search
+the recovered chronological clock. Sharpen the error via (27)
+on the inner formula and the lower shears in the false wrapper.
+For the converse use the outgoing geometry of R29-F §5 at a fixed
+anomaly after each regular encounter. Unlike the Boolean readout in
+R29-G, subtract the recovered unmatched reference and divide by
+`A₀ δ` to read a scalar first variation. No orbit experiments.
+
+**Result.** [R29-H](research/R29-H.md) recovers the signed first
+label, including enough information to evaluate the A.9 circuit on
+arbitrary indices. The identity `α/(3γ)=4^(g+1)−1` gives the gate
+count. Single flips sorted by label resolve the input order without
+assuming a wire-number convention. Unlike forward grid access this
+supplies the missing clock test from the rational launch alone.
+Given the external estimates and R29-G, one projected derivative
+and all-date distance prediction on the regular prefix reduce to
+one another with constant bit loss in the specified range. Applying
+(27) only to the inner formula and padding the R29-G chain leaves
+less than `0.014n+O(√n)` bits between the sufficient and hard offsets.
+[Lean](scripts/contracts/EncounterAudit.lean) checks finite steps,
+including the clock ambiguity and both readouts. The inversion and
+the complexity and orbital bounds are paper arguments.
+
 ## TB-200 · A hard prefix inside a false formula
 
 **Before implementation, 21 December 2026.** Can the regular part

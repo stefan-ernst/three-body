@@ -112,6 +112,9 @@ and both distance thresholds given a bounded rotation and residual.
 For [R29-G](../research/R29-G.md) it checks a nested cut, its expanding
 and decaying coefficients, reciprocal accumulation and the conditional
 adjacent-bit decision.
+For [R29-H](../research/R29-H.md) it checks wire-column recovery,
+the single-flip order, near-boundary clock ambiguity, the distance
+error given a bounded signed correction and the reverse scalar readout.
 The construction of the dates and the Newtonian estimates are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower

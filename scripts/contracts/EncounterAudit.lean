@@ -6,6 +6,7 @@ import ThreeBody.EncounterRange
 import ThreeBody.EncounterBend
 import ThreeBody.EncounterOrbit
 import ThreeBody.EncounterPrefix
+import ThreeBody.EncounterSchedule
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -329,5 +330,74 @@ theorem amplified (σ : Env) (x : Formula) (X : History) (T B : ℚ)
   rw [← Rat.cast_lt (K := ℝ)]
   push_cast
   exact hard z hz
+
+-- TB-202. Recover a gate-incidence column from the first label,
+-- including data-wire bias and the unknown sign on that wire.
+theorem incidence (Q m c label z : ℤ) (T S r : ℝ) (d : ℕ)
+    (cop : IsCoprime Q m) (pos : 0 < (Q:ℝ)*m)
+    (source : Q ∣ label-c) (support : m ∣ c)
+    (readout : Q ∣ label-z) (multiple : m ∣ z) (centered : 2*|z| < Q*m)
+    (ht : 4 ≤ T) (sum : 3*S = T-1) (size : (d:ℝ) ≤ T+2*S)
+    (data : 0 ≤ r ∧ r ≤ 1/4)
+    (err : |(|(c:ℝ)| / (Q*m) * (4*T-1))-(d+r)| < 1/8) :
+    z = c ∧ ⌊|(z:ℝ)| / (Q*m) * (4*T-1)+1/2⌋ = (d:ℤ) := by
+  obtain ⟨small,digit⟩ := EncounterSchedule.wire ht sum size data err
+  have hp : 0 < 4*T-1 := by linarith
+  have nn := mul_nonneg (div_nonneg (abs_nonneg (c:ℝ)) pos.le) hp.le
+  rw [abs_of_nonneg nn] at small digit
+  have bound : |(c:ℝ)| / (Q*m) < 1/2 := by
+    apply lt_of_mul_lt_mul_right _ hp.le
+    linarith
+  have sz : 2*|c| < Q*m := by
+    have real : 2*|(c:ℝ)| < (Q:ℝ)*m := by linarith [(div_lt_iff₀ pos).mp bound]
+    exact_mod_cast real
+  have eq := EncounterSchedule.slot cop source support readout multiple sz centered
+  exact ⟨eq,eq.symm ▸ digit⟩
+
+theorem bit_order (w : ℕ) (label : ℕ → ℤ) (m r s : ℕ) (width : 2^w ≤ 4*m)
+    (sorted : ∀ i j, 1 ≤ i → i < j → j ≤ 4*m+1 → label j < label i)
+    (hr : 0 < r) (hs : 0 < s) (rw : r ≤ w) (sw : s ≤ w) :
+    label (1+2^s) < label (1+2^r) ↔ r < s := by
+  have h := (EncounterSchedule.order (4*m+1) w label (by omega) sorted hr hs rw sw).2.2
+  simpa [EncounterSchedule.flip,hr.ne',hs.ne'] using h
+
+theorem clock (a b : ℕ → ℝ) (t e : ℝ) (n q r : ℕ)
+    (aq : q ≤ n) (br : r ≤ n)
+    (real : ∀ i < n, a i ≤ t ↔ i < q)
+    (dyadic : ∀ i < n, b i ≤ t ↔ i < r)
+    (close : ∀ i < n, |a i-b i| ≤ e)
+    (gap : ∀ i j, i < j → j < n → 4*e < a j-a i) (pos : 0 < e) :
+    q = r ∨ (r = q+1 ∧ |a q-t| ≤ e) ∨ (q = r+1 ∧ |a r-t| ≤ e) := by
+  apply EncounterSchedule.locate _ _ close
+  · intro i j h jn
+    linarith [gap i j h jn]
+  · intro i j h jn
+    linarith [gap i j h jn,(abs_le.mp (close i (by omega))).1,(abs_le.mp (close j jn)).2]
+  · exact ⟨aq,fun i h => (real i (by omega)).mpr h,
+      fun i h hn => lt_of_not_ge (fun le => (Nat.not_lt.mpr h) ((real i hn).mp le))⟩
+  · exact ⟨br,fun i h => (dyadic i (by omega)).mpr h,
+      fun i h hn => lt_of_not_ge (fun le => (Nat.not_lt.mpr h) ((dyadic i hn).mp le))⟩
+
+theorem scheduled (X : History) (T out : ℚ) (p : ℕ)
+    (z w y : E) (A u r : ℝ) (units : distance (X T 0) (X T 1) = ‖y‖)
+    (response : ‖y-(z+(A*u) • w)‖ ≤ 1/2^p/4)
+    (small : |A*(u-r)| * ‖w‖ ≤ 1/2^p/2)
+    (rounding : |(out:ℝ)-‖z+(A*r) • w‖| ≤ 1/2^p/4) :
+    |(out:ℝ)-distance (X T 0) (X T 1)| ≤ 1/2^p := by
+  rw [units]
+  rw [mul_sub] at small
+  exact EncounterSchedule.predict response small rounding
+
+theorem read_projection (X : History) (T B S : ℚ) (p : ℕ) (v y : E)
+    (f e : ℝ) (units : distance (X T 0) (X T 1) = ‖y‖)
+    (pos : 0 < S) (unit : ‖v‖ = 1) (far : 0 ≤ (B:ℝ)-S*f)
+    (model : ‖y-((B:ℝ)-S*f) • v‖ ≤ S*e/2)
+    (budget : 1/(2:ℝ)^p ≤ S*e/2) :
+    ∀ x : ℚ, |(x:ℝ)-distance (X T 0) (X T 1)| ≤ 1/2^p →
+      |(((B-x)/S:ℚ):ℝ)-f| ≤ e := by
+  intro x hx
+  rw [units] at hx
+  push_cast
+  exact EncounterSchedule.recover (by exact_mod_cast pos) unit far model (hx.trans budget)
 
 end Review.Encounter
