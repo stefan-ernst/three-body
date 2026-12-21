@@ -128,6 +128,11 @@ It checks [EndpointPrice](contracts/EndpointPrice.lean): physical
 soundness of the simultaneous affine tests, strict margins, relative
 sign, nearby-start obstruction and squared costs. The convex search
 and size estimates of [R31](../research/R31.md) are on paper.
+For [R31-A](../research/R31-A.md), [ReturnClosure](contracts/ReturnClosure.lean)
+checks phase alignment from return limits, finite contraction windows,
+clock tracking, scheduled sampling and both price obstructions.
+The symbolic dynamics, physical transfer and
+fixed computable launch construction are paper arguments.
 It checks [HistoryFit](contracts/HistoryFit.lean): determinant growth
 for failed regularized fits, transfer to child joins, the prefix refit
 estimate and the separated peaks test. The discovery and Newtonian

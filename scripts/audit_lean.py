@@ -61,7 +61,7 @@ SUITES = {
                     "PlanetaryReturn", "ShiftWidth", "ScalarSamples", "EncounterAudit",
                     "PhaseAmplitude", "TidalTilt", "RowLabel", "ShortLabel", "FixedLabel",
                     "SharpLabel", "LabelCount", "HistoryFit", "HistorySecant", "EndpointPrice",
-                    "DelayFit"],
+                    "DelayFit", "ReturnClosure"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells", "CellDegree", "FormatRows"],

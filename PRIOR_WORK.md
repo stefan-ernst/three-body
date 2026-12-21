@@ -18,6 +18,84 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-215 · When the other start is in the same orbit closure
+
+**Before implementation, 21 December 2026.** Can the [R31](research/R31.md)
+separation obstruction survive *every* polynomial launch equation at
+a fixed bounded nonperiodic launch? Test the real version first; do
+not transfer the result to exact rational inputs by rounding.
+
+* [Guardia–Martín–Paradela–Seara v1, Thm 1.4, §§6.1–2, pp. 28–32](https://arxiv.org/pdf/2207.14351v1)
+  give a reduced hyperbolic shift and a rotation extension for planar
+  positive masses not all equal. Use a compact finite alphabet only.
+  A shift step is not a unit of physical time, and density downstairs
+  does not give a prescribed absolute rotation upstairs.
+* [Vasiliev–Pavlov Thms 2,4](https://arxiv.org/pdf/1704.08762) concern
+  Sitnikov and real input precision. [DAM v1 p.7](https://arxiv.org/pdf/2612.22767v1#page=7)
+  vary rational inputs. Pin `dcfa48c` [AI (AI3–4,10–14)](foundation/three-body-lean/docs/drafts/final_motions.md)
+  gives positive-mass spatial two-sided joins; [AJ (AJ1–2)](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+  already encodes every E language with a polynomial-time real velocity
+  at fixed physical samples. These are drafts. Neither that one-sided
+  construction nor the [R15](research/R15.md) tape supplies an alternative
+  start in the *same* orbit closure. [R20a-jet](research/R20a-jet.md)
+  finds equations but cannot remove limit points. The [R20i machine](ThreeBody/EndpointMachine.lean)
+  charges exact rational inputs; [R31's Lean test](ThreeBody/EndpointPrice.lean)
+  has global joins. A failure for the latter need not apply to the former.
+* **Decision.** Use dense words in both time directions. Pull two
+  lifts back along the same negative returns and use compact group
+  recurrence ([Mathlib](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Algebra/Group/SubmonoidClosure.lean#L93-L97),
+  `closure_range_zsmul_eq_nsmul`) to align phases. Test separation at
+  equal physical times by the first clock discrepancy on a transverse
+  section. If it works, apply it to the finite-alphabet return above
+  and independently adapt AJ with gaps to insert a dense future.
+  Failure of phase alignment, a third-body collision, or a loss of the
+  clock margin would invalidate the relevant transfer. Rationality
+  of a qualifying section point is not assumed.
+
+**Extension before implementation.** Can we make the GMPS launch
+itself polynomial-time computable and separate predictions at a
+*prescribed* date, without assuming effective coordinates at infinity?
+[Meyer–Sell, pp. 127–133](https://da.lib.kobe-u.ac.jp/da/kernel/0100499537/0100499537%20in%20infty%20PDF.pdf)
+invert a hyperbolic sequence derivative in the sup norm for shadowing.
+This is not a bit-cost estimate. GMPS (13)–(16), (21), (59), pp. 31–32
+give the cyclic variable, energy reduction and ordinary finite returns.
+AJ1 uses rational corrections at single sites with small couplings;
+there is no such smallness assumption here. Use finite rational tables
+for a **truncated inverse** at fixed accuracy, after moving sections to
+ordinary algebraic slices. Test the residual by the same finite physical
+arcs as in AJ, with the launch chosen by the contraction. Replace AJ2's
+short/long height test by long constant blocks around two disjoint
+reduced periodic traces. This would remove dependence on AI–AJ and
+cover arbitrary fixed unequal positive rational masses, with full-state
+readout. It fails if the truncation radius must grow with precision,
+the phase drifts beyond the block, or the chosen cycles coincide as
+flow traces. The cost claim is nonuniform in the fixed dynamics.
+
+**Scalar refinement before writing up.** GMPS p. 32 gives unbounded
+returns in the *same* countable shift. Periodically approximate a
+single large excursion before fixing the finite alphabet. Use
+[the virial identity](ThreeBody/VirialClock.lean#L47-L60) at the
+global inertia maximum, integrated twice to control displacement
+without a uniform speed assumption over the countable shift. Compare
+[AI1](foundation/three-body-lean/docs/drafts/final_motions.md) (outer
+Jacobi radius) and [R15 §3](research/R15.md) (fixed-time distance on a
+different tape). For a prescribed pair reading we need a high window
+wider than the *low* return period. Subtract a fixed transition clock
+correction after a long low guard; a drift bound depending on the
+high period alone would not suffice.
+
+**Result.** [R31-A](research/R31-A.md) uses GMPS directly, with a
+finite-alphabet continuation to rational energy and spin in ordinary
+slices. The two-sided inverse table gives a polynomial-time real
+launch; the integrated virial estimate and a fixed clock correction
+give **one pair**, at `Wk²`. Unlike AJ's prescribed rational placement,
+the coordinates here may all be real. Unlike a bare shadowing or tape
+argument, the alternative starts belong to the same physical closure
+at every long signed date. This answers the real-data price question,
+conditional on GMPS, not the explicit rational one. The clock-window,
+rotation and price reductions are [Lean checked](scripts/contracts/ReturnClosure.lean);
+the physical and bit-complexity transfer is on paper.
+
 ## TB-210 · Can an early piece of one record predict its shifts?
 
 **Focused follow-up before implementation, 21 December 2026.**
