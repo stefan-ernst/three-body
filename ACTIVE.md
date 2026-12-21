@@ -22,6 +22,14 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-222 · One unknown for a whole stay.** [R15-C](research/R15-C.md)
+gives direct spatial prediction near any circular Euler shape, up
+to one unknown terminal scalar per direction, for small `(1+T)ρ²`
+in spin units. On paper, the joint answer list rules out R15-A
+in this regime unless `P=PSPACE`. Can repeated departures and
+returns defeat this bound? [Lean contract](scripts/contracts/EulerBatch.lean) ·
+[Comparison](PRIOR_WORK.md#tb-222--can-the-missing-spatial-direction-remember-the-marks).
+
 **TB-220 · What can a pair transmit?** [R30-D](research/R30-D.md)
 selects at most eight infinitesimal pair impulses from the launch.
 Under the state conditions, short distance-response histories are
