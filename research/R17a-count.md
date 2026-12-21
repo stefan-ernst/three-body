@@ -24,8 +24,9 @@ gets the depth `B`, not a launch, tag, invariant or branch.
   The dates may depend on `B`, even with unlimited computation.
 
 Thus eleven can work on a particular selection but cannot be guaranteed
-on the stated promise in arbitrarily short windows. This leaves the
-optimal count, adaptive timing and the effect of longer windows open.
+on the stated promise in arbitrarily short windows. [R17a-adapt](R17a-adapt.md)
+gives 11–20 with adaptive timing. The optimal counts and the effect
+of longer windows remain open.
 These are frequency labels in a recurrent prediction problem, not the
 full state or predictions for general launches.
 

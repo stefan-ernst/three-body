@@ -272,12 +272,20 @@ rates. R17c removes the precision cutoff on longer horizons.
 [Lean reductions](ThreeBody/MatchedRates.lean) ·
 [Comparison](PRIOR_WORK.md#tb-147--recover-matched-frequency-labels-from-launch).
 
+**TB-218 · Adaptive scalar dates.** [R17a-adapt](research/R17a-adapt.md)
+uses two fixed readings, one chosen from those replies and seventeen
+chosen together after the third, at `B+O(1)` bits. Ten adaptive dates
+fail on sufficiently short windows for every maximal-net family on
+paper. Is eleven enough with switching on the full promise?
+[Lean contract](scripts/contracts/AdaptiveLabel.lean) ·
+[Comparison](PRIOR_WORK.md#tb-218--switching-dates-after-noisy-replies).
+
 **TB-204 · How many scalar dates?** [R17a-count](research/R17a-count.md)
 gives 23 fixed rational dates at sharp precision for every TB-182
 family on paper. On one admissible family every eleven-date design
 in a sufficiently short window admits ambiguous labels, even with
 depth-dependent dates. Where in 12–23 is the worst-case nonadaptive
-count? Can adaptive dates help?
+count? TB-218 gives 11–20 with adaptive dates.
 [Lean contract](scripts/contracts/LabelCount.lean) ·
 [Comparison](PRIOR_WORK.md#tb-204--counting-fixed-scalar-dates).
 
