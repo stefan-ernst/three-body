@@ -48,6 +48,14 @@ rational inverse (TB-177) and charges the scalar calls separately.
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
+**TB-200 · Hardness before the exceptional encounter.** [R29-G](research/R29-G.md)
+finds an intermediate signal even when the completed formula is
+always false. Under DAM and the paper estimates each nested gate
+saves a bit at a prescribed date, then the leading effect cancels.
+Can we locate the unmatched regular kick from the launch alone?
+[Contracts](scripts/contracts/EncounterAudit.lean) ·
+[Comparison](PRIOR_WORK.md#tb-200--a-hard-prefix-inside-a-false-formula).
+
 **TB-199 · Precision at every date.** [R29-F](research/R29-F.md)
 gives separate thresholds for all three pair distances on the bounded
 launch family, conditional on DAM and the paper estimates. Between

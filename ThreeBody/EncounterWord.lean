@@ -30,7 +30,7 @@ def run : List Bool → Mat
   | [] => one
   | b :: w => mul (run w) (gen b)
 
-private theorem concat (v w : List Bool) :
+theorem concat (v w : List Bool) :
     run (v ++ w) = mul (run w) (run v) := by
   induction v with
   | nil => simp [run,mul,one]
