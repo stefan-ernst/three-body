@@ -149,6 +149,11 @@ For [R30-B](../research/R30-B.md), [DelayFit](contracts/DelayFit.lean)
 checks the constrained refit comparison, transfer from the initial
 window, noisy doubling and the identical-window obstruction. The
 binary algorithm and applications are on paper.
+For [R30-C](../research/R30-C.md), [EncounterBlock](contracts/EncounterBlock.lean)
+checks two incoming columns, robust detection after a turn, a single
+addressed readout in the compiled word and closure under quantification.
+The interval construction, complexity transfer and physical estimates
+are paper or external inputs.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

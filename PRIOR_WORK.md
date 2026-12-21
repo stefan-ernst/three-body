@@ -71,6 +71,68 @@ Polynomial retained advice and fast queries would imply
 do not set the launch; unlike AJ, data are explicit rationals. The
 mass ratio still grows, so DAM's p. 7 fixed-system question is open.
 
+## TB-216 · Reading the effect of a whole block
+
+**Before implementation, 21 December 2026.** [R29-H](research/R29-H.md)
+recovers an index and one projected product, not the truth of every
+interior block. [R30-B](research/R30-B.md) shows that a short record
+can miss the relevant context even on easy launches. Does *uniform*
+distance prediction reveal the block answers at arbitrary assigned
+branches? Can we classify whole date intervals by a law for combining
+assignments, holding the physical launch fixed at each size?
+
+* [Huang–Sebek–Martin, §II, (2)](https://doi.org/10.1103/PhysRevSTAB.13.114002)
+  fit a transfer matrix from phase-space observations spanning the
+  input directions. Here there is only one scalar and one launch.
+  [EncounterWord](ThreeBody/EncounterWord.lean) checks both orientations
+  of the compiler; [EncounterPrefix](ThreeBody/EncounterPrefix.lean)
+  checks one specific growing mode. The pinned foundation's
+  `SpaceNewtonTransportTable` materializes signed products on a local
+  grid; it does not recover them from a distance. Try the two positive
+  copies with different incoming columns in the outer false disjunction.
+  Across a lower shear, a preserved area should force one visible
+  difference without any bound on the condition number of the prefix.
+* [Pan–Vardi §§2–3](https://www.cs.rice.edu/~vardi/papers/cp042.pdf)
+  and [CUDD's abstraction routines](https://www.cs.rice.edu/~lm30/RSynth/CUDD/cudd/cuddBddAbs.c)
+  combine restrictions symbolically; intermediate diagram size can
+  dominate. Prefer an algorithm-independent test where available.
+  [Creignou–Khanna–Sudan ch. 6](https://doi.org/10.1137/1.9780898718546.ch6),
+  [Chen Thm 2.26](https://arxiv.org/pdf/cs/0607106) and
+  [the statement with constants, Thm 2.2](https://arxiv.org/pdf/cs/0406006)
+  give the Boolean quantified constraint dichotomy. A common AND, OR,
+  majority or minority operation preserving all relations gives P;
+  otherwise PSPACE-completeness. This concerns explicit constraints,
+  not measurement times. [Aspvall–Plass–Tarjan](https://doi.org/10.1016/0020-0190(79)90002-4)
+  give the two-literal example.
+* Test the transfer on one polynomially generated rational launch per
+  size. Select a relation menu and then the constraints by universally
+  bound address bits, with false completed branches. For the upper
+  bound every required partial assignment must still give an allowed
+  constraint problem; for hardness one outgoing date must suffice without
+  solving any skipped branch. Stop if this needs a supplied syntax
+  tree, variable launch per address or precision growing with nesting
+  beyond a constant number of bits relative to R29-H's signal scale.
+  Keep the physical estimates external as in R29-G/H. [R31-A](research/R31-A.md)
+  instead fixes a computable real launch for all sizes.
+
+**Result.** [R30-C](research/R30-C.md) obtains two columns inside one
+word. Taking differences on both sides of a turn uses their area
+without estimating a transfer matrix by least squares. Eight outgoing
+distance readings recover any assigned subformula for layouts available
+from the launch. For the constructed intervals the layout is regenerated
+from length; no general parser is assumed. Balanced addresses match
+the incoming and total actions, and a single date selects an arbitrary
+quantified constraint instance. Thus the existing four-operation test
+classifies those intervals, at one precision per launch, conditional
+on the R29-G/H inputs. Disjoint triples show why freedom of wiring
+matters. The [contract](scripts/contracts/EncounterBlock.lean) checks
+finite implications, not the classification or orbital estimates.
+The concurrent [R15-A](research/R15-A.md) independently selects all
+same-length instances via existential address branches and calibrates
+integer dates at unit accuracy. R30-C uses universal branches and
+keeps the original bounded units to compare easy and hard intervals
+and to read arbitrary interior blocks.
+
 ## TB-215 · When the other start is in the same orbit closure
 
 **Before implementation, 21 December 2026.** Can the [R31](research/R31.md)
