@@ -334,3 +334,7 @@ Newtonian odd map here? A rigorous nonzero edge shear or a uniform
 expanding cone at one interior spin would suffice. Proving collapse
 of all levels would instead remove the remaining instability
 alternative for rotation numbers interior to the swept range.
+
+**Follow-up.** [R20d-gap](R20d-gap.md) excludes labels created
+solely by taking a long iterate and bounds the total length of
+possible instability intervals along the small-spin sequence.

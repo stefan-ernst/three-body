@@ -22,11 +22,11 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-179 · Resonant vertical control.** [R20d-resonance](research/R20d-resonance.md)
-uses quantitative analytic reduction and the [R20d-torus](research/R20d-torus.md)
-paper family near the eight. With Diophantine base frequencies,
-the vertical response grows at most linearly unless the remaining
-pair is uniformly hyperbolic. Does any instability interval open?
+**TB-179 · Which resonances can open?** [R20d-gap](research/R20d-gap.md)
+uses a third-circuit symmetry and fast divisors through 67 to
+restrict instability in the [R20d-torus](research/R20d-torus.md)
+paper family near the eight. The possible unstable fraction of
+the spin band tends to zero. Does any surviving label open?
 [Lean contract](scripts/contracts/TidalTilt.lean) ·
 [Comparison](PRIOR_WORK.md#tb-179--a-curvature-test-on-a-bounded-variation).
 
