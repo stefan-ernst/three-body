@@ -22,7 +22,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-217 · Can the masses be fixed too?** [R15-A](research/R15-A.md)
+**TB-219 · Can the state record the selected returns?** [R15-B](research/R15-B.md)
+implements the full ordered schedule with masses `(20/7,2/7,20/7)`.
+On paper one rational launch per size gives NP-hard occurrence and
+#P-hard visit counts in a moving window. Each individual date is
+easy. A fixed-mass endpoint needs a dynamical response to the marks.
+[Lean contract](scripts/contracts/ReturnGrid.lean) ·
+[Comparison](PRIOR_WORK.md#tb-219--fixed-masses-for-the-schedule).
+
+**TB-217 · Can the masses be fixed for one date?** [R15-A](research/R15-A.md)
 uses one explicit rational launch per binary date length. On paper,
 conditional on DAM and R29-G, all same-length TQBF inputs can be
 read by varying only the integer observation date, at unit absolute
