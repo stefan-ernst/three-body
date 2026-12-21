@@ -485,6 +485,44 @@ instability interval, without establishing that one opens. The
 [Lean checks](ThreeBody/TidalResonance.lean) concern the finite
 estimates, not the external reductions or the physical dichotomy.
 
+**Sixth test, before implementation.** Which instability intervals
+can actually open? [Maissouradze (5)](https://arxiv.org/pdf/2612.29181)
+gives a labelled permutation after one third-period. Try the
+corresponding local return with inverse permutation as an exact
+root; use intersection of cohomologous Lagrangian graphs to show
+it preserves the iterate torus. Test the unstable-line degree before
+counting labels. [LYZZ Thm 3.2 and §6](https://arxiv.org/pdf/1712.04700)
+control parabolic reductions and Schrödinger gaps. Instead compare
+angular displacements in one frozen edge frame using the monotone
+Newtonian spin. [Kapela–Simó](https://arxiv.org/pdf/1105.3235)
+explain finite nonresonant normalization for symplectic maps.
+Use the [CAPD archive](https://ww2.ii.uj.edu.pl/~kapela/papers/KAM/KAMstability.tar.gz)
+`result/eight.tex` eigenvalue boxes for the matched orbit; check
+the extension with body spin before applying the parameter theorem.
+Neither the pinned angular identity nor EightTilt or TidalResonance
+checks higher divisors, primitive labels or opening.
+
+Bounded arithmetic check: seek two independent integer relations
+approximating the two fast turns simultaneously, denominators at
+most 200000. Stop at a pair excluding every nonzero resonance of
+length at most 67, or at the cap. Require interval slack and an
+integer kernel check. No motion or gap simulation.
+
+**Result and recheck.** [R20d-gap](research/R20d-gap.md) uses
+the third circuit with inverse permutation; the sixth-circuit
+reflection changes the spin. Exact graph intersection forces the
+short map to act on the same torus. Only a `1/(3N)` fraction of
+long resonant labels passes the short congruence in density.
+The arithmetic search stopped at denominators 832 and 4985.
+[Lean](ThreeBody/TidalGap.lean) checks from the four CAPD boxes
+that no nonzero fast index through length 67 resonates. The
+weighted expansion then has order `ρ^33` remainder per full circuit
+on paper. Comparing the corrected model angle and separately using
+the LYZZ shear with a frozen frame gives a total scaled width
+`O(ρ^32 (1+log(1/ρ))²)` along the selected sequence for fixed
+Diophantine base. Neither this estimate nor the external archive
+establishes that a surviving interval has positive length.
+
 ## TB-176 · Polynomial amplitudes through resonances
 
 **Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)

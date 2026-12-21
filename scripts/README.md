@@ -86,6 +86,9 @@ The nonperiodic test checks frequency rank, Fourier division and
 mean correction, the clock change and the lift from the momentum kernel.
 The resonance test checks the small shear in triangular powers,
 perturbed products with both frame costs and the discounted step gain.
+The gap test checks fast nonresonance through length 67 from the
+archived eigenvalue boxes, the short-label congruence and the
+width implication under explicit angular inequalities.
 The physical identifications and application to R20d are on paper.
 It checks [ScalarSamples](contracts/ScalarSamples.lean):
 fixed forward differences, shift selection and rounded correction under

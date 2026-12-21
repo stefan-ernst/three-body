@@ -3,6 +3,7 @@ import ThreeBody.TidalFrame
 import ThreeBody.TidalCycle
 import ThreeBody.TidalTorus
 import ThreeBody.TidalResonance
+import ThreeBody.TidalGap
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
@@ -237,3 +238,29 @@ theorem gain {q q' t H N : ℝ} (hq : 0 ≤ q) (hh : 0 < H)
   TidalResonance.gain hq hh hn short shift
 
 end Review.Resonance
+
+namespace Review.Gap
+open ThreeBody Real
+
+-- Start at the four archived coordinate intervals, not rounded angles.
+theorem divisors {x y z w : ℝ}
+    (hx : 99859998 ≤ x ∧ x ≤ 99859999) (hy : 5289684 ≤ y ∧ y ≤ 5289685)
+    (hz : 29759666 ≤ z ∧ z ≤ 29759667) (hw : 95469169 ≤ w ∧ w ≤ 95469170)
+    (a b m : ℤ) (len : |a| + |b| ≤ 67)
+    (rel : a * (arctan (y/x) / (2*π)) + b * (1/4 + arctan (z/w) / (2*π)) = (m : ℝ)) :
+    a = 0 ∧ b = 0 ∧ m = 0 :=
+  TidalGap.archive hx hy hz hw a b m len rel
+
+theorem label {α ζ r : ℝ} {M p m : ℤ} (pos : 0 < M)
+    (base : M*ζ = α + p) (level : M*r = α + m) :
+    (∃ l : ℤ, r = ζ + l) ↔ M ∣ m-p :=
+  TidalGap.root pos base level
+
+theorem plateau {X : Type*} (f g : X → ℝ) (c K s d : ℝ)
+    (speed : 0 < c) (cost : 0 ≤ K)
+    (edge : ∀ x, -s ≤ f x) (advance : ∀ x, c*d ≤ K*(g x - f x))
+    (same : ¬ ∀ x, 0 < g x) :
+    d ≤ K*s/c :=
+  TidalGap.width f g c K s d speed cost edge advance same
+
+end Review.Gap
