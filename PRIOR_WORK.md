@@ -18,6 +18,61 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-219 · Fixed masses for the schedule
+
+**Before implementation, 21 December 2026.** [DAM v1](https://arxiv.org/pdf/2612.22767v1)
+Definition 3, Lemma 1.2, A.8–9 (68)–(84) separate a circuit-dependent
+ordered calendar from the reciprocal updates in B–E. Their full
+realization changes mass ratios. [R15-A](research/R15-A.md) and
+[R30-C](research/R30-C.md) also do. The
+[TB-60 branch](https://github.com/stefan-ernst/three-body/blob/98adf3d4ae64e41826e8884079aacaeb0e168155/research/R17.md)
+obstructs energy transport with limited apsidal motion in a distant
+planar hierarchy. Choose a different, spatial regime. At the pin
+[AA](foundation/three-body-lean/docs/drafts/fast_forecast.md) and
+[BS](foundation/three-body-lean/docs/drafts/mass_scales.md) charge for
+long negative-energy times. Neither asserts efficient interval search
+on this regime. The real-name records of AJ are a different input.
+
+[Grotta-Ragazzo–Liu–Salomão §5 (5.6)](https://arxiv.org/pdf/2503.03226)
+gives the reduced quartic coefficients. [R20a-kick §§1–3](research/R20a-kick.md),
+[KickNormal](ThreeBody/KickNormal.lean), [KickClock](ThreeBody/KickClock.lean)
+and [kickclock](cmd/kickclock/) give two reduced shifts and the
+physical azimuth. Their raw `O(d)` scaled errors exceed the spacing
+we need. [R17d](research/R17d.md) forecasts an individual date on a
+much larger horizon; its list does not search the dates.
+
+**Decision.** Tune the doubled vertical rate relative to rotation by
+a rational approximation approached from below, with a small inverse
+step. Supply an independent radial velocity. Keep the polynomial
+corrections at both ends: at small vertical phase the even corrections
+cancel, leaving a quadratic displacement plus a linear drift. Test
+all returns, including those far from the target, and ordinary
+integer dates. Compare interval detection and counting by substituting
+a verifier with ordered input labels into DAM A.9. A schedule without
+a feedback channel cannot by itself give the R15-A endpoint reduction.
+
+**Continuous-time check before extending the result.** [Reif–Tate](https://users.cs.duke.edu/~reif/paper/DynamicSelfOrganization/papers/nbodysim.pub.pdf)
+consider many particles at a specified target time. AA optimizes
+pair distances over real windows with a time-dependent budget.
+Here the base vector has an exactly zero vertical component. Use
+the angle as a gate: a small ball about one horizontal vector can
+only be entered near a complete turn. Check that the radial change
+in that neighborhood is negligible and squared distance strictly
+convex. Similarity should give a unit target with a fixed gap.
+
+**Result.** [R15-B](research/R15-B.md) implements the ordered marks
+with one fixed rational triple at both integer times and complete
+turns. It keeps both endpoint corrections and uses a small timing
+offset relative to the block length. With a [counting verifier](https://people.seas.harvard.edu/~salil/cs221/spring14/spr10-lec13.pdf#page=4)
+in DAM A.9, a sliding fixed-duration window selects all witnesses
+of one input. This yields NP-hard occurrence and #P-hard counts on
+paper, for integer distance-band readings and also for continuous
+visits to a fixed cylinder after scaling. The launch is common per
+size. [Lean](scripts/contracts/ReturnGrid.lean) checks finite reductions.
+The individual endpoints here are easy by R17d. A Newtonian update
+responding to the marks is still missing for the fixed-mass version
+of R15-A.
+
 ## TB-217 · Can every question of a given length use the same rational orbit?
 
 **Before implementation, 21 December 2026.** The fixed-real hardness

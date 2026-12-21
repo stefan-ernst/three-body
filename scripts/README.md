@@ -383,6 +383,9 @@ projected quadrupole, cancellation of the oscillating moment in the
 energy bound, scalar mean residual and cubic radius estimate through
 unit eccentricity. Newtonian estimates and the
 time-72 numerical handoff remain outside these contracts.
+[ReturnGrid](contracts/ReturnGrid.lean) checks corrected transport, the
+short return offset and the noisy distance band of [R15-B](../research/R15-B.md).
+The physical error estimates and interval reduction are on paper.
 [KickClock](contracts/KickClock.lean) checks the two oscillator
 corrections, action freezing, signed angular shift and rounded join
 at arbitrary shared states. The energy and force bounds are on paper.
