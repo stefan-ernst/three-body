@@ -73,6 +73,44 @@ The individual endpoints here are easy by R17d. A Newtonian update
 responding to the marks is still missing for the fixed-mass version
 of R15-A.
 
+## TB-220 · Which Newtonian responses have to be composed?
+
+**Before implementation, 21 December 2026.** Can the three rows
+of launch derivatives of half squared distances replace all tangent
+histories in [R30-A §3](research/R30-A.md), without a return layout?
+
+* [Chenciner §§2.1, 2.4](https://arxiv.org/pdf/1111.1334) gives the
+  common mass-symmetric force matrix and angular momentum as the
+  pulled-back skew form. [Rein–Tamayo (6), (23)](https://arxiv.org/pdf/1603.03424)
+  and [REBOUND](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/gravity.c#L552-L583)
+  give the inverse-cube and radial inverse-fifth terms, integrating
+  variations alongside the reference trajectory. These are local
+  equations, without a binary-date composition cost.
+* The [pin](foundation/three-body-lean/docs/SideRecord.md) determines
+  distance histories by exact jets; [Reduced](ThreeBody/Reduced.lean)
+  evolves the Gram matrix. [LaunchVariation](ThreeBody/LaunchVariation.lean)
+  pairs two **tangents** and [R20d-frame](research/R20d-frame.md)
+  treats homogeneous vertical errors. Neither reconstructs an arbitrary
+  forced variation from three radial channels with aligned width bounds.
+* Pair an actual coordinate with a tangent coordinate in Lean. Integrate
+  the uncancelled source; combine with the differentiated phase Gram
+  matrix to solve on the image of the constant spin matrix. Test the
+  kernel separately: a planar vertical perturbation must be invisible.
+  Charge every variable denominator explicitly; real nonvanishing alone
+  gives no low-width inverse. Stop at a physical sufficiency theorem if
+  this fails to give state-only discovery.
+
+**Impulse test, before extension.** [Dellago–Mukamel (3)–(5)](https://mukamel.ps.uci.edu/publications/pdfs/475.pdf)
+use Poisson brackets for short pulses and ensemble response. Here use
+one orbit, no averaging. [The pin's comparison](foundation/three-body-lean/ThreeBody/SpatialSideDecision.lean)
+handles two exact records, not rank of the derivative. Check its
+skew-coefficient argument at first order, including the equilateral
+exception. Use the symplectic duals of the side jets to generate the
+fixed-spin directions by actual pair impulses at six nearby dates;
+Newtonian scaling and rotations must supply the missing spin changes.
+Require polynomial bit conditioning of this span before claiming a
+width transfer. Check the impulse duality on Newtonian tangents in Lean.
+
 ## TB-217 · Can every question of a given length use the same rational orbit?
 
 **Before implementation, 21 December 2026.** The fixed-real hardness
