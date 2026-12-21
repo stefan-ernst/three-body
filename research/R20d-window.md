@@ -369,3 +369,7 @@ response and its nonlinear corrections be enclosed tightly enough
 to separate one moment, or does a Newtonian identity annihilate
 all the projected obstructions? The finite fast eigenvalue data
 alone supply neither conclusion.
+
+**Follow-up.** [R20d-mirror](R20d-mirror.md) uses the reversing
+phases to turn the jump into a signed indicator, giving an exact
+sum for the unstable length and a two-sided error estimate.

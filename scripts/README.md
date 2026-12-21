@@ -93,6 +93,9 @@ The window test checks the projective equation, uniform boundary
 division and its maximum-modulus extension, finite detection of
 a nonzero contraction observable and the length implication given
 a moment bound and readout errors.
+The mirror test checks the reversing frame identity, the signed
+logarithmic jump, the line-angle parity sign, interval Parseval
+for the signed indicator and the two-tail truncation inequality.
 The physical identifications and application to R20d are on paper.
 It checks [ScalarSamples](contracts/ScalarSamples.lean):
 fixed forward differences, shift selection and rounded correction under

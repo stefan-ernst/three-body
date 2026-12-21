@@ -22,11 +22,11 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-179 · Does any instability interval open?** [R20d-window](research/R20d-window.md)
-gives a two-way test on paper for the [near-eight family](research/R20d-gap.md).
-One nonzero moment gives a lower bound on total unstable spin
-length; simultaneous cancellation gives bounded vertical response
-on the whole window. Can a Newtonian moment be separated from zero?
+**TB-179 · Does any instability interval open?** [R20d-mirror](research/R20d-mirror.md)
+uses the Newtonian reversal to express total unstable spin length
+as a sum of squares on the [near-eight family](research/R20d-window.md).
+The short-map symmetries allow opening. Does the force law make
+one of the coefficients nonzero or force additional cancellations?
 [Lean contract](scripts/contracts/TidalTilt.lean) ·
 [Comparison](PRIOR_WORK.md#tb-179--a-curvature-test-on-a-bounded-variation).
 

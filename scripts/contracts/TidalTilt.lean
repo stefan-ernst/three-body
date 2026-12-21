@@ -5,6 +5,7 @@ import ThreeBody.TidalTorus
 import ThreeBody.TidalResonance
 import ThreeBody.TidalGap
 import ThreeBody.TidalWindow
+import ThreeBody.TidalMirror
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
@@ -310,3 +311,42 @@ theorem measure {X : Type*} [MetricSpace X] {T : X → X} {q : ℝ≥0}
   TidalWindow.length ht hc x y hy v readout step Real.pi_pos.le jump
 
 end Review.Window
+
+namespace Review.Mirror
+open ThreeBody MeasureTheory Set
+open scoped ComplexConjugate
+
+theorem adapted {R : Type*} [Ring R] (s h g k a b r t : R)
+    (ss : s*s = 1) (hg : h*g = 1) (rev : a*g = k*b) (rot : s*r = t*s) :
+    h*(1+g*s) = (1+h*s)*s ∧
+    a*(1+g*s) - (1+k*s)*r = a-r + k*(b-t)*s :=
+  TidalMirror.frame s h g k a b r t ss hg rev rot
+
+theorem jump {w : ℂ} (line : ‖w‖ = 1) (apart : conj w ≠ w) :
+    let j := (Complex.log ((1+conj w)/(1-conj w)) - Complex.log ((1+w)/(1-w))) /
+      (Real.pi * Complex.I)
+    j = 1 ∨ j = -1 :=
+  TidalMirror.sign line apart
+
+theorem parity {v : ℝ} {j k : ℤ} (lo : j < 2*v-k) (hi : 2*v-k < j+1) :
+    0 < (-1:ℝ)^j * (-1:ℝ)^k * Real.sin (2*v*Real.pi) :=
+  TidalMirror.parity lo hi
+
+theorem length {G : Set ℝ} (hg : MeasurableSet G) (sub : G ⊆ Ioc (-1) 1)
+    (w : ℝ → ℂ) (line : ∀ x ∈ G, ‖w x‖ = 1) (apart : ∀ x ∈ G, conj (w x) ≠ w x)
+    (mem : MemLp (G.indicator (TidalMirror.jump ∘ w)) 2 (volume.restrict (Ioc (-1) 1))) :
+    ∑' n : ℤ, 2 * ‖fourierCoeffOn (by norm_num : (-1:ℝ) < 1)
+      (G.indicator (TidalMirror.jump ∘ w)) n‖^2 = volume.real G :=
+  (TidalMirror.width hg sub w line apart mem).tsum_eq
+
+theorem partialWidth (a b c : ℤ → ℂ) (S : Finset ℤ) {L τ B : ℝ}
+    (split : ∀ n, c n = a n + b n)
+    (full : HasSum (fun n => 2 * ‖c n‖^2) L)
+    (rare : HasSum (fun n => 2 * ‖b n‖^2) τ)
+    (low : Summable (fun n => ‖a n‖^2))
+    (tail : (∑' n : {i // i ∉ S}, ‖a n‖^2) ≤ B) :
+    let p := ∑ n ∈ S, 2 * ‖c n‖^2
+    p ≤ L ∧ L ≤ p + 4*B + 2*τ :=
+  TidalMirror.truncation a b c S split full rare low tail
+
+end Review.Mirror

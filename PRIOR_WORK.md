@@ -760,6 +760,39 @@ checks the division and finite detection implications; the jump
 argument and physical transfer are on paper. No nonzero Newtonian
 coefficient has been certified.
 
+**Eighth test, before implementation.** Can the Newtonian reverser
+remove the unknown jump magnitude? [Maissouradze (5)](https://arxiv.org/pdf/2612.29181)
+and [Chenciner–Féjoz–Montgomery §§3–4](https://www.ceremade.dauphine.fr/~fejoz/Articles/rotatingEights.pdf)
+give the isosceles reversal and the spin action on the reference
+orbit. Establish its action on the nonperiodic graphs and check
+that adapting the odd frame retains the short angle scale.
+[AK Prop 2.12 and Lemma 2.6](https://arxiv.org/pdf/1310.0703) give
+agreement almost everywhere, not necessarily at a symmetric launch.
+Try bounded radial regularization before selecting the phase.
+[Poltoratski–Remling §2](https://arxiv.org/pdf/0805.4439) use the
+imaginary part of a logarithm to encode reflectionless sets for
+Herglotz functions. Here test for a jump of exactly `±iπ` in each
+gap, then apply Mathlib's `AddCircle` Parseval theorem on the
+spin interval and price the discarded modes. Neither the pin
+`dcfa48c` nor TidalWindow gives a fixed-phase width identity.
+Stop at a two-sided test if no positive width follows; no orbit
+sampling.
+
+**Result and recheck.** [R20d-mirror](research/R20d-mirror.md)
+uses the spin-preserving reversal on the same torus. Averaging
+the odd frame retains the short-step error by an exact transport
+identity. Apply the AK agreement to bounded regularizations first;
+the integrated identity extends by continuity to the four fixed
+phases. There the two gap lines are distinct conjugates. The
+logarithmic jump divided by `πi` is a signed indicator, so interval
+Parseval gives the entire unstable length. The four phases also
+separate degree parity. [Lean](ThreeBody/TidalMirror.lean) checks
+the frame identity, jump, parity sign, Parseval application and
+truncation inequality. The Newtonian and boundary arguments remain
+on paper. An explicit matrix family satisfies the reversal and
+opens any chosen surviving label; this refutes a symmetry-only
+collapse argument, not collapse for the actual Newtonian return.
+
 ## TB-176 · Polynomial amplitudes through resonances
 
 **Before implementation, 20 December 2026.** Can [R17-cell §6](research/R17-cell.md#6-joint-selection-and-proof-boundary)
