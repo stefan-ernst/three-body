@@ -308,8 +308,8 @@ At one fixed tag the rows `j=0,1` have actual traces within
 Their common midpoint rules out uniform decoding at a sufficiently
 large constant times `1/H`, even from the entire interval. Thus
 `B−O(1)` bits are necessary. The coefficient of `B` in §3 is not
-claimed sharp. **Open:** does `B+O(1)` suffice on the original
-promise without a regular chart selection?
+claimed sharp. [R17a-sharp](R17a-sharp.md) obtains `B+O(1)` on the
+original promise by comparing changes between successive filters.
 
 For exact marked launches, `B` is read from the odd marker. R7 can
 supply the fixed stencil to the indicated precision, then

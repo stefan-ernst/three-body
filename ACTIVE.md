@@ -226,11 +226,19 @@ rates. R17c removes the precision cutoff on longer horizons.
 [Lean reductions](ThreeBody/MatchedRates.lean) ·
 [Comparison](PRIOR_WORK.md#tb-147--recover-matched-frequency-labels-from-launch).
 
+**TB-203 · Sharp precision on every row.** [R17a-sharp](research/R17a-sharp.md)
+recovers the bin with `B+O(1)` bits per reading on the entire TB-182
+promise on paper. Changes between successive estimates have summable
+sensitivity to the observed jet. Can eleven readings also suffice
+without selecting a regular chart?
+[Lean contract](scripts/contracts/SharpLabel.lean) ·
+[Comparison](PRIOR_WORK.md#tb-203--sharp-precision-without-choosing-a-chart).
+
 **TB-201 · Fixed-duration frequency readout.** [R17a-fixed](research/R17a-fixed.md)
 uses a fixed number of readings with `O(B)` bits on every TB-182 row
 on paper. A finite jet can be continued even when the launch is ambiguous.
 On one positive-fraction selection, eleven readings attain `B+O(1)`
-bits. Can we attain that precision on all the original rows?
+bits. TB-203 extends the precision bound to all the original rows.
 [Lean contract](scripts/contracts/FixedLabel.lean) ·
 [Comparison](PRIOR_WORK.md#tb-201--fixed-observations-for-the-frequency-bin).
 
