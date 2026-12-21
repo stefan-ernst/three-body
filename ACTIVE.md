@@ -48,11 +48,19 @@ rational inverse (TB-177) and charges the scalar calls separately.
 [Lean contract](scripts/contracts/ScalarSamples.lean) ·
 [Comparison](PRIOR_WORK.md#tb-174--fixed-samples-of-one-light-body).
 
+**TB-202 · Direct access to regular encounters.** [R29-H](research/R29-H.md)
+recovers the schedule from the rational launch on paper. Under DAM
+and R29-G, uniform prediction through the regular probe is equivalent
+up to constant bit loss to estimating a projected matrix product in
+the stated range. How fast can the visible component grow?
+[Contracts](scripts/contracts/EncounterAudit.lean) ·
+[Comparison](PRIOR_WORK.md#tb-202--recovering-the-regular-schedule).
+
 **TB-200 · Hardness before the exceptional encounter.** [R29-G](research/R29-G.md)
 finds an intermediate signal even when the completed formula is
 always false. Under DAM and the paper estimates each nested gate
 saves a bit at a prescribed date, then the leading effect cancels.
-Can we locate the unmatched regular kick from the launch alone?
+R29-H answers the follow-up about locating the unmatched kick.
 [Contracts](scripts/contracts/EncounterAudit.lean) ·
 [Comparison](PRIOR_WORK.md#tb-200--a-hard-prefix-inside-a-false-formula).
 
