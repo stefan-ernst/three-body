@@ -22,6 +22,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-220 · What can a pair transmit?** [R30-D](research/R30-D.md)
+selects at most eight infinitesimal pair impulses from the launch.
+Under the state conditions, short distance-response histories are
+equivalent on paper to short tangent histories in the space of the
+motion. Can these responses become wide on a narrow orbit with
+controlled growth? In the nonzero-spin plane no extra reciprocal
+is needed. [Lean contract](scripts/contracts/RadialTransport.lean) ·
+[Comparison](PRIOR_WORK.md#tb-220--which-newtonian-responses-have-to-be-composed).
+
 **TB-219 · Can the state record the selected returns?** [R15-B](research/R15-B.md)
 implements the full ordered schedule with masses `(20/7,2/7,20/7)`.
 On paper one rational launch per size gives NP-hard occurrence and
