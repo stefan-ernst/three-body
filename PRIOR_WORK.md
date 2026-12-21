@@ -18,6 +18,37 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-210 · Can an early piece of one record predict its shifts?
+
+**Focused follow-up before implementation, 21 December 2026.**
+Return to [TB-169](research/R29.md). Test a stronger, observable
+condition on an isolated orbit: every translate is approximable with
+bounded weights from a short prefix of translates. No variations.
+
+* [Balle et al., Thm 2.1 and Lemma 4.1](https://borjaballe.github.io/papers/preprint-bclq13.pdf)
+  use an exact Hankel rank factorization to recover a weighted
+  automaton. [Arbabi–Mezić, Prop. 1](https://arxiv.org/pdf/1611.06664)
+  give an almost-everywhere limit on a finite invariant space in
+  the ergodic setting. [PronyMethod.jl](https://github.com/IlianPihlajamaa/PronyMethod.jl/blob/2a132488dffee18f9db43313f8881a6725b8510e/src/Prony.jl)
+  computes roots of a fitted recurrence. None gives the following
+  finite error budget for a binary index. Use polynomial-time rational
+  linear programming (Schrijver, *Theory of Linear and Integer
+  Programming*, Thm 13.4) to refit at each doubling, not a long
+  power of a fitted companion matrix.
+* The pinned `dcfa48c` [side record](foundation/three-body-lean/docs/SideRecord.md)
+  gives uniqueness, not the cost. [R17b §§2–4](research/R17b.md)
+  recover separated tones using moments; use the underlying tone
+  estimates to test the condition without giving the algorithm any
+  frequencies. [R30-A](research/R30-A.md) gives a promise verifier,
+  not isolated discovery. Try transferring the fit through symmetry
+  of the **same** scalar time sums. Price every refit and every seed
+  sample. On [R29-H §5](research/R29-H.md#5-the-scalar-that-remains)
+  compare identical copies of a false wrapper before the amplified
+  [R29-G cut](research/R29-G.md#4-exact-growth-of-the-observed-contrast).
+  This tests accumulated response after removing the indexed clock
+  and reference, without rechecking the external physical estimates.
+  Stop at the visibility condition. No experiments.
+
 ## TB-210 · What an orbit alone certifies
 
 **Before implementation, 21 December 2026.** Drop the first-variation

@@ -136,6 +136,10 @@ For [R30-A](../research/R30-A.md), [HistorySecant](contracts/HistorySecant.lean)
 checks axis-pair selection, secant and quadrature width transfer, and
 one layer of a rounded witness. The ensemble and promise complexity
 theorems are on paper.
+For [R30-B](../research/R30-B.md), [DelayFit](contracts/DelayFit.lean)
+checks the constrained refit comparison, transfer from the initial
+window, noisy doubling and the identical-window obstruction. The
+binary algorithm and applications are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the
