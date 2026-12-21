@@ -18,6 +18,59 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-217 · Can every question of a given length use the same rational orbit?
+
+**Before implementation, 21 December 2026.** The fixed-real hardness
+headline is already in [AJ at the pin](foundation/three-body-lean/docs/drafts/fixed_orbit.md)
+and [AX](foundation/three-body-lean/docs/drafts/inertia_alphabet.md).
+Rechecked [upstream at e8e367d](https://github.com/flyryan/three-body-lean/blob/e8e367d6e173816caf75ca6ff7b652ffd877c442/docs/Prediction.md)
+without changing the pin. AX's rational finite records can cost linear
+bits in the number of letters. [R31-A](research/R31-A.md) uses real
+coordinates too. [DAM v1, Thm 1, p. 7 and F.2](https://arxiv.org/pdf/2612.22767v1)
+give explicit rational inputs but encode the instance in the launch;
+they ask about one fixed system. Seek an intermediate quantifier:
+**one polynomial-time generated explicit launch per binary length**.
+
+* Use the usual quantified reachability formula ([Chattopadhyay–Murali,
+  §2.2](https://www.cs.cornell.edu/courses/cs6810/2026sp/lec7.pdf)) with
+  input cells free. DAM Definition 2, (28)–(38) use both assignments
+  in positive orientation in an existential gate, counting identity
+  slots. [EncounterWord](ThreeBody/EncounterWord.lean) proves the whole
+  word and [EncounterPrefix](ThreeBody/EncounterPrefix.lean) checks
+  one inner cut. [R29-G §§2–5](research/R29-G.md) changes the formula
+  with the instance. Its uniform physical expansion and
+  [R29-H §5](research/R29-H.md) allow inspecting other **regular**
+  prefixes. The paper estimates are inputs, not consequences of the
+  external Lean headline. The [R20i machine](ThreeBody/EndpointMachine.lean)
+  supplies no uniform fast preprocessing guarantee.
+* [Representative equivalence, Def. 7](https://arxiv.org/pdf/1012.3018v1)
+  addresses preprocessing a fixed part. Here a direct advice argument
+  suffices if the entire launch and threshold depend only on length.
+  This would be a conditional limit on reuse even with unlimited setup
+  time and polynomial retained space.
+* **Decision.** Put an always-false gate around the open formula,
+  then existentially bind the address. Verify that each chosen positive
+  child is entered with identity response and count the preceding bits
+  without learning its truth. Use Kepler timing to remove the varying
+  baseline, and Newton scaling to reach integer dates. A truth-dependent
+  prefix, an unresolved baseline at signal precision, or a scaling
+  depending on the address would defeat this transfer. This cannot by
+  itself settle [R15](research/R15.md).
+
+**Result and scope.** [R15-A](research/R15-A.md) puts all `2^r` inputs
+on one orbit. [Lean](scripts/contracts/EncounterAddress.lean) checks
+the unsimplified prefix, index, order and conditional scalar margin.
+The paper transfer uses R29-G's uniform regular response, including
+its individual position estimates, with the DAM physical bounds.
+It time-adjusts the Kepler reference at each address, chooses one
+dummy prefix and rescales once. Two alternative calendars give
+one distance against a length-only threshold or one Cartesian sign
+at unit accuracy. Their integer dates have a common binary length.
+Polynomial retained advice and fast queries would imply
+`PSPACE ⊆ P/poly`. Unlike DAM's main reduction the instance bits
+do not set the launch; unlike AJ, data are explicit rationals. The
+mass ratio still grows, so DAM's p. 7 fixed-system question is open.
+
 ## TB-215 · When the other start is in the same orbit closure
 
 **Before implementation, 21 December 2026.** Can the [R31](research/R31.md)

@@ -107,6 +107,10 @@ the quantified formula word, two explicit examples, propagation of local
 errors, Newtonian scaling and the conditional distance comparison. The
 [audit note](../research/TB-175.md) explains the independent integer
 enclosures and the missing physical reduction.
+For [R15-A](../research/R15-A.md), [EncounterAddress](contracts/EncounterAddress.lean)
+checks all assignment cuts in one word, their exact bit indices and
+the decision margin. The open formula, clock calibration, scaling and
+complexity consequences are on paper, conditional on DAM and R29-G.
 For [R29-C](../research/R29-C.md) the same contract checks a cut in
 the word, a two-window rank test and the one-bit threshold under an
 explicit physical response estimate.
