@@ -60,7 +60,7 @@ SUITES = {
                     "SaddleBand", "SaddleEnds", "MassSplit", "LunarGrid", "SectionClock", "StripGrid",
                     "PlanetaryReturn", "ShiftWidth", "ScalarSamples", "EncounterAudit",
                     "PhaseAmplitude", "TidalTilt", "RowLabel", "ShortLabel", "FixedLabel",
-                    "SharpLabel"],
+                    "SharpLabel", "LabelCount"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells", "CellDegree", "FormatRows"],

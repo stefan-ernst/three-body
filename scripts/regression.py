@@ -69,6 +69,7 @@ def main():
 
     with audit_lock():
         run("go", "test", "./...")
+        run(sys.executable, "scripts/label_rank.py")
         audit_lean.main(["--claims", "main"])
         root = Path.cwd()
         try:

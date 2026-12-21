@@ -18,6 +18,56 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-204 · Counting fixed scalar dates
+
+**Before implementation, 21 December 2026.** Can eleven fixed scalar
+dates always suffice at the sharp precision in an arbitrarily short
+window? Is there a concrete uniform count on all TB-203 rows?
+
+* [Sontag Thm 1 and Remarks 1.1–2](https://arxiv.org/pdf/math/0111135v2)
+  separate distinguishable analytic responses by `2r+1` experiments.
+  [Analytic inverse problems Thm 2.6, Cor. 2.7 and Thm 3.4](https://arxiv.org/pdf/2608.14324)
+  distinguish uniform from pointwise identification and use normalized
+  secants under differential injectivity. The pin's `SpatialWindowSharpBudget`
+  treats a finite list of proposed impact motions. Need Lipschitz control
+  of a **jet**, including singular limits, with rational dates. Try
+  compactifying normalized jet differences after quotienting two axial
+  rotations, then use the TB-201 companion system.
+* [Petrica–Popescu Thm 2.2](https://arxiv.org/html/2408.14616v3)
+  gives short-design rank locally; [Baranowski](https://arxiv.org/pdf/2610.15906)
+  studies minimax state recovery at singular schedules. Here we want
+  only a discrete frequency. Test whether rank loss compresses the
+  volume of the observed grid while a fixed-label slice retains rank.
+  [Chierchia–Pinzari Thm 11.2, (11.1)–(11.2)](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  supplies tori of high relative measure near coplanar circles, not
+  an observability determinant or a count of rounded labels.
+* **Decision and finite checks.** For eleven rows vary the sight axis.
+  Test absolute irreducibility of the degree-ten reduced determinant
+  by the closed-form rank test ([Ruppert matrix, §1](https://homepages.math.uic.edu/~jan/mcs563s14/lec30.pdf)).
+  Compare `scripts/eight_match.py` for inverse-cube Taylor recurrence;
+  use exact first variations over a prime field instead of intervals.
+  Check one generic specialization for rank 109 on pairs of degree
+  at most nine and one circular specialization for nonzero sixth
+  mass coefficient. Stop at these two identities; a failed rank or
+  zero coefficient rejects that certificate. The circular limit is
+  only to produce a sign change on a positive-volume spatial family.
+
+**Result and second check.** [R17a-count](research/R17a-count.md)
+gives **12–23** for the worst-case nonadaptive count in arbitrarily
+short windows on paper. Applying the incidence argument to a compact
+semialgebraic family of normalized jet differences yields Lipschitz
+control on all rows, including singular limits. For the obstruction,
+the [exact checks](scripts/label_rank.py) gave rank 109 and sixth
+coefficient 10 mod 101. CP's relative measure estimate puts spatial
+witnesses in the sign neighborhood. Irreducibility forces a rank loss
+transverse to the frequency slice for some orientation, even though
+local full rank is generic. Packing **within** each label before
+rounding forces ambiguity **between** labels after rounding; a
+state inverse bound alone would not imply this. The dates may vary
+with depth. [Lean](scripts/contracts/LabelCount.lean) checks compact
+separation and the finite decoding contradiction. The Newtonian
+specialization, dimension, volume and algorithm estimates are on paper.
+
 ## TB-203 · Sharp precision without choosing a chart
 
 **Before implementation, 21 December 2026.** Does TB-201's fixed

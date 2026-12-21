@@ -35,7 +35,8 @@ project-wide axiom audit. Use it with the foundation or KAM command below
 without `--review` to work on those contracts.
 
 To run the full suite, including Go tests, the root Lean build, `Play.lean`,
-the dependency audit, contracts, foundation and KAM checks, use the pinned
+the dependency audit, contracts, TB-204 rank calculation, foundation and
+KAM checks, use the pinned
 Lean toolchain and prepare the sources once per worktree:
 
 ```sh
@@ -225,6 +226,11 @@ For [R17a-sharp](../research/R17a-sharp.md), [SharpLabel](contracts/SharpLabel.l
 checks the finite seminorm bound, shared-carrier induction and exact
 integer readout from localized changes. Closedness of the smooth ideal,
 the analytic filter comparison, trial tests and bit costs are on paper.
+For [R17a-count](../research/R17a-count.md), [LabelCount](contracts/LabelCount.lean)
+checks compact normalized separation and the finite packing obstruction
+including launch rounding. `python3 scripts/label_rank.py` reproduces
+the two exact modular calculations in §3 (also in manual regression).
+The incidence, physical specialization and volume arguments are on paper.
 For R17b it tests the clipped two-moment decoder, signed matched
 factorization and adjoint argument from derivative integrals. Obtaining
 and enclosing those integrals and producing a passing spectrum remain
