@@ -149,6 +149,32 @@ theorem detect_skew {a b c d : ℝ} (hn : b ≠ 0 ∨ a ≠ c)
   · exact (mul_eq_zero.mp h₀).resolve_left (mul_ne_zero (by norm_num) hb)
   · exact (mul_eq_zero.mp h₁).resolve_left (sub_ne_zero.mpr hac)
 
+/-- Use the rank of the stacked positions and velocities, even if the
+positions alone have lost rank. Exactly rotations are invisible to the
+first variation of the full phase Gram matrix. -/
+theorem gram_kernel {d : ℕ} (F Y : Matrix (Fin 4) (Fin d) ℝ)
+    (A : Matrix (Fin d) (Fin 4) ℝ) (left : A * F = 1) :
+    Y * Fᵀ + F * Yᵀ = 0 ↔
+      ∃ R : Matrix (Fin d) (Fin d) ℝ, Rᵀ = -R ∧ Y = F * R := by
+  constructor
+  · intro h
+    have right : Fᵀ * Aᵀ = 1 := by rw [← transpose_mul, left, transpose_one]
+    have e := congrArg (fun M => M * Aᵀ) h
+    simp only [Matrix.add_mul, Matrix.mul_assoc, right, Matrix.mul_one,
+      Matrix.zero_mul] at e
+    have k := congrArg (fun M => A * M) e
+    simp only [Matrix.mul_add, ← Matrix.mul_assoc, left, Matrix.one_mul,
+      Matrix.mul_zero] at k
+    have skew : (A * Y)ᵀ = -(A * Y) := by
+      rw [transpose_mul]
+      exact neg_eq_of_add_eq_zero_right k |>.symm
+    refine ⟨A * Y, skew, ?_⟩
+    rw [← transpose_mul, skew, Matrix.mul_neg, ← sub_eq_add_neg] at e
+    exact sub_eq_zero.mp e
+  · rintro ⟨R, hr, rfl⟩
+    simp only [transpose_mul, hr, Matrix.mul_assoc, Matrix.neg_mul, Matrix.mul_neg,
+      add_neg_cancel]
+
 /-- Twice the infinitesimal Newtonian similarity. At zero it sends
 `(p,v)` to `(2p,-v)` and therefore changes angular momentum by itself. -/
 theorem similarity (H : Solves m I x v) :

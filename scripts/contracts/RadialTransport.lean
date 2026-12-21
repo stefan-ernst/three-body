@@ -21,6 +21,12 @@ theorem transverse (F Y : Matrix (Fin 4) (Fin 3) ℝ)
     Y * (Fᵀ * J * F) = (Y * Fᵀ + F * Yᵀ) * J * F + F * (Fᵀ * J * Y)ᵀ :=
   (spin_image F Y J hj).symm
 
+theorem kernel {d : ℕ} (F Y : Matrix (Fin 4) (Fin d) ℝ)
+    (A : Matrix (Fin d) (Fin 4) ℝ) (ha : A * F = 1) :
+    Y * Fᵀ + F * Yᵀ = 0 ↔
+      ∃ R : Matrix (Fin d) (Fin d) ℝ, Rᵀ = -R ∧ Y = F * R :=
+  gram_kernel F Y A ha
+
 theorem axis (q h : Fin 4 → ℝ) (S : Matrix (Fin 4) (Fin 4) ℝ)
     (hs : ∀ i j, S i j = h i*q j + q i*h j) (hq : q ⬝ᵥ q ≠ 0) (i : Fin 4) :
     h i = (S.mulVec q i - q i * (q ⬝ᵥ S.mulVec q) / (2*(q ⬝ᵥ q))) / (q ⬝ᵥ q) :=

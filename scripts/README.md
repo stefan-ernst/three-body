@@ -154,6 +154,10 @@ checks two incoming columns, robust detection after a turn, a single
 addressed readout in the compiled word and closure under quantification.
 The interval construction, complexity transfer and physical estimates
 are paper or external inputs.
+For [R30-D](../research/R30-D.md), [RadialTransport](contracts/RadialTransport.lean)
+checks the Newtonian mixed derivative, impulse duality and reciprocity,
+the similarity tangent, Gram kernel, spin-image and axial reconstruction, and vertical
+blindness. The six-date span, conditioning and bit bounds are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

@@ -111,6 +111,21 @@ Newtonian scaling and rotations must supply the missing spin changes.
 Require polynomial bit conditioning of this span before claiming a
 width transfer. Check the impulse duality on Newtonian tangents in Lean.
 
+**Result.** [R30-D](research/R30-D.md) obtains a paper equivalence
+with short tangent histories in the fixed span of the relative motion,
+under state and stated reciprocal conditions. Up to eight individual
+pair impulses among six dates suffice. A fixed-order launch test selects
+them without the late trajectory. In the zero-spin plane a moving
+velocity column with unit spin variation completes the fixed-spin
+solutions by one primitive. In space the missing axis costs one
+state reciprocal. This uses the pulse identity on individual motions
+and a differential rank proof, neither an inference from ensemble
+averages nor differentiation of an exact uniqueness implication.
+[Lean](scripts/contracts/RadialTransport.lean) checks the physical
+identities and reconstruction algebra. The rank selection, width and
+prediction cost are on paper. Fast point evaluation need not give
+short histories; this does not resolve the converse or TB-210.
+
 ## TB-217 · Can every question of a given length use the same rational orbit?
 
 **Before implementation, 21 December 2026.** The fixed-real hardness
