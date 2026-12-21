@@ -18,6 +18,53 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-222 · Can the missing spatial direction remember the marks?
+
+**Before implementation, 21 December 2026.** [R15-B §7](research/R15-B.md#7-where-the-endpoint-problem-begins)
+leaves open a symmetry-breaking response. Its isosceles clock
+is easy by [R17d](research/R17d.md). The ambient variation need
+not satisfy [R30-D](research/R30-D.md)'s moderate growth premise.
+Seek an obstruction for **all spatial stays** on the calendar scale,
+including the final date. This is a prediction question, not a test
+of how long a given launch stays.
+
+* [Moeckel](https://www-users.cse.umn.edu/~rmoeckel/research/Block5.pdf)
+  studies isolating blocks and the saddle splitting; compare
+  [Zhou–Long §3.2 (3.6)](https://arxiv.org/pdf/1510.06822v3)
+  for the planar circular polynomial. The [pinned AA, final section](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  gives the other eigenvalue and an exponential real-name input loss
+  at fixed masses. These results do not bound the cost for short
+  rationals. [R17e §2](research/R17e.md#2-reduction-and-the-missing-vertical-mode)
+  uses a body frame singular at a line. Use the **spin** and the
+  occupied Jacobi vector instead. Check resonances even at exact 2:1.
+* [R17i §§2–4](research/R17i.md) and [SaddleEnds](ThreeBody/SaddleEnds.lean)
+  already handle a slow saddle and one unresolved launch subtraction.
+  Here the saddle is fast. Remove quadratics, use a mixed boundary
+  solve on `ρ² T` small, and keep the unknown last scalar as a
+  polynomial variable. [kickclock](cmd/kickclock/) supplies neither
+  transverse forcing nor that mixed solution.
+* [Faliszewski–Hemaspaandra, Thms 2.22–23 and minimum path proof](https://arxiv.org/pdf/cs/0506082#page=13)
+  explain Toda's way of obtaining uniform consequences from short
+  lists of joint answers. We need no P-selector. For each batch of
+  same-length questions take its own latest date. Isolate roots in
+  the one free coordinate and list all robust answer patterns. If
+  this works, apply the minimum path argument to same-size padded
+  formulas, then verify small circuits by self-reduction. Mere
+  polynomial advice, or assuming a positive time buffer after the
+  last reading, would give a weaker conclusion.
+
+**Result.** [R15-C](research/R15-C.md) gives a paper obstruction for
+any fixed positive rational masses, including the full symmetry-breaking
+directions at R15-B's scales. On a promised stay of radius `ρ` about
+the circular Euler shape with `(1+T)ρ²` small in spin units, the
+joint list uses one scalar per time direction and includes terminal
+readings. The mixed-boundary method and minimum path argument are
+precedents; the spatial reduction and polynomial dependence on a
+shared unknown link them. A same-size TQBF realization would imply
+`P=PSPACE`. [Lean](scripts/contracts/EulerBatch.lean) checks the
+frequency and sign estimates. Neither the terminal subtraction for
+one rational launch nor the case of repeated excursions is resolved.
+
 ## TB-219 · Fixed masses for the schedule
 
 **Before implementation, 21 December 2026.** [DAM v1](https://arxiv.org/pdf/2612.22767v1)

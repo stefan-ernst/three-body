@@ -337,6 +337,10 @@ and KAM argument are outside Lean.
 physical split obstruction and simultaneous exclusion for countably
 many finite code books. Physical projection, parameter derivatives,
 sheet estimates, grid transfer and prediction are paper arguments.
+[EulerBatch](contracts/EulerBatch.lean) checks the transverse frequency
+gap and the joint bound for noisy signs in [R15-C](../research/R15-C.md).
+The spatial reduction, mixed solution, list algorithm and complexity
+consequence are on paper.
 [SaddleEnds](contracts/SaddleEnds.lean) checks exponential localization
 and launch width from the differential inequalities for actual
 differences, the normalized inverse, absolute data ambiguity,
