@@ -195,6 +195,10 @@ For [R30-clock-2](../research/R30-clock-2.md), [CommonClock](contracts/CommonClo
 checks the kinetic and harmonic clock formulas, derivatives, local
 cancellations, torque, cycle sum and variable-height rank obstruction. The long
 analytic return estimates and complexity transfer are on paper.
+For [R30-clock-3](../research/R30-clock-3.md), [ReturnSwing](contracts/ReturnSwing.lean)
+checks energy transfer, the negative derivative of the radial force
+integral, clock cancellation, leading invariant and phase error sum. The Newtonian
+return expansion, analytic annulus and prediction proof are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

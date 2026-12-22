@@ -64,7 +64,7 @@ SUITES = {
                     "EndpointPrice", "DelayFit", "ReturnClosure", "EncounterAddress", "EncounterBlock",
                     "ReturnGrid", "RadialTransport", "EulerBatch", "ProjectedClock", "PointPrediction",
                     "CoOrbital", "HistoryBranch", "HistoryMetric", "HistoryFold", "HistoryPhase",
-                    "KickReturn", "PairClock", "CommonClock"],
+                    "KickReturn", "PairClock", "CommonClock", "ReturnSwing"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells", "CellDegree", "FormatRows"],

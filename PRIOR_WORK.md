@@ -18,6 +18,53 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-236 · Many exchanges of physical return timing
+
+**Before implementation, 22 December 2026.** [TB-235](research/R30-clock-2.md)
+bounds the total displacement of the scaled cycle starts. Can a
+nonconstant oscillation in those starts run exponentially many times
+without preventing efficient prediction?
+
+* [Robutel–Pousse (1), (7)–(10)](https://arxiv.org/pdf/1304.1048)
+  use the indirect kinetic term and average over the common phase
+  in the 1:1 resonance. [Prieur–Robutel §2.2 (30)–(33)](https://arxiv.org/pdf/2604.00623)
+  obtain the inclined **circular** one-angle approximation. We need
+  the sign near **radial** opposition and control of the true cycle,
+  with radii tending to zero. Use a mixed phase derivative of the
+  interaction integral; obtain the analytic coefficients from the
+  regular return rather than assuming a uniform physical-time strip.
+* The pinned [SpatialKeplerMean](foundation/three-body-lean/ThreeBody/SpatialKeplerMean.lean)
+  and [SpatialKeplerOrbit](foundation/three-body-lean/ThreeBody/SpatialKeplerOrbit.lean)
+  use a strictly positive anomaly derivative and give the exact
+  elliptic readout. [WHFast](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/integrator_whfast.c#L594)
+  advances the split Kepler parts. Neither bounds the composed
+  interaction on a shrinking angular momentum scale.
+* [R17f §§6–7](research/R17f.md) uses a regular slow period around
+  a rotating triangle. [R30-L §4](research/R30-L.md#4-why-the-coefficients-are-narrow)
+  uses analytic lag charts. Try a periodic angle of the **leading**
+  cycle field with `ε=√μ`, retaining the full `O(ε²)` map error.
+  At `n=O(ε^(−3/2))` the actions drift `O(√ε)` and the resulting
+  phase shear costs `O(1)`. Require this estimate on complex
+  neighborhoods, ordinary positive rational spatial launches and
+  actual repeated swings of physical timing. A periodic averaged
+  solution alone would not answer the question. No experiment.
+
+**Result.** [R30-clock-3](research/R30-clock-3.md) gives a sufficient
+condition for many slow turns on paper. The resonant average is the
+first coefficient of the exact regular return, not a replacement for
+that map. At perpendicular radial opposition a mixed derivative
+of the direct interaction has a strict restoring sign; the indirect
+cross term vanishes in this limit. An annulus of the leading
+response supplies a phase. The true map retains its second-order
+errors. For `μ=N⁻⁴`, `N=2^m`, equal initial Kepler periods and
+`Θ(N³)` returns, there are `Ω(N)` fixed-size excursions of the
+physical return interval, yet polynomial prediction in the input
+length and precision. [Lean](scripts/contracts/ReturnSwing.lean)
+checks power transfer including recoil, curvature under the radial
+identities, clock and shear steps. The uniform analytic and bit
+estimates are on paper. Order-one drift of the slow parameters
+over `Θ(1/μ)` returns would need further control.
+
 ## TB-235 · One clock for different close pairs
 
 **Before implementation, 22 December 2026.** Does a single positive
