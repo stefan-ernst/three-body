@@ -230,6 +230,60 @@ The clock itself supplies the linear drift to subtract in both slots.
 Check normalization and the common-parameter transfer before drawing
 any conclusion about the product ideal.
 
+**Result and adversarial review.** The [proof](https://github.com/stefan-ernst/three-body-lean/tree/288db49901c0bf7389c9f7bc8287e85ff79d4fd3/papers/escape/double)
+implements the transfer above. `DoubleUnits.read` retains $rS=4$
+at entry date S, with $r=1/d$. The second chart uses the dilation
+of the same logarithmic variables, including the $\log 2$ term. The
+original time pair is literally $t,2t$ in the [contract](https://github.com/stefan-ernst/three-body-lean/blob/288db49901c0bf7389c9f7bc8287e85ff79d4fd3/papers/escape/double/DoubleAudit.lean).
+Both comparisons quantify over **all** real polynomials and all
+ordinary centered comparison states with the given energy and spin.
+The clock is arbitrary in the conclusion. The positive-distance lift
+uses actual Euclidean distances, and the Cartesian test includes the
+18 body components separately in each slot. `Doubling.realized`
+chooses an all-future determining motion before the tests; the
+equivalence also applies to every short ordinary arc through the data.
+The comparison ideal is prime, and a strict extra equation would
+give an eighteenth independent reading against the bound $1+8+8$.
+
+This resolves the prescribed-origin question left by the countable
+exception bound for this launch and this pair. It uses no late-time
+measurement, limiting velocity, coefficient cutoff or genericity
+hypothesis as input. For TB-1 it rules out an extra polynomial
+identity in the two states and clock, without bounding the cost of
+computing either state. It does not settle other schedules or
+independence of numbers at one chosen time.
+
+**Composition check.** Separately checked the following against the
+verified `JetCount` of TB-227 (`d6e2adc5`) and `DoubleFinal`. It gives
+independence of the clock and sixteen scalar jet readings of the first
+body's third Cartesian coordinate on the common interval, with origin
+zero. The two PRs do not depend on each other. The check reported only
+`propext`, `Classical.choice`, `Quot.sound`.
+
+```lean
+import DoubleFinal
+import JetCount
+open Three Three.RealPhase Three.Outward.Example Three.DoubleOrbit Filter Topology
+noncomputable section
+theorem fixedJet {I : Set ℝ} {p w : ℝ → Triple} (c : m.CartesianMotion I p w)
+    (i : 0 ∈ I) (x : p 0 = P) (y : w 0 = V₀) : OneJet.Fixed I p 0 rates := by
+  apply OneJet.rich.fixed c
+  intro f h
+  apply (DoubleLocal.exact_ideal c i x y f).mp
+  filter_upwards [(Sampled.times_open c.op).mem_nhds (Sampled.zero_mem i rates)] with t j
+  rw [←DoubleLocal.readings]
+  exact h t j
+#print axioms fixedJet
+```
+
+**Verification.** Against upstream `8f22ebf4` and the rational launch
+`7fce5343`, `double/check.sh` at `288db499` passed a fresh build with
+warnings as errors using the verified Escape, Several Dates and launch
+outputs. The independent physical contracts, all-declaration axiom
+scan across 33 proof modules and `leanchecker --fresh` replay of
+`DoubleAudit` passed. Only `propext`, `Classical.choice` and
+`Quot.sound` were used.
+
 ## TB-227 · Seven derivatives of one coordinate at several dates
 
 **Before formalization, 22 December 2026.** For specified physical
