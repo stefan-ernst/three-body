@@ -1,7 +1,7 @@
 # R24-double · Two observations from a specified rational origin
 
-Version 1 · TB-231 · [Comparison](../PRIOR_WORK.md#tb-231--doubling-at-a-specified-rational-origin)
-· [Register](../RESEARCH.md) · **Paper argument**
+Version 2 · TB-231 · [Comparison](../PRIOR_WORK.md#tb-231--doubling-at-a-specified-rational-origin)
+· [Register](../RESEARCH.md) · [Lean proof and guide](https://github.com/stefan-ernst/three-body-lean/tree/288db49901c0bf7389c9f7bc8287e85ff79d4fd3/papers/escape/double)
 
 ## 1. The claim
 
@@ -27,8 +27,11 @@ ordinary motion through this state at **zero**. Then
 for every real polynomial P. This implies the Cartesian claim by
 ignoring the extra variables. Centered coordinates are equivalent to
 two consecutive relative positions and velocities by linear maps.
-There is no generic launch or choice of good origin in the argument.
-In fact the proof allows any fixed time translation along this motion.
+The converse follows from conservation. There is no generic launch
+or choice of good origin in the argument. The checked statement fixes
+the launch at zero. It quantifies over ordinary motions defined on
+any open interval containing zero, and also supplies an all-future
+motion before quantifying over polynomials.
 
 [R24-launch](R24-launch.md) proves the launch test and the result with
 moving origin. [Several Dates](https://github.com/flyryan/three-body-lean/tree/8f22ebf4c4/albouy/problem3/dates)
@@ -80,9 +83,22 @@ nonplanarity will be needed. The launch triple product is 360.
 ## 3. Taking the same offset at two dates
 
 Use [Duff, Escape §§6–10](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/papers/escape/Escape.tex)
-with physical units, coupling 1, offset 1. In the convergent outgoing
-chart of the given orbit let b be its intercept. For the second slot
-the chart variables transform as
+with physical units, coupling 1, offset 1. The outgoing chart initially
+describes the motion **from a late date**, so the time translation must
+be accounted for. Choose a late date S and retain the scale $r=4/S$
+in `ExitEntry.open_entry`. The scaled position is $rQ(S)$ and the
+velocity is unchanged. These tend to $4v,v$ with coupling tending
+to zero, as required by the open entry theorem. Uniqueness matches the
+scaled solution to the whole later ray; uniqueness of the limiting
+velocity identifies its triangle with the one bounded in §2.
+
+At absolute time T the elapsed chart argument is $r(T-S)=rT-4$.
+If the entry intercept is $b_0$, set $b=b_0/r-\log(r)A(v)$.
+Then $r b+r\log(r)A(v)=b_0$ and
+$(r\log(rT)-r\log r)/(rT)=\log(T)/T$. This is the physical
+intercept in `DoubleUnits.read`. The normal projection is merely
+rescaled since $A(v)$ is planar. For the second slot the chart
+variables transform as
 
 ```math
 (u,w)=(1/t,\log(t)/t)\longmapsto (u/2,(w+u\log 2)/2).
@@ -160,8 +176,11 @@ not shared by any other, so the square classes are independent. By the
 primitive criterion in Escape §8 (or the minimal-leading-monomial proof
 there), algebraic dependence would give an exact derivative in this
 radical field equal to a nontrivial constant linear combination of our
-derivatives. One may take real coefficients by real and imaginary parts
-on the positive branch. The factor r from differentiation in s is common
+derivatives. Lean works over the entire differential constant field,
+putting the primitive and all six radicals in one finite Galois
+extension of the rational clock field after passing to algebraic
+closure. Only the known weights and displacement in §6 need to be
+real. The factor r from differentiation in s is common
 to each slot; in a character belonging to one slot work in τ instead.
 
 Project onto the character changing sign in both radicals i,j of one
@@ -256,13 +275,26 @@ Z_{ij}=-k\,a_i a_j\big((a_i+a_j)c+(\alpha_j-\alpha_i)q\big)
 
 The last step expands $\det(v_i+v_j,A_i+A_j)$ using cyclic closure.
 
+**Algebraic residue check.** `DoublePolar` and `DoubleResidue` verify
+the initial residue argument without series. Before setting $k_j=k_i$,
+the coefficient of $k_j-k_i$ in the scaled numerator is
+$(abqu+bctu)D+b^3PA$. Subtract $\mathcal L(bctA)$; the result is A
+times a cubic with leading coefficient $abq$. The other residuals
+are A times quadratics. An exact residual $AR=\mathcal Lp$ of this
+form still requires $A\mid p$. Writing $p=AU$ gives
+$R=DU'+(\mathcal LA/A)U$. The second multiplier has degree at most
+two, so a nonconstant U would make the first term have strictly
+higher degree, at least four. Hence U is constant and the cubic
+coefficient vanishes. This is `DoubleDegree.small_rhs`.
+
 ## 6. Closing the argument
 
 By §2 the three products $a_i a_j(p_l-p_i-p_j)$ are strictly positive.
-If k is nonzero, the three off-diagonal entries of the symmetric
-zero-row-sum matrix Z have the same strict sign. Its leading two by two
-minor is then positive, being the sum of their three pairwise products.
-But the same minor is $-(z_1n_2-z_2n_1)^2$. Thus $k=0$ and $Z=0$.
+Multiply the equations for $Z_{ij}$ by $z_l^2$ and sum over the
+three unordered pairs. Since z and n have zero sum, the left side
+vanishes. The coefficient of $-k$ is real and strictly positive
+because z is nonzero. This proves $k=0$ even for extension-field
+coefficients. Now all off-diagonals vanish and the row sums give $Z=0$.
 Since $z\ne0$, first a diagonal and then its row give $n=0$.
 Now every $e_i=0$; closure forces all $t_i$ equal. Our complement to v
 therefore has $B=0$. This works in both slots independently.
@@ -276,7 +308,7 @@ of the fifteen limits over the clock field, in every degree.
 
 To see the transfer without any unknown λ in the readings, let T be
 the physical clock, Q the physical positions and Y the velocities.
-Choose a linear functional l with $l(A(v))=1$ and put
+Choose a linear functional l with $l(A(v))=1$, $l(v)=0$ and put
 $H=l(Q_1-Tv)$, where the subscript denotes the first slot. Then
 $\lambda H\to1$. Use $1/H$ as a collapsing coordinate. The other
 sixteen rational readings are
@@ -297,18 +329,29 @@ the collapsing coordinate and take the limit. This contradicts the
 independence just proved. Thus the observed field has transcendence
 degree at least 17.
 
-By R24-launch the ideal of J is the prime ideal of a determining
-arc. It has dimension eight (the nonzero-spin level in Several Dates;
-equivalently use the eight independent readings of [R25-dates](R25-dates.md)
-and the angular and energy constraints). The ideal of the independent
-product with the clock is prime: pull back to two independent copies
-of that analytic arc and vary one argument at a time. Its dimension
-is at most $1+8+8$. A proper enlargement to the prime of the observed
-germ would lower dimension. This proves §1.
+In `DoubleScale` the polynomial velocity tests are `ExitPaired.signal`,
+including the common product that clears the impact denominators.
+Normalize both slots by $H^4$. The second slot uses its own position
+factor internally; its ratio to H tends to one. This lets us
+apply `ExitWeights.descend` to the polynomial tests themselves.
+
+The ideal of J is prime of height four. The independent product
+ideal with clock is prime by `FastHead.region_product` at each time
+and polynomial identity in the remaining time variable. Choose a
+transcendence basis for the quotient from the input letters. Its
+time part has at most one member. Each slot's part is independent
+on J and so has at most eight members by `ExitDimension.total`.
+Any extra equation of the motion would, by `Radial.lift`, give
+an eighteenth independent element on the product. This uses only
+primality of the comparison ideal. `DoubleLocal` passes to short
+intervals by uniqueness on the intersection. `DoubleCartesian`
+recovers all three bodies by the centered linear inverse and uses
+their actual lengths. This proves §1.
 
 The limiting triangle and intercept are proof witnesses. No search
 for a good time, observation after launch or truncation degree is an
 input. This excludes an extra polynomial shortcut at doubling on an
 actual finite input. It supplies no cost bound for computing the states
-and no general solution of TB-1. The complete implication still needs
-an independent Lean contract and kernel replay.
+and no general solution of TB-1. The [independent contract](https://github.com/stefan-ernst/three-body-lean/blob/288db49901c0bf7389c9f7bc8287e85ff79d4fd3/papers/escape/double/DoubleAudit.lean)
+states the equivalence in the Cartesian, positive-distance and
+Several Dates encodings.
