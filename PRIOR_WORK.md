@@ -179,6 +179,13 @@ normal denominator derivatives and use real coefficients for the sign
 argument. Neither a finite jet test nor the symbolic matrix computation
 is a premise of the proposed proof.
 
+**Residue as a degree test.** For the difference `kⱼ−kᵢ` the extra
+numerator is `(abqu+actu)D+b³PA`. Subtract `ℒ(actA)` to obtain A
+times a cubic with leading coefficient `abq`. The degree estimate in
+`ExitLimitPoly.low` still works with a one-degree larger right hand
+side. Use this to check the residue obstruction rather than introduce
+a new series field. A surviving cubic would invalidate this step.
+
 ## TB-227 · Seven derivatives of one coordinate at several dates
 
 **Before formalization, 22 December 2026.** For specified physical
