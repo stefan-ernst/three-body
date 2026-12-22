@@ -22,12 +22,23 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-210 · A narrow orbit can have a wide response.** [R30-H](research/R30-H.md)
+gives a paper counterexample for two equal planets at varying positive
+rational masses. A small displacement excites an oscillation absent
+from the central motion. A difference of squared distances detects
+exponential width on the remaining many-turn rows. A scalar energy
+controls growth, and exact symmetry still gives fast verified point
+prediction on this family. Can we discover the central history when
+there is no known invariant restriction?
+[Lean contract](scripts/contracts/CoOrbital.lean) ·
+[Comparison](PRIOR_WORK.md#tb-210--can-an-unseen-co-orbital-mode-sweep-through-many-frequencies).
+
 **TB-221 · Where can a wide response hide?** [R30-E](research/R30-E.md)
 shows on paper that on a narrow orbit with controlled growth, a wide
 response requires many time blocks each with many changes of edge
 direction at the same cut. Even the fast inverse-mesh family has
-that geometry. Can successive tidal effects accumulate independently
-on the blocks with many distinct starts?
+that geometry. [R30-H §5](research/R30-H.md#5-a-distance-test-on-the-remaining-rows)
+exhibits the accumulation on a different family.
 [Lean contract](scripts/contracts/ProjectedClock.lean) ·
 [Comparison](PRIOR_WORK.md#tb-221--how-much-motion-fits-in-one-projected-order).
 
