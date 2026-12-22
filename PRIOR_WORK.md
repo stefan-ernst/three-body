@@ -49,6 +49,12 @@ proof hypotheses, not inputs recovered by a prediction algorithm. This
 would exclude a fixed-mode reduction, with no first-order commutation
 claim, general complexity bound or classification of recurrent motions.
 
+**Basis check.** An invariant line alone need not supply a second one.
+For the three bases in `Axial.other` order AB, BC, AC, complete the
+obvious line by (m₁+m₂,−m₁), (−m₃,m₂+m₃), (m₃,m₁), respectively.
+Substitute in the same second-order matrix and check independence by
+positive pair mass sums. This tests actual simultaneous diagonalization.
+
 ## TB-210 · Can an unseen co-orbital mode sweep through many frequencies?
 
 **Before formalization, 22 December 2026.** Try to disprove the isolated
