@@ -22,6 +22,16 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-226 · Can a learner certify cancellation?** [R30-K](research/R30-K.md)
+learns independent local bounds, transport between reflected dates
+and a form at panel boundaries. The check covers the smooth reversible
+sweeps in R30-J. For gravity, comparing the full paired map to
+identity only covers rows already controlled by a free-fall clock.
+Can a nonconstant comparison or a restriction to part of the variation
+space cover every narrow orbit with moderate intrinsic growth?
+[Lean contract](scripts/contracts/HistoryFold.lean) ·
+[Comparison](PRIOR_WORK.md#tb-226--checking-both-halves-together).
+
 **TB-226 · Can the learner certify its own error?** [R30-J](research/R30-J.md)
 removes the supplied growth bound on paper if one conserved positive
 quadratic form on physical variations is moderate, well conditioned
