@@ -69,6 +69,49 @@ prediction on this family by the reduced R30 learner. The stronger
 cell premise of TB-224 is not used. [Lean](scripts/contracts/CoOrbital.lean)
 checks three implications only; general state-only discovery is open.
 
+## TB-225 · From signed primitives to real lag profiles
+
+**Before implementation, 22 December 2026.** In [R30-G §5](research/R30-G.md#5-width-is-enough-even-at-resonance)
+does a bound on seed factors and primitives per product suffice for
+the actual differentiated lag fits, independently of coefficient
+height and the number of summands?
+
+* [Calvo–Makazaga–Murua §§2,5.2](https://arxiv.org/pdf/2406.03124)
+  use Taylor coefficients and Fourier labels for periodic or
+  non-resonant generators, with a tensor grid for discrete interpolation.
+  [TaylorFourier.jl `integrate!`](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl#L252)
+  divides by nonzero multiples of a supplied frequency. We need an
+  existence result even when a nonzero label sums to frequency zero.
+* At `dcfa48c` [SpatialAverageSquare](foundation/three-body-lean/ThreeBody/SpatialAverageSquare.lean)
+  evaluates a particular primitive in anomaly coordinates.
+  [SpatialRows](ThreeBody/SpatialRows.lean) tracks powers and logs,
+  [Spectrum](scripts/contracts/Spectrum.lean) checks one signed
+  primitive, [PointPrediction](scripts/contracts/PointPrediction.lean)
+  counts rates and bounds the derivative error. None supplies the
+  real lag decomposition of nested integrals.
+* **Decision.** Track a box of integer labels and a separate time
+  degree. Add budgets at products, take maxima at sums and allow a
+  zero-label constant at every integral. Translate inside that same
+  span, split real and imaginary parts. Use Mathlib v4.36.0
+  `Submodule.isClosed_of_finiteDimensional` in the pointwise topology
+  to pass to launch derivatives with the *same* generators without
+  differentiating a selected factorization. Test arbitrary collisions,
+  negative time, large cancellations and the order of quantifiers.
+  A budget on an expanded branch is not a time bound for enumerating
+  a tree. The chart, derivation of the branch budget and R30 discovery
+  remain distinct obligations.
+
+**Result.** [R30-G §7](research/R30-G.md#7-from-values-to-derivative-profiles-in-lean)
+uses the same dictionary before every cut and for both the correction
+and its launch derivative. The [contract](scripts/contracts/PointPrediction.lean)
+tests signed definite integrals and arbitrary finite formulas. At
+branch weight `n` the real width is at most `2(n+1)(2nL+1)^5`.
+The fixed-band premise is on approximant values near launch; the proof
+needs no choice of differentiable coefficients. It cannot be inferred
+from small central width alone; compare [R30-H](research/R30-H.md).
+The remaining link to [PointResponse](ThreeBody/PointResponse.lean)
+is to derive the bounded-weight formulas from the Newtonian recurrence.
+
 ## TB-224 · Point prediction without spectral identification
 
 **Before implementation, 22 December 2026.** Does a physical

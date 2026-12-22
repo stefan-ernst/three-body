@@ -1,6 +1,8 @@
 import Direct
 import ThreeBody.PointResponse
 import ThreeBody.PointGrid
+import ThreeBody.LagBand
+import Mathlib.Tactic.FieldSimp
 
 noncomputable section
 namespace Review.PointPrediction
@@ -18,6 +20,13 @@ private def pass (P Q J A : E →L[ℂ] E) (b c : E) (N : ℂ × E → E)
     let v := pass P Q J A b c N ξ z n
     z • ((1-P*Q) v + P (b + ξ • c + J (A v + Q (N (z,v)))))
 
+private theorem pass_eq (P Q J A : E →L[ℂ] E) (b c : E) (N : ℂ × E → E)
+    (ξ z : ℂ) (n : ℕ) : pass P Q J A b c N ξ z n =
+      RateRefinement.stage (RateRefinement.update (1-P*Q) P Q J A (b + ξ • c) N) n z := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [pass,RateRefinement.stage,ih]; rfl
+
 theorem column [CompleteSpace E] (P Q J A : E →L[ℂ] E) (b c : E) (N : ℂ × E → E)
     {R ρ d M H ε δ B : ℝ} (hr : 0 < R) (hρ : 0 < ρ) (room : 2*M^2*ρ ≤ R/8)
     (inj : Function.Injective P) (hd : ‖1-P*Q‖ ≤ d) (hp : ‖P‖ ≤ M) (hq : ‖Q‖ ≤ M)
@@ -33,12 +42,7 @@ theorem column [CompleteSpace E] (P Q J A : E →L[ℂ] E) (b c : E) (N : ℂ ×
       ∀ n, ‖approx n ξ - e ξ‖ ≤ 3*R/2^n) ∧
       DifferentiableOn ℂ e (ball 0 ρ) ∧ ‖deriv e 0‖ ≤ 2*R/ρ ∧
       ∀ n, ‖deriv (approx n) 0 - deriv e 0‖ ≤ 6*R/2^n/ρ := by
-  have eq (ξ z : ℂ) (n : ℕ) : pass P Q J A b c N ξ z n =
-      RateRefinement.stage (RateRefinement.update (1-P*Q) P Q J A (b + ξ • c) N) n z := by
-    induction n with
-    | zero => rfl
-    | succ n ih => rw [pass,RateRefinement.stage,ih]; rfl
-  simp only [eq]
+  simp only [pass_eq]
   exact PointResponse.response P Q J A b c N hr hρ room inj hd hp hq hj ha hb hc origin hn test
 
 theorem real_rates {m L : ℕ} (g : Fin 5 → ℝ) (s : Finset ℝ)
@@ -46,6 +50,112 @@ theorem real_rates {m L : ℕ} (g : Fin 5 → ℝ) (s : Finset ℝ)
       (∀ i j, |k i j| ≤ L) ∧ x = ∑ i, ∑ j, (k i j : ℝ)*g j) :
     s.card ≤ (2*m*L+1)^5 := RateRefinement.sums g s rep
 end Column
+
+-- TB-225. Independent input syntax, with actual signed integrals.
+-- Weight bounds factors and primitives on an expanded product.
+-- There is deliberately no bound on the number of summands.
+inductive Recipe (L : ℕ) where
+  | const (z : ℂ)
+  | seed (k : Fin 5 → ℤ) (j : ℕ) (labels : ∀ i, |k i| ≤ L) (degree : j ≤ 1)
+  | sum (x y : Recipe L)
+  | product (x y : Recipe L)
+  | integral (x : Recipe L)
+
+namespace Recipe
+variable {L : ℕ}
+
+def weight : Recipe L → ℕ
+  | .const _ => 0
+  | .seed .. => 1
+  | .sum x y => max x.weight y.weight
+  | .product x y => x.weight + y.weight
+  | .integral x => x.weight + 1
+
+def value (g : Fin 5 → ℝ) : Recipe L → ℝ → ℂ
+  | .const z, _ => z
+  | .seed k j _ _, t => (t:ℂ)^j * Complex.exp
+      (Complex.I * ((∑ i, (k i:ℝ) * g i : ℝ):ℂ) * t)
+  | .sum x y, t => x.value g t + y.value g t
+  | .product x y, t => x.value g t * y.value g t
+  | .integral x, t => ∫ u in (0:ℝ)..t, x.value g u
+
+theorem band (g : Fin 5 → ℝ) (x : Recipe L) :
+    LagBand.Band g (x.weight*L) x.weight (x.value g) := by
+  induction x with
+  | const z => exact .const z
+  | seed k j hk hj =>
+    rw [weight,one_mul]
+    exact .atom hk hj
+  | sum x y a b =>
+    have l := le_max_left x.weight y.weight
+    have r := le_max_right x.weight y.weight
+    exact (a.mono (Nat.mul_le_mul_right L l) l).add (b.mono (Nat.mul_le_mul_right L r) r)
+  | product x y a b =>
+    rw [weight,add_mul]
+    exact a.mul b
+  | integral x a =>
+    rw [weight]
+    exact a.integral.mono (Nat.mul_le_mul_right _ (Nat.le_succ _)) le_rfl
+
+/-- Includes products of primitives and integrals of products, with
+one real dictionary before all expressions, shifts and cut levels. -/
+theorem rows (g : Fin 5 → ℝ) (L n : ℕ) {σ H : ℝ} (hs : |σ| ≤ 1) (hh : 0 ≤ H) :
+    ∃ a : Fin (2*(n+1)*(2*(n*L)+1)^5) → ℝ → ℝ,
+      ∀ x : Recipe L, x.weight ≤ n → ∀ (f : ℝ → ℝ) (ε : ℝ),
+      (∀ t, |t| ≤ H → |f t - (x.value g t).re| ≤ ε) →
+      ∀ j : ℕ, ∃ w : Fin (2^j) → Fin (2*(n+1)*(2*(n*L)+1)^5) → ℝ,
+      let D := H/2^j
+      ∀ i v, v ∈ Icc 0 D → |f (σ*(i.val*D+v)) - ∑ l, w i l * a l v| ≤ ε := by
+  obtain ⟨a,ok⟩ := LagBand.aligned g (n*L) n hh hs
+  exact ⟨a,fun x hx => ok _ ((band g x).mono (Nat.mul_le_mul_right _ hx) hx)⟩
+end Recipe
+
+/-- The branch budget is a premise only on the finite *values* of
+the correction iterates. No spectral representation of the derivative
+or coefficients varying smoothly in the initial defect is assumed. -/
+theorem correction_rows {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+    (P Q J A : E →L[ℂ] E) (b c : E) (N : ℂ × E → E)
+    {R ρ d M H ε δ B : ℝ} (hr : 0 < R) (hρ : 0 < ρ) (room : 2*M^2*ρ ≤ R/8)
+    (inj : Function.Injective P) (hd : ‖1-P*Q‖ ≤ d) (hp : ‖P‖ ≤ M) (hq : ‖Q‖ ≤ M)
+    (hj : ‖J‖ ≤ H) (ha : ‖A‖ ≤ ε) (hb : ‖b‖ ≤ M*δ) (hc : ‖c‖ ≤ M)
+    (origin : AnalyticAt ℂ N (0,0))
+    (hn : ∀ u : ℂ × E, ‖u.1‖ ≤ 2 → ‖u.2‖ ≤ 4*R →
+      DifferentiableAt ℂ N u ∧ ‖N u‖ ≤ B)
+    (test : 2*(d*(4*R) + M*(M*δ + H*(ε*(4*R)+M*B))) ≤ R/8)
+    (g : Fin 5 → ℝ) (L C loss : ℕ) (guard : max (3*R) (6*R/ρ) ≤ 2^loss)
+    (obs : ℝ → E →L[ℂ] ℂ) (bound : ∀ t, |t| ≤ H → ‖obs t‖ ≤ 1)
+    (finite : ∀ m : ℕ, ∀ ξ ∈ ball (0:ℂ) ρ, ∃ x : Recipe L, x.weight ≤ C*(m+1) ∧
+      ∀ t, |t| ≤ H → x.value g t = obs t (∑ j ∈ Finset.range m,
+        (j.factorial : ℂ)⁻¹ • iteratedDeriv j (fun z => pass P Q J A b c N ξ z m) 0)) :
+    ∃ e : ℂ → E, DifferentiableOn ℂ e (ball 0 ρ) ∧ ‖deriv e 0‖ ≤ 2*R/ρ ∧
+      (∀ ξ ∈ ball (0:ℂ) ρ, ‖e ξ‖ ≤ R ∧
+        Q (e ξ) = b + ξ • c + J (A (e ξ) + Q (N (1,e ξ)))) ∧
+      ∀ k : ℕ, ∀ σ : ℝ, |σ| ≤ 1 →
+      let n := C*(k+loss+1)
+      let r := 2*(n+1)*(2*(n*L)+1)^5
+      ∃ a : Fin r → ℝ → ℝ, ∀ y : E, y = e 0 ∨ y = deriv e 0 →
+        ∀ j : ℕ, ∃ w : Fin (2^j) → Fin r → ℝ,
+          let D := H/2^j
+          ∀ i v, v ∈ Icc 0 D →
+            |(obs (σ*(i.val*D+v)) y).re - ∑ l, w i l * a l v| ≤ 1/2^k := by
+  obtain ⟨e,he,de,size,err⟩ :=
+    PointResponse.response P Q J A b c N hr hρ room inj hd hp hq hj ha hb hc origin hn test
+  refine ⟨e,de,size,fun ξ h => ⟨(he ξ h).1,(he ξ h).2.1⟩,fun k σ hs => ?_⟩
+  let m := k+loss
+  let n := C*(m+1)
+  obtain ⟨a,fit⟩ := LagBand.transfer (E := E) g (n*L) n ((norm_nonneg _).trans hj) hs
+  have budget (u : ℝ) (hu : u ≤ 2^loss) : u/2^m ≤ 1/2^k := by
+    rw [show m = k+loss from rfl,pow_add]
+    exact (div_le_div_of_nonneg_right hu (by positivity)).trans_eq (by field_simp)
+  refine ⟨a,fun y hy => fit obs bound (PointResponse.trunc P Q J A b c N m)
+    (PointResponse.trunc_hol P Q J A b c N origin m 0) ?_ y _ ?_⟩
+  · filter_upwards [ball_mem_nhds (0:ℂ) hρ] with ξ hx
+    obtain ⟨x,sz,eq⟩ := finite m ξ hx
+    simp only [pass_eq] at eq
+    exact ⟨_,(x.band g).mono (Nat.mul_le_mul_right _ sz) sz,eq⟩
+  · rcases hy with rfl|rfl
+    · exact Or.inl (((he 0 (mem_ball_self hρ)).2.2 m).trans (budget _ (le_max_left .. |>.trans guard)))
+    · exact Or.inr ((err m).trans (by rw [div_right_comm]; exact budget _ ((le_max_right ..).trans guard)))
 
 -- The two paper obligations meet at this interface. State alone
 -- does not qualify: U includes the independent reciprocal columns.

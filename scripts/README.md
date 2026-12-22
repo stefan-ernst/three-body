@@ -162,6 +162,10 @@ For [R30-E](../research/R30-E.md), [ProjectedClock](contracts/ProjectedClock.lea
 checks the projected Newtonian curvature, interior edge comparison and
 free-fall bound, and a common clock majorant from an approximate fit.
 The complex disk and resulting width and bit bounds are on paper.
+For [R30-G](../research/R30-G.md), [PointPrediction](contracts/PointPrediction.lean)
+checks the perturbed correction, real lag widths from bounded products
+and signed primitives, and the actual-length grid implication. The
+Newtonian recurrence-to-formula step and R30 learner are paper inputs.
 For [R30-H](../research/R30-H.md), [CoOrbital](contracts/CoOrbital.lean)
 checks the secular coefficient sign, cancellation in the quadratic
 energy and the sampled rank bound. The orbit, averaging, freezing

@@ -38,7 +38,7 @@ variable (P Q J A : E →L[ℂ] E) (b c : E) (N : ℂ × E → E)
 def trunc (m : ℕ) (ξ : ℂ) :=
   ∑ j ∈ Finset.range m, coeff (stage (update (1-P*Q) P Q J A (b + ξ • c) N) m) j
 
-private theorem trunc_hol (origin : AnalyticAt ℂ N (0,0)) (m : ℕ) :
+theorem trunc_hol (origin : AnalyticAt ℂ N (0,0)) (m : ℕ) :
     Differentiable ℂ (trunc P Q J A b c N m) := by
   intro ξ
   let f := fun n (u : ℂ × ℂ) => stage (update (1-P*Q) P Q J A (b + u.1 • c) N) n u.2
