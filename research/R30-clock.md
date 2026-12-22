@@ -438,6 +438,10 @@ three scaled pair motions remove moving peaks without hiding a
 wide accumulated interaction in the new parameter? Any such test
 must include the cost of recovering the requested physical date.
 
+[R30-clock-2](R30-clock-2.md) answers this for slow relative drift
+with a common kinetic clock and gives a separation from every
+single-pair choice here.
+
 Lean checks the Newtonian pullback, quadratic speed identity and
 bound, offset and residual derivative identities, oscillator
 calculation and clock comparisons. The estimates on the learner,

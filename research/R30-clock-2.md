@@ -1,6 +1,6 @@
 # R30-clock-2 · A common clock for two drifting passages
 
-Version 1 · 22 December 2026 · TB-235 · [Register](../RESEARCH.md) ·
+[Version 1](https://github.com/stefan-ernst/three-body/blob/4e05920d31b97b1dd521a88381d12ecb3ab33bc3/research/R30-clock-2.md) · 22 December 2026 · TB-235 · [Register](../RESEARCH.md) ·
 [Comparison](../PRIOR_WORK.md#tb-235--one-clock-for-different-close-pairs) ·
 [Lean](../ThreeBody/CommonClock.lean) · [Contract](../scripts/contracts/CommonClock.lean)
 

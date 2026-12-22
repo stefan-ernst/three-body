@@ -22,14 +22,19 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
-**TB-234 · When is the time coordinate the obstacle?**
+**TB-234, TB-235 · When is the time coordinate the obstacle?**
 [R30-clock](research/R30-clock.md) transfers the R30-I promise solver
 to a pair clock without knowing when to stop in that clock. On paper,
 at fixed masses `(1/2,1/2,1)` even the physical velocity histories
-can be wide while the retimed records are narrow. Can a common clock
-handle close passages of different pairs?
-[Lean contract](scripts/contracts/PairClock.lean) ·
-[Comparison](PRIOR_WORK.md#tb-234--can-a-pair-clock-remove-drifting-peaks).
+can be wide while the retimed records are narrow.
+[R30-clock-2](research/R30-clock-2.md) handles two drifting passage
+sequences with one kinetic clock even when every pair choice fails.
+The scaled cycle map has bounded total drift despite an angular
+momentum change comparable to the initial value. What permits fast
+composition over many intervals of order-one drift?
+[Pair](scripts/contracts/PairClock.lean) ·
+[Common](scripts/contracts/CommonClock.lean) ·
+[Comparison](PRIOR_WORK.md#tb-235--one-clock-for-different-close-pairs).
 
 **TB-92, TB-233 · Can one rational launch keep its clock?**
 [R20a-return](research/R20a-return.md) recovers the reduced crossing
