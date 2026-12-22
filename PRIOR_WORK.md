@@ -202,11 +202,33 @@ argument. Neither a finite jet test nor the symbolic matrix computation
 is a premise of the proposed proof.
 
 **Residue as a degree test.** For the difference `kⱼ−kᵢ` the extra
-numerator is `(abqu+actu)D+b³PA`. Subtract `ℒ(actA)` to obtain A
+numerator is `(abqu+bctu)D+b³PA`. Subtract `ℒ(bctA)` to obtain A
 times a cubic with leading coefficient `abq`. The degree estimate in
 `ExitLimitPoly.low` still works with a one-degree larger right hand
 side. Use this to check the residue obstruction rather than introduce
 a new series field. A surviving cubic would invalidate this step.
+
+**Formal intermediate result.** At `9906b81`, `DoublePanel.fifteen` proves
+independence over the shared clock of the five intercept differences
+and ten velocity corrections under the terminal bounds, the nonplanar
+intercept condition and the outgoing branch hypothesis. The coefficient
+field in the obstruction is the entire differential constant field:
+`DoubleSign` tests the tensor on a real vector perpendicular to the
+known normal displacement rather than ordering the unknown coefficients.
+`DoublePolar` caught and corrected an edge transposition in the cubic
+calculation above. The proof takes no finite-order rank premise.
+
+For the physical transfer use `ExitEntry.open_entry` at a late date
+**4d**, with inverse length `1/d` and coupling `1/d`, rather than
+`ExitEntry.fits` which forgets that equality. `TailFlight.run` then
+uses `T/d−4` at physical time T. In `ExitLog.anchor` change the
+intercept to `d b + log(d) A(v)` when restoring physical units. This
+is required to avoid silently shifting the doubling origin. The
+`ExitPaired.signal` polynomials of the second date can use that
+date's leading position factor: the ratio to the first tends to one.
+The clock itself supplies the linear drift to subtract in both slots.
+Check normalization and the common-parameter transfer before drawing
+any conclusion about the product ideal.
 
 ## TB-227 · Seven derivatives of one coordinate at several dates
 
