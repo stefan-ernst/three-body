@@ -22,6 +22,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-226 · Which phases can a certificate discard?** [R30-L](research/R30-L.md)
+derives one narrow conserved form from separated spectral blocks
+on polynomial slow time. It covers the full variation of R30-H
+even though exact paired maps there are wide below a sharp panel
+threshold. Can the argument survive a closing spectral gap or a
+longer slow evolution without assuming narrow variations?
+[Lean contract](scripts/contracts/HistoryPhase.lean) ·
+[Comparison](PRIOR_WORK.md#tb-226--removing-the-phase-from-the-error-bound).
+
 **TB-226 · Can a learner certify cancellation?** [R30-K](research/R30-K.md)
 learns independent local bounds, transport between reflected dates
 and a form at panel boundaries. The check covers the smooth reversible
