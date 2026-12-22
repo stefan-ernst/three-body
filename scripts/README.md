@@ -191,6 +191,10 @@ For [R30-clock](../research/R30-clock.md), [PairClock](contracts/PairClock.lean)
 checks the clock factor and lower bound, pulled Newtonian equations,
 cleared derivative, binary oscillator and stopping bracket. The learner
 transfer, bit cost and fixed-mass width separation are on paper.
+For [R30-clock-2](../research/R30-clock-2.md), [CommonClock](contracts/CommonClock.lean)
+checks the kinetic and harmonic clock formulas, derivatives, local
+cancellations, torque, cycle sum and variable-height rank obstruction. The long
+analytic return estimates and complexity transfer are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

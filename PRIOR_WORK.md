@@ -18,6 +18,54 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-235 · One clock for different close pairs
+
+**Before implementation, 22 December 2026.** Does a single positive
+clock strictly enlarge [TB-234](research/R30-clock.md)'s physical
+and three pair options? A one-edge proof gives no control on the
+other high velocities when its own gap is large.
+
+* [Moeckel–Montgomery §6, (60)–(62)](https://arxiv.org/pdf/1202.0972)
+  regularize all three binary collisions in the plane using symmetric
+  relative variables and a product of distances with a shape
+  normalization. [Preto–Tremaine (36)–(37)](https://arxiv.org/pdf/astro-ph/9906322)
+  relate energy denominators to steps in eccentric anomaly.
+  The [pinned FlyNewton](foundation/three-body-lean/ThreeBody/FlyNewton.lean)
+  gives physical Jacobi derivatives under an inverse length rate.
+  These results do not pay for learning a spatial history from launch.
+* [Robutel–Pousse (1)](https://arxiv.org/pdf/1304.1048) separate
+  two Kepler terms and the interaction, including recoil.
+  [REBOUND WHFast](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/integrator_whfast.c#L594)
+  implements several choices of coordinates for Kepler steps.
+  [R30-H §3](research/R30-H.md#3-why-the-central-state-fits-at-every-precision)
+  uses a bounded analytic lag map, but there the star gaps stay
+  uniformly positive. Here both can shrink exponentially.
+* Try the reciprocal of `1/2 + K/C`, with centered kinetic energy
+  `K` and sum of mass products `C`. Energy conservation combines
+  all three inverse lengths. Fit the common scaled velocities and
+  one scalar, giving a **polynomial sum of squares** for fitted time.
+  Prove extended conditioning by a constant offset. Test strictness
+  on two near-radial, slightly detuned planets via local regular
+  Jacobi charts and a near-identity one-cycle map. Require true
+  all-precision widths and a lower bound for **each** old option,
+  including the clock of the two planets. No numerical experiment.
+
+**Result and comparison recheck.** The clock itself has a close
+precedent: [Mikkola–Merritt (1)–(5), (29), (31)](https://arxiv.org/pdf/0709.3367)
+give the LogH/AR-CHAIN rates. In their notation `B=−E`, so
+`α=1/C, β=0, γ=1/2+E/C` reproduces the two on-orbit denominators
+algebraically, without asserting their algorithm chooses this shift.
+Their split steps and extrapolation do not imply the bit bound.
+[R30-clock-2](research/R30-clock-2.md) uses a polynomial fitted
+rate, and proves uniform lag bounds from a scaled regular cycle.
+In a rational spatial family with masses `(1,λ/N²,λ/N²)`, timing
+drift and a transverse momentum change on the initial angular
+momentum scale survive. All earlier one-pair tests can fail together.
+This covers slow detuning at separated passages, not a full phase
+sweep. The [Lean contract](scripts/contracts/CommonClock.lean)
+checks local identities, the triangular sum and rank step; the
+analytic and computational implications are on paper.
+
 ## TB-234 · Can a pair clock remove drifting peaks?
 
 **Before implementation, 22 December 2026.** [R30-I §7](research/R30-I.md#7-polynomial-time-on-a-fixed-size-promise)
