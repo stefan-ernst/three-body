@@ -178,6 +178,11 @@ For [R30-J](../research/R30-J.md), [HistoryMetric](contracts/HistoryMetric.lean)
 checks the free-start miss, generator error and exit comparison,
 plus three inequalities and identities used by the two rotation laws.
 The certificate search and Hamiltonian obstruction are on paper.
+For [R30-K](../research/R30-K.md), [HistoryFold](contracts/HistoryFold.lean)
+checks the paired derivative, restart and sampled energy estimates,
+the two-tide bound and supporting mass, clock and flight comparisons.
+The compressed search, smooth example, spectral argument and gap
+subdivision are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

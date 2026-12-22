@@ -18,6 +18,76 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-226 · Checking both halves together
+
+**Before formalization, 22 December 2026.** Can a check use
+cancellation between parts of a row which require incompatible
+energies in [R30-J §5](research/R30-J.md#5-why-growth-alone-is-a-problem)?
+
+* [Briat–Seuret, Theorems 3.1 and 4.1](https://arxiv.org/pdf/1407.8383)
+  relate discrete inequalities to continuous looped functionals for
+  pseudo-periodic impulsive systems. Interior monotonicity of the
+  original energy is unnecessary. Their common strict decrease and
+  interval functions do not give a finite-horizon bit bound for
+  exponentially many different rows. Try a two-sided matrix equation
+  from each midpoint, separate local bounds, and a form only at the
+  sampled dates. In particular physical time reversal conjugates by
+  velocity reflection; it is not cancellation of the generators.
+* [Hached–Jbilou §1](https://arxiv.org/pdf/1805.10192) vectorize
+  Sylvester equations; [Dolgov Algorithm 1](https://arxiv.org/pdf/1403.8085)
+  and [tAMEn](https://github.com/dolgov/tamen/blob/2179572837184fad0d1dfbb7f4837c011142e7e7/tamen.m#L1-L37)
+  take supplied data. Test whether [R30-I §7](research/R30-I.md#7-polynomial-time-on-a-fixed-size-promise)
+  still finds a hidden solution when the equation resets on each
+  row to the same unknown start. A single backward estimate cannot
+  cross a reset. Use a restriction from the common initial parameter
+  to just the relevant row instead.
+* Pinned `dcfa48c` [TransportPropagate](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportPropagate.lean)
+  transports a correlated enclosure through a supplied step;
+  [TransportChain](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportChain.lean)
+  checks an explicit list. Compare [HistoryMetric](scripts/contracts/HistoryMetric.lean)
+  and [HistoryBranch](scripts/contracts/HistoryBranch.lean). Charge
+  the folded residual on both sides, its effect on the sampled form,
+  all resets and the precision needed by the last discrete search.
+  Check the actual smooth sweep, not just an exactly reversing model.
+  No experiments.
+
+**Newtonian check before formalization.** Could a constant change
+of variables make reflected generators cancel on the difficult rows?
+[Boekholt–Vaillant–Correia §2.2](https://arxiv.org/pdf/2212.09745)
+use both free-fall and flyby rates for pointwise step selection.
+[R30-E §§2–3](research/R30-E.md), [ProjectedClock](ThreeBody/ProjectedClock.lean)
+and the [pin's force derivative bound](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportHessian.lean)
+control relative acceleration and local disks. None of these
+comparisons alone charges the integrated flyby rate to the free-fall
+rate. Try partitioning by gap ranges one edge at a time. Test
+the mirror sum in [mass coordinates](research/R30-D.md#1-statement):
+sort the masses, use an off-diagonal block on the lighter pair and
+retain one strong tide per date on the lightest body's diagonal.
+Require absolute constants for arbitrary mass ratios.
+
+**Result and adversarial review.** [R30-K](research/R30-K.md)
+retains the sampled-energy idea without requiring strict decrease.
+A reset fit must pay `√m` for a shared start error on `m` panels.
+Restriction to just the relevant panel gives the inverse estimate;
+an earlier solve needs enough bits for the later sampled search,
+even for a hit at an unexpected initial matrix. Each cut gets
+its own time budget. The smooth R30-J sweep passes with constant
+comparisons by squared residual estimates. This does **not** show
+its exact paired maps are narrow at arbitrary precision.
+
+For the full Newtonian generator the analogous identity comparison
+cannot cover difficult rows: the two-date spectral bound survives
+any common similarity. A free-fall clock bound alone controls even
+the integrated flyby rates after at most three gap subdivisions,
+one stage per edge. A fast pair need not satisfy any pointwise
+speed bound from the free-fall rate. With polynomial total clock,
+the launch bounds also give moderate inverse gaps. This uses
+[R30-E's disk and common-lag conclusions](research/R30-E.md#3-one-local-disk-and-the-few-turn-result);
+it does not rule out cancellation on a transverse sector. The
+[contract](scripts/contracts/HistoryFold.lean) checks finite
+comparisons. The uniform Newtonian width implication and the full
+Lean prediction theorem remain open.
+
 ## TB-226 · Learning a growth certificate
 
 **Before formalization, 22 December 2026.** [R30-I §7](research/R30-I.md#7-polynomial-time-on-a-fixed-size-promise)
