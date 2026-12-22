@@ -18,6 +18,57 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-210 · Can an unseen co-orbital mode sweep through many frequencies?
+
+**Before formalization, 22 December 2026.** Try to disprove the isolated
+implication of [R30-F §§1–4](https://github.com/stefan-ernst/three-body/blob/f32068e4e1c701f9e257b0be87547653563f72d0/research/R30-F.md) with two equal planets
+related by a half-turn. Require an actual eccentric spatial solution,
+not a solution of the averaged equations.
+
+* [Robutel–Pousse §2 (1),(7)](https://arxiv.org/pdf/1304.1048)
+  give the heliocentric momenta, indirect kinetic term and resonant
+  sum and difference. [Prieur–Robutel §§2.1–2.2 (27)–(33)](https://arxiv.org/pdf/2604.00623)
+  identify the inclined Euler branch at opposition, including the
+  bifurcation near 146 degrees. They discard the remainder in (27)
+  for that averaged analysis. A circular equilibrium alone would give
+  no frequency sweep. Test a secular Poisson bracket **off** that
+  family, then average the scaled odd equation directly, retaining
+  bounded errors. Stability of all secular modes for infinite time
+  is unnecessary.
+* [REBOUND `gravity.c` 552–581](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/gravity.c#L552-L581)
+  propagates physical differences. Pinned `dcfa48c`
+  [SpaceNewtonTransportProjection](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportProjection.lean)
+  bounds local variation defects; its [fast forecast draft, AA12–13](foundation/three-body-lean/docs/drafts/fast_forecast.md)
+  uses finite differences of a near-identity cycle map. Use the latter
+  argument on the **energy-parametrized** symmetric strobe with a
+  uniform lag observation. Neither tangent integration nor that
+  interpolation estimate supplies a width lower bound.
+* Compare [R16 §7](research/R16.md#7-why-a-proof-using-only-polynomial-variation-cannot-work),
+  [HistoryFit](scripts/contracts/HistoryFit.lean), [ProjectedClock](scripts/contracts/ProjectedClock.lean)
+  and [R20d §6](research/R20d.md#6-what-buys-a-short-normal-energy).
+  Extract distinct cosine bins on short slow-time windows. Check
+  genuine intrinsic excitation, polynomial guard bits, all cuts and
+  precisions for the central state, and survival under both removals.
+  Test a scalar energy and exact symmetry restriction for discovery,
+  including rounded starts, rejected trials and unconditional checking.
+  No simulation or claim about the cost of general prediction.
+
+**Result and adversarial check.** [R30-H](research/R30-H.md) gives
+a paper counterexample. Energy replaces the common action, so the
+fixed complex tube works directly in physical time without cycle
+interpolation. The sign test uses high inclination; the near-planar
+calculation only proves analytic nonidentity. A rational approach
+at speed `1/m` tolerates any finite order of vanishing. The exact
+odd equation retains bounded errors on the slow scale; no stability
+claim from the circular model is imported. One squared-distance
+difference kills all five symmetry columns and the entire central
+signal. Squaring the displaced fits therefore avoids paying for
+central profiles at unbounded probe precision. A narrow quadratic
+guard controls growth. Exact symmetry permits verified polynomial
+prediction on this family by the reduced R30 learner. The stronger
+cell premise of TB-224 is not used. [Lean](scripts/contracts/CoOrbital.lean)
+checks three implications only; general state-only discovery is open.
+
 ## TB-224 · Point prediction without spectral identification
 
 **Before implementation, 22 December 2026.** Does a physical
