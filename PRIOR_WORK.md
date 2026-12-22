@@ -132,7 +132,9 @@ Regenerated and replayed 3,896 Burrau steps in 82 blocks, and the
 410-step comparison in nine blocks. `forecasts/verify.sh` checked 66
 modules (802 declarations including 577 theorems), the tightened tile
 and source comparisons, axiom reports and fresh `BravoAudit` replay
-on `8f22ebf4`. The extension checks are separate.
+on `8f22ebf4`. `forecasts/ray/check.sh` passed the clean extension
+build with warnings as errors, physical contract, full axiom scan and
+fresh `RayAudit` replay at `abe5eed43391`.
 
 ## TB-231 · Doubling at a specified rational origin
 
