@@ -114,6 +114,26 @@ locally with Mathlib's `abs_sub_sin_le`. Target a second-difference
 error at most `2/(32.6+0.9i)²` independent of stride. A wrong winding
 or a subinterval estimate requiring a new launch defeats the refinement.
 
+**Result and review.** [R7-ray](research/R7-ray.md) gives the decaying
+error above and an exact count through 8,889, from the same 72 handoff.
+The original `Windows` and `Report` stay on the same maximal motion.
+The [independent statement](https://github.com/stefan-ernst/three-body-lean/blob/abe5eed43391fdf3c1af1175641a23ece2405cad/forecasts/ray/RayAudit.lean)
+quantifies over the 18 input coordinates before choosing the motion,
+then a slope and an exhaustive sequence separately for each direction.
+No slope is supplied. The proof uses a lower cosine magnitude **at the
+turns**, not a uniform lower bound on the angular momentum of arbitrary
+escaping binaries. The cut bounds straddle rows 20,501 and 20,502
+even at the extremes of the frequency interval. The width of a single
+absolute row still grows. This advances the extended-horizon test, not
+the proposed fifth-order energy residual, the width test at 10,000 or
+the general state evaluation problem.
+
+Regenerated and replayed 3,896 Burrau steps in 82 blocks, and the
+410-step comparison in nine blocks. `forecasts/verify.sh` checked 66
+modules (802 declarations including 577 theorems), the tightened tile
+and source comparisons, axiom reports and fresh `BravoAudit` replay
+on `8f22ebf4`. The extension checks are separate.
+
 ## TB-227 · Seven derivatives of one coordinate at several dates
 
 **Before formalization, 22 December 2026.** For specified physical
