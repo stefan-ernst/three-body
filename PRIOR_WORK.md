@@ -55,6 +55,57 @@ obvious line by (m₁+m₂,−m₁), (−m₃,m₂+m₃), (m₃,m₁), respectiv
 Substitute in the same second-order matrix and check independence by
 positive pair mass sums. This tests actual simultaneous diagonalization.
 
+## TB-226 · Locating a missing central block
+
+**Before formalization, 22 December 2026.** After [R30-H](research/R30-H.md)
+try a simultaneous fit on a partition of a prefix from the true launch.
+Can every failed batch improve the approximation of a *central* row
+even when some of the stored directions have wide continuations?
+
+* [Dolgov, Algorithm 1](https://arxiv.org/pdf/1403.8085) takes
+  linear tensor data and sweeps through local solves.
+  [tAMEn](https://github.com/dolgov/tamen/blob/2179572837184fad0d1dfbb7f4837c011142e7e7/tamen.m#L267-L456)
+  uses residual enrichment, step adaptation and a sweep limit.
+  [Qin et al., Theorems 2–3](https://arxiv.org/pdf/2207.04327)
+  concern existence or accuracy given interpolation sets. Neither
+  a sample oracle nor convergence in polynomially many sweeps is
+  available here. [Cohen–Musco–Pachocki, Theorem 2.2 and Lemma 3.1](https://arxiv.org/pdf/1604.05448)
+  charge supplied rows by ridge leverage. Try that determinant on
+  unknown rows grouped by pre-update distance, not on the insertions.
+* Pinned `dcfa48c` [SpaceNewtonTransportProjection](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportProjection.lean)
+  verifies local first variations. [HistoryFit](scripts/contracts/HistoryFit.lean)
+  and [HistorySecant](scripts/contracts/HistorySecant.lean) check
+  finite refit, growth and transfer estimates. [R30-A §2](research/R30-A.md)
+  gives short witnesses but needs growth bounds for soundness.
+  The [R30 §4](research/R30.md#4-why-failure-cannot-consume-the-horizon)
+  common space for inaccurate starts uses exactly the extra information
+  refuted by R30-H. Its reduced learner uses a symmetry test.
+
+Bisect a success/failure pair of aligned prefix partitions. Extend
+the success by one cell, normalize the linear error at its residual
+scale, and search for a missing row. Promote an entire affine family
+of joins by freeing the initial value. Follow one child if no extra
+accurate direction fits; branch only with a dimension increase.
+Check the precision recurrence as well as the number of visits:
+constant dimension by itself need not give polynomial bit cost.
+Check exact nestedness after rounding, nonmonotone prefix decisions
+and false insertions. Seek a bound below a full traversal in log size
+and identify whether it reaches the requested polynomial. No experiments.
+
+**Result and adversarial check.** [R30-I](research/R30-I.md)
+charges a batch rather than every proposed mode. On paper the
+normalized correction avoids spending the initial precision twice;
+dividing by the augmented scalar avoids amplifying an uncertain join.
+The capacity tests are rational inertia counts, without singular
+vector conditioning. The grouped search costs `2^O(b^(22/23))`
+times a polynomial in input and precision for log-size budget `b`
+as specified there. The binary test needs only polynomial precision
+but has no polynomial visit proof for repeated intermediate splits.
+Unlike cross interpolation no samples are supplied. Unlike R30 §5,
+soundness uses an a priori size budget. No uniform polynomial
+solver follows. [Lean](scripts/contracts/HistoryBranch.lean) checks
+the separation, charge and reserve steps, not the algorithm.
+
 ## TB-210 · Can an unseen co-orbital mode sweep through many frequencies?
 
 **Before formalization, 22 December 2026.** Try to disprove the isolated
