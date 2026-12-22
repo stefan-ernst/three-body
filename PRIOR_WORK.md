@@ -67,6 +67,50 @@ single-arc lag widths, unlike the common Fourier obstruction.
 the algorithm and the example are paper arguments. Neither example
 answers whether the Newtonian hypotheses alone suffice.
 
+## TB-228 · A determining spatial orbit from rational launch data
+
+**Before formalization, 22 December 2026.** [Féjoz–Knauf–Montgomery,
+Def. 1.9 and Thm 2.2](https://www.ceremade.dauphine.fr/~fejoz/Articles/Fejoz-Knauf-Montgomery_2021.pdf)
+give an invariant free region and eventual entry; [Maderna–Venturelli
+1.1](https://doi.org/10.4007/annals.2020.192.2.5) prescribe a limit
+shape, not the initial velocities. The [pin's Flyout criterion](foundation/three-body-lean/ThreeBody/SpaceFlyoutCriterion.lean)
+controls a distant body relative to a pair. [Duff's Prescribed §4](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/papers/prescribed/Separated.lean#L4937)
+gives two-sided linear separation by free-flight margins and compact
+continuation. [Escape Thm 1](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/papers/escape/proof/CycleOutcomeCriterion.lean)
+takes a future ray and its limiting triangle as hypotheses.
+[Several Dates Thm B](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/albouy/problem3/dates/lean/proof/FastOriginFinal.lean)
+then takes Cartesian determining as input. All 1,840 ordinary sources
+match the beginning of Escape byte for byte. Lean and Mathlib revisions
+match. The four modules through `ThreeBody.ContinueTime` match the pin.
+
+**Missing implication.** Give a sufficient one-sided test in Escape's
+own coordinates, including an exact rational state, with neither a
+solution oracle nor asymptotic data supplied. Use the sup norm of the
+two consecutive edges. Require one component per edge initially above
+d and its rate above d+2A, with d,A positive and 3GM < A d² (M total
+mass). A first velocity deviation of A would force distances above
+d(1+t) until then, hence acceleration bounded by A/(1+t)² and strictly
+smaller total deviation. The factor two covers the sum edge. Use compact
+continuation and local uniqueness, then the integrable tail to enclose
+limiting velocities. Certify a nonzero minor and separated squared lengths
+throughout the velocity box. Require a spatial launch and one scalene
+instant at time zero. Verify the proposed (1,2,3) example after centering,
+d=5/2, A=3. Check the first-exit endpoint, escape in finite time, and
+that the limit cannot be collinear or equilateral. Costs are finitely
+many launch inequalities, not a bound for orbit evaluation. This would
+give a rational moving-origin witness; [R24](research/R24.md)'s
+specified fixed-origin doubling does not follow from a countable
+exceptional set.
+
+**Result.** [R24-launch](research/R24-launch.md) resolves the rational
+single-arc and moving-origin questions for one explicit level and gives
+an open sufficient test with the level computed from the data. This
+addresses the specified-state gap identified in [Ordinary §10](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/albouy/problem3/ordinary/paper/source/Ordinary.tex#L505).
+The new implication is from finite launch data to the determining
+conclusion, not a new general scattering theorem. The [Lean contract](https://github.com/stefan-ernst/three-body-lean/blob/7fce5343d65c5f7174e2cd41778d77c40e38f241/papers/escape/launch/OutwardAudit.lean)
+binds the orbit before the finite list. Fixed-origin doubling and the
+cost of direct evaluation remain open.
+
 ## TB-229 · Can an escape keep even one fixed gap mode?
 
 **Before formalization, 22 December 2026.** [Chenciner §2.1](https://arxiv.org/pdf/1111.1334)
