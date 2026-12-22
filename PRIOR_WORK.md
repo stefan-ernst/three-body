@@ -67,6 +67,53 @@ single-arc lag widths, unlike the common Fourier obstruction.
 the algorithm and the example are paper arguments. Neither example
 answers whether the Newtonian hypotheses alone suffice.
 
+## TB-230 · One frequency for all turns after escape
+
+**Before implementation, 22 December 2026.** Can the time-72 data
+certify an exhaustive turn index beyond 1,000? Require a common slope
+with a uniform error for *every* index, then eliminate the unknown
+slope for a longer exact count. This tests the extended-horizon gate.
+
+* [Chazy, pp. 79–82](https://www.numdam.org/item/ASENS_1922_3_39__29_0.pdf#page=52)
+  studies limiting elements. [Luo–Katz–Dong §§2–3](https://arxiv.org/pdf/1601.04345)
+  study averaging and short-period corrections in a hierarchical
+  setting, notably the test-particle limit. Neither comparison gives
+  the desired finite handoff constants. [R7-Burrau](research/R7-burrau.md)
+  proposes a fourth-order secular allowance; `BinaryMoment.fast`
+  checks its fast primitive, not the Newtonian fifth-order residual.
+  Its external arithmetic misses the width test at 10,000.
+* [Duff's frequency theorem](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/ThreeBody/SpatialKeplerFrequency.lean)
+  also in the pin `dcfa48c4` gives a limiting frequency and eventual
+  cubic decay. [Ephem and Drive](https://github.com/flyryan/three-body-lean/tree/8f22ebf4c4/forecasts)
+  verify a cubic launch allowance and 2,158 turns through time 1,000.
+  Their time grid charges the frequency uncertainty afresh over the
+  whole elapsed time. Preserve the full spatial box and both signs,
+  charging the 3,896 steps, including the retargeted last eight, of
+  `checks/series` and `ephem_tile.py`. The 410-step second triangle is
+  a separate comparison in the combined replay.
+* Derive a **two-date** corrected-energy bound by integrating the old
+  slope on a subinterval with the original speed budget. Pass to the
+  limit and integrate the explicit cubic clock tail once. A single
+  rescaling of the time grid should then work to infinity. Its slope
+  is a proof witness, not available as input. Require an explicit
+  envelope using only the published data and a longer exact count;
+  stop if the bounds require a separate phase fit per date, miss a
+  crossing or need later observations. This does not assert a smaller
+  launch-frequency interval, a fourth-order law or the TB-209 cost
+  claim. Check by kernel replay, without simulations.
+
+**Sharper differences, before formalization.** The common-slope tube
+already gives constant error for differences. Can this be made to decay
+as the first index increases, uniformly in the length of both runs?
+[Duff's `rotated` and `mean_slope`](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/forecasts/Ephem/Angle.lean)
+give the instantaneous laws; integrate only between the turns, keeping
+the *original* arc and speed allowance. At either end the sine component
+vanishes. The first cosine is bounded away from zero by the crossing
+test. Use the global tube to exclude a phase slip, then invert sine
+locally with Mathlib's `abs_sub_sin_le`. Target a second-difference
+error at most `2/(32.6+0.9i)²` independent of stride. A wrong winding
+or a subinterval estimate requiring a new launch defeats the refinement.
+
 ## TB-227 · Seven derivatives of one coordinate at several dates
 
 **Before formalization, 22 December 2026.** For specified physical
