@@ -62,7 +62,7 @@ SUITES = {
                     "PhaseAmplitude", "TidalTilt", "RowLabel", "ShortLabel", "FixedLabel",
                     "SharpLabel", "LabelCount", "AdaptiveLabel", "HistoryFit", "HistorySecant",
                     "EndpointPrice", "DelayFit", "ReturnClosure", "EncounterAddress", "EncounterBlock",
-                    "ReturnGrid", "RadialTransport", "EulerBatch", "ProjectedClock"],
+                    "ReturnGrid", "RadialTransport", "EulerBatch", "ProjectedClock", "PointPrediction"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells", "CellDegree", "FormatRows"],

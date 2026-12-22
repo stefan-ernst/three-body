@@ -18,6 +18,59 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-224 · Point prediction without spectral identification
+
+**Before implementation, 22 December 2026.** Does a physical
+five-torus supply the *inequalities* of [R17c §2](research/R17c.md#2-a-finite-test-using-the-force)
+at nearby grid points, and do those inequalities buy the full lifted
+history hypothesis of [R30](research/R30.md)?
+
+* **External.** [Chierchia–Pinzari, Thm 11.2](https://www.mat.uniroma3.it/users/chierchia/REPRINTS/Invent11.pdf)
+  gives positive measure on the leaves with a common suspended
+  Diophantine family. [Bounemoura–Farré, Thm 1 (3.1–3.3)](https://arxiv.org/pdf/2105.01297)
+  assumes a canonical analytic torus chart. It controls a change on
+  `3r`, an exponentially small Hamiltonian remainder and the integrable
+  part relative to order one; it does not bound a wound complex flight.
+  Use [R16d's section](research/R16d.md#keeping-the-axial-rotation)
+  and shrink before taking derivatives. [TaylorFourier.jl](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl)
+  takes `omega`, uses floating transforms and divides by nonzero
+  harmonics in `integrate!`; it cannot be charged as a learner.
+* **Lean.** At `dcfa48c`, [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  proves an exact series with unique clock inverse and disk tail, no
+  profile bound. [Prediction](kam/Prediction.lean) uses `five_tori`;
+  [VerifiedGrid](scripts/contracts/VerifiedGrid.lean) checks prediction
+  to inverse mesh up to a constant. [Spectrum](scripts/contracts/Spectrum.lean)
+  controls the pairing along a line, signed primitives, rational rate
+  counts and a single Banach-space correction. It does not supply a
+  differentiated error or the 21-dimensional learner.
+* **Paper plan and failure tests.** Follow [R30-F §6 at f32068e4](https://github.com/stefan-ernst/three-body/blob/f32068e4e1c701f9e257b0be87547653563f72d0/research/R30-F.md#6-a-shorter-route-from-a-coarse-seed).
+  Truncate the unwound chart directly, check the moving derivative
+  including frequency shear and reciprocal differentiation, transport
+  the pairing from zero (the passive chart need not be canonical).
+  Reserve slack for a complex change of the initial defect only.
+  Test Cauchy loss, zero-rate primitives, potentially unbounded
+  coefficients, the three independent reciprocal directions and short
+  launch words. Select uniform budgets before counting points. Charge
+  [R30 §§2–5](research/R30.md#2-local-norms-and-budgets), including
+  failures; no use of [R17-cell](research/R17-cell.md)'s identification
+  or seed search. The chart transfer and learner remain paper obligations.
+
+**Result and adversarial check.** [R30-G](research/R30-G.md) needs
+only first offset jets at the point. The transported reverse product
+has small derivative too, so even the derivative-energy bounds hold.
+The normalized correction test tends to `1/16`, leaving room for
+the initial perturbation without changing the rates. The corrected
+column costs `40B+O(1)` guard bits. Counting labels after primitive
+resets is valid at resonance; no bound on individual coefficients
+is inferred. [Lean](scripts/contracts/PointPrediction.lean) checks
+the differentiated iterate, real rate count, common-budget selection
+and actual-length transfer. The grid theorem explicitly assumes
+the local physical profile bound and R30 machine implication. The
+derivation on paper uses the physical family, R16d and Thm 1 above,
+not an oracle or the spectral search of TB-173. The `N²` horizon
+is for point queries using compressed histories, not a new record
+over R16d or a resolution of the isolated response problem.
+
 ## TB-222 · Can the missing spatial direction remember the marks?
 
 **Before implementation, 21 December 2026.** [R15-B §7](research/R15-B.md#7-where-the-endpoint-problem-begins)

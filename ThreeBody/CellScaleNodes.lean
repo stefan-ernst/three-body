@@ -185,15 +185,15 @@ theorem prepare (hm : 0 < μ) (turn : Turns μ K w)
   exact ⟨b,ready⟩
 
 open MeasureTheory PlanetaryBlocks in
-theorem prepared_fraction {S : Set Relative} (pos : 0 < volume S)
+theorem uniform_fraction (Ready : ℕ → ℕ → Space → Prop) {S : Set Relative} (pos : 0 < volume S)
     (localCover : ∀ x ∈ S, ∃ b : ℕ, ∀ᶠ B : ℕ in atTop, ∀ z : Space,
-      ‖flatten x-z‖ ≤ 1/2^B → Prepared μ b B z) :
+      ‖flatten x-z‖ ≤ 1/2^B → Ready b B z) :
     ∃ (a : Anchor) (b : ℕ) (η : ℝ), 0 < η ∧ ∀ᶠ B : ℕ in atTop,
       ∃ G : Finset (Address B), η * ((2:ℝ)^B)^12 ≤ G.card ∧
-        ∀ i ∈ G, Prepared μ b B (embed (point a B i)) := by
+        ∀ i ∈ G, Ready b B (embed (point a B i)) := by
   obtain ⟨f,onto⟩ := exists_surjective_nat (Anchor × ℕ × ℕ)
   let classes := fun j => box (f j).1 ∩
-    {x | ∀ B ≥ (f j).2.2, ∀ z, ‖x-z‖ ≤ 1/2^B → Prepared μ (f j).2.1 B z}
+    {x | ∀ B ≥ (f j).2.2, ∀ z, ‖x-z‖ ≤ 1/2^B → Ready (f j).2.1 B z}
   have cover : flatten '' S ⊆ ⋃ j, classes j := by
     rintro _ ⟨x,hx,rfl⟩
     obtain ⟨b,h⟩ := localCover x hx
@@ -213,9 +213,18 @@ theorem prepared_fraction {S : Set Relative} (pos : 0 < volume S)
   filter_upwards [eventually_ge_atTop (f j).2.2] with B hB
   have side : ((2^B : ℕ):ℝ) * (1/2^B) = 1 := by push_cast; field_simp
   have fits : classes j ⊆ cube (origin a) (((2^B : ℕ):ℝ) * (1/2^B)) := by rwa [side]
-  obtain ⟨G,works,count⟩ := fraction (2^B) (by positivity) fits (Prepared μ (f j).2.1 B)
+  obtain ⟨G,works,count⟩ := fraction (2^B) (by positivity) fits (Ready (f j).2.1 B)
     (fun _ hx => hx.2 B hB)
   rw [side,one_pow,mul_one] at count
   exact ⟨G,by simpa using count,fun i hi => by rw [embed_point]; exact works i hi⟩
+
+open MeasureTheory in
+theorem prepared_fraction {S : Set Relative} (pos : 0 < volume S)
+    (localCover : ∀ x ∈ S, ∃ b : ℕ, ∀ᶠ B : ℕ in atTop, ∀ z : Space,
+      ‖flatten x-z‖ ≤ 1/2^B → Prepared μ b B z) :
+    ∃ (a : Anchor) (b : ℕ) (η : ℝ), 0 < η ∧ ∀ᶠ B : ℕ in atTop,
+      ∃ G : Finset (Address B), η * ((2:ℝ)^B)^12 ≤ G.card ∧
+        ∀ i ∈ G, Prepared μ b B (embed (point a B i)) :=
+  uniform_fraction (Prepared μ) pos localCover
 
 end ThreeBody.PredictionTarget.CellScale

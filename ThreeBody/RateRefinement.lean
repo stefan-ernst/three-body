@@ -181,12 +181,12 @@ theorem snap {v u : ℂ} {a : ℝ} (hv : ‖v‖ ≤ a) (hu : ‖u‖ ≤ a) (ha
 
 /-- Counting sums of up to `m` seed rates needs no separation and no
 independence of the generators. The zero rate can pad shorter sums. -/
-theorem sums {r m L : ℕ} (g : Fin r → ℚ) (s : Finset ℚ)
+theorem sums {𝕜 : Type} [CommRing 𝕜] [DecidableEq 𝕜] {r m L : ℕ} (g : Fin r → 𝕜) (s : Finset 𝕜)
     (rep : ∀ x ∈ s, ∃ k : Fin m → Fin r → ℤ,
-      (∀ i j, |k i j| ≤ L) ∧ x = ∑ i, ∑ j, (k i j : ℚ)*g j) :
+      (∀ i j, |k i j| ≤ L) ∧ x = ∑ i, ∑ j, (k i j : 𝕜)*g j) :
     s.card ≤ (2*m*L+1)^r := by
   let box := Fintype.piFinset fun _ : Fin r => Finset.Icc (-(↑(m*L):ℤ)) (↑(m*L):ℤ)
-  let val := fun k : Fin r → ℤ => ∑ j, (k j : ℚ)*g j
+  let val := fun k : Fin r → ℤ => ∑ j, (k j : 𝕜)*g j
   have sub : s ⊆ box.image val := by
     intro x hx
     obtain ⟨k,hk,rfl⟩ := rep x hx
