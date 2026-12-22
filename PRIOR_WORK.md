@@ -18,6 +18,37 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-229 · Can an escape keep even one fixed gap mode?
+
+**Before formalization, 22 December 2026.** [Chenciner §2.1](https://arxiv.org/pdf/1111.1334)
+gives the Wintner–Conley operator. [Albouy, Cabral and Santos,
+Problem 3](https://arxiv.org/pdf/1305.3191#page=3) asks about invariant
+algebraic restrictions. [TB-4](ThreeBody/Generators.lean) and the open
+[upstream PR #1](https://github.com/flyryan/three-body-lean/pull/1)
+test two second-order matrices. The [pin](foundation/three-body-lean/ThreeBody/PhysicalForces.lean)
+supplies the forces; it predates the separate [Escape proof](https://github.com/flyryan/three-body-lean/tree/8f22ebf4c4/papers/escape).
+There `ShapeRank.ordinary` concerns squared lengths, not inverse cubes.
+`VelocityGap.arc_finite` and `CycleHeight.free` together exclude **any**
+nonzero side polynomial on a nonsymmetric escape with noncollinear,
+nonequilateral limiting velocity triangle. This works in a fixed plane
+too. The two packages use different coordinate types.
+
+Proposed strengthening: either two fixed sides agree throughout, or
+every nonempty open interval of the orbit contains two gap matrices with
+strictly positive commutator determinant. A common eigenline would force
+a singular commutator. Factor it into the square of the two-time contrast
+determinant times a positive mass factor. Clear the three cubed lengths
+in a putative fixed-contrast equation. Check nontriviality by polynomial
+evaluation, including a zero coefficient. Transfer the equation from the
+short interval using `Trace.exact_ideal`, not escape hypotheses imposed on
+the short interval. Treat identically zero contrast separately. Isolated
+equilateral instants cannot supply a nonzero pivot. The converse uses
+one persistent tie, not a tie at a single date. Check the one-state
+`IsoCartesian.test` against this conclusion. The escape assumptions are
+proof hypotheses, not inputs recovered by a prediction algorithm. This
+would exclude a fixed-mode reduction, with no first-order commutation
+claim, general complexity bound or classification of recurrent motions.
+
 ## TB-210 · Can an unseen co-orbital mode sweep through many frequencies?
 
 **Before formalization, 22 December 2026.** Try to disprove the isolated
