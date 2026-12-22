@@ -22,14 +22,24 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-226 · Learning one orbit without its variations.** [R30-I §7](research/R30-I.md#7-polynomial-time-on-a-fixed-size-promise)
+gives a deterministic polynomial-time predictor on paper for narrow
+centered state and inverse gaps with a fixed polynomial bound on
+their log sizes and that of intrinsic transport. A shared prefix
+fit charges failures to true blocks. One distance guess lasts until
+the dimension increases. How can a successful fit be validated
+without knowing the growth bound?
+[Lean contract](scripts/contracts/HistoryBranch.lean) ·
+[Comparison](PRIOR_WORK.md#tb-226--locating-a-missing-central-block).
+
 **TB-210 · A narrow orbit can have a wide response.** [R30-H](research/R30-H.md)
 gives a paper counterexample for two equal planets at varying positive
 rational masses. A small displacement excites an oscillation absent
 from the central motion. A difference of squared distances detects
 exponential width on the remaining many-turn rows. A scalar energy
 controls growth, and exact symmetry still gives fast verified point
-prediction on this family. Can we discover the central history when
-there is no known invariant restriction?
+prediction on this family. TB-226 drops the symmetry requirement
+for prediction on a fixed size promise.
 [Lean contract](scripts/contracts/CoOrbital.lean) ·
 [Comparison](PRIOR_WORK.md#tb-210--can-an-unseen-co-orbital-mode-sweep-through-many-frequencies).
 
