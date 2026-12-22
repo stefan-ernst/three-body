@@ -18,6 +18,54 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-234 · Can a pair clock remove drifting peaks?
+
+**Before implementation, 22 December 2026.** [R30-I §7](research/R30-I.md#7-polynomial-time-on-a-fixed-size-promise)
+needs narrow histories at physical cuts, including inverse distances.
+[R30 §6](research/R30.md#6-what-the-test-separates) already fails on
+an easy eccentric ellipse. Seek a strict extension with the same
+fixed physical log-size promise, without an extension past the date.
+
+* [Baù–Roa (3), (6)–(7), (54), (63) and Appendix A](https://arxiv.org/pdf/1912.00795)
+  describe Sundman time, the radial oscillator and time element in
+  perturbed Kepler motion. Compare the Sperling energy and eccentricity
+  variables, including `w=r dx/dt`, in the pinned
+  [SpaceFlyoutLinkPoint](foundation/three-body-lean/ThreeBody/SpaceFlyoutLinkPoint.lean).
+  Use the oscillator to prove a width bound on a test family, not as
+  an input or a presumed approximation over many revolutions.
+* [Zhao §3.2](https://arxiv.org/pdf/1308.2484) uses the zero level of
+  the KS Hamiltonian. [R16-close §§1,3](research/R16-close.md) works
+  on regularized tori; [R16x §7](research/R16x.md) searches for a
+  clock and fits through a longer time on a carrier. Neither geometric
+  premise follows from one ordinary arc. [SUNDIALS IDA](https://github.com/LLNL/sundials/blob/312fc0f3684f27209ca9dc9249d194436eb41a7a/src/ida/ida.c#L1078)
+  solves residual equations and stops at events by stepping; it does
+  not bound the binary work of discovering a long compressed prefix.
+* Try `dt/ds=(|r Δv|²+r²)/(2μ)` for one edge of mass sum `μ`.
+  On the unit Kepler reference with `μ=1` it equals `r`; on arbitrary
+  fitted rows it is nonnegative. Integrate the **fitted squares** so
+  a false continuation cannot hide an earlier crossing. Use polynomial
+  residuals after clearing denominators, but invert only near the true
+  prefix in the proof. Check the linearized broken-norm estimate,
+  rejection costs and event localization before claiming an extension.
+  Falsification test: on a fixed-mass distant third-body perturbation,
+  require all-precision widths and moderate physical growth as well as
+  a physical-time rank lower bound. A finite-order Kepler comparison
+  alone would not suffice.
+
+**Result.** [R30-clock](research/R30-clock.md) extends the R30-I
+fixed-budget promise theorem on paper. Polynomial residuals with
+lengths in place of reciprocals suffice. The nonnegative fitted clock
+allows a search stopping inside the known ordinary segment. For
+`(1/2,1/2,1)` the perturbed oscillator gives polynomial-width records
+at all precisions by expansion in the inverse outer scale, while
+physical velocities need exponentially many profiles at one cut.
+The binary oscillator is classical; the change in the prediction test
+is to pay for locating the date without a supplied retimed horizon,
+off-arc guarantees or compressed reciprocal histories.
+[Lean](scripts/contracts/PairClock.lean) checks the physical pullback,
+oscillator identities and finite comparison steps. The size budget
+and narrowness in one clock are still hypotheses.
+
 ## TB-92 · Physical return clocks at one fixed kick
 
 **Before implementation, 22 December 2026 (TB-233, TB-232).** In
