@@ -1,6 +1,6 @@
 # R24-modes · A fixed gap mode on an escape?
 
-Version 2 · 22 December 2026 · TB-229 · [Register](../RESEARCH.md) ·
+Version 3 · 22 December 2026 · TB-229 · [Register](../RESEARCH.md) ·
 [Prior work](../PRIOR_WORK.md#tb-229--can-an-escape-keep-even-one-fixed-gap-mode)
 
 Can the relative position equations of an escaping triangle be made
@@ -32,7 +32,10 @@ the following are equivalent:
 
 If the conditions fail, for any two nonempty open windows J and W
 in I there exist s in J and t in W with det[K(s),K(t)] strictly
-positive. The windows can be identical or disjoint.
+positive. The windows can be identical or disjoint. In fact, for any
+fixed comparison configuration q with distinct bodies, K(q) commutes
+with every K(t) in W if and only if q is equilateral. The comparison
+configuration need not occur on the orbit.
 
 ## Argument
 
@@ -83,6 +86,28 @@ tests, not collision states. Both windows therefore span the plane.
 Choose a nonzero contrast in the first and a nonparallel one in the
 second. The determinant formula gives the assertion without dividing
 by a difference of lengths.
+
+For a fixed comparison triangle, commutation on W means the linear
+functional (−d₂(q),d₁(q)) vanishes on all contrasts in W. Both
+coefficients must vanish. Injectivity of the inverse cube on positive
+lengths makes this equivalent to an equilateral triangle; its matrix
+is scalar. Hence **every nonequilateral date**, even one with two
+equal sides, can serve as the first date.
+
+## Why an arbitrary date need not work
+
+Choose centered equilateral initial positions, a centered noncollinear
+scalene asymptotic shape normalized in mass norm and positive energy.
+[Maderna–Venturelli, Theorem 1.1, p. 502](https://annals.math.princeton.edu/wp-content/uploads/annals-v192-n2-p05-s.pdf#page=4)
+supplies a hyperbolic motion for these data (take G=1). The center of
+mass is affine with zero initial position and zero asymptotic velocity.
+The three limiting separation speeds differ, so the orbit has a scalene
+date. Ordinary local continuation through the collision-free initial
+state makes launch an interior date. Its matrix commutes with every
+later one although no common line works on any open window. Separately,
+Corollary 1.2 gives zero-spin examples with prescribed scalene limiting
+triangle, on the open ray after ejection. These are paper existence
+checks and do not prescribe the required initial velocities.
 
 ## Scope
 

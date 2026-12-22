@@ -55,6 +55,17 @@ obvious line by (m₁+m₂,−m₁), (−m₃,m₂+m₃), (m₃,m₁), respectiv
 Substitute in the same second-order matrix and check independence by
 positive pair mass sums. This tests actual simultaneous diagonalization.
 
+**Fixed-date sharpness.** [Maderna–Venturelli, Thm 1.1 and Cor. 1.2,
+pp. 502–503](https://annals.math.princeton.edu/wp-content/uploads/annals-v192-n2-p05-s.pdf#page=4)
+allow an equilateral initial configuration with a scalene limit, and
+separately zero-spin escapes. They prescribe asymptotic shape, not
+initial velocities. The [separate formalization](https://github.com/SkidanovAlex/leaneval-deepseek/blob/1c9573f094ae097630c155731b11519d3ce27e52/annals_viscosity_solutions/Submission.lean)
+uses a different motion type. Use existence only on paper. Thus a
+preselected observation really can be scalar on a nonsymmetric escape.
+Apply the same two-coefficient test to one arbitrary comparison triangle:
+its matrix commutes with all dates in a window exactly when its contrast
+vanishes. Injectivity of the inverse cube identifies the exact exception.
+
 ## TB-226 · Locating a missing central block
 
 **Before formalization, 22 December 2026.** After [R30-H](research/R30-H.md)
