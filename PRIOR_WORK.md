@@ -114,6 +114,71 @@ locally with Mathlib's `abs_sub_sin_le`. Target a second-difference
 error at most `2/(32.6+0.9i)²` independent of stride. A wrong winding
 or a subinterval estimate requiring a new launch defeats the refinement.
 
+## TB-231 · Doubling at a specified rational origin
+
+**Before implementation.** Can two copies at t and 2t be separated
+over a free clock without varying the launch? [R24 §§2,7–8](research/R24.md)
+explains the generic proof and finite tests. [Duff, Several Dates
+§§8–10](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/albouy/problem3/dates/SeveralDates.tex)
+chooses a good launch for all degrees but need not select a rational
+one. [Observation Time](https://github.com/flyryan/three-body-lean/tree/8f22ebf4c4/albouy/problem3/time)
+excludes one-state rational clocks. Neither result forces a specified
+origin to be good. Checked current upstream `8f22ebf4` and the
+`dcfa48c4` pin; the latter lacks the Several Dates package.
+
+* [Jaoui–Moosa, Cor. 6.3 and Thm 6.8](https://arxiv.org/abs/2207.07515)
+  distinguish first integrals from proper correspondences. The
+  no-almost-fibrations premise is not available. [Binyamini, Cor. 1](https://arxiv.org/abs/1406.1858)
+  controls finite multiplicity for a given degree; [Post.py](https://github.com/micheleatunifi/postconditions/blob/cc6e9fff2ac5f607eec86ddbf59c07528dd38068/Post.py#L319-L355)
+  starts from a template. Neither checks all degrees at once.
+* [Duignan et al., Thm 4.1](https://arxiv.org/abs/1910.05871) and
+  [Escape §§6–10](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/papers/escape/Escape.tex)
+  give the two-variable chart and the first corrections. The existing
+  `LogShear.synchronized` uses one common offset. A monodromy
+  argument ([Singer, Prop. 1.3.27](https://arxiv.org/abs/0712.4124))
+  at each order would require care: independence for nonzero parameter
+  does not imply independence over the completed rational clock field.
+  For example `exp(λs)` already lies in `ℂ(s)((λ))`.
+* Instead test all eight readings per slot **at leading order**:
+  three logarithmic projections of the intercept correction and five
+  velocity corrections, including two with a normal test one order
+  later. The latter derivatives are obtained by differentiating
+  minus half the mass norm squared of the velocity primitive with
+  respect to the intercept. Mixed radical characters should separate
+  the slots. At the right velocity triangle (3,4,5), masses (1,2,3),
+  test whether the three pair numerators modulo `p′D−pD′/2` for
+  quartics D and cubic p have rank six on the three planar shifts
+  and symmetric normal products with zero row sums. Stop after one
+  exact matrix and root comparison. Coincident roots or a deficient
+  rank reject this particular certificate. This is a symbolic test,
+  not an orbit computation. The tip still needs a launch enclosure.
+
+**Rank check and next derivation.** The first 18 rows of the 21 by 18
+matrix suffice over the rationals. Across both slots there is **one**
+common offset in the six log directions. Use five differences and a
+weight-one scale reading, plus the clock and ten corrected velocities.
+To replace the model triangle by a launch test, first take the `1/s`
+coefficient in each mixed character. This should leave just a common
+effective inverse-height variation k. Apply the `ExitHermiteRow` and
+`ExitPairDivide` projection of Escape §10 to the k term. Check whether
+the forced symmetric tensor for k=1 is definite or fails planar closure.
+Stop after symbolic reduction and one enclosure; compatibility with
+both restrictions defeats that shortcut.
+
+**Before formalization.** [R24-double](research/R24-double.md) gives
+the reduction. The common variation contributes `(a+b)c+hq` to Duff's
+pair projection. Cyclic closure identifies this with `pₗ−pᵢ−pⱼ`.
+The three forced off-diagonals would have one strict sign, impossible
+for a symmetrized product of two zero-sum triples by its principal
+minor. The length intervals from a second impulse estimate suffice:
+the ratios `10⁹|aᵢ|/Ω` lie in `(9.4,10.3), (8.3,8.8), (25,26.2)`,
+disjoint also at half scale. No limiting state is an algorithm input.
+Check the new Hermite residual and sign obstruction first. In the
+transfer retain the same logarithmic offset for both slots, test both
+normal denominator derivatives and use real coefficients for the sign
+argument. Neither a finite jet test nor the symbolic matrix computation
+is a premise of the proposed proof.
+
 ## TB-227 · Seven derivatives of one coordinate at several dates
 
 **Before formalization, 22 December 2026.** For specified physical
