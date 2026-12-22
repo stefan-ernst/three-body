@@ -18,6 +18,55 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-226 · Learning a growth certificate
+
+**Before formalization, 22 December 2026.** [R30-I §7](research/R30-I.md#7-polynomial-time-on-a-fixed-size-promise)
+finds the central state at a valid size budget. A smaller budget
+could give an unjustified success. Can a second application recover
+a proof of growth control, without even the initial form as input?
+
+* [Davis et al. §2.2](https://arxiv.org/pdf/0910.1895) differentiate
+  the time-dependent quadratic form. Use only the homogeneous
+  identity, immediate by the product rule. Positivity for an arbitrary
+  forward inhomogeneous solve would be false even for `A=0,M=I`.
+  [Hached–Jbilou (1.1–3)](https://arxiv.org/pdf/1805.10192) compress
+  large matrices with given initial data. [tAMEn](https://github.com/dolgov/tamen/blob/2179572837184fad0d1dfbb7f4837c011142e7e7/tamen.m#L1-L56)
+  takes the initial snapshot from its input. Neither guarantees a
+  low time width for a *selected* positive start. Try the rational
+  residual map of R30-I followed by [Basu Theorem 2.27](https://arxiv.org/pdf/1409.1534#page=16)
+  on just the fixed number of symmetric entries, including bit heights.
+* [DateMetric](ThreeBody/DateMetric.lean) and [R20d §6](research/R20d.md#6-what-buys-a-short-normal-energy)
+  allow energy inequalities with other geometry and search hypotheses.
+  [R30-H §4](research/R30-H.md#4-the-exact-odd-equation-and-a-scalar-guard)
+  bounds relative loss on one sector; it does not assert exact
+  conservation. Pinned `dcfa48c` [SpaceNewtonTransportRound](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportRound.lean)
+  gives integer domination of a given form. [BlockVolume](ThreeBody/BlockVolume.lean)
+  proves Abel's identity. Use trace zero on the physical space and
+  a determinant check to propagate positivity along the candidate.
+* [Return boxes §§8–9](paper/return-boxes.pdf) obstructs a common
+  Fourier metric over phases. Here even a different form on each
+  single finite arc is allowed. Test whether a reversible sweep
+  through two rotation laws forces high lag rank despite bounded
+  real products. Require a fixed polynomial Hamiltonian, short
+  rational launches and narrow central records at **all** cuts.
+  Compare the finite tone test of [R30-H §5](research/R30-H.md#5-a-distance-test-on-the-remaining-rows).
+  This challenges the general implication only. No experiments.
+
+**Result and adversarial check.** [R30-J](research/R30-J.md)
+derives a launch-only polynomial bit bound from one narrow conserved
+form on the physical variations. A failed free-start feasibility
+test pays on the hidden record; any feasible box at a good scale
+gives a verifiable form, even if far from the witness. The check
+is sound at all scales. Earlier trials and the fixed-dimensional
+eliminations count. A polynomial Hamiltonian with rational launches
+and two incompatible rotation laws rules out even the relaxation
+with polynomial total relative loss in this generality. With just
+one law the frame is wide but the form is narrow. These are
+single-arc lag widths, unlike the common Fourier obstruction.
+[Lean](scripts/contracts/HistoryMetric.lean) checks finite steps;
+the algorithm and the example are paper arguments. Neither example
+answers whether the Newtonian hypotheses alone suffice.
+
 ## TB-229 · Can an escape keep even one fixed gap mode?
 
 **Before formalization, 22 December 2026.** [Chenciner §2.1](https://arxiv.org/pdf/1111.1334)

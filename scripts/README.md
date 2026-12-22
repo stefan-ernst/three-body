@@ -174,6 +174,10 @@ For [R30-I](../research/R30-I.md), [HistoryBranch](contracts/HistoryBranch.lean)
 checks the forced child tests, separation under restriction, projected
 start estimate, hidden-row charge and both precision reserves.
 The search, analytic estimates and promise bit bound are on paper.
+For [R30-J](../research/R30-J.md), [HistoryMetric](contracts/HistoryMetric.lean)
+checks the free-start miss, generator error and exit comparison,
+plus three inequalities and identities used by the two rotation laws.
+The certificate search and Hamiltonian obstruction are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the
