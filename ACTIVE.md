@@ -22,6 +22,18 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-92, TB-233 · Can one rational launch keep its clock?**
+[R20a-return](research/R20a-return.md) recovers the reduced crossing
+state from two successive physical durations on paper. Timing
+oscillations persist. Are the accumulated errors about one slope
+bounded for all signed indices? An analytic quasiperiodic sequence
+of durations would suffice for fast launch-only prediction in
+vertical phase, even without a divisor bound. [TB-232](research/R20a-annulus.md)
+rules out a shared clock on nearby starts, even with a radial turn
+correction. Its three cycles need not lie on the launch orbit closure.
+[Lean contract](scripts/contracts/KickReturn.lean) ·
+[Comparison](PRIOR_WORK.md#tb-92--physical-return-clocks-at-one-fixed-kick).
+
 **TB-226 · Which phases can a certificate discard?** [R30-L](research/R30-L.md)
 derives one narrow conserved form from separated spectral blocks
 on polynomial slow time. It covers the full variation of R30-H

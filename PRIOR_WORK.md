@@ -18,6 +18,102 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-92 · Physical return clocks at one fixed kick
+
+**Before implementation, 22 December 2026 (TB-233, TB-232).** In
+[R20a-drift](research/R20a-drift.md) fix a small positive rational
+kick *before* choosing the date. Can equal runs of upward crossings
+have bounded duration difference? Can nearby starts on the same
+energy and spin share one correction, even with a radial winding term?
+
+* [Duff's rotating and mean derivatives](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/forecasts/Ephem/Angle.lean)
+  and [R7-ray](research/R7-ray.md) use a receding perturber.
+  The pinned `dcfa48c` [frequency limit](foundation/three-body-lean/ThreeBody/SpatialKeplerFrequency.lean)
+  assumes departure, and the [virial derivative](foundation/three-body-lean/ThreeBody/SpatialVirial.lean)
+  includes a time change. [CAPD PoincareMap](https://github.com/CAPDGroup/CAPD/blob/99f53fd7a6fb9087c9f83f7e1ce15c2fbcc138bb/capdDynSys/include/capd/poincare/PoincareMap.h)
+  validates a first return and derivatives given a section and solver.
+  Neither that operation nor [Kick.1](cmd/kickclock/) bounds arbitrarily
+  long sums at fixed kick.
+* [Bouikhalene–Elqorachi Thm 2.1](https://arxiv.org/pdf/1406.3623)
+  covers approximate Jensen equations on amenable semigroups; here on
+  the integers use doubling directly. [Gottschalk–Hedlund as stated by
+  Aliste-Prieto–Jäger Thm 1.1](https://arxiv.org/pdf/1107.5083)
+  requires minimality for the continuous correction. Neither gives
+  its cost or bounds the initial discrepancy. Test the physical
+  crossing phase against the free radial mode; a bounded oscillation
+  could prevent decay without preventing boundedness.
+* [Grotta-Ragazzo–Liu–Salomão §§2,5](https://arxiv.org/pdf/2503.03226)
+  and [KickDrift](ThreeBody/KickDrift.lean) give quartic data and twist.
+  [Dolgopyat Prop 3.3](https://math.umd.edu/~dmitry/BBNotes.pdf) suffices
+  for trapping an iterate. For invariant boundaries of the return
+  itself use [Figueras–Haro–Luque Thm 2.5](https://arxiv.org/pdf/1601.00084)
+  on the scaled iterate, checking the twist and strip uniformly.
+  [Franks' rotation test as stated in Theorem 6](https://arxiv.org/pdf/1511.06803)
+  gives periodic points, not their physical durations. Instead seek
+  three prescribed windings in one iterate by exact symplecticity.
+  Compare the *curvature* of mean duration versus rotation on the
+  energy curve. Twist alone cannot exclude an affine law.
+
+**Adversarial checks and decision.** Use the finite homological
+recursion through degree six over the exact quadratic field to test
+whether this curvature vanishes. Check the quartic against (5.6)
+and the radial restriction against Kepler; stop at the first mismatch
+or zero determinant. This is finite symbolic arithmetic, no orbit
+sampling. Pay for the change of section, distinguish physical time
+from normal angle and reduced cycles from spatial periodicity.
+An annular obstruction need not hold on a single orbit closure.
+Neither a proof-only long iterate nor an unknown limiting rate is
+an input to a TB-92 predictor.
+
+**Second implication to test, before formalization.** Can *just* a
+nonconstant analytic quasiperiodic sequence of successive physical
+durations, without a frequency gap, suffice for point prediction?
+[Takens as stated by Botvinick-Greenhouse et al., Thm 1](https://arxiv.org/pdf/2409.08768)
+is generic and uses at least `2d+1` samples. [Ruth–Kulik–Burby](https://arxiv.org/pdf/2505.08715)
+fit a trajectory and [NAFFlib](https://github.com/xsuite/nafflib/blob/9421088e4ab30f31759043556407510514096ea9/nafflib/naff.py#L83-L115)
+uses sampled signals. In contrast, try to invert **two** durations
+for this particular two-dimensional section, as a proof only.
+The pinned [side theorem](foundation/three-body-lean/ThreeBody/SpatialSideFive.lean)
+uses derivatives at a date, not durations. Compare the triangular
+frame of [Figueras–Haro Prop 2.9](https://arxiv.org/pdf/2304.10205),
+[R16a](research/R16a.md), [R16b](research/R16b.md) and
+[R30 §§1–5](research/R30.md). Work in vertical phase, where the return
+has a fixed period. Carry physical time and azimuth as integrals,
+instead of assuming analytic primitives. Check the full polynomial
+lift, including independent reciprocal variations and the inverse
+determinant used in acceptance. Charge inversion of the physical
+clock even on dates arbitrarily close to a crossing. This would be a
+conditional transfer, not evidence of the hypothesis at a rational kick.
+
+**Result and scope review.** [R20a-return](research/R20a-return.md)
+finds a nondecaying oscillation on *every* sufficiently small kick:
+two adjacent unit-stride discrepancies cannot both be small
+compared with `e²`. The two-duration map has an analytic inverse
+on its image. A scalar analytic quasiperiodic sequence of durations
+would therefore suffice for R30 in vertical phase, with a polynomial
+inverse frame and monotone physical-date readout. This hypothesis
+itself implies a conjugated invariant circle through the launch;
+we have not established it or bounded all strides. The phase-only
+R9 alternative needs an extra divisor assumption. Both complexity
+arguments are per fixed launch and include discovery on paper.
+
+[R20a-annulus](research/R20a-annulus.md) rules out the common
+affine timing law on a first-return invariant annulus for each
+fixed thickness order and sufficiently small kick. The new step
+beyond twist is the nonzero **duration versus winding** curvature:
+the [exact recursion](research/kick_curvature.py) passes the
+quartic and Kepler checks. Three reduced cycles realize equally
+spaced windings with duration second difference of order `h^(2k)`.
+We do not place those cycles on the kicked orbit closure.
+[Independent Lean checks](scripts/contracts/KickReturn.lean)
+cover signed Jensen stability, observation algebra, phase and
+volume factors, the determinant given the sextic coefficients,
+cycle summation and the concavity test. The Hamiltonian reduction,
+normalization including the sextic extraction, analytic continuation,
+invariant circles, physical cycles and machine bounds remain outside
+those checks. This separates a neighborhood obstruction (TB-232)
+from the point questions (TB-92 and TB-233).
+
 ## TB-226 · Removing the phase from the error bound
 
 **Before formalization, 22 December 2026.** Can the width of an
