@@ -22,13 +22,21 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-226 · Can the learner certify its own error?** [R30-J](research/R30-J.md)
+removes the supplied growth bound on paper if one conserved positive
+quadratic form on physical variations is moderate, well conditioned
+and narrow. The learner finds the initial matrix too. Two reversible
+rotation laws defeat even a relaxed version for a polynomial Hamiltonian.
+What rules this out in Newtonian motion, or bypasses the need for a form?
+[Lean contract](scripts/contracts/HistoryMetric.lean) ·
+[Comparison](PRIOR_WORK.md#tb-226--learning-a-growth-certificate).
+
 **TB-226 · Learning one orbit without its variations.** [R30-I §7](research/R30-I.md#7-polynomial-time-on-a-fixed-size-promise)
 gives a deterministic polynomial-time predictor on paper for narrow
 centered state and inverse gaps with a fixed polynomial bound on
 their log sizes and that of intrinsic transport. A shared prefix
 fit charges failures to true blocks. One distance guess lasts until
-the dimension increases. How can a successful fit be validated
-without knowing the growth bound?
+the dimension increases.
 [Lean contract](scripts/contracts/HistoryBranch.lean) ·
 [Comparison](PRIOR_WORK.md#tb-226--locating-a-missing-central-block).
 
