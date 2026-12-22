@@ -47,7 +47,10 @@ uses first launch derivatives of a five-torus model before winding
 its phases. On paper, the chart and R30 learner give point answers
 through `N²` for a positive fraction of each fine grid at fixed
 `(1,μ,μ)`. The learner builds a compressed history from the query.
-Can the response bound be obtained without the five-torus model?
+[TB-225](research/R30-G.md#7-from-values-to-derivative-profiles-in-lean)
+checks the lag fits for the correction and its derivative from one
+bound on finite formulas. Next derive that bound from the Newtonian
+correction recurrence in Lean.
 [Lean contract](scripts/contracts/PointPrediction.lean) ·
 [Comparison](PRIOR_WORK.md#tb-224--point-prediction-without-spectral-identification).
 
