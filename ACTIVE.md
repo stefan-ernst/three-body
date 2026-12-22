@@ -22,6 +22,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-234 · When is the time coordinate the obstacle?**
+[R30-clock](research/R30-clock.md) transfers the R30-I promise solver
+to a pair clock without knowing when to stop in that clock. On paper,
+at fixed masses `(1/2,1/2,1)` even the physical velocity histories
+can be wide while the retimed records are narrow. Can a common clock
+handle close passages of different pairs?
+[Lean contract](scripts/contracts/PairClock.lean) ·
+[Comparison](PRIOR_WORK.md#tb-234--can-a-pair-clock-remove-drifting-peaks).
+
 **TB-92, TB-233 · Can one rational launch keep its clock?**
 [R20a-return](research/R20a-return.md) recovers the reduced crossing
 state from two successive physical durations on paper. Timing

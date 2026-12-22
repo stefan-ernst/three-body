@@ -1,6 +1,6 @@
 # R30-clock · Learning through drifting close passages
 
-Version 1 · 22 December 2026 · TB-234 · [Register](../RESEARCH.md) ·
+[Version 1](https://github.com/stefan-ernst/three-body/blob/68563a469ef5e2afe4241f24c8e3733869e1e5fc/research/R30-clock.md) · 22 December 2026 · TB-234 · [Register](../RESEARCH.md) ·
 [Comparison](../PRIOR_WORK.md#tb-234--can-a-pair-clock-remove-drifting-peaks) ·
 [Lean](../ThreeBody/PairClock.lean) · [Contract](../scripts/contracts/PairClock.lean)
 
