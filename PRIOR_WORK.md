@@ -115,6 +115,18 @@ Apply the same two-coefficient test to one arbitrary comparison triangle:
 its matrix commutes with all dates in a window exactly when its contrast
 vanishes. Injectivity of the inverse cube identifies the exact exception.
 
+**Result.** The [Lean extension](https://github.com/stefan-ernst/three-body-lean/tree/8c0a32644886630e85bcb05ee744463838604247/papers/escape/modes)
+proves the equivalence with a common eigenline and a common eigenbasis,
+the arbitrary comparison-triangle criterion and a positive determinant
+for some pair across two prescribed open windows. The independent
+contract checks all four coefficients even at collinear observations,
+the limiting triangle and the orbit-level quantifiers. The extension
+passed fresh kernel replay and the three-axiom audit. The 4,446-module
+archive passed both scans and fresh replay separately. Submitted as
+[PR #2](https://github.com/flyryan/three-body-lean/pull/2), using the
+Escape package directly, with no import of PR #1. It supplies
+no procedure for recognizing the limit or finding the witness dates.
+
 ## TB-226 · Locating a missing central block
 
 **Before formalization, 22 December 2026.** After [R30-H](research/R30-H.md)
