@@ -67,6 +67,72 @@ single-arc lag widths, unlike the common Fourier obstruction.
 the algorithm and the example are paper arguments. Neither example
 answers whether the Newtonian hypotheses alone suffice.
 
+## TB-227 · Seven derivatives of one coordinate at several dates
+
+**Before formalization, 22 December 2026.** For specified physical
+parameters and a specified nonzero-spin level, can the eight readings
+of one centered projection through order seven range over an open set,
+and hence carry all eight algebraic degrees per date?
+
+* [Sedoglavic, Corollary 1 and §3](https://arxiv.org/pdf/math/0010045)
+  uses the Lie-derivative Jacobian and variational power series for
+  generic local observability. [StructuralIdentifiability.jl](https://github.com/SciML/StructuralIdentifiability.jl#assessing-local-identifiability)
+  implements a randomized test. An unconstrained initial reciprocal
+  variable, random mass or generic level would change the question.
+  [The pin's size record](foundation/three-body-lean/docs/SizeRecords.md)
+  measures inertia or lengths; rotations preserve those records.
+  [R25 §§2–3](research/R25.md) proves generic rank on paper via a
+  free-flight witness and a differential-field argument. TB-177's
+  [Lean work](ThreeBody/ScalarJet.lean) does not supply a physical rank
+  witness on a prescribed joint level. The inverse and global branch
+  count are separate questions.
+* [Duff, Several Dates A/B](https://github.com/flyryan/three-body-lean/tree/8f22ebf4c4/albouy/problem3/dates)
+  gives independent comparison states with the clock(s) free. Its
+  eight chart readings use multiple coordinates. `Motion.chain` and
+  `Sampled.lift` can transfer physical-time derivatives, but the
+  scalar image on the actual level must be established independently.
+  Rotation about an axis parallel to spin preserves the observations
+  and the level; no assertion covering every axis is warranted.
+
+**Decision and falsifier.** Test the [R24-launch](research/R24-launch.md)
+state first, body A, third Cartesian component, with the first and
+second axes as fallbacks. Lift the twelve gap coordinates by three
+positive scaled reciprocals R=60/r. Include the three equations
+R²|edge|²=3600 in the Jacobian alongside energy, angular momentum and
+the eight scalar rows. Scale the vector field by 60³ to use integer
+arithmetic. Check the variational Taylor recurrence through order seven
+exactly, then use the inverse function theorem with the constraints
+and integrals fixed. Stop this witness check at the first full rank
+or after those three axes. A singular lifted matrix or an unproved
+positive-sheet identification defeats this certificate. The fixed
+finite calculation is setup, not orbit sampling; the later polynomial
+transfer is by substitution on a product of open sets. Keep the fixed
+origin existential for prescribed countable catalogues of nonzero
+rates and the two-variable claim universal on determining arcs.
+
+**Witness correction.** Lean rejected an order-seven entry computed
+by the scratch calculation: the sum edge was formed by concatenating
+coefficient lists. After componentwise addition the first choice
+(third component) has a nonsingular candidate matrix. Reject the
+earlier singularity inference. Use the third component and check all
+scaled right-inverse columns against the formal circuit in the kernel.
+
+**Converse, before formalization.** [Duff's RadialCount](https://github.com/flyryan/three-body-lean/blob/8f22ebf4c4/albouy/problem3/ordinary/lean/proof/RadialCount.lean)
+counts independent Cartesian polynomials by lifting down chains of
+primes. The scalar derivatives also use reciprocals. Use `denom_cart`
+from CartesianHeight and Mathlib's `trdeg_add_eq` (tower law, Stacks
+030H) to give the phase ring the same bound. Independence on even
+one slot should then force the arc ideal to equal the prime shell
+ideal by height four. Check primality and the orientation of containment;
+if they fail the sufficient direction stands separately.
+
+**Result.** [R25-dates](research/R25-dates.md) and the [Lean proof](https://github.com/stefan-ernst/three-body-lean/tree/d6e2adc5e7d46d99f5dbf00513e9f09932278ad2/albouy/problem3/dates/lean/jet)
+give the two equivalences on the exact level and nearby levels. The
+kernel checked the full inverse product and the unscaled physical
+derivative contracts. A separate import of the R24-launch and R25-dates
+extensions checked their composition at the rational launch. No
+order-eight inverse or generic-mass argument enters.
+
 ## TB-228 · A determining spatial orbit from rational launch data
 
 **Before formalization, 22 December 2026.** [Féjoz–Knauf–Montgomery,
