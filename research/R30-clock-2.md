@@ -463,6 +463,11 @@ efficiently when the bounded-drift argument has to be restarted
 exponentially often? A loss of width in this clock would not by
 itself answer that question.
 
+[R30-clock-3](R30-clock-3.md) goes beyond bounded total displacement:
+separating a periodic response permits exponentially many swings
+of the physical return interval, provided the accumulated phase
+error is controlled on scaled neighborhoods.
+
 Lean checks the speed, its conserved-energy interpretation, derivative
 and offset, local cancellations, a torque component, cycle sum and sampled
 rank implication. The analytic charts, cycle estimates, selection

@@ -1,6 +1,6 @@
 # R30-clock-3 · Composing many swings in return timing
 
-Version 1 · 22 December 2026 · TB-236 · [Register](../RESEARCH.md) ·
+[Version 1](https://github.com/stefan-ernst/three-body/blob/5cf0febcf005bad5768233ce351bc1af9836fc2d/research/R30-clock-3.md) · 22 December 2026 · TB-236 · [Register](../RESEARCH.md) ·
 [Comparison](../PRIOR_WORK.md#tb-236--many-exchanges-of-physical-return-timing) ·
 [Lean](../ThreeBody/ReturnSwing.lean) · [Contract](../scripts/contracts/ReturnSwing.lean)
 

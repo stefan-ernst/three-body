@@ -22,6 +22,16 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-236 · What can change exponentially many times?**
+[R30-clock-3](research/R30-clock-3.md) derives a restoring interaction
+between two nearly radial planets with equal initial Kepler periods.
+On paper the time between their close passages swings by a fixed
+amount exponentially many times, with polynomial prediction. A
+periodic leading response leaves a bounded phase error in scaled
+coordinates. Can one also handle a large accumulated frequency change?
+[Lean](scripts/contracts/ReturnSwing.lean) ·
+[Comparison](PRIOR_WORK.md#tb-236--many-exchanges-of-physical-return-timing).
+
 **TB-234, TB-235 · When is the time coordinate the obstacle?**
 [R30-clock](research/R30-clock.md) transfers the R30-I promise solver
 to a pair clock without knowing when to stop in that clock. On paper,
@@ -30,8 +40,7 @@ can be wide while the retimed records are narrow.
 [R30-clock-2](research/R30-clock-2.md) handles two drifting passage
 sequences with one kinetic clock even when every pair choice fails.
 The scaled cycle map has bounded total drift despite an angular
-momentum change comparable to the initial value. What permits fast
-composition over many intervals of order-one drift?
+momentum change comparable to the initial value.
 [Pair](scripts/contracts/PairClock.lean) ·
 [Common](scripts/contracts/CommonClock.lean) ·
 [Comparison](PRIOR_WORK.md#tb-235--one-clock-for-different-close-pairs).
