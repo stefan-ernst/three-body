@@ -67,6 +67,61 @@ theorem forced [FiniteDimensional ℝ E] (U : Submodule ℝ E) (R : E →ₗ[ℝ
       mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)
     _ = _ := by ring
 
+/-- Apply the dimension test to the difference from a represented
+start. Only the residual at that start is charged in absolute units. -/
+theorem relative [FiniteDimensional ℝ E] (U : Submodule ℝ E) (R : E →ₗ[ℝ] F)
+    (x y : E) (hy : y ∈ U) {d a b ρ : ℝ} (hd : 0 < d) (ha : 0 ≤ a)
+    (sep : ∀ z ∈ U, d ≤ ‖x-z‖)
+    (old : ∀ z ∈ U, ‖R z‖ ≤ a * ‖z‖)
+    (margin : a * (d + ‖x-y‖) + (b + ‖R y‖) ≤ ρ*d)
+    (noRoom : ∀ V : Submodule ℝ E, (∀ z ∈ V, ‖R z‖ ≤ ρ * ‖z‖) →
+      finrank ℝ V ≤ finrank ℝ U) : b < ‖R x‖ := by
+  have far : ∀ z ∈ U, d ≤ ‖x-y-z‖ := by
+    intro z hz
+    rw [sub_sub]
+    exact sep _ (U.add_mem hy hz)
+  have h := forced U R (x-y) hd ha far old margin noRoom
+  rw [map_sub] at h
+  exact (add_lt_add_iff_right _).mp (h.trans_le (norm_sub_le _ _))
+
+/-- A single reference block supplies separation at any descendant.
+`back` includes the linearization defect `e`. The operator error is
+paid on a difference from `y`, even for a very small separation. -/
+theorem transfer (U : Submodule ℝ E) (R : E →ₗ[ℝ] F)
+    (T : E →ₗ[ℝ] E) (x y x' : E) (hy : y ∈ U)
+    (nearest : ∀ z ∈ U, ‖x-y‖ ≤ ‖x-z‖)
+    {C a e : ℝ} (hc : 0 ≤ C) (ha : 0 ≤ a)
+    (old : ∀ z ∈ U, ‖R z‖ ≤ a * ‖z‖)
+    (back : ∀ z ∈ U, ‖x-z‖ ≤ C * (‖x'-T z‖ + ‖R z‖ + e))
+    (slope : 8*C*a ≤ 1) (base : 4*C*(‖R y‖ + e) ≤ ‖x-y‖)
+    (z : E) (hz : z ∈ U) : ‖x-y‖ ≤ 2*C*‖x'-T z‖ := by
+  have tri := norm_sub_le_norm_sub_add_norm_sub z x y
+  rw [norm_sub_rev z x] at tri
+  have h := old _ (U.sub_mem hz hy)
+  rw [map_sub] at h
+  have small : ‖R z‖ ≤ ‖R y‖ + a * (2 * ‖x-z‖) := by
+    have add := norm_add_le (R z - R y) (R y)
+    rw [sub_add_cancel] at add
+    linarith only [add, h, mul_le_mul_of_nonneg_left
+      (show ‖z-y‖ ≤ 2 * ‖x-z‖ by linarith [nearest z hz]) ha]
+  nlinarith only [base, nearest z hz, back z hz,
+    mul_le_mul_of_nonneg_left small hc, mul_le_mul_of_nonneg_right slope (norm_nonneg (x-z))]
+
+/-- On gaining a dimension, the best new start moves by at most
+twice the old error. The new operator bound is paid only on this move. -/
+theorem projected (V : Submodule ℝ E) (R : E →ₗ[ℝ] F) (x y z : E)
+    (hy : y ∈ V) (hz : z ∈ V) (best : ∀ w ∈ V, ‖x-z‖ ≤ ‖x-w‖)
+    {a : ℝ} (ha : 0 ≤ a) (op : ∀ w ∈ V, ‖R w‖ ≤ a * ‖w‖) :
+    ‖R z‖ ≤ ‖R y‖ + 2*a*‖x-y‖ := by
+  have tri := norm_sub_le_norm_sub_add_norm_sub z x y
+  rw [norm_sub_rev z x] at tri
+  have h := op _ (V.sub_mem hz hy)
+  rw [map_sub] at h
+  have add := norm_add_le (R z - R y) (R y)
+  rw [sub_add_cancel] at add
+  linarith only [add, h, mul_le_mul_of_nonneg_left
+    (show ‖z-y‖ ≤ 2 * ‖x-y‖ by linarith [best y hy]) ha]
+
 /-- After a batch, earlier charged rows have accurate representatives
 in a single space, regardless of other insertions. -/
 theorem hidden {n : ℕ} (u : Fin n → E) (S : Submodule ℝ E)
@@ -92,7 +147,7 @@ theorem hidden {n : ℕ} (u : Fin n → E) (S : Submodule ℝ E)
       _ = _ := by simp [mul_div_cancel₀ _ np.ne']
   linarith [norm_sub_le_norm_sub_add_norm_sub x (∑ i, c i • u i) (∑ i, c i • v i)]
 
-/-- The bit multiplier for height `h` with `k` possible dimension increases. -/
+/-- The original unscaled bit multiplier, for comparison. -/
 def budget (k h : ℕ) := 128 ^ ((h+1)^k - 1)
 
 theorem reserve (k h : ℕ) :
@@ -106,5 +161,15 @@ theorem reserve (k h : ℕ) :
   unfold budget
   rw [← pow_succ', ← pow_add]
   exact Nat.pow_le_pow_right (by decide) (by omega)
+
+/-- With the relative test, each forced edge consumes the same
+additive allowance until the dimension changes. -/
+theorem scaledReserve (b k i : ℕ) (hi : i ≤ b) :
+    i * ((b+2)^(k+1) * 200 + 130) + (b+2)^(k+1) * 200 + 200 ≤
+      (b+2)^(k+2) * 200 := by
+  have large : b + 2 ≤ (b+2)^(k+1) := by
+    exact Nat.le_self_pow (by omega) _
+  rw [pow_succ _ (k+1)]
+  nlinarith [Nat.mul_le_mul_right ((b+2)^(k+1) * 200 + 130) hi]
 
 end ThreeBody.HistoryBranch

@@ -106,6 +106,31 @@ soundness uses an a priori size budget. No uniform polynomial
 solver follows. [Lean](scripts/contracts/HistoryBranch.lean) checks
 the separation, charge and reserve steps, not the algorithm.
 
+**Second derivation before formalization.** Reuse the same
+two-way estimate and rational tests, but keep the *first* block
+of a single-child run as the reference for every restriction.
+Guess the distance of the true augmented start to its low-residual
+space once per dimension gain. Scale the capacity threshold inversely
+with that distance. The absolute residual of the projected start
+must stay small even when the operator bound on the space is larger.
+Check that subtracting this projection before applying the finite
+dimension lemma cancels the distance loss. This is an internal
+refinement of R30-I, with the same external inputs above.
+
+**Recheck.** [R30-I §7](research/R30-I.md#7-polynomial-time-on-a-fixed-size-promise)
+now gives a polynomial paper bound on the R30-A size promise. A
+backward estimate preserves separation for every descendant of
+the reference block. A dimension gain pays only for the movement
+of the projected start; this cancels the inverse distance in the
+test. All wrong guesses are counted. The binary schedule supersedes
+the grouped bound without an intermediate-split hypothesis.
+[HistoryBranch](scripts/contracts/HistoryBranch.lean) additionally
+checks these finite estimates and the additive reserve. R30-H
+needs no symmetry test for this promise conclusion. The initial
+polynomial log-size bound is still a parameter: unlike the full-frame
+certificate of R30 §5 this does not justify accepting an early
+success while trying unknown growth bounds.
+
 ## TB-210 · Can an unseen co-orbital mode sweep through many frequencies?
 
 **Before formalization, 22 December 2026.** Try to disprove the isolated

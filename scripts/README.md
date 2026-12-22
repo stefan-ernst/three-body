@@ -171,8 +171,8 @@ checks the secular coefficient sign, cancellation in the quadratic
 energy and the sampled rank bound. The orbit, averaging, freezing
 and discovery arguments are on paper.
 For [R30-I](../research/R30-I.md), [HistoryBranch](contracts/HistoryBranch.lean)
-checks why a child with no extra residual direction is forced,
-why earlier hidden rows pay for a miss, and the precision reserve.
+checks the forced child tests, separation under restriction, projected
+start estimate, hidden-row charge and both precision reserves.
 The search, analytic estimates and promise bit bound are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
