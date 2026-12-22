@@ -183,6 +183,10 @@ checks the paired derivative, restart and sampled energy estimates,
 the two-tide bound and supporting mass, clock and flight comparisons.
 The compressed search, smooth example, spectral argument and gap
 subdivision are on paper.
+For [R30-L](../research/R30-L.md), [HistoryPhase](contracts/HistoryPhase.lean)
+checks a change of generator, the remainder budget, moving projectors,
+energy cancellation, a curvature coefficient and the reflected sweep.
+The analytic reduction, width theorem and Newtonian application are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

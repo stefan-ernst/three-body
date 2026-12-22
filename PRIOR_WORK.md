@@ -18,6 +18,71 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-226 · Removing the phase from the error bound
+
+**Before formalization, 22 December 2026.** Can the width of an
+*exact* transported metric in [R30-J](research/R30-J.md) follow
+from an analytic spectral splitting of the generator? A moving
+oscillator with bounded energy need not admit a narrow frame.
+
+* [Chartier–Murua–Sanz-Serna, Theorems 3.3–4](https://www.ehu.eus/ccwmuura/research/2012exp_small.pdf)
+  give an analytic change and exponentially small remainder for
+  periodic forcing. [Murua–Sanz-Serna §3](https://arxiv.org/pdf/1512.03601)
+  develop formal quasiperiodic averaging. [Piranha](https://github.com/bluescarni/piranha/blob/d6da0a0157cf04c06a7102f852cd383fec1cffa6/include/piranha/poisson_series.hpp#L428-L488)
+  integrates supplied Poisson series. A small remainder in the
+  generator does not bound lag widths of a long product. Use a
+  fast primitive and a second, averaged commutator correction,
+  paying the analytic strip losses, without computing the series.
+* [Joye, Theorem 2.1 and (5.7–8)](https://arxiv.org/pdf/math-ph/0608059)
+  uses analytic time dependence, spectral isolation and Kato
+  transport. We can assume semisimple separated blocks but the
+  fast phase still enters their base dynamics. Include the
+  projector connection; test real exponents as well as oscillatory
+  ones. The same initial form must work above the error floor of
+  any finite reduction and for every cut. No smooth eigenbasis
+  should be required.
+* [KickSpectrum](ThreeBody/KickSpectrum.lean) bounds particular
+  divisors, [ReturnRigidity](ThreeBody/ReturnRigidity.lean)
+  charges shrinking domains, and pinned `dcfa48c`
+  [TransportImage](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportImage.lean)
+  implements a supplied congruence. Compare the [R30-H](research/R30-H.md)
+  Newtonian slow oscillator and [CoOrbital](ThreeBody/CoOrbital.lean):
+  try to prove the full form narrow while even the nonconstant
+  paired map of [R30-K](research/R30-K.md) is wide at its test cut.
+  Keep analytic charts separate from algorithm inputs. No experiments.
+
+**Cut refinement before formalization.** [Prieur–Robutel (31)–(33)](https://arxiv.org/pdf/2604.00623)
+study fixed points of the averaged problem. Here differentiating
+the drifting frequency once more matters: on a long panel the
+linear drift cancels between reflected dates. Test nonidentity of
+curvature via R30-H (2)–(3), then use `CoOrbital.bins` inside one
+panel as well as across panels. Pay for both endpoint transforms
+and the incoming phase. For fine panels try complex start boxes
+thin only in the slow variables. Compare the precision split in
+[PhaseAmplitude.horizon](ThreeBody/PhaseAmplitude.lean).
+
+**Result and adversarial review.** [R30-L](research/R30-L.md)
+derives a short conserved form from a short invertible coordinate
+change and separated semisimple means on polynomial slow time.
+The block connection transports the projectors without choosing
+eigenvectors. A bounded real log amplitude need not exponentiate
+cheaply as an arbitrary width fit. On each slow window use one
+averaged reference polynomial and integrate a bounded correction
+in the enlarged state. The finite reduction is fixed before the
+fit precision: once the remainder matters, the physical horizon
+is polynomial in that precision. None of the exponentially many
+possible reduction steps has to be executed by the R30-J learner.
+
+On R30-H's gravitational arc the zero eigenspace has rank four.
+The resulting full form is short while exact paired maps need
+superpolynomial width unless `max(0,4m−j)=O(log(m+1))`. Even
+one panel fails: the reflected sum retains curvature. This is an
+exact-width distinction, not a runtime barrier or a bound for
+approximate checks. The [contract](scripts/contracts/HistoryPhase.lean)
+checks supporting implications; the analytic and orbital proofs
+are on paper. No conclusion for general isolated orbits without
+the splitting.
+
 ## TB-226 · Checking both halves together
 
 **Before formalization, 22 December 2026.** Can a check use
