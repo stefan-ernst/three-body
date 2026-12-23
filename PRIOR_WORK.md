@@ -18,6 +18,72 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-226 · Can the mean be defective?
+
+**Before implementation, 23 December 2026.** [R30-M](research/R30-M.md)
+can pay for independent forms on a small tree. Its spectral application
+still asks for a bounded analytic resolution of the mean. First
+considered replacing it by a pointwise conditioned basis. A different
+route may avoid *any* hypothesis on that spectrum: scalarize the
+differential equation on each piece, not the instantaneous matrix.
+Retain moderate true transport. Test the following points before
+using the result for the physical prediction problem.
+
+* [Magid, introduction and Theorem 1](https://arxiv.org/pdf/2212.04643v2)
+  discusses cyclic vectors over differential fields. One invertible
+  matrix over a field does not control its smallest singular value
+  along a real path. Try a finite grid of polynomial row probes:
+  at the evaluation point the determinant is monic in a scale.
+  Interpolate the probe center too. Use R30-M's complex root count
+  to keep some chart invertible, with quantitative margins.
+* [Barkatou–Maddah §§2–4](https://arxiv.org/pdf/1503.09075v3)
+  study formal splitting, turning points and Newton polygons,
+  explicitly setting aside asymptotic interpretation. Try balancing
+  the companion coefficients *after* subtracting the trace and
+  scaling time. If the balanced generator is large, prove that
+  a nonscalar spectral split with a uniformly bounded Sylvester
+  inverse exists, even for nilpotent original means. Test the
+  derivative cost of every change. Compare [Makarov–Schmitz–Seelmann
+  Lemma 2.3](https://arxiv.org/pdf/1307.6439), on invariant graphs
+  of block operators, and [Joye Theorem 2.1](https://arxiv.org/pdf/math-ph/0608059),
+  on analytic evolution with spectral isolation. A frozen invariant
+  subspace alone is not invariant under a varying generator.
+* [LAPACK ZTRSEN](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrsen.f)
+  reorders supplied Schur clusters; [ZTRSYL](https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/ztrsyl.f)
+  solves a scaled triangular Sylvester equation. Mathlib's
+  `spectrum.resolvent_sub_resolvent` compares given resolvents.
+  [Pinned TransportImage](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonTransportImage.lean)
+  computes supplied congruences. Here neither the matrix family
+  nor its spectrum is an input. Use compactness in fixed dimension
+  and [HistoryReset](scripts/contracts/HistoryReset.lean) instead.
+* [Chartier–Murua–Sanz-Serna Theorem 3.3](https://www.ehu.eus/ccwmuura/research/2012exp_small.pdf)
+  gives periodic analytic averaging. Use the fast primitive estimate
+  from [R30-L §2](research/R30-L.md) for a finite reduction of
+  both base and matrix before scalarization. Recheck true growth
+  through truncation without exponentiating the full generator norm.
+
+**Decision.** Require size and piece-count bounds independent of
+accuracy throughout the dimension induction. Allow the chosen
+matrices and the small-coupling cutoff to change with accuracy.
+Reject a proof which requires one change per oscillation, or which
+mistakes analytic dependence of a coefficient for that of its
+long product on the same complex disk. No experiments.
+
+**Result.** [R30-N](research/R30-N.md) removes the entire mean
+spectral premise on paper with moderate true growth retained.
+The cyclic vector is only local; the choice comes from a fixed
+finite menu. The companion split is a finite-accuracy statement,
+not a formal asymptotic expansion. Real two-way bounds control
+each deletion, and the number of resets does not depend on target
+accuracy. A chirped shear tests the distinction between defective
+mean, wide frame and short form. [Lean](scripts/contracts/HistoryCompanion.lean)
+checks the interpolation inequality, the limiting root test,
+the differential identity and halving estimate. The uniform
+analytic bounds and the transfer to prediction are on paper.
+The fast-angle divisor assumption and polynomial slow horizon
+remain; the statement is conditional on a short chart, not a
+procedure for identifying one.
+
 ## TB-226 · Resetting the error bound at frequency crossings
 
 **Before implementation, 23 December 2026.** In the imaginary branch

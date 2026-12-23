@@ -84,17 +84,16 @@ correction. Its three cycles need not lie on the launch orbit closure.
 [Lean contract](scripts/contracts/KickReturn.lean) ·
 [Comparison](PRIOR_WORK.md#tb-92--physical-return-clocks-at-one-fixed-kick).
 
-**TB-226 · What if frequencies cross?** [R30-M](research/R30-M.md)
-drops the lower bound on differences of mean frequencies in
-[R30-L](research/R30-L.md) for prediction on paper. Learn a new
-quadratic error bound on each of polynomially many pieces. The
-learner finds the pieces, including the cost of failed tests.
-R30-L gives a single conserved form in the separated case and
-covers the full variation of R30-H. Can the Newtonian generator
-bound the number of pieces without bounded analytic projections
-or polynomial total slow time?
-[Lean contract](scripts/contracts/HistoryReset.lean) ·
-[Comparison](PRIOR_WORK.md#tb-226--resetting-the-error-bound-at-frequency-crossings).
+**TB-226 · What if the mean has no eigenbasis?** [R30-N](research/R30-N.md)
+removes the mean-spectrum hypothesis on paper, retaining moderate
+growth. On each slow window use a scalar equation: a large balanced
+companion matrix must split, even if the original mean was defective.
+[R30-M](research/R30-M.md) learns where to reset the error bound;
+[R30-L](research/R30-L.md) gives a single conserved form in the
+separated case. Can Newtonian motion supply the local bounds without
+polynomial total slow time or the fast-angle divisor estimate?
+[Lean contract](scripts/contracts/HistoryCompanion.lean) ·
+[Comparison](PRIOR_WORK.md#tb-226--can-the-mean-be-defective).
 
 **TB-226 · Can a learner certify cancellation?** [R30-K](research/R30-K.md)
 learns independent local bounds, transport between reflected dates

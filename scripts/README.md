@@ -191,6 +191,10 @@ For [R30-M](../research/R30-M.md), [HistoryReset](contracts/HistoryReset.lean)
 checks the dyadic search and test count, the energy loss through
 independent resets, complex product variation and the real-rate test.
 The spectral clustering, local widths and bit-cost argument are on paper.
+For [R30-N](../research/R30-N.md), [HistoryCompanion](contracts/HistoryCompanion.lean)
+checks the two-grid interpolation bound, distinct roots in the balanced
+limit, differential change and halving estimate. The analytic charts,
+dimension induction, averaging and predictor costs are on paper.
 For [R30-clock](../research/R30-clock.md), [PairClock](contracts/PairClock.lean)
 checks the clock factor and lower bound, pulled Newtonian equations,
 cleared derivative, binary oscillator and stopping bracket. The learner

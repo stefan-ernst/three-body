@@ -65,7 +65,7 @@ SUITES = {
                     "ReturnGrid", "RadialTransport", "EulerBatch", "ProjectedClock", "PointPrediction",
                     "CoOrbital", "HistoryBranch", "HistoryMetric", "HistoryFold", "HistoryPhase",
                     "KickReturn", "PairClock", "CommonClock", "ReturnSwing", "DelayTransport",
-                    "GramNormal", "ReturnReuse", "HistoryReset"],
+                    "GramNormal", "ReturnReuse", "HistoryReset", "HistoryCompanion"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells", "CellDegree", "FormatRows"],
