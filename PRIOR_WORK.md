@@ -18,6 +18,66 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-226 · Resetting the error bound at frequency crossings
+
+**Before implementation, 23 December 2026.** In the imaginary branch
+of [R30-L §1](research/R30-L.md#1-a-spectral-sufficient-condition),
+keep analytic bounded projections but remove every reciprocal
+eigenvalue difference. Can the prediction conclusion survive even
+though the commutator solve there divides by these differences?
+
+* [Avron–Elgart, Theorem 1](https://arxiv.org/pdf/math-ph/9805022)
+  gives `o(1)` leakage for a smooth finite-rank spectral projection
+  of a smooth bounded self-adjoint Hamiltonian. It supplies no
+  general rate for the accuracies here. [Joye, Theorem 2.1](https://arxiv.org/pdf/math-ph/0608059)
+  gives quantitative analytic adiabatic estimates under spectral
+  isolation. Our physical variational equation need not be unitary.
+  Do not try to follow a single eigenspace through a crossing.
+* [Chartier–Murua–Sanz-Serna, Theorem 3.3](https://www.ehu.eus/ccwmuura/research/2012exp_small.pdf)
+  treats periodic analytic averaging. [Piranha `t_integrate_impl`](https://github.com/bluescarni/piranha/blob/d6da0a0157cf04c06a7102f852cd383fec1cffa6/include/piranha/poisson_series.hpp#L428-L488)
+  manipulates supplied divisors. Retain R30-L's fast-angle divisor
+  bound but use only *between-cluster* slow divisions. The rates
+  and analytic changes must remain proof witnesses.
+* Pinned [TransportPropagate](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonTransportPropagate.lean)
+  propagates a quadratic enclosure with additive disturbances;
+  [TransportChain](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpaceNewtonTransportChain.lean)
+  folds a supplied list. [HistoryMetric](scripts/contracts/HistoryMetric.lean)
+  tests a free initial form; [HistoryPhase](scripts/contracts/HistoryPhase.lean)
+  checks conjugation and phase removal. None selects a small adaptive
+  partition. [R30-K](research/R30-K.md) handles many resets with
+  additional paired maps and a boundary form.
+
+**Decision.** Try independent free starts on polynomially many
+unknown dyadic intervals. Bound the partition using complex roots
+of polynomial approximations on slow windows; include arbitrarily
+flat coincidences. Test whether the number of resets and log losses
+can be bounded independently of learner precision, whether one
+finite-accuracy form suffices per search, and whether timeouts at
+bad ancestors can be charged. No experiments.
+
+**Real parts, before extending the proof.** R30-L §3 imports a
+two-way bound on the true frame in this case and then controls
+each separated logarithmic weight. Joye's Theorem 2.1 normalizes
+by the leading growth. Neither gives the required bound at closing
+gaps here. Subdivide for the real parts too. Test a growing group
+against all remaining components by differentiating the difference
+of their squared norms, reversing time for a negative extreme.
+Only the imaginary scalar should be removed in a cluster. Retain
+the moderate-growth premise in this extension, as a witness only.
+
+**Result.** [R30-M](research/R30-M.md) gives the conditional
+prediction implication on paper. The polynomial approximations
+need accuracy only of order `ε` to bound the number of pieces.
+The finer averaging cutoff changes which labels are grouped,
+not how often the error bound is reset. In the real-rate test,
+moderate true growth controls the real parts after local time
+rescaling. This uses neither a rate from the gapless theorem
+nor adiabatic tracking of each crossing label. [Lean](scripts/contracts/HistoryReset.lean)
+checks finite steps, including the visit count, energy recursion,
+product and growth estimates. The prior learner and analytic
+width arguments remain paper inputs. Bounded analytic projections
+and polynomial slow duration are still substantive restrictions.
+
 ## TB-238 · Predicting distances without learning absolute rotation
 
 **Before implementation, 23 December 2026.** Can [R30-I](research/R30-I.md)

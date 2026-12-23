@@ -75,14 +75,17 @@ correction. Its three cycles need not lie on the launch orbit closure.
 [Lean contract](scripts/contracts/KickReturn.lean) ·
 [Comparison](PRIOR_WORK.md#tb-92--physical-return-clocks-at-one-fixed-kick).
 
-**TB-226 · Which phases can a certificate discard?** [R30-L](research/R30-L.md)
-derives one narrow conserved form from separated spectral blocks
-on polynomial slow time. It covers the full variation of R30-H
-even though exact paired maps there are wide below a sharp panel
-threshold. Can the argument survive a closing spectral gap or a
-longer slow evolution without assuming narrow variations?
-[Lean contract](scripts/contracts/HistoryPhase.lean) ·
-[Comparison](PRIOR_WORK.md#tb-226--removing-the-phase-from-the-error-bound).
+**TB-226 · What if frequencies cross?** [R30-M](research/R30-M.md)
+drops the lower bound on differences of mean frequencies in
+[R30-L](research/R30-L.md) for prediction on paper. Learn a new
+quadratic error bound on each of polynomially many pieces. The
+learner finds the pieces, including the cost of failed tests.
+R30-L gives a single conserved form in the separated case and
+covers the full variation of R30-H. Can the Newtonian generator
+bound the number of pieces without bounded analytic projections
+or polynomial total slow time?
+[Lean contract](scripts/contracts/HistoryReset.lean) ·
+[Comparison](PRIOR_WORK.md#tb-226--resetting-the-error-bound-at-frequency-crossings).
 
 **TB-226 · Can a learner certify cancellation?** [R30-K](research/R30-K.md)
 learns independent local bounds, transport between reflected dates

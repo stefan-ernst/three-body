@@ -187,6 +187,10 @@ For [R30-L](../research/R30-L.md), [HistoryPhase](contracts/HistoryPhase.lean)
 checks a change of generator, the remainder budget, moving projectors,
 energy cancellation, a curvature coefficient and the reflected sweep.
 The analytic reduction, width theorem and Newtonian application are on paper.
+For [R30-M](../research/R30-M.md), [HistoryReset](contracts/HistoryReset.lean)
+checks the dyadic search and test count, the energy loss through
+independent resets, complex product variation and the real-rate test.
+The spectral clustering, local widths and bit-cost argument are on paper.
 For [R30-clock](../research/R30-clock.md), [PairClock](contracts/PairClock.lean)
 checks the clock factor and lower bound, pulled Newtonian equations,
 cleared derivative, binary oscillator and stopping bracket. The learner
