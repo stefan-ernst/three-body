@@ -7,17 +7,49 @@ containing launch. Seek a representation that can be evaluated efficiently
 without reconstructing the intervening orbit. Treat positions at binary
 contact and triple collision separately.
 
+## The open question for TB-1
+
+**Can one algorithm predict all 18 coordinates directly from launch
+at every ordinary date, with cost polynomial in the input length and
+requested precision?**
+
+For the bit-cost question, take explicit rational masses, positions,
+velocities and signed physical date `T` of total binary length `L`.
+Require joint error at most `2⁻ᵖ`. One polynomial in `L+p` must cover
+setup, discovery, failures, evaluation and verification on **every**
+ordinary query. For `T = 2^b`, the date costs `b+1` binary digits.
+No orbit data, return pattern or growth bound is supplied.
+
+[R20i](research/R20i.md) already proves general rational prediction in
+Lean. Its polynomial in `p` can depend on the launch **and date**.
+The missing step is a uniform cost bound for a direct evaluator, or
+an obstruction to such a bound under the same input contract.
+Compare the [conditional rational hardness result](research/R15-A.md);
+the [computable-real result](research/R31-A.md) uses different inputs.
+
+**Where the current argument stops.** [TB-239](research/R32-B.md)
+can certify reuse when a short return passes its test. [TB-226](research/R30-I.md)
+can learn a compressed history under width and growth assumptions.
+Can we bound the work needed to compute and certify one endpoint
+when neither guarantee is available? A fallback proves termination;
+rejection by a particular test does not prove hardness.
+
+**Before pursuing a special case**, write the general proof step it
+would establish or refute. Stop when that step is decided. If the
+result only adds another family where a sufficient test works, return
+to the general question.
+
+## Results and open subproblems (reference)
+
 **[Premise audit, TB-184–198](research/premise-audit.md).** TB-158
 and TB-159 stand independently. [TB-198](research/R16-close-T.md)
 repairs the collision limit on paper. Lean checks the determinant
 algebra; R16-close still assumes the physical family.
 The audit identifies the external and paper inputs for each extension.
 
-## Current question: what happens when the bodies keep returning?
-
-Start with the [public problem register](RESEARCH.md). The leading
-target is [R1](research/R1.md): a differentiable expression for one
-Cartesian component at one date. Its launch derivatives would reveal
+The [public problem register](RESEARCH.md) includes the scalar route
+[R1](research/R1.md): a differentiable expression for one Cartesian
+component at one date. Its launch derivatives would reveal
 the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
