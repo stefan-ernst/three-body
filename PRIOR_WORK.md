@@ -1118,6 +1118,48 @@ prediction on this family by the reduced R30 learner. The stronger
 cell premise of TB-224 is not used. [Lean](scripts/contracts/CoOrbital.lean)
 checks three implications only; general state-only discovery is open.
 
+## TB-241 · Weight of the Newtonian correction
+
+**Before implementation, 23 December 2026.** General endpoint step:
+does the force update preserve polynomial-width witnesses without a
+separate width assumption on its iterates? Stop at this implication
+or a counterexample. It cannot give uniform coverage of ordinary
+queries or bound the cost of discovering a representation.
+
+* [Calvo–Makazaga–Murua (11)–(14)](https://arxiv.org/pdf/2406.03124)
+  truncate Picard iterates in a small parameter with an outer order
+  shift. [TaylorFourier.jl `integrate!`](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl#L252)
+  uses supplied harmonics and floating-point arrays. Neither the
+  periodic grid nor the numerical cost applies to our arbitrary real
+  generators and signed primitive witnesses.
+* [SpaceJet](foundation/three-body-lean/ThreeBody/SpaceJet.lean) at
+  `dcfa48c` proves normalized scalar convolution. [PowerLogJet](ThreeBody/PowerLogJet.lean)
+  uses Leibniz and algebraic roots in a power-log basis. [R17c §§2–3](research/R17c.md)
+  counts correction trees; [TB-225](research/R30-G.md#7-from-values-to-derivative-profiles-in-lean)
+  takes a finite value formula as input. None checks its weight
+  directly on the Banach-valued `stage`.
+* **Decision.** Factor out the outer `z` before induction. Allow
+  weight `14j+10` in order `j` of the remaining bracket. A child
+  brings this factor back, paying for up to four more seeds. Prove
+  closure under analytic substitution at a zero constant term by
+  the chain and product rules, including the inverse three-halves
+  germ. Commute continuous linear observations and the primitive
+  operator with jets. Check the result against the independent
+  signed-integral `Recipe` specification including the empty sum.
+
+**Result.** [R30-G §8](research/R30-G.md#8-the-newtonian-recurrence-in-lean)
+proves the implication. Unlike the supplied-harmonic calculation,
+[CorrectionJet](ThreeBody/CorrectionJet.lean) uses scalar analytic
+substitution at zero and [CorrectionWeight](ThreeBody/CorrectionWeight.lean)
+tracks the actual shifted iterates. The [contract](scripts/contracts/PointPrediction.lean)
+forms the Jacobian and adjoint defect from input rows. It gives
+weight `14j` for any derivative order `j`, `14m` for the sum below
+`m`, then the same real profiles for the central correction and its
+launch derivative. The seed space allows exact resonances and both
+signs of time. The physical realization, full lifted profiles and
+launch-only machine costs still require separate arguments. A width
+witness alone does not bound the work at an arbitrary endpoint.
+
 ## TB-225 · From signed primitives to real lag profiles
 
 **Before implementation, 22 December 2026.** In [R30-G §5](research/R30-G.md#5-width-is-enough-even-at-resonance)

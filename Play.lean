@@ -140,6 +140,7 @@ import ThreeBody.CellSpectrum
 import ThreeBody.PointResponse
 import ThreeBody.PointGrid
 import ThreeBody.LagBand
+import ThreeBody.CorrectionWeight
 import ThreeBody.PhaseAmplitude
 import ThreeBody.TimeShiftGrid
 import ThreeBody.StripGrid
@@ -1581,6 +1582,11 @@ end
 #print axioms LagBand.profiles
 #print axioms LagBand.aligned
 #print axioms LagBand.transfer
+#print axioms Correction.Jet.subst
+#print axioms Correction.Edge.bounded
+#print axioms Correction.Data.bracket
+#print axioms Correction.Data.weight
+#print axioms Correction.Data.finite
 #print axioms PhaseAmplitude.horizon
 #print axioms PhaseAmplitude.reciprocal
 #print axioms PhaseAmplitude.low_mass

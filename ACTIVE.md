@@ -179,9 +179,11 @@ its phases. On paper, the chart and R30 learner give point answers
 through `N²` for a positive fraction of each fine grid at fixed
 `(1,μ,μ)`. The learner builds a compressed history from the query.
 [TB-225](research/R30-G.md#7-from-values-to-derivative-profiles-in-lean)
-checks the lag fits for the correction and its derivative from one
-bound on finite formulas. Next derive that bound from the Newtonian
-correction recurrence in Lean.
+checks the lag fits for the correction and its derivative.
+[TB-241](research/R30-G.md#8-the-newtonian-recurrence-in-lean)
+derives the `14j` weight bound from Newtonian seed rows and operator
+identities in Lean. This leaves the general question above: how can
+the endpoint cost be controlled without a supplied width guarantee?
 [Lean contract](scripts/contracts/PointPrediction.lean) ·
 [Comparison](PRIOR_WORK.md#tb-224--point-prediction-without-spectral-identification).
 
