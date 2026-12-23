@@ -203,6 +203,10 @@ For [R32](../research/R32.md), [DelayTransport](contracts/DelayTransport.lean)
 checks the nonlinear sign bound, balanced copies, calendar margin,
 phase error, threshold, reversible bit update and reuse of single-bit effects. The physical
 expansion and complexity transfer are paper dependencies.
+For [R32-A](../research/R32-A.md), [GramNormal](contracts/GramNormal.lean)
+checks the moment curvature, adjoint frame, frozen normal coordinates, decomposition
+and forced lift of Gram errors. Conditioning, widths and the prediction
+argument are on paper.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the

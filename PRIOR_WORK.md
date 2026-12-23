@@ -18,6 +18,57 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-238 · Predicting distances without learning absolute rotation
+
+**Before implementation, 23 December 2026.** Can [R30-I](research/R30-I.md)
+work for distances with its intrinsic growth budget but widths only
+for the three lengths and their reciprocals?
+
+* [Albouy (5)](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf)
+  closes the ten scalar equations. [Dullin–Montgomery Thm 1 and §6](https://arxiv.org/pdf/2504.01272)
+  identify the positive Gram quotient, its rank restriction and Lax
+  form. The [pin](foundation/three-body-lean/ThreeBody/SpatialSideProjection.lean)
+  derives the side and skew rates; [Reduced](ThreeBody/Reduced.lean)
+  gives the relative Gram equation. These are exact physical results.
+  [REBOUND](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/gravity.c#L552-L583)
+  steps Cartesian variations. None of these bounds numerical errors
+  normal to the physical Gram stratum over binary dates.
+* [R16b](research/R16b.md) uses an analytic rotation section over
+  quasiperiodic shapes. [R30-D §§2–5](research/R30-D.md) supplies
+  Gram reconstruction, conditioning by reflection and the physical
+  tangent kernel. Here no torus, Cartesian width, tangent width or
+  width of a phase determinant reciprocal should be required.
+* Proposed proof: in space and in a zero-spin plane use the spin
+  kernel to span the annihilator of the phase columns by adjoint
+  solutions. Freeze the normal part of **every** Gram variation,
+  including unphysical ones, and lift the remaining forcing to the
+  intrinsic Newtonian tangent. In a spinning plane avoid uncontrolled
+  normal modes by rotating with a single edge; use the line directly.
+  Test the normal splitting and its evolution in Lean. Failure to
+  control ambient transport would block the residual argument even
+  with perfectly reusable scalar histories. No numerical experiment.
+
+**Budget refinement.** The [pinned moment trace](foundation/three-body-lean/ThreeBody/MomentTrace.lean#L29)
+at launch and our [ordinary virial identity](ThreeBody/VirialClock.lean#L47)
+give the same Lagrange–Jacobi coefficients. Use the latter at all
+dates and R30-A's differentiated-width rule to recover the third
+reciprocal from squared lengths and the other two. By
+[time translation](ThreeBody/LaunchVariation.lean#L122) and energy,
+the intrinsic growth budget alone should bound speeds and inverse gaps.
+
+**Result.** [R32-A](research/R32-A.md) needs any five of three
+squared lengths and three reciprocals at each aligned cut and
+precision, even if the missing one changes. The same moment equation
+also works backwards by two primitives. A transported annihilator
+freezes all nonphysical normal coordinates in space and the zero-spin
+plane. In a spinning plane, areas follow from the Gram matrix and
+spin, enabling a rotating Cartesian lift. With the intrinsic growth
+budget the R30-I argument gives polynomial bit distance prediction
+in all ranks, and Cartesian prediction on a line or spinning plane.
+[Lean](scripts/contracts/GramNormal.lean) checks the moment and normal
+variation identities. Conditioning and computational guarantees are
+paper proofs. The general orientation step remains open.
+
 ## TB-237 · Information in common physical delays
 
 **Before implementation, 22 December 2026.** Can the independent
