@@ -22,6 +22,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-238 · Is reusable relative geometry enough?**
+[R32-A](research/R32-A.md) gives polynomial distance prediction on
+paper under a fixed intrinsic growth bound if any five of the three
+squared lengths and three reciprocals have polynomial width at each
+cut and precision. A conserved normal pairing controls Gram errors
+outside the physical states. Can we recover orientation too in space
+and in a zero-spin plane? [Lean](scripts/contracts/GramNormal.lean) ·
+[Comparison](PRIOR_WORK.md#tb-238--predicting-distances-without-learning-absolute-rotation).
+
 **TB-237 · What does one physical time shift do to readable information?**
 [R32](research/R32.md) shows, conditional on DAM and R29-G/H, that
 early and late distance readings can display the same binary words,

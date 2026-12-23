@@ -27,7 +27,7 @@ for the three lengths and their reciprocals?
 * [Albouy (5)](https://perso.imcce.fr/alain-albouy/Albouy_Nankai09_2004.pdf)
   closes the ten scalar equations. [Dullin–Montgomery Thm 1 and §6](https://arxiv.org/pdf/2504.01272)
   identify the positive Gram quotient, its rank restriction and Lax
-  form. The [pin](foundation/three-body-lean/ThreeBody/SpatialSideProjection.lean)
+  form. The [pin](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialSideProjection.lean)
   derives the side and skew rates; [Reduced](ThreeBody/Reduced.lean)
   gives the relative Gram equation. These are exact physical results.
   [REBOUND](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/gravity.c#L552-L583)
@@ -48,7 +48,7 @@ for the three lengths and their reciprocals?
   control ambient transport would block the residual argument even
   with perfectly reusable scalar histories. No numerical experiment.
 
-**Budget refinement.** The [pinned moment trace](foundation/three-body-lean/ThreeBody/MomentTrace.lean#L29)
+**Budget refinement.** The [pinned moment trace](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/MomentTrace.lean#L29)
 at launch and our [ordinary virial identity](ThreeBody/VirialClock.lean#L47)
 give the same Lagrange–Jacobi coefficients. Use the latter at all
 dates and R30-A's differentiated-width rule to recover the third
