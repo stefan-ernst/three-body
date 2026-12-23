@@ -22,6 +22,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-237 · What does one physical time shift do to readable information?**
+[R32](research/R32.md) shows, conditional on DAM and R29-G/H, that
+early and late distance readings can display the same binary words,
+each exactly once. Predicting which word follows which can be
+PSPACE-hard even when only one bit can change and almost never does.
+Can the forces certify a reusable law for the change without a known
+Boolean layout? [Lean](scripts/contracts/DelayTransport.lean) ·
+[Comparison](PRIOR_WORK.md#tb-237--information-in-common-physical-delays).
+
 **TB-236 · What can change exponentially many times?**
 [R30-clock-3](research/R30-clock-3.md) derives a restoring interaction
 between two nearly radial planets with equal initial Kepler periods.
