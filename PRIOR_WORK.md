@@ -78,6 +78,64 @@ product and growth estimates. The prior learner and analytic
 width arguments remain paper inputs. Bounded analytic projections
 and polynomial slow duration are still substantive restrictions.
 
+## TB-239 · Finding reuse in one short return
+
+**Before implementation, 23 December 2026.** Can a calculation from
+launch on one bounded arc imply [R32-A](research/R32-A.md)'s long
+widths, without assuming either widths or long-time stability?
+
+* [R20d-cycle](research/R20d-cycle.md) uses an exact relative return
+  for a vertical metric. [R17c](research/R17c.md) refines a spectral
+  seed by marking the correction order. Here the unknowns should be
+  just a duration, rotation, centre and change of scale. The
+  [pin](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialCongruenceOrbit.lean)
+  classifies exact observation ambiguities. Neither equality of
+  instantaneous sides nor one nearly matching state bounds iteration.
+* [Biscani–Izzo](https://arxiv.org/pdf/2105.00800) and
+  [heyoka](https://github.com/bluescarni/heyoka/blob/b8ad4b3b6057fb1f895ed76245cda3089a3233d3/include/heyoka/taylor.hpp#L579-L649)
+  provide Taylor stepping and numerical map evaluation.
+  [Wu–Li §2, Thm 2.1](https://arxiv.org/html/2610.35824v1#S2)
+  truncate a forced quadratic Carleman lift in a contractive regime;
+  their quantum output costs linearly in the iteration count. A
+  gravitational map may shear and have neutral multipliers.
+  [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534) gives polynomial
+  bit bounds for real quantifier elimination in fixed dimension;
+  the number of searched variables must stay fixed as accuracy rises.
+* [Hu–Long–Sun Cor 1.3, Prop 1.4](https://arxiv.org/pdf/1206.6162)
+  separate elliptic and hyperbolic essential planar returns, not
+  the cost of nearby spatial queries. Use this to test the general
+  criterion, accounting for the Kepler shear and both vertical modes.
+* **Decision.** Search on a local polynomial approximation for a
+  complex ellipsoid on which the return minus its central value grows
+  by at most `1+O(1/N)` and the central shift costs `O(1/N)`.
+  Mark that translation and launch offset together; use Schwarz to
+  keep the marked iterates inside, then power the finite substitution
+  on jets. Derive arbitrary-cut widths by allowing two short durations
+  for the residual lag. Check the analytic and composition steps in
+  Lean. No experiments. Failure of the test will not imply hardness.
+
+**Scope check.** [Equilateral](ThreeBody/Equilateral.lean) already
+collapses the relative force to a scalar depending only on total mass.
+Use a rational equilateral triangle in a tilted plane and a rational
+tangential speed below circular. With the same total mass, compare
+Hu–Long–Sun's two cases on **identical** launches and relative
+histories. Check the rational shape identity in Lean. This separates
+the response assumption from the information in the central record.
+
+**Result.** [R32-B](research/R32-B.md) derives ordinary existence,
+polynomial bit prediction of the full state and aligned widths from
+a local test. The first tidal matrix plus an analytic remainder can
+suffice. The test searches even the duration and rotation, by
+fixed-variable elimination with slack. Unlike [R14e](research/R14e.md)
+it powers a nonlinear return via marked substitution, not a string
+of variation matrices; neutral and shearing directions are allowed.
+The whole relative derivative matters. Hu–Long–Sun's two regimes
+give identical all-time distance histories at the same rational
+state and total mass, with linear versus exponential sensitivity.
+Both central ellipses are easy. [Lean](scripts/contracts/ReturnReuse.lean)
+checks the local inequalities, marked analytic iteration and finite
+identities; search, cost and the physical comparison are paper results.
+
 ## TB-238 · Predicting distances without learning absolute rotation
 
 **Before implementation, 23 December 2026.** Can [R30-I](research/R30-I.md)

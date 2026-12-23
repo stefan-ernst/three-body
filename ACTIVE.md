@@ -22,6 +22,15 @@ the other two gravitational sources. [R2](research/R2.md) gives a
 fixed-date identity and boundary condition for checking a candidate.
 For a distance-only approach see [R3](research/R3.md).
 
+**TB-239 · Can forces certify reuse at launch?**
+[R32-B](research/R32-B.md) searches for a short return up to rotation
+with a small shift and controlled gain on nearby starts. Passing gives
+full-state prediction and the R32-A widths on paper. At one rational
+state two mass splits have identical distance records but linear
+versus exponential growth of perturbations. Can reuse be found when
+no single short return works? [Lean](scripts/contracts/ReturnReuse.lean) ·
+[Comparison](PRIOR_WORK.md#tb-239--finding-reuse-in-one-short-return).
+
 **TB-238 · Is reusable relative geometry enough?**
 [R32-A](research/R32-A.md) gives polynomial distance prediction on
 paper under a fixed intrinsic growth bound if any five of the three
