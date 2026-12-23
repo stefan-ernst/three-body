@@ -16,7 +16,11 @@ Use experiments only for limited verification of a stated theoretical
 step. Record the claim, what would falsify it and when to stop before
 running one. Do not launch approximation, benchmark, precision or
 special-family projects as substitutes for the general theory. A
-restricted case needs an explicit role in the general argument.
+restricted case must prove or refute a named step in the
+[general endpoint argument](ACTIVE.md#the-open-question-for-tb-1).
+Write that step and the stopping condition before starting. Once
+decided, return to the general argument. Extending a sufficient test
+to another family alone is not a reason to start a follow-up.
 
 Read the local [Windshift guide](WINDSHIFT.md) before working on tracked items.
 This repository uses workspace **TB** (Three Body), epic **TB-1**. If the guide

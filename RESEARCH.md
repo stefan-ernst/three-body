@@ -6,8 +6,11 @@ reduction proves its conclusion under the listed inputs. In particular,
 R16-cell-scale is independent of the two lunar arguments.
 
 **Can one compute a distant state without computing the states on the way?**
-The most concrete new target here is **one Cartesian coordinate as a
-function of the launch**. The calculation in [R1](research/R1.md) gives
+The [central question](ACTIVE.md#the-open-question-for-tb-1) asks for
+all 18 coordinates with one cost bound across ordinary rational queries.
+This register records approaches and their limits. One route starts
+with a single Cartesian coordinate as a function of the launch.
+The calculation in [R1](research/R1.md) gives
 an explicit way to recover all 18 coordinates from its derivatives at
 one point. [R7](research/R7.md) gives a conditioned series. Even a
 simple rotation can make the derivative list too large to write.
