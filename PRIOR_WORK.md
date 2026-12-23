@@ -18,6 +18,50 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-240 · Does early block success cover the ordinary domain?
+
+**Before formalization, 23 December 2026.** [R20i](research/R20i.md)
+gives one verified machine. A run faster than elapsed time entails a
+passing [block trial](ThreeBody/BlockSchedule.lean) of index at most
+the step count. Does such a trial always exist at polynomial cost?
+
+* The [pinned AA draft](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/fast_forecast.md#an-input-precision-obstruction)
+  and [EulerPrecision](foundation/EulerPrecision.lean) give a lower
+  bound for approximate input oracles. An exact rational input has
+  no such uncertainty. [R20a-circle](research/R20a-circle.md) uses
+  the same exact launch to obstruct a different verifier by switching
+  at the first cell. Its short circle proof rules out interpreting
+  that obstruction as inherent endpoint cost.
+* [CAPD's rigorous ODE interface](https://capd.ii.uj.edu.pl/html/odes_rigorous.html)
+  propagates an initial set, which can be a point.
+  [BlockReplay](ThreeBody/BlockReplay.lean) permits reuse given a
+  successful second test. Neither says that *every* passing
+  [BlockCheck](ThreeBody/BlockCheck.lean) necessarily covers a
+  ball whose radius can be priced from the proof word.
+* **Decision.** Use strict rational slack in `budget` to enlarge
+  the launch error in `Arrays.residual` even when the checker input
+  is exact. Bound the reciprocal of the permitted increment by
+  `BlockLearn.Bits` arithmetic on the actual header. A real second
+  solution is a witness against the certificate, never a second
+  algorithm input. Check all three reciprocal coordinates, the
+  possibility of arbitrarily little slack, and the schedule's
+  pairing cost. Apply [EulerSwitch](foundation/EulerSwitch.lean)
+  only to decide the universal early-success claim, then stop.
+  No external hardness assumption or numerical experiment is needed.
+  [R15-A](research/R15-A.md) instead depends on physical hardness
+  estimates; [R31-A](research/R31-A.md) allows computable-real inputs.
+
+**Result.** [R20j](research/R20j.md) refutes universal early block
+success. The [signed contract](scripts/contracts/Direct.lean) prices
+nearby starts from the actual wire and both branches of the schedule.
+Unlike the oracle and first-cell arguments, the [machine contract](scripts/contracts/EulerOrder.lean)
+requires termination and `N ≤ 18 floor(√t)+13` for the same R20i
+implementation at precision 88 on the fixed exact launch. The
+quadratic time bound uses the pairing schedule; the linear proof
+length obstruction is independent of discovery. The extension to
+arbitrary common answers on rational balls in §4 is on paper. A
+general algorithm exploiting the exact point remains open.
+
 ## TB-239 · Finding reuse in one short return
 
 **Before implementation, 23 December 2026.** Can a calculation from

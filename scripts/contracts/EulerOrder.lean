@@ -1,4 +1,5 @@
 import EulerCircle
+import EulerRuntime
 
 noncomputable section
 namespace Review.EulerOrder
@@ -40,6 +41,36 @@ theorem wire_lower (n : ℕ) (hn : 1 ≤ n) (d : EndpointDomain.Data) (a : Pass 
 theorem binary (P : ℕ[X]) :
     ∀ᶠ j : ℕ in atTop, P.eval (query.len (input (2^j))) < minimum (input (2^j)) :=
   Foundation.EulerTail.Precision.expensive P
+
+theorem every_block (n : ℕ) (hn : 1 ≤ n) (c : Candidate) (y : Answer)
+    (pass : BlockCheck.check (input n) c = some y) :
+    3*n ≤ 9*(candidate.put c).length+5 :=
+  Precision.every_block hn c y pass
+
+open EndpointTensor.Machine Turing
+
+def output (e : Engine) (n : ℕ) (y : Answer) (t : ℕ) :=
+  Nonempty (TM2OutputsInTime e.machine (query.put (input n))
+    (some ((Wire.rat.indexed physicalIndex).put y)) t)
+
+/-- Require actual runs and the lower bound for the same machine.
+The multiplier is on elapsed time, not on the binary input length. -/
+theorem combined :
+    ∃ (e : Engine) (U P : ℕ[X]), BodyRuns (race fallback) e U ∧ Guarantees e P ∧
+      (∀ n, ∃ y t, output e n y t) ∧
+      (∀ n y t, output e n y t → n ≤ 18*t.sqrt+13) ∧
+      (∀ Q : ℕ[X], ∀ᶠ j : ℕ in atTop, ∀ y t, output e (2^j) y t →
+        Q.eval (query.put (input (2^j))).length < t) := by
+  obtain ⟨e,U,run⟩ := implementation
+  refine ⟨e,U,_,run,of_runs run,?_,fun _ _ _ r => paid_date run r,
+    no_uniform_bound run⟩
+  intro n
+  have ord : ((input n).T:ℝ) ∈ Local.Spatial.Clip.domain (input n).input := by
+    refine ⟨fun t => unpack (orbit t),fun t => unpack (spin t),?_⟩
+    simpa only [input,Precision.circle,Rat.cast_natCast] using (Precision.direct n).1
+  obtain ⟨P,all⟩ := (of_runs run).fixed _ ord
+  obtain ⟨y,hit,_⟩ := all 88
+  exact ⟨y,P.eval 88,hit⟩
 
 open Foundation.EulerCircle
 

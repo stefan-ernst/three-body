@@ -592,6 +592,9 @@ The foundation [EulerOrder](contracts/EulerOrder.lean) contract fixes
 the exact rational launch, integer dates and precision 88. It requires
 existence, an order bound for every passing record, and superpolynomial
 growth of the minimum wire length in binary query length.
+It also bounds every passing block proof and requires the combined
+R20i machine to halt on every such input while taking at least
+`((n−13)/18)²` steps for integer dates `n ≥ 13`.
 For the same input at all precisions it checks the quadratic binary
 length of the rational rotation table, closure on arbitrary unit
 triples and joint physical accuracy for every accepted table.

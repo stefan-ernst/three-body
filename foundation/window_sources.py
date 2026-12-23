@@ -1,4 +1,4 @@
-"""Stage BlockReplay and EndpointSwitch under disjoint Lean module names.
+"""Stage BlockReplay, EndpointSwitch and BlockMargin under disjoint Lean module names.
 
 The pin and the root both have ThreeBody.SpatialNewton and SpatialReadout.
 Both also define ThreeBody.spin. Nest local namespaces one level deeper,
@@ -40,6 +40,7 @@ def stage(name):
 
 stage("BlockReplay")
 stage("EndpointSwitch")
+stage("BlockMargin")
 
 # Reuse the exact TB-85 data decoder in the joint workspace. Keep the
 # original entry point out of the executable's root namespace.

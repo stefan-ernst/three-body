@@ -34,8 +34,8 @@ theorem sound {q : Query} {i : ℕ} {y : Answer} (ok : race fallback q i = some 
     exact BlockCheck.sound _ _ h
   · exact tensor_sound ok
 
-theorem delay {q : Query} {i : ℕ} {y : Answer} (ok : fallback q i = some y) :
-    |q.T| ≤ (i:ℚ) := by
+theorem cap_delay {q : Query} {i : ℕ} {y : Answer} (ok : fallback q i = some y) :
+    |q.T| ≤ (i.unpair.2:ℚ) := by
   unfold fallback at ok
   split at ok
   · rename_i ready
@@ -43,9 +43,13 @@ theorem delay {q : Query} {i : ℕ} {y : Answer} (ok : fallback q i = some y) :
     have unit : |q.T / 2^a.n| ≤ 1 := ready.1
     rw [abs_div,abs_of_pos (show (0:ℚ) < 2^a.n by positivity),
       div_le_iff₀ (by positivity),one_mul] at unit
-    have le : 2^a.n ≤ i := (covers ..).2.2.trans (ready.2.trans (Nat.unpair_right_le i))
+    have le : 2^a.n ≤ i.unpair.2 := (covers ..).2.2.trans ready.2
     exact unit.trans (by exact_mod_cast le)
   · contradiction
+
+theorem delay {q : Query} {i : ℕ} {y : Answer} (ok : fallback q i = some y) :
+    |q.T| ≤ (i:ℚ) :=
+  (cap_delay ok).trans (by exact_mod_cast Nat.unpair_right_le i)
 
 theorem tensor_hit {q : Query} {i : ℕ} (ok : EndpointTensor.trial q i ≠ none) :
     fallback q (Nat.pair i (price q (plan i q.p))) ≠ none := by
@@ -149,9 +153,9 @@ structure Guarantees (e : Engine) (P : ℕ[X]) : Prop extends General e P where
   fast : ∀ q y t, Outputs e q y t → (t:ℚ) < |q.T| →
     ∃ i ≤ t, check q (Search.trial q i) = some y
 
-theorem universal : ∃ (e : Engine) (P : ℕ[X]), Guarantees e P := by
-  obtain ⟨e,U,a⟩ := implementation
-  refine ⟨e,_,general a sound ?_,?_,?_⟩
+theorem of_runs {U : ℕ[X]} (a : BodyRuns (race fallback) e U) :
+    Guarantees e (U+X*(1+U)) := by
+  refine ⟨general a sound ?_,?_,?_⟩
   · intro q i hit
     unfold race
     split
@@ -178,6 +182,10 @@ theorem universal : ∃ (e : Engine) (P : ℕ[X]), Guarantees e P := by
       obtain ⟨_,_,_,rfl,_⟩ := evidence _ _ h
       exact ⟨i,bound,h⟩
     · exact (not_lt.mpr ((delay hit).trans (by exact_mod_cast bound)) lt).elim
+
+theorem universal : ∃ (e : Engine) (P : ℕ[X]), Guarantees e P := by
+  obtain ⟨e,_,a⟩ := implementation
+  exact ⟨e,_,of_runs a⟩
 
 theorem Guarantees.horizons (a : Guarantees e P) (r d : ℕ) :
     ∃ Q : ℕ[X], ∀ B q, Uniform.Promised r d B q → Answered e q (Q.eval (Uniform.inputSize B q)) := by
