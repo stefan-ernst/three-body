@@ -207,6 +207,11 @@ For [R32-A](../research/R32-A.md), [GramNormal](contracts/GramNormal.lean)
 checks the moment curvature, adjoint frame, frozen normal coordinates, decomposition
 and forced lift of Gram errors. Conditioning, widths and the prediction
 argument are on paper.
+For [R32-B](../research/R32-B.md), [ReturnReuse](contracts/ReturnReuse.lean)
+checks the rational triangle, Newtonian rotation, the tidal bound,
+the marked iteration disk and Taylor tail,
+linear substitution powers and the cut identity. Discovery, jet
+construction, width and bit costs are paper arguments.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the
