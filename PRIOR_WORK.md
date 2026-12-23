@@ -18,6 +18,60 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-237 · Information in common physical delays
+
+**Before implementation, 22 December 2026.** Can the independent
+answers in a restart record distinguish fast composition from hard
+prediction? Fix one ordinary orbit, one labelled distance and a margin.
+
+* [Kerr–Li §5](https://arxiv.org/pdf/math/0603585) study independence
+  sets and sequence entropy of a system. Here the starts are shifts of
+  one finite arc, the dates rational, the threshold fixed across probes
+  and the margin charged in bits. No fixed-system entropy conclusion.
+  [Basu–Pollack–Roy §3.2](https://arxiv.org/pdf/math/0603256) bound
+  real sign conditions. Use the existing Lean [weak polynomial bound](ThreeBody/SignRegions.lean)
+  with one representative per pattern. Mathlib's
+  `Combinatorics/SetFamily/Shatter` supplies the set notion; neither
+  constructs restart dates.
+* [R29 §2](research/R29.md) retains polynomial dependence on a fixed
+  number of row variables before passing to rank. [R30-clock-3 §1](research/R30-clock-3.md)
+  does likewise in its **own** clock. [R15-A](research/R15-A.md)
+  tunes lookbacks separately; [R30-C](research/R30-C.md) supplies an
+  address cut and easy intervals but not an additive physical calendar.
+  Assume the same [DAM v1](https://arxiv.org/pdf/2612.22767v1)
+  estimates and R29-G/H. Definition 5 and (67e,f) leave a wide gap
+  around an affine grid coordinate at every complete bit; the two
+  unrounded energies in B.1 and (106)–(108) suggest using whole common
+  Kepler periods there. Need to keep rounding drift below the signal.
+* [WHFast](https://github.com/hannorein/rebound/blob/fbc838abcb9cec8bdea27c828631697b03f90ac0/src/integrator_whfast.c#L594)
+  computes a Kepler drift numerically. The [pinned mean equation](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialKeplerMean.lean#L48)
+  gives monotonicity and inversion, not the accumulated interaction
+  or bit cost. Plan: match two translated arrays of readings by a
+  permutation, test the cost of predicting the correspondence and
+  prove the polynomial sign obstruction. No trajectory experiment.
+
+**Correspondence test, 23 December.** [R30-C §4](research/R30-C.md#4-a-classification-on-the-same-orbit)
+uses closure of Boolean relations under ternary XOR (among other
+operations), with unrestricted wiring and access to the syntax.
+Test the simpler affine identity on the graph of the **observed**
+map itself. If toggling one early bit has a context-independent later
+effect, telescope the effects using cheap origin and singleton
+readings. The proposed sparse hard permutation tests whether even
+exponentially rare failures can invalidate this worst-case conclusion.
+
+**Result.** [R32](research/R32.md) derives an affine calendar of
+complete bit cuts. Integer multiples of the common unrounded Kepler
+period keep the background fixed to `o(S)` at those dates, thanks to
+the exact energy of the modified ellipse. Under the stated dependencies
+one physical translation can realize any polynomial-space word map.
+Even a permutation changing one bit on exponentially few rows can
+be PSPACE-hard. Both arrays defeat fixed-dimensional polynomial
+readout at polynomial degree, whereas the inverse-mesh witnesses
+permit only logarithmically many independent delays. [Lean](scripts/contracts/DelayTransport.lean)
+checks the sign obstruction, balanced entrance, grid margin, drift,
+threshold, reversible change and affine reuse. The timing construction,
+physical and bit bounds are paper results. No general hardness test.
+
 ## TB-236 · Many exchanges of physical return timing
 
 **Before implementation, 22 December 2026.** [TB-235](research/R30-clock-2.md)

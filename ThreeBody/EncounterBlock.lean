@@ -133,6 +133,42 @@ private theorem masked (σ : Env) (φ : Formula) (a : List (ℕ × Bool)) :
   | nil => rfl
   | cons z a ih => simp [program,truth,ih]
 
+-- TB-237. Outer right then inner left, or outer left then inner right:
+-- the two disjoint positive copies receive exactly the same column.
+theorem balanced (σ : Env) (i : ℕ) (x y : Formula) (a : List (ℕ × Bool)) :
+    let X := program x a
+    let Y := program y a
+    let W := bits (compile σ (.and (.all i X) (.all i Y))) false
+    let E := bits (compile (Function.update σ i false) Y) false
+    let H := bits (compile (Function.update σ i true) X) false
+    ∃ p q s, W = p ++ E ++ q ++ H ++ s ∧
+      run p = lower 3 ∧ run (p ++ E ++ q) = lower 3 := by
+  intro X Y W E H
+  let A := compile σ (.all i X)
+  let B := compile σ (.all i Y)
+  obtain ⟨⟨s,hs⟩,hb⟩ := left σ A (.all i Y) (masked σ y ((i,false)::a))
+  obtain ⟨⟨t,ht⟩,hf⟩ := right (compile (Function.update σ i false) X)
+    (compile (Function.update σ i true) X)
+  obtain ⟨⟨u,hu⟩,hy⟩ := left (Function.update σ i true)
+    (compile (Function.update σ i false) Y) Y (masked _ _ _)
+  have split (z : Expr) : ∃ r, second z = first ++ bits z false ++ r := by
+    simp only [second,first,bits,copies,Bool.not_false,Bool.not_true,List.append_assoc]
+    exact ⟨_,rfl⟩
+  obtain ⟨r,hr⟩ := split B
+  change bits B false = _ ++ E ++ u at hu
+  change bits A false = first ++ H ++ t at ht
+  change W = second B ++ bits A false ++ s at hs
+  rw [hu] at hr
+  let p := first ++ second (compile (Function.update σ i true) Y)
+  have pre : p ++ E ++ (u ++ r ++ first) = second B ++ first := by
+    simp only [p,hr,List.append_assoc]
+  refine ⟨p,u ++ r ++ first,t ++ s,?_,?_,?_⟩
+  · rw [pre,hs,ht]
+    simp only [List.append_assoc]
+  · unfold p
+    rw [concat,hy,hf,add]
+  · rw [pre,concat,hf,hb,add]
+
 theorem address (σ : Env) (φ : Formula) (a : List (ℕ × Bool)) :
     ∃ p s, bits (compile σ (program φ a)) false =
       p ++ bits (compile (assign σ a) φ) false ++ s ∧ run p = lower (depth a) := by

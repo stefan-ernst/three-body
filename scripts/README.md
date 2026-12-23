@@ -199,6 +199,10 @@ For [R30-clock-3](../research/R30-clock-3.md), [ReturnSwing](contracts/ReturnSwi
 checks energy transfer, the negative derivative of the radial force
 integral, clock cancellation, leading invariant and phase error sum. The Newtonian
 return expansion, analytic annulus and prediction proof are on paper.
+For [R32](../research/R32.md), [DelayTransport](contracts/DelayTransport.lean)
+checks the nonlinear sign bound, balanced copies, calendar margin,
+phase error, threshold, reversible bit update and reuse of single-bit effects. The physical
+expansion and complexity transfer are paper dependencies.
 It checks [ShiftWidth](contracts/ShiftWidth.lean): polynomial
 binary distance readout from a joint state and a start/lag width lower
 bound under a physical near-passage estimate. The application to the
