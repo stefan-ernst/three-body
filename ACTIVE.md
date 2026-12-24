@@ -53,6 +53,13 @@ side of a plane body 0 reaches with unit margin? The second question
 alone retains the external conditional hardness. The reduction uses
 only the requested endpoint and one nearby inward date.
 
+**TB-243 · How a short date can see a small gap.** [R8-B](research/R8-B.md)
+reduces Size to joint depth and timing of pair minima or finite
+collision boundaries, plus a bound on the logarithm of accumulated
+potential only at zero centered angular momentum. At nonzero angular
+momentum the timing cost alone agrees with the endpoint cost up to
+an additive linear input allowance.
+
 **Where the general argument stops.** [TB-239](research/R32-B.md)
 can certify reuse when a short return passes its test. [TB-226](research/R30-I.md)
 can learn a compressed history under width and growth assumptions.

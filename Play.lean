@@ -29,6 +29,7 @@ import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
 import ThreeBody.EndpointSign
+import ThreeBody.EndpointTurn
 import ThreeBody.RelativeLength
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
@@ -901,6 +902,13 @@ open ThreeBody
 #print axioms EndpointSign.race
 #print axioms EndpointSign.terminal
 #print axioms EndpointSign.secant
+#print axioms EndpointTurn.sample
+#print axioms EndpointTurn.exterior
+#print axioms EndpointTurn.trapped
+#print axioms EndpointTurn.escape
+#print axioms EndpointTurn.turn
+#print axioms EndpointTurn.isolated
+#print axioms EndpointTurn.crowded
 #print axioms RelativeLength.longest
 #print axioms RelativeLength.pair
 #print axioms RelativeLength.duration

@@ -204,6 +204,10 @@ For [R8-A](../research/R8-A.md), [EndpointSign](contracts/EndpointSign.lean)
 checks the signed endpoint size inequality, unit-time Newtonian
 transformation, comparison margins, terminal clearance under conditional
 rates and noisy secant. Integer encoding, search and bit costs are on paper.
+For [R8-B](../research/R8-B.md), [EndpointTurn](contracts/EndpointTurn.lean)
+checks the common virial sample, exterior norm and two turn arguments
+under curvature bounds. Deriving the bounds and pricing the events
+are paper steps.
 For [R20k](../research/R20k.md), [RelativeLength](contracts/RelativeLength.lean)
 checks the clock bound from the three radial projections and normalized
 rate hypotheses. The polynomial lift, physical identification, coefficient

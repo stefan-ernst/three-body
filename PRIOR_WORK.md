@@ -1205,6 +1205,53 @@ prediction on this family by the reduced R30 learner. The stronger
 cell premise of TB-224 is not used. [Lean](scripts/contracts/CoOrbital.lean)
 checks three implications only; general state-only discovery is open.
 
+## TB-243 · Are close endpoints timed pair minima?
+
+**Before implementation.** [R8-A](research/R8-A.md) makes uniform
+inverse-gap height necessary for every explicit predictor. [R8](research/R8.md)
+asks about one fixed future. The timing suggestion in archived TB-62
+requires isolated passages and phase estimates. Here both the launch
+and date vary; neither isolation nor a return law is available.
+
+* [Sundman 1912, introduction and §§21–24](https://zenodo.org/records/2440705/files/article.pdf)
+  distinguishes finite collision boundaries and bounds overall size
+  away from zero at nonzero angular momentum. This does not bound the
+  shortest edge. At the [pin](https://github.com/flyryan/three-body-lean/tree/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec)
+  `ThreeBody/SpatialRatio.lean` and `SpatialHorizonFloor.lean` prove
+  an input-only inertia floor for a spatial run in its own clock.
+  Drafts `fast_forecast.md` (AA2) and `mass_scales.md` (BS5–6)
+  bound the exterior speed during isolated passages given an overall
+  floor; BS permits varying masses. Use ordinary-time versions and
+  track the binary lengths. No prediction runtime follows from these
+  estimates: even BS charges mass and negative-energy factors by value.
+* The pin's `docs/drafts/encounter_count.md` (BF1) and
+  `checks/src/stable_events.py` certify strict pair minima from
+  regularized flow panels under margin tests. They do not separate
+  those events arithmetically from rational dates. Local
+  [virial](ThreeBody/VirialClock.lean), [moment](ThreeBody/GramNormal.lean)
+  and [edge](ThreeBody/Dynamics.lean) identities apply on ordinary arcs.
+  No solver or event list is assumed.
+* **Decision.** Test an equivalence to separation in time **and**
+  depth from pair minima (also finite ordinary boundaries), plus a
+  log bound on accumulated potential only at zero centered spin.
+  A bounded integral gives a past sample with all edges moderate.
+  Without a nearby minimum a tiny edge must then stay tiny forwards.
+  Two such edges contradict inertia convexity. For one, dilation
+  and spin control the exterior velocity; compare the short-interval
+  virial gain with exterior motion. Conversely use energy to control
+  the time needed to halve a gap. Stop at the general reduction;
+  no phase model, continuation through collision or experiments.
+
+**Result.** [R8-B](research/R8-B.md) proves the paper equivalence.
+The timing loss uses depth plus time error to power `2/3`. At
+nonzero spin this gives endpoint loss up to additive `O(L+1)`.
+At zero spin the supplementary integral equals a change in dilation
+after energy drift. Both costs are necessary; their sum up to
+constant factors and linear input cost suffices. No overall-size
+minimum event, sign of energy or fixed mass range is needed. This
+does not bound the arithmetic losses or the [R20k](research/R20k.md)
+relative length. The latter is charged by value, not in bits.
+
 ## TB-242 · A fixed integer sign and the cost of writing an endpoint
 
 **Before implementation, 24 December 2026.** For TB-240, separate
