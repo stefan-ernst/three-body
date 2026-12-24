@@ -208,6 +208,10 @@ For [R8-B](../research/R8-B.md), [EndpointTurn](contracts/EndpointTurn.lean)
 checks the common virial sample, exterior norm and two turn arguments
 under curvature bounds. Deriving the bounds and pricing the events
 are paper steps.
+For [R8-C](../research/R8-C.md), [OrderExchange](contracts/OrderExchange.lean)
+checks the lifetime of a fixed coordinate ordering from the Cartesian
+equations for a pair with a distant outsider or for all three bodies.
+Selection of the two intervals and the arithmetic comparison are on paper.
 For [R20k](../research/R20k.md), [RelativeLength](contracts/RelativeLength.lean)
 checks the clock bound from the three radial projections and normalized
 rate hypotheses. The polynomial lift, physical identification, coefficient

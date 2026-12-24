@@ -30,6 +30,7 @@ import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
 import ThreeBody.EndpointSign
 import ThreeBody.EndpointTurn
+import ThreeBody.OrderExchange
 import ThreeBody.RelativeLength
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
@@ -909,6 +910,10 @@ open ThreeBody
 #print axioms EndpointTurn.turn
 #print axioms EndpointTurn.isolated
 #print axioms EndpointTurn.crowded
+#print axioms OrderExchange.pull
+#print axioms OrderExchange.duration
+#print axioms OrderExchange.window
+#print axioms OrderExchange.ranked
 #print axioms RelativeLength.longest
 #print axioms RelativeLength.pair
 #print axioms RelativeLength.duration

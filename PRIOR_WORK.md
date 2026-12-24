@@ -1205,6 +1205,44 @@ prediction on this family by the reduced R30 learner. The stronger
 cell premise of TB-224 is not used. [Lean](scripts/contracts/CoOrbital.lean)
 checks three implications only; general state-only discovery is open.
 
+## TB-244 · Can order exchanges replace the zero-spin test?
+
+**Before implementation.** [R8-B](research/R8-B.md) leaves an additional
+integrated potential bound at zero spin when the events are pair
+minima. [Montgomery, Thm 1.1](https://people.ucsc.edu/~rmont/papers/noSyzygies.pdf)
+forces collinearities for zero angular momentum and negative energy
+apart from Lagrange homotheties, including binary continuation. A
+change in one coordinate ordering in space is a different event:
+it need not be a syzygy and we require quantitative depth and time
+at arbitrary spin and energy. The pin comparisons immediately below
+apply here too: inertia floors are not pair floors, and
+`checks/src/stable_events.py` uses flow panels for strict minima.
+Neither [R20k](research/R20k.md)'s acceleration norm nor the local
+[turn argument](ThreeBody/EndpointTurn.lean) gives the signed pull
+on a whole interval of fixed coordinate order.
+
+**Decision.** Use the sum of absolute components for one short pair,
+then, if isolation is lost, the sum of the three coordinate ranges
+of the entire configuration. On a fixed ordering each is a linear
+projection; extreme bodies accelerate inward. Choose the decreasing
+time direction separately at each stage. Test whether the resulting
+time to a genuine order exchange or ordinary boundary is at most a
+mass-dependent multiple of the initial gap to power `3/2`, with the
+exchanging pair still short. Use the R8-B energy bound for the
+converse. Stop at that implication; no observation algorithm or
+numerical experiment.
+
+**Result.** [R8-C](research/R8-C.md) replaces the pair-minimum and
+zero-spin tests by one event bound. The [contract](scripts/contracts/OrderExchange.lean)
+derives `u d² < 8 A³` directly from the Cartesian equations for
+initial span at most `A`, nonpositive initial span derivative,
+minimum mass at least `u`, unchanged extreme labels and the explicit
+outsider distance test. With all three bodies the last test is empty.
+Two applications give the paper event implication. Unlike the
+syzygy result, these exchanges need not involve collinearity, and
+the proof assumes no spin or energy sign. The arithmetic separation
+and uniform sign computation remain open.
+
 ## TB-243 · Are close endpoints timed pair minima?
 
 **Before implementation.** [R8-A](research/R8-A.md) makes uniform

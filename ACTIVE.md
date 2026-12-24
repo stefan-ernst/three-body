@@ -53,12 +53,15 @@ side of a plane body 0 reaches with unit margin? The second question
 alone retains the external conditional hardness. The reduction uses
 only the requested endpoint and one nearby inward date.
 
-**TB-243 · How a short date can see a small gap.** [R8-B](research/R8-B.md)
-reduces Size to joint depth and timing of pair minima or finite
-collision boundaries, plus a bound on the logarithm of accumulated
-potential only at zero centered angular momentum. At nonzero angular
-momentum the timing cost alone agrees with the endpoint cost up to
-an additive linear input allowance.
+**TB-244 · Which short dates see a small gap?** [R8-C](research/R8-C.md)
+reduces Size to the timing and depth of coordinate order exchanges
+and the timing of the finite ordinary boundary. The event and endpoint
+bit costs differ by at most linear input cost. This removes the
+additional zero-spin test of [TB-243](research/R8-B.md) by changing
+events. [Lean](scripts/contracts/OrderExchange.lean) bounds how long
+the same bodies can remain extreme along each axis. Can a short rational
+date lie exceptionally close to an exchange of an exceptionally close
+pair, or to collision?
 
 **Where the general argument stops.** [TB-239](research/R32-B.md)
 can certify reuse when a short return passes its test. [TB-226](research/R30-I.md)
