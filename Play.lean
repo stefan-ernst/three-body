@@ -29,6 +29,7 @@ import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
 import ThreeBody.EndpointSign
+import ThreeBody.RelativeLength
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -900,6 +901,9 @@ open ThreeBody
 #print axioms EndpointSign.race
 #print axioms EndpointSign.terminal
 #print axioms EndpointSign.secant
+#print axioms RelativeLength.longest
+#print axioms RelativeLength.pair
+#print axioms RelativeLength.duration
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change

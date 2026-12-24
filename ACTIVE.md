@@ -35,6 +35,15 @@ input. For one fixed rational launch at integer date `N` and precision
 The endpoint itself has a short proof. [Contract](scripts/contracts/EulerOrder.lean)
 · [Comparison](PRIOR_WORK.md#tb-240--does-early-block-success-cover-the-ordinary-domain).
 
+**TB-240 · A general upper bound in relative length.**
+[R20k](research/R20k.md) gives one paper algorithm costing
+`poly(L+p+1+V)` where `V` is the length traced by the three unit
+directions and log gaps together. It computes from launch coefficients
+without being given `V`. [Lean](scripts/contracts/RelativeLength.lean)
+checks the clock estimate from radial projections and rate bounds.
+The worst-case loss for a common answer on a launch ball is linear
+in `V` bits. Skipping large `V` at the exact point remains open.
+
 **TB-242 · Two necessary and jointly sufficient tests.**
 [R8-A](research/R8-A.md) reduces the uniform question on paper to
 integer launches at time one with body 0 initially at the origin.

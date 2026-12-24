@@ -18,6 +18,49 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-240 · Paying for relative motion
+
+**Before formalization, 24 December 2026.** Can the whole cost on
+every ordinary input be bounded by one polynomial in input length,
+precision and the integrated speed of the three relative vectors
+divided by their respective lengths? This last quantity is a cost
+parameter only. It includes turns and changes of log scale.
+
+* [Antoñana, Chartier and Murua, §§4,6, (39), (64)–(67)](https://arxiv.org/html/2103.12839v3)
+  obtain uniform analytic strips using relative speeds and bounds
+  on **individual** accelerations. A large common pull divided by a
+  short edge can overcharge the tide. [Huayno's timestep kernel](https://github.com/amusecode/amuse/blob/main/src/amuse_huayno/src/evolve_kern.cl#L100-L132)
+  already combines the pair crossing and pair free-fall scales, with
+  step corrections, for numerical integration. Neither comparison
+  supplies a bound on certified endpoint bit work in relative length.
+* The [pin](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  has an exact disk formula with regularized binary contacts.
+  [R4](paper/coefficient-blocks.typ) gives a paper solver polynomial
+  in disk depth and readout losses; [ParityBlock](ThreeBody/ParityBlock.lean)
+  checks the parity model and affine dependence. The pin's clock can
+  charge the eighth power of elapsed time even at uniform speed.
+  [R20i](research/R20i.md) proves termination on the ordinary domain;
+  [R20j](research/R20j.md) rules out its uniform polynomial clock.
+* **Decision.** Use the pair scales and a date term. Factor the exact
+  tidal difference before normalizing, to obtain a bounded polynomial
+  field even for unbounded mass ratios. Test cancellation against the
+  longest edge, then integrate the normalized acceleration against
+  the velocity to charge gravity to actual relative motion. Check
+  both clock ends, readout conditioning and the cost of failed probes.
+  No orbit samples or experiments. Even a successful estimate must
+  address the distinction between length and its binary logarithm.
+
+**Result.** [R20k](research/R20k.md) derives `S=Θ(1+V)` for the
+pair clock with a horizon term. The [contract](scripts/contracts/RelativeLength.lean)
+checks radial noncancellation and the integrated bound under the
+stated projection and rate hypotheses. Unlike the pin, this clock
+puts first collision at infinite scaled distance. The physical lift
+and transfer of R4 to a `poly(L+p+1+V)` direct bit bound are on paper.
+Section 4 bounds the radius loss for arbitrary ordinary queries;
+R20j shows sharp linear dependence in `V` bits. [R8-A](research/R8-A.md)
+still leaves the integer sign and terminal size questions open:
+large `V` can occur even with small output and cheap exact prediction.
+
 ## TB-240 · Does early block success cover the ordinary domain?
 
 **Before formalization, 23 December 2026.** [R20i](research/R20i.md)
