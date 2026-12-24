@@ -133,16 +133,17 @@ correction. Its three cycles need not lie on the launch orbit closure.
 [Lean contract](scripts/contracts/KickReturn.lean) ·
 [Comparison](PRIOR_WORK.md#tb-92--physical-return-clocks-at-one-fixed-kick).
 
-**TB-226 · What if the mean has no eigenbasis?** [R30-N](research/R30-N.md)
-removes the mean-spectrum hypothesis on paper, retaining moderate
-growth. On each slow window use a scalar equation: a large balanced
-companion matrix must split, even if the original mean was defective.
-[R30-M](research/R30-M.md) learns where to reset the error bound;
-[R30-L](research/R30-L.md) gives a single conserved form in the
-separated case. Can Newtonian motion supply the local bounds without
-polynomial total slow time or the fast-angle divisor estimate?
-[Lean contract](scripts/contracts/HistoryCompanion.lean) ·
-[Comparison](PRIOR_WORK.md#tb-226--can-the-mean-be-defective).
+**TB-226 · What does a successful check have to prove?**
+[R30-O](research/R30-O.md) shows on paper that every passing
+[R30-M](research/R30-M.md) trial bounds the true variation. On the
+Euler circle it requires `b² > 8N` for `N` radians, even after
+rescaling to integer launches at time one. With moderate growth,
+a slow beat defeats the local form argument of [R30-N](research/R30-N.md)
+without its divisor bound in a polynomial Hamiltonian, not yet in
+Newtonian gravity. Can we verify the learned central fit using the
+exact launch without paying for all nearby errors?
+[Lean contract](scripts/contracts/HistoryBeat.lean) ·
+[Comparison](PRIOR_WORK.md#tb-226--can-a-slow-beat-defeat-every-local-form).
 
 **TB-226 · Can a learner certify cancellation?** [R30-K](research/R30-K.md)
 learns independent local bounds, transport between reflected dates

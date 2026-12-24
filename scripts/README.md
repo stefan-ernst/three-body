@@ -196,6 +196,11 @@ For [R30-N](../research/R30-N.md), [HistoryCompanion](contracts/HistoryCompanion
 checks the two-grid interpolation bound, distinct roots in the balanced
 limit, differential change and halving estimate. The analytic charts,
 dimension induction, averaging and predictor costs are on paper.
+For [R30-O](../research/R30-O.md), [HistoryBeat](contracts/HistoryBeat.lean)
+checks pulse suppression, orthogonality of the sampled tones, the
+width cost of arbitrary assignments to local fits and the Euler trial
+budget. The Hamiltonian construction, transport estimates, extraction
+and transfer from accepted tests to the true Jacobian are on paper.
 For [R30-clock](../research/R30-clock.md), [PairClock](contracts/PairClock.lean)
 checks the clock factor and lower bound, pulled Newtonian equations,
 cleared derivative, binary oscillator and stopping bracket. The learner

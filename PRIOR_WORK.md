@@ -65,6 +65,21 @@ Compare with the actual variational equation after acceptance using
 that width of an exact form is necessary for this test. A bound on
 its exponent would not be a bound on arbitrary rational algorithms.
 
+**Result.** [R30-O](research/R30-O.md) obtains two distinct
+obstructions. A passing R30-M trial bounds the true squared
+variation gain by `2^(b²)`. The Euler mode forces `b²>8N` even
+in [R8-A](research/R8-A.md)'s integer unit-time format after a
+change of units. This uses the actual test, not just its sufficient
+width hypothesis, and differs from R20j's machine bound. Under
+moderate growth a polynomial Hamiltonian beat forces `6hr≥2^m`
+for `h` pieces and entry width `r`, even with polynomial total
+logarithmic loss. It refutes the divisor-free analytic implication
+only. Continuous orthogonalization and retention of a near resonance
+do not supply the missing width estimate. [Lean](scripts/contracts/HistoryBeat.lean)
+checks finite pulse, sampled rank and gain estimates. The transfer
+from acceptance, analytic example and extraction remain on paper.
+Return to verification specific to the exact launch.
+
 ## TB-226 · Can the mean be defective?
 
 **Before implementation, 23 December 2026.** [R30-M](research/R30-M.md)
