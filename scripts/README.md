@@ -216,6 +216,10 @@ For [R20k](../research/R20k.md), [RelativeLength](contracts/RelativeLength.lean)
 checks the clock bound from the three radial projections and normalized
 rate hypotheses. The polynomial lift, physical identification, coefficient
 solver and bit costs are on paper.
+For [R20l](../research/R20l.md), [PerimeterClock](contracts/PerimeterClock.lean)
+checks the two-ended dilation and spin bound and the logarithmic
+clock estimate from radial identities and the Sundman inequality.
+The normalized spatial lift, series algorithm and bit costs are on paper.
 For [R32](../research/R32.md), [DelayTransport](contracts/DelayTransport.lean)
 checks the nonlinear sign bound, balanced copies, calendar margin,
 phase error, threshold, reversible bit update and reuse of single-bit effects. The physical

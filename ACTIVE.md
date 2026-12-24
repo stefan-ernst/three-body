@@ -53,6 +53,15 @@ side of a plane body 0 reaches with unit margin? The second question
 alone retains the external conditional hardness. The reduction uses
 only the requested endpoint and one nearby inward date.
 
+**TB-240 · What does an intervening near collision cost?**
+[R20l](research/R20l.md) removes the smallest intervening pair gap
+from the direct promise bound on paper. The integer sign costs at
+most `2^O(L+1) poly(1+Z)`, where `Z` measures the logarithmic depth
+of compression of the whole system. At nonzero angular momentum
+this gives `2^O(L+1)`. [Lean](scripts/contracts/PerimeterClock.lean)
+checks the radial estimates. The clock can cross binary contact,
+so this method relies on the ordinary promise.
+
 **TB-244 · Which short dates see a small gap?** [R8-C](research/R8-C.md)
 reduces Size to the timing and depth of coordinate order exchanges
 and the timing of the finite ordinary boundary. The event and endpoint

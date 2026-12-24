@@ -18,6 +18,53 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-240 · Removing the closest binary passage from the direct cost
+
+**Before formalization, 24 December 2026.** Can the promise version
+of [R20k](research/R20k.md) avoid charging for the depth of *any*
+intervening binary pass, with an absolute polynomial for all positive
+mass ratios and **logarithmic** sensitivity to total compression?
+
+* [Moeckel–Montgomery §7, especially (95)](https://arxiv.org/html/1202.0972v1)
+  combine planar regularization with McGehee scaling. They also
+  flag finite scaled escape time. The [pinned spatial lift](foundation/three-body-lean/ThreeBody/SpaceData.lean)
+  has a different gauge. [Variance](foundation/three-body-lean/ThreeBody/SpatialVariance.lean)
+  describes its momenta, [Reserve](foundation/three-body-lean/ThreeBody/SpatialReserve.lean)
+  controls spin and [SpaceArithField](foundation/three-body-lean/ThreeBody/SpaceArithField.lean)
+  implements the sphere field. Its meter charges powers of the
+  inverse perimeter, even using [VirialClock](foundation/VirialClock.lean).
+* The pin's drafts [AA](foundation/three-body-lean/docs/drafts/fast_forecast.md),
+  [AE](foundation/three-body-lean/docs/drafts/entire_clock.md) and
+  [AL](foundation/three-body-lean/docs/drafts/intrinsic_length.md)
+  use consecutive regularized charts and can skip tight binary
+  revolutions. Their constants assume compact positive mass ranges.
+  [R30-E](research/R30-E.md) and [R30-K §7](research/R30-K.md#7-why-fast-flybys-do-not-evade-the-obstruction)
+  treat arbitrary ratios, but their clocks still diverge on approach
+  to binary contact. [R8-B](research/R8-B.md) prices the integrated
+  potential, not the integral weighted by inverse square root of size.
+* **Decision.** Normalize the pin's three roots by square root of
+  perimeter before compactification. Control scaled momenta from
+  endpoint dilation and spin by a two-sided Sundman comparison.
+  Integrate the derivative of scaled dilation against log size to
+  price the new clock. Transfer [R4](paper/coefficient-blocks.typ)
+  without stepping the physical orbit. Test binary continuation
+  versus domain certification, escape, zero spin, and all costs of
+  inversion. No restricted applications or numerical experiments.
+
+**Result.** [R20l](research/R20l.md) obtains the direct promise
+bound `poly(L+p+g+B+Z)`. The [contract](scripts/contracts/PerimeterClock.lean)
+derives the two radial derivatives from Cartesian Newton and checks
+the maximum principle and weighted potential estimate with explicit
+energy, reserve and constant hypotheses. The pin's gauge variance
+and the [R8-B](research/R8-B.md) exterior identity bound the scaled
+momenta. The physical construction, transfer of R4 and costs are
+paper results. This avoids the clearance charge in R20k, at the
+expense of losing its ordinary-domain verification. It can still
+charge every binary revolution, unlike AL. For [Side](research/R8-A.md)
+the result is single exponential in input length at nonzero spin.
+At zero spin `Z` remains; the [R8-C](research/R8-C.md) criterion
+for terminal height does not price total compression in the interior.
+
 ## TB-240 · Paying for relative motion
 
 **Before formalization, 24 December 2026.** Can the whole cost on
