@@ -18,6 +18,53 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-226 · Can a slow beat defeat every local form?
+
+**Before implementation, 24 December 2026.** The [general endpoint
+question](ACTIVE.md#the-open-question-for-tb-1) counts verification.
+Test the following step for removing the advice from [R30-I](research/R30-I.md):
+do short analytic Hamiltonian clocks with moderate two-way growth
+force [R30-M](research/R30-M.md)'s local forms, without any frequency
+arithmetic? Stop at a proof or counterexample to that implication.
+Do not treat failure of this step as a prediction lower bound.
+
+* [Gauckler–Hairer–Lubich, §3.1, Lemma 1](https://arxiv.org/pdf/1205.2070v2)
+  find a gap for a fixed expansion order and modify near-resonant
+  frequencies to achieve exact resonance. The conclusion concerns
+  energy separation. A retained beat may still make exponentially
+  many turns on our horizon. [Coronel–Navas–Ponce, Theorem A](https://arxiv.org/abs/1101.3523)
+  find a continuous orthogonalizing change for bounded cocycles over
+  minimal dynamics. Neither result prices a finite-time form's
+  aligned widths, even given the phase variables.
+* [TaylorFourier.jl, `integrate!`](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl#L252-L304)
+  divides by harmonics of a supplied frequency in floating arithmetic.
+  The pinned [SpatialPassageResonance](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/ThreeBody/SpatialPassageResonance.lean)
+  concerns relative speed in a gravitational passage. Neither
+  certifies a compressed solution of the matrix energy equation.
+* [R30-J §5](research/R30-J.md#5-why-growth-alone-is-a-problem)
+  uses a switch with exponentially small analytic margin. It cannot
+  be inserted directly into [R30-N](research/R30-N.md). Try three
+  separated polynomial pulses of logarithmic degree instead, one
+  for changing a slow scalar and two for rotations in incompatible
+  bases. Reuse [HistoryMetric](ThreeBody/HistoryMetric.lean) and
+  [CoOrbital](ThreeBody/CoOrbital.lean) for contrast and rank.
+  Test **all** precision-dependent choices of reset intervals and
+  form starts, not just a global conserved form. Check the full
+  polynomial Hamiltonian lift, including the variation of its clock.
+  No numerical experiments.
+
+**Return to TB-1.** Test whether small [R30-M §2](research/R30-M.md)
+*accepting trials* can be guaranteed on the full ordinary domain.
+Stop at a bound on trial scale. [R20j](research/R20j.md) prices the
+header and enumeration in a different machine. [R20a-circle](research/R20a-circle.md)
+shows that the same exact launch has a cheap constrained solution.
+[R15-C §2](research/R15-C.md) and [EulerMode](foundation/EulerMode.lean)
+give the in-plane rate and shape; use the growing time orientation.
+Compare with the actual variational equation after acceptance using
+[R30-J §2](research/R30-J.md), then price every reset. No assumption
+that width of an exact form is necessary for this test. A bound on
+its exponent would not be a bound on arbitrary rational algorithms.
+
 ## TB-226 · Can the mean be defective?
 
 **Before implementation, 23 December 2026.** [R30-M](research/R30-M.md)
