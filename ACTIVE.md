@@ -35,6 +35,15 @@ input. For one fixed rational launch at integer date `N` and precision
 The endpoint itself has a short proof. [Contract](scripts/contracts/EulerOrder.lean)
 · [Comparison](PRIOR_WORK.md#tb-240--does-early-block-success-cover-the-ordinary-domain).
 
+**TB-242 · Two necessary and jointly sufficient tests.**
+[R8-A](research/R8-A.md) reduces the uniform question on paper to
+integer launches at time one with body 0 initially at the origin.
+Can the final inverse gaps need more than polynomially many bits?
+Even with all final distances at least one, can we decide which
+side of a plane body 0 reaches with unit margin? The second question
+alone retains the external conditional hardness. The reduction uses
+only the requested endpoint and one nearby inward date.
+
 **Where the general argument stops.** [TB-239](research/R32-B.md)
 can certify reuse when a short return passes its test. [TB-226](research/R30-I.md)
 can learn a compressed history under width and growth assumptions.

@@ -28,6 +28,7 @@ import ThreeBody.DateMetric
 import ThreeBody.DeformReadout
 import ThreeBody.DistanceCertificate
 import ThreeBody.EndpointCell
+import ThreeBody.EndpointSign
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -893,6 +894,12 @@ open ThreeBody
 #print axioms VirialClock.speed
 #print axioms VirialClock.invariant
 #print axioms VirialClock.complete
+#print axioms EndpointSign.endpoint
+#print axioms EndpointSign.transform
+#print axioms EndpointSign.compare
+#print axioms EndpointSign.race
+#print axioms EndpointSign.terminal
+#print axioms EndpointSign.secant
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change

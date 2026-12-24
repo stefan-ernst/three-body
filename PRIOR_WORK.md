@@ -1162,6 +1162,51 @@ prediction on this family by the reduced R30 learner. The stronger
 cell premise of TB-224 is not used. [Lean](scripts/contracts/CoOrbital.lean)
 checks three implications only; general state-only discovery is open.
 
+## TB-242 · A fixed integer sign and the cost of writing an endpoint
+
+**Before implementation, 24 December 2026.** For TB-240, separate
+polynomial output length from the remaining computational question,
+independently of the R20i scheduler. Can both be posed at time one,
+on integer data, with the computation asking just one unit-gap
+Cartesian sign? Stop at the general equivalence or an obstruction.
+
+* [Chenciner, §1](https://perso.imcce.fr/alain-chenciner/CelMechSaari.2001.pdf)
+  gives Lagrange–Jacobi and energy. [Moeckel](https://www-users.cse.umn.edu/~rmoeckel/notes/CentralConfigurations.pdf)
+  discusses scaling. At `dcfa48c` the foundation's
+  [sensor_eq](foundation/three-body-lean/ThreeBody/SpaceFlyoutCoulombImpactSensor.lean)
+  reads binding from inertia derivatives. Locally [GramNormal.moment](ThreeBody/GramNormal.lean)
+  and [PhaseDrift.similarity_on](ThreeBody/PhaseDrift.lean) check
+  physical identities, the latter preserving masses. [R8](research/R8.md)
+  prices velocities from positions at a fixed launch ordinary forever.
+  We must control positions too, with varying inputs and no safe future.
+* [Doron-Arad–Mossel v1, Thm 1](https://arxiv.org/pdf/2612.22767v1)
+  treats distance hardness. [R15-A](research/R15-A.md) conditionally
+  encodes TQBF by a coordinate sign. Neither gives the converse
+  reduction for all ordinary inputs. [R31-A](research/R31-A.md) uses
+  a real launch. [R20i](research/R20i.md) halts exactly on ordinary
+  queries; [cmd/predict](cmd/predict/main.go) has finite certificate
+  and time budgets. [R32-B](research/R32-B.md) can reject and
+  [R30-I](research/R30-I.md) requires growth and width bounds.
+* **Decision.** Differentiate `I−tI′+2Et²` to control `x−tv` by
+  launch inertia and endpoint binding. Scale masses with space and
+  signed time, clearing denominators exactly. Use tolerant comparisons,
+  adaptive endpoint clearance and one inward difference. Charge
+  off-gap calls explicitly. Distinguish ordinary-promise correctness
+  from sound certification of ordinariness itself. No experiments.
+
+**Result.** [R8-A](research/R8-A.md) gives the paper equivalence, with
+the bit-cost reduction valid separately on the ordinary promise and
+with a sound domain test. Only the endpoint gap enters output height.
+One inward date suffices even at a negative query. The sign reduction
+can promise final distances at least one if the integer size bound
+holds. Without that distance promise, `O(L+p+g+1)` sign calls suffice
+with no gap advice. Unlike a lower bound on the R20i schedule, the
+comparison applies to every predictor under the same output convention.
+DAM F.2 (481)–(482), (490)–(491) would already force `P=PSPACE` from
+the sign algorithm alone, using the speed bound to normalize even
+the whole arc. No general polynomial upper bound, class separation
+or independent proof of the external reduction is asserted.
+
 ## TB-241 · Weight of the Newtonian correction
 
 **Before implementation, 23 December 2026.** General endpoint step:
