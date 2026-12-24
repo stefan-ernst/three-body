@@ -163,9 +163,10 @@ checks the projected Newtonian curvature, interior edge comparison and
 free-fall bound, and a common clock majorant from an approximate fit.
 The complex disk and resulting width and bit bounds are on paper.
 For [R30-G](../research/R30-G.md), [PointPrediction](contracts/PointPrediction.lean)
-checks the perturbed correction, real lag widths from bounded products
-and signed primitives, and the actual-length grid implication. The
-Newtonian recurrence-to-formula step and R30 learner are paper inputs.
+checks the perturbed correction, weight `14j` from the Newtonian seed
+rows and operator identities, real lag widths for value and derivative,
+and the actual-length grid implication. Physical realization, transfer
+to the full lift and the R30 learner are paper inputs.
 For [R30-H](../research/R30-H.md), [CoOrbital](contracts/CoOrbital.lean)
 checks the secular coefficient sign, cancellation in the quadratic
 energy and the sampled rank bound. The orbit, averaging, freezing
@@ -207,6 +208,10 @@ For [R30-clock-3](../research/R30-clock-3.md), [ReturnSwing](contracts/ReturnSwi
 checks energy transfer, the negative derivative of the radial force
 integral, clock cancellation, leading invariant and phase error sum. The Newtonian
 return expansion, analytic annulus and prediction proof are on paper.
+For [R8-A](../research/R8-A.md), [EndpointSign](contracts/EndpointSign.lean)
+checks the signed endpoint size inequality, unit-time Newtonian
+transformation, comparison margins, terminal clearance under conditional
+rates and noisy secant. Integer encoding, search and bit costs are on paper.
 For [R32](../research/R32.md), [DelayTransport](contracts/DelayTransport.lean)
 checks the nonlinear sign bound, balanced copies, calendar margin,
 phase error, threshold, reversible bit update and reuse of single-bit effects. The physical
@@ -599,6 +604,9 @@ The foundation [EulerOrder](contracts/EulerOrder.lean) contract fixes
 the exact rational launch, integer dates and precision 88. It requires
 existence, an order bound for every passing record, and superpolynomial
 growth of the minimum wire length in binary query length.
+It also bounds every passing block proof and requires the combined
+R20i machine to halt on every such input while taking at least
+`((n−13)/18)²` steps for integer dates `n ≥ 13`.
 For the same input at all precisions it checks the quadratic binary
 length of the rational rotation table, closure on arbitrary unit
 triples and joint physical accuracy for every accepted table.

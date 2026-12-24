@@ -191,6 +191,50 @@ product and growth estimates. The prior learner and analytic
 width arguments remain paper inputs. Bounded analytic projections
 and polynomial slow duration are still substantive restrictions.
 
+## TB-240 · Does early block success cover the ordinary domain?
+
+**Before formalization, 23 December 2026.** [R20i](research/R20i.md)
+gives one verified machine. A run faster than elapsed time entails a
+passing [block trial](ThreeBody/BlockSchedule.lean) of index at most
+the step count. Does such a trial always exist at polynomial cost?
+
+* The [pinned AA draft](https://github.com/flyryan/three-body-lean/blob/dcfa48c47b312d392a270af7b9ed0f1fd486e4ec/docs/drafts/fast_forecast.md#an-input-precision-obstruction)
+  and [EulerPrecision](foundation/EulerPrecision.lean) give a lower
+  bound for approximate input oracles. An exact rational input has
+  no such uncertainty. [R20a-circle](research/R20a-circle.md) uses
+  the same exact launch to obstruct a different verifier by switching
+  at the first cell. Its short circle proof rules out interpreting
+  that obstruction as inherent endpoint cost.
+* [CAPD's rigorous ODE interface](https://capd.ii.uj.edu.pl/html/odes_rigorous.html)
+  propagates an initial set, which can be a point.
+  [BlockReplay](ThreeBody/BlockReplay.lean) permits reuse given a
+  successful second test. Neither says that *every* passing
+  [BlockCheck](ThreeBody/BlockCheck.lean) necessarily covers a
+  ball whose radius can be priced from the proof word.
+* **Decision.** Use strict rational slack in `budget` to enlarge
+  the launch error in `Arrays.residual` even when the checker input
+  is exact. Bound the reciprocal of the permitted increment by
+  `BlockLearn.Bits` arithmetic on the actual header. A real second
+  solution is a witness against the certificate, never a second
+  algorithm input. Check all three reciprocal coordinates, the
+  possibility of arbitrarily little slack, and the schedule's
+  pairing cost. Apply [EulerSwitch](foundation/EulerSwitch.lean)
+  only to decide the universal early-success claim, then stop.
+  No external hardness assumption or numerical experiment is needed.
+  [R15-A](research/R15-A.md) instead depends on physical hardness
+  estimates; [R31-A](research/R31-A.md) allows computable-real inputs.
+
+**Result.** [R20j](research/R20j.md) refutes universal early block
+success. The [signed contract](scripts/contracts/Direct.lean) prices
+nearby starts from the actual wire and both branches of the schedule.
+Unlike the oracle and first-cell arguments, the [machine contract](scripts/contracts/EulerOrder.lean)
+requires termination and `N ≤ 18 floor(√t)+13` for the same R20i
+implementation at precision 88 on the fixed exact launch. The
+quadratic time bound uses the pairing schedule; the linear proof
+length obstruction is independent of discovery. The extension to
+arbitrary common answers on rational balls in §4 is on paper. A
+general algorithm exploiting the exact point remains open.
+
 ## TB-239 · Finding reuse in one short return
 
 **Before implementation, 23 December 2026.** Can a calculation from
@@ -1290,6 +1334,93 @@ guard controls growth. Exact symmetry permits verified polynomial
 prediction on this family by the reduced R30 learner. The stronger
 cell premise of TB-224 is not used. [Lean](scripts/contracts/CoOrbital.lean)
 checks three implications only; general state-only discovery is open.
+
+## TB-242 · A fixed integer sign and the cost of writing an endpoint
+
+**Before implementation, 24 December 2026.** For TB-240, separate
+polynomial output length from the remaining computational question,
+independently of the R20i scheduler. Can both be posed at time one,
+on integer data, with the computation asking just one unit-gap
+Cartesian sign? Stop at the general equivalence or an obstruction.
+
+* [Chenciner, §1](https://perso.imcce.fr/alain-chenciner/CelMechSaari.2001.pdf)
+  gives Lagrange–Jacobi and energy. [Moeckel](https://www-users.cse.umn.edu/~rmoeckel/notes/CentralConfigurations.pdf)
+  discusses scaling. At `dcfa48c` the foundation's
+  [sensor_eq](foundation/three-body-lean/ThreeBody/SpaceFlyoutCoulombImpactSensor.lean)
+  reads binding from inertia derivatives. Locally [GramNormal.moment](ThreeBody/GramNormal.lean)
+  and [PhaseDrift.similarity_on](ThreeBody/PhaseDrift.lean) check
+  physical identities, the latter preserving masses. [R8](research/R8.md)
+  prices velocities from positions at a fixed launch ordinary forever.
+  We must control positions too, with varying inputs and no safe future.
+* [Doron-Arad–Mossel v1, Thm 1](https://arxiv.org/pdf/2612.22767v1)
+  treats distance hardness. [R15-A](research/R15-A.md) conditionally
+  encodes TQBF by a coordinate sign. Neither gives the converse
+  reduction for all ordinary inputs. [R31-A](research/R31-A.md) uses
+  a real launch. [R20i](research/R20i.md) halts exactly on ordinary
+  queries; [cmd/predict](cmd/predict/main.go) has finite certificate
+  and time budgets. [R32-B](research/R32-B.md) can reject and
+  [R30-I](research/R30-I.md) requires growth and width bounds.
+* **Decision.** Differentiate `I−tI′+2Et²` to control `x−tv` by
+  launch inertia and endpoint binding. Scale masses with space and
+  signed time, clearing denominators exactly. Use tolerant comparisons,
+  adaptive endpoint clearance and one inward difference. Charge
+  off-gap calls explicitly. Distinguish ordinary-promise correctness
+  from sound certification of ordinariness itself. No experiments.
+
+**Result.** [R8-A](research/R8-A.md) gives the paper equivalence, with
+the bit-cost reduction valid separately on the ordinary promise and
+with a sound domain test. Only the endpoint gap enters output height.
+One inward date suffices even at a negative query. The sign reduction
+can promise final distances at least one if the integer size bound
+holds. Without that distance promise, `O(L+p+g+1)` sign calls suffice
+with no gap advice. Unlike a lower bound on the R20i schedule, the
+comparison applies to every predictor under the same output convention.
+DAM F.2 (481)–(482), (490)–(491) would already force `P=PSPACE` from
+the sign algorithm alone, using the speed bound to normalize even
+the whole arc. No general polynomial upper bound, class separation
+or independent proof of the external reduction is asserted.
+
+## TB-241 · Weight of the Newtonian correction
+
+**Before implementation, 23 December 2026.** General endpoint step:
+does the force update preserve polynomial-width witnesses without a
+separate width assumption on its iterates? Stop at this implication
+or a counterexample. It cannot give uniform coverage of ordinary
+queries or bound the cost of discovering a representation.
+
+* [Calvo–Makazaga–Murua (11)–(14)](https://arxiv.org/pdf/2406.03124)
+  truncate Picard iterates in a small parameter with an outer order
+  shift. [TaylorFourier.jl `integrate!`](https://github.com/jmakazaga/Taylor-Fourier/blob/main/code/TaylorFourier.jl#L252)
+  uses supplied harmonics and floating-point arrays. Neither the
+  periodic grid nor the numerical cost applies to our arbitrary real
+  generators and signed primitive witnesses.
+* [SpaceJet](foundation/three-body-lean/ThreeBody/SpaceJet.lean) at
+  `dcfa48c` proves normalized scalar convolution. [PowerLogJet](ThreeBody/PowerLogJet.lean)
+  uses Leibniz and algebraic roots in a power-log basis. [R17c §§2–3](research/R17c.md)
+  counts correction trees; [TB-225](research/R30-G.md#7-from-values-to-derivative-profiles-in-lean)
+  takes a finite value formula as input. None checks its weight
+  directly on the Banach-valued `stage`.
+* **Decision.** Factor out the outer `z` before induction. Allow
+  weight `14j+10` in order `j` of the remaining bracket. A child
+  brings this factor back, paying for up to four more seeds. Prove
+  closure under analytic substitution at a zero constant term by
+  the chain and product rules, including the inverse three-halves
+  germ. Commute continuous linear observations and the primitive
+  operator with jets. Check the result against the independent
+  signed-integral `Recipe` specification including the empty sum.
+
+**Result.** [R30-G §8](research/R30-G.md#8-the-newtonian-recurrence-in-lean)
+proves the implication. Unlike the supplied-harmonic calculation,
+[CorrectionJet](ThreeBody/CorrectionJet.lean) uses scalar analytic
+substitution at zero and [CorrectionWeight](ThreeBody/CorrectionWeight.lean)
+tracks the actual shifted iterates. The [contract](scripts/contracts/PointPrediction.lean)
+forms the Jacobian and adjoint defect from input rows. It gives
+weight `14j` for any derivative order `j`, `14m` for the sum below
+`m`, then the same real profiles for the central correction and its
+launch derivative. The seed space allows exact resonances and both
+signs of time. The physical realization, full lifted profiles and
+launch-only machine costs still require separate arguments. A width
+witness alone does not bound the work at an arbitrary endpoint.
 
 ## TB-225 · From signed primitives to real lag profiles
 

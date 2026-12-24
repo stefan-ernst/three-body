@@ -61,7 +61,7 @@ SUITES = {
                     "PlanetaryReturn", "ShiftWidth", "ScalarSamples", "EncounterAudit",
                     "PhaseAmplitude", "TidalTilt", "RowLabel", "ShortLabel", "FixedLabel",
                     "SharpLabel", "LabelCount", "AdaptiveLabel", "HistoryFit", "HistorySecant",
-                    "EndpointPrice", "DelayFit", "ReturnClosure", "EncounterAddress", "EncounterBlock",
+                    "EndpointPrice", "EndpointSign", "DelayFit", "ReturnClosure", "EncounterAddress", "EncounterBlock",
                     "ReturnGrid", "RadialTransport", "EulerBatch", "ProjectedClock", "PointPrediction",
                     "CoOrbital", "HistoryBranch", "HistoryMetric", "HistoryFold", "HistoryPhase",
                     "KickReturn", "PairClock", "CommonClock", "ReturnSwing", "DelayTransport",

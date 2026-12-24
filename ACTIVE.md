@@ -27,12 +27,29 @@ an obstruction to such a bound under the same input contract.
 Compare the [conditional rational hardness result](research/R15-A.md);
 the [computable-real result](research/R31-A.md) uses different inputs.
 
-**Where the current argument stops.** [TB-239](research/R32-B.md)
+**TB-240 · The existing general machine cannot meet this bound.**
+[R20j](research/R20j.md) shows that every short block certificate
+necessarily tolerates nearby real launches, even on exact rational
+input. For one fixed rational launch at integer date `N` and precision
+88, the combined R20i machine needs `t` steps with `N ≤ 18√t + 13`.
+The endpoint itself has a short proof. [Contract](scripts/contracts/EulerOrder.lean)
+· [Comparison](PRIOR_WORK.md#tb-240--does-early-block-success-cover-the-ordinary-domain).
+
+**TB-242 · Two necessary and jointly sufficient tests.**
+[R8-A](research/R8-A.md) reduces the uniform question on paper to
+integer launches at time one with body 0 initially at the origin.
+Can the final inverse gaps need more than polynomially many bits?
+Even with all final distances at least one, can we decide which
+side of a plane body 0 reaches with unit margin? The second question
+alone retains the external conditional hardness. The reduction uses
+only the requested endpoint and one nearby inward date.
+
+**Where the general argument stops.** [TB-239](research/R32-B.md)
 can certify reuse when a short return passes its test. [TB-226](research/R30-I.md)
 can learn a compressed history under width and growth assumptions.
-Can we bound the work needed to compute and certify one endpoint
-when neither guarantee is available? A fallback proves termination;
-rejection by a particular test does not prove hardness.
+Without either guarantee, can we certify the exact launch without
+having to cover a whole ball of nearby starts? A negative result must
+also address methods that exploit the exact rational input.
 
 **Before pursuing a special case**, write the general proof step it
 would establish or refute. Stop when that step is decided. If the
@@ -181,9 +198,11 @@ its phases. On paper, the chart and R30 learner give point answers
 through `N²` for a positive fraction of each fine grid at fixed
 `(1,μ,μ)`. The learner builds a compressed history from the query.
 [TB-225](research/R30-G.md#7-from-values-to-derivative-profiles-in-lean)
-checks the lag fits for the correction and its derivative from one
-bound on finite formulas. Next derive that bound from the Newtonian
-correction recurrence in Lean.
+checks the lag fits for the correction and its derivative.
+[TB-241](research/R30-G.md#8-the-newtonian-recurrence-in-lean)
+derives the `14j` weight bound from Newtonian seed rows and operator
+identities in Lean. This leaves the general question above: how can
+the endpoint cost be controlled without a supplied width guarantee?
 [Lean contract](scripts/contracts/PointPrediction.lean) ·
 [Comparison](PRIOR_WORK.md#tb-224--point-prediction-without-spectral-identification).
 

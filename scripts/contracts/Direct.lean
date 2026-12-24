@@ -1,5 +1,6 @@
 import Certificate
 import ThreeBody.EndpointMachine
+import ThreeBody.BlockMargin
 
 namespace Review.Direct
 open ThreeBody BlockLearn BlockCheck Turing
@@ -72,5 +73,27 @@ theorem tables : ∃ e, ordinary e ∧ ∀ q z t,
 theorem checked : Function.Injective encode ∧ ∃ e, direct e := by
   obtain ⟨e,_,h⟩ := universal
   exact ⟨wire _,e,contract h⟩
+
+/-- Real comparison starts need no encoding. Both flights use the
+requested direction, with the velocity flipped for backward dates. -/
+theorem separated (q : Query) (a : Spatial.Input) (x v y w : Path 3) (g : ℕ)
+    (first : Spatial.Clip.Flight (BlockArc.launch q.input (decide ((q.T:ℝ) < 0)))
+      x v |(q.T:ℝ)|)
+    (second : Spatial.Clip.Flight (BlockArc.launch a (decide ((q.T:ℝ) < 0)))
+      y w |(q.T:ℝ)|)
+    (same : a.m = q.input.m)
+    (near : dist (BlockArc.graph q.input.p q.input.v) (BlockArc.graph a.p a.v) ≤
+      1/(2:ℝ)^g)
+    (apart : 2*(1/(2:ℝ)^q.p) < separation (x |(q.T:ℝ)| 0) (x |(q.T:ℝ)| 1) -
+      separation (y |(q.T:ℝ)| 0) (y |(q.T:ℝ)| 1)) :
+    (∀ c z, check q c = some z → g ≤ 9*(Binary.candidate.put c).length+5) ∧
+    (∀ (e : Binary.Engine) (P : Polynomial ℕ), BodyRuns (race fallback) e P →
+      ∀ z t, Nonempty (TM2OutputsInTime e.machine (Binary.query.put q)
+        (some (encode z)) t) → |q.T| ≤ (t.sqrt:ℚ) ∨ g ≤ 54*t.sqrt+41) := by
+  have lower := fun (c : Candidate) (h : ℕ) (z : Answer) (ok : check q c = some z)
+      (bits : BlockMargin.Header c h) =>
+    BlockMargin.separation_cost (g := g) first second same near apart ok bits
+  exact ⟨fun c z ok => lower c _ z ok (BlockMargin.serialized c),
+    fun _ _ r _ _ out => BlockMargin.runtime r out lower⟩
 
 end Review.Direct

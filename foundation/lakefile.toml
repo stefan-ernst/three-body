@@ -23,7 +23,7 @@ globs = ["WindowLocal.+"]
 
 [[lean_lib]]
 name = "EulerSwitch"
-roots = ["EulerSwitch", "EulerCircle"]
+roots = ["EulerSwitch", "EulerCircle", "EulerRuntime"]
 
 [[lean_lib]]
 name = "EscapeWindow"
