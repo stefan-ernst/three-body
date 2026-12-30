@@ -33,6 +33,7 @@ import ThreeBody.EndpointTurn
 import ThreeBody.OrderExchange
 import ThreeBody.RelativeLength
 import ThreeBody.PerimeterClock
+import ThreeBody.TurnBudget
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -920,6 +921,10 @@ open ThreeBody
 #print axioms RelativeLength.duration
 #print axioms PerimeterClock.ceiling
 #print axioms PerimeterClock.weighted
+#print axioms TurnBudget.pair
+#print axioms TurnBudget.half
+#print axioms TurnBudget.stationary
+#print axioms TurnBudget.labelled
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change

@@ -18,6 +18,64 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-245 · Paying for turns without a binary clearance
+
+**Before formalization, 30 December 2026 (TB-240, TB-223, TB-226).**
+For *every* ordinary rational query can one replace the value of `B`
+in [R20l](research/R20l.md) by the number of direction changes of
+[R30-E §1](research/R30-E.md#1-statements), retaining only logarithmic
+total compression and terminal gap losses? Stop at this implication
+and its cost for the two verification formats. A bound charging every
+turn cannot settle uniform polynomial time: test the rational rotation.
+
+* [Moeckel–Montgomery (95)](https://arxiv.org/pdf/1202.0972)
+  regularize binaries and rescale size in the planar problem.
+  [Antoñana–Chartier–Murua, Lemma 1](https://arxiv.org/pdf/2001.01221)
+  controls complex displacement before a singular denominator;
+  [Huayno](https://github.com/amusecode/amuse/blob/main/src/amuse_huayno/src/evolve_kern.cl#L100-L132)
+  uses crossing and free-fall times for numerical steps. Neither those
+  steps nor [R20k](research/R20k.md)'s bounded polynomial field cross
+  contact at finite cost. At dcfa48c [SpaceData](foundation/three-body-lean/ThreeBody/SpaceData.lean)
+  and [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  give the spatial continuation and inverse, not a turn budget.
+  [R20l §3](research/R20l.md#3-a-single-polynomial-system-from-the-spatial-lift)
+  controls the spectator momentum but rescales the generator by a
+  power of a worst-case bound. [ProjectedClock](ThreeBody/ProjectedClock.lean)
+  and R30-E control the rate away from the two ends of each piece;
+  integrating their simple pole directly needs a clearance.
+* [Fantuzzi–Goluskin (2.5), Thm 2.1](https://arxiv.org/pdf/1907.10997)
+  use auxiliary functions on time and state, under confinement and
+  neighborhood existence. [EndpointPrice](ThreeBody/EndpointPrice.lean)
+  tests all triples without a time label. [R20d §3](research/R20d.md#3-a-scalar-that-survives-a-noisy-physical-step)
+  only controls a tube; [R20a-jet](research/R20a-jet.md) gives exact
+  restrictions but no such containment. [R30-I](research/R30-I.md)
+  prices widths and physical growth separately. Compare also
+  [R30-O §1](https://github.com/stefan-ernst/three-body/blob/e6514e2b2fdda078b38c62a5d0b8971b25db4083/research/R30-O.md)
+  on the growth forced by its tested forms.
+* **Decision.** Use a spatial pair's eccentricity vector and energy
+  to cancel the binary pole; glue three charts by polynomial weights.
+  Normalize the *pair* speed separately from the spectator. Test the
+  small-mass limit, all off-chart derivatives and clock continuation.
+  Combine the interior simple pole with a two-thirds power bound,
+  then transfer [R4](paper/coefficient-blocks.typ). Check whether a
+  scalar potential telescopes at every join, including unrelated
+  states, and what adding time costs. Do not transfer lower bounds
+  between the clocked, stationary and compressed-history formats.
+  No numerical tests or new family.
+
+**Result.** [R20m](research/R20m.md) gives the direct promise cost
+`poly(L+p+1+g+Z+N)` on paper. The integrated estimate uses the
+second, integrable pole from binary regularization together with
+R30-E's simple pole. The new field has bounded coefficients even at
+arbitrarily small positive mass ratios. A time-labelled scalar proof
+and a global history polynomial share this budget; both can require
+degree linear in elapsed time. The exact-circle restrictions help
+mixed prices but cannot fix pure scalar transport. The [contract](scripts/contracts/TurnBudget.lean)
+checks pair cancellations, integration given both rates and the
+continuous-label rotation test; gluing, the physical comparison and
+discovery costs are paper results. The [decision](research/TB-245.md)
+retains the many-turn, zero-spin compression and Size questions.
+
 ## TB-240 · Removing the closest binary passage from the direct cost
 
 **Before formalization, 24 December 2026.** Can the promise version
