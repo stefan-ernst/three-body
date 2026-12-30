@@ -18,6 +18,51 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-246 · Mean clocks on mixed endpoint transfers
+
+**Before implementation, 30 December 2026.** For the ordinary rational
+query of [TB-245](research/TB-245.md), can we price discovery by the
+smallest weak certificate along **one** successful clock inversion,
+without supplying the probes, polynomials or intervening orbit?
+
+* [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean#L50-L70)
+  at `dcfa48c` provides the inverse-clock representation. The bounded
+  field of [R20m §§4–5](research/R20m.md#4-a-bounded-polynomial-field)
+  is a paper input. [TMJets21a](https://github.com/JuliaReach/ReachabilityAnalysis.jl/blob/00760867ac82bbf3aa448e34b9d2e5f4c998aa4c/src/Algorithms/TMJets/TMJets21a/post.jl)
+  integrates and stores successive reach sets. Neither that flowpipe
+  nor the [auxiliary function approach](https://arxiv.org/pdf/1907.10997)
+  (2.5) gives the desired many-turn cost. R20m §7 obstructs one
+  polynomial in the absolute label, not a separate relation per scale.
+* [R31 §§3–5](research/R31.md#3-cost-of-finding-the-prices) and
+  [EndpointPrice](ThreeBody/EndpointPrice.lean) price fixed physical
+  links, not discovery of their clock inverse. [Binyamini Cor. 1](https://arxiv.org/pdf/1406.1858)
+  bounds finite vanishing order at a nonsingular polynomial germ;
+  use the full kernel over the launch number field, with an explicit
+  stationary case. [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+  prices real elimination with fixed variable counts, **after** fixing
+  candidate coefficients. Use [BJ](foundation/three-body-lean/docs/drafts/polynomial_collapse.md#a-search-using-only-polynomial-bit-work)
+  for rounded rational ellipsoids. Neither result bounds weak size.
+* **Decision.** Average the two means at each join, allow only fixed
+  premises, and spend slack by translating each level. Use overlapping
+  dyadic brackets so that all surviving paths can be merged by interval.
+  Stop after testing whether this really prices one weak path, whether
+  [the rational rotation](research/R20a-circle.md) escapes with automatic
+  restrictions, and whether [R31-A](research/R31-A.md)'s same-closure
+  obstruction survives distinct physical times at the same probe.
+  No orbit experiment or extension to another family.
+
+**Result.** [R31-B](research/R31-B.md) prices discovery on a single
+unknown weak path in `poly(L+p+1+g+log(1+S)+W)` on paper. At most two
+intervals survive per root and scale. R20l bounds the log duration by
+`O(1+L)` at nonzero spin. A second use of Binyamini at the competing
+start removes all grid assumptions from a necessary stability test:
+the last two signs and one state imply accuracy near the pinned lift
+relative to a polynomially larger germ kernel at launch. Degree two
+suffices to escape on the rational rotation. R31-A survives every
+restriction but has real input. No general rational `W` bound or
+counterexample is obtained. The [Lean checks](scripts/contracts/MeanTransfer.lean)
+cover finite implications, not the physical lift or the cost proof.
+
 ## TB-245 · Paying for turns without a binary clearance
 
 **Before formalization, 30 December 2026 (TB-240, TB-223, TB-226).**

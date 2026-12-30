@@ -34,6 +34,7 @@ import ThreeBody.OrderExchange
 import ThreeBody.RelativeLength
 import ThreeBody.PerimeterClock
 import ThreeBody.TurnBudget
+import ThreeBody.MeanTransfer
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -925,6 +926,13 @@ open ThreeBody
 #print axioms TurnBudget.half
 #print axioms TurnBudget.stationary
 #print axioms TurnBudget.labelled
+#print axioms MeanTransfer.split
+#print axioms MeanTransfer.telescope
+#print axioms MeanTransfer.tighten
+#print axioms MeanTransfer.child
+#print axioms MeanTransfer.frontier
+#print axioms MeanTransfer.trap
+#print axioms MeanTransfer.propagate
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change
