@@ -27,7 +27,25 @@ an obstruction to such a bound under the same input contract.
 Compare the [conditional rational hardness result](research/R15-A.md);
 the [computable-real result](research/R31-A.md) uses different inputs.
 
-**TB-240 · The existing general machine cannot meet this bound.**
+**TB-245 · [Decision and obstruction map](research/TB-245.md).**
+Keep the exact representation and the cost bounds below. No uniform
+fast predictor or general impossibility theorem is established. The
+next test is to bypass many turns at the exact rational point, bound
+the remaining size losses, or exclude a specified method under this
+input contract.
+
+**TB-240 · Paying for turns without binary clearance.**
+[R20m](research/R20m.md) gives a direct paper bound
+`poly(L+p+1+g+Z+N)` on every promised query. Here `g` counts final
+inverse-gap bits, `Z` is logarithmic total compression and `N` counts
+fixed changes of edge direction. This replaces R20l's large mass and
+energy scales by `N`. At nonzero spin the integer sign now costs
+`poly(L+1+N)`. No turn dates or intervening gap floor are supplied.
+[Lean checks](scripts/contracts/TurnBudget.lean) cover pair
+cancellations, rate integration and a degree obstruction for scalar
+transport. Mixed endpoint prices and aligned history reuse remain open.
+
+**TB-240 · The R20i machine cannot meet the uniform `poly(L+p)` bound.**
 [R20j](research/R20j.md) shows that every short block certificate
 necessarily tolerates nearby real launches, even on exact rational
 input. For one fixed rational launch at integer date `N` and precision
@@ -75,7 +93,9 @@ pair, or to collision?
 **Where the general argument stops.** [TB-239](research/R32-B.md)
 can certify reuse when a short return passes its test. [TB-226](research/R30-I.md)
 can learn a compressed history under width and growth assumptions.
-Without either guarantee, can we certify the exact launch without
+Even a short normal guard need not give a short time-labelled
+polynomial price ([TB-223](research/R20m.md#7-a-cost-of-the-scalar-conversion-even-on-the-exact-leaf)).
+Can we certify the exact launch through many turns without
 having to cover a whole ball of nearby starts? A negative result must
 also address methods that exploit the exact rational input.
 
