@@ -27,6 +27,18 @@ an obstruction to such a bound under the same input contract.
 Compare the [conditional rational hardness result](research/R15-A.md);
 the [computable-real result](research/R31-A.md) uses different inputs.
 
+**TB-246 · One route through the clock comparisons.**
+[R31-B](research/R31-B.md) carries the mean physical rate between
+two regularized states. On paper, one compatible path of weak prices
+of size `W` suffices for `poly(Q+W)` discovery and prediction, with
+`Q=1+L+p+⌈g⌉+⌈log₂(1+S)⌉` and `S` the R20m duration. No path is
+supplied. At nonzero spin `log(1+S)=O(1+L)`. A uniform bound on `W`
+remains open. [TB-247](research/R31-B.md#5-what-every-accepted-proof-must-tolerate)
+asks whether polynomially many degrees of exact equations at a
+rational launch suffice to exclude nearby starts with different
+answers. This is necessary for small prices, not known sufficient.
+[Lean checks](scripts/contracts/MeanTransfer.lean) cover finite steps.
+
 **TB-245 · [Decision and obstruction map](research/TB-245.md).**
 Keep the exact representation and the cost bounds below. No uniform
 fast predictor or general impossibility theorem is established. The
