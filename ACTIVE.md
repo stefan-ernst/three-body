@@ -27,13 +27,23 @@ an obstruction to such a bound under the same input contract.
 Compare the [conditional rational hardness result](research/R15-A.md);
 the [computable-real result](research/R31-A.md) uses different inputs.
 
+**TB-247 · Which nearby starts must give the same answer?**
+[R31-C](research/R31-C.md) reduces the required stability to a smooth
+local set at every rational launch. In dimension one only time shifts
+remain. On a rational grid with `H` choices per coordinate, equations
+through degree `D` leave the whole local energy and spin level except
+at a fraction at most `C(1+D)¹⁶/H`, simultaneously for all dates.
+The [physical separation test](research/R31-C.md#5-the-rational-test-that-remains)
+on actual rational launches is open. [Lean](scripts/contracts/GermGrid.lean)
+checks finite parts of these paper reductions.
+
 **TB-246 · One route through the clock comparisons.**
 [R31-B](research/R31-B.md) carries the mean physical rate between
 two regularized states. On paper, one compatible path of weak prices
 of size `W` suffices for `poly(Q+W)` discovery and prediction, with
 `Q=1+L+p+⌈g⌉+⌈log₂(1+S)⌉` and `S` the R20m duration. No path is
 supplied. At nonzero spin `log(1+S)=O(1+L)`. A uniform bound on `W`
-remains open. [TB-247](research/R31-B.md#5-what-every-accepted-proof-must-tolerate)
+remains open. [TB-247](research/R31-C.md)
 asks whether polynomially many degrees of exact equations at a
 rational launch suffice to exclude nearby starts with different
 answers. This is necessary for small prices, not known sufficient.
