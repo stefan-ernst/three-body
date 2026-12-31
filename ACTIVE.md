@@ -27,6 +27,15 @@ an obstruction to such a bound under the same input contract.
 Compare the [conditional rational hardness result](research/R15-A.md);
 the [computable-real result](research/R31-A.md) uses different inputs.
 
+**TB-248 · Can one large derivative force a different answer?**
+[R31-D](research/R31-D.md) gives a sufficient growth threshold on
+paper. The failed reading can be at an earlier short rational date.
+On the good part of a rational grid even the full physical derivative
+works, with no interior pair gap charge. The [growth test at actual
+rational launches](research/R31-D.md#7-what-would-decide-tb-247-negatively)
+remains open in TB-247. [Lean](scripts/contracts/PrefixStrip.lean)
+checks the analytic estimate and finite reductions.
+
 **TB-247 · Which nearby starts must give the same answer?**
 [R31-C](research/R31-C.md) reduces the required stability to a smooth
 local set at every rational launch. In dimension one only time shifts
