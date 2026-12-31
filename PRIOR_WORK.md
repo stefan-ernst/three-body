@@ -18,6 +18,67 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-247 · What can launch equations exclude on a rational grid?
+
+**Before implementation, 31 December 2026.** The necessary condition
+in [R31-B §5](research/R31-B.md#5-what-every-accepted-proof-must-tolerate)
+requires a rational pin, but allows a real competitor. Can the
+equations exclude nearby starts on the same classical level at most
+short rational pins? Stop at a uniform reduction of this quantifier
+and identify any physical instability estimate still needed. No
+rounding of R31-A, restricted-family project or trajectory experiment.
+
+* [Julliard-Tosel, Generalized Bruns theorem](https://doi.org/10.1023/A:1008346516349)
+  concerns algebraic integrals on phase space, not an individual
+  rational orbit. [R24 §§4,7](research/R24.md#4-the-generic-newtonian-level)
+  passes to the generic centered level and obtains dense finite tests
+  using Taylor minors. [R20a-jet](research/R20a-jet.md) computes
+  equations in reciprocal coordinates. Neither gives the size of
+  the exceptional set for R20m's date-dependent algebraic lift.
+  [SpaceData](foundation/three-body-lean/ThreeBody/SpaceData.lean)
+  at `dcfa48c` uses a different covering by roots and momenta.
+* [Bostan–Dumas Thm 2](https://specfun.inria.fr/bostan/publications/BoDu09.pdf)
+  treats formal series. Compare the differential-field proof
+  [abc-lean, iterateWronskian_ne_zero](https://github.com/lsernau/abc-lean/blob/main/src/Lib/Derivation/Wronskian.lean)
+  and the local minimal-support argument [Synchronized.independent](ThreeBody/Synchronized.lean).
+  [FormatGrid.zeros](ThreeBody/FormatGrid.lean) uses Mathlib's
+  Schwartz–Zippel bound for a supplied polynomial. [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+  allows polynomial degree loss at fixed dimension; it does not on
+  its own identify the correct local branch after projection.
+* **Decision.** Use one physical Wronskian in eight free coordinates,
+  before choosing the signed date. Eliminate the lift by a fixed
+  radical tower on the classical level and cancel the lowest power
+  of a nonzero analytic germ before restricting to the orbit. Price
+  the norm of the determinant, rational grid exceptions and local
+  chart size. This would transfer a sufficiently prevalent instability
+  on classical levels to R31-C; it would not establish such instability.
+
+**Extension before implementation, same item.** The grid can miss
+an exceptional rational pin. For *every* pin test whether a bounded
+increase in degree gives a regular local patch and settles the
+one-dimensional case. [R20a-jet §2](research/R20a-jet.md#2-a-stopping-test-using-two-linear-solves)
+warns against stopping at successive equal jet ranks; that is not
+the proposed test. Use Binyamini Cor. 1 first for polynomial tangent
+fields of a selected minor, then along the lifted Newtonian field
+for a larger gradient minor. Transport the differential rows by
+the variational matrix before comparing ranks. This concerns smooth
+germs at the pin, not the univariate witness in the foundation's
+[SpaceRarityBezout](foundation/three-body-lean/ThreeBody/SpaceRarityBezout.lean).
+Stop at an effective local reduction; neither finite order nor
+local regularity prices long transverse motion.
+
+**Result.** [R31-C](research/R31-C.md) gives a polynomial degree
+increase to a smooth locally invariant patch at every pin. The
+one-dimensional case has the required stability by a time shift.
+On grids with `H` choices per axis at most a `C(1+D)¹⁶/H` fraction
+can need extra local restrictions through degree `D`, uniformly in
+date. Bruns is used on the generic field before specialization;
+neither the grid argument nor the multiplicity bound supplies long
+physical separation on short rational pins. [Lean](scripts/contracts/GermGrid.lean)
+checks the Wronskian, chart cancellation, grid transfer and patch
+induction under the stated inputs. The uniform TB-247 question
+remains open.
+
 ## TB-246 · Mean clocks on mixed endpoint transfers
 
 **Before implementation, 30 December 2026.** For the ordinary rational
