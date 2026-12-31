@@ -36,6 +36,7 @@ import ThreeBody.PerimeterClock
 import ThreeBody.TurnBudget
 import ThreeBody.MeanTransfer
 import ThreeBody.GermGrid
+import ThreeBody.PrefixStrip
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -939,6 +940,10 @@ open ThreeBody
 #print axioms GermGrid.select
 #print axioms GermPatch.plateau
 #print axioms GermPatch.tangent
+#print axioms PrefixStrip.ordinary
+#print axioms PrefixStrip.derivative
+#print axioms PrefixStrip.drift
+#print axioms PrefixStrip.shear
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change

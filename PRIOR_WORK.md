@@ -18,6 +18,67 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-248 · Can one large derivative force a different physical answer?
+
+**Before implementation, 31 December 2026.** [R31-C §5](research/R31-C.md#5-the-rational-test-that-remains)
+needs finite separation at short rational dates on a restricted launch
+set. Does large tangent growth suffice if we can choose an earlier
+readout? Stop at that implication, including the cost of changing dates
+and the ordinary-competitor condition. No orbit or family experiment.
+
+* [Climenhaga–Pesin, Theorems A–B](https://arxiv.org/pdf/1303.2375)
+  give local manifolds under effective hyperbolicity with a splitting,
+  angles and regularity estimates. The scalar [Lyapunov exponents and
+  sensitive dependence](https://doi.org/10.1007/s10884-010-9169-y)
+  also distinguishes ordinary and strong exponents. Here we have
+  analytic maps, just one final norm, and a choice of prefix. The
+  quadratic argument in [R18-capture §5](research/R18-capture.md)
+  pays for all subinterval propagators.
+* [R16g §2](research/R16g.md#2-three-estimates-used-in-both-directions)
+  and [ReturnSampling.inside](ThreeBody/ReturnSampling.lean) use one
+  three-lines estimate. Mathlib `Analysis.Complex.Hadamard` supplies
+  vector-valued interpolation, `Schwarz` the central derivative bound.
+  **Decision:** restore the same complex norm at every step by keeping
+  a fraction `h/(1+h)` of the preceding strip if the real norm is
+  smaller by `exp(−h)` and one complex step costs at most `e`.
+* [Fleischer–Knauf Thm 2.5](https://arxiv.org/pdf/1802.08564) is a
+  collision-null statement on energy surfaces, insufficient on a
+  lower-dimensional analytic arc. [Zhao §3](https://arxiv.org/pdf/1308.2484)
+  regularizes at fixed negative energy. Compare the pin `dcfa48c`
+  [binary data](foundation/three-body-lean/docs/drafts/collision_trace_inverse.md)
+  and [R20m §§3–5](research/R20m.md#3-the-time-spent-on-a-turn).
+  Use quadratic binary minima and analytic continuation on a connected
+  arc with ordinary end sections instead. Transfer launch identities
+  across dates by taking minors on the patch, and estimate clock drift
+  by adding local errors after each physical readout. Verify the price
+  without a minimum interior pair gap, including any total compression
+  loss. The existence of rapid growth at short rational pins is a
+  separate question in TB-247.
+
+**Grid extension before implementation.** Can one test the *full*
+physical derivative rather than find the right tangent vector?
+[R16m](research/R16m.md) uses symplecticity to preserve rank and
+[R20d-torus](research/R20d-torus.md) integrates a shear in a transported
+frame. Neither provides such a frame on arbitrary rational queries.
+Compare the pin's [regular value argument](foundation/three-body-lean/docs/drafts/generic_inertia.md)
+for a different observation map. Use Sard and [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534)
+(including the integer coefficient-size estimate) to remove critical
+integral values on the grid. On moderate ordinary sections use volume
+preservation for the eight-dimensional restricted determinant and sum
+the normal-to-tangent errors after pulling back. Stop at the resulting
+derivative criterion, not an estimate of growth on the grid.
+
+**Result.** [R31-D](research/R31-D.md) proves the finite implication
+on paper. Log derivative on the common patch costs at most
+`poly(B+D)+O(m+(1+S)/h)` if all chosen readings succeed; off the
+grid exception the **full** physical derivative costs
+`O(B+m+(1+S)/h)` in log. This uses neither a hyperbolic splitting
+nor a long second variation. Local analytic contact equations imply
+density on the actual arc. The `Z` charge remains at zero spin.
+[Lean](scripts/contracts/PrefixStrip.lean) checks strip propagation,
+density under the local equations, drift and the shear sum. The
+existence of sufficiently fast growth on short pins remains open.
+
 ## TB-247 · What can launch equations exclude on a rational grid?
 
 **Before implementation, 31 December 2026.** The necessary condition
