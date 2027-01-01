@@ -18,6 +18,61 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-252 · Signs before normalization
+
+**Before implementation, 1 January 2027.** Given short rational
+matrix products for signed integer columns, can we compare one
+value, or locate the first failed comparison in a family, without
+the product bits? Stop at a costed implication for the general
+[R4](paper/coefficient-blocks.typ) solves or a precise batch obstruction.
+
+* [Allender et al.](https://people.cs.rutgers.edu/~allender/papers/slp.pdf)
+  place general PosSLP in the counting hierarchy. [König–Lohrey](https://arxiv.org/pdf/1502.04545)
+  test polynomial identities for powerful skew circuits with
+  randomization. Here the variables are specialized to powers of two;
+  formal nonzero does not imply nonzero there. Exploit the **given
+  digit-index factors**, absent in the general straight-line problem.
+  [FLINT Horner](https://github.com/flintlib/flint/blob/main/src/fmpz_poly/evaluate_horner_fmpz.c)
+  and pinned [`SpaceSharedHorner`](foundation/three-body-lean/ThreeBody/SpaceSharedHorner.lean)
+  read explicit coefficients. Use the [R33-B](research/R33-B.md)
+  prefix learner and geometric rank bound instead. Prove that even
+  a guess skipping the irreversible sign threshold never makes the
+  learner retain a large integer.
+* [Kliesch–Gross–Eisert Thm 4](https://arxiv.org/pdf/1404.4466)
+  establishes NP-hardness for bounded matrix-product positivity;
+  [de la Higuera–Oncina](https://aclanthology.org/W11-2904.pdf)
+  discuss related most-probable-string hardness. Check the precise
+  signed-column and rounding interfaces by counting false clauses.
+  Separate identity batches by sum of squares, using
+  [QTT convolution §4.3](https://files-www.mis.mpg.de/mpi-typo3/preprints/2011/preprint2011_36.pdf)
+  and Mathlib `Finset.sum_eq_zero_iff_of_nonneg`.
+* [Smetana–Zahm–Patera §1](https://arxiv.org/pdf/1807.10489)
+  recall the dual residual / stability estimate and develop randomized
+  estimators. Here use R4's explicit stability and finite differences
+  for a deterministic sufficient squared residual test on **all**
+  binomial equations. Check the extra precision and denominator
+  requirements; verification alone does not discover the coefficients.
+
+**Size check before publication.** [Krattenthaler Lemma 3](https://arxiv.org/pdf/math/9902004)
+gives a product determinant after clearing factorials; Mathlib
+`Matrix.det_vandermonde` supplies the polynomial evaluation model.
+The pin's [`SpaceJet.discCoeff_mul`](foundation/three-body-lean/ThreeBody/SpaceJet.lean)
+uses the factorial identity, and [FLINT `bin_uiui`](https://github.com/flintlib/flint/blob/main/src/fmpz/bin_uiui.c)
+returns an explicit integer. Check the actual fixed-top R4 binomial
+tables for a rank obstruction by contracting the raw column track.
+
+**Result, 2 January.** [R33-C](research/R33-C.md) gives a deterministic
+polynomial sign test in the supplied binary-index representation,
+including exact cancellations. It finds the first failed equality
+in a batch. Detecting failed inequalities is NP-complete even for
+synchronized projective truncation. A squared residual suffices
+for all R4 cells, but exposing exact binomial tables in this
+verifier costs exponential width on R33-A inputs, even before
+normalization. [Lean](scripts/contracts/ColumnSign.lean) checks
+the skipped-exit argument, rank specialization, squared contraction
+and residual inequality. The bit algorithm, hardness, application
+and size obstruction are paper results.
+
 ## TB-251 · Checking word arithmetic without a positional launch
 
 **Before implementation, 1 January 2027.** Can one find and check
