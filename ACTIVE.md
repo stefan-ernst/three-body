@@ -27,7 +27,7 @@ an obstruction to such a bound under the same input contract.
 Compare the [conditional rational hardness result](research/R15-A.md);
 the [computable-real result](research/R31-A.md) uses different inputs.
 
-**Priority · TB-251 · Check operations on unexpanded numbers.**
+**Priority · TB-252 · Test signs before converting products to bits.**
 [R33](research/R33.md) gives a paper discovery cost `poly_M(Q+R)`
 for a fixed implementation of the launch-coefficient method. Here
 `R` measures binary matrix ranks of one calculation, including
@@ -36,9 +36,13 @@ log clock duration. Local rules give the first wrong bit of a
 compressed guess. [Lean](scripts/contracts/DigitalTrace.lean)
 checks the first-defect and rank arguments. [TB-250](research/R33-A.md)
 shows that exposing a single launch fraction at working precision
-can already force exponential rank. [TB-251](research/R33-A.md#5-what-survives)
-asks how to check the coefficient solves and rounding while keeping
-fractions and radicals short. Keep TB-247 open as a separate
+can already force exponential rank. [TB-251](research/R33-B.md)
+keeps launch ratios exact and charges rational ranks of stored
+words and control. [Lean](scripts/contracts/WordCarry.lean) checks
+the carry reduction. A normalized product can have exponential
+rank even for low-rank factors. [TB-252](research/R33-B.md#7-the-limit-of-the-carry-bound)
+asks for sign tests directly on the raw columns.
+Keep TB-247 open as a separate
 obstruction to methods requiring a common answer on nearby launches.
 
 **TB-248 · Can one large derivative force a different answer?**
