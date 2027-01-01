@@ -38,6 +38,7 @@ import ThreeBody.MeanTransfer
 import ThreeBody.GermGrid
 import ThreeBody.PrefixStrip
 import ThreeBody.DigitalTrace
+import ThreeBody.DigitPeriod
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -949,6 +950,10 @@ open ThreeBody
 #print axioms DigitalTrace.promote
 #print axioms DigitalTrace.inherit_row
 #print axioms DigitalTrace.charges
+#print axioms DigitPeriod.period_test
+#print axioms DigitPeriod.dimension
+#print axioms DigitPeriod.blocks
+#print axioms DigitPeriod.fractional
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change

@@ -18,6 +18,51 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-250 · Can a long ordinary dyadic seed have small binary ranks?
+
+**Before implementation, 1 January 2027.** Test the general R33-A
+step that a direct bit layout of the R20m launch vector at working
+precision permits polynomial binary cut ranks. Stop on a proof or
+counterexample for that representation. Use an ordinary rotating
+query only to test this step, not as a new prediction project.
+
+* [López–Stoll §3](https://math.colgate.edu/~integers/m28/m28.pdf)
+  give the binary period of `1/3^k` and study finite word counts.
+  Distinct rows alone would only give a logarithmic rank bound.
+  [Vysotsky–Rakhuba](https://arxiv.org/pdf/2205.04335) bound QTT
+  ranks of inverses of banded complex circulants. Here the matrix
+  is a cut through a single **digit string** over the binary field.
+  [R33](research/R33.md) gives both the rank measure and the
+  polynomial cost of extracting a bit slice by a small read graph.
+* [Ferrario §2](https://arxiv.org/pdf/2006.13049) gives the collinear
+  inverse central-configuration equations. Solve the three-body
+  differences with a prescribed perimeter fraction of odd denominator
+  `3^k`. Check positivity, integer costs, gap, spin and the *required*
+  depth of [R20m §5](research/R20m.md#5-access-from-the-original-query).
+* [GMP integer export](https://gmplib.org/manual/Integer-Import-and-Export.html)
+  supports ordinary positional words. The [pin at dcfa48c](foundation/three-body-lean/ThreeBody/SpatialDyadic.lean)
+  specifies integer midpoints and radii at common precision, not
+  their physical layout or a rank estimate. Neither requires this
+  particular seed. Mathlib's `Function.minimalPeriod` and
+  `Nat.multiplicity_pow_sub_pow` supply period and valuation lemmas.
+* **Decision.** Use power-of-two blocks large enough to contain a
+  period. Rotation by one block has odd prime-power order on the
+  rows. Count full orbits outside the shorter-period subspace, then
+  use the valuation of `4^d−1` to lower-bound rank. Check this step
+  in Lean. Bound the cost of projecting the digits both on a tape
+  and in a direct layout. No conclusion about unexpanded fractions,
+  alternate digit systems or all exact-input algorithms.
+
+**Result.** [R33-A](research/R33-A.md) rules out polynomial ranks
+for a working-precision positional seed readable by the R33 paired
+graphs. The cut through the digits of `a/(2a+1)` with `2a+1=3^(n+2)`
+has rank at least `3^n` ([Lean](scripts/contracts/DigitPeriod.lean)).
+On paper integer rotating queries force that many digits of a
+perimeter fraction with `Q=Θ(n+1)`, even at fixed output precision.
+The shift acts on the entire row space; word counts alone would not
+give this bound. The pinned enclosure specification does not require
+this read interface. Move to verification with unexpanded operands.
+
 ## TB-249 · Learning a computation at the exact rational input
 
 **Before implementation, 1 January 2027.** Can a single digital
