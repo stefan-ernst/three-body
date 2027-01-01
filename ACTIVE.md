@@ -27,6 +27,17 @@ an obstruction to such a bound under the same input contract.
 Compare the [conditional rational hardness result](research/R15-A.md);
 the [computable-real result](research/R31-A.md) uses different inputs.
 
+**Priority · TB-249 and TB-250 · Evaluate one exact rational input.**
+[R33](research/R33.md) gives a paper discovery cost `poly_M(Q+R)`
+for a fixed implementation of the launch-coefficient method. Here
+`R` measures binary matrix ranks of one calculation, including
+scratch digits; `Q` counts input, precision, terminal gap bits and
+log clock duration. Local rules give the first wrong bit of a
+compressed guess. [Lean](scripts/contracts/DigitalTrace.lean)
+checks the first-defect and rank arguments. [TB-250](research/R33.md#6-the-remaining-size-question)
+asks for arithmetic with small ranks. Keep TB-247 open as a separate
+obstruction to methods requiring a common answer on nearby launches.
+
 **TB-248 · Can one large derivative force a different answer?**
 [R31-D](research/R31-D.md) gives a sufficient growth threshold on
 paper. The failed reading can be at an earlier short rational date.
