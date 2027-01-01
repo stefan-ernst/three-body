@@ -18,6 +18,58 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-249 · Learning a computation at the exact rational input
+
+**Before implementation, 1 January 2027.** Can a single digital
+computation be recovered from the launch alone at cost polynomial in
+its address length and exact binary cut ranks? A common answer on a
+ball is no longer a premise. Stop at a general discovery theorem for
+a specified causal representation and identify the missing size bound.
+No short-trace assumption disguised as an input, orbit experiment or
+special-family test.
+
+* [Bergadano–Varricchio, EuroCOLT 1995](https://doi.org/10.1007/3-540-59119-2_193)
+  already state polynomial learning of rational weighted automata
+  given alphabetically minimal counterexamples (publisher abstract).
+  [Birkendorf–Böker–Simon](https://www.ruhr-uni-bochum.de/lmi/birkendorf/mincex_long.ps.gz)
+  consider smallest counterexamples for deterministic automata.
+  [Kiefer, Props 2.1–2.2](https://arxiv.org/pdf/2009.01217) compute
+  forward bases and test a *given* weighted automaton for zero.
+  [Oseledets Thm 2.1](https://users.math.msu.edu/users/iwenmark/Teaching/CMSE890/TENSOR_oseledets2011.pdf)
+  gives representations from unfolding ranks. We need a binary-field
+  bit bound and the teacher **from the calculation itself**.
+* [Gosper](https://gwern.net/doc/cs/cellular-automaton/1984-gosper.pdf)
+  and [Golly HashLife](https://golly.sourceforge.io/Help/Algorithms/HashLife.html)
+  reuse repeated cellular patterns. Here distinct blocks can be linear
+  combinations. [R30-I](research/R30-I.md) learns approximate real
+  histories with a growth budget. [R20i](research/R20i.md) has a
+  checked binary evaluator; the pin `dcfa48c` [SpatialFormula](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  gives a single series and clock, not a rank bound for bit operations.
+  Use [R20m §5](research/R20m.md#5-access-from-the-original-query)
+  for a coefficient-based paper program with logarithmic runtime
+  bounded by `O(Q)`. Neither this nor the pinned formula limits
+  the descriptive size of its scratch arithmetic.
+* **Decision.** Put a one-tape computation in interleaved causal
+  coordinates. Evaluate Boolean local defects on a proposed binary
+  matrix product and find the first nonzero address by span tests.
+  Fit each child row on just its revealed initial segment from
+  earlier complete rows. Charge a mistake to a child of a permanently
+  independent parent: at that child the successive residual rows
+  have distinct leading positions. Check these rank and causality
+  implications in Lean. Include every trial, precision bit, clock
+  comparison and the cost of locating the halt.
+
+**Result.** [R33](research/R33.md) gives a paper bound `poly_M(Q+R)`
+for a fixed implementation of the single-launch coefficient program,
+with `R` the maximum binary cut rank of its computation through halt
+in interleaved causal coordinates. Forward-space tests produce the
+teacher; the layered learner needs at most `2b(R+1)²` corrections
+for `b` address bits. [Lean](scripts/contracts/DigitalTrace.lean)
+checks first defects, row inheritance, promotion and the correction
+count. Neither the automata results nor the real coefficient estimates
+bound the ranks of scratch bits. Establishing such a bound or giving
+cheaper causal arithmetic is the remaining step.
+
 ## TB-248 · Can one large derivative force a different physical answer?
 
 **Before implementation, 31 December 2026.** [R31-C §5](research/R31-C.md#5-the-rational-test-that-remains)

@@ -67,7 +67,7 @@ SUITES = {
                     "CoOrbital", "HistoryBranch", "HistoryMetric", "HistoryFold", "HistoryPhase",
                     "KickReturn", "PairClock", "CommonClock", "ReturnSwing", "DelayTransport",
                     "GramNormal", "ReturnReuse", "RelativeLength", "PerimeterClock", "TurnBudget",
-                    "MeanTransfer", "GermGrid", "PrefixStrip"],
+                    "MeanTransfer", "GermGrid", "PrefixStrip", "DigitalTrace"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells", "CellDegree", "FormatRows"],

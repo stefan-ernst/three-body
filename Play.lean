@@ -37,6 +37,7 @@ import ThreeBody.TurnBudget
 import ThreeBody.MeanTransfer
 import ThreeBody.GermGrid
 import ThreeBody.PrefixStrip
+import ThreeBody.DigitalTrace
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -944,6 +945,10 @@ open ThreeBody
 #print axioms PrefixStrip.derivative
 #print axioms PrefixStrip.drift
 #print axioms PrefixStrip.shear
+#print axioms DigitalTrace.first
+#print axioms DigitalTrace.promote
+#print axioms DigitalTrace.inherit_row
+#print axioms DigitalTrace.charges
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change
