@@ -39,6 +39,7 @@ import ThreeBody.GermGrid
 import ThreeBody.PrefixStrip
 import ThreeBody.DigitalTrace
 import ThreeBody.DigitPeriod
+import ThreeBody.WordCarry
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -954,6 +955,11 @@ open ThreeBody
 #print axioms DigitPeriod.dimension
 #print axioms DigitPeriod.blocks
 #print axioms DigitPeriod.fractional
+#print axioms WordCarry.force
+#print axioms WordCarry.integral
+#print axioms WordCarry.telescope
+#print axioms WordCarry.product
+#print axioms WordCarry.scan
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change

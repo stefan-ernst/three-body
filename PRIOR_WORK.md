@@ -18,6 +18,71 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-251 · Checking word arithmetic without a positional launch
+
+**Before implementation, 1 January 2027.** Can one find and check
+the first wrong operation in the unsupplied R20m coefficient solves,
+including rounding, without expanding the launch fractions and
+radicals or charging a separate rank for long multiplication carries?
+Stop at a general discovery implication and identify its size premise.
+
+* [Myasnikov–Ushakov–Won §9.1](https://arxiv.org/pdf/1006.2570)
+  already exhibit short power circuits whose quotient by three
+  needs many terms. [Shewchuk](https://people.eecs.berkeley.edu/~jrs/papers/robustr.pdf)
+  uses radix-two expansions for exact sums and products. Neither
+  justifies sparsity after division. In light of [R33-A](research/R33-A.md),
+  keep ratios as pairs in a fixed radical algebra, including
+  coefficient zero. [FLINT qqbar](https://flintlib.org/doc/qqbar/index.html)
+  instead uses minimal polynomials and isolating balls.
+  [Berkowitz](https://cs.uwaterloo.ca/~r5olivei/courses/2021-winter-cs487/berkowitz-paper.pdf)
+  gives division-free determinants over commutative rings;
+  [Basu Thm 2.27](https://arxiv.org/pdf/1409.1534) gives fixed-format
+  sign elimination. Use these to keep the actual positive embedding
+  and test a truncated pair before accepting it. Mathlib's
+  `Real.exists_rat_eq_convergent` (Legendre) also lets a short exact
+  rational survive even a long unreduced determinant quotient.
+* [Kazeev–Khoromskij–Tyrtyshnikov §§4.3–5](https://files-www.mis.mpg.de/mpi-typo3/preprints/2011/preprint2011_36.pdf)
+  contract supplied QTT factors for convolution, before integer
+  normalization. [Brent–Zimmermann ch. 1](https://arxiv.org/pdf/1004.4710)
+  give ordinary word algorithms. [Buna-Marginean et al. Thms 4.2–4.3](https://arxiv.org/pdf/2310.14725)
+  decide integrality of rational weighted automata and learn with
+  queries; compare [Aristote et al.](https://arxiv.org/pdf/2504.16596).
+  We can restrict a rational product to a prefix before testing
+  integrality. We need the *least* failure and correct values from
+  the calculation, with bit bounds in actual table ranks.
+* The [pin dcfa48c](foundation/three-body-lean/ThreeBody/SpatialFormula.lean)
+  supplies the series/readout theorem; [ParityBlock](ThreeBody/ParityBlock.lean)
+  checks parts of [R4](paper/coefficient-blocks.typ).
+  [DigitalTrace](ThreeBody/DigitalTrace.lean) counts mistakes over
+  fields. None checks an unexpanded arithmetic compiler.
+* **Decision.** Interleave a tilted column coordinate with R33's
+  tape cone. Verify a product column by one exact convolution,
+  a bit and an integral carry. Bound auxiliary carry rank by a
+  two-term split of the geometric prefix kernel, used only for
+  existence. Formalize the discrete carry and cut steps. Charge
+  the actual word and control ranks including all failed trials.
+  No special family or orbit experiment.
+
+**Limit of the implication.** [Harvey §3](https://arxiv.org/pdf/0712.4046)
+and the [pinned `mulZ_eq`](foundation/three-body-lean/ThreeBody/SpaceNewtonMultiply.lean)
+separate convolution coefficients by a sufficiently large stride.
+Read one low bit per coefficient to expose the Walsh inner-product
+matrix ([Alman–Williams](https://arxiv.org/pdf/1611.05558)). This
+tests whether a bound from operand ranks alone could finish the
+word argument; it is not a claim that a Newtonian solve has those
+operands.
+
+**Result.** [R33-B](research/R33-B.md) gives `poly(Q+R)` discovery
+on paper for the projective word program, with `R` the actual
+rational cut ranks of stored integer bits and control, including
+rounding and failed trials. The prefix-restricted integrality and
+convolution tests find first errors. Carry rank is bounded from
+raw **and output** ranks, while packing disproves generic closure
+from the factors alone. [Lean](scripts/contracts/WordCarry.lean)
+checks the integer-span criterion, forced columns, multiplication
+and the two-term cut estimate. Bounds for the stored words remain
+open.
+
 ## TB-250 · Can a long ordinary dyadic seed have small binary ranks?
 
 **Before implementation, 1 January 2027.** Test the general R33-A
