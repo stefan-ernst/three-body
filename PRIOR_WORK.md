@@ -18,6 +18,55 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-253 · Contract before checking the binomial recurrence
+
+**Before implementation, 2 January 2027.** Can one certify the
+single [R33-C §4](research/R33-C.md#4-one-error-budget-for-the-general-coefficient-solves)
+budget without supplying binomial rows? Stop at a costed verifier
+or obstruction for the general solves. Test whether a contraction
+alone guarantees small data, using perturbations inside that budget.
+
+* [Gosper](https://sites.math.rutgers.edu/~zeilberg/akherim/gosper1978.pdf)
+  and [SymPy `gosper_term`](https://github.com/sympy/sympy/blob/master/sympy/concrete/gosper.py)
+  seek hypergeometric antidifferences. [Wang (2.1)](https://arxiv.org/pdf/2401.15887)
+  gives the recurrence-adjoint telescoping identity. Here the
+  coefficients of the sum come from the proposed solution and
+  need not be hypergeometric. Use a finite transpose with explicit
+  boundary equations. [Harrison's HOL Light formalization](https://www.cl.cam.ac.uk/~jrh13/papers/wz.pdf)
+  highlights the difficulty with quotients at zeros; use Pascal
+  and the cleared `Nat.choose_succ_right_eq` instead.
+* [Becker–Rannacher](https://doi.org/10.1017/S0962492901000010)
+  use adjoint weights to control a goal functional. Mathlib
+  `Matrix.dotProduct_mulVec`, `Finset.sum_mul_sq_le_sq_mul_sq`
+  and the [pin's `observe_dual`](foundation/three-body-lean/ThreeBody/SpaceNewtonTransportImage.lean)
+  support the finite pairing identity. None of these comparisons
+  supplies a bit bound on compressed witnesses. Expand the squared
+  budget first, combine all short offsets at a shared top argument,
+  and certify a transpose residual by one square contraction.
+  Check exact and approximate options, including operand height.
+* Reuse [Krattenthaler's polynomial determinant method](https://arxiv.org/pdf/math/9902004)
+  to test the actual translated vector and a scalar backward solve
+  on admissible data. A sufficient witness for the whole functional
+  need not contain witnesses for the individual entries.
+
+**Coupling endpoint indices.** [DLMF §26.8](https://dlmf.nist.gov/26.8)
+gives the falling-product coefficients and recurrence. Compare
+Mathlib `descPochhammer_succ_right`, `Nat.stirlingFirst` and
+[SymPy `_stirling1`](https://github.com/sympy/sympy/blob/master/sympy/functions/combinatorial/numbers.py).
+Use multivariate coefficient comparison to add scaling relations
+between adjacent dyadic exponents. Their purpose is to permit
+transfer between different cell geometries; even these coefficient
+tables must stay on the proof side of the pairing.
+
+**Result.** [R33-D](research/R33-D.md) transfers the scalar budget
+to one rectangular transpose system. Two sign tests check even
+an approximate witness in polynomial time in its supplied format.
+The whole translated vector and an isolated exact backward sum
+can still require exponential width on admissible proposals.
+Neither forces the size of a joint witness. [Lean](scripts/contracts/MomentDual.lean)
+checks row transfers and the transpose inequality. Cost, assembly
+and rank obstructions are on paper.
+
 ## TB-252 · Signs before normalization
 
 **Before implementation, 1 January 2027.** Given short rational

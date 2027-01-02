@@ -68,7 +68,7 @@ SUITES = {
                     "KickReturn", "PairClock", "CommonClock", "ReturnSwing", "DelayTransport",
                     "GramNormal", "ReturnReuse", "RelativeLength", "PerimeterClock", "TurnBudget",
                     "MeanTransfer", "GermGrid", "PrefixStrip", "DigitalTrace", "DigitPeriod",
-                    "WordCarry", "ColumnSign"],
+                    "WordCarry", "ColumnSign", "MomentDual"],
     "foundation": ["Exit", "EulerOrder"],
     "kam": ["Newton", "Planetary", "Ordinary", "Certificate", "Grid", "Direct", "VerifiedGrid",
             "ClosedCells", "CellDegree", "FormatRows"],

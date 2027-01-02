@@ -41,6 +41,7 @@ import ThreeBody.DigitalTrace
 import ThreeBody.DigitPeriod
 import ThreeBody.WordCarry
 import ThreeBody.ColumnSign
+import ThreeBody.MomentDual
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -965,6 +966,10 @@ open ThreeBody
 #print axioms ColumnSign.correct
 #print axioms ColumnSign.batch
 #print axioms ColumnSign.residual
+#print axioms MomentDual.horizontal
+#print axioms MomentDual.contract
+#print axioms MomentDual.vertical
+#print axioms MomentDual.budget
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change
