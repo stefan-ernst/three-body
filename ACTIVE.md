@@ -27,7 +27,7 @@ an obstruction to such a bound under the same input contract.
 Compare the [conditional rational hardness result](research/R15-A.md);
 the [computable-real result](research/R31-A.md) uses different inputs.
 
-**Priority · TB-253 · Apply the binomial sums without storing their tables.**
+**Priority · TB-254 · Test the size of every admissible proposal.**
 [R33](research/R33.md) gives a paper discovery cost `poly_M(Q+R)`
 for a fixed implementation of the launch-coefficient method. Here
 `R` measures binary matrix ranks of one calculation, including
@@ -43,9 +43,10 @@ the carry reduction. A normalized product can have exponential
 rank even for low-rank factors. [TB-252](research/R33-C.md)
 decides single signs on raw columns and certifies all coefficient
 solves by one squared residual bound. [Lean](scripts/contracts/ColumnSign.lean)
-checks the key inequalities. [TB-253](research/R33-C.md#6-an-obstruction-in-the-assembly-itself)
-asks how to check the sums without the exponential width of the
-binomial tables. Keep TB-247 open as a separate
+checks the key inequalities. [TB-253](research/R33-D.md) checks
+a joint backward certificate without exposing the binomial tables.
+[TB-254](research/R33-D.md#6-what-remains) asks if the proposed
+coefficients themselves can always be short. Keep TB-247 open as a separate
 obstruction to methods requiring a common answer on nearby launches.
 
 **TB-248 · Can one large derivative force a different answer?**
