@@ -27,7 +27,7 @@ an obstruction to such a bound under the same input contract.
 Compare the [conditional rational hardness result](research/R15-A.md);
 the [computable-real result](research/R31-A.md) uses different inputs.
 
-**Priority · TB-254 · Test the size of every admissible proposal.**
+**Priority · TB-255 · Can denominators vary with the coefficient index?**
 [R33](research/R33.md) gives a paper discovery cost `poly_M(Q+R)`
 for a fixed implementation of the launch-coefficient method. Here
 `R` measures binary matrix ranks of one calculation, including
@@ -45,8 +45,11 @@ decides single signs on raw columns and certifies all coefficient
 solves by one squared residual bound. [Lean](scripts/contracts/ColumnSign.lean)
 checks the key inequalities. [TB-253](research/R33-D.md) checks
 a joint backward certificate without exposing the binomial tables.
-[TB-254](research/R33-D.md#6-what-remains) asks if the proposed
-coefficients themselves can always be short. Keep TB-247 open as a separate
+[TB-254](research/R33-E.md) shows that every common-denominator
+proposal can require exponential width, even for a position
+coordinate. [TB-255](research/R33-E.md#5-what-must-change) asks
+if entrywise division can avoid the obstruction while preserving
+verification. Keep TB-247 open as a separate
 obstruction to methods requiring a common answer on nearby launches.
 
 **TB-248 · Can one large derivative force a different answer?**
