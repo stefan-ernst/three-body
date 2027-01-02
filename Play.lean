@@ -42,6 +42,7 @@ import ThreeBody.DigitPeriod
 import ThreeBody.WordCarry
 import ThreeBody.ColumnSign
 import ThreeBody.MomentDual
+import ThreeBody.ClockMinor
 import ThreeBody.EndpointArea
 import ThreeBody.EndpointCompile
 import ThreeBody.EndpointStencil
@@ -970,6 +971,8 @@ open ThreeBody
 #print axioms MomentDual.contract
 #print axioms MomentDual.vertical
 #print axioms MomentDual.budget
+#print axioms ClockMinor.independent
+#print axioms ClockMinor.escape
 #print axioms ReturnSpin.split
 #print axioms ReturnSpin.endpoint
 #print axioms ReturnSpin.change

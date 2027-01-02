@@ -18,6 +18,44 @@ collision-free domain. This is a targeted check, not a full external audit.
 The [guide to results and worked examples](GUIDE.md)
 gives our formulas and reproduction commands.
 
+## TB-254 · Must the candidate itself have large rank?
+
+**Before implementation, 2 January 2027.** Test the necessary
+small-proposal premise of [R33-D](research/R33-D.md), even with
+arbitrary backward witnesses. Stop at a uniform obstruction for
+this representation or an explicit missing estimate. Use the
+[R20a circle](research/R20a-circle.md) only as ordinary queries
+testing that premise; the [Lean circle proof](foundation/EulerCircle.lean)
+already gives cheap direct answers there.
+
+* [Krattenthaler Lemma 3](https://arxiv.org/pdf/math/9902004)
+  covers the polynomial determinant after clearing row factors.
+  Apply it to forward differences of the odd `artanh` coefficients
+  at zero clock parameter. [R4](paper/coefficient-blocks.typ)
+  gives strictly more than fixed precision on early coefficient
+  cells; check that this survives the coordinate conversion and
+  perturbation of an entire minor.
+* [Berrut–Trefethen (2.1)](https://people.maths.ox.ac.uk/trefethen/barycentric.pdf)
+  gives Lagrange interpolation; [SciPy](https://github.com/scipy/scipy/blob/main/scipy/interpolate/_polyint.py)
+  implements numerical barycentric evaluation. Mathlib
+  `Lagrange.eq_interpolate` and the [pin's exact interpolation
+  rows](foundation/three-body-lean/ThreeBody/SpaceWeightRow.lean)
+  concern explicit nodes. Instead of algebraic separation or
+  numerical interpolation, use an exact extrapolation inequality
+  on integer-date nodes of the squared inverse duration. Check
+  separation using R20m's actual scaling, not an assumed linear
+  dependence on the date. No such node search is charged to a
+  predictor: the argument is for a lower bound.
+
+**Result.** [R33-E](research/R33-E.md) rules out polynomial width
+for **every** admissible common-denominator proposal at sufficiently
+many ordinary integer dates. The same argument applies separately
+to the packed odd clock and a transverse position: their normalized
+coefficient polynomials agree at zero parameter. No lower bound on
+general prediction follows. [Lean](scripts/contracts/ClockMinor.lean)
+checks the cleared minor and interpolation implications. The physical
+specialization, quantitative estimates and extraction are on paper.
+
 ## TB-253 · Contract before checking the binomial recurrence
 
 **Before implementation, 2 January 2027.** Can one certify the
